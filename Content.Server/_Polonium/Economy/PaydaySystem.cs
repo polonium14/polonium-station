@@ -38,7 +38,6 @@ public sealed partial class PaydaySystem : EntitySystem
     [Dependency] private SharedRadioSystem _radio = default!;
     [Dependency] private StationSystem _station = default!;
 
-    private bool _enabled;
     private TimeSpan _interval;
     private TimeSpan _minPlaytime;
     private float _subsidyMultiplier;
@@ -50,7 +49,6 @@ public sealed partial class PaydaySystem : EntitySystem
         SubscribeLocalEvent<RoundStartedEvent>(OnRoundStarted);
         SubscribeLocalEvent<PersonalBankComponent, MapInitEvent>(OnMapInit);
 
-        Subs.CVar(_cfg, CCVars.EconomyEnabled, value => _enabled = value, true);
         Subs.CVar(_cfg, CCVars.EconomyPaydayInterval, value => _interval = TimeSpan.FromMinutes(value), true);
         Subs.CVar(_cfg, CCVars.EconomyPaydayMinPlaytime, value => _minPlaytime = TimeSpan.FromMinutes(value), true);
         Subs.CVar(_cfg, CCVars.EconomySubsidyMultiplier, value => _subsidyMultiplier = value, true);
@@ -82,9 +80,6 @@ public sealed partial class PaydaySystem : EntitySystem
     {
         base.Update(frameTime);
 
-        if (!_enabled)
-            return;
-
         var curTime = _timing.CurTime;
         var query = EntityQueryEnumerator<PersonalBankComponent>();
         while (query.MoveNext(out var uid, out var bank))
@@ -105,7 +100,7 @@ public sealed partial class PaydaySystem : EntitySystem
         station.Comp.CycleStarted = true;
         station.Comp.NextPayday = _timing.CurTime + _interval;
 
-        if (!_enabled || !TryComp<StationBankAccountComponent>(station, out var departments))
+        if (!TryComp<StationBankAccountComponent>(station, out var departments))
             return;
 
         var owed = new Dictionary<ProtoId<CargoAccountPrototype>, int>();

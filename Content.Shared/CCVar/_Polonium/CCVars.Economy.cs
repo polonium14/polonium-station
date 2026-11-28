@@ -5,13 +5,6 @@ namespace Content.Shared.CCVar;
 public sealed partial class CCVars
 {
     /// <summary>
-    /// Whether crew members get personal bank accounts and salaries. Read when an account would be opened
-    /// and on every payday, so turning it off mid-round stops new accounts and payments.
-    /// </summary>
-    public static readonly CVarDef<bool> EconomyEnabled =
-        CVarDef.Create("economy.enabled", true, CVar.SERVERONLY);
-
-    /// <summary>
     /// Minutes between paydays. Changes apply from the next cycle.
     /// </summary>
     public static readonly CVarDef<float> EconomyPaydayInterval =

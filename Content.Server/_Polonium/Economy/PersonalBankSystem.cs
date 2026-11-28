@@ -50,7 +50,6 @@ public sealed partial class PersonalBankSystem : EntitySystem
 
     private readonly Dictionary<ProtoId<JobPrototype>, (int Amount, ProtoId<CargoAccountPrototype>? Account)> _salaries = new();
 
-    private bool _enabled;
     private float _salaryMultiplier;
     private TimeSpan _pinLockout;
 
@@ -63,7 +62,6 @@ public sealed partial class PersonalBankSystem : EntitySystem
         SubscribeLocalEvent<PersonalBankBriefingComponent, GetBriefingEvent>(OnGetBriefing);
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
 
-        Subs.CVar(_cfg, CCVars.EconomyEnabled, value => _enabled = value, true);
         Subs.CVar(_cfg, CCVars.EconomySalaryMultiplier, value => _salaryMultiplier = value, true);
         Subs.CVar(_cfg, CCVars.EconomyPinLockout, value => _pinLockout = TimeSpan.FromMinutes(value), true);
 
@@ -99,8 +97,7 @@ public sealed partial class PersonalBankSystem : EntitySystem
 
     private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent args)
     {
-        if (!_enabled
-            || args.JobId is not { } jobId
+        if (args.JobId is not { } jobId
             || !_proto.HasIndex<JobPrototype>(jobId)
             || !TryComp<PersonalBankComponent>(args.Station, out var bank)
             || !_idCard.TryFindIdCard(args.Mob, out var card))
