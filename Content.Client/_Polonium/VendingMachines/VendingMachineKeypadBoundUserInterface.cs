@@ -100,9 +100,15 @@ public sealed partial class VendingMachineKeypadBoundUserInterface(EntityUid own
             return VendingMachineKeypadFeedback.Denied;
         }
 
-        // optimistic, except for paid items: only the server knows whether the user can pay
-        if (EntMan.System<PaidVendingSystem>().GetPrice(Owner, selectedItem.ID) == null)
-            _menu?.PlayVendAnimation(slotIndex);
+        // only the server knows whether the user can pay, so a paid item waits for its answer
+        if (EntMan.System<PaidVendingSystem>().GetPrice(Owner, selectedItem.ID) != null)
+        {
+            SendPredictedMessage(new VendingMachineEjectMessage(selectedItem.Type, selectedItem.ID));
+            return VendingMachineKeypadFeedback.Paying;
+        }
+
+        // optimistic
+        _menu?.PlayVendAnimation(slotIndex);
 
         SendPredictedMessage(new VendingMachineEjectMessage(selectedItem.Type, selectedItem.ID));
         return VendingMachineKeypadFeedback.Success;
