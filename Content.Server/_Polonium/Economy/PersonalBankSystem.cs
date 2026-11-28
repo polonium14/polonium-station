@@ -1,5 +1,4 @@
 using System.Diagnostics.CodeAnalysis;
-using Content.Server.Chat.Managers;
 using Content.Server.Stack;
 using Content.Shared._Polonium.Economy;
 using Content.Shared.Administration.Logs;
@@ -33,7 +32,6 @@ public sealed partial class PersonalBankSystem : EntitySystem
 {
     [Dependency] private BankCardSystem _bankCard = default!;
     [Dependency] private GameTicker _gameTicker = default!;
-    [Dependency] private IChatManager _chat = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _proto = default!;
@@ -119,9 +117,6 @@ public sealed partial class PersonalBankSystem : EntitySystem
             briefing.AccountNumber = account.Number;
             briefing.Station = args.Station;
         }
-
-        _chat.DispatchServerMessage(args.Player,
-            Loc.GetString("personal-bank-greet", ("number", account.Number), ("pin", account.Pin)));
     }
 
     /// <summary>

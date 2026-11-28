@@ -74,13 +74,14 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
         {
             case NanoBankLookupMessage lookup:
                 component.RecipientNumber = lookup.AccountNumber;
+                component.Error = null;
                 break;
 
             case NanoBankTransferMessage transfer:
                 if (TryGetAccount(loader, out var station, out var account))
                 {
                     var result = _bank.TryTransfer(station.Value, account, transfer.AccountNumber, transfer.Amount, transfer.Pin, user);
-                    Report(result, loader, user, "nanobank-popup-transferred", ("amount", transfer.Amount));
+                    Report(component, result, loader, user, "nanobank-popup-transferred", ("amount", transfer.Amount));
                 }
                 break;
 
@@ -88,7 +89,7 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
                 if (TryGetAccount(loader, out station, out account))
                 {
                     var result = _bank.TryWithdraw(station.Value, account, withdraw.Amount, withdraw.Pin, user);
-                    Report(result, loader, user, "nanobank-popup-withdrawn", ("amount", withdraw.Amount));
+                    Report(component, result, loader, user, "nanobank-popup-withdrawn", ("amount", withdraw.Amount));
                 }
                 break;
 
@@ -96,7 +97,7 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
                 if (TryComp<PdaComponent>(loader, out var pda) && pda.ContainedId is { } card)
                 {
                     var result = _bank.TryLinkCard(link.AccountNumber, link.Pin, card, user);
-                    Report(result, loader, user, "nanobank-popup-linked");
+                    Report(component, result, loader, user, "nanobank-popup-linked");
                 }
                 break;
 
@@ -107,29 +108,33 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
         UpdateUiState(ent, loader);
     }
 
-    private void Report(PersonalBankResult result,
+    /// <summary>
+    /// Confirms a success with a popup. A failure is shown inside the program instead, until the next action.
+    /// </summary>
+    private void Report(NanoBankCartridgeComponent component,
+        PersonalBankResult result,
         EntityUid loader,
         EntityUid user,
         string successMessage,
         params (string, object)[] args)
     {
-        var message = result switch
+        component.Error = result switch
         {
-            PersonalBankResult.Success => Loc.GetString(successMessage, args),
-            PersonalBankResult.InvalidAmount => Loc.GetString("nanobank-popup-invalid-amount"),
-            PersonalBankResult.InsufficientFunds => Loc.GetString("nanobank-popup-insufficient-funds"),
-            PersonalBankResult.NoRecipient => Loc.GetString("nanobank-popup-no-recipient"),
-            PersonalBankResult.SameAccount => Loc.GetString("nanobank-popup-same-account"),
-            PersonalBankResult.TooFast => Loc.GetString("nanobank-popup-too-fast"),
-            PersonalBankResult.Locked => Loc.GetString("nanobank-popup-locked"),
-            PersonalBankResult.LockedNow => Loc.GetString("nanobank-popup-locked-now"),
-            PersonalBankResult.WrongPin => Loc.GetString("nanobank-popup-wrong-pin"),
-            PersonalBankResult.CardInUse => Loc.GetString("nanobank-popup-card-in-use"),
-            _ => null,
+            PersonalBankResult.Success => null,
+            PersonalBankResult.InvalidAmount => "nanobank-error-invalid-amount",
+            PersonalBankResult.InsufficientFunds => "nanobank-error-insufficient-funds",
+            PersonalBankResult.NoRecipient => "nanobank-error-no-recipient",
+            PersonalBankResult.SameAccount => "nanobank-error-same-account",
+            PersonalBankResult.TooFast => "nanobank-error-too-fast",
+            PersonalBankResult.Locked => "nanobank-error-locked",
+            PersonalBankResult.LockedNow => "nanobank-error-locked-now",
+            PersonalBankResult.WrongPin => "nanobank-error-wrong-pin",
+            PersonalBankResult.CardInUse => "nanobank-error-card-in-use",
+            _ => "nanobank-error-unknown",
         };
 
-        _popup.PopupEntity(message, loader, user,
-            result == PersonalBankResult.Success ? PopupType.Small : PopupType.SmallCaution);
+        if (result == PersonalBankResult.Success)
+            _popup.PopupEntity(Loc.GetString(successMessage, args), loader, user);
     }
 
     private void OnAccountChanged(ref PersonalBankAccountChangedEvent args)
@@ -198,6 +203,9 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
     private void UpdateUiState(Entity<NanoBankCartridgeComponent> ent, EntityUid loader)
     {
         var card = CompOrNull<PdaComponent>(loader)?.ContainedId;
+        if (card != ent.Comp.LastCard)
+            ent.Comp.Error = null;
+
         ent.Comp.LastCard = card;
 
         NanoBankUiState state;
@@ -228,6 +236,7 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
                 state.RecipientName = recipientAccount.OwnerName;
         }
 
+        state.Error = ent.Comp.Error;
         _cartridgeLoader.UpdateCartridgeUiState(loader, state);
     }
 }

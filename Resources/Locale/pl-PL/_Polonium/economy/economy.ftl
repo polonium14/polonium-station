@@ -1,6 +1,5 @@
 bank-card-examine-account = Otwiera osobiste konto bankowe [color=yellow]{ $number }[/color].
 
-personal-bank-greet = Numer twojego osobistego konta bankowego to [bold]{ $number }[/bold], a PIN to [bold]{ $pin }[/bold]. Oba znajdziesz w oknie postaci. Saldo sprawdzisz w programie NanoBank w PDA.
 personal-bank-briefing = Osobiste konto bankowe: { $number }, PIN: { $pin }.
 
 payday-radio-shortfall = Księgowość: za mało środków na koncie „{ $account }”, pensje wypłacono w { $percent }%.

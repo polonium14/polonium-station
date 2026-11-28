@@ -8,7 +8,7 @@ Każdy członek załogi z kartą ID dostaje na początku rundy osobiste konto ba
 </Box>
 
 ## Numer konta i PIN
-Po wejściu do rundy dostajesz wiadomość z 6-cyfrowym numerem konta i 4-cyfrowym PIN-em. Oba znajdziesz też w oknie postaci. Konto otwiera twoja karta ID: numer widać, gdy ktoś obejrzy kartę z bliska, więc łatwo ci zapłacić.
+Twój 6-cyfrowy numer konta i 4-cyfrowy PIN znajdziesz w oknie postaci. Konto otwiera twoja karta ID: numer widać, gdy ktoś obejrzy kartę z bliska, więc łatwo ci zapłacić.
 
 Bez PIN-u nikt nie wyśle pieniędzy z twojego konta ani nie wypłaci gotówki. Kto ma twoje PDA z kartą, zobaczy jednak saldo i historię. Po 3 błędnych PIN-ach z rzędu konto blokuje się na 2 minuty, a w historii zostaje ślad.
 

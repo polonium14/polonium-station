@@ -1,6 +1,5 @@
 bank-card-examine-account = It opens personal bank account [color=yellow]{ $number }[/color].
 
-personal-bank-greet = Your personal bank account number is [bold]{ $number }[/bold] and its PIN is [bold]{ $pin }[/bold]. Both are in your character window. Open NanoBank on your PDA to check your balance.
 personal-bank-briefing = Personal bank account: { $number }, PIN: { $pin }.
 
 payday-radio-shortfall = Payroll: not enough funds on "{ $account }", salaries were paid at { $percent }%.

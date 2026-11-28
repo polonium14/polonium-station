@@ -32,4 +32,10 @@ public sealed partial class NanoBankCartridgeComponent : Component
     /// </summary>
     [ViewVariables]
     public int? RecipientNumber;
+
+    /// <summary>
+    /// Why the last action failed, shown in the program until the next action or card change.
+    /// </summary>
+    [ViewVariables]
+    public LocId? Error;
 }

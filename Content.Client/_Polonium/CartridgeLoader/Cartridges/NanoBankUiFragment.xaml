@@ -2,6 +2,7 @@
                                xmlns="https://spacestation14.io" Margin="1 0 2 0">
     <PanelContainer StyleClasses="BackgroundDark"></PanelContainer>
     <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="4">
+        <Label Name="ErrorLabel" FontColorOverride="#ff4040" HorizontalAlignment="Center" Margin="0 0 0 4"/>
         <Label Name="NoCardLabel" Text="{Loc 'nanobank-no-card'}" HorizontalAlignment="Center"/>
 
         <BoxContainer Name="LinkPanel" Orientation="Vertical" HorizontalExpand="True">

@@ -81,6 +81,10 @@ public sealed partial class NanoBankUiFragment : BoxContainer
 
     public void UpdateState(NanoBankUiState state)
     {
+        ErrorLabel.Visible = state.Error != null;
+        if (state.Error is { } error)
+            ErrorLabel.Text = Loc.GetString(error);
+
         NoCardLabel.Visible = state.Status == NanoBankStatus.NoCard;
         LinkPanel.Visible = state.Status == NanoBankStatus.NoAccount;
         AccountPanel.Visible = state.Status == NanoBankStatus.Account;

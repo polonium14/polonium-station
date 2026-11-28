@@ -32,6 +32,11 @@ public sealed class NanoBankUiState(NanoBankStatus status) : BoundUserInterfaceS
 {
     public readonly NanoBankStatus Status = status;
 
+    /// <summary>
+    /// Why the last action failed, or null if it succeeded.
+    /// </summary>
+    public LocId? Error;
+
     public int AccountNumber;
     public string OwnerName = string.Empty;
     public int Balance;
