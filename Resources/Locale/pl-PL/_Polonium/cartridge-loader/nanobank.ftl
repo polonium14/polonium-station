@@ -1,0 +1,60 @@
+nanobank-program-name = NanoBank
+
+nanobank-no-card = Włóż kartę ID do PDA.
+nanobank-link-hint = Ta karta ID nie otwiera żadnego konta. Wpisz numer konta i PIN, żeby przypiąć do niej swoje konto. Stara karta przestanie działać.
+nanobank-account-number-placeholder = Numer konta
+nanobank-pin-placeholder = PIN
+nanobank-amount-placeholder = Kwota
+nanobank-link-button = Przypnij
+nanobank-lookup-button = Sprawdź
+nanobank-transfer-button = Wyślij
+nanobank-withdraw-button = Wypłać
+
+nanobank-account = [bold]{ $owner }[/bold], konto { $number }
+nanobank-balance = Saldo: [color=yellow]{ $balance } spesos[/color]
+nanobank-salary = Pensja: { $salary } spesos, następna wypłata o { $time }
+nanobank-salary-not-started = Pensja: { $salary } spesos, wypłaty ruszą z początkiem rundy
+nanobank-locked = [color=red]Zablokowane po błędnych PIN-ach do { $time }.[/color]
+nanobank-recipient = Odbiorca: { $name }
+nanobank-recipient-not-found = Nie ma konta o tym numerze.
+
+nanobank-transfer-header = Przelew
+nanobank-withdraw-header = Wypłata gotówki
+nanobank-deposit-hint = Użyj spesos na PDA, żeby je wpłacić.
+nanobank-history-header = Historia
+nanobank-history-empty = Brak transakcji.
+nanobank-history-amount = { $positive ->
+    [true] [color=green]+{ $amount }[/color]
+    *[false] [color=red]{ $amount }[/color]
+}
+
+nanobank-history-opened = Otwarcie konta
+nanobank-history-salary = { $percent ->
+    [100] Pensja ({ $counterparty })
+    *[other] Pensja ({ $counterparty }, { $percent }%)
+}
+nanobank-history-salary-missed = Brak pensji: za mało środków ({ $counterparty })
+nanobank-history-transfer-in = Przelew przychodzący: { $counterparty }
+nanobank-history-transfer-out = Przelew wychodzący: { $counterparty }
+nanobank-history-cash-deposit = Wpłata gotówki
+nanobank-history-cash-withdrawal = Wypłata gotówki
+nanobank-history-card-linked = Przypięcie do nowej karty ID
+nanobank-history-pin-lockout = [color=red]Blokada po błędnych PIN-ach[/color]
+nanobank-history-admin = Korekta Centralnego Dowództwa
+nanobank-history-unknown = Nieznana transakcja
+
+nanobank-popup-no-account = Ta karta ID nie otwiera żadnego konta bankowego.
+nanobank-popup-deposited = Wpłacono { $amount } spesos.
+nanobank-popup-deposit-refused = PDA tego nie przyjmuje.
+nanobank-popup-transferred = Wysłano { $amount } spesos.
+nanobank-popup-withdrawn = Wypłacono { $amount } spesos.
+nanobank-popup-linked = Konto jest teraz przypięte do tej karty ID.
+nanobank-popup-invalid-amount = Podaj kwotę większą od zera.
+nanobank-popup-insufficient-funds = Za mało pieniędzy na koncie.
+nanobank-popup-no-recipient = Nie ma konta o tym numerze.
+nanobank-popup-same-account = Nie możesz przelać pieniędzy na to samo konto.
+nanobank-popup-too-fast = Odczekaj chwilę przed kolejnym przelewem.
+nanobank-popup-locked = Konto jest zablokowane po błędnych PIN-ach.
+nanobank-popup-locked-now = Błędny PIN. Konto zostało na chwilę zablokowane.
+nanobank-popup-wrong-pin = Błędny PIN.
+nanobank-popup-card-in-use = Ta karta ID otwiera już konto.

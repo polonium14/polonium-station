@@ -1,0 +1,42 @@
+<Document>
+# Ekonomia
+Każdy członek załogi z kartą ID dostaje na początku rundy osobiste konto bankowe. Konto istnieje tylko przez rundę: pieniądze nie przechodzą do następnej.
+
+<Box>
+  <GuideEntityEmbed Entity="NanoBankCartridge"/>
+  <GuideEntityEmbed Entity="SpaceCash"/>
+</Box>
+
+## Numer konta i PIN
+Po wejściu do rundy dostajesz wiadomość z 6-cyfrowym numerem konta i 4-cyfrowym PIN-em. Oba znajdziesz też w oknie postaci. Konto otwiera twoja karta ID: numer widać, gdy ktoś obejrzy kartę z bliska, więc łatwo ci zapłacić.
+
+Bez PIN-u nikt nie wyśle pieniędzy z twojego konta ani nie wypłaci gotówki. Kto ma twoje PDA z kartą, zobaczy jednak saldo i historię. Po 3 błędnych PIN-ach z rzędu konto blokuje się na 2 minuty, a w historii zostaje ślad.
+
+## Pensja
+Co 15 minut dostajesz pensję z konta swojego działu. Kapitan, Przedstawiciel Nanotrasen i Szkoleniowiec Kadr Nanotrasen nie należą do żadnego działu stacji, więc płaci im bezpośrednio Centralne Dowództwo. Wysokość zależy od pracy:
+
+- Kapitan: 500 spesos,
+- szefowie działów, Kierownik Personelu i Przedstawiciel Nanotrasen: 400 spesos,
+- specjaliści (np. Chemik, Technik Atmosferyki, Robotyk, Detektyw, Nadzorca Ochrony, Prawnik): 250 spesos,
+- załoga (np. Inżynier Stacji, Doktor Medyczny, Naukowiec, Oficer Ochrony, Logistyk, Kucharz, Woźny): 200 spesos,
+- pomocnicy i stażyści (np. Pasażer, Kadet Ochrony, Klaun, Mim): 100 spesos.
+
+Pensję liczy się z pracy w rekordach stacji, więc awans u Kierownika Personelu od razu ją zmienia. Na start dostajesz jedną pensję.
+
+Pensję dostaje tylko ktoś, kto żyje, nie leży w kriosnie i jest w rundzie co najmniej 5 minut przed wypłatą. Stan krytyczny nie odbiera pensji.
+
+## Skąd dział ma pieniądze
+Na początku każdego 15-minutowego cyklu Centralne Dowództwo wpłaca na konto działu dotację o 10% większą niż suma pensji jego ludzi. Jeśli szef wyda te pieniądze, na przykład na zamówienia w logistyce, przy wypłacie zabraknie środków. Wtedy każdy w dziale dostaje taki sam procent pensji, a radio działu ogłasza brak środków.
+
+## NanoBank
+Program NanoBank jest w każdym PDA. Pokazuje saldo, następną wypłatę i historię konta karty, która jest w PDA. W NanoBanku możesz:
+
+- wysłać przelew: wpisz numer konta odbiorcy, sprawdź jego imię, podaj kwotę i PIN,
+- wypłacić gotówkę: podaj kwotę i PIN, a spesos trafią do twojej ręki,
+- wpłacić gotówkę: użyj spesos na PDA z kartą w środku, PIN nie jest potrzebny.
+
+## Zgubiona karta
+Jeśli zgubisz kartę albo dostaniesz nową, włóż nową kartę do PDA i otwórz NanoBank. Wpisz numer konta i PIN, żeby przypiąć konto do nowej karty. Stara karta przestanie wtedy działać.
+
+Uważaj, komu zdradzasz PIN. Kto zna numer twojego konta i PIN, może przypiąć je do własnej karty i wyczyścić je do zera.
+</Document>

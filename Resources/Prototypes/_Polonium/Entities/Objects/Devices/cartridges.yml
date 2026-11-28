@@ -14,3 +14,23 @@
       sprite: _Polonium/Interface/Misc/program_icons.rsi
       state: logiapp
   - type: LogiAppCartridge
+
+- type: entity
+  parent: BasePDACartridge
+  id: NanoBankCartridge
+  name: NanoBank cartridge
+  description: A program for your personal bank account. Shows the balance and history, sends transfers and pays cash in and out.
+  components:
+  - type: Sprite
+    state: cart-y
+  - type: UIFragment
+    ui: !type:NanoBankUi
+  - type: Cartridge
+    programName: nanobank-program-name
+    icon:
+      sprite: Objects/Economy/cash.rsi
+      state: cash_100
+  - type: NanoBankCartridge
+  - type: GuideHelp
+    guides:
+    - Economy

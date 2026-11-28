@@ -1,0 +1,540 @@
+using System.Diagnostics.CodeAnalysis;
+using Content.Server.Chat.Managers;
+using Content.Server.Stack;
+using Content.Shared._Polonium.Economy;
+using Content.Shared.Administration.Logs;
+using Content.Shared.Cargo.Components;
+using Content.Shared.Cargo.Prototypes;
+using Content.Shared.CCVar;
+using Content.Shared.Database;
+using Content.Shared.GameTicking;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Access.Systems;
+using Content.Shared.Mind;
+using Content.Shared.Roles;
+using Content.Shared.Roles.Components;
+using Content.Shared.Stacks;
+using Content.Shared.StationRecords;
+using Content.Shared.StationRecords.Components;
+using Content.Shared.StationRecords.Systems;
+using Robust.Shared.Configuration;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
+using Robust.Shared.Timing;
+
+namespace Content.Server._Polonium.Economy;
+
+/// <summary>
+/// Personal bank accounts: opens one for every crew member with an ID card, links cards, checks PINs
+/// and moves money between accounts, cash and the outside. Every change goes through this system,
+/// lands in the account's history and in the admin logs.
+/// </summary>
+public sealed partial class PersonalBankSystem : EntitySystem
+{
+    [Dependency] private BankCardSystem _bankCard = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedIdCardSystem _idCard = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private SharedRoleSystem _roles = default!;
+    [Dependency] private StackSystem _stack = default!;
+    [Dependency] private StationRecordsSystem _records = default!;
+
+    private const int MinAccountNumber = 100_000;
+    private const int MaxAccountNumber = 1_000_000;
+    private const int PinLength = 4;
+
+    private readonly Dictionary<ProtoId<JobPrototype>, (int Amount, ProtoId<CargoAccountPrototype>? Account)> _salaries = new();
+
+    private bool _enabled;
+    private float _salaryMultiplier;
+    private TimeSpan _pinLockout;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        // Runs after the station record is created, so the record key is already on the ID card.
+        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete, after: [typeof(StationRecordsSystem)]);
+        SubscribeLocalEvent<PersonalBankBriefingComponent, GetBriefingEvent>(OnGetBriefing);
+        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
+
+        Subs.CVar(_cfg, CCVars.EconomyEnabled, value => _enabled = value, true);
+        Subs.CVar(_cfg, CCVars.EconomySalaryMultiplier, value => _salaryMultiplier = value, true);
+        Subs.CVar(_cfg, CCVars.EconomyPinLockout, value => _pinLockout = TimeSpan.FromMinutes(value), true);
+
+        LoadSalaries();
+    }
+
+    private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
+    {
+        if (args.WasModified<SalaryTierPrototype>())
+            LoadSalaries();
+    }
+
+    private void LoadSalaries()
+    {
+        _salaries.Clear();
+        foreach (var tier in _proto.EnumeratePrototypes<SalaryTierPrototype>())
+        {
+            foreach (var (job, account) in tier.Jobs)
+            {
+                if (!_salaries.TryAdd(job, (tier.Amount, account)))
+                    Log.Error($"Job {job} is in more than one salary tier, {tier.ID} is ignored for it.");
+            }
+
+            foreach (var job in tier.CentralCommandJobs)
+            {
+                if (!_salaries.TryAdd(job, (tier.Amount, null)))
+                    Log.Error($"Job {job} is in more than one salary tier, {tier.ID} is ignored for it.");
+            }
+        }
+    }
+
+    #region Opening accounts
+
+    private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent args)
+    {
+        if (!_enabled
+            || args.JobId is not { } jobId
+            || !_proto.HasIndex<JobPrototype>(jobId)
+            || !TryComp<PersonalBankComponent>(args.Station, out var bank)
+            || !_idCard.TryFindIdCard(args.Mob, out var card))
+            return;
+
+        EntityUid? mind = _mind.TryGetMind(args.Mob, out var mindId, out _) ? mindId : null;
+        var recordKey = CompOrNull<StationRecordKeyStorageComponent>(card)?.Key;
+
+        var account = OpenAccount((args.Station, bank), Name(args.Mob), jobId, card, mind, recordKey);
+
+        if (mind != null && _roles.MindHasRole<JobRoleComponent>(mindId, out var jobRole))
+        {
+            var briefing = EnsureComp<PersonalBankBriefingComponent>(jobRole.Value);
+            briefing.AccountNumber = account.Number;
+            briefing.Station = args.Station;
+        }
+
+        _chat.DispatchServerMessage(args.Player,
+            Loc.GetString("personal-bank-greet", ("number", account.Number), ("pin", account.Pin)));
+    }
+
+    /// <summary>
+    /// Opens a new account with one salary as the starting balance and links it to the card.
+    /// </summary>
+    /// <param name="station">Station whose bank keeps the account.</param>
+    /// <param name="ownerName">Character name shown to people sending transfers.</param>
+    /// <param name="job">Job the salary is taken from until the station record says otherwise.</param>
+    /// <param name="card">ID card that opens the account.</param>
+    /// <param name="mind">Owner's mind, needed to get paid.</param>
+    /// <param name="recordKey">Owner's general station record.</param>
+    public PersonalBankAccount OpenAccount(
+        Entity<PersonalBankComponent> station,
+        string ownerName,
+        ProtoId<JobPrototype>? job,
+        EntityUid? card,
+        EntityUid? mind,
+        StationRecordKey? recordKey)
+    {
+        var account = new PersonalBankAccount
+        {
+            Number = GenerateAccountNumber(),
+            OwnerName = ownerName,
+            Mind = mind,
+            RecordKey = recordKey,
+            SpawnJob = job,
+            Pin = GeneratePin(),
+            OpenedAt = _timing.CurTime,
+        };
+
+        station.Comp.Accounts[account.Number] = account;
+        account.Balance = GetSalary(account).Amount;
+        AddHistory(station, account, PersonalBankTransactionKind.Opened, account.Balance);
+
+        if (card is { } cardUid)
+            LinkCard(account, cardUid);
+
+        _adminLog.Add(LogType.Economy, LogImpact.Low,
+            $"Opened personal account {account.Number} for {ownerName} ({job}) on {ToPrettyString(station):station} with {account.Balance} spesos");
+
+        return account;
+    }
+
+    private int GenerateAccountNumber()
+    {
+        while (true)
+        {
+            var number = _random.Next(MinAccountNumber, MaxAccountNumber);
+            if (!TryGetAccount(number, out _, out _))
+                return number;
+        }
+    }
+
+    private string GeneratePin()
+    {
+        return _random.Next(0, (int) Math.Pow(10, PinLength)).ToString($"D{PinLength}");
+    }
+
+    private void LinkCard(PersonalBankAccount account, EntityUid card)
+    {
+        if (account.Card is { } oldCard && oldCard != card
+            && TryComp<BankCardComponent>(oldCard, out var oldBankCard)
+            && oldBankCard.AccountNumber == account.Number)
+            _bankCard.ClearAccount(oldCard);
+
+        account.Card = card;
+        _bankCard.SetAccount(card, account.Number);
+    }
+
+    #endregion
+
+    #region Lookup
+
+    /// <summary>
+    /// Finds an account by number on any station.
+    /// </summary>
+    public bool TryGetAccount(int number,
+        [NotNullWhen(true)] out Entity<PersonalBankComponent>? station,
+        [NotNullWhen(true)] out PersonalBankAccount? account)
+    {
+        var query = EntityQueryEnumerator<PersonalBankComponent>();
+        while (query.MoveNext(out var uid, out var bank))
+        {
+            if (!bank.Accounts.TryGetValue(number, out account))
+                continue;
+
+            station = (uid, bank);
+            return true;
+        }
+
+        station = null;
+        account = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Finds the account the card opens. A card that was replaced by another one opens nothing.
+    /// </summary>
+    public bool TryGetCardAccount(EntityUid card,
+        [NotNullWhen(true)] out Entity<PersonalBankComponent>? station,
+        [NotNullWhen(true)] out PersonalBankAccount? account)
+    {
+        station = null;
+        account = null;
+
+        return TryComp<BankCardComponent>(card, out var bankCard)
+               && TryGetAccount(bankCard.AccountNumber, out station, out account)
+               && account.Card == card;
+    }
+
+    /// <summary>
+    /// Every account on every station.
+    /// </summary>
+    public IEnumerable<(Entity<PersonalBankComponent> Station, PersonalBankAccount Account)> GetAllAccounts()
+    {
+        var query = EntityQueryEnumerator<PersonalBankComponent>();
+        while (query.MoveNext(out var uid, out var bank))
+        {
+            foreach (var account in bank.Accounts.Values)
+            {
+                yield return ((uid, bank), account);
+            }
+        }
+    }
+
+    /// <summary>
+    /// The owner's current job: from the station record if it still exists, otherwise the job they spawned with.
+    /// </summary>
+    public ProtoId<JobPrototype>? GetJob(PersonalBankAccount account)
+    {
+        if (account.RecordKey is { } key
+            && _records.TryGetRecord<GeneralStationRecord>(key, out var record)
+            && _proto.HasIndex<JobPrototype>(record.JobPrototype))
+            return record.JobPrototype;
+
+        return account.SpawnJob;
+    }
+
+    /// <summary>
+    /// Salary per payday for the owner's current job, with <c>economy.salary_multiplier</c> applied,
+    /// and the department account that pays it, or null when Central Command pays it directly.
+    /// Jobs in no salary tier earn nothing.
+    /// </summary>
+    public (int Amount, ProtoId<CargoAccountPrototype>? Account) GetSalary(PersonalBankAccount account)
+    {
+        if (GetJob(account) is not { } job || !_salaries.TryGetValue(job, out var salary))
+            return (0, null);
+
+        return ((int) Math.Round(salary.Amount * _salaryMultiplier), salary.Account);
+    }
+
+    /// <summary>
+    /// Whether the given job has a salary tier.
+    /// </summary>
+    public bool HasSalary(ProtoId<JobPrototype> job)
+    {
+        return _salaries.ContainsKey(job);
+    }
+
+    /// <summary>
+    /// Whether PIN operations on the account are refused right now.
+    /// </summary>
+    public bool IsLocked(PersonalBankAccount account)
+    {
+        return _timing.CurTime < account.LockedUntil;
+    }
+
+    #endregion
+
+    #region Operations
+
+    /// <summary>
+    /// Checks the PIN. Too many wrong PINs in a row lock the account and leave an entry in its history.
+    /// </summary>
+    public PersonalBankResult TryUsePin(Entity<PersonalBankComponent> station, PersonalBankAccount account, string pin, EntityUid user)
+    {
+        if (IsLocked(account))
+            return PersonalBankResult.Locked;
+
+        if (pin == account.Pin)
+        {
+            account.FailedPinAttempts = 0;
+            return PersonalBankResult.Success;
+        }
+
+        account.FailedPinAttempts++;
+        _adminLog.Add(LogType.Economy, LogImpact.Low,
+            $"{ToPrettyString(user):user} entered a wrong PIN for account {account.Number} ({account.OwnerName}), attempt {account.FailedPinAttempts}");
+
+        if (account.FailedPinAttempts < station.Comp.MaxPinAttempts)
+            return PersonalBankResult.WrongPin;
+
+        account.FailedPinAttempts = 0;
+        account.LockedUntil = _timing.CurTime + _pinLockout;
+        AddHistory(station, account, PersonalBankTransactionKind.PinLockout, 0);
+        _adminLog.Add(LogType.Economy, LogImpact.Medium,
+            $"Account {account.Number} ({account.OwnerName}) locked after wrong PINs entered by {ToPrettyString(user):user}");
+        return PersonalBankResult.LockedNow;
+    }
+
+    /// <summary>
+    /// Moves money to another account after checking the PIN.
+    /// </summary>
+    public PersonalBankResult TryTransfer(Entity<PersonalBankComponent> station,
+        PersonalBankAccount from,
+        int toNumber,
+        int amount,
+        string pin,
+        EntityUid user)
+    {
+        if (amount <= 0)
+            return PersonalBankResult.InvalidAmount;
+
+        if (!TryGetAccount(toNumber, out var toStation, out var to))
+            return PersonalBankResult.NoRecipient;
+
+        if (to == from)
+            return PersonalBankResult.SameAccount;
+
+        if (_timing.CurTime < from.NextTransfer)
+            return PersonalBankResult.TooFast;
+
+        var pinResult = TryUsePin(station, from, pin, user);
+        if (pinResult != PersonalBankResult.Success)
+            return pinResult;
+
+        if (amount > from.Balance)
+            return PersonalBankResult.InsufficientFunds;
+
+        from.NextTransfer = _timing.CurTime + station.Comp.TransferCooldown;
+        from.Balance -= amount;
+        to.Balance += amount;
+        AddHistory(station, from, PersonalBankTransactionKind.TransferOut, -amount, to.OwnerName);
+        AddHistory(toStation.Value, to, PersonalBankTransactionKind.TransferIn, amount, from.OwnerName);
+
+        _adminLog.Add(LogType.Economy, LogImpact.Low,
+            $"{ToPrettyString(user):user} transferred {amount} spesos from account {from.Number} ({from.OwnerName}) to account {to.Number} ({to.OwnerName})");
+        return PersonalBankResult.Success;
+    }
+
+    /// <summary>
+    /// Takes cash out of the account after checking the PIN and puts it in the user's hands.
+    /// </summary>
+    public PersonalBankResult TryWithdraw(Entity<PersonalBankComponent> station,
+        PersonalBankAccount account,
+        int amount,
+        string pin,
+        EntityUid user)
+    {
+        if (amount <= 0)
+            return PersonalBankResult.InvalidAmount;
+
+        var pinResult = TryUsePin(station, account, pin, user);
+        if (pinResult != PersonalBankResult.Success)
+            return pinResult;
+
+        if (amount > account.Balance)
+            return PersonalBankResult.InsufficientFunds;
+
+        account.Balance -= amount;
+        AddHistory(station, account, PersonalBankTransactionKind.CashWithdrawal, -amount);
+
+        var cash = _stack.SpawnAtPosition(amount, station.Comp.Currency, Transform(user).Coordinates);
+        _hands.PickupOrDrop(user, cash);
+
+        _adminLog.Add(LogType.Economy, LogImpact.Low,
+            $"{ToPrettyString(user):user} withdrew {amount} spesos from account {account.Number} ({account.OwnerName}) as {ToPrettyString(cash):entity}");
+        return PersonalBankResult.Success;
+    }
+
+    /// <summary>
+    /// Pays a stack of cash into the account and deletes it. Needs no PIN.
+    /// </summary>
+    /// <returns>The amount deposited, or 0 if the item isn't accepted cash.</returns>
+    public int TryDeposit(Entity<PersonalBankComponent> station, PersonalBankAccount account, EntityUid cash, EntityUid user)
+    {
+        if (!HasComp<CashComponent>(cash)
+            || !TryComp<StackComponent>(cash, out var stack)
+            || stack.StackTypeId != station.Comp.Currency)
+            return 0;
+
+        var amount = _stack.GetCount((cash, stack));
+        if (amount <= 0)
+            return 0;
+
+        account.Balance += amount;
+        AddHistory(station, account, PersonalBankTransactionKind.CashDeposit, amount);
+
+        _adminLog.Add(LogType.Economy, LogImpact.Low,
+            $"{ToPrettyString(user):user} deposited {amount} spesos from {ToPrettyString(cash):entity} into account {account.Number} ({account.OwnerName})");
+        Del(cash);
+        return amount;
+    }
+
+    /// <summary>
+    /// Links the account to a card that opens no account yet, so the old card stops working. Needs the PIN.
+    /// </summary>
+    public PersonalBankResult TryLinkCard(int number, string pin, EntityUid card, EntityUid user)
+    {
+        if (TryGetCardAccount(card, out _, out _))
+            return PersonalBankResult.CardInUse;
+
+        if (!TryGetAccount(number, out var station, out var account))
+            return PersonalBankResult.NoRecipient;
+
+        var pinResult = TryUsePin(station.Value, account, pin, user);
+        if (pinResult != PersonalBankResult.Success)
+            return pinResult;
+
+        LinkCard(account, card);
+        AddHistory(station.Value, account, PersonalBankTransactionKind.CardLinked, 0);
+
+        _adminLog.Add(LogType.Economy, LogImpact.Medium,
+            $"{ToPrettyString(user):user} linked account {account.Number} ({account.OwnerName}) to {ToPrettyString(card):entity}");
+        return PersonalBankResult.Success;
+    }
+
+    /// <summary>
+    /// Adds or removes money without anyone on the other side: salaries, admin corrections.
+    /// </summary>
+    public void AdjustBalance(Entity<PersonalBankComponent> station,
+        PersonalBankAccount account,
+        int amount,
+        PersonalBankTransactionKind kind,
+        string? counterparty = null,
+        int percent = 100)
+    {
+        account.Balance += amount;
+        AddHistory(station, account, kind, amount, counterparty, percent);
+    }
+
+    /// <summary>
+    /// Admin tool: lifts a PIN lockout.
+    /// </summary>
+    public void Unlock(PersonalBankAccount account)
+    {
+        account.LockedUntil = TimeSpan.Zero;
+        account.FailedPinAttempts = 0;
+    }
+
+    /// <summary>
+    /// Admin tool: gives the account a new random PIN.
+    /// </summary>
+    /// <returns>The new PIN.</returns>
+    public string ResetPin(PersonalBankAccount account)
+    {
+        account.Pin = GeneratePin();
+        Unlock(account);
+        return account.Pin;
+    }
+
+    /// <summary>
+    /// Adds a history entry and tells open programs that the account changed.
+    /// </summary>
+    public void AddHistory(Entity<PersonalBankComponent> station,
+        PersonalBankAccount account,
+        PersonalBankTransactionKind kind,
+        int amount,
+        string? counterparty = null,
+        int percent = 100)
+    {
+        account.History.Add(new PersonalBankTransaction(_gameTicker.RoundDuration(), kind, amount, counterparty, percent));
+        if (account.History.Count > station.Comp.HistoryLength)
+            account.History.RemoveRange(0, account.History.Count - station.Comp.HistoryLength);
+
+        var ev = new PersonalBankAccountChangedEvent(account.Number);
+        RaiseLocalEvent(ref ev);
+    }
+
+    #endregion
+
+    private void OnGetBriefing(Entity<PersonalBankBriefingComponent> ent, ref GetBriefingEvent args)
+    {
+        if (!TryComp<PersonalBankComponent>(ent.Comp.Station, out var bank)
+            || !bank.Accounts.TryGetValue(ent.Comp.AccountNumber, out var account))
+            return;
+
+        args.Append(Loc.GetString("personal-bank-briefing", ("number", account.Number), ("pin", account.Pin)));
+    }
+}
+
+public enum PersonalBankResult : byte
+{
+    Success,
+    InvalidAmount,
+    InsufficientFunds,
+
+    /// <summary>
+    /// No account has the given number.
+    /// </summary>
+    NoRecipient,
+    SameAccount,
+    TooFast,
+
+    /// <summary>
+    /// The account was already locked before this attempt.
+    /// </summary>
+    Locked,
+
+    /// <summary>
+    /// This wrong PIN locked the account.
+    /// </summary>
+    LockedNow,
+    WrongPin,
+
+    /// <summary>
+    /// The card already opens an account.
+    /// </summary>
+    CardInUse,
+}
+
+/// <summary>
+/// Raised broadcast whenever a personal account's balance or history changes.
+/// </summary>
+[ByRefEvent]
+public readonly record struct PersonalBankAccountChangedEvent(int AccountNumber);
