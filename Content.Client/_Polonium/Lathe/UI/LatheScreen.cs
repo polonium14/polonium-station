@@ -142,8 +142,8 @@ public sealed class LatheScreen : Control
 
     protected override Vector2 ArrangeOverride(Vector2 finalSize)
     {
-        var scale = PixelCanvas.GetScale(UIScale);
-        var face = _font.Face(scale);
+        var scale = PixelLayout.GetScale(UIScale);
+        var face = _font.Text(scale);
         var searchLeft = Padding * 2 + face.Font.Measure(_prompt) * face.Dot / (float) scale;
         _search.Arrange(PixelLayout.Box(UIScale, searchLeft, HeaderHeight, PaneWidth - Padding - searchLeft, PromptHeight));
         _catalog.Arrange(PixelLayout.Box(UIScale, 0, ListTop, PaneWidth - 1, SoftTop - ListTop));
@@ -390,7 +390,7 @@ public sealed class LatheScreenOverlay : Control
     {
         base.Draw(handle);
 
-        var scale = PixelCanvas.GetScale(UIScale);
+        var scale = PixelLayout.GetScale(UIScale);
         var dot = LatheScreenCanvas.GetDot(scale);
         if (_model.Emagged)
         {

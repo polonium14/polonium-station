@@ -1,4 +1,5 @@
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Sprites;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 
@@ -16,13 +17,13 @@ public sealed class BarLeavingLayer : Control
 
     private static readonly Angle UpsideDown = Angle.FromDegrees(180);
 
-    private readonly BarSpriteProbe _probe;
-    private readonly BarEntityPainter _painter;
+    private readonly PixelSpriteMeasurer _sprites;
+    private readonly PixelEntityPainter _painter;
     private readonly List<Leaving> _leaving = new();
 
-    public BarLeavingLayer(BarSpriteProbe probe, BarEntityPainter painter)
+    public BarLeavingLayer(PixelSpriteMeasurer sprites, PixelEntityPainter painter)
     {
-        _probe = probe;
+        _sprites = sprites;
         _painter = painter;
 
         MouseFilter = MouseFilterMode.Ignore;
@@ -67,17 +68,17 @@ public sealed class BarLeavingLayer : Control
         var canvas = new PixelCanvas(handle, UIScale);
         foreach (var leaving in _leaving)
         {
-            var frame = BarDispenserArt.Frame(leaving.Age);
-            var info = _probe.Get(leaving.Container);
+            var frame = PixelMath.Frame(leaving.Age);
+            var info = _sprites.Get(leaving.Container);
             if (!info.Measured)
                 continue;
 
             var foot = leaving.Foot - frame * Rise;
             var alpha = MathF.Max(FaintestAlpha, 1f - frame * Fade);
             if (leaving.UpsideDown)
-                _painter.Draw(handle, canvas, leaving.Container, BarDispenserArt.Round(leaving.Axis + info.Center), foot + info.Top, 1, UpsideDown, alpha);
+                _painter.Draw(canvas, leaving.Container, PixelMath.Round(leaving.Axis + info.Center), foot + info.Top, 1, UpsideDown, alpha);
             else
-                _painter.Draw(handle, canvas, leaving.Container, BarDispenserArt.Round(leaving.Axis - info.Center), foot - info.Bottom - 1, 1, Angle.Zero, alpha);
+                _painter.Draw(canvas, leaving.Container, PixelMath.Round(leaving.Axis - info.Center), foot - info.Bottom - 1, 1, Angle.Zero, alpha);
         }
     }
 

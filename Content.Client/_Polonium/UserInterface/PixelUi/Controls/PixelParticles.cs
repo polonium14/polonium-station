@@ -3,7 +3,7 @@ using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Shared.Timing;
 
-namespace Content.Client._Polonium.UserInterface.PixelUi;
+namespace Content.Client._Polonium.UserInterface.PixelUi.Controls;
 
 /// <summary>
 /// A layer of square particles in art pixels, for smoke, sparks and flames. Fading particles lose opacity in three steps.

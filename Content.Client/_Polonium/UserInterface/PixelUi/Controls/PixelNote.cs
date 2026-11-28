@@ -4,64 +4,7 @@ using Robust.Client.UserInterface;
 using Robust.Shared.Input;
 using Robust.Shared.Timing;
 
-namespace Content.Client._Polonium.UserInterface.PixelUi;
-
-/// <param name="Key">The thing the row stands for. A row with an invalid key cannot be pointed at or clicked.</param>
-/// <param name="Swatch">Colour of a small sample drawn before the text.</param>
-public readonly record struct PixelNoteRow(EntityUid Key, string Text, Color? Swatch = null);
-
-/// <summary>
-/// One list on a <see cref="PixelNote"/>: a heading with a tally on the right, a rule under it and the rows.
-/// </summary>
-public sealed class PixelNoteSection
-{
-    internal readonly List<PixelNote.Line> Lines = new();
-    internal int Scroll;
-    internal string HeadingShown = string.Empty;
-    internal string? FittedHeading;
-    internal string? FittedTally;
-
-    /// <summary>
-    /// Top of the heading line on the paper, in art pixels.
-    /// </summary>
-    public int Top;
-
-    public int MaxRows = 10;
-    public string Heading = string.Empty;
-
-    /// <summary>
-    /// Text at the right end of the heading line, such as "3/6".
-    /// </summary>
-    public string Tally = string.Empty;
-
-    /// <summary>
-    /// Written in place of the rows when there are none.
-    /// </summary>
-    public string Empty = string.Empty;
-
-    /// <summary>
-    /// How far below the first row the <see cref="Empty"/> text stands, in art pixels.
-    /// </summary>
-    public int EmptyDrop;
-
-    /// <summary>
-    /// Writes the heading in the faded ink, for a section that has nothing to list.
-    /// </summary>
-    public bool Dimmed;
-
-    /// <summary>
-    /// Written in the last row when more rows follow below. Leaving it empty cuts a long list off without scrolling.
-    /// </summary>
-    public string More = string.Empty;
-
-    /// <summary>
-    /// Written in the last row when a long list has been scrolled to its end.
-    /// </summary>
-    public string End = string.Empty;
-
-    internal bool Scrolls => More.Length > 0 && Lines.Count > MaxRows;
-    internal int Shown => Scrolls ? MaxRows - 1 : Math.Min(Lines.Count, MaxRows);
-}
+namespace Content.Client._Polonium.UserInterface.PixelUi.Controls;
 
 /// <summary>
 /// A paper note that lists what a device holds. Rows that stand for a thing can be clicked, and a row whose thing
@@ -78,7 +21,6 @@ public sealed class PixelNote : Control
     private const int SwatchWidth = 7;
     private const int TallyGap = 3;
     private const float RewriteStep = 0.05f;
-    private const string Ellipsis = "…";
 
     private static readonly Color Ink = Color.FromHex("#2f3f6b");
     private static readonly Color FadedInk = Color.FromHex("#8c93a8");
@@ -166,7 +108,7 @@ public sealed class PixelNote : Control
     // The text is cut to the paper in screen pixels, so a new interface scale means cutting it again.
     private void Refit()
     {
-        var scale = PixelCanvas.GetScale(UIScale);
+        var scale = PixelLayout.GetScale(UIScale);
         if (scale == _fitScale)
             return;
 
@@ -186,7 +128,7 @@ public sealed class PixelNote : Control
         section.FittedHeading = section.Heading;
         section.FittedTally = section.Tally;
         var room = (_paperWidth - Margins - TallyGap) * _fitScale - _font.Measure(section.Tally, _fitScale);
-        section.HeadingShown = Fit(section.Heading, room);
+        section.HeadingShown = _font.Ellipsize(section.Heading, room, _fitScale);
     }
 
     private void Write(Line line)
@@ -198,17 +140,8 @@ public sealed class PixelNote : Control
         else
             line.Former = string.Empty;
 
-        line.Shown = Fit(text, (_paperWidth - Margins - (line.Swatch == null ? 0 : SwatchWidth)) * _fitScale);
-        line.Width = _font.Measure(line.Shown, _fitScale) - _font.Trail(_fitScale);
-    }
-
-    private string Fit(string text, int maxWidth)
-    {
-        if (_font.Measure(text, _fitScale) <= maxWidth)
-            return text;
-
-        var kept = _font.Fit(text, maxWidth - _font.Measure(Ellipsis, _fitScale), _fitScale);
-        return string.Concat(text.AsSpan(0, kept).TrimEnd(), Ellipsis);
+        line.Shown = _font.Ellipsize(text, (_paperWidth - Margins - (line.Swatch == null ? 0 : SwatchWidth)) * _fitScale, _fitScale);
+        line.Width = _font.Width(line.Shown, _fitScale);
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
@@ -250,7 +183,7 @@ public sealed class PixelNote : Control
         canvas.Texture(_paper, 0, 0);
         foreach (var section in _sections)
         {
-            var tallyLeft = right * unit - _font.Measure(section.Tally, unit) + _font.Trail(unit);
+            var tallyLeft = right * unit - _font.Width(section.Tally, unit);
             Text(handle, unit, left * unit, section.Top, section.HeadingShown, section.Dimmed ? FadedInk : ink);
             Text(handle, unit, tallyLeft, section.Top, section.Tally, ink);
             canvas.Rect(left - 1, section.Top + RuleDrop, right - left + 2, 1, ink);
@@ -348,7 +281,7 @@ public sealed class PixelNote : Control
         var row = -1;
         if (_mouseY is { } pixelY)
         {
-            var y = (int) (pixelY / PixelCanvas.GetScale(UIScale));
+            var y = (int) (pixelY / PixelLayout.GetScale(UIScale));
             foreach (var section in _sections)
             {
                 var offset = y - section.Top - RuleDrop - 1;
@@ -362,7 +295,7 @@ public sealed class PixelNote : Control
             }
         }
 
-        DefaultCursorShape = found != null && Interactive ? CursorShape.Hand : CursorShape.Arrow;
+        this.SetClickable(found != null && Interactive);
         var key = found?.Lines[row].Key;
         _mouseSection = found;
         _mouseRow = row;

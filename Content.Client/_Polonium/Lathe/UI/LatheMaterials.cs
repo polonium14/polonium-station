@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Controls;
 using Content.Client.Materials.UI;
 using Content.Shared.Materials;
 using Robust.Client.GameObjects;

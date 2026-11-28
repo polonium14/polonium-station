@@ -1,23 +1,24 @@
 using Robust.Client.Graphics;
-using Robust.Client.UserInterface;
-using Robust.Client.UserInterface.Controls;
 
-namespace Content.Client._Polonium.UserInterface.PixelUi;
+namespace Content.Client._Polonium.UserInterface.PixelUi.Controls;
 
 /// <summary>
-/// A physical key drawn from a two-frame skin (raised, pressed). It sinks by one art pixel while held.
+/// A physical key of any size drawn from a two-frame skin (raised, pressed), see <see cref="PixelKit.KeyLight"/>.
+/// It sinks by one art pixel while held. The face carries a text, or a <see cref="PixelKeyIcon"/> added as a child.
 /// </summary>
-public sealed class PixelKey : BaseButton
+public sealed class PixelKey : PixelButton
 {
+    internal const float DisabledAlpha = 0.4f;
+
     private const int FrameWidth = 7;
     private const int FrameHeight = 8;
     private const int MarginLeft = 2;
     private const int MarginTop = 3;
     private const int MarginRight = 2;
     private const int MarginBottom = 4;
+    private const int FaceInset = 2;
     private const int LineGap = 4;
     private const int LampSize = 2;
-    private const float DisabledAlpha = 0.4f;
 
     private static readonly Color DisabledSkin = Color.FromHex("#c4c4c4");
     private static readonly UIBox2 RaisedFrame = UIBox2.FromDimensions(0f, 0f, FrameWidth, FrameHeight);
@@ -38,8 +39,14 @@ public sealed class PixelKey : BaseButton
     /// </summary>
     public bool? Lamp;
 
+    /// <summary>
+    /// Keeps the key down while the mode it switches is on.
+    /// </summary>
     public bool Latched;
 
+    /// <summary>
+    /// Written on the face. A text too long for one line is split in two at the space nearest to its middle.
+    /// </summary>
     public string Text
     {
         get => _text;
@@ -50,9 +57,30 @@ public sealed class PixelKey : BaseButton
         }
     }
 
-    public PixelKey()
+    /// <summary>
+    /// Whether the key is drawn pushed in.
+    /// </summary>
+    internal bool Sunk => Latched || Held;
+
+    /// <summary>
+    /// Whether the key is drawn switched off: disabled and not held down by a mode that is on.
+    /// </summary>
+    internal bool Off => Disabled && !Latched;
+
+    /// <summary>
+    /// The row on which the face of a key starts, which is one lower while the key is pushed in.
+    /// </summary>
+    internal static int FaceTop(bool sunk)
     {
-        DefaultCursorShape = CursorShape.Hand;
+        return sunk ? 2 : 1;
+    }
+
+    /// <summary>
+    /// Height of the face of a key that is <paramref name="height"/> art pixels tall.
+    /// </summary>
+    internal static int FaceHeight(int height)
+    {
+        return height - 4;
     }
 
     protected override void Draw(DrawingHandleScreen handle)
@@ -68,30 +96,32 @@ public sealed class PixelKey : BaseButton
         if (width <= MarginLeft + MarginRight || height < FrameHeight)
             return;
 
-        var pressed = Latched || DrawMode == DrawModeEnum.Pressed;
-        var off = Disabled && !Latched;
-        canvas.NineSlice(Skin, pressed ? PressedFrame : RaisedFrame, MarginLeft, MarginTop, MarginRight, MarginBottom, 0, 0, width, height, off ? DisabledSkin : null);
+        canvas.NineSlice(Skin, Sunk ? PressedFrame : RaisedFrame, MarginLeft, MarginTop, MarginRight, MarginBottom, 0, 0, width, height, Off ? DisabledSkin : null);
 
-        var faceTop = pressed ? 2 : 1;
-        var faceHeight = height - 4;
+        var faceTop = FaceTop(Sunk);
         if (Lamp is { } lit)
             canvas.Rect(width - 3 - LampSize, faceTop + 2, LampSize, LampSize, lit ? LampOn : LampOff);
 
-        if (_text.Length == 0 || Font.Font == null)
-            return;
+        if (_text.Length > 0 && Font.Font != null)
+            DrawText(canvas, width, faceTop, FaceHeight(height));
+    }
 
-        var faceWidth = width - 4;
+    private void DrawText(PixelCanvas canvas, int width, int faceTop, int faceHeight)
+    {
+        var faceWidth = width - FaceInset * 2;
         if (_wrappedWidth != faceWidth)
             Wrap(faceWidth);
 
-        var color = off ? TextColor.WithAlpha(TextColor.A * DisabledAlpha) : TextColor;
+        var color = Off ? TextColor.WithAlpha(TextColor.A * DisabledAlpha) : TextColor;
         var block = _lines.Count * Font.CapHeight + (_lines.Count - 1) * LineGap;
-        var y = faceTop + (faceHeight - block + 1) / 2;
+        var capTop = faceTop + (faceHeight - block + 1) / 2;
+
+        // A lamp takes the right end of the face, so the text moves left to stay clear of it.
         var shift = Lamp == null ? 0 : LampSize;
         foreach (var (start, length, lineWidth) in _lines)
         {
-            canvas.Text(Font, (width - lineWidth) / 2 - shift, y - Font.CapTop, _text.AsSpan(start, length), color);
-            y += Font.CapHeight + LineGap;
+            canvas.TextAtCaps(Font, (width - lineWidth) / 2 - shift, capTop, _text.AsSpan(start, length), color);
+            capTop += Font.CapHeight + LineGap;
         }
     }
 
@@ -101,7 +131,7 @@ public sealed class PixelKey : BaseButton
         _lines.Clear();
 
         var text = _text.AsSpan();
-        var full = Font.Measure(text) - 1;
+        var full = Font.Width(text);
         var split = -1;
         if (full > width)
         {
@@ -118,7 +148,7 @@ public sealed class PixelKey : BaseButton
             return;
         }
 
-        _lines.Add((0, split, Font.Measure(text[..split]) - 1));
-        _lines.Add((split + 1, text.Length - split - 1, Font.Measure(text[(split + 1)..]) - 1));
+        _lines.Add((0, split, Font.Width(text[..split])));
+        _lines.Add((split + 1, text.Length - split - 1, Font.Width(text[(split + 1)..])));
     }
 }

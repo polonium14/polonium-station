@@ -10,7 +10,7 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 
-namespace Content.Client._Polonium.UserInterface.PixelUi;
+namespace Content.Client._Polonium.UserInterface.PixelUi.Controls;
 
 /// <summary>
 /// Makes the keys of a device window sound like real switches: one click as a key goes down, another as it comes back up.
@@ -62,6 +62,14 @@ public sealed partial class PixelKeySoundUIController : UIController
     {
         _audio?.Stop(_signal);
         _signal = Play(sound);
+    }
+
+    /// <summary>
+    /// Plays the click of a part that is switched without being a key, such as a knob or a lever.
+    /// </summary>
+    public void PlaySwitch()
+    {
+        PlaySignal(_down);
     }
 
     private EntityUid? Play(SoundSpecifier sound)
