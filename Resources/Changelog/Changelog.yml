@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: Tuchila-Adi-Bogdan
-  changes:
-  - message: You can no longer eat with the radiation hood on.
-    type: Tweak
-  id: 9666
-  time: '2026-04-24T17:31:12.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43699
 - author: Princess-Cheeseballs
   changes:
   - message: You can now boil snails alive in the microwave.
@@ -5244,3 +5237,10 @@
   id: 10160
   time: '2026-11-28T16:47:07.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1335
+- author: GibMeClay
+  changes:
+  - message: "Rola Brigmedica dost\u0119pna na mapach : Atlas, Cluster, Gax, Packed"
+    type: Tweak
+  id: 10161
+  time: '2026-11-28T16:57:22.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1329
