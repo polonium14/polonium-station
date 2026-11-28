@@ -50,6 +50,19 @@ Bez karty z kontem albo bez dość pieniędzy płatnej pozycji nie kupisz, ale d
 
 Uważaj na kartę: kto ją ma, może płacić nią w automatach bez PIN-u. Obcy zakup zobaczysz w historii konta.
 
+## Terminal płatniczy
+Kucharz i barman zaczynają z terminalem płatniczym w plecaku. Kolejne kupuje się w logistyce, w skrzyni z dwoma terminalami.
+
+<Box>
+  <GuideEntityEmbed Entity="PaymentTerminal"/>
+</Box>
+
+Nowy terminal nie jest przypięty do żadnego konta. Otwórz go z kartą ID w PDA albo w ręce i podaj PIN: od tej chwili wpłaty trafiają na twoje konto. Jako właściciel ustawiasz kwotę, najwyżej 1000 spesos.
+
+Klient przykłada do terminala swoją kartę ID albo PDA, sprawdza kwotę i nazwisko odbiorcy, a potem podaje PIN. Po zapłacie kwota się zeruje, a przelew widać w historii obu kont.
+
+Terminal odepniesz od swojego konta PIN-em. Kto nie zna PIN-u właściciela, może zresetować terminal multitoolem, ale zajmuje to kilka sekund.
+
 ## Zgubiona karta
 Jeśli zgubisz kartę albo dostaniesz nową, włóż nową kartę do PDA i otwórz NanoBank. Wpisz numer konta i PIN, żeby przypiąć konto do nowej karty. Stara karta przestanie wtedy działać.
 

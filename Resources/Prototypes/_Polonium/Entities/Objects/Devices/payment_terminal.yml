@@ -1,0 +1,26 @@
+- type: entity
+  parent: BaseItem
+  id: PaymentTerminal
+  name: payment terminal
+  description: A handheld card reader. The owner sets the amount, the customer taps their ID card and enters the PIN.
+  components:
+  # Placeholder art until the terminal gets its own sprite.
+  - type: Sprite
+    sprite: Objects/Devices/signaller.rsi
+    state: advanced
+  - type: Item
+    sprite: Objects/Devices/signaller.rsi
+    heldPrefix: advanced
+    size: Small
+  - type: PaymentTerminal
+  - type: ActivatableUI
+    key: enum.PaymentTerminalUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.PaymentTerminalUiKey.Key:
+        type: PaymentTerminalBoundUserInterface
+  - type: GuideHelp
+    guides:
+    - Economy
+  - type: StaticPrice
+    price: 75

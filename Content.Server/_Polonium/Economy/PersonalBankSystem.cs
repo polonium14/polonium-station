@@ -483,6 +483,26 @@ public sealed partial class PersonalBankSystem : EntitySystem
         RaiseLocalEvent(ref ev);
     }
 
+    /// <summary>
+    /// Text that explains to the player why an operation failed.
+    /// </summary>
+    public static LocId GetErrorLocId(PersonalBankResult result)
+    {
+        return result switch
+        {
+            PersonalBankResult.InvalidAmount => "nanobank-error-invalid-amount",
+            PersonalBankResult.InsufficientFunds => "nanobank-error-insufficient-funds",
+            PersonalBankResult.NoRecipient => "nanobank-error-no-recipient",
+            PersonalBankResult.SameAccount => "nanobank-error-same-account",
+            PersonalBankResult.TooFast => "nanobank-error-too-fast",
+            PersonalBankResult.Locked => "nanobank-error-locked",
+            PersonalBankResult.LockedNow => "nanobank-error-locked-now",
+            PersonalBankResult.WrongPin => "nanobank-error-wrong-pin",
+            PersonalBankResult.CardInUse => "nanobank-error-card-in-use",
+            _ => "nanobank-error-unknown",
+        };
+    }
+
     #endregion
 
     private void OnGetBriefing(Entity<PersonalBankBriefingComponent> ent, ref GetBriefingEvent args)

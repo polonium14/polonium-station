@@ -1,2 +1,4 @@
 ent-CrateSlotMachine = slot machine crate
     .desc = A crate with a slot machine inside. Everything you need to start your own gambling addiction!
+ent-CratePaymentTerminal = payment terminal crate
+    .desc = Two payment terminals for selling food, drinks or services to the crew.

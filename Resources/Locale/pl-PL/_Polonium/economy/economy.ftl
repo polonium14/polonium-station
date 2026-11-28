@@ -12,6 +12,30 @@ paid-vending-paid = Zapłacono { $price } spesos.
 vending-machine-keypad-price = { $price } sp
 vending-machine-keypad-price-tooltip = Cena: { $price } spesos, płatne kartą ID.
 
+payment-terminal-window-title = Terminal płatniczy
+payment-terminal-owner = Wpłaty trafiają na konto [color=yellow]{ $owner }[/color].
+payment-terminal-unlinked-label = Nieprzypięty do żadnego konta.
+payment-terminal-amount = Do zapłaty: [color=yellow]{ $amount } spesos[/color]
+payment-terminal-pin-placeholder = PIN
+payment-terminal-amount-placeholder = Kwota
+payment-terminal-link-button = Przypnij do mojego konta
+payment-terminal-set-amount-button = Ustaw kwotę
+payment-terminal-unlink-button = Odepnij
+payment-terminal-pay-button = Zapłać { $amount } spesos
+payment-terminal-hint-no-card = Włóż kartę ID z kontem bankowym do PDA albo weź ją do ręki.
+payment-terminal-hint-owner = Ustaw kwotę, najwyżej { $max } spesos. Klient płaci kartą ID i PIN-em.
+payment-terminal-hint-customer = Sprawdź kwotę i odbiorcę, zanim podasz PIN.
+payment-terminal-hint-unlinked = Podaj PIN, żeby wpłaty z tego terminala trafiały na twoje konto.
+payment-terminal-no-account = Potrzebujesz karty ID z kontem bankowym.
+payment-terminal-not-owner = Tylko właściciel tego terminala może to zrobić.
+payment-terminal-already-linked = Ten terminal jest już przypięty do konta.
+payment-terminal-invalid-amount = Podaj kwotę od 0 do { $max } spesos.
+payment-terminal-nothing-to-pay = Nie ma nic do zapłaty.
+payment-terminal-linked = Wpłaty z terminala trafiają teraz na twoje konto.
+payment-terminal-unlinked = Terminal nie jest już przypięty do twojego konta.
+payment-terminal-reset = Zresetowano terminal. Nie jest już przypięty do żadnego konta.
+payment-terminal-paid = Zapłacono { $amount } spesos dla { $owner }.
+
 guide-entry-economy = Ekonomia
 
 command-description-personalbank-list =

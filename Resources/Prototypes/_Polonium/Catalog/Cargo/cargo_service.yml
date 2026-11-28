@@ -7,3 +7,13 @@
   cost: 4000
   category: cargoproduct-category-name-service
   group: market
+
+- type: cargoProduct
+  id: ServicePaymentTerminal
+  icon:
+    sprite: Objects/Devices/signaller.rsi
+    state: advanced
+  product: CratePaymentTerminal
+  cost: 500
+  category: cargoproduct-category-name-service
+  group: market

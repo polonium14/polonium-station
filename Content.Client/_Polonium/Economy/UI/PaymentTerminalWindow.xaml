@@ -1,0 +1,32 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="{Loc 'payment-terminal-window-title'}"
+                      MinSize="320 160">
+    <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="6">
+        <RichTextLabel Name="OwnerLabel" />
+        <RichTextLabel Name="AmountLabel" />
+
+        <BoxContainer Name="LinkPanel" Orientation="Horizontal" HorizontalExpand="True">
+            <LineEdit Name="LinkPinEdit" PlaceHolder="{Loc 'payment-terminal-pin-placeholder'}" HorizontalExpand="True" />
+            <Button Name="LinkButton" Text="{Loc 'payment-terminal-link-button'}" />
+        </BoxContainer>
+
+        <BoxContainer Name="OwnerPanel" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4">
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                <LineEdit Name="AmountEdit" PlaceHolder="{Loc 'payment-terminal-amount-placeholder'}" HorizontalExpand="True" />
+                <Button Name="SetAmountButton" Text="{Loc 'payment-terminal-set-amount-button'}" />
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                <LineEdit Name="UnlinkPinEdit" PlaceHolder="{Loc 'payment-terminal-pin-placeholder'}" HorizontalExpand="True" />
+                <Button Name="UnlinkButton" Text="{Loc 'payment-terminal-unlink-button'}" />
+            </BoxContainer>
+        </BoxContainer>
+
+        <BoxContainer Name="PayPanel" Orientation="Horizontal" HorizontalExpand="True">
+            <LineEdit Name="PayPinEdit" PlaceHolder="{Loc 'payment-terminal-pin-placeholder'}" HorizontalExpand="True" />
+            <Button Name="PayButton" Text="{Loc 'payment-terminal-pay-button'}" StyleClasses="OpenLeft" />
+        </BoxContainer>
+
+        <Label Name="HintLabel" StyleClasses="LabelSubText" />
+    </BoxContainer>
+</controls:FancyWindow>

@@ -7,3 +7,14 @@
   - type: StorageFill
     contents:
     - id: SlotMachineFlatpack
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CratePaymentTerminal
+  name: payment terminal crate
+  description: Two payment terminals for selling food, drinks or services to the crew.
+  components:
+  - type: StorageFill
+    contents:
+    - id: PaymentTerminal
+      amount: 2

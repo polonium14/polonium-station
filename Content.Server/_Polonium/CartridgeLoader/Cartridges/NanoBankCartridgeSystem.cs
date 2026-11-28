@@ -118,20 +118,7 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
         string successMessage,
         params (string, object)[] args)
     {
-        component.Error = result switch
-        {
-            PersonalBankResult.Success => null,
-            PersonalBankResult.InvalidAmount => "nanobank-error-invalid-amount",
-            PersonalBankResult.InsufficientFunds => "nanobank-error-insufficient-funds",
-            PersonalBankResult.NoRecipient => "nanobank-error-no-recipient",
-            PersonalBankResult.SameAccount => "nanobank-error-same-account",
-            PersonalBankResult.TooFast => "nanobank-error-too-fast",
-            PersonalBankResult.Locked => "nanobank-error-locked",
-            PersonalBankResult.LockedNow => "nanobank-error-locked-now",
-            PersonalBankResult.WrongPin => "nanobank-error-wrong-pin",
-            PersonalBankResult.CardInUse => "nanobank-error-card-in-use",
-            _ => "nanobank-error-unknown",
-        };
+        component.Error = result == PersonalBankResult.Success ? (LocId?) null : PersonalBankSystem.GetErrorLocId(result);
 
         if (result == PersonalBankResult.Success)
             _popup.PopupEntity(Loc.GetString(successMessage, args), loader, user);

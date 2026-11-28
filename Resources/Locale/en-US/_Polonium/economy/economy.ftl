@@ -12,6 +12,30 @@ paid-vending-paid = Paid { $price } spesos.
 vending-machine-keypad-price = { $price } sp
 vending-machine-keypad-price-tooltip = Price: { $price } spesos, paid with your ID card.
 
+payment-terminal-window-title = Payment terminal
+payment-terminal-owner = Pays into the account of [color=yellow]{ $owner }[/color].
+payment-terminal-unlinked-label = Not linked to any account.
+payment-terminal-amount = Amount to pay: [color=yellow]{ $amount } spesos[/color]
+payment-terminal-pin-placeholder = PIN
+payment-terminal-amount-placeholder = Amount
+payment-terminal-link-button = Link to my account
+payment-terminal-set-amount-button = Set amount
+payment-terminal-unlink-button = Unlink
+payment-terminal-pay-button = Pay { $amount } spesos
+payment-terminal-hint-no-card = Put an ID card with a bank account in your PDA or hand.
+payment-terminal-hint-owner = Set the amount, up to { $max } spesos. The customer pays with their ID card and PIN.
+payment-terminal-hint-customer = Check the amount and the receiver before you enter your PIN.
+payment-terminal-hint-unlinked = Enter your PIN to receive payments from this terminal.
+payment-terminal-no-account = You need an ID card with a bank account.
+payment-terminal-not-owner = Only the owner of this terminal can do that.
+payment-terminal-already-linked = This terminal is already linked to an account.
+payment-terminal-invalid-amount = Enter an amount from 0 to { $max } spesos.
+payment-terminal-nothing-to-pay = There is nothing to pay.
+payment-terminal-linked = The terminal now pays into your account.
+payment-terminal-unlinked = The terminal is no longer linked to your account.
+payment-terminal-reset = You reset the terminal. It is no longer linked to any account.
+payment-terminal-paid = Paid { $amount } spesos to { $owner }.
+
 guide-entry-economy = Economy
 
 command-description-personalbank-list =
