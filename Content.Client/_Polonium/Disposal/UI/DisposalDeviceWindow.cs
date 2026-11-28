@@ -232,9 +232,7 @@ public abstract partial class DisposalDeviceWindow : PixelWindow
     /// </summary>
     protected void AddLayer(UIBox2i art, Action<PixelCanvas> paint)
     {
-        var layer = new PixelLayer(paint) { Origin = -art.TopLeft };
-        AddChild(layer);
-        _layers.Add((layer, InWindow(art)));
+        _layers.Add((AddPart(new PixelLayer(paint) { Origin = -art.TopLeft }), InWindow(art)));
     }
 
     /// <summary>

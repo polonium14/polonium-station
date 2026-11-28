@@ -9,16 +9,9 @@ namespace Content.Client._Polonium.UserInterface.PixelUi.Controls;
 public abstract class PixelButton : BaseButton
 {
     /// <summary>
-    /// Keeps the button down, and its mark lit, while the mode it switches is on.
+    /// Whether the player is holding the button down right now.
     /// </summary>
-    public bool Latched;
-
     public bool Held => DrawMode == DrawModeEnum.Pressed;
-
-    /// <summary>
-    /// Whether the button is drawn pushed in.
-    /// </summary>
-    public bool Sunk => Latched || Held;
 
     protected PixelButton()
     {

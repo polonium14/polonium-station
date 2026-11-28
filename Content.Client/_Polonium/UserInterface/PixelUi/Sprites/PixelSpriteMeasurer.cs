@@ -39,7 +39,14 @@ public sealed class PixelSpriteInfo
     /// </summary>
     public Color[] Palette = Array.Empty<Color>();
 
+    /// <summary>
+    /// Width of the visible part.
+    /// </summary>
     public int Width => Right - Left + 1;
+
+    /// <summary>
+    /// Height of the visible part.
+    /// </summary>
     public int Height => Bottom - Top + 1;
 
     /// <summary>
@@ -47,7 +54,14 @@ public sealed class PixelSpriteInfo
     /// </summary>
     public float Center => (Left + Right + 1) / 2f;
 
+    /// <summary>
+    /// Middle of the visible part across, on a whole pixel.
+    /// </summary>
     public int CenterX => PixelMath.Round(Center);
+
+    /// <summary>
+    /// Middle of the visible part down, on a whole pixel.
+    /// </summary>
     public int CenterY => PixelMath.Round((Top + Bottom + 1) / 2f);
 
     internal void CopyFrom(PixelSpriteInfo other)
@@ -143,25 +157,25 @@ public sealed class PixelSpriteMeasurer
     }
 
     /// <summary>
-    /// Measures the picture again, for a thing that changes its shape as a glass does with the drink in it.
+    /// Measures the picture from the south again, for a thing that changes its shape as a glass does with the drink in it.
     /// A look that was measured before is known at once, a new one a few frames later.
     /// </summary>
-    public void Remeasure(EntityUid uid, Direction facing = Direction.South)
+    public void Remeasure(EntityUid uid)
     {
-        var info = Get(uid, facing);
-        if (_looks.TryGetValue((Look(uid), facing), out var seen))
+        var info = Get(uid);
+        if (_looks.TryGetValue((Look(uid), Direction.South), out var seen))
         {
             info.CopyFrom(seen);
             return;
         }
 
-        foreach (var (pending, pendingFacing, _) in _pending)
+        foreach (var (pending, facing, _) in _pending)
         {
-            if (pending == uid && pendingFacing == facing)
+            if (pending == uid && facing == Direction.South)
                 return;
         }
 
-        _pending.Add((uid, facing, info));
+        _pending.Add((uid, Direction.South, info));
     }
 
     /// <summary>

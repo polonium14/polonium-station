@@ -29,7 +29,7 @@ public sealed class LatheScreenFont
     /// The standard font at the size of the text on the screen.
     /// </summary>
     /// <param name="scale">Screen pixels per art pixel.</param>
-    public PixelFace Face(int scale)
+    public PixelFace Text(int scale)
     {
         var size = scale / 2f;
         var capital = _text.GetCharMetrics(new Rune('H'), size);

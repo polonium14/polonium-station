@@ -183,7 +183,7 @@ public sealed class PixelNote : Control
         canvas.Texture(_paper, 0, 0);
         foreach (var section in _sections)
         {
-            var tallyLeft = right * unit - _font.Measure(section.Tally, unit) + _font.Trail(unit);
+            var tallyLeft = right * unit - _font.Width(section.Tally, unit);
             Text(handle, unit, left * unit, section.Top, section.HeadingShown, section.Dimmed ? FadedInk : ink);
             Text(handle, unit, tallyLeft, section.Top, section.Tally, ink);
             canvas.Rect(left - 1, section.Top + RuleDrop, right - left + 2, 1, ink);
@@ -295,7 +295,7 @@ public sealed class PixelNote : Control
             }
         }
 
-        DefaultCursorShape = found != null && Interactive ? CursorShape.Hand : CursorShape.Arrow;
+        this.SetClickable(found != null && Interactive);
         var key = found?.Lines[row].Key;
         _mouseSection = found;
         _mouseRow = row;

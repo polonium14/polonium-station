@@ -5,15 +5,21 @@ using Robust.Shared.Input;
 namespace Content.Client._Polonium.UserInterface.PixelUi.Controls;
 
 /// <summary>
-/// The grip of a lever, a slider or a knob. While the player holds it, it reports how far the pointer has travelled
+/// The grip of a lever or a slider. While the player holds it, it reports how far the pointer has travelled
 /// from where it was grabbed. The window moves the part and paints it.
 /// </summary>
 public sealed class PixelGrip : Control
 {
     private Vector2 _start;
 
+    /// <summary>
+    /// Whether the player holds the grip right now.
+    /// </summary>
     public bool Grabbed { get; private set; }
 
+    /// <summary>
+    /// Raised when the player takes hold of the grip.
+    /// </summary>
     public event Action? OnGrab;
 
     /// <summary>
@@ -21,6 +27,9 @@ public sealed class PixelGrip : Control
     /// </summary>
     public event Action<Vector2>? OnDrag;
 
+    /// <summary>
+    /// Raised when the player lets go of the grip.
+    /// </summary>
     public event Action? OnRelease;
 
     public PixelGrip()

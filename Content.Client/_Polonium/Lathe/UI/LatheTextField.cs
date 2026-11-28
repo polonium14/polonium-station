@@ -160,7 +160,7 @@ public sealed partial class LatheTextField : Control
             return;
 
         var scale = PixelLayout.GetScale(UIScale);
-        var face = Readout ? Font.Jersey.Large(scale) : Font.Face(scale);
+        var face = Readout ? Font.Jersey.Large(scale) : Font.Text(scale);
         var dot = face.Dot;
         var focused = HasKeyboardFocus();
         var empty = _text.Length == 0;

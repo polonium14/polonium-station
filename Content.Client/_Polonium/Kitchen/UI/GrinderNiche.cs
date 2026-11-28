@@ -13,6 +13,9 @@ namespace Content.Client._Polonium.Kitchen.UI;
 /// <summary>
 /// The niche under the spout: the vessel on the tray and the stream that runs into it.
 /// </summary>
+// TODO: BarDispenserBay keeps a vessel the same way: it drops in, the held one is shown as a ghost, the taken one
+// rises and fades, and the same three tooltips are told apart. Move that into a control of the kit
+// when a third device takes a vessel.
 public sealed partial class GrinderNiche : Control
 {
     [Dependency] private IEntityManager _entMan = default!;
@@ -44,7 +47,7 @@ public sealed partial class GrinderNiche : Control
     private static readonly LocId NoHandTip = "polonium-grinder-hand-empty";
 
     private readonly PixelSpriteMeasurer _sprites;
-    private readonly GrinderMassPainter _painter;
+    private readonly GrinderMassPainter _massPainter;
     private readonly PixelEntityPainter _vesselPainter;
     private readonly PixelParticles _splash;
     private readonly string _takeTip;
@@ -69,14 +72,14 @@ public sealed partial class GrinderNiche : Control
     /// </summary>
     public event Action<bool>? OnPressed;
 
-    /// <param name="painter">Tells the stream which colours the grains of a dry mass have.</param>
-    public GrinderNiche(PixelSpriteMeasurer sprites, PixelEntityPainter vesselPainter, GrinderMassPainter painter)
+    /// <param name="massPainter">Tells the stream which colours the grains of a dry mass have.</param>
+    public GrinderNiche(PixelSpriteMeasurer sprites, PixelEntityPainter vesselPainter, GrinderMassPainter massPainter)
     {
         IoCManager.InjectDependencies(this);
 
         _sprites = sprites;
         _vesselPainter = vesselPainter;
-        _painter = painter;
+        _massPainter = massPainter;
         _takeTip = Loc.GetString(TakeTip);
         _noHandTip = Loc.GetString(NoHandTip);
 
@@ -205,7 +208,7 @@ public sealed partial class GrinderNiche : Control
                     {
                         var pick = GrinderMassPainter.Hash(grain, y - step * 3, 41);
                         if (pick < 0.5)
-                            canvas.Rect(Axis - 2 + (int) (pick * 40) % 5, y, 1, 1, GrinderArt.ToColor(_painter.CrumbColor(GrinderMassPainter.Hash(grain, y - step * 3, 43))));
+                            canvas.Rect(Axis - 2 + (int) (pick * 40) % 5, y, 1, 1, GrinderArt.ToColor(_massPainter.CrumbColor(GrinderMassPainter.Hash(grain, y - step * 3, 43))));
                     }
 
                     break;

@@ -21,7 +21,7 @@ public readonly struct LatheScreenCanvas
         _handle = handle;
         Scale = PixelLayout.GetScale(uiScale);
         Dot = GetDot(Scale);
-        _face = pixel ? font.Jersey.Face(Scale) : font.Face(Scale);
+        _face = pixel ? font.Jersey.Face(Scale) : font.Text(Scale);
     }
 
     public static int GetDot(int scale)

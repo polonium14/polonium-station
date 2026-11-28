@@ -145,7 +145,7 @@ public sealed partial class GrinderDeviceWindow : PixelWindow
         _jug.OnItemPressed += uid => OnEject?.Invoke(uid);
         _jug.OnHoverChanged += SetHovered;
 
-        _niche = new GrinderNiche(Sprites, Painter, _jug.Painter);
+        _niche = new GrinderNiche(Sprites, Painter, _jug.MassPainter);
         _niche.OnPressed += insert => OnVesselPressed?.Invoke(insert);
         AddPart(_niche, GrinderNiche.Area);
         AddPart(_jug, GrinderJug.Area);

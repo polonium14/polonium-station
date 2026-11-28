@@ -20,7 +20,11 @@ namespace Content.Client._Polonium.UserInterface.PixelUi;
 /// A new device window gives the size of its picture in <see cref="ArtSize"/>, adds its controls with
 /// <see cref="AddPart{T}"/> or <see cref="AddKey{T}"/>, paints its body in <see cref="DrawDevice"/> and tells
 /// in <see cref="IsOnDevice"/> which pixels belong to the device. All coordinates are art pixels, see <see cref="PixelLayout"/>.
+/// The ready-made controls are in the <c>Controls</c> folder: keys, an invisible hotspot, a grip to drag, a clipped layer,
+/// a paper note and particles. A part that animates is told about <see cref="ReducedMotion"/> by its window.
 /// The constructor of this class injects the dependencies of the window that inherits from it as well.
+/// An override of <c>FrameUpdate</c> or <c>ExitedTree</c> has to call the base: the motion setting is followed
+/// and the graphics memory is released there.
 /// </remarks>
 // TODO: The picture has a fixed size, so a large device is taller than a 1080p screen at interface scales
 // of 175 % and more. Fall back to a smaller pixel scale when the window does not fit the screen.
@@ -34,6 +38,11 @@ public abstract partial class PixelWindow : BaseWindow
     private PixelSpriteMeasurer? _sprites;
     private PixelEntityPainter? _painter;
 
+    /// <summary>
+    /// The sounds of the switches. Keys added with <see cref="AddKey{T}"/> click by themselves. A part that is switched
+    /// without being a key, such as a knob or a lever, calls <see cref="PixelKeySoundUIController.PlaySwitch"/>,
+    /// and a buzzer or another sound of the device itself goes through <see cref="PixelKeySoundUIController.PlaySignal"/>.
+    /// </summary>
     protected readonly PixelKeySoundUIController KeySounds;
 
     protected PixelWindow()
@@ -57,12 +66,13 @@ public abstract partial class PixelWindow : BaseWindow
     protected bool ReducedMotion { get; private set; }
 
     /// <summary>
-    /// Measures the sprites of the things the device shows. The window draws and releases it by itself.
+    /// Measures the sprites of the things the device shows. The window lets it read the pictures before
+    /// <see cref="DrawDevice"/> and releases it when it closes.
     /// </summary>
     protected PixelSpriteMeasurer Sprites => _sprites ??= new PixelSpriteMeasurer(_entMan, _clyde);
 
     /// <summary>
-    /// Draws the sprites of the things the device shows. The window releases it by itself.
+    /// Draws the sprites of the things the device shows. The window releases it when it closes.
     /// </summary>
     protected PixelEntityPainter Painter => _painter ??= new PixelEntityPainter(_entMan, _clyde);
 

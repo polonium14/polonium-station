@@ -174,7 +174,7 @@ public sealed class AbductorCuratorDialog : Control
 
     protected override Vector2 MeasureOverride(Vector2 availableSize)
     {
-        return new Vector2(ArtWidth, ArtHeight) * PixelLayout.GetScale(UIScale) / UIScale;
+        return new Vector2(ArtWidth, ArtHeight) * PixelLayout.GetUnit(UIScale);
     }
 
     protected override void Draw(DrawingHandleScreen handle)

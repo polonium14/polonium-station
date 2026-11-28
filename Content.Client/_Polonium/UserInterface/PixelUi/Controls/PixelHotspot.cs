@@ -13,6 +13,9 @@ public sealed class PixelHotspot : PixelButton
     /// </summary>
     public event Action<int>? OnWheel;
 
+    /// <summary>
+    /// Whether the pointer rests on the key without holding it down.
+    /// </summary>
     public bool Hovered => DrawMode == DrawModeEnum.Hover;
 
     protected override void MouseWheel(GUIMouseWheelEventArgs args)

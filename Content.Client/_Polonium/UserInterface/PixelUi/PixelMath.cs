@@ -5,10 +5,8 @@ namespace Content.Client._Polonium.UserInterface.PixelUi;
 /// </summary>
 public static class PixelMath
 {
-    /// <summary>
-    /// The animations of a device move in steps, this many a second.
-    /// </summary>
-    public const float FrameRate = 8f;
+    // The animations of a device move in steps, this many a second.
+    private const float FrameRate = 8f;
 
     /// <summary>
     /// Rounds the way the pictures were drawn: a half always goes up.

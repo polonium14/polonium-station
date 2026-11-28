@@ -175,24 +175,23 @@ public sealed partial class MicrowaveDeviceWindow : PixelWindow
             var index = i;
             var text = i == 0 ? Loc.GetString("microwave-menu-instant-button") : (i * TimeStep).ToString();
             var cell = new Vector2i((i - 1) % TimeKeyColumns, (i - 1) / TimeKeyColumns);
-            var key = AddSilentKey(lightKey, text, i == 0 ? InstantKey : FirstTimeKey.Translated(cell * TimeKeyPitch));
+            var key = AddPanelKey(lightKey, text, i == 0 ? InstantKey : FirstTimeKey.Translated(cell * TimeKeyPitch));
             key.Lamp = false;
             key.OnPressed += _ => OnTimeSelected?.Invoke(index);
             _timeKeys[i] = key;
         }
 
-        _start = AddSilentKey(_cache.GetTexture(PixelKit.KeyGreen), Loc.GetString("microwave-menu-start-button").ToUpperInvariant(), StartKey);
+        _start = AddPanelKey(_cache.GetTexture(PixelKit.KeyGreen), Loc.GetString("microwave-menu-start-button").ToUpperInvariant(), StartKey);
         _start.TextColor = Color.White;
         _start.OnPressed += _ => PressStart();
 
-        _eject = AddSilentKey(lightKey, Loc.GetString("microwave-menu-eject-all-text").ToUpperInvariant(), EjectKey);
+        _eject = AddPanelKey(lightKey, Loc.GetString("microwave-menu-eject-all-text").ToUpperInvariant(), EjectKey);
         _eject.TextColor = EjectText;
         _eject.ToolTip = Loc.GetString("microwave-menu-eject-all-tooltip");
         _eject.OnPressed += _ => OnEjectAll?.Invoke();
 
-        _close = AddSilentKey(_cache.GetTexture(PixelKit.KeyDark), "x", CloseKey);
+        _close = AddPanelKey(_cache.GetTexture(PixelKit.KeyDark), "x", CloseKey, muted: false);
         _close.TextColor = PlateText;
-        _close.MuteSounds = false;
         _close.OnPressed += _ => Close();
 
         _note = new PixelNote(_cache.GetTexture(TexturePath + "note.png"), PixelFont.Plain(_cache), NoteWidth);
@@ -212,7 +211,7 @@ public sealed partial class MicrowaveDeviceWindow : PixelWindow
     /// <summary>
     /// Width of one art pixel in the units the window is placed with.
     /// </summary>
-    private float Unit => PixelLayout.GetScale(UIScale) / UIScale;
+    private float Unit => PixelLayout.GetUnit(UIScale);
 
     /// <summary>
     /// Gives the window the look of a particular microwave. Anything left out keeps the stock look.
@@ -235,17 +234,17 @@ public sealed partial class MicrowaveDeviceWindow : PixelWindow
         _titleWidth = _font.Width(_title);
     }
 
-    /// <summary>
-    /// The microwave itself clicks when one of its keys is pressed, so the keys get no interface sound.
-    /// </summary>
-    private PixelKey AddSilentKey(Texture skin, string text, UIBox2i art)
+    /// <param name="muted">
+    /// The microwave itself clicks when one of its keys is pressed, so those keys get no interface sound.
+    /// </param>
+    private PixelKey AddPanelKey(Texture skin, string text, UIBox2i art, bool muted = true)
     {
         return AddPart(new PixelKey
         {
             Skin = skin,
             Font = _font,
             Text = text,
-            MuteSounds = true,
+            MuteSounds = muted,
         }, art);
     }
 

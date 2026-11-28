@@ -23,6 +23,14 @@ public static class PixelLayout
     }
 
     /// <summary>
+    /// Size of one art pixel in the units controls are measured and placed with.
+    /// </summary>
+    public static float GetUnit(float uiScale)
+    {
+        return GetScale(uiScale) / uiScale;
+    }
+
+    /// <summary>
     /// A box given in art pixels, placed so that it covers exactly those pixels on the screen.
     /// </summary>
     public static UIBox2 Box(float uiScale, float left, float top, float width, float height)

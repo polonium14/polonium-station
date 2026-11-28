@@ -40,6 +40,11 @@ public sealed class PixelKey : PixelButton
     public bool? Lamp;
 
     /// <summary>
+    /// Keeps the key down while the mode it switches is on.
+    /// </summary>
+    public bool Latched;
+
+    /// <summary>
     /// Written on the face. A text too long for one line is split in two at the space nearest to its middle.
     /// </summary>
     public string Text
@@ -51,6 +56,11 @@ public sealed class PixelKey : PixelButton
             _wrappedWidth = -1;
         }
     }
+
+    /// <summary>
+    /// Whether the key is drawn pushed in.
+    /// </summary>
+    internal bool Sunk => Latched || Held;
 
     /// <summary>
     /// Whether the key is drawn switched off: disabled and not held down by a mode that is on.

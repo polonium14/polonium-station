@@ -14,7 +14,7 @@ namespace Content.Client._Polonium.UserInterface.PixelUi;
 /// <param name="CapHeight">Height of a capital letter in font pixels.</param>
 public readonly record struct PixelFont(Font Font, float Scale, int CapTop, int CapHeight)
 {
-    public const string Ellipsis = "…";
+    private const string Ellipsis = "…";
 
     private const string Tiny5Path = "/Fonts/_Polonium/Tiny5/Tiny5-Regular.ttf";
     private const string Jersey10Path = "/Fonts/_Polonium/Jersey10/Jersey10-Regular.ttf";

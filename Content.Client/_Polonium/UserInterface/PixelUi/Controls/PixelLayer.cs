@@ -17,6 +17,7 @@ public sealed class PixelLayer : Control
     /// </summary>
     public Vector2i Origin;
 
+    /// <param name="paint">Paints the layer. Its canvas starts at <see cref="Origin"/>.</param>
     public PixelLayer(Action<PixelCanvas> paint)
     {
         _paint = paint;

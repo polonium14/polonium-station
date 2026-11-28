@@ -9,6 +9,12 @@ namespace Content.Client._Polonium.UserInterface.PixelUi.Controls;
 /// </summary>
 public sealed class PixelRoundKey : PixelButton
 {
+    private static readonly Color Print = Color.FromHex("#f2f2f2");
+    private static readonly Color DisabledPrint = Color.FromHex("#707070");
+
+    /// <summary>
+    /// The texture of the device that holds the pictures of the key and of its pictogram.
+    /// </summary>
     public Texture? Atlas;
 
     /// <summary>
@@ -22,17 +28,20 @@ public sealed class PixelRoundKey : PixelButton
     public UIBox2 FaceDown;
 
     /// <summary>
-    /// The white pictogram in the atlas, painted in one of the three colours below.
+    /// The white pictogram in the atlas. It is painted grey while the key is disabled
+    /// and in <see cref="LitPrint"/> while the key is latched.
     /// </summary>
     public UIBox2? Icon;
 
-    public Color Print = Color.FromHex("#f2f2f2");
-    public Color DisabledPrint = Color.FromHex("#707070");
+    /// <summary>
+    /// Keeps the key down and its pictogram lit while the mode it switches is on.
+    /// </summary>
+    public bool Latched;
 
     /// <summary>
     /// Colour of the pictogram while the key is latched.
     /// </summary>
-    public Color LitPrint = Color.FromHex("#44ff00");
+    public Color LitPrint = Color.White;
 
     protected override void Draw(DrawingHandleScreen handle)
     {
@@ -42,13 +51,14 @@ public sealed class PixelRoundKey : PixelButton
             return;
 
         var canvas = new PixelCanvas(handle, UIScale);
-        canvas.Region(Atlas, Sunk ? FaceDown : Face, 0, 0);
+        var sunk = Latched || Held;
+        canvas.Region(Atlas, sunk ? FaceDown : Face, 0, 0);
         if (Icon is not { } icon)
             return;
 
         var center = PixelSize.X / canvas.Scale / 2;
         var color = Latched ? LitPrint : Disabled ? DisabledPrint : Print;
-        canvas.Region(Atlas, icon, center - ((int) icon.Width - 1) / 2, center - ((int) icon.Height - 1) / 2 + (Sunk ? 1 : 0), color);
+        canvas.Region(Atlas, icon, center - ((int) icon.Width - 1) / 2, center - ((int) icon.Height - 1) / 2 + (sunk ? 1 : 0), color);
     }
 
     protected override bool HasPoint(Vector2 point)

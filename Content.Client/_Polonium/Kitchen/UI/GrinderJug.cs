@@ -135,7 +135,7 @@ public sealed partial class GrinderJug : Control
     /// </summary>
     public GrinderStream Stream => new(_run is { Total: > 0f } run ? run.Pour : 0f, _massKind, _massColor);
 
-    public GrinderMassPainter Painter => _painter;
+    public GrinderMassPainter MassPainter => _painter;
 
     private static (int, int, int)[] MakeBands()
     {

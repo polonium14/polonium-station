@@ -118,7 +118,7 @@ public sealed partial class LatheCatalog : Control
 
     private bool Scrollable => _model.Catalog.Count > VisibleRows;
 
-    private float Unit => PixelLayout.GetScale(UIScale) / UIScale;
+    private float Unit => PixelLayout.GetUnit(UIScale);
 
     private void OnCatalogChanged()
     {

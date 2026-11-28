@@ -2,6 +2,9 @@ using Robust.Client.UserInterface;
 
 namespace Content.Client._Polonium.UserInterface.PixelUi;
 
+/// <summary>
+/// What the controls of a device window need and the engine's controls lack.
+/// </summary>
 public static class PixelControlExtensions
 {
     /// <summary>
