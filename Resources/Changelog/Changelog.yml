@@ -1,19 +1,4 @@
 ﻿Entries:
-- author: K-Dynamic
-  changes:
-  - message: Detectives can now choose to start the shift in a winter coat.
-    type: Tweak
-  id: 9662
-  time: '2026-04-24T10:07:05.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/39044
-- author: zHonys
-  changes:
-  - message: Falling asleep while crit will no longer cause you to say whatever is
-      typed in your chatbox.
-    type: Fix
-  id: 9663
-  time: '2026-04-24T10:48:17.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/37572
 - author: JacksonBailey
   changes:
   - message: Windoors no longer close on their own when someone is standing in them.
@@ -5244,3 +5229,17 @@
   id: 10156
   time: '2026-11-28T14:11:12.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1328
+- author: Czuat
+  changes:
+  - message: "Naprawiono wytwarzanie stroju atmosja\u0144skiego z metalicznego wodoru"
+    type: Fix
+  id: 10157
+  time: '2026-11-28T15:38:09.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1332
+- author: Saver310
+  changes:
+  - message: Dodano butelki Dr. Gibba!
+    type: Add
+  id: 10158
+  time: '2026-11-28T15:37:22.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1327
