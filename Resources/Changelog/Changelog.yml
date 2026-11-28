@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: Princess-Cheeseballs
-  changes:
-  - message: Dragons and other flying mobs no longer continue sliding while dead.
-    type: Fix
-  id: 9661
-  time: '2026-04-24T09:31:53.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/38691
 - author: K-Dynamic
   changes:
   - message: Detectives can now choose to start the shift in a winter coat.
@@ -5243,3 +5236,11 @@
   id: 10155
   time: '2026-11-27T14:59:33.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1330
+- author: Pinkscreen
+  changes:
+  - message: "Otwarta przesy\u0142ka w LogiAppie nie zmienia ju\u017C statusu na \u201E\
+      Zniszczona\u201D po wyrzuceniu albo zutylizowaniu."
+    type: Fix
+  id: 10156
+  time: '2026-11-28T14:11:12.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1328
