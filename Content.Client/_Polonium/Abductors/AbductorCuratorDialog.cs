@@ -95,7 +95,7 @@ public sealed class AbductorCuratorDialog : Control
 
     private void Wrap()
     {
-        _wrappedScale = PixelCanvas.GetScale(UIScale);
+        _wrappedScale = PixelLayout.GetScale(UIScale);
         var dot = TextDot(_wrappedScale);
         var width = TextWidth * _wrappedScale;
 
@@ -124,7 +124,7 @@ public sealed class AbductorCuratorDialog : Control
     {
         base.FrameUpdate(args);
 
-        if (PixelCanvas.GetScale(UIScale) != _wrappedScale)
+        if (PixelLayout.GetScale(UIScale) != _wrappedScale)
             Wrap();
 
         if (_shown >= _text.Length)
@@ -174,7 +174,7 @@ public sealed class AbductorCuratorDialog : Control
 
     protected override Vector2 MeasureOverride(Vector2 availableSize)
     {
-        return new Vector2(ArtWidth, ArtHeight) * PixelCanvas.GetScale(UIScale) / UIScale;
+        return new Vector2(ArtWidth, ArtHeight) * PixelLayout.GetScale(UIScale) / UIScale;
     }
 
     protected override void Draw(DrawingHandleScreen handle)

@@ -1,14 +1,16 @@
 using System.Numerics;
-using Content.Client._Polonium.UserInterface.PixelUi;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 
-namespace Content.Client._Polonium.Chemistry.UI;
+namespace Content.Client._Polonium.UserInterface.PixelUi.Sprites;
 
 /// <summary>
-/// Draws the sprites of entities on the device: turned, and faded when they come or go.
+/// Draws the sprites of entities on a device: turned, and faded when they come or go.
 /// </summary>
-public sealed class BarEntityPainter
+/// <remarks>
+/// A <see cref="PixelWindow"/> has one of its own in <see cref="PixelWindow.Painter"/> and looks after it.
+/// </remarks>
+public sealed class PixelEntityPainter
 {
     // Room for a 32 pixel sprite at twice its size, in art pixels.
     private const int PictureSize = 64;
@@ -24,7 +26,7 @@ public sealed class BarEntityPainter
     private int _spriteScale;
     private int _pictureScale;
 
-    public BarEntityPainter(IEntityManager entMan, IClyde clyde)
+    public PixelEntityPainter(IEntityManager entMan, IClyde clyde)
     {
         _entMan = entMan;
         _clyde = clyde;
@@ -36,15 +38,14 @@ public sealed class BarEntityPainter
     /// </summary>
     /// <param name="spriteScale">Art pixels per pixel of the sprite.</param>
     /// <param name="turn">How far the sprite is turned clockwise.</param>
-    public void Draw(DrawingHandleScreen handle, PixelCanvas canvas, EntityUid uid, int centerX, int centerY, int spriteScale, Angle turn, float alpha = 1f)
+    public void Draw(PixelCanvas canvas, EntityUid uid, int centerX, int centerY, int spriteScale, Angle turn = default, float alpha = 1f)
     {
         if (alpha <= 0f || _entMan.Deleted(uid) || !_entMan.TryGetComponent(uid, out SpriteComponent? sprite))
             return;
 
         if (alpha >= 1f)
         {
-            var position = new Vector2(centerX * canvas.Scale, centerY * canvas.Scale);
-            handle.DrawEntity(uid, position, new Vector2(spriteScale * canvas.Scale), -turn, overrideDirection: Direction.South, sprite: sprite);
+            canvas.Entity(uid, sprite, centerX, centerY, new Vector2(spriteScale), turn: turn);
             return;
         }
 
@@ -56,15 +57,15 @@ public sealed class BarEntityPainter
             _picture = _clyde.CreateRenderTarget(
                 new Vector2i(PictureSize, PictureSize) * canvas.Scale,
                 new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb),
-                name: "bar-dispenser-sprite");
+                name: "pixel-ui-sprite");
         }
 
         _entity = uid;
         _sprite = sprite;
         _turn = turn;
         _spriteScale = spriteScale;
-        _handle = handle;
-        handle.RenderInRenderTarget(_picture, _drawPicture, Color.Transparent);
+        _handle = canvas.Handle;
+        canvas.Handle.RenderInRenderTarget(_picture, _drawPicture, Color.Transparent);
         _handle = null;
         _sprite = null;
 

@@ -1,17 +1,15 @@
 using System.Numerics;
-using Content.Client._Polonium.Lathe.UI;
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Controls;
 using Content.Shared._Polonium.Chemistry;
 using Robust.Client.Graphics;
-using Robust.Client.UserInterface;
-using Robust.Client.UserInterface.Controls;
 
 namespace Content.Client._Polonium.Chemistry.UI;
 
 /// <summary>
 /// A key that pours one drink: a cap in the drink's colour, its name and a gauge of what is left in the container.
 /// </summary>
-public sealed class BarDrinkKey : BaseButton
+public sealed class BarDrinkKey : PixelButton
 {
     private const int ArtWidth = BarDispenserArt.KeyWidth;
     private const int ArtHeight = BarDispenserArt.KeyHeight;
@@ -21,7 +19,6 @@ public sealed class BarDrinkKey : BaseButton
     private const int TextRoom = ArtWidth - 17;
     private const int GaugeHeight = ArtHeight - 5;
     private const float CapShine = 0.35f;
-    private const string Ellipsis = "…";
 
     private static readonly Color Print = Color.FromHex("#1d1d1d");
     private static readonly Color FadedPrint = Color.FromHex("#8a8272");
@@ -29,7 +26,7 @@ public sealed class BarDrinkKey : BaseButton
     private static readonly Color EmptyCapShine = Color.FromHex("#5c5c5c");
     private static readonly Color GaugeSlot = Color.FromHex("#3a3a3a");
 
-    private readonly LatheScreenFont _font;
+    private readonly PixelJersey _font;
     private string _shown = string.Empty;
     private string? _fitted;
     private int _fittedScale;
@@ -47,10 +44,9 @@ public sealed class BarDrinkKey : BaseButton
     /// </summary>
     public bool Highlighted;
 
-    public BarDrinkKey(LatheScreenFont font)
+    public BarDrinkKey(PixelJersey font)
     {
         _font = font;
-        DefaultCursorShape = CursorShape.Hand;
     }
 
     protected override void Draw(DrawingHandleScreen handle)
@@ -61,7 +57,7 @@ public sealed class BarDrinkKey : BaseButton
             return;
 
         var canvas = new PixelCanvas(handle, UIScale);
-        var down = DrawMode == DrawModeEnum.Pressed;
+        var down = Held;
         var empty = drink.Quantity <= 0f && !Service;
         var top = down ? 2 : 1;
 
@@ -83,15 +79,12 @@ public sealed class BarDrinkKey : BaseButton
 
     private void DrawName(DrawingHandleScreen handle, int scale, string name, int top, Color color)
     {
-        var face = _font.PixelFace(scale);
+        var face = _font.Face(scale);
         if (_fitted != name || _fittedScale != scale)
         {
             _fitted = name;
             _fittedScale = scale;
-            var room = TextRoom * scale;
-            _shown = face.Width(name) <= room
-                ? name
-                : string.Concat(name.AsSpan(0, face.Fit(name, room - face.Width(Ellipsis))).TrimEnd(), Ellipsis);
+            _shown = face.Ellipsize(name, TextRoom * scale);
         }
 
         var line = top * scale + (FaceHeight * scale - face.Line * face.Dot) / 2;
@@ -105,7 +98,7 @@ public sealed class BarDrinkKey : BaseButton
     {
         var room = GaugeHeight - 2;
         var share = drink.Capacity > 0f ? Math.Clamp(drink.Quantity / drink.Capacity, 0f, 1f) : 1f;
-        var fill = drink.Quantity <= 0f ? 0 : Math.Max(1, BarDispenserArt.Round(room * share));
+        var fill = drink.Quantity <= 0f ? 0 : Math.Max(1, PixelMath.Round(room * share));
         canvas.Rect(x, y, 4, GaugeHeight, BarDispenserArt.Ink);
         canvas.Rect(x + 1, y + 1, 2, room, GaugeSlot);
         canvas.Rect(x + 1, y + 1 + room - fill, 2, fill, drink.Color);

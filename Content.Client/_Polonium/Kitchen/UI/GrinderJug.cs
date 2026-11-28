@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Sprites;
 using Content.Client.Resources;
 using Content.Shared.Kitchen;
 using Robust.Client.GameObjects;
@@ -89,7 +90,7 @@ public sealed partial class GrinderJug : Control
     private readonly List<Speck> _specks = new();
     private readonly List<Drop> _drops = new();
     private readonly Action _drawItems;
-    private readonly GrinderSpriteProbe _probe;
+    private readonly PixelSpriteMeasurer _sprites;
     private OwnedTexture? _massTexture;
     private IRenderTexture? _layer;
     private DrawingHandleScreen? _handle;
@@ -114,11 +115,11 @@ public sealed partial class GrinderJug : Control
     public event Action<EntityUid>? OnItemPressed;
     public event Action<EntityUid?>? OnHoverChanged;
 
-    public GrinderJug(GrinderSpriteProbe probe)
+    public GrinderJug(PixelSpriteMeasurer sprites)
     {
         IoCManager.InjectDependencies(this);
 
-        _probe = probe;
+        _sprites = sprites;
         _jug = _cache.GetTexture(GrinderArt.TexturePath + "jug.png");
         _glass = _cache.GetTexture(GrinderArt.TexturePath + "glass.png");
         _lidTexture = _cache.GetTexture(GrinderArt.TexturePath + "lid.png");
@@ -200,7 +201,7 @@ public sealed partial class GrinderJug : Control
             var item = Find(uid) ?? Recall(uid);
             if (item == null)
             {
-                item = new Item { Uid = uid, Info = _probe.Get(uid), Fresh = true };
+                item = new Item { Uid = uid, Info = _sprites.Get(uid), Fresh = true };
                 grew = true;
             }
 
@@ -424,11 +425,11 @@ public sealed partial class GrinderJug : Control
             if (done > 0f && done < 1f)
             {
                 item.Mode = Mode.Shred;
-                var depth = entry.All ? info.Height + 6f : info.Height * 0.45f;
+                var depth = entry.All ? info.Height * Scale + 6f : info.Height * Scale * 0.45f;
                 item.Sink = entry.All ? done * depth : MathF.Sin(done * MathF.PI) * depth;
                 var ease = MathF.Min(1f, delta * 12f);
                 item.X += (Center - item.X) * ease;
-                item.Y += (Floor - info.Height / 2f - item.Y) * ease;
+                item.Y += (Floor - info.Height * Scale / 2f - item.Y) * ease;
                 if (_reduced)
                     continue;
 
@@ -534,7 +535,7 @@ public sealed partial class GrinderJug : Control
     /// <summary>
     /// Throws up a scrap of the thing the blades are working on, in one of the colours of its picture.
     /// </summary>
-    private void Spray(GrinderSpriteInfo info, GrinderPlanEntry entry)
+    private void Spray(PixelSpriteInfo info, GrinderPlanEntry entry)
     {
         var color = info.Palette.Length > 0 ? GrinderArt.Rgb(_random.Pick(info.Palette)) : GrinderArt.Rgb(entry.Color);
         if (_massKind == GrinderMassKind.Juice)
@@ -562,7 +563,7 @@ public sealed partial class GrinderJug : Control
         if (_run != null)
             height *= 1f - _run.Pour;
 
-        return GrinderArt.Round(height / 2f) * 2;
+        return PixelMath.Round(height / 2f) * 2;
     }
 
     private void StepItems(float delta)
@@ -589,12 +590,12 @@ public sealed partial class GrinderJug : Control
             if (item.Mode != Mode.Tumble)
                 continue;
 
-            var radius = Math.Max(item.Info.Width, item.Info.Height) / 2f;
+            var radius = Math.Max(item.Info.Width, item.Info.Height) * Scale / 2f;
             item.VelocityY += Gravity * delta;
             item.X += item.VelocityX * delta;
             item.Y += item.VelocityY * delta;
 
-            var wall = GrinderArt.Inset(GrinderArt.Round(item.Y + radius * 0.5f)) + radius * 0.7f;
+            var wall = GrinderArt.Inset(PixelMath.Round(item.Y + radius * 0.5f)) + radius * 0.7f;
             if (item.X < wall)
             {
                 item.X = wall;
@@ -685,11 +686,11 @@ public sealed partial class GrinderJug : Control
             if (MathF.Cos(speck.Angle) < -0.15f)
                 continue;
 
-            var x = GrinderArt.Round(Center + (Center - GrinderArt.JugTaper - 2) * speck.Radius * MathF.Sin(speck.Angle));
+            var x = PixelMath.Round(Center + (Center - GrinderArt.JugTaper - 2) * speck.Radius * MathF.Sin(speck.Angle));
             if (x < 0 || x >= GlassWidth || tops[x] < 0)
                 continue;
 
-            var y = tops[x] + 2 + GrinderArt.Round(speck.Depth * Math.Max(0, Floor - 2 - tops[x] - 4));
+            var y = tops[x] + 2 + PixelMath.Round(speck.Depth * Math.Max(0, Floor - 2 - tops[x] - 4));
             _painter.Square(x, y, speck.Size, speck.Size, Vector3.Lerp(speck.Color, _massColor, speck.Fade));
         }
 
@@ -701,7 +702,7 @@ public sealed partial class GrinderJug : Control
                 if (MathF.Cos(angle) < -0.1f)
                     continue;
 
-                var x = GrinderArt.Round(Center + (Center - GrinderArt.JugTaper) * MathF.Sin(angle));
+                var x = PixelMath.Round(Center + (Center - GrinderArt.JugTaper) * MathF.Sin(angle));
                 if (x < 0 || x >= GlassWidth || tops[x] < 0)
                     continue;
 
@@ -733,7 +734,7 @@ public sealed partial class GrinderJug : Control
             var floor = Top + Floor + y;
             canvas.Rect(axis - 34, floor - 5, 68, 2, BladeBlur.WithAlpha(0.5f));
             canvas.Rect(axis - 28, floor - 7, 56, 1, BladeBlur.WithAlpha(0.22f));
-            canvas.Rect(axis + GrinderArt.Round(MathF.Sin(_clock * 30f) * 26f) - 5, floor - 6, 10, 3, Color.White.WithAlpha(0.8f));
+            canvas.Rect(axis + PixelMath.Round(MathF.Sin(_clock * 30f) * 26f) - 5, floor - 6, 10, 3, Color.White.WithAlpha(0.8f));
             canvas.Texture(_hub, HubAt.X + x, HubAt.Y + y);
         }
         else
@@ -766,7 +767,7 @@ public sealed partial class GrinderJug : Control
         }
 
         canvas.Texture(_glass, GlassAt.X + x, GlassAt.Y + y);
-        canvas.Texture(_lidTexture, LidAt.X + x, LidAt.Y - GrinderArt.Round(_lid * LidLift) + y);
+        canvas.Texture(_lidTexture, LidAt.X + x, LidAt.Y - PixelMath.Round(_lid * LidLift) + y);
     }
 
     /// <summary>
@@ -789,8 +790,8 @@ public sealed partial class GrinderJug : Control
     /// </summary>
     private static void Dot(PixelCanvas canvas, int offsetX, int offsetY, Vector2 position, int width, int height, Color color)
     {
-        var x = GrinderArt.Round(position.X);
-        var y = GrinderArt.Round(position.Y);
+        var x = PixelMath.Round(position.X);
+        var y = PixelMath.Round(position.Y);
         var inset = GrinderArt.Inset(y + height - 1);
         if (y < 0 || y + height > Floor || x < inset || x + width > GlassWidth - inset)
             return;
@@ -870,10 +871,10 @@ public sealed partial class GrinderJug : Control
         if (_entMan.Deleted(item.Uid) || !_entMan.TryGetComponent(item.Uid, out SpriteComponent? sprite))
             return;
 
-        var x = GrinderArt.Round(item.X);
-        var y = GrinderArt.Round(item.Y + item.Sink);
+        var x = PixelMath.Round(item.X);
+        var y = PixelMath.Round(item.Y + item.Sink);
         if (item.Leave >= 0f)
-            y -= GrinderArt.Round(item.Leave * item.Leave * LeaveRise);
+            y -= PixelMath.Round(item.Leave * item.Leave * LeaveRise);
         else if (_interactive && (item.Uid == Hovered || item.Uid == Highlighted))
             y -= HoverLift;
 
@@ -904,7 +905,7 @@ public sealed partial class GrinderJug : Control
         if (Handle.Contains(art))
             return true;
 
-        var lidTop = LidAt.Y - GrinderArt.Round(_lid * LidLift);
+        var lidTop = LidAt.Y - PixelMath.Round(_lid * LidLift);
         if (art.Y >= lidTop && art.Y < JugAt.Y)
             return art.X >= LidAt.X && art.X < LidAt.X + _lidTexture.Width;
 
@@ -915,8 +916,7 @@ public sealed partial class GrinderJug : Control
 
     private Vector2i ArtPoint(Vector2 pixel)
     {
-        var scale = PixelCanvas.GetScale(UIScale);
-        return new Vector2i((int) MathF.Floor(pixel.X / scale) + Area.Left, (int) MathF.Floor(pixel.Y / scale) + Area.Top);
+        return PixelLayout.PixelToArt(UIScale, pixel) + Area.TopLeft;
     }
 
     protected override void MouseMove(GUIMouseMoveEventArgs args)
@@ -964,16 +964,16 @@ public sealed partial class GrinderJug : Control
                 // A lifted thing is hit both where it lies and where it is drawn.
                 var lift = item.Uid == Hovered ? HoverLift : 0;
                 var box = UIBox2i.FromDimensions(
-                    Left + GrinderArt.Round(item.X - info.Width / 2f),
-                    Top + GrinderArt.Round(item.Y - info.Height / 2f) - lift,
-                    info.Width,
-                    info.Height + lift);
+                    Left + PixelMath.Round(item.X - info.Width * Scale / 2f),
+                    Top + PixelMath.Round(item.Y - info.Height * Scale / 2f) - lift,
+                    info.Width * Scale,
+                    info.Height * Scale + lift);
                 if (box.Contains(point))
                     hovered = item.Uid;
             }
         }
 
-        DefaultCursorShape = hovered == null ? CursorShape.Arrow : CursorShape.Hand;
+        this.SetClickable(hovered != null);
         if (hovered == Hovered)
             return;
 
@@ -1005,7 +1005,7 @@ public sealed partial class GrinderJug : Control
     private sealed class Item
     {
         public EntityUid Uid;
-        public GrinderSpriteInfo Info = default!;
+        public PixelSpriteInfo Info = default!;
         public Mode Mode;
         public float X;
         public float Y;

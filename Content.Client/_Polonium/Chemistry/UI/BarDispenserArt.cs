@@ -30,11 +30,6 @@ public static class BarDispenserArt
     /// </summary>
     public const int VesselScale = 2;
 
-    /// <summary>
-    /// The animations of the device move in steps, this many a second.
-    /// </summary>
-    public const float FrameRate = 8f;
-
     public static readonly Color Ink = Color.FromHex("#0c0c0c");
     public static readonly Color Amber = Color.FromHex("#ffb000");
     public static readonly Color LampGreen = Color.FromHex("#44ff00");
@@ -45,22 +40,6 @@ public static class BarDispenserArt
     public static readonly UIBox2 EjectIcon = Cell(50, 0, 9, 9);
     public static readonly UIBox2 ServiceIcon = Cell(60, 0, 11, 8);
     public static readonly UIBox2 CloseIcon = Cell(72, 0, 7, 7);
-
-    /// <summary>
-    /// Rounds the way the picture was drawn: a half always goes up.
-    /// </summary>
-    public static int Round(float value)
-    {
-        return (int) MathF.Floor(value + 0.5f);
-    }
-
-    /// <summary>
-    /// Which step of an animation is on show after the given time.
-    /// </summary>
-    public static int Frame(float seconds)
-    {
-        return (int) MathF.Floor(seconds * FrameRate);
-    }
 
     /// <summary>
     /// The colour moved towards white by the given share.

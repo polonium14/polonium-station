@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Sprites;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -85,8 +86,8 @@ public sealed partial class BarDispenserBay : Control
     private static readonly LocId PutTip = "polonium-bar-dispenser-vessel-put";
     private static readonly LocId NoHandTip = "polonium-bar-dispenser-hand-empty";
 
-    private readonly BarSpriteProbe _probe;
-    private readonly BarEntityPainter _painter;
+    private readonly PixelSpriteMeasurer _sprites;
+    private readonly PixelEntityPainter _painter;
     private readonly List<Stream> _streams = new();
     private readonly string _takeTip;
     private readonly string _noHandTip;
@@ -121,11 +122,11 @@ public sealed partial class BarDispenserBay : Control
     /// </summary>
     public event Action<BarBayCue>? OnCue;
 
-    public BarDispenserBay(BarSpriteProbe probe, BarEntityPainter painter)
+    public BarDispenserBay(PixelSpriteMeasurer sprites, PixelEntityPainter painter)
     {
         IoCManager.InjectDependencies(this);
 
-        _probe = probe;
+        _sprites = sprites;
         _painter = painter;
         _takeTip = Loc.GetString(TakeTip);
         _noHandTip = Loc.GetString(NoHandTip);
@@ -162,7 +163,7 @@ public sealed partial class BarDispenserBay : Control
         _reduced = reduced;
         _hand = model.HandVessel;
         if (_hovered && _hand is { } hand)
-            _probe.Get(hand);
+            _sprites.Get(hand);
 
         if (model.Vessel != _vessel)
         {
@@ -191,7 +192,7 @@ public sealed partial class BarDispenserBay : Control
 
         if (_drain is { } drain)
         {
-            if (!_drainHeard && (reduced || BarDispenserArt.Frame(drain) >= DrainRuns))
+            if (!_drainHeard && (reduced || PixelMath.Frame(drain) >= DrainRuns))
             {
                 _drainHeard = true;
                 OnCue?.Invoke(BarBayCue.Drain);
@@ -203,7 +204,7 @@ public sealed partial class BarDispenserBay : Control
         for (var i = _streams.Count - 1; i >= 0; i--)
         {
             var stream = _streams[i];
-            if (!stream.Heard && (reduced || BarDispenserArt.Frame(stream.Age) >= Lands(stream.Kind)))
+            if (!stream.Heard && (reduced || PixelMath.Frame(stream.Age) >= Lands(stream.Kind)))
             {
                 stream.Heard = true;
                 OnCue?.Invoke(CueOf(stream.Kind));
@@ -247,20 +248,18 @@ public sealed partial class BarDispenserBay : Control
         if (_vessel is not { } vessel)
             return;
 
-        var look = _probe.Look(vessel);
+        var look = _sprites.Look(vessel);
         if (look == _look)
             return;
 
         _look = look;
-        _probe.Remeasure(vessel);
+        _sprites.Remeasure(vessel);
     }
 
     private void UpdateHint()
     {
         _clickable = _vessel != null || _hand != null;
-        var shape = _clickable ? CursorShape.Hand : CursorShape.Arrow;
-        if (DefaultCursorShape != shape)
-            DefaultCursorShape = shape;
+        this.SetClickable(_clickable);
 
         if (_vessel != null)
         {
@@ -293,15 +292,15 @@ public sealed partial class BarDispenserBay : Control
         var streamEnd = Floor - EmptyDepth;
         if (_vessel is { } vessel)
         {
-            var info = _probe.Get(vessel);
+            var info = _sprites.Get(vessel);
             if (_drain is { } drain && !_reduced)
             {
-                DrawDrain(handle, canvas, vessel, info, BarDispenserArt.Frame(drain));
+                DrawDrain(canvas, vessel, info, PixelMath.Frame(drain));
             }
             else
             {
                 var above = 1f - _settled;
-                DrawStanding(handle, canvas, vessel, info, Floor - BarDispenserArt.Round(above * DropIn), _settled < 1f ? SettlingAlpha : 1f);
+                DrawStanding(canvas, vessel, info, Floor - PixelMath.Round(above * DropIn), _settled < 1f ? SettlingAlpha : 1f);
                 streamEnd = Floor - info.Height * Scale;
                 if (_drain != null)
                     canvas.Rect(Axis + 12, Floor - 12, 3, 12, _drainColor);
@@ -309,11 +308,11 @@ public sealed partial class BarDispenserBay : Control
         }
         else if (_leaving == null && _hovered && _hand is { } hand)
         {
-            DrawStanding(handle, canvas, hand, _probe.Get(hand), Floor, GhostAlpha);
+            DrawStanding(canvas, hand, _sprites.Get(hand), Floor, GhostAlpha);
         }
 
         if (_leaving is { } leaving)
-            DrawStanding(handle, canvas, leaving, _probe.Get(leaving), Floor - BarDispenserArt.Round(_leave * LeaveRise), 1f - _leave);
+            DrawStanding(canvas, leaving, _sprites.Get(leaving), Floor - PixelMath.Round(_leave * LeaveRise), 1f - _leave);
 
         // The nozzle comes after the vessels, so that one taller than the bay stands with its mouth around the nozzle.
         canvas.Rect(Axis - 6, 1, 12, 3, Steel);
@@ -346,20 +345,20 @@ public sealed partial class BarDispenserBay : Control
     /// <summary>
     /// Draws a vessel so that the middle of its foot stands under the nozzle on the given row.
     /// </summary>
-    private void DrawStanding(DrawingHandleScreen handle, PixelCanvas canvas, EntityUid uid, BarSpriteInfo info, int floor, float alpha)
+    private void DrawStanding(PixelCanvas canvas, EntityUid uid, PixelSpriteInfo info, int floor, float alpha)
     {
         if (!info.Measured)
             return;
 
-        var x = BarDispenserArt.Round(Axis - info.Axis * Scale);
+        var x = PixelMath.Round(Axis - info.Axis * Scale);
         var y = floor - (info.Bottom + 1) * Scale;
-        _painter.Draw(handle, canvas, uid, x, y, Scale, Angle.Zero, alpha);
+        _painter.Draw(canvas, uid, x, y, Scale, Angle.Zero, alpha);
     }
 
     /// <summary>
     /// Draws the vessel tipped over the right end of its foot, and what runs out of it into the grille.
     /// </summary>
-    private void DrawDrain(DrawingHandleScreen handle, PixelCanvas canvas, EntityUid vessel, BarSpriteInfo info, int frame)
+    private void DrawDrain(PixelCanvas canvas, EntityUid vessel, PixelSpriteInfo info, int frame)
     {
         var degrees = Tilt[Math.Min(frame, Tilt.Length - 1)];
         if (!_entMan.TryGetComponent(vessel, out SpriteComponent? sprite) || sprite.NoRotation || sprite.SnapCardinals)
@@ -379,12 +378,12 @@ public sealed partial class BarDispenserBay : Control
         var offsetY = -(info.Bottom + 1) * Scale;
         var centerX = pivot + offsetX * cos - offsetY * sin;
         var centerY = Floor + offsetX * sin + offsetY * cos;
-        _painter.Draw(handle, canvas, vessel, BarDispenserArt.Round(centerX), BarDispenserArt.Round(centerY), Scale, turn);
+        _painter.Draw(canvas, vessel, PixelMath.Round(centerX), PixelMath.Round(centerY), Scale, turn);
 
         if (frame is >= 2 and <= 4)
         {
-            var x = BarDispenserArt.Round(pivot + lipX * cos - lipY * sin) - 2;
-            var y = BarDispenserArt.Round(Floor + lipX * sin + lipY * cos) + 2;
+            var x = PixelMath.Round(pivot + lipX * cos - lipY * sin) - 2;
+            var y = PixelMath.Round(Floor + lipX * sin + lipY * cos) + 2;
             canvas.Rect(x, y, 3, Floor - y, _drainColor);
             canvas.Rect(x, y, 1, Floor - y, BarDispenserArt.Lighten(_drainColor, DrainShine));
             canvas.Rect(x - 3, Floor - 1, 9, 1, _drainColor);
@@ -401,7 +400,7 @@ public sealed partial class BarDispenserBay : Control
 
     private void DrawStream(PixelCanvas canvas, Stream stream, int from, int to)
     {
-        var frame = _reduced ? StillFrame : BarDispenserArt.Frame(stream.Age);
+        var frame = _reduced ? StillFrame : PixelMath.Frame(stream.Age);
         var length = to - from;
         switch (stream.Kind)
         {
@@ -413,7 +412,7 @@ public sealed partial class BarDispenserBay : Control
                         continue;
 
                     var x = Axis + CubeColumns[i];
-                    var y = BarDispenserArt.Round(from + length * fall) - 4;
+                    var y = PixelMath.Round(from + length * fall) - 4;
                     canvas.Rect(x, y, 5, 5, CubeEdge);
                     canvas.Rect(x + 1, y + 1, 3, 3, Cube);
                     canvas.Rect(x + 1, y + 1, 2, 1, CubeShine);
@@ -427,7 +426,7 @@ public sealed partial class BarDispenserBay : Control
                     if (frame > 4 && fall < (frame - 4) / 2f)
                         continue;
 
-                    var y = BarDispenserArt.Round(from + length * MathF.Min(1f, fall + i % 3 * 0.12f));
+                    var y = PixelMath.Round(from + length * MathF.Min(1f, fall + i % 3 * 0.12f));
                     canvas.Rect(Axis - 2 + i * 7 % 4, y, 1, 1, i % 3 == 0 ? GrainShade : Grain);
                 }
 
@@ -436,8 +435,8 @@ public sealed partial class BarDispenserBay : Control
                 // The column grows out of the nozzle, stands for a moment and then lets go of the nozzle.
                 var head = frame < 4 ? 0f : (frame - 3) / 3f;
                 var tail = frame < 2 ? (frame + 1) / 3f : 1f;
-                var top = BarDispenserArt.Round(from + length * head);
-                var bottom = BarDispenserArt.Round(from + length * tail);
+                var top = PixelMath.Round(from + length * head);
+                var bottom = PixelMath.Round(from + length * tail);
                 canvas.Rect(Axis - 2, top, 4, bottom - top, stream.Color);
                 canvas.Rect(Axis - 1, top, 1, bottom - top, BarDispenserArt.Lighten(stream.Color, StreamShine));
                 if (stream.Kind == BarStreamKind.Fizzy)
@@ -461,13 +460,12 @@ public sealed partial class BarDispenserBay : Control
 
     protected override bool HasPoint(Vector2 point)
     {
-        var scale = PixelCanvas.GetScale(UIScale);
-        var art = new Vector2i((int) MathF.Floor(point.X * UIScale / scale), (int) MathF.Floor(point.Y * UIScale / scale));
+        var art = PixelLayout.PointToArt(UIScale, point);
         if (_vessel is not { } vessel)
             return Stand.Contains(art);
 
-        var info = _probe.Get(vessel);
-        var left = BarDispenserArt.Round(Axis + (info.Left - info.Axis) * Scale) - 2;
+        var info = _sprites.Get(vessel);
+        var left = PixelMath.Round(Axis + (info.Left - info.Axis) * Scale) - 2;
         var height = info.Height * Scale + 2;
         return UIBox2i.FromDimensions(left, Floor - height, info.Width * Scale + 4, height).Contains(art);
     }

@@ -1,5 +1,7 @@
 using System.Numerics;
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Controls;
+using Content.Client._Polonium.UserInterface.PixelUi.Sprites;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -13,7 +15,6 @@ namespace Content.Client._Polonium.Kitchen.UI;
 /// </summary>
 public sealed partial class GrinderNiche : Control
 {
-    [Dependency] private IClyde _clyde = default!;
     [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private IRobustRandom _random = default!;
 
@@ -27,7 +28,6 @@ public sealed partial class GrinderNiche : Control
     private const int Tray = GrinderArt.TrayTop - Top;
     private const int StreamEnd = Tray - 12;
     private const int Scale = GrinderArt.SpriteScale;
-    private const int PictureSize = 32 * Scale;
     private const int DropIn = 10;
     private const int LeaveRise = 8;
     private const float DropTime = 0.16f;
@@ -43,16 +43,12 @@ public sealed partial class GrinderNiche : Control
     private static readonly LocId PutTip = "polonium-grinder-vessel-put";
     private static readonly LocId NoHandTip = "polonium-grinder-hand-empty";
 
-    private readonly GrinderSpriteProbe _probe;
+    private readonly PixelSpriteMeasurer _sprites;
     private readonly GrinderMassPainter _painter;
+    private readonly PixelEntityPainter _vesselPainter;
     private readonly PixelParticles _splash;
-    private readonly Action _drawPicture;
     private readonly string _takeTip;
     private readonly string _noHandTip;
-    private IRenderTexture? _picture;
-    private DrawingHandleScreen? _handle;
-    private SpriteComponent? _pictureSprite;
-    private EntityUid _pictureOf;
     private EntityUid? _vessel;
     private EntityUid? _leaving;
     private EntityUid? _hand;
@@ -62,7 +58,6 @@ public sealed partial class GrinderNiche : Control
     private float _settled = 1f;
     private float _leave;
     private float _clock;
-    private int _pictureScale;
     private bool _busy;
     private bool _reduced;
     private bool _opened;
@@ -75,13 +70,13 @@ public sealed partial class GrinderNiche : Control
     public event Action<bool>? OnPressed;
 
     /// <param name="painter">Tells the stream which colours the grains of a dry mass have.</param>
-    public GrinderNiche(GrinderSpriteProbe probe, GrinderMassPainter painter)
+    public GrinderNiche(PixelSpriteMeasurer sprites, PixelEntityPainter vesselPainter, GrinderMassPainter painter)
     {
         IoCManager.InjectDependencies(this);
 
-        _probe = probe;
+        _sprites = sprites;
+        _vesselPainter = vesselPainter;
         _painter = painter;
-        _drawPicture = DrawPicture;
         _takeTip = Loc.GetString(TakeTip);
         _noHandTip = Loc.GetString(NoHandTip);
 
@@ -142,9 +137,7 @@ public sealed partial class GrinderNiche : Control
     private void UpdateHint()
     {
         _clickable = _vessel != null ? !_busy : _hand != null;
-        var shape = _clickable ? CursorShape.Hand : CursorShape.Arrow;
-        if (DefaultCursorShape != shape)
-            DefaultCursorShape = shape;
+        this.SetClickable(_clickable);
 
         if (_vessel != null)
         {
@@ -177,18 +170,18 @@ public sealed partial class GrinderNiche : Control
         if (_vessel is { } vessel)
         {
             var above = 1f - _settled;
-            DrawVessel(handle, canvas, vessel, Tray - GrinderArt.Round(above * above * DropIn), 0.4f + 0.6f * _settled);
+            DrawVessel(canvas, vessel, Tray - PixelMath.Round(above * above * DropIn), 0.4f + 0.6f * _settled);
         }
         else if (_leaving == null)
         {
             if (_hand is { } hand && _hovered)
-                DrawVessel(handle, canvas, hand, Tray, GhostAlpha);
+                DrawVessel(canvas, hand, Tray, GhostAlpha);
             else
                 DrawOutline(canvas);
         }
 
         if (_leaving is { } leaving)
-            DrawVessel(handle, canvas, leaving, Tray - GrinderArt.Round(_leave * LeaveRise), 1f - _leave);
+            DrawVessel(canvas, leaving, Tray - PixelMath.Round(_leave * LeaveRise), 1f - _leave);
     }
 
     private void DrawStream(PixelCanvas canvas)
@@ -242,68 +235,25 @@ public sealed partial class GrinderNiche : Control
     /// <summary>
     /// Draws the vessel so that the visible part of its sprite stands on the given line under the spout.
     /// </summary>
-    private void DrawVessel(DrawingHandleScreen handle, PixelCanvas canvas, EntityUid uid, int tray, float alpha)
+    private void DrawVessel(PixelCanvas canvas, EntityUid uid, int tray, float alpha)
     {
-        if (_entMan.Deleted(uid) || !_entMan.TryGetComponent(uid, out SpriteComponent? sprite))
+        if (_entMan.Deleted(uid) || !_entMan.HasComponent<SpriteComponent>(uid))
             return;
 
-        var info = _probe.Get(uid);
-        var x = Axis - info.CenterX * Scale;
-        var y = tray - (info.Bottom + 1) * Scale;
-        if (alpha >= 1f)
-        {
-            canvas.Entity(uid, sprite, x, y, new Vector2(Scale));
-            return;
-        }
-
-        // The engine draws an entity only fully opaque, so a vessel that fades goes through a picture of its own.
-        if (_picture == null || _pictureScale != canvas.Scale)
-        {
-            _picture?.Dispose();
-            _pictureScale = canvas.Scale;
-            _picture = _clyde.CreateRenderTarget(
-                new Vector2i(PictureSize, PictureSize) * canvas.Scale,
-                new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb),
-                name: "grinder-vessel");
-        }
-
-        _pictureOf = uid;
-        _pictureSprite = sprite;
-        _handle = handle;
-        handle.RenderInRenderTarget(_picture, _drawPicture, Color.Transparent);
-        _handle = null;
-        _pictureSprite = null;
-
-        var source = UIBox2.FromDimensions(Vector2.Zero, _picture.Size);
-        canvas.Stretch(_picture.Texture, source, x - PictureSize / 2, y - PictureSize / 2, PictureSize, PictureSize, Color.White.WithAlpha(alpha));
-    }
-
-    private void DrawPicture()
-    {
-        if (_handle is not { } handle || _picture == null)
-            return;
-
-        handle.SetTransform(Matrix3x2.Identity);
-        handle.DrawEntity(_pictureOf, (Vector2) _picture.Size / 2f, new Vector2(Scale * _pictureScale), Angle.Zero, overrideDirection: Direction.South, sprite: _pictureSprite);
-    }
-
-    protected override void ExitedTree()
-    {
-        base.ExitedTree();
-
-        _picture?.Dispose();
-        _picture = null;
+        var info = _sprites.Get(uid);
+        _vesselPainter.Draw(canvas, uid, Axis - info.CenterX * Scale, tray - (info.Bottom + 1) * Scale, Scale, alpha: alpha);
     }
 
     protected override bool HasPoint(Vector2 point)
     {
-        var scale = PixelCanvas.GetScale(UIScale);
-        var art = new Vector2i((int) MathF.Floor(point.X * UIScale / scale), (int) MathF.Floor(point.Y * UIScale / scale));
+        var art = PixelLayout.PointToArt(UIScale, point);
         if (_vessel is not { } vessel)
             return Stand.Contains(art);
 
-        var info = _probe.Get(vessel);
-        return UIBox2i.FromDimensions(Axis - info.Width / 2 - 2, Tray - info.Height - 2, info.Width + 4, info.Height + 2).Contains(art);
+        var info = _sprites.Get(vessel);
+        var width = info.Width * Scale;
+        var height = info.Height * Scale;
+        return UIBox2i.FromDimensions(Axis - width / 2 - 2, Tray - height - 2, width + 4, height + 2).Contains(art);
     }
 
     protected override void MouseEntered()

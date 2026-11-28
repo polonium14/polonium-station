@@ -7,22 +7,45 @@ using Robust.Client.ResourceManagement;
 namespace Content.Client._Polonium.UserInterface.PixelUi;
 
 /// <summary>
-/// A pixel font together with the size of its own pixels, measured in art pixels.
+/// A font together with the size of its own pixels, measured in art pixels.
 /// </summary>
 /// <param name="Scale">How many art pixels one pixel of the font covers.</param>
 /// <param name="CapTop">Rows between the top of a text line and the top of a capital letter.</param>
 /// <param name="CapHeight">Height of a capital letter in font pixels.</param>
 public readonly record struct PixelFont(Font Font, float Scale, int CapTop, int CapHeight)
 {
+    public const string Ellipsis = "…";
+
     private const string Tiny5Path = "/Fonts/_Polonium/Tiny5/Tiny5-Regular.ttf";
+    private const string Jersey10Path = "/Fonts/_Polonium/Jersey10/Jersey10-Regular.ttf";
+    private const string Jersey15Path = "/Fonts/_Polonium/Jersey15/Jersey15-Regular.ttf";
     private const string PlainPath = "/Fonts/Atkinson/AtkinsonHyperlegibleNext-Regular.ttf";
 
     /// <summary>
+    /// The font of captions on device bodies and keys.
     /// Tiny5 is drawn on an 8 pixel em. The engine renders 4/3 pixels per point, so that is size 6.
     /// </summary>
     public static PixelFont Tiny5(IResourceCache cache)
     {
         return new PixelFont(cache.GetFont(Tiny5Path, 6), 1f, 2, 5);
+    }
+
+    /// <summary>
+    /// The coarser drawing of the screen font, see <see cref="PixelJersey"/>.
+    /// Jersey 10 is drawn on a 56/3 pixel em, which is size 14.
+    /// </summary>
+    public static PixelFont Jersey10(IResourceCache cache)
+    {
+        return new PixelFont(cache.GetFont(Jersey10Path, 14), 1f, 5, 10);
+    }
+
+    /// <summary>
+    /// The finer drawing of the screen font, see <see cref="PixelJersey"/>.
+    /// Jersey 15 is drawn on a 27 pixel em, which is size 27 at three quarters of the engine's scale.
+    /// </summary>
+    public static PixelFont Jersey15(IResourceCache cache)
+    {
+        return new PixelFont(cache.GetFont(Jersey15Path, 27), 0.75f, 6, 15);
     }
 
     /// <summary>
@@ -60,6 +83,14 @@ public readonly record struct PixelFont(Font Font, float Scale, int CapTop, int 
     }
 
     /// <summary>
+    /// Width of the text as it is seen, without the empty column after its last glyph. In the units of <see cref="Measure"/>.
+    /// </summary>
+    public int Width(ReadOnlySpan<char> text, int pixelScale = 1)
+    {
+        return Math.Max(0, Measure(text, pixelScale) - Trail(pixelScale));
+    }
+
+    /// <summary>
     /// How many characters from the start of the text fit into the given width, which is in the units of <see cref="Measure"/>.
     /// </summary>
     public int Fit(ReadOnlySpan<char> text, int width, int pixelScale = 1)
@@ -80,6 +111,19 @@ public readonly record struct PixelFont(Font Font, float Scale, int CapTop, int 
         }
 
         return count;
+    }
+
+    /// <summary>
+    /// The text itself when it fits into the given width, otherwise its start with an ellipsis.
+    /// The width is in the units of <see cref="Measure"/>.
+    /// </summary>
+    public string Ellipsize(string text, int width, int pixelScale = 1)
+    {
+        if (Width(text, pixelScale) <= width)
+            return text;
+
+        var kept = Fit(text, width - Measure(Ellipsis, pixelScale), pixelScale);
+        return text.Substring(0, kept).TrimEnd() + Ellipsis;
     }
 
     private static int Decode(ReadOnlySpan<char> text, out Rune rune)
