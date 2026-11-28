@@ -1005,8 +1005,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 6.5,2.5
-    - type: Thruster
-      enabled: False
   - uid: 167
     components:
     - type: Transform
