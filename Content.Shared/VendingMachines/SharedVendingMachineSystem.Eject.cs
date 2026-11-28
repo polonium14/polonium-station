@@ -1,3 +1,4 @@
+using Content.Shared._Polonium.VendingMachines; // Polonium
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Advertise.Components;
@@ -156,6 +157,13 @@ public abstract partial class SharedVendingMachineSystem
             Deny((uid, vendComponent), ejectComponent: ejectComponent);
             return;
         }
+
+        // Polonium: paid vending machines charge the user before the vend starts
+        var attempt = new VendingMachineVendAttemptEvent(user, entry.ID, type);
+        RaiseLocalEvent(uid, ref attempt);
+        if (attempt.Cancelled)
+            return;
+        // Polonium end
 
         // Start Ejecting and prevent users from ordering while anim playing
         ejectComponent.EjectEnd = Timing.CurTime + ejectComponent.EjectDelay;

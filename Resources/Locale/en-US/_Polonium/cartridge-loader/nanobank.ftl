@@ -41,6 +41,7 @@ nanobank-history-cash-withdrawal = Cash withdrawn
 nanobank-history-card-linked = Linked to a new ID card
 nanobank-history-pin-lockout = [color=red]Locked after wrong PINs[/color]
 nanobank-history-admin = Correction by Central Command
+nanobank-history-purchase = Purchase: { $counterparty }
 nanobank-history-unknown = Unknown transaction
 
 nanobank-popup-no-account = This ID card opens no bank account.

@@ -170,6 +170,7 @@ public sealed partial class NanoBankUiFragment : BoxContainer
             PersonalBankTransactionKind.CardLinked => "nanobank-history-card-linked",
             PersonalBankTransactionKind.PinLockout => "nanobank-history-pin-lockout",
             PersonalBankTransactionKind.AdminAdjustment => "nanobank-history-admin",
+            PersonalBankTransactionKind.Purchase => "nanobank-history-purchase",
             _ => "nanobank-history-unknown",
         };
     }

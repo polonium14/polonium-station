@@ -1,4 +1,5 @@
-﻿using Content.Client._Polonium.VendingMachines.UI;
+﻿using Content.Client._Polonium.Economy;
+using Content.Client._Polonium.VendingMachines.UI;
 using Content.Client.VendingMachines;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
@@ -99,8 +100,9 @@ public sealed partial class VendingMachineKeypadBoundUserInterface(EntityUid own
             return VendingMachineKeypadFeedback.Denied;
         }
 
-        // optimistic
-        _menu?.PlayVendAnimation(slotIndex);
+        // optimistic, except for paid items: only the server knows whether the user can pay
+        if (EntMan.System<PaidVendingSystem>().GetPrice(Owner, selectedItem.ID) == null)
+            _menu?.PlayVendAnimation(slotIndex);
 
         SendPredictedMessage(new VendingMachineEjectMessage(selectedItem.Type, selectedItem.ID));
         return VendingMachineKeypadFeedback.Success;

@@ -35,6 +35,21 @@ Program NanoBank jest w każdym PDA. Pokazuje saldo, następną wypłatę i hist
 - wypłacić gotówkę: podaj kwotę i PIN, a spesos trafią do twojej ręki,
 - wpłacić gotówkę: użyj spesos na PDA z kartą w środku, PIN nie jest potrzebny.
 
+## Płatne automaty
+Część automatów jest płatna: z papierosami, grami, ubraniami, kostiumami i przypinkami, a także z przekąskami, napojami, gorącymi napojami i zestawami Happy Honk. Cena płatnej pozycji jest w rogu jej okienka w automacie. Ta sama rzecz kosztuje tyle samo w każdym automacie.
+
+<Box>
+  <GuideEntityEmbed Entity="VendingMachineCigs"/>
+  <GuideEntityEmbed Entity="VendingMachineCola"/>
+  <GuideEntityEmbed Entity="VendingMachineCoffee"/>
+</Box>
+
+Płacisz kartą ID, którą masz w PDA albo w ręce, bez PIN-u. Każdy zakup trafia do historii konta w NanoBanku, a pieniądze idą na konto Serwisu. Jedzenie jest bardzo tanie: napoje w puszkach kosztują 5 spesos, przekąski 10, a posiłki i gorące napoje 15.
+
+Bez karty z kontem albo bez dość pieniędzy płatnej pozycji nie kupisz, ale darmowe działają jak zawsze. Leki, ubrania i sprzęt do pracy oraz WięźnioMat są darmowe. Przedmioty wyrzucone przez uszkodzony albo zhakowany automat są za darmo.
+
+Uważaj na kartę: kto ją ma, może płacić nią w automatach bez PIN-u. Obcy zakup zobaczysz w historii konta.
+
 ## Zgubiona karta
 Jeśli zgubisz kartę albo dostaniesz nową, włóż nową kartę do PDA i otwórz NanoBank. Wpisz numer konta i PIN, żeby przypiąć konto do nowej karty. Stara karta przestanie wtedy działać.
 

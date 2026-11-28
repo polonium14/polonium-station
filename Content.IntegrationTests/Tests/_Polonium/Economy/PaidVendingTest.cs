@@ -1,0 +1,178 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Numerics;
+using Content.IntegrationTests.Fixtures;
+using Content.Server._Polonium.Economy;
+using Content.Server.Cargo.Systems;
+using Content.Shared.Power.EntitySystems;
+using Content.Server.Station.Systems;
+using Content.Shared._Polonium.Economy;
+using Content.Shared.Cargo.Components;
+using Content.Shared.Cargo.Prototypes;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Mind;
+using Content.Shared.Roles;
+using Content.Shared.Station.Components;
+using Content.Shared.VendingMachines;
+using Content.Shared.VendingMachines.Components;
+using NUnit.Framework;
+using Robust.Shared.GameObjects;
+using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
+
+namespace Content.IntegrationTests.Tests._Polonium.Economy;
+
+[TestFixture]
+[TestOf(typeof(PaidVendingSystem))]
+public sealed class PaidVendingTest : GameTest
+{
+    private static readonly ProtoId<JobPrototype> Engineer = "StationEngineer";
+    private static readonly ProtoId<CargoAccountPrototype> Service = "Service";
+    private static readonly EntProtoId IdCard = "PassengerIDCard";
+    private static readonly EntProtoId Mob = "MobHuman";
+    private static readonly EntProtoId Cigs = "VendingMachineCigs";
+    private static readonly EntProtoId CigPack = "CigPackGreen";
+
+    /// <summary>
+    /// The prisoner vendor inherits the paid component from the snack machine, so its items must stay unpriced.
+    /// </summary>
+    private static readonly EntProtoId Sustenance = "VendingMachineSustenance";
+
+    private const double SellValueMargin = 1.25;
+
+    /// <summary>
+    /// Every item a paid machine can sell has a price, the price is above its cargo sell value,
+    /// and the prisoner vendor stays free.
+    /// </summary>
+    [Test]
+    public async Task PaidMachinesHavePrices()
+    {
+        var server = Pair.Server;
+        var protoMan = server.ProtoMan;
+        var compFact = server.ResolveDependency<IComponentFactory>();
+
+        await server.WaitAssertion(() =>
+        {
+            var paid = server.EntMan.System<PaidVendingSystem>();
+            var pricing = server.EntMan.System<PricingSystem>();
+            var paidName = compFact.GetComponentName<PaidVendingMachineComponent>();
+            var vendingName = compFact.GetComponentName<VendingMachineComponent>();
+            var checkedItems = new HashSet<string>();
+
+            Assert.Multiple(() =>
+            {
+                foreach (var tier in protoMan.EnumeratePrototypes<VendingPriceTierPrototype>())
+                {
+                    Assert.That(tier.Price, Is.GreaterThan(0), $"Vending price tier {tier.ID} is free.");
+                }
+
+                foreach (var proto in protoMan.EnumeratePrototypes<EntityPrototype>())
+                {
+                    if (proto.Abstract
+                        || !proto.Components.ContainsKey(paidName)
+                        || !proto.TryGetComponent<VendingMachineComponent>(vendingName, out var vending)
+                        || !protoMan.TryIndex(vending.PackPrototypeId, out var pack))
+                        continue;
+
+                    // The prisoner vendor's emag stock is shared with the drink machines and may stay priced.
+                    var items = pack.StartingInventory.Keys
+                        .Concat(pack.ContrabandInventory?.Keys ?? Enumerable.Empty<EntProtoId>())
+                        .Concat(proto.ID == Sustenance ? Enumerable.Empty<EntProtoId>() : pack.EmaggedInventory?.Keys ?? Enumerable.Empty<EntProtoId>());
+
+                    foreach (var item in items)
+                    {
+                        var price = paid.GetPrice(item);
+                        if (proto.ID == Sustenance)
+                        {
+                            Assert.That(price, Is.Null, $"{item} in {Sustenance} has a price, but prisoners can't pay.");
+                            continue;
+                        }
+
+                        Assert.That(price, Is.Not.Null, $"{item} in paid machine {proto.ID} has no price in vending_prices.yml.");
+                        if (price == null || !checkedItems.Add(item))
+                            continue;
+
+                        var sellValue = pricing.GetEstimatedPrice(protoMan.Index(item));
+                        Assert.That(price.Value, Is.GreaterThanOrEqualTo(sellValue * SellValueMargin),
+                            $"{item} costs {price} but sells on a pallet for {sellValue:F0}, so buying and selling it makes money.");
+                    }
+                }
+            });
+        });
+    }
+
+    /// <summary>
+    /// Buying a priced item takes the price from the card's account and pays it to Service.
+    /// Without enough money nothing is vended and nothing is charged.
+    /// </summary>
+    [Test]
+    public async Task PurchaseChargesAccount()
+    {
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+        var map = await Pair.CreateTestMap();
+
+        var bank = entMan.System<PersonalBankSystem>();
+        var paid = entMan.System<PaidVendingSystem>();
+        var cargo = entMan.System<CargoSystem>();
+        var vending = entMan.System<SharedVendingMachineSystem>();
+        var power = entMan.System<SharedPowerReceiverSystem>();
+
+        EntityUid station = default;
+        EntityUid user = default;
+        EntityUid machine = default;
+        EntityUid poorMachine = default;
+        PersonalBankAccount account = default!;
+
+        await server.WaitPost(() =>
+        {
+            var coords = new MapCoordinates(Vector2.Zero, map.MapId);
+            station = entMan.Spawn();
+            entMan.AddComponent<StationDataComponent>(station);
+            entMan.AddComponent<StationBankAccountComponent>(station);
+            var personalBank = entMan.AddComponent<PersonalBankComponent>(station);
+            entMan.System<ServerStationSystem>().AddGridToStation(station, map.Grid);
+            cargo.TrySetBankAccount(station, Service, 0);
+
+            user = entMan.SpawnEntity(Mob, coords);
+            var card = entMan.SpawnEntity(IdCard, coords);
+            Assert.That(entMan.System<SharedHandsSystem>().TryPickupAnyHand(user, card));
+
+            var mindSystem = entMan.System<SharedMindSystem>();
+            var mind = mindSystem.CreateMind(null, "Jan Kowalski");
+            mindSystem.TransferTo(mind, user);
+            account = bank.OpenAccount((station, personalBank), "Jan Kowalski", Engineer, card, mind, null);
+
+            machine = entMan.SpawnEntity(Cigs, new EntityCoordinates(map.Grid, Vector2.Zero));
+            // A second machine, because the first one is still busy ejecting after the first purchase.
+            poorMachine = entMan.SpawnEntity(Cigs, new EntityCoordinates(map.Grid, Vector2.One));
+            power.SetNeedsPower(machine, false);
+            power.SetNeedsPower(poorMachine, false);
+        });
+
+        // The receivers only count as powered after a power update.
+        await Pair.RunTicksSync(5);
+
+        await server.WaitAssertion(() =>
+        {
+            var vendComp = entMan.GetComponent<VendingMachineComponent>(machine);
+            var price = paid.GetPrice(CigPack)!.Value;
+            var startStock = vendComp.Inventory[CigPack].Amount;
+            var startBalance = account.Balance;
+
+            vending.AuthorizedVend(machine, user, InventoryType.Regular, CigPack, vendComp);
+            Assert.That(vendComp.Inventory[CigPack].Amount, Is.EqualTo(startStock - 1));
+            Assert.That(account.Balance, Is.EqualTo(startBalance - price));
+            Assert.That(account.History.Last().Kind, Is.EqualTo(PersonalBankTransactionKind.Purchase));
+            Assert.That(cargo.GetBalanceFromAccount(station, Service), Is.EqualTo(price), "The payment goes to Service.");
+
+            var poorComp = entMan.GetComponent<VendingMachineComponent>(poorMachine);
+            account.Balance = price - 1;
+
+            vending.AuthorizedVend(poorMachine, user, InventoryType.Regular, CigPack, poorComp);
+            Assert.That(poorComp.Inventory[CigPack].Amount, Is.EqualTo(startStock), "Nothing is vended without enough money.");
+            Assert.That(account.Balance, Is.EqualTo(price - 1), "Nothing is charged for a refused vend.");
+            Assert.That(cargo.GetBalanceFromAccount(station, Service), Is.EqualTo(price));
+        });
+    }
+}

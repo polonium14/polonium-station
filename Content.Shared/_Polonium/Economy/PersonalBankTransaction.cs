@@ -31,4 +31,5 @@ public enum PersonalBankTransactionKind : byte
     CardLinked,
     PinLockout,
     AdminAdjustment,
+    Purchase,
 }

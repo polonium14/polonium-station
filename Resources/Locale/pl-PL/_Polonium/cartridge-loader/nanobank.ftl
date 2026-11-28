@@ -41,6 +41,7 @@ nanobank-history-cash-withdrawal = Wypłata gotówki
 nanobank-history-card-linked = Przypięcie do nowej karty ID
 nanobank-history-pin-lockout = [color=red]Blokada po błędnych PIN-ach[/color]
 nanobank-history-admin = Korekta Centralnego Dowództwa
+nanobank-history-purchase = Zakup: { $counterparty }
 nanobank-history-unknown = Nieznana transakcja
 
 nanobank-popup-no-account = Ta karta ID nie otwiera żadnego konta bankowego.

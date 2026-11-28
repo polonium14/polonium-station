@@ -6,6 +6,12 @@ payday-radio-shortfall = Payroll: not enough funds on "{ $account }", salaries w
 
 payday-central-command = Central Command
 
+paid-vending-no-account = You need an ID card with a bank account to pay here.
+paid-vending-insufficient-funds = Not enough money: this costs { $price } spesos and you have { $balance }.
+paid-vending-paid = Paid { $price } spesos.
+vending-machine-keypad-price = { $price } sp
+vending-machine-keypad-price-tooltip = Price: { $price } spesos, paid with your ID card.
+
 guide-entry-economy = Economy
 
 command-description-personalbank-list =

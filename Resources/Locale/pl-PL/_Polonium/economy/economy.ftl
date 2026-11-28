@@ -6,6 +6,12 @@ payday-radio-shortfall = Księgowość: za mało środków na koncie „{ $accou
 
 payday-central-command = Centralne Dowództwo
 
+paid-vending-no-account = Żeby tu zapłacić, potrzebujesz karty ID z kontem bankowym.
+paid-vending-insufficient-funds = Za mało pieniędzy: to kosztuje { $price } spesos, a masz { $balance }.
+paid-vending-paid = Zapłacono { $price } spesos.
+vending-machine-keypad-price = { $price } sp
+vending-machine-keypad-price-tooltip = Cena: { $price } spesos, płatne kartą ID.
+
 guide-entry-economy = Ekonomia
 
 command-description-personalbank-list =
