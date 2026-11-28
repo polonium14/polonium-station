@@ -1,18 +1,4 @@
 ﻿Entries:
-- author: JacksonBailey
-  changes:
-  - message: Windoors no longer close on their own when someone is standing in them.
-    type: Tweak
-  id: 9664
-  time: '2026-04-24T11:52:23.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/40519
-- author: Princess-Cheeseballs
-  changes:
-  - message: Randomly generated characters will now be colored correctly.
-    type: Fix
-  id: 9665
-  time: '2026-04-24T15:57:58.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43380
 - author: Tuchila-Adi-Bogdan
   changes:
   - message: You can no longer eat with the radiation hood on.
@@ -5243,3 +5229,18 @@
   id: 10158
   time: '2026-11-28T15:37:22.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1327
+- author: Nikita
+  changes:
+  - message: "Okno mikrofal\xF3wki z otwartymi drzwiczkami nie przechwytuje ju\u017C\
+      \ klikni\u0119\u0107 po swojej lewej stronie."
+    type: Fix
+  id: 10159
+  time: '2026-11-28T16:47:18.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1334
+- author: Nikita
+  changes:
+  - message: "Dodano skaner masy na statek abduktor\xF3w"
+    type: Add
+  id: 10160
+  time: '2026-11-28T16:47:07.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1335
