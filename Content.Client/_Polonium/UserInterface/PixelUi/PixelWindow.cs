@@ -121,6 +121,7 @@ public abstract partial class PixelWindow : BaseWindow
 
     /// <summary>
     /// Whether a point of the picture lies on the device. The mouse passes through everything else to the game.
+    /// Asked only about points inside <see cref="ArtSize"/>.
     /// </summary>
     protected abstract bool IsOnDevice(Vector2i art);
 
@@ -157,7 +158,9 @@ public abstract partial class PixelWindow : BaseWindow
 
     protected sealed override bool HasPoint(Vector2 point)
     {
-        return IsOnDevice(ToArt(point));
+        // The engine asks about every point of the screen, not only about those inside the window.
+        var art = ToArt(point);
+        return art.X >= 0 && art.Y >= 0 && art.X < ArtSize.X && art.Y < ArtSize.Y && IsOnDevice(art);
     }
 
     protected sealed override DragMode GetDragModeFor(Vector2 relativeMousePos)
