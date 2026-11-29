@@ -132,6 +132,57 @@ public sealed class PersonalBankTest : GameTest
     }
 
     /// <summary>
+    /// A raise from the accounting console isn't subsidized, so it comes out of the department's budget;
+    /// an advance is taken back from the next salary and that part stays with the department;
+    /// a frozen account gets no salary.
+    /// </summary>
+    [Test]
+    [EnsureCVar(Side.Server, typeof(CCVars), nameof(CCVars.EconomyPaydayMinPlaytime), 0f)]
+    public async Task RaiseAdvanceAndFreezeOnPayday()
+    {
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+        var map = await Pair.CreateTestMap();
+
+        var bank = entMan.System<PersonalBankSystem>();
+        var payday = entMan.System<PaydaySystem>();
+        var cargo = entMan.System<CargoSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var station = CreateStation(entMan);
+            var account = OpenAccount(entMan, bank, station, map.MapId, "Jan Kowalski");
+            var user = entMan.Spawn();
+
+            Assert.That(bank.TrySetSalaryMultiplier(station, account, 1.5f, "Kierownik", user), Is.EqualTo(PersonalBankResult.Success));
+            Assert.That(bank.GetSalary(account).Amount, Is.EqualTo(300));
+
+            cargo.TrySetBankAccount(station.Owner, Engineering, 0);
+            payday.StartCycle(station);
+            Assert.That(cargo.GetBalanceFromAccount(station.Owner, Engineering), Is.EqualTo(220),
+                "The subsidy covers the salary without the raise.");
+
+            cargo.TrySetBankAccount(station.Owner, Engineering, 1000);
+            Assert.That(bank.TryGiveAdvance(station, account, 100, "Kierownik", user), Is.EqualTo(PersonalBankResult.Success));
+            Assert.That(cargo.GetBalanceFromAccount(station.Owner, Engineering), Is.EqualTo(900));
+
+            var before = account.Balance;
+            payday.RunPayday(station);
+            Assert.That(account.Balance, Is.EqualTo(before + 300 - 100), "The advance comes out of the salary.");
+            Assert.That(account.AdvanceOwed, Is.Zero);
+            Assert.That(account.History.Last().Kind, Is.EqualTo(PersonalBankTransactionKind.AdvanceRepaid));
+            Assert.That(cargo.GetBalanceFromAccount(station.Owner, Engineering), Is.EqualTo(700),
+                "The department pays only the part of the salary that isn't the advance coming back.");
+
+            bank.SetFrozen(station, account, true, "Kierownik", user);
+            before = account.Balance;
+            payday.RunPayday(station);
+            Assert.That(account.Balance, Is.EqualTo(before), "A frozen account gets no salary.");
+            Assert.That(cargo.GetBalanceFromAccount(station.Owner, Engineering), Is.EqualTo(700));
+        });
+    }
+
+    /// <summary>
     /// Jobs outside every department are paid by Central Command in full, without touching any station budget.
     /// </summary>
     [Test]

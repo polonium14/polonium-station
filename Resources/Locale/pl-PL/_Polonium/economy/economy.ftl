@@ -9,6 +9,7 @@ payday-central-command = Centralne Dowództwo
 paid-vending-no-account = Żeby tu zapłacić, potrzebujesz karty ID z kontem bankowym.
 paid-vending-insufficient-funds = Za mało pieniędzy: to kosztuje { $price } spesos, a masz { $balance }.
 paid-vending-paid = Zapłacono { $price } spesos.
+paid-vending-frozen = Twoje konto jest zamrożone, więc nie można nim płacić.
 vending-machine-keypad-price = { $price } sp
 vending-machine-keypad-price-tooltip = Cena: { $price } spesos, płatne kartą ID.
 
@@ -50,6 +51,41 @@ economy-round-end-slot-machines = - jednoręcy bandyci przyjęli {$stakes} speso
 economy-round-end-richest-header = - najbogatsi na koniec rundy:
 economy-round-end-richest = {"  "}{$place}. {$name} ({$job}): {$balance} spesos
 economy-round-end-unknown-job = nieznana praca
+
+accounting-console-window-title = Konsola księgowa
+accounting-console-id-slot = karta ID
+accounting-console-insert-card = Włóż kartę ID
+accounting-console-hint-no-card = Włóż kartę ID z dostępem.
+accounting-console-hint-no-access = Ta karta ID nie ma dostępu do konsoli księgowej.
+accounting-console-hint-authorized = Wybierz konto z listy.
+accounting-console-search-placeholder = Imię albo numer konta
+accounting-console-no-selection = Nie wybrano konta.
+accounting-console-account-row = {$name}: {$balance}
+accounting-console-account-row-frozen = {$name}: {$balance} (zamrożone)
+accounting-console-account-tooltip = {$name}, {$job}, konto {$number}
+accounting-console-details = [bold]{$name}[/bold], konto {$number}
+    {$job}
+    Saldo: [color=yellow]{$balance} spesos[/color]
+    Pensja: {$salary} spesos na wypłatę ({$percent}%)
+    Zaliczka do spłaty: {$advance} spesos
+    { $frozen ->
+        [true] [color=red]Konto zamrożone[/color]
+        *[false] Konto aktywne
+    }
+accounting-console-multiplier-label = Pensja:
+accounting-console-multiplier = {$percent}%
+accounting-console-set-multiplier-button = Ustaw pensję
+accounting-console-advance-placeholder = Kwota zaliczki
+accounting-console-advance-button = Wypłać zaliczkę
+accounting-console-freeze-button = Zamroź konto
+accounting-console-unfreeze-button = Odmroź konto
+accounting-console-hint-own = Nie możesz zmieniać konta swojej karty ID.
+accounting-console-hint-fixed = Tę pensję ustala Centralne Dowództwo, więc nie da się jej tu zmienić ani dać zaliczki.
+accounting-console-hint-advance = Zaliczka to najwyżej jedna pensja ({$max} spesos). Płaci ją dział, a odbiera z najbliższych wypłat.
+accounting-console-history-header = Historia
+accounting-console-error-access = Karta ID w konsoli nie ma dostępu.
+accounting-console-error-no-account = Na tej stacji nie ma takiego konta.
+accounting-console-error-own = Nie możesz zmieniać konta swojej karty ID.
 
 guide-entry-economy = Ekonomia
 

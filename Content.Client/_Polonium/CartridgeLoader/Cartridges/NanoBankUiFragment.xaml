@@ -20,6 +20,8 @@
                 <RichTextLabel Name="BalanceLabel" Margin="0 4 0 0"/>
                 <RichTextLabel Name="SalaryLabel"/>
                 <RichTextLabel Name="LockedLabel"/>
+                <RichTextLabel Name="FrozenLabel"/>
+                <RichTextLabel Name="AdvanceLabel"/>
 
                 <Label Text="{Loc 'nanobank-transfer-header'}" StyleClasses="LabelSubText" Margin="0 8 0 0"/>
                 <BoxContainer Orientation="Horizontal" HorizontalExpand="True">

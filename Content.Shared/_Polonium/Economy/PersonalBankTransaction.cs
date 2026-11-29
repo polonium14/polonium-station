@@ -33,4 +33,9 @@ public enum PersonalBankTransactionKind : byte
     AdminAdjustment,
     Purchase,
     PrivateOrder,
+    SalaryChanged,
+    Frozen,
+    Unfrozen,
+    Advance,
+    AdvanceRepaid,
 }

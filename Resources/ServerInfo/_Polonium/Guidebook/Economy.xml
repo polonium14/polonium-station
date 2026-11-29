@@ -28,6 +28,21 @@ Pensję dostaje tylko ktoś, kto żyje, nie leży w kriosnie i jest w rundzie co
 ## Skąd dział ma pieniądze
 Na początku każdego 15-minutowego cyklu Centralne Dowództwo wpłaca na konto działu dotację o 10% większą niż suma pensji jego ludzi. Jeśli szef wyda te pieniądze, na przykład na zamówienia w logistyce, przy wypłacie zabraknie środków. Wtedy każdy w dziale dostaje taki sam procent pensji, a radio działu ogłasza brak środków.
 
+## Konsola księgowa
+Kierownik Personelu ma w szafce płytkę konsoli księgowej i buduje ją sam. Zapasową płytkę wydrukuje drukarka płytek. Konsola działa tylko z kartą ID z dostępem Kierownika Personelu włożoną do slotu, więc mogą jej używać Kierownik Personelu i Kapitan.
+
+<Box>
+  <GuideEntityEmbed Entity="ComputerAccounting"/>
+</Box>
+
+Konsola pokazuje wszystkie konta stacji z saldem i historią. Na wybranym koncie możesz:
+
+- zmienić pensję od 50% do 150% w krokach co 10%,
+- zamrozić konto: nie płaci wtedy niczym i nie dostaje pensji, ale przelewy na nie dochodzą,
+- wypłacić zaliczkę, najwyżej jedną pensję: płaci ją dział, a odbiera z najbliższych wypłat.
+
+Podwyżkę płaci dział z własnego budżetu, bo dotacja Centralnego Dowództwa pokrywa tylko zwykłe pensje. Nie zmienisz konta własnej karty ID, więc Kierownikowi Personelu pensję zmienia Kapitan, a Kapitanowi Kierownik Personelu. Pensji opłacanych przez Centralne Dowództwo nie da się zmienić ani dostać na nie zaliczki. Każda zmiana zostaje w historii konta z nazwiskiem osoby, która jej dokonała.
+
 ## NanoBank
 Program NanoBank jest w każdym PDA. Pokazuje saldo, następną wypłatę i historię konta karty, która jest w PDA. W NanoBanku możesz:
 

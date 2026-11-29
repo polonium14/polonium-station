@@ -57,6 +57,9 @@ public sealed partial class PrivateOrderSystem : EntitySystem
             || !orders.Orders.ContainsKey(CargoAccount))
             return "private-order-error-no-cargo";
 
+        if (account.Frozen)
+            return PersonalBankSystem.GetErrorLocId(PersonalBankResult.Frozen);
+
         var price = _catalog.GetPrice(station, product);
 
         var pinResult = _bank.TryUsePin(station, account, pin, user);

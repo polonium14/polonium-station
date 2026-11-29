@@ -17,6 +17,8 @@ nanobank-balance = Balance: [color=yellow]{ $balance } spesos[/color]
 nanobank-salary = Salary: { $salary } spesos, next payday at { $time }
 nanobank-salary-not-started = Salary: { $salary } spesos, paydays start with the round
 nanobank-locked = [color=red]Locked after wrong PINs until { $time }.[/color]
+nanobank-frozen = [color=red]The Head of Personnel froze this account: it can't pay and gets no salary.[/color]
+nanobank-advance-owed = Advance to pay back from the next paydays: {$amount} spesos
 nanobank-recipient = Recipient: { $name }
 nanobank-recipient-not-found = No account with this number.
 
@@ -62,6 +64,11 @@ nanobank-history-pin-lockout = [color=red]Locked after wrong PINs[/color]
 nanobank-history-admin = Correction by Central Command
 nanobank-history-purchase = Purchase: { $counterparty }
 nanobank-history-private-order = Order: { $counterparty }
+nanobank-history-salary-changed = Salary set to {$percent}% by {$counterparty}
+nanobank-history-frozen = [color=red]Account frozen by {$counterparty}[/color]
+nanobank-history-unfrozen = Account unfrozen by {$counterparty}
+nanobank-history-advance = Salary advance from {$counterparty}
+nanobank-history-advance-repaid = Advance paid back from the salary
 nanobank-history-unknown = Unknown transaction
 
 nanobank-popup-no-account = This ID card opens no bank account.
@@ -81,4 +88,8 @@ nanobank-error-locked = The account is locked after wrong PINs.
 nanobank-error-locked-now = Wrong PIN. The account is now locked for a while.
 nanobank-error-wrong-pin = Wrong PIN.
 nanobank-error-card-in-use = This ID card already opens an account.
+nanobank-error-frozen = The account is frozen.
+nanobank-error-fixed-salary = Central Command sets this salary.
+nanobank-error-advance-outstanding = The previous advance isn't paid back yet.
+nanobank-error-department-short = The department has too little money for that.
 nanobank-error-unknown = The operation failed.

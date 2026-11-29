@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Client._Polonium.Economy.UI;
 using Content.Client.Cargo.UI;
 using Content.Client.Message;
 using Content.Shared._Polonium.CartridgeLoader.Cartridges;
@@ -154,12 +155,20 @@ public sealed partial class NanoBankUiFragment : BoxContainer
         BalanceLabel.SetMarkup(Loc.GetString("nanobank-balance", ("balance", state.Balance)));
 
         SalaryLabel.SetMarkup(state.NextPayday is { } payday
-            ? Loc.GetString("nanobank-salary", ("salary", state.Salary), ("time", FormatTime(payday)))
+            ? Loc.GetString("nanobank-salary", ("salary", state.Salary), ("time", PersonalBankHistoryRow.FormatTime(payday)))
             : Loc.GetString("nanobank-salary-not-started", ("salary", state.Salary)));
 
         LockedLabel.Visible = state.LockedUntil != null;
         if (state.LockedUntil is { } locked)
-            LockedLabel.SetMarkup(Loc.GetString("nanobank-locked", ("time", FormatTime(locked))));
+            LockedLabel.SetMarkup(Loc.GetString("nanobank-locked", ("time", PersonalBankHistoryRow.FormatTime(locked))));
+
+        FrozenLabel.Visible = state.Frozen;
+        if (state.Frozen)
+            FrozenLabel.SetMarkup(Loc.GetString("nanobank-frozen"));
+
+        AdvanceLabel.Visible = state.AdvanceOwed > 0;
+        if (state.AdvanceOwed > 0)
+            AdvanceLabel.SetMarkup(Loc.GetString("nanobank-advance-owed", ("amount", state.AdvanceOwed)));
 
         RecipientLabel.Visible = state.RecipientNumber != null;
         RecipientLabel.Text = state.RecipientName is { } name
@@ -172,7 +181,7 @@ public sealed partial class NanoBankUiFragment : BoxContainer
 
         foreach (var entry in state.History)
         {
-            AddHistoryEntry(entry);
+            HistoryContainer.AddChild(PersonalBankHistoryRow.Create(entry));
         }
     }
 
@@ -276,61 +285,5 @@ public sealed partial class NanoBankUiFragment : BoxContainer
         ConfirmBalance.SetMarkup(Loc.GetString("nanobank-shop-balance-after", ("balance", after), ("enough", after >= 0)));
         PayButton.Text = Loc.GetString("nanobank-shop-pay-button", ("price", price));
         PayButton.Disabled = after < 0;
-    }
-
-    private void AddHistoryEntry(PersonalBankTransaction entry)
-    {
-        var row = new BoxContainer
-        {
-            Orientation = LayoutOrientation.Horizontal,
-            HorizontalExpand = true,
-            Margin = new Thickness(0, 2),
-        };
-
-        row.AddChild(new Label
-        {
-            Text = FormatTime(entry.Time),
-            Margin = new Thickness(0, 0, 8, 0),
-        });
-
-        var description = new RichTextLabel { HorizontalExpand = true };
-        description.SetMarkup(Loc.GetString(GetDescriptionLocId(entry.Kind),
-            ("counterparty", FormattedMessage.EscapeText(entry.Counterparty ?? string.Empty)),
-            ("percent", entry.Percent)));
-        row.AddChild(description);
-
-        if (entry.Amount != 0)
-        {
-            var amount = new RichTextLabel();
-            amount.SetMarkup(Loc.GetString("nanobank-history-amount", ("amount", entry.Amount), ("positive", entry.Amount > 0)));
-            row.AddChild(amount);
-        }
-
-        HistoryContainer.AddChild(row);
-    }
-
-    private static string FormatTime(TimeSpan time)
-    {
-        return time.ToString(@"hh\:mm");
-    }
-
-    private static LocId GetDescriptionLocId(PersonalBankTransactionKind kind)
-    {
-        return kind switch
-        {
-            PersonalBankTransactionKind.Opened => "nanobank-history-opened",
-            PersonalBankTransactionKind.Salary => "nanobank-history-salary",
-            PersonalBankTransactionKind.SalaryMissed => "nanobank-history-salary-missed",
-            PersonalBankTransactionKind.TransferIn => "nanobank-history-transfer-in",
-            PersonalBankTransactionKind.TransferOut => "nanobank-history-transfer-out",
-            PersonalBankTransactionKind.CashDeposit => "nanobank-history-cash-deposit",
-            PersonalBankTransactionKind.CashWithdrawal => "nanobank-history-cash-withdrawal",
-            PersonalBankTransactionKind.CardLinked => "nanobank-history-card-linked",
-            PersonalBankTransactionKind.PinLockout => "nanobank-history-pin-lockout",
-            PersonalBankTransactionKind.AdminAdjustment => "nanobank-history-admin",
-            PersonalBankTransactionKind.Purchase => "nanobank-history-purchase",
-            PersonalBankTransactionKind.PrivateOrder => "nanobank-history-private-order",
-            _ => "nanobank-history-unknown",
-        };
     }
 }

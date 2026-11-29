@@ -228,6 +228,8 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
                 Salary = _bank.GetSalary(account).Amount,
                 NextPayday = _payday.GetNextPayday(station.Value),
                 LockedUntil = _bank.IsLocked(account) ? _payday.ToRoundTime(account.LockedUntil) : null,
+                Frozen = account.Frozen,
+                AdvanceOwed = account.AdvanceOwed,
                 History = new(account.History),
                 RecipientNumber = ent.Comp.RecipientNumber,
             };

@@ -107,8 +107,9 @@ public sealed partial class PaydaySystem : EntitySystem
         var owed = new Dictionary<ProtoId<CargoAccountPrototype>, int>();
         foreach (var account in station.Comp.Accounts.Values)
         {
-            // Salaries Central Command pays directly need no subsidy.
-            if (!IsEligible(account, TimeSpan.Zero) || _bank.GetSalary(account) is not { Amount: > 0, Account: { } department } salary)
+            // Salaries Central Command pays directly need no subsidy. Raises from the accounting console aren't
+            // subsidized, so they cost the department.
+            if (!IsEligible(account, TimeSpan.Zero) || _bank.GetBaseSalary(account) is not { Amount: > 0, Account: { } department } salary)
                 continue;
 
             owed[department] = owed.GetValueOrDefault(department) + salary.Amount;
@@ -144,7 +145,8 @@ public sealed partial class PaydaySystem : EntitySystem
         var centralCommandName = Loc.GetString("payday-central-command");
         foreach (var account in station.Comp.Accounts.Values)
         {
-            if (!IsEligible(account, _minPlaytime) || _bank.GetSalary(account) is not { Amount: > 0 } salary)
+            // A frozen account gets no salary until the Head of Personnel unfreezes it.
+            if (account.Frozen || !IsEligible(account, _minPlaytime) || _bank.GetSalary(account) is not { Amount: > 0 } salary)
                 continue;
 
             if (salary.Account is not { } department)
@@ -185,15 +187,19 @@ public sealed partial class PaydaySystem : EntitySystem
             foreach (var (account, salary) in payroll)
             {
                 var amount = (int) Math.Floor(salary * share);
+                var repaid = 0;
                 if (amount > 0)
                 {
                     _bank.AdjustBalance(station, account, amount, PersonalBankTransactionKind.Salary, departmentName, percent);
                     _summary.Add(station, EconomyTotal.Salaries, amount);
+
+                    // The department paid the advance already, so the part that pays it back stays with the department.
+                    repaid = _bank.RepayAdvance(station, account, amount);
                 }
                 else
                     _bank.AddHistory(station, account, PersonalBankTransactionKind.SalaryMissed, 0, departmentName, 0);
 
-                paid += amount;
+                paid += amount - repaid;
             }
 
             if (paid > 0)

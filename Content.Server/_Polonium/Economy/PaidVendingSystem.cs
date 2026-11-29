@@ -36,6 +36,12 @@ public sealed partial class PaidVendingSystem : SharedPaidVendingSystem
             return false;
         }
 
+        if (account.Frozen)
+        {
+            Refuse(machine, user, Loc.GetString("paid-vending-frozen"));
+            return false;
+        }
+
         if (account.Balance < price)
         {
             Refuse(machine, user, Loc.GetString("paid-vending-insufficient-funds",

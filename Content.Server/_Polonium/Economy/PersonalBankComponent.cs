@@ -120,6 +120,24 @@ public sealed class PersonalBankAccount
     public TimeSpan LockedUntil;
 
     /// <summary>
+    /// Set by the Head of Personnel on the accounting console. Multiplies the salary of the owner's job.
+    /// </summary>
+    [ViewVariables]
+    public float SalaryMultiplier = 1f;
+
+    /// <summary>
+    /// A frozen account pays nothing and gets no salary; money can still come in.
+    /// </summary>
+    [ViewVariables]
+    public bool Frozen;
+
+    /// <summary>
+    /// Salary advance still to be taken from the next paydays.
+    /// </summary>
+    [ViewVariables]
+    public int AdvanceOwed;
+
+    /// <summary>
     /// Next time a transfer from this account is allowed.
     /// </summary>
     [ViewVariables]

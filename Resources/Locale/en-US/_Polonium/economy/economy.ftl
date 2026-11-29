@@ -9,6 +9,7 @@ payday-central-command = Central Command
 paid-vending-no-account = You need an ID card with a bank account to pay here.
 paid-vending-insufficient-funds = Not enough money: this costs { $price } spesos and you have { $balance }.
 paid-vending-paid = Paid { $price } spesos.
+paid-vending-frozen = Your account is frozen, so it can't pay.
 vending-machine-keypad-price = { $price } sp
 vending-machine-keypad-price-tooltip = Price: { $price } spesos, paid with your ID card.
 
@@ -50,6 +51,41 @@ economy-round-end-slot-machines = - one-armed bandits took {$stakes} spesos and 
 economy-round-end-richest-header = - richest at the end of the round:
 economy-round-end-richest = {"  "}{$place}. {$name} ({$job}): {$balance} spesos
 economy-round-end-unknown-job = unknown job
+
+accounting-console-window-title = Accounting console
+accounting-console-id-slot = ID card
+accounting-console-insert-card = Insert ID card
+accounting-console-hint-no-card = Insert an ID card with access.
+accounting-console-hint-no-access = This ID card has no access to the accounting console.
+accounting-console-hint-authorized = Choose an account on the list.
+accounting-console-search-placeholder = Name or account number
+accounting-console-no-selection = No account chosen.
+accounting-console-account-row = {$name}: {$balance}
+accounting-console-account-row-frozen = {$name}: {$balance} (frozen)
+accounting-console-account-tooltip = {$name}, {$job}, account {$number}
+accounting-console-details = [bold]{$name}[/bold], account {$number}
+    {$job}
+    Balance: [color=yellow]{$balance} spesos[/color]
+    Salary: {$salary} spesos per payday ({$percent}%)
+    Advance to pay back: {$advance} spesos
+    { $frozen ->
+        [true] [color=red]Account frozen[/color]
+        *[false] Account active
+    }
+accounting-console-multiplier-label = Salary:
+accounting-console-multiplier = {$percent}%
+accounting-console-set-multiplier-button = Set salary
+accounting-console-advance-placeholder = Advance amount
+accounting-console-advance-button = Pay advance
+accounting-console-freeze-button = Freeze account
+accounting-console-unfreeze-button = Unfreeze account
+accounting-console-hint-own = You can't change the account of your own ID card.
+accounting-console-hint-fixed = Central Command sets this salary; it can't be changed or advanced here.
+accounting-console-hint-advance = An advance is at most one salary ({$max} spesos), paid by the department and taken back from the next paydays.
+accounting-console-history-header = History
+accounting-console-error-access = The ID card in the console has no access.
+accounting-console-error-no-account = There is no such account on this station.
+accounting-console-error-own = You can't change the account of your own ID card.
 
 guide-entry-economy = Economy
 

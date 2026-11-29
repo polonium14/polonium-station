@@ -17,6 +17,8 @@ nanobank-balance = Saldo: [color=yellow]{ $balance } spesos[/color]
 nanobank-salary = Pensja: { $salary } spesos, następna wypłata o { $time }
 nanobank-salary-not-started = Pensja: { $salary } spesos, wypłaty ruszą z początkiem rundy
 nanobank-locked = [color=red]Zablokowane po błędnych PIN-ach do { $time }.[/color]
+nanobank-frozen = [color=red]Kierownik Personelu zamroził to konto: nie płaci i nie dostaje pensji.[/color]
+nanobank-advance-owed = Zaliczka do spłaty z najbliższych wypłat: {$amount} spesos
 nanobank-recipient = Odbiorca: { $name }
 nanobank-recipient-not-found = Nie ma konta o tym numerze.
 
@@ -62,6 +64,11 @@ nanobank-history-pin-lockout = [color=red]Blokada po błędnych PIN-ach[/color]
 nanobank-history-admin = Korekta Centralnego Dowództwa
 nanobank-history-purchase = Zakup: { $counterparty }
 nanobank-history-private-order = Zamówienie: { $counterparty }
+nanobank-history-salary-changed = Pensja ustawiona na {$percent}% przez: {$counterparty}
+nanobank-history-frozen = [color=red]Konto zamrożone przez: {$counterparty}[/color]
+nanobank-history-unfrozen = Konto odmrożone przez: {$counterparty}
+nanobank-history-advance = Zaliczka na pensję od: {$counterparty}
+nanobank-history-advance-repaid = Spłata zaliczki z pensji
 nanobank-history-unknown = Nieznana transakcja
 
 nanobank-popup-no-account = Ta karta ID nie otwiera żadnego konta bankowego.
@@ -81,4 +88,8 @@ nanobank-error-locked = Konto jest zablokowane po błędnych PIN-ach.
 nanobank-error-locked-now = Błędny PIN. Konto zostało na chwilę zablokowane.
 nanobank-error-wrong-pin = Błędny PIN.
 nanobank-error-card-in-use = Ta karta ID otwiera już konto.
+nanobank-error-frozen = Konto jest zamrożone.
+nanobank-error-fixed-salary = Tę pensję ustala Centralne Dowództwo.
+nanobank-error-advance-outstanding = Poprzednia zaliczka nie jest jeszcze spłacona.
+nanobank-error-department-short = Dział ma na to za mało pieniędzy.
 nanobank-error-unknown = Operacja się nie powiodła.

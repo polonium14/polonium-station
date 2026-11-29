@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Content.Server.Cargo.Systems;
 using Content.Server.Stack;
 using Content.Shared._Polonium.Economy;
 using Content.Shared.Administration.Logs;
@@ -31,6 +32,7 @@ namespace Content.Server._Polonium.Economy;
 public sealed partial class PersonalBankSystem : EntitySystem
 {
     [Dependency] private BankCardSystem _bankCard = default!;
+    [Dependency] private CargoSystem _cargo = default!;
     [Dependency] private GameTicker _gameTicker = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -253,16 +255,30 @@ public sealed partial class PersonalBankSystem : EntitySystem
     }
 
     /// <summary>
-    /// Salary per payday for the owner's current job, with <c>economy.salary_multiplier</c> applied,
-    /// and the department account that pays it, or null when Central Command pays it directly.
+    /// Salary per payday for the owner's current job, with <c>economy.salary_multiplier</c> and the account's
+    /// own multiplier applied, and the department account that pays it, or null when Central Command pays it directly.
     /// Jobs in no salary tier earn nothing.
     /// </summary>
     public (int Amount, ProtoId<CargoAccountPrototype>? Account) GetSalary(PersonalBankAccount account)
     {
+        return GetSalary(account, account.SalaryMultiplier);
+    }
+
+    /// <summary>
+    /// Salary of the owner's job before the account's own multiplier. Central Command subsidizes this much,
+    /// so a raise on the accounting console comes out of the department's budget.
+    /// </summary>
+    public (int Amount, ProtoId<CargoAccountPrototype>? Account) GetBaseSalary(PersonalBankAccount account)
+    {
+        return GetSalary(account, 1f);
+    }
+
+    private (int Amount, ProtoId<CargoAccountPrototype>? Account) GetSalary(PersonalBankAccount account, float accountMultiplier)
+    {
         if (GetJob(account) is not { } job || !_salaries.TryGetValue(job, out var salary))
             return (0, null);
 
-        return ((int) Math.Round(salary.Amount * _salaryMultiplier), salary.Account);
+        return ((int) Math.Round(salary.Amount * _salaryMultiplier * accountMultiplier), salary.Account);
     }
 
     /// <summary>
@@ -333,6 +349,9 @@ public sealed partial class PersonalBankSystem : EntitySystem
         if (to == from)
             return PersonalBankResult.SameAccount;
 
+        if (from.Frozen)
+            return PersonalBankResult.Frozen;
+
         if (_timing.CurTime < from.NextTransfer)
             return PersonalBankResult.TooFast;
 
@@ -365,6 +384,9 @@ public sealed partial class PersonalBankSystem : EntitySystem
     {
         if (amount <= 0)
             return PersonalBankResult.InvalidAmount;
+
+        if (account.Frozen)
+            return PersonalBankResult.Frozen;
 
         var pinResult = TryUsePin(station, account, pin, user);
         if (pinResult != PersonalBankResult.Success)
@@ -484,6 +506,99 @@ public sealed partial class PersonalBankSystem : EntitySystem
     }
 
     /// <summary>
+    /// Sets the multiplier of the owner's salary. Salaries paid by Central Command, and jobs without one, are fixed.
+    /// </summary>
+    /// <param name="changedBy">Name of whoever changed it, for the account's history.</param>
+    public PersonalBankResult TrySetSalaryMultiplier(Entity<PersonalBankComponent> station,
+        PersonalBankAccount account,
+        float multiplier,
+        string changedBy,
+        EntityUid user)
+    {
+        if (GetSalary(account).Account == null)
+            return PersonalBankResult.FixedSalary;
+
+        account.SalaryMultiplier = multiplier;
+        var percent = (int) MathF.Round(multiplier * 100);
+        AddHistory(station, account, PersonalBankTransactionKind.SalaryChanged, 0, changedBy, percent);
+
+        _adminLog.Add(LogType.Economy, LogImpact.Medium,
+            $"{ToPrettyString(user):user} set the salary of account {account.Number} ({account.OwnerName}) to {percent}%");
+        return PersonalBankResult.Success;
+    }
+
+    /// <summary>
+    /// Freezes or unfreezes the account. A frozen account pays nothing and gets no salary.
+    /// </summary>
+    /// <param name="changedBy">Name of whoever changed it, for the account's history.</param>
+    public void SetFrozen(Entity<PersonalBankComponent> station,
+        PersonalBankAccount account,
+        bool frozen,
+        string changedBy,
+        EntityUid user)
+    {
+        if (account.Frozen == frozen)
+            return;
+
+        account.Frozen = frozen;
+        AddHistory(station, account, frozen ? PersonalBankTransactionKind.Frozen : PersonalBankTransactionKind.Unfrozen, 0, changedBy);
+
+        _adminLog.Add(LogType.Economy, LogImpact.Medium,
+            $"{ToPrettyString(user):user} {(frozen ? "froze" : "unfroze")} account {account.Number} ({account.OwnerName})");
+    }
+
+    /// <summary>
+    /// Pays up to one salary in advance from the owner's department. The next paydays take it back.
+    /// </summary>
+    /// <param name="changedBy">Name of whoever gave it, for the account's history.</param>
+    public PersonalBankResult TryGiveAdvance(Entity<PersonalBankComponent> station,
+        PersonalBankAccount account,
+        int amount,
+        string changedBy,
+        EntityUid user)
+    {
+        if (account.Frozen)
+            return PersonalBankResult.Frozen;
+
+        if (GetSalary(account) is not { Amount: > 0, Account: { } department } salary)
+            return PersonalBankResult.FixedSalary;
+
+        if (account.AdvanceOwed > 0)
+            return PersonalBankResult.AdvanceOutstanding;
+
+        if (amount <= 0 || amount > salary.Amount)
+            return PersonalBankResult.InvalidAmount;
+
+        if (!TryComp<StationBankAccountComponent>(station, out var departments)
+            || !_cargo.TryGetAccount((station, departments), department, out var balance)
+            || balance < amount)
+            return PersonalBankResult.DepartmentShort;
+
+        _cargo.UpdateBankAccount((station, departments), -amount, department);
+        account.AdvanceOwed = amount;
+        AdjustBalance(station, account, amount, PersonalBankTransactionKind.Advance, changedBy);
+
+        _adminLog.Add(LogType.Economy, LogImpact.Medium,
+            $"{ToPrettyString(user):user} paid an advance of {amount} spesos from {department} to account {account.Number} ({account.OwnerName})");
+        return PersonalBankResult.Success;
+    }
+
+    /// <summary>
+    /// Takes back as much of an outstanding advance as <paramref name="salary"/> covers.
+    /// </summary>
+    /// <returns>How much of the salary went to the advance.</returns>
+    public int RepayAdvance(Entity<PersonalBankComponent> station, PersonalBankAccount account, int salary)
+    {
+        var repaid = Math.Min(salary, account.AdvanceOwed);
+        if (repaid <= 0)
+            return 0;
+
+        account.AdvanceOwed -= repaid;
+        AdjustBalance(station, account, -repaid, PersonalBankTransactionKind.AdvanceRepaid);
+        return repaid;
+    }
+
+    /// <summary>
     /// Text that explains to the player why an operation failed.
     /// </summary>
     public static LocId GetErrorLocId(PersonalBankResult result)
@@ -499,6 +614,10 @@ public sealed partial class PersonalBankSystem : EntitySystem
             PersonalBankResult.LockedNow => "nanobank-error-locked-now",
             PersonalBankResult.WrongPin => "nanobank-error-wrong-pin",
             PersonalBankResult.CardInUse => "nanobank-error-card-in-use",
+            PersonalBankResult.Frozen => "nanobank-error-frozen",
+            PersonalBankResult.FixedSalary => "nanobank-error-fixed-salary",
+            PersonalBankResult.AdvanceOutstanding => "nanobank-error-advance-outstanding",
+            PersonalBankResult.DepartmentShort => "nanobank-error-department-short",
             _ => "nanobank-error-unknown",
         };
     }
@@ -543,6 +662,26 @@ public enum PersonalBankResult : byte
     /// The card already opens an account.
     /// </summary>
     CardInUse,
+
+    /// <summary>
+    /// The Head of Personnel froze the account.
+    /// </summary>
+    Frozen,
+
+    /// <summary>
+    /// Central Command pays this salary, or the job has none, so it can't be changed or advanced.
+    /// </summary>
+    FixedSalary,
+
+    /// <summary>
+    /// The previous advance isn't paid back yet.
+    /// </summary>
+    AdvanceOutstanding,
+
+    /// <summary>
+    /// The department has too little money for the advance.
+    /// </summary>
+    DepartmentShort,
 }
 
 /// <summary>

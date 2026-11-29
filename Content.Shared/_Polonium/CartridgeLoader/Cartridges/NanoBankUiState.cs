@@ -64,6 +64,16 @@ public sealed class NanoBankUiState(NanoBankStatus status) : BoundUserInterfaceS
     public TimeSpan? LockedUntil;
 
     /// <summary>
+    /// The Head of Personnel froze the account, so it pays nothing and gets no salary.
+    /// </summary>
+    public bool Frozen;
+
+    /// <summary>
+    /// Salary advance still to be taken from the next paydays.
+    /// </summary>
+    public int AdvanceOwed;
+
+    /// <summary>
     /// Newest entries first.
     /// </summary>
     public List<PersonalBankTransaction> History = new();
