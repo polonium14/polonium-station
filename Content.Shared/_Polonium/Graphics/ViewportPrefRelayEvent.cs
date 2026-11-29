@@ -20,6 +20,10 @@ public static class ViewportPrefCodes
     public const string C = "c";
     public const string D = "d";
     public const string E = "e";
+    public const string L = "l";
+    public const string M = "m";
+    public const string N = "n";
+    public const string O = "o";
 
     public static readonly HashSet<string> Known =
     [
@@ -28,5 +32,9 @@ public static class ViewportPrefCodes
         C,
         D,
         E,
+        L,
+        M,
+        N,
+        O,
     ];
 }
