@@ -34,4 +34,11 @@ public sealed partial class CCVars
     /// </summary>
     public static readonly CVarDef<float> EconomyPinLockout =
         CVarDef.Create("economy.pin_lockout", 2f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Markup on the department cost of a cargo product ordered with personal money, as a fraction:
+    /// 0.1 means 10% more. The whole price goes to the Cargo account. Replicated, so the PDA shows the same price.
+    /// </summary>
+    public static readonly CVarDef<float> EconomyPrivateOrderMarkup =
+        CVarDef.Create("economy.private_order_markup", 0.1f, CVar.SERVER | CVar.REPLICATED);
 }

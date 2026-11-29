@@ -9,6 +9,8 @@ nanobank-link-button = Link
 nanobank-lookup-button = Check
 nanobank-transfer-button = Send
 nanobank-withdraw-button = Withdraw
+nanobank-tab-account = Account
+nanobank-tab-shop = Shopping
 
 nanobank-account = [bold]{ $owner }[/bold], account { $number }
 nanobank-balance = Balance: [color=yellow]{ $balance } spesos[/color]
@@ -21,6 +23,23 @@ nanobank-recipient-not-found = No account with this number.
 nanobank-transfer-header = Transfer
 nanobank-withdraw-header = Withdraw cash
 nanobank-deposit-hint = Use spesos on the PDA to pay them in.
+
+nanobank-shop-hint = Cargo delivers the crate. No refunds.
+nanobank-shop-search-placeholder = Search
+nanobank-shop-category-all = All
+nanobank-shop-price = { $price } spesos
+nanobank-shop-empty = Nothing matches the search.
+nanobank-shop-product = [bold]{ $name }[/bold]
+nanobank-shop-price-line = Price: [color=yellow]{ $price } spesos[/color]
+nanobank-shop-balance-after = { $enough ->
+    [true] Balance after the purchase: { $balance } spesos
+    *[false] [color=red]Not enough money in the account.[/color]
+}
+nanobank-shop-reason-placeholder = Reason (optional)
+nanobank-shop-pay-button = Pay { $price } spesos
+nanobank-shop-cancel-button = Back
+nanobank-shop-confirm-hint = The slip on the crate shows your name and the reason.
+
 nanobank-history-header = History
 nanobank-history-empty = No transactions yet.
 nanobank-history-amount = { $positive ->
@@ -42,6 +61,7 @@ nanobank-history-card-linked = Linked to a new ID card
 nanobank-history-pin-lockout = [color=red]Locked after wrong PINs[/color]
 nanobank-history-admin = Correction by Central Command
 nanobank-history-purchase = Purchase: { $counterparty }
+nanobank-history-private-order = Order: { $counterparty }
 nanobank-history-unknown = Unknown transaction
 
 nanobank-popup-no-account = This ID card opens no bank account.
@@ -50,6 +70,7 @@ nanobank-popup-deposit-refused = The PDA doesn't accept this.
 nanobank-popup-transferred = Sent { $amount } spesos.
 nanobank-popup-withdrawn = Withdrew { $amount } spesos.
 nanobank-popup-linked = The account is now linked to this ID card.
+nanobank-popup-ordered = Ordered { $product }. The crate is waiting at the trade station.
 
 nanobank-error-invalid-amount = Enter an amount above zero.
 nanobank-error-insufficient-funds = Not enough money on the account.

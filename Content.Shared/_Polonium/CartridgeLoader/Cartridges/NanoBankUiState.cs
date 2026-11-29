@@ -1,5 +1,7 @@
 using Content.Shared._Polonium.Economy;
+using Content.Shared.Cargo.Prototypes;
 using Content.Shared.CartridgeLoader;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._Polonium.CartridgeLoader.Cartridges;
@@ -36,6 +38,11 @@ public sealed class NanoBankUiState(NanoBankStatus status) : BoundUserInterfaceS
     /// Why the last action failed, or null if it succeeded.
     /// </summary>
     public LocId? Error;
+
+    /// <summary>
+    /// Station of the account, whose price multipliers set the private order prices.
+    /// </summary>
+    public NetEntity? Station;
 
     public int AccountNumber;
     public string OwnerName = string.Empty;
@@ -103,5 +110,16 @@ public sealed class NanoBankWithdrawMessage(int amount, string pin) : CartridgeM
 public sealed class NanoBankLinkMessage(int accountNumber, string pin) : CartridgeMessageEvent
 {
     public readonly int AccountNumber = accountNumber;
+    public readonly string Pin = pin;
+}
+
+/// <summary>
+/// Pays for a cargo product from the account and orders it to the trade station.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class NanoBankOrderMessage(ProtoId<CargoProductPrototype> product, string reason, string pin) : CartridgeMessageEvent
+{
+    public readonly ProtoId<CargoProductPrototype> Product = product;
+    public readonly string Reason = reason;
     public readonly string Pin = pin;
 }

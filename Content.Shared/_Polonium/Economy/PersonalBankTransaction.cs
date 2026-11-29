@@ -32,4 +32,5 @@ public enum PersonalBankTransactionKind : byte
     PinLockout,
     AdminAdjustment,
     Purchase,
+    PrivateOrder,
 }

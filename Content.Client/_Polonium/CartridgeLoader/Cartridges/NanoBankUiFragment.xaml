@@ -14,36 +14,67 @@
             </BoxContainer>
         </BoxContainer>
 
-        <BoxContainer Name="AccountPanel" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
-            <RichTextLabel Name="AccountLabel"/>
-            <RichTextLabel Name="BalanceLabel" Margin="0 4 0 0"/>
-            <RichTextLabel Name="SalaryLabel"/>
-            <RichTextLabel Name="LockedLabel"/>
+        <TabContainer Name="AccountTabs" HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer Name="AccountPanel" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                <RichTextLabel Name="AccountLabel"/>
+                <RichTextLabel Name="BalanceLabel" Margin="0 4 0 0"/>
+                <RichTextLabel Name="SalaryLabel"/>
+                <RichTextLabel Name="LockedLabel"/>
 
-            <Label Text="{Loc 'nanobank-transfer-header'}" StyleClasses="LabelSubText" Margin="0 8 0 0"/>
-            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                <LineEdit Name="TransferNumberEdit" PlaceHolder="{Loc 'nanobank-account-number-placeholder'}" HorizontalExpand="True"/>
-                <Button Name="LookupButton" Text="{Loc 'nanobank-lookup-button'}"/>
-            </BoxContainer>
-            <Label Name="RecipientLabel"/>
-            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                <LineEdit Name="TransferAmountEdit" PlaceHolder="{Loc 'nanobank-amount-placeholder'}" HorizontalExpand="True"/>
-                <LineEdit Name="TransferPinEdit" PlaceHolder="{Loc 'nanobank-pin-placeholder'}" MinWidth="60"/>
-                <Button Name="TransferButton" Text="{Loc 'nanobank-transfer-button'}"/>
+                <Label Text="{Loc 'nanobank-transfer-header'}" StyleClasses="LabelSubText" Margin="0 8 0 0"/>
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                    <LineEdit Name="TransferNumberEdit" PlaceHolder="{Loc 'nanobank-account-number-placeholder'}" HorizontalExpand="True"/>
+                    <Button Name="LookupButton" Text="{Loc 'nanobank-lookup-button'}"/>
+                </BoxContainer>
+                <Label Name="RecipientLabel"/>
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                    <LineEdit Name="TransferAmountEdit" PlaceHolder="{Loc 'nanobank-amount-placeholder'}" HorizontalExpand="True"/>
+                    <LineEdit Name="TransferPinEdit" PlaceHolder="{Loc 'nanobank-pin-placeholder'}" MinWidth="60"/>
+                    <Button Name="TransferButton" Text="{Loc 'nanobank-transfer-button'}"/>
+                </BoxContainer>
+
+                <Label Text="{Loc 'nanobank-withdraw-header'}" StyleClasses="LabelSubText" Margin="0 8 0 0"/>
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                    <LineEdit Name="WithdrawAmountEdit" PlaceHolder="{Loc 'nanobank-amount-placeholder'}" HorizontalExpand="True"/>
+                    <LineEdit Name="WithdrawPinEdit" PlaceHolder="{Loc 'nanobank-pin-placeholder'}" MinWidth="60"/>
+                    <Button Name="WithdrawButton" Text="{Loc 'nanobank-withdraw-button'}"/>
+                </BoxContainer>
+                <Label Text="{Loc 'nanobank-deposit-hint'}" StyleClasses="LabelSubText"/>
+
+                <Label Text="{Loc 'nanobank-history-header'}" StyleClasses="LabelSubText" Margin="0 8 0 0"/>
+                <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
+                    <BoxContainer Orientation="Vertical" Name="HistoryContainer" HorizontalExpand="True"/>
+                </ScrollContainer>
             </BoxContainer>
 
-            <Label Text="{Loc 'nanobank-withdraw-header'}" StyleClasses="LabelSubText" Margin="0 8 0 0"/>
-            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                <LineEdit Name="WithdrawAmountEdit" PlaceHolder="{Loc 'nanobank-amount-placeholder'}" HorizontalExpand="True"/>
-                <LineEdit Name="WithdrawPinEdit" PlaceHolder="{Loc 'nanobank-pin-placeholder'}" MinWidth="60"/>
-                <Button Name="WithdrawButton" Text="{Loc 'nanobank-withdraw-button'}"/>
-            </BoxContainer>
-            <Label Text="{Loc 'nanobank-deposit-hint'}" StyleClasses="LabelSubText"/>
+            <BoxContainer Name="ShopPanel" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                <BoxContainer Name="ShopListPanel" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                    <Label Text="{Loc 'nanobank-shop-hint'}" StyleClasses="LabelSubText"/>
+                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 4 0 4">
+                        <LineEdit Name="ShopSearch" PlaceHolder="{Loc 'nanobank-shop-search-placeholder'}" HorizontalExpand="True"/>
+                        <OptionButton Name="ShopCategories" MinWidth="120"/>
+                    </BoxContainer>
+                    <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
+                        <BoxContainer Orientation="Vertical" Name="ProductsContainer" HorizontalExpand="True"/>
+                    </ScrollContainer>
+                </BoxContainer>
 
-            <Label Text="{Loc 'nanobank-history-header'}" StyleClasses="LabelSubText" Margin="0 8 0 0"/>
-            <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
-                <BoxContainer Orientation="Vertical" Name="HistoryContainer" HorizontalExpand="True"/>
-            </ScrollContainer>
-        </BoxContainer>
+                <BoxContainer Name="ConfirmPanel" Orientation="Vertical" HorizontalExpand="True" Visible="False">
+                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                        <TextureRect Name="ConfirmIcon" MinSize="32 32" RectClipContent="True"/>
+                        <RichTextLabel Name="ConfirmProduct" HorizontalExpand="True" VerticalAlignment="Center" Margin="4 0 0 0"/>
+                    </BoxContainer>
+                    <RichTextLabel Name="ConfirmPrice" Margin="0 4 0 0"/>
+                    <RichTextLabel Name="ConfirmBalance"/>
+                    <LineEdit Name="ReasonEdit" PlaceHolder="{Loc 'nanobank-shop-reason-placeholder'}" HorizontalExpand="True" Margin="0 4 0 0"/>
+                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 4 0 0">
+                        <LineEdit Name="OrderPinEdit" PlaceHolder="{Loc 'nanobank-pin-placeholder'}" MinWidth="60"/>
+                        <Button Name="PayButton" HorizontalExpand="True"/>
+                        <Button Name="CancelOrderButton" Text="{Loc 'nanobank-shop-cancel-button'}"/>
+                    </BoxContainer>
+                    <Label Text="{Loc 'nanobank-shop-confirm-hint'}" StyleClasses="LabelSubText"/>
+                </BoxContainer>
+            </BoxContainer>
+        </TabContainer>
     </BoxContainer>
 </cartridges:NanoBankUiFragment>

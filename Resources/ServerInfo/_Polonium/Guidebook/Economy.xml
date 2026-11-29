@@ -63,6 +63,13 @@ Klient przykłada do terminala swoją kartę ID albo PDA, sprawdza kwotę i nazw
 
 Terminal odepniesz od swojego konta PIN-em. Kto nie zna PIN-u właściciela, może zresetować terminal multitoolem, ale zajmuje to kilka sekund.
 
+## Zamówienia prywatne
+W zakładce „Zakupy” w NanoBanku możesz za własne pieniądze zamówić z katalogu logistyki rzeczy dla siebie: jedzenie, rozrywkę, instrumenty, zwierzęta, wyposażenie baru, sprzęt ratunkowy i apteczki. Cena prywatna to koszt zamówienia dla działu plus 10%, zaokrąglone do 10 spesos, a cała kwota trafia na konto logistyki. Sprzęt pracy działów (inżynieria, logistyka, materiały budowlane, poszycia R.I.G. działów), broń, sprzęt ochrony, gazy, granaty i chemia zostają tylko dla działów.
+
+Wybierz produkt, sprawdź cenę i saldo po zakupie, opcjonalnie wpisz powód i podaj PIN. Skrzynia od razu pojawia się na palecie stacji handlowej, a logistyka dostaje komunikat na swoim kanale radia. Na wydruku przy skrzyni jest twoje imię i powód, więc logistyk wie, komu ją oddać. Pilnuj jej jednak, bo skrzynię można ukraść.
+
+Zamówienia nie da się anulować. Jeśli na stacji handlowej nie ma wolnej palety, zamówienie się nie uda, a pieniądze zostaną na koncie. Skrzynię zamkniętą dostępem działu kupisz, ale otworzy ją tylko ktoś z tym dostępem.
+
 ## Zgubiona karta
 Jeśli zgubisz kartę albo dostaniesz nową, włóż nową kartę do PDA i otwórz NanoBank. Wpisz numer konta i PIN, żeby przypiąć konto do nowej karty. Stara karta przestanie wtedy działać.
 

@@ -36,6 +36,13 @@ payment-terminal-unlinked = Terminal nie jest już przypięty do twojego konta.
 payment-terminal-reset = Zresetowano terminal. Nie jest już przypięty do żadnego konta.
 payment-terminal-paid = Zapłacono { $amount } spesos dla { $owner }.
 
+private-order-approver = NanoBank
+private-order-radio = Opłacone prywatnie zamówienie: { $product } dla { $buyer }. Skrzynia czeka na stacji handlowej.
+private-order-error-unavailable = Tego produktu nie można zamówić prywatnie.
+private-order-error-reason-too-long = Powód jest za długi.
+private-order-error-no-cargo = Ta stacja nie przyjmuje zamówień cargo.
+private-order-error-no-pallet = Na stacji handlowej nie ma wolnej palety. Spróbuj ponownie, gdy Cargo zabierze skrzynie.
+
 guide-entry-economy = Ekonomia
 
 command-description-personalbank-list =

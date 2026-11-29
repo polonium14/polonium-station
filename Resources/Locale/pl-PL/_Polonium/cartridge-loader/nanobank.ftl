@@ -9,6 +9,8 @@ nanobank-link-button = Przypnij
 nanobank-lookup-button = Sprawdź
 nanobank-transfer-button = Wyślij
 nanobank-withdraw-button = Wypłać
+nanobank-tab-account = Konto
+nanobank-tab-shop = Zakupy
 
 nanobank-account = [bold]{ $owner }[/bold], konto { $number }
 nanobank-balance = Saldo: [color=yellow]{ $balance } spesos[/color]
@@ -21,6 +23,23 @@ nanobank-recipient-not-found = Nie ma konta o tym numerze.
 nanobank-transfer-header = Przelew
 nanobank-withdraw-header = Wypłata gotówki
 nanobank-deposit-hint = Użyj spesos na PDA, żeby je wpłacić.
+
+nanobank-shop-hint = Skrzynię przywiezie Cargo. Bez zwrotów.
+nanobank-shop-search-placeholder = Szukaj
+nanobank-shop-category-all = Wszystkie
+nanobank-shop-price = { $price } spesos
+nanobank-shop-empty = Nic nie pasuje do wyszukiwania.
+nanobank-shop-product = [bold]{ $name }[/bold]
+nanobank-shop-price-line = Cena: [color=yellow]{ $price } spesos[/color]
+nanobank-shop-balance-after = { $enough ->
+    [true] Saldo po zakupie: { $balance } spesos
+    *[false] [color=red]Za mało pieniędzy na koncie.[/color]
+}
+nanobank-shop-reason-placeholder = Powód (opcjonalnie)
+nanobank-shop-pay-button = Zapłać { $price } spesos
+nanobank-shop-cancel-button = Wróć
+nanobank-shop-confirm-hint = Na wydruku przy skrzyni będzie twoje imię i powód.
+
 nanobank-history-header = Historia
 nanobank-history-empty = Brak transakcji.
 nanobank-history-amount = { $positive ->
@@ -42,6 +61,7 @@ nanobank-history-card-linked = Przypięcie do nowej karty ID
 nanobank-history-pin-lockout = [color=red]Blokada po błędnych PIN-ach[/color]
 nanobank-history-admin = Korekta Centralnego Dowództwa
 nanobank-history-purchase = Zakup: { $counterparty }
+nanobank-history-private-order = Zamówienie: { $counterparty }
 nanobank-history-unknown = Nieznana transakcja
 
 nanobank-popup-no-account = Ta karta ID nie otwiera żadnego konta bankowego.
@@ -50,6 +70,7 @@ nanobank-popup-deposit-refused = PDA tego nie przyjmuje.
 nanobank-popup-transferred = Wysłano { $amount } spesos.
 nanobank-popup-withdrawn = Wypłacono { $amount } spesos.
 nanobank-popup-linked = Konto jest teraz przypięte do tej karty ID.
+nanobank-popup-ordered = Zamówiono: { $product }. Skrzynia czeka na stacji handlowej.
 
 nanobank-error-invalid-amount = Podaj kwotę większą od zera.
 nanobank-error-insufficient-funds = Za mało pieniędzy na koncie.

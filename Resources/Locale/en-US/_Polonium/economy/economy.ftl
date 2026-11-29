@@ -36,6 +36,13 @@ payment-terminal-unlinked = The terminal is no longer linked to your account.
 payment-terminal-reset = You reset the terminal. It is no longer linked to any account.
 payment-terminal-paid = Paid { $amount } spesos to { $owner }.
 
+private-order-approver = NanoBank
+private-order-radio = Privately paid order: { $product } for { $buyer }. The crate is waiting at the trade station.
+private-order-error-unavailable = This product can't be ordered privately.
+private-order-error-reason-too-long = The reason is too long.
+private-order-error-no-cargo = This station takes no cargo orders.
+private-order-error-no-pallet = There is no free pallet at the trade station. Try again once Cargo has taken the crates.
+
 guide-entry-economy = Economy
 
 command-description-personalbank-list =

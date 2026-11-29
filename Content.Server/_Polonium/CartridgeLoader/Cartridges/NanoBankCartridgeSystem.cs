@@ -6,6 +6,7 @@ using Content.Shared.CartridgeLoader;
 using Content.Shared.Interaction;
 using Content.Shared.PDA;
 using Content.Shared.Popups;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Server._Polonium.CartridgeLoader.Cartridges;
@@ -18,8 +19,10 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
 {
     [Dependency] private CartridgeLoaderSystem _cartridgeLoader = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private PaydaySystem _payday = default!;
     [Dependency] private PersonalBankSystem _bank = default!;
+    [Dependency] private PrivateOrderSystem _orders = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
@@ -90,6 +93,16 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
                 {
                     var result = _bank.TryWithdraw(station.Value, account, withdraw.Amount, withdraw.Pin, user);
                     Report(component, result, loader, user, "nanobank-popup-withdrawn", ("amount", withdraw.Amount));
+                }
+                break;
+
+            case NanoBankOrderMessage order:
+                if (TryGetAccount(loader, out station, out account))
+                {
+                    // Strings from the network can be null.
+                    component.Error = _orders.TryOrder(station.Value, account, order.Product, order.Reason ?? string.Empty, order.Pin ?? string.Empty, user);
+                    if (component.Error == null && _proto.TryIndex(order.Product, out var product))
+                        _popup.PopupEntity(Loc.GetString("nanobank-popup-ordered", ("product", product.Name)), loader, user);
                 }
                 break;
 
@@ -208,6 +221,7 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
         {
             state = new NanoBankUiState(NanoBankStatus.Account)
             {
+                Station = GetNetEntity(station.Value),
                 AccountNumber = account.Number,
                 OwnerName = account.OwnerName,
                 Balance = account.Balance,
