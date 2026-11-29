@@ -264,7 +264,9 @@ public sealed partial class AbductorChamberSystem : EntitySystem
     {
         var center = _transform.GetWorldPosition(chamber);
         EntityUid? closest = null;
+        EntityUid? closestAuthorised = null;
         var closestDistance = float.MaxValue;
+        var authorisedDistance = float.MaxValue;
         var query = EntityQueryEnumerator<AbductorSpecimenComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out _, out var xform))
         {
@@ -272,14 +274,20 @@ public sealed partial class AbductorChamberSystem : EntitySystem
                 continue;
 
             var distance = (_transform.GetWorldPosition(xform) - center).LengthSquared();
-            if (distance >= closestDistance)
-                continue;
+            if (distance < closestDistance)
+            {
+                closest = uid;
+                closestDistance = distance;
+            }
 
-            closest = uid;
-            closestDistance = distance;
+            if (distance < authorisedDistance && _hypotheses.IsSwapAuthorised(ship, subject, uid, out _))
+            {
+                closestAuthorised = uid;
+                authorisedDistance = distance;
+            }
         }
 
-        return closest;
+        return closestAuthorised ?? closest;
     }
 
     private void Refuse(Entity<AbductorChamberComponent> ent, Entity<AbductorShipComponent> ship, EntityUid subject, ProtoId<AbductorCuratorLinePrototype> line)

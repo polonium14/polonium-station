@@ -1,3 +1,5 @@
+using Robust.Shared.Map;
+
 namespace Content.Server._Polonium.Abductors;
 
 /// <summary>
@@ -9,8 +11,9 @@ public readonly record struct AbductorExperimentRecordedEvent(EntityUid Ship, En
 /// <summary>
 /// Raised on an abductor ship and broadcast after a gland has answered a pulse from the observation console.
 /// </summary>
+/// <param name="Where">Where the specimen stood when the pulse hit, before the gland could move it.</param>
 [ByRefEvent]
-public readonly record struct AbductorGlandPulsedEvent(EntityUid Ship, EntityUid Specimen, EntityUid User);
+public readonly record struct AbductorGlandPulsedEvent(EntityUid Ship, EntityUid Specimen, EntityUid User, EntityCoordinates Where);
 
 /// <summary>
 /// Raised on an abductor ship and broadcast after two specimens have left it in each other's bodies.

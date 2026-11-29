@@ -341,6 +341,7 @@ public sealed partial class AbductorObservationSystem : EntitySystem
             return;
         }
 
+        var where = Transform(specimen).Coordinates;
         var result = _glands.Pulse(specimen);
         if (result == AbductorPulseResult.Recharging)
         {
@@ -365,7 +366,7 @@ public sealed partial class AbductorObservationSystem : EntitySystem
             _ship.Notify(user, Loc.GetString("abductor-pulse-passive"));
 
         _adminLog.Add(LogType.Action, LogImpact.Medium, $"{ToPrettyString(user):user} pulsed the abductor gland of {ToPrettyString(specimen):target} from an observation console");
-        var ev = new AbductorGlandPulsedEvent(ship, specimen, user);
+        var ev = new AbductorGlandPulsedEvent(ship, specimen, user, where);
         RaiseLocalEvent(ship, ref ev, true);
     }
 

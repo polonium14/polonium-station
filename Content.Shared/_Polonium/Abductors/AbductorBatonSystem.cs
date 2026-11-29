@@ -175,7 +175,7 @@ public sealed partial class AbductorBatonSystem : EntitySystem
     /// </summary>
     public float GetStunDamage(AbductorBatonComponent baton, StaminaComponent stamina)
     {
-        return MathF.Ceiling(stamina.CritThreshold / Math.Max(1, baton.StunHits));
+        return stamina.CritThreshold / (Math.Max(1, baton.StunHits) - 0.5f);
     }
 
     private void TryStartCuffing(Entity<AbductorBatonComponent> ent, EntityUid target, EntityUid user)

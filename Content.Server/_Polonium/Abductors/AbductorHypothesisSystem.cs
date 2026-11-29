@@ -14,6 +14,7 @@ using Content.Shared.Objectives.Systems;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Jobs;
 using Content.Shared.Verbs;
+using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -84,6 +85,13 @@ public sealed partial class AbductorHypothesisSystem : EntitySystem
         {
             if (program.NextAt is { } at && now >= at)
                 Issue((uid, ship), program);
+
+            if (program.Pulsed.Count > 0
+                && TryGetCondition<AbductorPulseConditionComponent>(program, out var condition)
+                && ForgetExpiredPulses(program, condition, now))
+            {
+                Advance((uid, ship), program, program.Pulsed.Count, condition.Specimens);
+            }
         }
     }
 
@@ -186,7 +194,7 @@ public sealed partial class AbductorHypothesisSystem : EntitySystem
             return;
         }
 
-        var witnesses = CountWitnesses(args.Specimen, condition);
+        var witnesses = CountWitnesses(args.Where, args.Specimen, condition);
         if (witnesses < condition.MinWitnesses || witnesses > condition.MaxWitnesses)
         {
             _ship.Notify(args.User, Loc.GetString("abductor-hypothesis-unmet"));
@@ -194,23 +202,29 @@ public sealed partial class AbductorHypothesisSystem : EntitySystem
         }
 
         var now = _timing.CurTime;
-        if (condition.Window is { } window)
-        {
-            _expired.Clear();
-            foreach (var (specimen, at) in program.Pulsed)
-            {
-                if (now - at > window)
-                    _expired.Add(specimen);
-            }
-
-            foreach (var specimen in _expired)
-            {
-                program.Pulsed.Remove(specimen);
-            }
-        }
-
+        ForgetExpiredPulses(program, condition, now);
         program.Pulsed[args.Specimen] = now;
         Advance(ent, program, program.Pulsed.Count, condition.Specimens);
+    }
+
+    private bool ForgetExpiredPulses(AbductorResearchProgramComponent program, AbductorPulseConditionComponent condition, TimeSpan now)
+    {
+        if (condition.Window is not { } window)
+            return false;
+
+        _expired.Clear();
+        foreach (var (specimen, at) in program.Pulsed)
+        {
+            if (now - at > window)
+                _expired.Add(specimen);
+        }
+
+        foreach (var specimen in _expired)
+        {
+            program.Pulsed.Remove(specimen);
+        }
+
+        return _expired.Count > 0;
     }
 
     private void OnSwapped(Entity<AbductorShipComponent> ent, ref AbductorMindsSwappedEvent args)
@@ -542,10 +556,10 @@ public sealed partial class AbductorHypothesisSystem : EntitySystem
         return quota > 0 ? quota : program.FallbackQuota;
     }
 
-    private int CountWitnesses(EntityUid specimen, AbductorPulseConditionComponent condition)
+    private int CountWitnesses(EntityCoordinates where, EntityUid specimen, AbductorPulseConditionComponent condition)
     {
         _nearby.Clear();
-        _lookup.GetEntitiesInRange(Transform(specimen).Coordinates, condition.Range, _nearby, LookupFlags.Uncontained);
+        _lookup.GetEntitiesInRange(where, condition.Range, _nearby, LookupFlags.Uncontained);
 
         var count = 0;
         foreach (var mob in _nearby)

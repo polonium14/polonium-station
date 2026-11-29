@@ -65,6 +65,7 @@ using Robust.Shared.Maths;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 using Robust.UnitTesting.Pool;
 
 namespace Content.IntegrationTests.Tests._Polonium.Abductors;
@@ -192,8 +193,10 @@ public sealed class AbductorLoopTest : GameTest
   id: TestAbductorDriveQuick
   components:
   - type: AbductorDrive
+    charge: 100
     jumpStartupTime: 1
     jumpTravelTime: 8
+    jumpCooldown: 120
 
 - type: entity
   parent: AbductorDriveConsole
@@ -1154,23 +1157,31 @@ public sealed class AbductorLoopTest : GameTest
         var server = Pair.Server;
         var entMan = server.EntMan;
         var pricing = entMan.System<PricingSystem>();
+        var containers = entMan.System<SharedContainerSystem>();
         EntityUid gland = default;
         EntityUid research = default;
+        var points = 0;
+        var dormantPrice = 0.0;
 
         await server.WaitAssertion(() =>
         {
             research = entMan.SpawnAtPosition(ResearchServer, map.GridCoords);
             gland = SwapHeartFor(specimen, Gland);
-            var organs = entMan.GetComponent<BodyComponent>(specimen).Organs!;
-            var containers = entMan.System<SharedContainerSystem>();
-            var points = entMan.GetComponent<ResearchServerComponent>(research).Points;
+            points = entMan.GetComponent<ResearchServerComponent>(research).Points;
 
-            Assert.That(containers.Remove(gland, organs), Is.True);
-            var dormantPrice = pricing.GetPrice(gland);
+            Assert.That(containers.Remove(gland, entMan.GetComponent<BodyComponent>(specimen).Organs!), Is.True);
+            dormantPrice = pricing.GetPrice(gland);
             var dormant = new AfterInteractEvent(abductor, gland, research, map.GridCoords, true);
             entMan.EventBus.RaiseLocalEvent(gland, dormant);
+        });
+        await Pair.RunTicksSync(5);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.EntityExists(gland), Is.True, "The server does not take a gland nobody carried.");
             Assert.That(entMan.GetComponent<ResearchServerComponent>(research).Points, Is.EqualTo(points), "A gland nobody carried holds no data.");
 
+            var organs = entMan.GetComponent<BodyComponent>(specimen).Organs!;
             Assert.That(containers.Insert(gland, organs), Is.True);
             entMan.System<AbductorGlandSystem>().WakeAll(specimen);
             Assert.That(containers.Remove(gland, organs), Is.True);
@@ -1346,6 +1357,7 @@ public sealed class AbductorLoopTest : GameTest
             Assert.That(entMan.System<AbductorMindSwapSystem>().CanSwap(second), Is.True);
             Assert.That(hypotheses.IsSwapAuthorised(ship, first, second, out _), Is.False, "Without a hypothesis that asks for it the chamber does not swap minds.");
             Assert.That(containers.Insert(first, containers.GetContainer(chamber, chamberComp.ContainerId)), Is.True);
+            verbs.GetLocalVerbs(chamber, abductor, typeof(Verb)).Single(verb => verb.Text == Loc.GetString("abductor-swap-verb")).Act!.Invoke();
 
             program = entMan.EnsureComponent<AbductorResearchProgramComponent>(ship);
             for (var i = 0; i < program.FallbackQuota; i++)
@@ -1355,6 +1367,14 @@ public sealed class AbductorLoopTest : GameTest
         });
 
         await Pair.RunSeconds((float) program.FirstDelay.TotalSeconds + 2f);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(program.FirstDelay, Is.GreaterThan(chamberComp.ExperimentDuration));
+            Assert.That(entMan.GetComponent<MindComponent>(firstMind).OwnedEntity, Is.EqualTo(first), "Without a hypothesis the chamber leaves the minds alone.");
+            Assert.That(entMan.GetComponent<MindComponent>(secondMind).OwnedEntity, Is.EqualTo(second));
+            Assert.That(containers.IsEntityInContainer(first), Is.True);
+        });
 
         // Hypotheses come in a random order, so the others are confirmed until one asks for a mind swap.
         for (var round = 0; ; round++)
@@ -1777,6 +1797,12 @@ public sealed class AbductorLoopTest : GameTest
 
         await server.WaitAssertion(() =>
         {
+            var mapSystem = entMan.System<SharedMapSystem>();
+            var station = mapSystem.CreateGridEntity(map.MapId);
+            mapSystem.SetTile(station, Vector2i.Zero, map.Tile.Tile);
+            entMan.System<SharedTransformSystem>().SetWorldPosition(station, new Vector2(0f, 300f));
+            entMan.System<AbductorShipSystem>().SetStationGrid(ship, station);
+
             var console = entMan.SpawnAtPosition(StarvingDriveConsole, map.GridCoords);
             entMan.System<SharedPhysicsSystem>().SetCanCollide(console, false);
             drive = (console, entMan.GetComponent<AbductorDriveComponent>(console));
@@ -1792,7 +1818,7 @@ public sealed class AbductorLoopTest : GameTest
             Assert.That((entMan.GetComponent<IFFComponent>(ship).Flags & IFFFlags.Hide) != 0, Is.False);
             Assert.That(drive.Comp.AnnounceAt, Is.Not.Null, "The station hears about the ship only after a delay.");
             Assert.That(drives.TrySetCloak(drive, true, abductor), Is.False);
-            Assert.That(drives.TryJump(drive, abductor), Is.False);
+            Assert.That(drives.TryJump(drive, abductor), Is.False, "Without charge the drive does not jump.");
         });
 
         await Pair.RunSeconds((float) drive.Comp.AnnounceDelay.TotalSeconds + 2f);
@@ -1801,9 +1827,18 @@ public sealed class AbductorLoopTest : GameTest
         {
             Assert.That(drive.Comp.AnnounceAt, Is.Null, "The announcement has gone out.");
 
-            entMan.System<AbductorShipSystem>().RecordExperiment(ship, specimen, true, 0, new(), null);
+            var shipSystem = entMan.System<AbductorShipSystem>();
+            shipSystem.RecordExperiment(ship, specimen, true, 0, new(), null);
             Assert.That(drives.TrySetCloak(drive, true, abductor), Is.True);
             Assert.That((entMan.GetComponent<IFFComponent>(ship).Flags & IFFFlags.Hide) != 0, Is.True);
+
+            shipSystem.Pay(ship, (int) MathF.Ceiling((drive.Comp.JumpCost - drive.Comp.Charge) / drive.Comp.ChargePerCredit));
+            while (drive.Comp.Charge < drive.Comp.JumpCost)
+            {
+                Assert.That(drives.TryBurnCredit(drive, abductor), Is.True);
+            }
+
+            Assert.That(drives.TryJump(drive, abductor), Is.True, "With charge the same drive jumps.");
         });
     }
 
@@ -1854,11 +1889,56 @@ public sealed class AbductorLoopTest : GameTest
             var distance = (transform.GetWorldPosition(ship) - stationCentre).Length();
             Assert.That(distance, Is.GreaterThanOrEqualTo(drive.Comp.MinJumpDistance));
             Assert.That(distance, Is.LessThanOrEqualTo(drive.Comp.MaxJumpDistance + 4f));
-            Assert.That(drives.TryJump(drive, abductor), Is.False, "The drive cools down between jumps.");
             Assert.That(drives.GetCloakDrain(drive), Is.InRange(drive.Comp.MinCloakDrain, drive.Comp.MaxCloakDrain));
+        });
+
+        var timing = server.ResolveDependency<IGameTiming>();
+        await Pair.RunSeconds(server.ResolveDependency<IConfigurationManager>().GetCVar(CCVars.FTLCooldown) + 2f);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.HasComponent<FTLComponent>(ship), Is.False, "The shuttle's own FTL cooldown is over.");
+            Assert.That(timing.CurTime, Is.LessThan(drive.Comp.NextJump));
+            Assert.That(drive.Comp.Charge, Is.GreaterThanOrEqualTo(drive.Comp.JumpCost));
+            Assert.That(drives.TryJump(drive, abductor), Is.False, "The drive cools down between jumps.");
+        });
+
+        await Pair.RunSeconds((float) (drive.Comp.NextJump - timing.CurTime).TotalSeconds + 1f);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(drive.Comp.Charge, Is.GreaterThanOrEqualTo(drive.Comp.JumpCost));
+            Assert.That(drives.TryJump(drive, abductor), Is.True, "A cooled drive jumps again.");
 
             transform.SetWorldPosition(ship, stationCentre + new Vector2(drive.Comp.MinJumpDistance / 2f, 0f));
             Assert.That(drives.GetCloakDrain(drive), Is.EqualTo(drive.Comp.MinCloakDrain), "Close to the station the cloak costs the least.");
+        });
+    }
+
+    [TestCase("WallShuttle", "WallAbductor")]
+    [TestCase("WallShuttleDiagonal", "WallAbductorDiagonal")]
+    public async Task ShipHullTakesTwoThirdsOfAShuttleWallsDamage(string shuttleWall, string hullWall)
+    {
+        var (map, _, _, _) = await SetUpCrew();
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+        var damageable = entMan.System<DamageableSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var hit = new DamageSpecifier();
+            hit.DamageDict.Add("Blunt", 45);
+            hit.DamageDict.Add("Piercing", 45);
+
+            var shuttle = entMan.SpawnAtPosition(shuttleWall, map.GridCoords.Offset(new Vector2(3f, 0f)));
+            var hull = entMan.SpawnAtPosition(hullWall, map.GridCoords.Offset(new Vector2(5f, 0f)));
+            var shuttleDamage = damageable.ChangeDamage(shuttle, hit).DamageDict;
+            var hullDamage = damageable.ChangeDamage(hull, hit).DamageDict;
+            foreach (var type in hit.DamageDict.Keys)
+            {
+                Assert.That(shuttleDamage[type].Float(), Is.GreaterThan(0f));
+                Assert.That(hullDamage[type].Float(), Is.EqualTo(shuttleDamage[type].Float() * 2f / 3f).Within(0.05f), $"{type} damage");
+            }
         });
     }
 
@@ -1896,7 +1976,7 @@ public sealed class AbductorLoopTest : GameTest
             Assert.That(pulse.MinWitnesses, Is.Zero, "A lone carrier can only serve a hypothesis that needs no witnesses.");
             Assert.That(pulse.Specimens, Is.LessThanOrEqualTo(1));
 
-            var pulsed = new AbductorGlandPulsedEvent(ship, specimen, abductor);
+            var pulsed = new AbductorGlandPulsedEvent(ship, specimen, abductor, entMan.GetComponent<TransformComponent>(specimen).Coordinates);
             entMan.EventBus.RaiseLocalEvent(ship, ref pulsed, true);
             Assert.That(program.Current, Is.Null);
         });
@@ -1930,7 +2010,7 @@ public sealed class AbductorLoopTest : GameTest
 
         await server.WaitAssertion(() =>
         {
-            var pulsed = new AbductorGlandPulsedEvent(ship, specimen, abductor);
+            var pulsed = new AbductorGlandPulsedEvent(ship, specimen, abductor, entMan.GetComponent<TransformComponent>(specimen).Coordinates);
             entMan.EventBus.RaiseLocalEvent(ship, ref pulsed, true);
             Assert.That(program.Confirmed, Is.EqualTo(1));
         });
@@ -1970,14 +2050,17 @@ public sealed class AbductorLoopTest : GameTest
         EntityUid objective = default;
         var eggs = 0;
 
-        await server.WaitAssertion(() =>
+        var gland = await OpenResonance(ship, abductor, specimen, FastGland, () =>
         {
+            var carriers = new HashSet<EntityUid>();
+            entMan.System<AbductorGlandSystem>().GetCarriers(carriers);
+            Assert.That(carriers, Does.Contain(specimen));
+
             var early = SpawnDrive(map, ResonantDriveConsole);
+            Assert.That(early.Comp.Charge, Is.GreaterThanOrEqualTo(early.Comp.ResonanceCost));
             Assert.That(drives.TryStartResonance(early, abductor), Is.False, "The Curator has not asked for the resonance yet.");
             entMan.DeleteEntity(early);
         });
-
-        var gland = await OpenResonance(ship, abductor, specimen, FastGland);
 
         await server.WaitAssertion(() =>
         {
@@ -2082,7 +2165,7 @@ public sealed class AbductorLoopTest : GameTest
     /// Gives the specimen a woken gland and confirms hypotheses with it until the Curator asks for the resonance.
     /// Returns the gland.
     /// </summary>
-    private async Task<EntityUid> OpenResonance(Entity<AbductorShipComponent> ship, EntityUid abductor, EntityUid specimen, string gland)
+    private async Task<EntityUid> OpenResonance(Entity<AbductorShipComponent> ship, EntityUid abductor, EntityUid specimen, string gland, Action beforeFinal = null)
     {
         var server = Pair.Server;
         var entMan = server.EntMan;
@@ -2104,7 +2187,10 @@ public sealed class AbductorLoopTest : GameTest
             {
                 Assert.That(program.Current, Is.Not.Null);
                 Assert.That(program.FinalIssued, Is.False);
-                var pulsed = new AbductorGlandPulsedEvent(ship, specimen, abductor);
+                if (confirmed == program.FinalAfter)
+                    beforeFinal?.Invoke();
+
+                var pulsed = new AbductorGlandPulsedEvent(ship, specimen, abductor, entMan.GetComponent<TransformComponent>(specimen).Coordinates);
                 entMan.EventBus.RaiseLocalEvent(ship, ref pulsed, true);
                 Assert.That(program.Confirmed, Is.EqualTo(confirmed));
             });
@@ -2239,7 +2325,7 @@ public sealed class AbductorLoopTest : GameTest
             var specimen = entMan.SpawnAtPosition(MobHuman, spot);
             if (pulse.MinWitnesses > 0)
             {
-                var lonely = new AbductorGlandPulsedEvent(ship, specimen, abductor);
+                var lonely = new AbductorGlandPulsedEvent(ship, specimen, abductor, entMan.GetComponent<TransformComponent>(specimen).Coordinates);
                 entMan.EventBus.RaiseLocalEvent(ship, ref lonely, true);
                 Assert.That(entMan.GetComponent<AbductorHypothesisComponent>(objective).Progress, Is.Zero, "A pulse without the witnesses the hypothesis asks for does not count.");
             }
@@ -2256,7 +2342,7 @@ public sealed class AbductorLoopTest : GameTest
                 }
             }
 
-            var pulsed = new AbductorGlandPulsedEvent(ship, specimen, abductor);
+            var pulsed = new AbductorGlandPulsedEvent(ship, specimen, abductor, entMan.GetComponent<TransformComponent>(specimen).Coordinates);
             entMan.EventBus.RaiseLocalEvent(ship, ref pulsed, true);
         }
     }
