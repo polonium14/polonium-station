@@ -23,6 +23,7 @@ public sealed partial class PrivateOrderSystem : EntitySystem
     [Dependency] private CargoSystem _cargo = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private EconomySummarySystem _summary = default!;
     [Dependency] private PersonalBankSystem _bank = default!;
     [Dependency] private PrivateOrderCatalogSystem _catalog = default!;
     [Dependency] private SharedRadioSystem _radio = default!;
@@ -83,6 +84,7 @@ public sealed partial class PrivateOrderSystem : EntitySystem
 
         _bank.AdjustBalance(station, account, -price, PersonalBankTransactionKind.PrivateOrder, product.Name);
         _cargo.UpdateBankAccount((station, departments), price, CargoAccount);
+        _summary.Add(station, EconomyTotal.PrivateOrders, price);
 
         _adminLog.Add(LogType.Economy, LogImpact.Low,
             $"{ToPrettyString(user):user} paid {price} spesos from account {account.Number} ({account.OwnerName}) for a private order of {product.ID}");

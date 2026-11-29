@@ -1,6 +1,6 @@
 <Document>
 # Ekonomia
-Każdy członek załogi z kartą ID dostaje na początku rundy osobiste konto bankowe. Konto istnieje tylko przez rundę: pieniądze nie przechodzą do następnej.
+Każdy członek załogi z kartą ID dostaje na początku rundy osobiste konto bankowe. Konto istnieje tylko przez rundę: pieniądze nie przechodzą do następnej. Na koniec rundy podsumowanie pokazuje, ile załoga zarobiła i wydała, oraz trzy najbogatsze osoby (bez opłacanych przez Centralne Dowództwo).
 
 <Box>
   <GuideEntityEmbed Entity="NanoBankCartridge"/>
@@ -71,7 +71,7 @@ Wybierz produkt, sprawdź cenę i saldo po zakupie, opcjonalnie wpisz powód i p
 Zamówienia nie da się anulować. Jeśli na stacji handlowej nie ma wolnej palety, zamówienie się nie uda, a pieniądze zostaną na koncie. Skrzynię zamkniętą dostępem działu kupisz, ale otworzy ją tylko ktoś z tym dostępem.
 
 ## Jednoręki bandyta
-Jednorękie bandyty kupuje się w logistyce, w katalogu Serwisu. Grasz gotówką: włóż spesos do automatu i użyj go, żeby zakręcić. Stawka za obrót znika, a wygrana wypada z automatu w gotówce.
+Jednorękich bandytów kupuje się w logistyce, w katalogu Serwisu. Grasz gotówką: włóż spesos do automatu i użyj go, żeby zakręcić. Stawka za obrót znika, a wygrana wypada z automatu w gotówce.
 
 <Box>
   <GuideEntityEmbed Entity="SlotMachine"/>

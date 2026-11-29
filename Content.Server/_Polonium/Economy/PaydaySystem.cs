@@ -34,6 +34,7 @@ public sealed partial class PaydaySystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ISharedAdminLogManager _adminLog = default!;
     [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private EconomySummarySystem _summary = default!;
     [Dependency] private PersonalBankSystem _bank = default!;
     [Dependency] private SharedRadioSystem _radio = default!;
     [Dependency] private StationSystem _station = default!;
@@ -149,6 +150,7 @@ public sealed partial class PaydaySystem : EntitySystem
             if (salary.Account is not { } department)
             {
                 _bank.AdjustBalance(station, account, salary.Amount, PersonalBankTransactionKind.Salary, centralCommandName);
+                _summary.Add(station, EconomyTotal.Salaries, salary.Amount);
                 _adminLog.Add(LogType.Economy, LogImpact.Low,
                     $"Payday on {ToPrettyString(station):station}: Central Command paid {salary.Amount} spesos to account {account.Number} ({account.OwnerName})");
                 continue;
@@ -184,7 +186,10 @@ public sealed partial class PaydaySystem : EntitySystem
             {
                 var amount = (int) Math.Floor(salary * share);
                 if (amount > 0)
+                {
                     _bank.AdjustBalance(station, account, amount, PersonalBankTransactionKind.Salary, departmentName, percent);
+                    _summary.Add(station, EconomyTotal.Salaries, amount);
+                }
                 else
                     _bank.AddHistory(station, account, PersonalBankTransactionKind.SalaryMissed, 0, departmentName, 0);
 

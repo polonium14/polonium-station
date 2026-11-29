@@ -16,6 +16,7 @@ namespace Content.Server._Polonium.Economy;
 public sealed partial class PaymentTerminalSystem : SharedPaymentTerminalSystem
 {
     [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private EconomySummarySystem _summary = default!;
     [Dependency] private PersonalBankSystem _bank = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -151,6 +152,7 @@ public sealed partial class PaymentTerminalSystem : SharedPaymentTerminalSystem
         }
 
         SetAmount(ent, 0);
+        _summary.Add(station, EconomyTotal.Terminals, amount);
         _popup.PopupEntity(Loc.GetString("payment-terminal-paid",
                 ("amount", amount),
                 ("owner", ent.Comp.OwnerName ?? string.Empty)),

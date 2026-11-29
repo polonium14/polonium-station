@@ -43,6 +43,14 @@ private-order-error-reason-too-long = The reason is too long.
 private-order-error-no-cargo = This station takes no cargo orders.
 private-order-error-no-pallet = There is no free pallet at the trade station. Try again once Cargo has taken the crates.
 
+economy-round-end-header = [bold]Economy[/bold]
+economy-round-end-salaries = - salaries paid: {$amount} spesos
+economy-round-end-spending = - spent in vending machines: {$vending} spesos, on private orders: {$orders} spesos, through payment terminals: {$terminals} spesos
+economy-round-end-slot-machines = - one-armed bandits took {$stakes} spesos and paid out {$payouts} spesos
+economy-round-end-richest-header = - richest at the end of the round:
+economy-round-end-richest = {"  "}{$place}. {$name} ({$job}): {$balance} spesos
+economy-round-end-unknown-job = unknown job
+
 guide-entry-economy = Economy
 
 command-description-personalbank-list =

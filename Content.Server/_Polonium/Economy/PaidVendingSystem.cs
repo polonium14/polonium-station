@@ -20,6 +20,7 @@ public sealed partial class PaidVendingSystem : SharedPaidVendingSystem
     [Dependency] private CargoSystem _cargo = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private EconomySummarySystem _summary = default!;
     [Dependency] private PersonalBankSystem _bank = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -45,6 +46,7 @@ public sealed partial class PaidVendingSystem : SharedPaidVendingSystem
 
         var itemName = _proto.TryIndex(item, out var itemProto) ? itemProto.Name : item.Id;
         _bank.AdjustBalance(bank.Value, account, -price, PersonalBankTransactionKind.Purchase, itemName);
+        _summary.Add(bank.Value, EconomyTotal.Vending, price);
 
         // A machine off any station, or on one without department accounts, keeps nothing: the money leaves the round.
         if (_station.GetOwningStation(machine) is { } station
