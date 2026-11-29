@@ -1,5 +1,5 @@
 salvage-expedition-type = Misja
-salvage-expedition-window-title = Ekspedycje eksploracyjne
+salvage-expedition-window-title = Ekspedycje odzyskowe
 salvage-expedition-window-difficulty = Trudność:
 salvage-expedition-window-details = Szczegóły:
 salvage-expedition-window-hostiles = Wrogowie:
@@ -8,11 +8,11 @@ salvage-expedition-window-biome = Biom:
 salvage-expedition-window-modifiers = Modyfikatory:
 offering-window-claimed = Zgłoszono
 offering-window-claim = Zgłoś
-salvage-expedition-window-next = Następna oferta
+salvage-expedition-window-next = Nowa oferta
 salvage-expedition-difficulty-Moderate = Umiarkowana
 salvage-expedition-difficulty-Hazardous = Niebezpieczna
 salvage-expedition-difficulty-Extreme = Ekstremalna
-salvage-expedition-difficulty-players = Zalecana liczba techników:
+salvage-expedition-difficulty-players = Zalecana liczba specjalistów:
 # Runner
 salvage-expedition-not-all-present = Nie wszyscy technicy są na pokładzie!
 salvage-expedition-announcement-countdown-minutes = Pozostało { $duration } minut do zakończenia ekspedycji.
