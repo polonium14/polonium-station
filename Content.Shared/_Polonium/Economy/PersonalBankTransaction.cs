@@ -38,4 +38,7 @@ public enum PersonalBankTransactionKind : byte
     Unfrozen,
     Advance,
     AdvanceRepaid,
+    FineIssued,
+    FinePaid,
+    FineCancelled,
 }

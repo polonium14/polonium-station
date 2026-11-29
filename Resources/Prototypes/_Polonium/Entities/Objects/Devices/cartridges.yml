@@ -34,3 +34,28 @@
   - type: GuideHelp
     guides:
     - Economy
+
+- type: entity
+  parent: BasePDACartridge
+  id: FinesCartridge
+  name: fines cartridge
+  description: A program for Security to issue fines and see the unpaid ones. Works with an ID card with Security access in the PDA.
+  components:
+  - type: Sprite
+    state: cart-sec
+  - type: Icon
+    sprite: Objects/Devices/cartridge.rsi
+    state: cart-sec
+  - type: UIFragment
+    ui: !type:FinesUi
+  - type: Cartridge
+    programName: fines-program-name
+    icon:
+      sprite: Objects/Misc/bureaucracy.rsi
+      state: paper_receipt_words
+  - type: FinesCartridge
+  - type: AccessReader
+    access: [["Security"]]
+  - type: GuideHelp
+    guides:
+    - Economy

@@ -22,6 +22,7 @@ public sealed partial class NanoBankUi : UIFragment
         _fragment.OnWithdraw += (amount, pin) => Send(new NanoBankWithdrawMessage(amount, pin), userInterface);
         _fragment.OnLink += (number, pin) => Send(new NanoBankLinkMessage(number, pin), userInterface);
         _fragment.OnOrder += (product, reason, pin) => Send(new NanoBankOrderMessage(product, reason, pin), userInterface);
+        _fragment.OnPayFine += (fine, pin) => Send(new NanoBankPayFineMessage(fine, pin), userInterface);
     }
 
     public override void UpdateState(BoundUserInterfaceState state)

@@ -26,6 +26,7 @@ public sealed partial class NanoBankUiFragment : BoxContainer
     public event Action<int, string>? OnWithdraw;
     public event Action<int, string>? OnLink;
     public event Action<ProtoId<CargoProductPrototype>, string, string>? OnOrder;
+    public event Action<int, string>? OnPayFine;
 
     [Dependency] private IEntityManager _entMan = default!;
     private readonly PrivateOrderCatalogSystem _catalog;
@@ -67,6 +68,7 @@ public sealed partial class NanoBankUiFragment : BoxContainer
         WithdrawAmountEdit.IsValid = s => IsDigits(s, MaxAmountLength);
 
         OrderPinEdit.IsValid = s => IsDigits(s, PinLength);
+        FinePinEdit.IsValid = s => IsDigits(s, PinLength);
         ReasonEdit.IsValid = s => s.Length <= PrivateOrderCatalogSystem.MaxReasonLength;
 
         LinkHint.SetMarkup(Loc.GetString("nanobank-link-hint"));
@@ -170,6 +172,8 @@ public sealed partial class NanoBankUiFragment : BoxContainer
         if (state.AdvanceOwed > 0)
             AdvanceLabel.SetMarkup(Loc.GetString("nanobank-advance-owed", ("amount", state.AdvanceOwed)));
 
+        UpdateFines(state);
+
         RecipientLabel.Visible = state.RecipientNumber != null;
         RecipientLabel.Text = state.RecipientName is { } name
             ? Loc.GetString("nanobank-recipient", ("name", name))
@@ -182,6 +186,33 @@ public sealed partial class NanoBankUiFragment : BoxContainer
         foreach (var entry in state.History)
         {
             HistoryContainer.AddChild(PersonalBankHistoryRow.Create(entry));
+        }
+    }
+
+    private void UpdateFines(NanoBankUiState state)
+    {
+        FinesPanel.Visible = state.Fines.Count > 0;
+        FinesContainer.RemoveAllChildren();
+
+        foreach (var fine in state.Fines)
+        {
+            var row = new BoxContainer { Orientation = LayoutOrientation.Horizontal, HorizontalExpand = true };
+            var label = new RichTextLabel { HorizontalExpand = true };
+            label.SetMarkup(Loc.GetString("nanobank-fine",
+                ("amount", fine.Amount),
+                ("reason", FormattedMessage.EscapeText(fine.Reason)),
+                ("issuer", FormattedMessage.EscapeText(fine.IssuedBy))));
+            row.AddChild(label);
+
+            var pay = new Button { Text = Loc.GetString("nanobank-fine-pay-button", ("amount", fine.Amount)) };
+            var id = fine.Id;
+            pay.OnPressed += _ =>
+            {
+                OnPayFine?.Invoke(id, FinePinEdit.Text);
+                FinePinEdit.Text = string.Empty;
+            };
+            row.AddChild(pay);
+            FinesContainer.AddChild(row);
         }
     }
 

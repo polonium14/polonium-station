@@ -269,6 +269,7 @@
         - id: WantedListCartridge
         - id: LogiAppCartridge # Polonium: parcel notifications
         - id: NanoBankCartridge # Polonium: personal bank account
+        - id: FinesCartridge # Polonium: Security issues fines
 
 - type: entity
   parent: BasePDA
@@ -1062,6 +1063,7 @@
         - id: LogProbeCartridge
         - id: LogiAppCartridge # Polonium: parcel notifications
         - id: NanoBankCartridge # Polonium: personal bank account
+        - id: FinesCartridge # Polonium: Security issues fines
 
 - type: entity
   parent: BaseSecurityPDA
@@ -1584,6 +1586,7 @@
         - id: LogProbeCartridge
         - id: LogiAppCartridge # Polonium: parcel notifications
         - id: NanoBankCartridge # Polonium: personal bank account
+        - id: FinesCartridge # Polonium: Security issues fines
 
 - type: entity
   parent: BaseMedicalPDA
@@ -1616,6 +1619,7 @@
         - id: MedTekCartridge
         - id: LogiAppCartridge # Polonium: parcel notifications
         - id: NanoBankCartridge # Polonium: personal bank account
+        - id: FinesCartridge # Polonium: Security issues fines
 
 - type: entity
   parent: ClownPDA

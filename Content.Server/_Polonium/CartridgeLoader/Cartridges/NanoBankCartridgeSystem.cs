@@ -18,6 +18,7 @@ namespace Content.Server._Polonium.CartridgeLoader.Cartridges;
 public sealed partial class NanoBankCartridgeSystem : EntitySystem
 {
     [Dependency] private CartridgeLoaderSystem _cartridgeLoader = default!;
+    [Dependency] private FineSystem _fines = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private PaydaySystem _payday = default!;
@@ -103,6 +104,15 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
                     component.Error = _orders.TryOrder(station.Value, account, order.Product, order.Reason ?? string.Empty, order.Pin ?? string.Empty, user);
                     if (component.Error == null && _proto.TryIndex(order.Product, out var product))
                         _popup.PopupEntity(Loc.GetString("nanobank-popup-ordered", ("product", product.Name)), loader, user);
+                }
+                break;
+
+            case NanoBankPayFineMessage payFine:
+                if (TryGetAccount(loader, out station, out account))
+                {
+                    component.Error = _fines.TryPay(station.Value, account, payFine.FineId, payFine.Pin ?? string.Empty, user);
+                    if (component.Error == null)
+                        _popup.PopupEntity(Loc.GetString("nanobank-popup-fine-paid"), loader, user);
                 }
                 break;
 
@@ -229,6 +239,7 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
                 NextPayday = _payday.GetNextPayday(station.Value),
                 LockedUntil = _bank.IsLocked(account) ? _payday.ToRoundTime(account.LockedUntil) : null,
                 Frozen = account.Frozen,
+                Fines = _fines.GetFines(null, account.Number),
                 AdvanceOwed = account.AdvanceOwed,
                 History = new(account.History),
                 RecipientNumber = ent.Comp.RecipientNumber,

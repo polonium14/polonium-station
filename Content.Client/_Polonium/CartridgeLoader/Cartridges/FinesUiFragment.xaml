@@ -1,0 +1,27 @@
+<cartridges:FinesUiFragment xmlns:cartridges="clr-namespace:Content.Client._Polonium.CartridgeLoader.Cartridges"
+                            xmlns="https://spacestation14.io" Margin="1 0 2 0">
+    <PanelContainer StyleClasses="BackgroundDark"></PanelContainer>
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="4">
+        <Label Name="ErrorLabel" FontColorOverride="#ff4040" HorizontalAlignment="Center" Margin="0 0 0 4"/>
+        <Label Name="NoAccessLabel" Text="{Loc 'fines-no-access'}" HorizontalAlignment="Center"/>
+
+        <BoxContainer Name="MainPanel" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+            <Label Text="{Loc 'fines-issue-header'}" StyleClasses="LabelSubText"/>
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                <LineEdit Name="NumberEdit" PlaceHolder="{Loc 'fines-account-number-placeholder'}" HorizontalExpand="True"/>
+                <Button Name="LookupButton" Text="{Loc 'fines-lookup-button'}"/>
+            </BoxContainer>
+            <Label Name="RecipientLabel"/>
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                <LineEdit Name="AmountEdit" PlaceHolder="{Loc 'fines-amount-placeholder'}" MinWidth="80"/>
+                <LineEdit Name="ReasonEdit" PlaceHolder="{Loc 'fines-reason-placeholder'}" HorizontalExpand="True"/>
+            </BoxContainer>
+            <Button Name="IssueButton" Text="{Loc 'fines-issue-button'}"/>
+
+            <Label Text="{Loc 'fines-unpaid-header'}" StyleClasses="LabelSubText" Margin="0 8 0 0"/>
+            <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
+                <BoxContainer Orientation="Vertical" Name="FinesContainer" HorizontalExpand="True"/>
+            </ScrollContainer>
+        </BoxContainer>
+    </BoxContainer>
+</cartridges:FinesUiFragment>

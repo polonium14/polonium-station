@@ -71,6 +71,9 @@ public static class PersonalBankHistoryRow
             PersonalBankTransactionKind.Unfrozen => "nanobank-history-unfrozen",
             PersonalBankTransactionKind.Advance => "nanobank-history-advance",
             PersonalBankTransactionKind.AdvanceRepaid => "nanobank-history-advance-repaid",
+            PersonalBankTransactionKind.FineIssued => "nanobank-history-fine-issued",
+            PersonalBankTransactionKind.FinePaid => "nanobank-history-fine-paid",
+            PersonalBankTransactionKind.FineCancelled => "nanobank-history-fine-cancelled",
             _ => "nanobank-history-unknown",
         };
     }

@@ -19,6 +19,9 @@ nanobank-salary-not-started = Pensja: { $salary } spesos, wypłaty ruszą z pocz
 nanobank-locked = [color=red]Zablokowane po błędnych PIN-ach do { $time }.[/color]
 nanobank-frozen = [color=red]Kierownik Personelu zamroził to konto: nie płaci i nie dostaje pensji.[/color]
 nanobank-advance-owed = Zaliczka do spłaty z najbliższych wypłat: {$amount} spesos
+nanobank-fines-header = Mandaty do zapłaty
+nanobank-fine = [color=yellow]{$amount} spesos[/color]: {$reason} ({$issuer})
+nanobank-fine-pay-button = Zapłać {$amount}
 nanobank-recipient = Odbiorca: { $name }
 nanobank-recipient-not-found = Nie ma konta o tym numerze.
 
@@ -69,6 +72,9 @@ nanobank-history-frozen = [color=red]Konto zamrożone przez: {$counterparty}[/co
 nanobank-history-unfrozen = Konto odmrożone przez: {$counterparty}
 nanobank-history-advance = Zaliczka na pensję od: {$counterparty}
 nanobank-history-advance-repaid = Spłata zaliczki z pensji
+nanobank-history-fine-issued = [color=red]Mandat: {$counterparty}[/color]
+nanobank-history-fine-paid = Zapłacony mandat: {$counterparty}
+nanobank-history-fine-cancelled = Anulowany mandat: {$counterparty}
 nanobank-history-unknown = Nieznana transakcja
 
 nanobank-popup-no-account = Ta karta ID nie otwiera żadnego konta bankowego.
@@ -77,6 +83,7 @@ nanobank-popup-deposit-refused = PDA tego nie przyjmuje.
 nanobank-popup-transferred = Wysłano { $amount } spesos.
 nanobank-popup-withdrawn = Wypłacono { $amount } spesos.
 nanobank-popup-linked = Konto jest teraz przypięte do tej karty ID.
+nanobank-popup-fine-paid = Zapłacono mandat.
 nanobank-popup-ordered = Zamówiono: { $product }. Skrzynia czeka na stacji handlowej.
 
 nanobank-error-invalid-amount = Podaj kwotę większą od zera.

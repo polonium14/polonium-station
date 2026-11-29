@@ -74,6 +74,11 @@ public sealed class NanoBankUiState(NanoBankStatus status) : BoundUserInterfaceS
     public int AdvanceOwed;
 
     /// <summary>
+    /// Unpaid fines of the account, newest first.
+    /// </summary>
+    public List<FineEntry> Fines = new();
+
+    /// <summary>
     /// Newest entries first.
     /// </summary>
     public List<PersonalBankTransaction> History = new();
@@ -131,5 +136,15 @@ public sealed class NanoBankOrderMessage(ProtoId<CargoProductPrototype> product,
 {
     public readonly ProtoId<CargoProductPrototype> Product = product;
     public readonly string Reason = reason;
+    public readonly string Pin = pin;
+}
+
+/// <summary>
+/// Pays one of the account's fines.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class NanoBankPayFineMessage(int fineId, string pin) : CartridgeMessageEvent
+{
+    public readonly int FineId = fineId;
     public readonly string Pin = pin;
 }

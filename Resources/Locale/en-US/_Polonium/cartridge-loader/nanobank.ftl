@@ -19,6 +19,9 @@ nanobank-salary-not-started = Salary: { $salary } spesos, paydays start with the
 nanobank-locked = [color=red]Locked after wrong PINs until { $time }.[/color]
 nanobank-frozen = [color=red]The Head of Personnel froze this account: it can't pay and gets no salary.[/color]
 nanobank-advance-owed = Advance to pay back from the next paydays: {$amount} spesos
+nanobank-fines-header = Fines to pay
+nanobank-fine = [color=yellow]{$amount} spesos[/color]: {$reason} ({$issuer})
+nanobank-fine-pay-button = Pay {$amount}
 nanobank-recipient = Recipient: { $name }
 nanobank-recipient-not-found = No account with this number.
 
@@ -69,6 +72,9 @@ nanobank-history-frozen = [color=red]Account frozen by {$counterparty}[/color]
 nanobank-history-unfrozen = Account unfrozen by {$counterparty}
 nanobank-history-advance = Salary advance from {$counterparty}
 nanobank-history-advance-repaid = Advance paid back from the salary
+nanobank-history-fine-issued = [color=red]Fine: {$counterparty}[/color]
+nanobank-history-fine-paid = Fine paid: {$counterparty}
+nanobank-history-fine-cancelled = Fine cancelled: {$counterparty}
 nanobank-history-unknown = Unknown transaction
 
 nanobank-popup-no-account = This ID card opens no bank account.
@@ -77,6 +83,7 @@ nanobank-popup-deposit-refused = The PDA doesn't accept this.
 nanobank-popup-transferred = Sent { $amount } spesos.
 nanobank-popup-withdrawn = Withdrew { $amount } spesos.
 nanobank-popup-linked = The account is now linked to this ID card.
+nanobank-popup-fine-paid = Fine paid.
 nanobank-popup-ordered = Ordered { $product }. The crate is waiting at the trade station.
 
 nanobank-error-invalid-amount = Enter an amount above zero.

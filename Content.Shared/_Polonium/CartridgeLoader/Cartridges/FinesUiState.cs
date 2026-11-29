@@ -1,0 +1,62 @@
+using Content.Shared._Polonium.Economy;
+using Content.Shared.CartridgeLoader;
+using Robust.Shared.Serialization;
+
+namespace Content.Shared._Polonium.CartridgeLoader.Cartridges;
+
+/// <summary>
+/// What the Fines program shows. Without Security access on the ID card in the PDA it shows nothing.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class FinesUiState(bool authorized) : BoundUserInterfaceState
+{
+    public readonly bool Authorized = authorized;
+
+    /// <summary>
+    /// Why the last action failed, or null if it succeeded.
+    /// </summary>
+    public LocId? Error;
+
+    /// <summary>
+    /// The account number last looked up for a fine.
+    /// </summary>
+    public int? LookupNumber;
+
+    /// <summary>
+    /// Owner of <see cref="LookupNumber"/>, or null if no such account exists.
+    /// </summary>
+    public string? LookupName;
+
+    /// <summary>
+    /// Highest fine for <see cref="LookupNumber"/>: one salary of its owner.
+    /// </summary>
+    public int LookupMaxAmount;
+
+    /// <summary>
+    /// Unpaid fines, newest first.
+    /// </summary>
+    public List<FineEntry> Fines = new();
+}
+
+/// <summary>
+/// Looks up the owner of an account and its highest fine before issuing one.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class FinesLookupMessage(int accountNumber) : CartridgeMessageEvent
+{
+    public readonly int AccountNumber = accountNumber;
+}
+
+[Serializable, NetSerializable]
+public sealed class FinesIssueMessage(int accountNumber, int amount, string reason) : CartridgeMessageEvent
+{
+    public readonly int AccountNumber = accountNumber;
+    public readonly int Amount = amount;
+    public readonly string Reason = reason;
+}
+
+[Serializable, NetSerializable]
+public sealed class FinesCancelMessage(int fineId) : CartridgeMessageEvent
+{
+    public readonly int FineId = fineId;
+}

@@ -1,0 +1,121 @@
+using Content.Server._Polonium.Economy;
+using Content.Shared._Polonium.CartridgeLoader.Cartridges;
+using Content.Shared.Access.Systems;
+using Content.Shared.CartridgeLoader;
+using Content.Shared.PDA;
+using Content.Shared.Popups;
+
+namespace Content.Server._Polonium.CartridgeLoader.Cartridges;
+
+/// <summary>
+/// Handles the Fines PDA program. The checks are in <see cref="FineSystem"/>; this system only finds
+/// the ID card in the PDA, checks its access and reports the result.
+/// </summary>
+public sealed partial class FinesCartridgeSystem : EntitySystem
+{
+    [Dependency] private AccessReaderSystem _accessReader = default!;
+    [Dependency] private CartridgeLoaderSystem _cartridgeLoader = default!;
+    [Dependency] private FineSystem _fines = default!;
+    [Dependency] private PersonalBankSystem _bank = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<FinesCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
+        SubscribeLocalEvent<FinesCartridgeComponent, CartridgeMessageEvent>(OnUiMessage);
+        SubscribeLocalEvent<FinesChangedEvent>(OnFinesChanged);
+    }
+
+    private void OnUiReady(Entity<FinesCartridgeComponent> ent, ref CartridgeUiReadyEvent args)
+    {
+        UpdateUiState(ent, args.Loader);
+    }
+
+    private void OnUiMessage(EntityUid uid, FinesCartridgeComponent component, CartridgeMessageEvent args)
+    {
+        Entity<FinesCartridgeComponent> ent = (uid, component);
+        var loader = GetEntity(args.LoaderUid);
+        var user = args.Actor;
+
+        if (args is not (FinesLookupMessage or FinesIssueMessage or FinesCancelMessage))
+            return;
+
+        component.Error = null;
+        if (!TryGetAuthorizedCard(ent, loader, out var card))
+        {
+            component.Error = "fines-error-access";
+            UpdateUiState(ent, loader);
+            return;
+        }
+
+        switch (args)
+        {
+            case FinesLookupMessage lookup:
+                component.LookupNumber = lookup.AccountNumber;
+                break;
+
+            case FinesIssueMessage issue:
+                // Strings from the network can be null.
+                component.Error = _fines.TryIssue(card, issue.AccountNumber, issue.Amount, issue.Reason ?? string.Empty, user);
+                if (component.Error == null)
+                    _popup.PopupEntity(Loc.GetString("fines-popup-issued", ("amount", issue.Amount)), loader, user);
+                break;
+
+            case FinesCancelMessage cancel:
+                component.Error = _fines.TryCancel(card, cancel.FineId, user);
+                break;
+        }
+
+        UpdateUiState(ent, loader);
+    }
+
+    private void OnFinesChanged(ref FinesChangedEvent args)
+    {
+        var query = EntityQueryEnumerator<FinesCartridgeComponent, CartridgeComponent>();
+        while (query.MoveNext(out var uid, out var app, out var cartridge))
+        {
+            if (cartridge.LoaderUid is not { } loader
+                || !TryComp<CartridgeLoaderComponent>(loader, out var loaderComp)
+                || loaderComp.ActiveProgram != uid
+                || !_ui.IsUiOpen(loader, loaderComp.UiKey))
+                continue;
+
+            UpdateUiState((uid, app), loader);
+        }
+    }
+
+    /// <summary>
+    /// The ID card in the PDA, if it passes the program's access reader.
+    /// </summary>
+    private bool TryGetAuthorizedCard(EntityUid program, EntityUid loader, out EntityUid card)
+    {
+        card = default;
+        if (!TryComp<PdaComponent>(loader, out var pda) || pda.ContainedId is not { } id || !_accessReader.IsAllowed(id, program))
+            return false;
+
+        card = id;
+        return true;
+    }
+
+    private void UpdateUiState(Entity<FinesCartridgeComponent> ent, EntityUid loader)
+    {
+        var authorized = TryGetAuthorizedCard(ent, loader, out var card);
+        var state = new FinesUiState(authorized) { Error = ent.Comp.Error };
+
+        if (authorized)
+        {
+            state.Fines = _fines.GetFines(card);
+            state.LookupNumber = ent.Comp.LookupNumber;
+            if (ent.Comp.LookupNumber is { } number && _bank.TryGetAccount(number, out _, out var account))
+            {
+                state.LookupName = account.OwnerName;
+                state.LookupMaxAmount = _bank.GetSalary(account).Amount;
+            }
+        }
+
+        _cartridgeLoader.UpdateCartridgeUiState(loader, state);
+    }
+}
