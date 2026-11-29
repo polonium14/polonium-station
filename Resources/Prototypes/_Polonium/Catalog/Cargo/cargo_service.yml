@@ -9,6 +9,16 @@
   group: market
 
 - type: cargoProduct
+  id: ServiceSlotMachineSmall
+  icon:
+    sprite: _Polonium/Structures/Machines/slot_machine.rsi
+    state: slotmachine
+  product: CrateSlotMachineSmall
+  cost: 2000
+  category: cargoproduct-category-name-service
+  group: market
+
+- type: cargoProduct
   id: ServicePaymentTerminal
   icon:
     sprite: Objects/Devices/signaller.rsi

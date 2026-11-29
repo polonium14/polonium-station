@@ -70,6 +70,16 @@ Wybierz produkt, sprawdź cenę i saldo po zakupie, opcjonalnie wpisz powód i p
 
 Zamówienia nie da się anulować. Jeśli na stacji handlowej nie ma wolnej palety, zamówienie się nie uda, a pieniądze zostaną na koncie. Skrzynię zamkniętą dostępem działu kupisz, ale otworzy ją tylko ktoś z tym dostępem.
 
+## Jednoręki bandyta
+Jednorękie bandyty kupuje się w logistyce, w katalogu Serwisu. Grasz gotówką: włóż spesos do automatu i użyj go, żeby zakręcić. Stawka za obrót znika, a wygrana wypada z automatu w gotówce.
+
+<Box>
+  <GuideEntityEmbed Entity="SlotMachine"/>
+  <GuideEntityEmbed Entity="SlotMachineSmall"/>
+</Box>
+
+Duży jednoręki bandyta bierze 250 spesos za obrót, a jego główna wygrana to 30 000 spesos. Mały jednoręki bandyta wygląda tak samo, ale gra na drobne: obrót kosztuje 50 spesos, a każda wygrana jest pięć razy mniejsza. Na dłuższą metę oba automaty oddają średnio około dwóch trzecich stawki, więc gra się dla emocji, nie dla zarobku.
+
 ## Zgubiona karta
 Jeśli zgubisz kartę albo dostaniesz nową, włóż nową kartę do PDA i otwórz NanoBank. Wpisz numer konta i PIN, żeby przypiąć konto do nowej karty. Stara karta przestanie wtedy działać.
 
