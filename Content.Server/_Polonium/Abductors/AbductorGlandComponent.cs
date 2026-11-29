@@ -35,10 +35,31 @@ public sealed partial class AbductorGlandComponent : Component
     public ComponentRegistry BodyComponents = new();
 
     /// <summary>
+    /// What cargo pays on top of the usual organ price for a gland that has worked in someone and is out of the body.
+    /// </summary>
+    [DataField]
+    public double TrophyPrice = 2000;
+
+    /// <summary>
+    /// Research points a research server reads out of a gland that has worked in someone.
+    /// </summary>
+    [DataField]
+    public int TrophyPoints = 5000;
+
+    /// <summary>
     /// Status effect the carrier has for as long as the gland works in it.
     /// </summary>
     [DataField]
     public EntProtoId? BodyStatusEffect;
+
+    /// <summary>
+    /// How long the gland ignores further pulses from an observation console after answering one.
+    /// </summary>
+    [DataField]
+    public TimeSpan PulseCooldown = TimeSpan.FromMinutes(2);
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextPulse;
 
     [ViewVariables]
     public bool Awake;

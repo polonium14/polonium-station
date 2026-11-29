@@ -43,6 +43,7 @@ abductor-baton-mode-sleep = usypianie
 abductor-baton-mode-cuff = kajdanki
 abductor-baton-mode-mark = znacznik
 abductor-baton-sleep-needs-subdued = Usypianie działa tylko na obezwładniony okaz.
+abductor-baton-sleep-progress = Okaz słabnie: { $hits } z { $needed }.
 abductor-baton-mark-needs-subdued = Znacznik można założyć tylko obezwładnionemu okazowi.
 abductor-baton-cannot-cuff = Tego okazu nie da się skuć.
 abductor-baton-marked = Znacznik założony: { $target }.
@@ -53,13 +54,53 @@ abductor-retrieve-blocked = Okaz musi być obezwładniony i nie może być przyp
 abductor-release-set = Punkt zwrotu ustawiony.
 abductor-landing-blocked = Tu nie da się wylądować. Miejsce musi być wolne i widoczne dla kamer stacji.
 abductor-teleport-buckled = Najpierw trzeba się odpiąć.
-abductor-observation-busy = Konsola jest już zajęta.
+abductor-observation-read-only = Konsolą steruje już ktoś inny. Widzisz kamery, ale niczego stąd nie uruchomisz.
 abductor-observation-no-signal = Brak obrazu ze stacji.
 
 abductor-chamber-empty = Komora jest pusta.
 abductor-chamber-returned = Budzisz się z bólem głowy. Ostatnie minuty zniknęły z pamięci.
 abductor-console-status = Zbadane okazy: { $experiments }. Kredyty: { $credits }.
+abductor-console-hypothesis = Bieżąca hipoteza: [color=#ff0099]{ $hypothesis }[/color]. Potwierdzone: { $confirmed }.
+abductor-console-hypothesis-pending = Kurator przygotowuje następną hipotezę. Potwierdzone: { $confirmed }.
 
+abductor-pulse-no-specimen = Pod okiem nie ma okazu z czynnym gruczołem. Miejsce musi być widoczne dla kamer stacji.
+abductor-pulse-recharging = Ten gruczoł nie odpoczął jeszcze po ostatnim impulsie.
+abductor-pulse-passive = Gruczoł odebrał impuls, ale ten typ działa stale i nie ma czego wyzwolić.
+abductor-pulse-felt = Coś w twojej piersi drga i na moment rozbłyska.
+abductor-pulse-seen = Spod ubrania bije na moment różowe światło.
+
+abductor-hypothesis-unmet = Impuls wysłany, ale warunki hipotezy nie zostały spełnione.
+abductor-hypothesis-drop-verb = Odrzuć hipotezę
+abductor-hypothesis-drop-too-soon = Hipotezę można odrzucić pięć minut po jej otrzymaniu.
+
+abductor-swap-verb = Zamień umysły okazów
+abductor-swap-not-authorised = Komora odmawia. Zamiana umysłów wymaga hipotezy, która na nią pozwala.
+abductor-swap-same-department = Kurator wymaga okazów z różnych działów.
+abductor-swap-no-pair = Potrzebne są dwa żywe okazy z rejestru: jeden w komorze, drugi na pokładzie.
+abductor-swap-briefing = Budzisz się w cudzym ciele, w twoim chodzi teraz ktoś inny. Za około { $minutes } min wszystko wróci na miejsce. To ciało nie jest twoje i jego właściciel po nie wróci.
+abductor-swap-ended = Świat szarpie tobą i znów patrzysz własnymi oczami.
+
+abductor-verdict-title = [color=#ff0099][bold]Werdykt Kuratora Wydziału Sondowania[/bold][/color]
+abductor-verdict-register = { $experiments ->
+        [0] Rejestr pozostał pusty.
+       *[other] Okazy w rejestrze: { $experiments }, w tym zamknięte bez zarzutu: { $clean }.
+    }
+abductor-verdict-hypotheses = Potwierdzone hipotezy: { $hypotheses }. Impulsy wysłane do gruczołów: { $pulses }.
+abductor-verdict-swaps-intact = Zamienione umysły wróciły do żywych ciał. Gatunek jest wymienny bardziej, niż sam twierdzi.
+abductor-verdict-swaps-lost = Po zamianie umysłów nie każde ciało doczekało zwrotu. Gatunek źle pilnuje cudzej własności.
+abductor-verdict-resonance = Rezonans gruczołów doprowadzono do końca. Reakcja stada na bodziec zbiorowy została zapisana w całości.
+abductor-verdict-undisturbed = Załoga stacji nie odnalazła statku ani badaczy. Zmysł obserwacji: niski.
+abductor-verdict-boarded = Załoga stacji dotarła na pokład statku. Ciekawość i upór: wysokie.
+abductor-verdict-crew-lost = Zespół badawczy nie przeżył kontaktu z załogą stacji. Agresja: wysoka.
+abductor-verdict-ship-lost = Statek badawczy został zniszczony. Agresja: bardzo wysoka, sprzęt do odpisania.
+abductor-verdict-recommend-nothing = Zalecenie: brak danych, zespół wraca na szkolenie.
+abductor-verdict-recommend-distance = Zalecenie: dalsze badania prowadzić z większej odległości.
+abductor-verdict-recommend-continue = Zalecenie: kontynuować sondowanie, materiał jest obiecujący.
+abductor-verdict-recommend-expand = Zalecenie: rozszerzyć program, gatunek dobrze reaguje na bodźce.
+abductor-verdict-recommend-permanent = Zalecenie: objąć sektor stałym programem badań.
+
+abductor-gland-research-dormant = Ten gruczoł nigdy nie pracował w żywym ciele. Serwer nie znajduje w nim żadnych danych.
+abductor-gland-research-done = Serwer odczytuje gruczoł i zyskuje { $points } pkt badań. Z gruczołu zostaje popiół.
 abductor-gland-popup-egg = Coś przesuwa się w twoim brzuchu. Na ziemię spada jajko.
 abductor-gland-popup-scram = Świat przeskakuje o kilka klatek.
 abductor-gland-popup-gravity = Coś w twojej piersi ciągnie wszystko do siebie.
@@ -105,3 +146,36 @@ store-abductor-chem-kit-name = Zestaw do budowy dozownika środków chemicznych
 store-abductor-chem-kit-desc = Torba z płytką, materiałami i narzędziami. Złożenie maszyny należy do ciebie.
 
 guide-entry-abductors = Porywacze
+
+abductor-drive-ui-title = Napęd statku
+abductor-drive-ui-charge = Ładunek
+abductor-drive-ui-charge-value = { $charge } / { $max }
+abductor-drive-ui-flow = Gruczoły: +{ $income }/min. Maskowanie: -{ $drain }/min.
+abductor-drive-ui-flow-uncloaked = Gruczoły: +{ $income }/min. Maskowanie: wyłączone.
+abductor-drive-ui-cloak-on = Statek jest ukryty przed radarami.
+abductor-drive-ui-cloak-off = Statek jest widoczny na radarach.
+abductor-drive-ui-cloak-enable = Włącz maskowanie
+abductor-drive-ui-cloak-disable = Wyłącz maskowanie
+abductor-drive-ui-jump = Skok ({ $cost })
+abductor-drive-ui-jump-ready = Napęd jest gotowy do skoku.
+abductor-drive-ui-jump-cooldown = Napęd stygnie jeszcze { $seconds } s.
+abductor-drive-ui-jump-flight = Statek jest w skoku.
+abductor-drive-ui-jump-no-charge = Za mało ładunku na skok.
+abductor-drive-ui-credits = Kredyty statku: { $credits }
+abductor-drive-ui-burn = Spal kredyt (+{ $charge })
+abductor-drive-ui-resonance = Rezonans ({ $cost })
+abductor-drive-ui-resonance-ready = Napęd jest gotowy do rezonansu.
+abductor-drive-ui-resonance-no-charge = Rezonans wymaga { $cost } ładunku.
+abductor-drive-ui-resonance-running = Rezonans trwa jeszcze { $seconds } s.
+abductor-drive-in-flight = Statek jest w skoku.
+abductor-drive-cooling = Napęd jeszcze stygnie po poprzednim skoku.
+abductor-drive-no-charge = Za mało ładunku.
+abductor-drive-no-destination = Napęd nie znalazł wolnego miejsca na wyjście ze skoku.
+abductor-drive-full = Napęd nie przyjmie więcej ładunku.
+abductor-drive-no-credits = Statek nie ma kredytów.
+abductor-drive-resonating = Napęd jest zajęty rezonansem.
+abductor-drive-resonance-locked = Kurator nie czeka teraz na rezonans.
+abductor-drive-resonance-no-carriers = Na stacji nie ma żadnego czynnego gruczołu.
+abductor-drive-resonance-announcement = Czujniki dalekiego zasięgu wykryły silny sygnał z niezidentyfikowanego obiektu w pobliżu stacji. Sygnał pobudza obce narządy w ciałach części załogi.
+abductor-drive-resonance-end-announcement = Sygnał z obiektu w pobliżu stacji ustał.
+abductor-drive-announcement = Czujniki dalekiego zasięgu wykryły w pobliżu stacji niezidentyfikowany obiekt.

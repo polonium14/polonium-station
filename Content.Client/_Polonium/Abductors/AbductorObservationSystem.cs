@@ -1,5 +1,6 @@
 using Content.Client.Silicons.StationAi;
 using Content.Shared._Polonium.Abductors;
+using Content.Shared.Ghost.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -8,7 +9,7 @@ namespace Content.Client._Polonium.Abductors;
 
 /// <summary>
 /// While the local player watches the station from an observation console,
-/// only what the station's cameras see is shown.
+/// only what the station's cameras see is shown. Ghosts and everyone at a console see where every abductor is looking.
 /// </summary>
 public sealed partial class AbductorObservationSystem : EntitySystem
 {
@@ -26,9 +27,11 @@ public sealed partial class AbductorObservationSystem : EntitySystem
     {
         base.FrameUpdate(frameTime);
 
-        if (_player.LocalEntity is not { } local
-            || !TryComp<AbductorObserverComponent>(local, out var observer)
-            || !TryComp(observer.Eye, out TransformComponent? eye))
+        var local = _player.LocalEntity;
+        var observer = CompOrNull<AbductorObserverComponent>(local);
+        ShowEyes(observer != null || HasComp<GhostComponent>(local));
+
+        if (local == null || observer == null || !TryComp(observer.Eye, out TransformComponent? eye))
         {
             SetView(null);
             return;
@@ -39,12 +42,19 @@ public sealed partial class AbductorObservationSystem : EntitySystem
         _marker ??= new AbductorReleaseMarkerOverlay();
 
         _cameraView.GridOverride = eye.GridUid ?? EntityUid.Invalid;
-        _outsideView.OwnGrid = Transform(local).GridUid;
+        _outsideView.OwnGrid = Transform(local.Value).GridUid;
         _marker.Point = observer.ReleasePoint;
         SetView(eye.GridUid != null && eye.GridUid == observer.StationGrid ? _cameraView : _outsideView);
+    }
 
-        if (TryComp<SpriteComponent>(observer.Eye, out var sprite))
-            _sprite.SetVisible((observer.Eye, sprite), true);
+    private void ShowEyes(bool visible)
+    {
+        var query = EntityQueryEnumerator<AbductorObservationEyeComponent, SpriteComponent>();
+        while (query.MoveNext(out var uid, out _, out var sprite))
+        {
+            if (sprite.Visible != visible)
+                _sprite.SetVisible((uid, sprite), visible);
+        }
     }
 
     public override void Shutdown()

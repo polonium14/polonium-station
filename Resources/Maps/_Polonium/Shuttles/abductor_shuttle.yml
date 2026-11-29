@@ -586,7 +586,7 @@ entities:
     - type: Transform
       parent: 2
       pos: -1.3348932,0.5133933
-- proto: ComputerIFFSyndicate
+- proto: AbductorDriveConsole
   entities:
   - uid: 96
     components:
