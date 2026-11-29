@@ -1,34 +1,6 @@
 ﻿Entries:
 - author: Princess-Cheeseballs
   changes:
-  - message: You can now boil snails alive in the microwave.
-    type: Add
-  - message: Blood volume has been doubled.
-    type: Tweak
-  - message: Many chef recipes have been changed so the final result better matches
-      the ingredients put in. This means overall the nutritional value of the chef's
-      meals have increased.
-    type: Tweak
-  - message: Many chef recipes have had their ingredients changed
-    type: Tweak
-  - message: Most slicable foods now give a lot more slices.
-    type: Tweak
-  - message: Reagent container sizes have been standardized, at a base of 30 units
-      per inventory square. Most containers can now hold more than they did before.
-    type: Tweak
-  - message: Chemical jugs and bar jugs are now Large (2x4) items.
-    type: Tweak
-  - message: Buckets now hold 360u and are 3x4 items.
-    type: Tweak
-  - message: Nukie medical duffel bag now comes with a bicaridine jug, a mixed puncturase
-      & tranexamic acid jug, a mixed dermaline & pyrazine jug, and a mixed saline
-      & dexalin plus jug.
-    type: Tweak
-  id: 9667
-  time: '2026-04-25T02:15:12.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43412
-- author: Princess-Cheeseballs
-  changes:
   - message: You can now late join as Traitor
     type: Tweak
   - message: Late join antag odds have been lowered to a fixed 50%
@@ -5244,3 +5216,45 @@
   id: 10161
   time: '2026-11-28T16:57:22.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1329
+- author: Nikita
+  changes:
+  - message: "Po zape\u0142nieniu rejestru Kurator przysy\u0142a porywaczom hipotezy\
+      \ o za\u0142odze, kt\xF3re sprawdza si\u0119 impulsem do gruczo\u0142u albo\
+      \ zamian\u0105 umys\u0142\xF3w dw\xF3ch okaz\xF3w."
+    type: Add
+  - message: "Na koniec rundy Kurator wystawia werdykt z przebiegu bada\u0144 porywaczy."
+    type: Add
+  - message: "Statek porywaczy ma konsol\u0119 nap\u0119du, kt\xF3ra ukrywa go przed\
+      \ radarami i przenosi skokiem w inne miejsce w pobli\u017Cu stacji. Zasila j\u0105\
+      \ sygna\u0142 gruczo\u0142\xF3w pracuj\u0105cych w za\u0142odze."
+    type: Add
+  - message: "Po kilku potwierdzonych hipotezach porywacze mog\u0105 uruchomi\u0107\
+      \ rezonans, podczas kt\xF3rego wszystkie czynne gruczo\u0142y na stacji dzia\u0142\
+      aj\u0105 falami przez kilka minut."
+    type: Add
+  - message: "Gruczo\u0142, kt\xF3ry pracowa\u0142 w czyim\u015B ciele, mo\u017Cna\
+      \ po wyj\u0119ciu zamieni\u0107 na punkty bada\u0144 albo sprzeda\u0107 dro\u017C\
+      ej ni\u017C zwyk\u0142y narz\u0105d."
+    type: Add
+  - message: "Obaj porywacze mog\u0105 naraz patrze\u0107 przez konsol\u0119 obserwacyjn\u0105\
+      , ale steruje ni\u0105 tylko jeden z nich."
+    type: Add
+  - message: "Duch, kt\xF3ry obserwuje porywacza przy konsoli obserwacyjnej, widzi\
+      \ to samo co on."
+    type: Add
+  - message: "Pa\u0142ka porywacza powala i usypia dopiero po trzech trafieniach."
+    type: Tweak
+  - message: "Pod\u0142oga statku porywaczy ma now\u0105 tekstur\u0119, na kt\xF3\
+      rej lepiej wida\u0107 le\u017C\u0105ce przedmioty."
+    type: Tweak
+  - message: "\u015Aciany statku porywaczy s\u0105 wytrzymalsze."
+    type: Tweak
+  - message: "Gruczo\u0142, kt\xF3ry podmienia s\u0142owa nosiciela na przekle\u0144\
+      stwa, odzywa si\u0119 cz\u0119\u015Bciej."
+    type: Tweak
+  - message: "Ze statku porywaczy usuni\u0119to konsol\u0119 ukrywania statku, jej\
+      \ rol\u0119 przej\u0119\u0142a konsola nap\u0119du."
+    type: Remove
+  id: 10162
+  time: '2026-11-29T14:45:38.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1337
