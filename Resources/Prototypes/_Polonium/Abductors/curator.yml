@@ -51,6 +51,46 @@
     - abductor-curator-first-experiment-1-cont
     - abductor-curator-first-experiment-2
     - abductor-curator-first-experiment-3
+    - abductor-curator-first-experiment-4
+    - abductor-curator-first-experiment-5
+
+- type: abductorCuratorLine
+  id: AbductorCuratorDriveLow
+  variants:
+  - - abductor-curator-drive-low
+
+- type: abductorCuratorLine
+  id: AbductorCuratorDriveStarved
+  variants:
+  - - abductor-curator-drive-starved-1
+    - abductor-curator-drive-starved-2
+
+- type: abductorCuratorLine
+  id: AbductorCuratorResonanceOpened
+  variants:
+  - - abductor-curator-resonance-opened-1
+    - abductor-curator-resonance-opened-2
+
+- type: abductorCuratorLine
+  id: AbductorCuratorResonanceStarted
+  variants:
+  - - abductor-curator-resonance-started
+
+- type: abductorCuratorLine
+  id: AbductorCuratorResonanceFaded
+  variants:
+  - - abductor-curator-resonance-faded
+
+- type: abductorCuratorLine
+  id: AbductorCuratorResonanceBroken
+  variants:
+  - - abductor-curator-resonance-broken
+
+- type: abductorCuratorLine
+  id: AbductorCuratorResonanceDone
+  variants:
+  - - abductor-curator-resonance-done-1
+    - abductor-curator-resonance-done-2
 
 - type: abductorCuratorLine
   id: AbductorCuratorClean
@@ -248,3 +288,88 @@
   - - abductor-curator-order-missed-1
     - abductor-curator-order-missed-1-cont
   - - abductor-curator-order-missed-2
+- type: abductorCuratorLine
+  id: AbductorCuratorProgramOpened
+  variants:
+  - - abductor-curator-program-1
+    - abductor-curator-program-2
+    - abductor-curator-program-3
+    - abductor-curator-program-4
+
+- type: abductorCuratorLine
+  id: AbductorCuratorHypothesisHerd
+  variants:
+  - - abductor-curator-hypothesis-herd-1
+    - abductor-curator-hypothesis-herd-2
+
+- type: abductorCuratorLine
+  id: AbductorCuratorHypothesisSolitude
+  variants:
+  - - abductor-curator-hypothesis-solitude-1
+    - abductor-curator-hypothesis-solitude-2
+
+- type: abductorCuratorLine
+  id: AbductorCuratorHypothesisCommand
+  variants:
+  - - abductor-curator-hypothesis-command-1
+    - abductor-curator-hypothesis-command-2
+
+- type: abductorCuratorLine
+  id: AbductorCuratorHypothesisSecurity
+  variants:
+  - - abductor-curator-hypothesis-security-1
+    - abductor-curator-hypothesis-security-2
+
+- type: abductorCuratorLine
+  id: AbductorCuratorHypothesisMedical
+  variants:
+  - - abductor-curator-hypothesis-medical-1
+    - abductor-curator-hypothesis-medical-2
+
+- type: abductorCuratorLine
+  id: AbductorCuratorHypothesisChorus
+  variants:
+  - - abductor-curator-hypothesis-chorus-1
+    - abductor-curator-hypothesis-chorus-2
+
+- type: abductorCuratorLine
+  id: AbductorCuratorHypothesisIdentity
+  variants:
+  - - abductor-curator-hypothesis-identity-1
+    - abductor-curator-hypothesis-identity-2
+    - abductor-curator-hypothesis-identity-3
+
+- type: abductorCuratorLine
+  id: AbductorCuratorHypothesisProfession
+  variants:
+  - - abductor-curator-hypothesis-profession-1
+    - abductor-curator-hypothesis-profession-2
+
+- type: abductorCuratorLine
+  id: AbductorCuratorHypothesisSample
+  variants:
+  - - abductor-curator-hypothesis-sample-1
+    - abductor-curator-hypothesis-sample-2
+
+- type: abductorCuratorLine
+  id: AbductorCuratorHypothesisConfirmed
+  variants:
+  - - abductor-curator-hypothesis-confirmed-1
+  - - abductor-curator-hypothesis-confirmed-2
+  - - abductor-curator-hypothesis-confirmed-3
+
+- type: abductorCuratorLine
+  id: AbductorCuratorHypothesisDropped
+  variants:
+  - - abductor-curator-hypothesis-dropped-1
+  - - abductor-curator-hypothesis-dropped-2
+
+- type: abductorCuratorLine
+  id: AbductorCuratorSwapIntact
+  variants:
+  - - abductor-curator-swap-intact
+
+- type: abductorCuratorLine
+  id: AbductorCuratorSwapLost
+  variants:
+  - - abductor-curator-swap-lost

@@ -21,6 +21,8 @@ using Content.Shared.Popups;
 using Content.Shared.Spawners.Components;
 using Content.Shared.Store;
 using Content.Shared.Store.Components;
+using Content.Shared.Shuttles.Components;
+using Content.Shared.Shuttles.Systems;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
@@ -52,6 +54,7 @@ public sealed partial class AbductorShipSystem : EntitySystem
 
     [Dependency] private AbductorBatonSystem _baton = default!;
     [Dependency] private AbductorCuratorSystem _curator = default!;
+    [Dependency] private AbductorHypothesisSystem _hypotheses = default!;
     [Dependency] private AbductorOrderSystem _orders = default!;
     [Dependency] private AtmosphereSystem _atmosphere = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
@@ -272,6 +275,9 @@ public sealed partial class AbductorShipSystem : EntitySystem
 
         if (!first || !clean)
             Say(ship, clean ? CleanLine : SloppyLine);
+
+        var ev = new AbductorExperimentRecordedEvent(ship, subject, clean);
+        RaiseLocalEvent(ship, ref ev, true);
     }
 
     public int GetExperiments(EntityUid mindId)
@@ -279,17 +285,52 @@ public sealed partial class AbductorShipSystem : EntitySystem
         return CompOrNull<AbductorResearcherComponent>(mindId)?.Experiments ?? 0;
     }
 
-    private void Pay(Entity<AbductorShipComponent> ship, int credits)
+    public void Pay(Entity<AbductorShipComponent> ship, int credits)
+    {
+        if (TryGetStore(ship, out var store))
+            _store.TryAddCurrency(new Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2> { [Credit] = credits }, store, store.Comp);
+    }
+
+    /// <summary>
+    /// Whether the ship is on its way through hyperspace, from the spool-up to the arrival.
+    /// </summary>
+    public bool IsInFlight(EntityUid? ship)
+    {
+        return TryComp<FTLComponent>(ship, out var ftl) && ftl.State != FTLState.Cooldown;
+    }
+
+    /// <summary>
+    /// How many credits the ship's console holds.
+    /// </summary>
+    public int GetBalance(EntityUid ship)
+    {
+        return TryGetStore(ship, out var store) ? store.Comp.Balance.GetValueOrDefault(Credit).Int() : 0;
+    }
+
+    /// <summary>
+    /// Takes credits from the ship's console if it holds that many.
+    /// </summary>
+    public bool TrySpend(EntityUid ship, int credits)
+    {
+        return TryGetStore(ship, out var store)
+            && store.Comp.Balance.GetValueOrDefault(Credit) >= credits
+            && _store.TryAddCurrency(new Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2> { [Credit] = -credits }, store, store.Comp);
+    }
+
+    private bool TryGetStore(EntityUid ship, out Entity<StoreComponent> store)
     {
         var query = EntityQueryEnumerator<AbductorStatusConsoleComponent, StoreComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out _, out var store, out var xform))
+        while (query.MoveNext(out var uid, out _, out var comp, out var xform))
         {
-            if (xform.GridUid != ship.Owner)
+            if (xform.GridUid != ship)
                 continue;
 
-            _store.TryAddCurrency(new Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2> { [Credit] = credits }, uid, store);
-            return;
+            store = (uid, comp);
+            return true;
         }
+
+        store = default;
+        return false;
     }
 
     /// <summary>
@@ -514,6 +555,12 @@ public sealed partial class AbductorShipSystem : EntitySystem
             return;
         }
 
+        if (IsInFlight(ship))
+        {
+            Notify(ent, Loc.GetString("abductor-drive-in-flight"));
+            return;
+        }
+
         if (IsBuckled(ent))
         {
             Notify(ent, Loc.GetString("abductor-teleport-buckled"));
@@ -559,6 +606,9 @@ public sealed partial class AbductorShipSystem : EntitySystem
         args.PushMarkup(Loc.GetString("abductor-console-status",
             ("experiments", ship.Experiments),
             ("credits", credits.Int())));
+
+        if (_hypotheses.GetStatus(Transform(ent).GridUid) is { } status)
+            args.PushMarkup(status);
     }
 
     private bool IsBuckled(EntityUid uid)

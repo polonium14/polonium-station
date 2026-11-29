@@ -344,7 +344,9 @@
     bodyComponents:
     - type: AbductorSpeechSwap
       lines: AbductorGlandOutbursts
-      chance: 0.5
+      minInterval: 90
+      maxInterval: 180
+      chance: 0.75
 
 - type: localizedDataset
   id: AbductorGlandOutbursts

@@ -5,6 +5,7 @@
   categories: [ HideSpawnMenu, DoNotMap ]
   components:
   - type: NoFTL
+  - type: AbductorObservationEye
   - type: Eye
     pvsScale: 1.5
   - type: Sprite
@@ -13,6 +14,15 @@
     layers:
     - state: eye
       shader: unshaded
+
+- type: entity
+  parent: AbductorObservationEye
+  id: AbductorObservationReaderEye
+  name: reader's observation eye
+  categories: [ HideSpawnMenu, DoNotMap ]
+  components:
+  - type: Sprite
+    sprite: _Polonium/Effects/abductor_reader_eye.rsi
 
 - type: entity
   id: EffectAbductorWarp
@@ -106,6 +116,35 @@
     - state: release
   - type: InstantAction
     event: !type:AbductorSetReleaseActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionAbductorPulseGland
+  name: Pulse the gland
+  description: Makes the gland of a catalogued specimen under your view act right now. Everyone nearby sees the flash.
+  components:
+  - type: Action
+    useDelay: 20
+  - type: Sprite
+    sprite: _Shitmed/Mobs/Species/Misc/Dubious/organs.rsi
+    layers:
+    - state: gland
+  - type: InstantAction
+    event: !type:AbductorPulseGlandActionEvent
+
+- type: entity
+  id: EffectAbductorPulse
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: PointLight
+    radius: 2.5
+    energy: 4
+    color: "#FC0097"
+  - type: EmitSoundOnSpawn
+    sound:
+      path: /Audio/Effects/radpulse1.ogg
+  - type: TimedDespawn
+    lifetime: 0.6
 
 - type: entity
   parent: BaseAction
