@@ -106,12 +106,25 @@ public sealed partial class FineSystem : EntitySystem
     /// <returns>Why the payment failed, or null if the fine is paid.</returns>
     public LocId? TryPay(Entity<PersonalBankComponent> station, PersonalBankAccount account, int fineId, string pin, EntityUid user)
     {
-        if (!TryGetFine(fineId, out _, out var fines, out var fine) || fine.AccountNumber != account.Number)
+        if (!TryGetFine(fineId, out _, out _, out var fine) || fine.AccountNumber != account.Number)
             return "fines-error-no-fine";
 
         var pinResult = _bank.TryUsePin(station, account, pin, user);
         if (pinResult != PersonalBankResult.Success)
             return PersonalBankSystem.GetErrorLocId(pinResult);
+
+        return TryPayUnlocked(station, account, fineId, user);
+    }
+
+    /// <summary>
+    /// Pays one of the account's fines without asking for the PIN, for an ATM where the PIN was already entered.
+    /// A frozen account can still pay a fine.
+    /// </summary>
+    /// <returns>Why the payment failed, or null if the fine is paid.</returns>
+    public LocId? TryPayUnlocked(Entity<PersonalBankComponent> station, PersonalBankAccount account, int fineId, EntityUid user)
+    {
+        if (!TryGetFine(fineId, out _, out var fines, out var fine) || fine.AccountNumber != account.Number)
+            return "fines-error-no-fine";
 
         if (fine.Amount > account.Balance)
             return PersonalBankSystem.GetErrorLocId(PersonalBankResult.InsufficientFunds);

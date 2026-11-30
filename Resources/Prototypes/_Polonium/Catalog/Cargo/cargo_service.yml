@@ -27,3 +27,13 @@
   cost: 500
   category: cargoproduct-category-name-service
   group: market
+
+- type: cargoProduct
+  id: ServiceAtm
+  icon:
+    sprite: Structures/Machines/VendingMachines/cart.rsi
+    state: normal-unshaded
+  product: CrateAtm
+  cost: 1000
+  category: cargoproduct-category-name-service
+  group: market

@@ -23,8 +23,6 @@ public sealed partial class NanoBankUiFragment : BoxContainer
 
     public event Action<int>? OnLookup;
     public event Action<int, int, string>? OnTransfer;
-    public event Action<int, string>? OnWithdraw;
-    public event Action<int, string>? OnLink;
     public event Action<ProtoId<CargoProductPrototype>, string, string>? OnOrder;
     public event Action<int, string>? OnPayFine;
 
@@ -59,19 +57,15 @@ public sealed partial class NanoBankUiFragment : BoxContainer
         HorizontalExpand = true;
         VerticalExpand = true;
 
-        LinkNumberEdit.IsValid = s => IsDigits(s, AccountNumberLength);
         TransferNumberEdit.IsValid = s => IsDigits(s, AccountNumberLength);
-        LinkPinEdit.IsValid = s => IsDigits(s, PinLength);
         TransferPinEdit.IsValid = s => IsDigits(s, PinLength);
-        WithdrawPinEdit.IsValid = s => IsDigits(s, PinLength);
         TransferAmountEdit.IsValid = s => IsDigits(s, MaxAmountLength);
-        WithdrawAmountEdit.IsValid = s => IsDigits(s, MaxAmountLength);
 
         OrderPinEdit.IsValid = s => IsDigits(s, PinLength);
         FinePinEdit.IsValid = s => IsDigits(s, PinLength);
         ReasonEdit.IsValid = s => s.Length <= PrivateOrderCatalogSystem.MaxReasonLength;
 
-        LinkHint.SetMarkup(Loc.GetString("nanobank-link-hint"));
+        NoAccountLabel.SetMarkup(Loc.GetString("nanobank-no-account"));
         AccountTabs.SetTabTitle(0, Loc.GetString("nanobank-tab-account"));
         AccountTabs.SetTabTitle(1, Loc.GetString("nanobank-tab-shop"));
 
@@ -111,24 +105,6 @@ public sealed partial class NanoBankUiFragment : BoxContainer
             OnTransfer?.Invoke(number, amount, TransferPinEdit.Text);
             TransferPinEdit.Text = string.Empty;
         };
-
-        WithdrawButton.OnPressed += _ =>
-        {
-            if (!int.TryParse(WithdrawAmountEdit.Text, out var amount))
-                return;
-
-            OnWithdraw?.Invoke(amount, WithdrawPinEdit.Text);
-            WithdrawPinEdit.Text = string.Empty;
-        };
-
-        LinkButton.OnPressed += _ =>
-        {
-            if (!int.TryParse(LinkNumberEdit.Text, out var number))
-                return;
-
-            OnLink?.Invoke(number, LinkPinEdit.Text);
-            LinkPinEdit.Text = string.Empty;
-        };
     }
 
     private static bool IsDigits(string text, int maxLength)
@@ -143,7 +119,7 @@ public sealed partial class NanoBankUiFragment : BoxContainer
             ErrorLabel.Text = Loc.GetString(error);
 
         NoCardLabel.Visible = state.Status == NanoBankStatus.NoCard;
-        LinkPanel.Visible = state.Status == NanoBankStatus.NoAccount;
+        NoAccountLabel.Visible = state.Status == NanoBankStatus.NoAccount;
         AccountTabs.Visible = state.Status == NanoBankStatus.Account;
 
         if (state.Status != NanoBankStatus.Account)

@@ -101,3 +101,43 @@ command-description-personalbank-unlock =
     Lifts the PIN lockout of the personal bank accounts.
 command-description-personalbank-resetpin =
     Gives the personal bank accounts new random PINs.
+
+atm-window-title = ATM
+atm-card-slot = ID card
+atm-insert-card = Insert ID card
+atm-eject-card = Take out: { $name }
+atm-eject-hint = The ATM gives the card back only after its PIN.
+atm-status-no-card = Insert an ID card.
+atm-status-no-account = This ID card opens no account.
+atm-status-locked = Enter the PIN.
+atm-status-unlocked = Account open.
+atm-link-hint = Enter the account number and PIN to link your account to this ID card. Your old card will stop working.
+atm-account-number-placeholder = Account number
+atm-pin-placeholder = PIN
+atm-amount-placeholder = Amount
+atm-link-button = Link
+atm-unlock-button = Enter
+atm-account = [bold]{ $owner }[/bold], account { $number }
+atm-balance = Balance: [color=yellow]{ $balance } spesos[/color]
+atm-frozen = [color=red]The Head of Personnel froze this account: no cash can be withdrawn.[/color]
+atm-withdraw-header = Withdraw cash
+atm-preset-button = { $amount }
+atm-all-button = All
+atm-withdraw-button = Withdraw
+atm-deposit-hint = Use spesos on the ATM to pay them in.
+atm-fines-header = Fines to pay
+atm-history-header = History
+
+atm-popup-broken = The ATM is broken.
+atm-popup-not-working = The ATM doesn't work.
+atm-popup-no-account = Insert an ID card with a bank account first.
+atm-popup-deposited = Paid in { $amount } spesos.
+atm-popup-deposit-refused = The ATM doesn't accept this.
+atm-popup-withdrawn = Withdrew { $amount } spesos.
+atm-popup-linked = The account is now linked to this ID card.
+atm-popup-fine-paid = Fine paid.
+
+atm-error-not-working = The ATM doesn't work.
+atm-error-no-account = This ID card opens no bank account.
+atm-error-no-card = Insert an ID card first.
+atm-error-locked = Enter the PIN first.

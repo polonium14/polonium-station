@@ -5,14 +5,7 @@
         <Label Name="ErrorLabel" FontColorOverride="#ff4040" HorizontalAlignment="Center" Margin="0 0 0 4"/>
         <Label Name="NoCardLabel" Text="{Loc 'nanobank-no-card'}" HorizontalAlignment="Center"/>
 
-        <BoxContainer Name="LinkPanel" Orientation="Vertical" HorizontalExpand="True">
-            <RichTextLabel Name="LinkHint"/>
-            <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 4 0 0">
-                <LineEdit Name="LinkNumberEdit" PlaceHolder="{Loc 'nanobank-account-number-placeholder'}" HorizontalExpand="True"/>
-                <LineEdit Name="LinkPinEdit" PlaceHolder="{Loc 'nanobank-pin-placeholder'}" MinWidth="60"/>
-                <Button Name="LinkButton" Text="{Loc 'nanobank-link-button'}"/>
-            </BoxContainer>
-        </BoxContainer>
+        <RichTextLabel Name="NoAccountLabel"/>
 
         <TabContainer Name="AccountTabs" HorizontalExpand="True" VerticalExpand="True">
             <ScrollContainer Name="AccountScroll" HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
@@ -41,14 +34,7 @@
                         <LineEdit Name="TransferPinEdit" PlaceHolder="{Loc 'nanobank-pin-placeholder'}" MinWidth="60"/>
                         <Button Name="TransferButton" Text="{Loc 'nanobank-transfer-button'}"/>
                     </BoxContainer>
-
-                    <Label Text="{Loc 'nanobank-withdraw-header'}" StyleClasses="LabelSubText" Margin="0 8 0 0"/>
-                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                        <LineEdit Name="WithdrawAmountEdit" PlaceHolder="{Loc 'nanobank-amount-placeholder'}" HorizontalExpand="True"/>
-                        <LineEdit Name="WithdrawPinEdit" PlaceHolder="{Loc 'nanobank-pin-placeholder'}" MinWidth="60"/>
-                        <Button Name="WithdrawButton" Text="{Loc 'nanobank-withdraw-button'}"/>
-                    </BoxContainer>
-                    <Label Text="{Loc 'nanobank-deposit-hint'}" StyleClasses="LabelSubText"/>
+                    <Label Text="{Loc 'nanobank-cash-hint'}" StyleClasses="LabelSubText"/>
 
                     <Label Text="{Loc 'nanobank-history-header'}" StyleClasses="LabelSubText" Margin="0 8 0 0"/>
                     <BoxContainer Orientation="Vertical" Name="HistoryContainer" HorizontalExpand="True"/>

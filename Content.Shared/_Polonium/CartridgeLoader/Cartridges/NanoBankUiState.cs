@@ -15,7 +15,7 @@ public enum NanoBankStatus : byte
     NoCard,
 
     /// <summary>
-    /// The ID card in the PDA opens no account, so the program offers to link one.
+    /// The ID card in the PDA opens no account. An ATM links one to it.
     /// </summary>
     NoAccount,
 
@@ -108,23 +108,6 @@ public sealed class NanoBankTransferMessage(int accountNumber, int amount, strin
 {
     public readonly int AccountNumber = accountNumber;
     public readonly int Amount = amount;
-    public readonly string Pin = pin;
-}
-
-[Serializable, NetSerializable]
-public sealed class NanoBankWithdrawMessage(int amount, string pin) : CartridgeMessageEvent
-{
-    public readonly int Amount = amount;
-    public readonly string Pin = pin;
-}
-
-/// <summary>
-/// Links an account to the ID card in the PDA, for example after the old card was lost.
-/// </summary>
-[Serializable, NetSerializable]
-public sealed class NanoBankLinkMessage(int accountNumber, string pin) : CartridgeMessageEvent
-{
-    public readonly int AccountNumber = accountNumber;
     public readonly string Pin = pin;
 }
 

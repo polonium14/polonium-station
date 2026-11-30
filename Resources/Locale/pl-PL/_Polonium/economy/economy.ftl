@@ -101,3 +101,43 @@ command-description-personalbank-unlock =
     Zdejmuje blokadę PIN-u z osobistych kont bankowych.
 command-description-personalbank-resetpin =
     Nadaje osobistym kontom bankowym nowe, losowe PIN-y.
+
+atm-window-title = Bankomat
+atm-card-slot = karta ID
+atm-insert-card = Włóż kartę ID
+atm-eject-card = Wyjmij: { $name }
+atm-eject-hint = Bankomat odda kartę dopiero po podaniu jej PIN-u.
+atm-status-no-card = Włóż kartę ID.
+atm-status-no-account = Ta karta ID nie otwiera żadnego konta.
+atm-status-locked = Podaj PIN.
+atm-status-unlocked = Konto otwarte.
+atm-link-hint = Wpisz numer konta i PIN, żeby przypiąć swoje konto do tej karty ID. Stara karta przestanie działać.
+atm-account-number-placeholder = Numer konta
+atm-pin-placeholder = PIN
+atm-amount-placeholder = Kwota
+atm-link-button = Przypnij
+atm-unlock-button = Zatwierdź
+atm-account = [bold]{ $owner }[/bold], konto { $number }
+atm-balance = Saldo: [color=yellow]{ $balance } spesos[/color]
+atm-frozen = [color=red]Kierownik Personelu zamroził to konto: nie wypłacisz z niego gotówki.[/color]
+atm-withdraw-header = Wypłata gotówki
+atm-preset-button = { $amount }
+atm-all-button = Wszystko
+atm-withdraw-button = Wypłać
+atm-deposit-hint = Użyj spesos na bankomacie, żeby je wpłacić.
+atm-fines-header = Mandaty do zapłaty
+atm-history-header = Historia
+
+atm-popup-broken = Bankomat jest zepsuty.
+atm-popup-not-working = Bankomat nie działa.
+atm-popup-no-account = Najpierw włóż kartę ID z kontem bankowym.
+atm-popup-deposited = Wpłacono { $amount } spesos.
+atm-popup-deposit-refused = Bankomat tego nie przyjmuje.
+atm-popup-withdrawn = Wypłacono { $amount } spesos.
+atm-popup-linked = Konto jest teraz przypięte do tej karty ID.
+atm-popup-fine-paid = Zapłacono mandat.
+
+atm-error-not-working = Bankomat nie działa.
+atm-error-no-account = Ta karta ID nie otwiera żadnego konta bankowego.
+atm-error-no-card = Najpierw włóż kartę ID.
+atm-error-locked = Najpierw podaj PIN.

@@ -315,15 +315,16 @@ public sealed class PersonalBankTest : GameTest
             Assert.That(to.Balance, Is.EqualTo(250));
             Assert.That(to.History.Last().Kind, Is.EqualTo(PersonalBankTransactionKind.TransferIn));
 
-            Assert.That(bank.TryWithdraw(station, from, 10, wrongPin, user), Is.EqualTo(PersonalBankResult.WrongPin));
-            Assert.That(bank.TryWithdraw(station, from, 10, wrongPin, user), Is.EqualTo(PersonalBankResult.WrongPin));
-            Assert.That(bank.TryWithdraw(station, from, 10, wrongPin, user), Is.EqualTo(PersonalBankResult.LockedNow));
-            Assert.That(bank.TryWithdraw(station, from, 10, from.Pin, user), Is.EqualTo(PersonalBankResult.Locked),
+            Assert.That(bank.TryUsePin(station, from, wrongPin, user), Is.EqualTo(PersonalBankResult.WrongPin));
+            Assert.That(bank.TryUsePin(station, from, wrongPin, user), Is.EqualTo(PersonalBankResult.WrongPin));
+            Assert.That(bank.TryUsePin(station, from, wrongPin, user), Is.EqualTo(PersonalBankResult.LockedNow));
+            Assert.That(bank.TryUsePin(station, from, from.Pin, user), Is.EqualTo(PersonalBankResult.Locked),
                 "A locked account refuses even the right PIN.");
             Assert.That(from.History.Last().Kind, Is.EqualTo(PersonalBankTransactionKind.PinLockout));
 
             bank.Unlock(from);
-            Assert.That(bank.TryWithdraw(station, from, 10, from.Pin, user), Is.EqualTo(PersonalBankResult.Success));
+            Assert.That(bank.TryUsePin(station, from, from.Pin, user), Is.EqualTo(PersonalBankResult.Success));
+            Assert.That(bank.TryWithdraw(station, from, 10, entMan.GetComponent<TransformComponent>(user).Coordinates, user), Is.EqualTo(PersonalBankResult.Success));
             Assert.That(from.Balance, Is.EqualTo(140));
         });
     }

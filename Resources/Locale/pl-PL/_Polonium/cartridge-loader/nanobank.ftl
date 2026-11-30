@@ -1,14 +1,12 @@
 nanobank-program-name = NanoBank
 
 nanobank-no-card = Włóż kartę ID do PDA.
-nanobank-link-hint = Ta karta ID nie otwiera żadnego konta. Wpisz numer konta i PIN, żeby przypiąć do niej swoje konto. Stara karta przestanie działać.
+nanobank-no-account = Ta karta ID nie otwiera żadnego konta. Przypnij do niej swoje konto w bankomacie: włóż kartę, a potem wpisz numer konta i PIN.
 nanobank-account-number-placeholder = Numer konta
 nanobank-pin-placeholder = PIN
 nanobank-amount-placeholder = Kwota
-nanobank-link-button = Przypnij
 nanobank-lookup-button = Sprawdź
 nanobank-transfer-button = Wyślij
-nanobank-withdraw-button = Wypłać
 nanobank-tab-account = Konto
 nanobank-tab-shop = Zakupy
 
@@ -26,8 +24,7 @@ nanobank-recipient = Odbiorca: { $name }
 nanobank-recipient-not-found = Nie ma konta o tym numerze.
 
 nanobank-transfer-header = Przelew
-nanobank-withdraw-header = Wypłata gotówki
-nanobank-deposit-hint = Użyj spesos na PDA, żeby je wpłacić.
+nanobank-cash-hint = Gotówkę wypłacasz i wpłacasz w bankomacie.
 
 nanobank-shop-hint = Skrzynię przywiezie Cargo. Bez zwrotów.
 nanobank-shop-search-placeholder = Szukaj
@@ -77,12 +74,7 @@ nanobank-history-fine-paid = Zapłacony mandat: {$counterparty}
 nanobank-history-fine-cancelled = Anulowany mandat: {$counterparty}
 nanobank-history-unknown = Nieznana transakcja
 
-nanobank-popup-no-account = Ta karta ID nie otwiera żadnego konta bankowego.
-nanobank-popup-deposited = Wpłacono { $amount } spesos.
-nanobank-popup-deposit-refused = PDA tego nie przyjmuje.
 nanobank-popup-transferred = Wysłano { $amount } spesos.
-nanobank-popup-withdrawn = Wypłacono { $amount } spesos.
-nanobank-popup-linked = Konto jest teraz przypięte do tej karty ID.
 nanobank-popup-fine-paid = Zapłacono mandat.
 nanobank-popup-ordered = Zamówiono: { $product }. Skrzynia czeka na stacji handlowej.
 

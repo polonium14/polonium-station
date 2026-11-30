@@ -1,0 +1,65 @@
+- type: entity
+  parent: [ BaseMachinePowered, StructureHealthMachineMassive ]
+  id: Atm
+  name: ATM
+  description: Withdraws cash from personal bank accounts and pays it in. Insert an ID card and enter the PIN; the card comes back only with the PIN.
+  components:
+  - type: Sprite
+    # TODO: our own sprite; the cartridge vendor stands in for now.
+    sprite: Structures/Machines/VendingMachines/cart.rsi
+    snapCardinals: true
+    layers:
+    - state: "off"
+    - state: normal-unshaded
+      shader: unshaded
+      map: ["enum.AtmVisualLayers.Screen"]
+    - state: broken
+      visible: false
+      map: ["enum.AtmVisualLayers.Broken"]
+  - type: Appearance
+  - type: Damageable
+    damageModifierSet: PlasteelMod
+  - type: Repairable
+    doAfterDelay: 8
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: AmbientOnPowered
+  - type: AmbientSound
+    volume: -9
+    range: 3
+    enabled: false
+    sound:
+      path: /Audio/Ambience/Objects/vending_machine_hum.ogg
+  - type: PointLight
+    enabled: false
+    castShadows: false
+    radius: 1.5
+    energy: 1.6
+    color: "#3db83b"
+  - type: LitOnPowered
+  - type: Atm
+    cardSlot:
+      name: atm-card-slot
+      insertSound: /Audio/Machines/id_insert.ogg
+      ejectSound: /Audio/Machines/id_swipe.ogg
+      ejectOnBreak: true
+      swap: false
+      whitelist:
+        components:
+        - IdCard
+  - type: ActivatableUI
+    key: enum.AtmUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.AtmUiKey.Key:
+        type: AtmBoundUserInterface
+  - type: ItemSlots
+  - type: ContainerContainer
+    containers:
+      Atm-card: !type:ContainerSlot
+  - type: StaticPrice
+    price: 100
+  - type: GuideHelp
+    guides:
+    - Economy

@@ -19,7 +19,7 @@
   parent: BasePDACartridge
   id: NanoBankCartridge
   name: NanoBank cartridge
-  description: A program for your personal bank account. Shows the balance and history, sends transfers and pays cash in and out.
+  description: A program for your personal bank account. Shows the balance and history, sends transfers, pays fines and orders crates.
   components:
   - type: Sprite
     state: cart-y

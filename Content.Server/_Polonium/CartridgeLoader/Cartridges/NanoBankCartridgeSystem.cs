@@ -1,9 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Server._Polonium.Economy;
 using Content.Shared._Polonium.CartridgeLoader.Cartridges;
-using Content.Shared.Cargo.Components;
 using Content.Shared.CartridgeLoader;
-using Content.Shared.Interaction;
 using Content.Shared.PDA;
 using Content.Shared.Popups;
 using Robust.Shared.Prototypes;
@@ -33,39 +31,12 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
 
         SubscribeLocalEvent<NanoBankCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
         SubscribeLocalEvent<NanoBankCartridgeComponent, CartridgeMessageEvent>(OnUiMessage);
-        SubscribeLocalEvent<NanoBankCartridgeComponent, CartridgeRelayedEvent<InteractUsingEvent>>(OnInteractUsing);
         SubscribeLocalEvent<PersonalBankAccountChangedEvent>(OnAccountChanged);
     }
 
     private void OnUiReady(Entity<NanoBankCartridgeComponent> ent, ref CartridgeUiReadyEvent args)
     {
         UpdateUiState(ent, args.Loader);
-    }
-
-    /// <summary>
-    /// Cash used on the PDA goes into the account of the ID card inside.
-    /// </summary>
-    private void OnInteractUsing(Entity<NanoBankCartridgeComponent> ent, ref CartridgeRelayedEvent<InteractUsingEvent> args)
-    {
-        var interact = args.Args;
-        if (interact.Handled || !HasComp<CashComponent>(interact.Used))
-            return;
-
-        interact.Handled = true;
-        var loader = args.Loader.Owner;
-
-        if (!TryGetAccount(loader, out var station, out var account))
-        {
-            _popup.PopupEntity(Loc.GetString("nanobank-popup-no-account"), loader, interact.User);
-            return;
-        }
-
-        var amount = _bank.TryDeposit(station.Value, account, interact.Used, interact.User);
-        _popup.PopupEntity(amount > 0
-                ? Loc.GetString("nanobank-popup-deposited", ("amount", amount))
-                : Loc.GetString("nanobank-popup-deposit-refused"),
-            loader,
-            interact.User);
     }
 
     private void OnUiMessage(EntityUid uid, NanoBankCartridgeComponent component, CartridgeMessageEvent args)
@@ -89,14 +60,6 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
                 }
                 break;
 
-            case NanoBankWithdrawMessage withdraw:
-                if (TryGetAccount(loader, out station, out account))
-                {
-                    var result = _bank.TryWithdraw(station.Value, account, withdraw.Amount, withdraw.Pin, user);
-                    Report(component, result, loader, user, "nanobank-popup-withdrawn", ("amount", withdraw.Amount));
-                }
-                break;
-
             case NanoBankOrderMessage order:
                 if (TryGetAccount(loader, out station, out account))
                 {
@@ -113,14 +76,6 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
                     component.Error = _fines.TryPay(station.Value, account, payFine.FineId, payFine.Pin ?? string.Empty, user);
                     if (component.Error == null)
                         _popup.PopupEntity(Loc.GetString("nanobank-popup-fine-paid"), loader, user);
-                }
-                break;
-
-            case NanoBankLinkMessage link:
-                if (TryComp<PdaComponent>(loader, out var pda) && pda.ContainedId is { } card)
-                {
-                    var result = _bank.TryLinkCard(link.AccountNumber, link.Pin, card, user);
-                    Report(component, result, loader, user, "nanobank-popup-linked");
                 }
                 break;
 

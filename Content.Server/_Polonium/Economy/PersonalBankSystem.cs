@@ -8,7 +8,6 @@ using Content.Shared.Cargo.Prototypes;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
-using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Access.Systems;
 using Content.Shared.Mind;
 using Content.Shared.Roles;
@@ -18,6 +17,7 @@ using Content.Shared.StationRecords;
 using Content.Shared.StationRecords.Components;
 using Content.Shared.StationRecords.Systems;
 using Robust.Shared.Configuration;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -39,7 +39,6 @@ public sealed partial class PersonalBankSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedRoleSystem _roles = default!;
@@ -374,12 +373,13 @@ public sealed partial class PersonalBankSystem : EntitySystem
     }
 
     /// <summary>
-    /// Takes cash out of the account after checking the PIN and puts it in the user's hands.
+    /// Takes cash out of the account and spawns it at <paramref name="coordinates"/>. Checks no PIN: the ATM
+    /// asks for it once, when the card goes in.
     /// </summary>
     public PersonalBankResult TryWithdraw(Entity<PersonalBankComponent> station,
         PersonalBankAccount account,
         int amount,
-        string pin,
+        EntityCoordinates coordinates,
         EntityUid user)
     {
         if (amount <= 0)
@@ -388,18 +388,13 @@ public sealed partial class PersonalBankSystem : EntitySystem
         if (account.Frozen)
             return PersonalBankResult.Frozen;
 
-        var pinResult = TryUsePin(station, account, pin, user);
-        if (pinResult != PersonalBankResult.Success)
-            return pinResult;
-
         if (amount > account.Balance)
             return PersonalBankResult.InsufficientFunds;
 
         account.Balance -= amount;
         AddHistory(station, account, PersonalBankTransactionKind.CashWithdrawal, -amount);
 
-        var cash = _stack.SpawnAtPosition(amount, station.Comp.Currency, Transform(user).Coordinates);
-        _hands.PickupOrDrop(user, cash);
+        var cash = _stack.SpawnAtPosition(amount, station.Comp.Currency, coordinates);
 
         _adminLog.Add(LogType.Economy, LogImpact.Low,
             $"{ToPrettyString(user):user} withdrew {amount} spesos from account {account.Number} ({account.OwnerName}) as {ToPrettyString(cash):entity}");

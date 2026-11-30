@@ -46,14 +46,27 @@ Podwyżkę płaci dział z własnego budżetu, bo dotacja Centralnego Dowództwa
 ## Mandaty
 Ochrona wystawia mandaty w programie „Mandaty” w swoich PDA. Program działa z kartą ID z dostępem Ochrony w PDA. Wpisz numer konta ukaranego (widać go przy oględzinach karty ID z bliska), sprawdź jego imię, podaj kwotę i powód. Mandat to najwyżej jedna pensja ukaranego.
 
-Ukarany widzi mandat w NanoBanku i płaci go sam PIN-em, także z zamrożonego konta. Pieniądze trafiają na konto Ochrony. Mandat nie ma terminu: program ochrony pokazuje wszystkie niezapłacone mandaty, a co zrobić z kimś, kto nie płaci, decydują ludzie. Mandat może anulować wystawiający albo Szef Ochrony.
+Ukarany widzi mandat w NanoBanku i płaci go sam PIN-em, także z zamrożonego konta. Mandat zapłaci też w bankomacie. Pieniądze trafiają na konto Ochrony. Mandat nie ma terminu: program ochrony pokazuje wszystkie niezapłacone mandaty, a co zrobić z kimś, kto nie płaci, decydują ludzie. Mandat może anulować wystawiający albo Szef Ochrony.
 
 ## NanoBank
-Program NanoBank jest w każdym PDA. Pokazuje saldo, następną wypłatę i historię konta karty, która jest w PDA. W NanoBanku możesz:
+Program NanoBank jest w każdym PDA. Pokazuje saldo, następną wypłatę i historię konta karty, która jest w PDA. W NanoBanku wyślesz przelew: wpisz numer konta odbiorcy, sprawdź jego imię, podaj kwotę i PIN. Zapłacisz tu też mandat i zamówisz skrzynię z logistyki. Gotówki NanoBank nie wypłaca ani nie przyjmuje.
 
-- wysłać przelew: wpisz numer konta odbiorcy, sprawdź jego imię, podaj kwotę i PIN,
-- wypłacić gotówkę: podaj kwotę i PIN, a spesos trafią do twojej ręki,
-- wpłacić gotówkę: użyj spesos na PDA z kartą w środku, PIN nie jest potrzebny.
+## Bankomat
+Gotówkę wypłacasz i wpłacasz tylko w bankomacie. Bankomat potrzebuje prądu. Kolejne kupuje się w logistyce, w katalogu Serwisu.
+
+<Box>
+  <GuideEntityEmbed Entity="Atm"/>
+</Box>
+
+Włóż do bankomatu kartę ID i podaj PIN. Bankomat zostaje odblokowany, dopóki karta jest w środku, i pokazuje saldo, mandaty i historię konta. Możesz wtedy:
+
+- wypłacić gotówkę: wybierz gotową kwotę, całe saldo albo wpisz własną, a spesos wypadną z bankomatu,
+- zapłacić mandat,
+- wpłacić gotówkę: użyj spesos na bankomacie z kartą w środku. Wpłata nie wymaga PIN-u, a działa też na zamrożone konto.
+
+Z zamrożonego konta nie wypłacisz gotówki. Kartę z kontem bankomat odda dopiero po podaniu jej PIN-u, także po odblokowaniu, więc nikt nie zabierze zapomnianej karty. Jeśli jednak zostawisz kartę w odblokowanym bankomacie, ktoś może wypłacić twoje pieniądze. Po 3 błędnych PIN-ach karta zostaje w środku, dopóki konto się nie odblokuje.
+
+Mocno uszkodzony bankomat psuje się i wyrzuca kartę. Działa znowu, gdy ktoś naprawi go spawarką.
 
 ## Płatne automaty
 Część automatów jest płatna: z papierosami, grami, ubraniami, kostiumami i przypinkami, a także z przekąskami, napojami, gorącymi napojami i zestawami Happy Honk. Cena płatnej pozycji jest w rogu jej okienka w automacie. Ta sama rzecz kosztuje tyle samo w każdym automacie.
@@ -91,7 +104,7 @@ Wybierz produkt, sprawdź cenę i saldo po zakupie, opcjonalnie wpisz powód i p
 Zamówienia nie da się anulować. Jeśli na stacji handlowej nie ma wolnej palety, zamówienie się nie uda, a pieniądze zostaną na koncie. Skrzynię zamkniętą dostępem działu kupisz, ale otworzy ją tylko ktoś z tym dostępem.
 
 ## Jednoręki bandyta
-Jednorękich bandytów kupuje się w logistyce, w katalogu Serwisu. Grasz gotówką: włóż spesos do automatu i użyj go, żeby zakręcić. Stawka za obrót znika, a wygrana wypada z automatu w gotówce.
+Jednorękich bandytów kupuje się w logistyce, w katalogu Serwisu. Grasz gotówką z bankomatu: włóż spesos do automatu i użyj go, żeby zakręcić. Stawka za obrót znika, a wygrana wypada z automatu w gotówce.
 
 <Box>
   <GuideEntityEmbed Entity="SlotMachine"/>
@@ -101,7 +114,7 @@ Jednorękich bandytów kupuje się w logistyce, w katalogu Serwisu. Grasz gotów
 Duży jednoręki bandyta bierze 250 spesos za obrót, a jego główna wygrana to 30 000 spesos. Mały jednoręki bandyta wygląda tak samo, ale gra na drobne: obrót kosztuje 50 spesos, a każda wygrana jest pięć razy mniejsza. Na dłuższą metę oba automaty oddają średnio około dwóch trzecich stawki, więc gra się dla emocji, nie dla zarobku.
 
 ## Zgubiona karta
-Jeśli zgubisz kartę albo dostaniesz nową, włóż nową kartę do PDA i otwórz NanoBank. Wpisz numer konta i PIN, żeby przypiąć konto do nowej karty. Stara karta przestanie wtedy działać.
+Jeśli zgubisz kartę albo dostaniesz nową, włóż nową kartę do bankomatu. Wpisz numer konta i PIN, żeby przypiąć konto do nowej karty. Stara karta przestanie wtedy działać.
 
 Uważaj, komu zdradzasz PIN. Kto zna numer twojego konta i PIN, może przypiąć je do własnej karty i wyczyścić je do zera.
 </Document>

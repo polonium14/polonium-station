@@ -1,14 +1,12 @@
 nanobank-program-name = NanoBank
 
 nanobank-no-card = Insert an ID card into the PDA.
-nanobank-link-hint = This ID card opens no account. Enter the account number and PIN to link your account to it. Your old card will stop working.
+nanobank-no-account = This ID card opens no account. Link your account to it at an ATM: insert the card, then enter the account number and PIN.
 nanobank-account-number-placeholder = Account number
 nanobank-pin-placeholder = PIN
 nanobank-amount-placeholder = Amount
-nanobank-link-button = Link
 nanobank-lookup-button = Check
 nanobank-transfer-button = Send
-nanobank-withdraw-button = Withdraw
 nanobank-tab-account = Account
 nanobank-tab-shop = Shopping
 
@@ -26,8 +24,7 @@ nanobank-recipient = Recipient: { $name }
 nanobank-recipient-not-found = No account with this number.
 
 nanobank-transfer-header = Transfer
-nanobank-withdraw-header = Withdraw cash
-nanobank-deposit-hint = Use spesos on the PDA to pay them in.
+nanobank-cash-hint = Cash is withdrawn and paid in at an ATM.
 
 nanobank-shop-hint = Cargo delivers the crate. No refunds.
 nanobank-shop-search-placeholder = Search
@@ -77,12 +74,7 @@ nanobank-history-fine-paid = Fine paid: {$counterparty}
 nanobank-history-fine-cancelled = Fine cancelled: {$counterparty}
 nanobank-history-unknown = Unknown transaction
 
-nanobank-popup-no-account = This ID card opens no bank account.
-nanobank-popup-deposited = Paid in { $amount } spesos.
-nanobank-popup-deposit-refused = The PDA doesn't accept this.
 nanobank-popup-transferred = Sent { $amount } spesos.
-nanobank-popup-withdrawn = Withdrew { $amount } spesos.
-nanobank-popup-linked = The account is now linked to this ID card.
 nanobank-popup-fine-paid = Fine paid.
 nanobank-popup-ordered = Ordered { $product }. The crate is waiting at the trade station.
 

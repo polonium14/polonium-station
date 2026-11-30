@@ -28,3 +28,13 @@
     contents:
     - id: PaymentTerminal
       amount: 2
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateAtm
+  name: ATM crate
+  description: A crate with an ATM inside, so the crew can get cash.
+  components:
+  - type: StorageFill
+    contents:
+    - id: AtmFlatpack
