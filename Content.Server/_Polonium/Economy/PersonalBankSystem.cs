@@ -339,6 +339,30 @@ public sealed partial class PersonalBankSystem : EntitySystem
         string pin,
         EntityUid user)
     {
+        return Transfer(station, from, toNumber, amount, pin, user);
+    }
+
+    /// <summary>
+    /// Moves money to another account without asking for the PIN, for a NanoBank session where the PIN was
+    /// already entered.
+    /// </summary>
+    public PersonalBankResult TryTransferUnlocked(Entity<PersonalBankComponent> station,
+        PersonalBankAccount from,
+        int toNumber,
+        int amount,
+        EntityUid user)
+    {
+        return Transfer(station, from, toNumber, amount, null, user);
+    }
+
+    /// <param name="pin">The PIN to check, or null if it was already entered.</param>
+    private PersonalBankResult Transfer(Entity<PersonalBankComponent> station,
+        PersonalBankAccount from,
+        int toNumber,
+        int amount,
+        string? pin,
+        EntityUid user)
+    {
         if (amount <= 0)
             return PersonalBankResult.InvalidAmount;
 
@@ -354,9 +378,12 @@ public sealed partial class PersonalBankSystem : EntitySystem
         if (_timing.CurTime < from.NextTransfer)
             return PersonalBankResult.TooFast;
 
-        var pinResult = TryUsePin(station, from, pin, user);
-        if (pinResult != PersonalBankResult.Success)
-            return pinResult;
+        if (pin != null)
+        {
+            var pinResult = TryUsePin(station, from, pin, user);
+            if (pinResult != PersonalBankResult.Success)
+                return pinResult;
+        }
 
         if (amount > from.Balance)
             return PersonalBankResult.InsufficientFunds;
@@ -479,6 +506,9 @@ public sealed partial class PersonalBankSystem : EntitySystem
     {
         account.Pin = GeneratePin();
         Unlock(account);
+
+        var ev = new PersonalBankPinResetEvent(account.Number);
+        RaiseLocalEvent(ref ev);
         return account.Pin;
     }
 
@@ -684,3 +714,9 @@ public enum PersonalBankResult : byte
 /// </summary>
 [ByRefEvent]
 public readonly record struct PersonalBankAccountChangedEvent(int AccountNumber);
+
+/// <summary>
+/// Raised broadcast when an account gets a new PIN, so sessions opened with the old one end.
+/// </summary>
+[ByRefEvent]
+public readonly record struct PersonalBankPinResetEvent(int AccountNumber);

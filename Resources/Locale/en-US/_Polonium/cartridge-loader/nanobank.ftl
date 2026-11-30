@@ -5,17 +5,31 @@ nanobank-no-account = This ID card opens no account. Link your account to it at 
 nanobank-account-number-placeholder = Account number
 nanobank-pin-placeholder = PIN
 nanobank-amount-placeholder = Amount
-nanobank-lookup-button = Check
 nanobank-transfer-button = Send
 nanobank-tab-account = Account
 nanobank-tab-shop = Shopping
 
-nanobank-account = [bold]{ $owner }[/bold], account { $number }
-nanobank-balance = Balance: [color=yellow]{ $balance } spesos[/color]
+nanobank-login-header = Log in
+nanobank-login-account = Account { $number }
+nanobank-login-button = Log in
+nanobank-login-attempts = Attempts left before the lock: { $attempts }
+nanobank-login-locked = Locked until { $time }.
+nanobank-login-frozen = The account is frozen.
+nanobank-balance-caption = Balance
+nanobank-amount = { $amount } spesos
+nanobank-fine-details = {$reason} · issued by {$issuer}
+nanobank-fine-pay = Pay
+nanobank-history-signed-amount = { $positive ->
+    [true] +{ $amount }
+    *[false] { $amount }
+}
+nanobank-shop-price-caption = Price
+nanobank-shop-balance-after-caption = Balance after buying
+nanobank-shop-not-enough = Not enough money
+
 nanobank-salary = Salary: { $salary } spesos, next payday at { $time }
 nanobank-salary-not-started = Salary: { $salary } spesos, paydays start with the round
-nanobank-locked = [color=red]Locked after wrong PINs until { $time }.[/color]
-nanobank-frozen = [color=red]The Head of Personnel froze this account: it can't pay and gets no salary.[/color]
+nanobank-frozen = The Head of Personnel froze this account: it can't pay and gets no salary.
 nanobank-advance-owed = Advance to pay back from the next paydays: {$amount} spesos
 nanobank-fines-header = Fines to pay
 nanobank-fine = [color=yellow]{$amount} spesos[/color]: {$reason} ({$issuer})
@@ -31,12 +45,6 @@ nanobank-shop-search-placeholder = Search
 nanobank-shop-category-all = All
 nanobank-shop-price = { $price } spesos
 nanobank-shop-empty = Nothing matches the search.
-nanobank-shop-product = [bold]{ $name }[/bold]
-nanobank-shop-price-line = Price: [color=yellow]{ $price } spesos[/color]
-nanobank-shop-balance-after = { $enough ->
-    [true] Balance after the purchase: { $balance } spesos
-    *[false] [color=red]Not enough money in the account.[/color]
-}
 nanobank-shop-reason-placeholder = Reason (optional)
 nanobank-shop-pay-button = Pay { $price } spesos
 nanobank-shop-cancel-button = Back

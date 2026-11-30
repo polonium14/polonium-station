@@ -3,8 +3,9 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 namespace Content.Server._Polonium.CartridgeLoader.Cartridges;
 
 /// <summary>
-/// PDA program for the personal bank account opened by the ID card in the PDA:
-/// balance, history, transfers, cash and linking a new card.
+/// PDA program for the personal bank account opened by the ID card in the PDA: balance, history, transfers,
+/// fines and private orders. The PIN is entered once per session; leaving the program, closing the PDA,
+/// changing the card or a new PIN ends the session.
 /// </summary>
 [RegisterComponent, AutoGenerateComponentPause, Access(typeof(NanoBankCartridgeSystem))]
 public sealed partial class NanoBankCartridgeComponent : Component
@@ -26,6 +27,12 @@ public sealed partial class NanoBankCartridgeComponent : Component
     /// </summary>
     [ViewVariables]
     public EntityUid? LastCard;
+
+    /// <summary>
+    /// ID card whose PIN was entered in this session, or null if nobody is logged in.
+    /// </summary>
+    [ViewVariables]
+    public EntityUid? SessionCard;
 
     /// <summary>
     /// Account number last looked up for a transfer.

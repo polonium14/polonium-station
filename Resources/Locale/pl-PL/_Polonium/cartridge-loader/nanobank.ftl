@@ -5,17 +5,31 @@ nanobank-no-account = Ta karta ID nie otwiera żadnego konta. Przypnij do niej s
 nanobank-account-number-placeholder = Numer konta
 nanobank-pin-placeholder = PIN
 nanobank-amount-placeholder = Kwota
-nanobank-lookup-button = Sprawdź
 nanobank-transfer-button = Wyślij
 nanobank-tab-account = Konto
 nanobank-tab-shop = Zakupy
 
-nanobank-account = [bold]{ $owner }[/bold], konto { $number }
-nanobank-balance = Saldo: [color=yellow]{ $balance } spesos[/color]
+nanobank-login-header = Logowanie
+nanobank-login-account = Konto { $number }
+nanobank-login-button = Zaloguj się
+nanobank-login-attempts = Pozostałe próby do blokady: { $attempts }
+nanobank-login-locked = Zablokowane do { $time }.
+nanobank-login-frozen = Konto jest zamrożone.
+nanobank-balance-caption = Saldo
+nanobank-amount = { $amount } spesos
+nanobank-fine-details = {$reason} · wystawił: {$issuer}
+nanobank-fine-pay = Zapłać
+nanobank-history-signed-amount = { $positive ->
+    [true] +{ $amount }
+    *[false] { $amount }
+}
+nanobank-shop-price-caption = Cena
+nanobank-shop-balance-after-caption = Saldo po zakupie
+nanobank-shop-not-enough = Za mało pieniędzy
+
 nanobank-salary = Pensja: { $salary } spesos, następna wypłata o { $time }
 nanobank-salary-not-started = Pensja: { $salary } spesos, wypłaty ruszą z początkiem rundy
-nanobank-locked = [color=red]Zablokowane po błędnych PIN-ach do { $time }.[/color]
-nanobank-frozen = [color=red]Kierownik Personelu zamroził to konto: nie płaci i nie dostaje pensji.[/color]
+nanobank-frozen = Kierownik Personelu zamroził to konto: nie płaci i nie dostaje pensji.
 nanobank-advance-owed = Zaliczka do spłaty z najbliższych wypłat: {$amount} spesos
 nanobank-fines-header = Mandaty do zapłaty
 nanobank-fine = [color=yellow]{$amount} spesos[/color]: {$reason} ({$issuer})
@@ -31,12 +45,6 @@ nanobank-shop-search-placeholder = Szukaj
 nanobank-shop-category-all = Wszystkie
 nanobank-shop-price = { $price } spesos
 nanobank-shop-empty = Nic nie pasuje do wyszukiwania.
-nanobank-shop-product = [bold]{ $name }[/bold]
-nanobank-shop-price-line = Cena: [color=yellow]{ $price } spesos[/color]
-nanobank-shop-balance-after = { $enough ->
-    [true] Saldo po zakupie: { $balance } spesos
-    *[false] [color=red]Za mało pieniędzy na koncie.[/color]
-}
 nanobank-shop-reason-placeholder = Powód (opcjonalnie)
 nanobank-shop-pay-button = Zapłać { $price } spesos
 nanobank-shop-cancel-button = Wróć

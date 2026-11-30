@@ -10,7 +10,7 @@ Każdy członek załogi z kartą ID dostaje na początku rundy osobiste konto ba
 ## Numer konta i PIN
 Twój 6-cyfrowy numer konta i 4-cyfrowy PIN znajdziesz w oknie postaci. Konto otwiera twoja karta ID: numer widać, gdy ktoś obejrzy kartę z bliska, więc łatwo ci zapłacić.
 
-Bez PIN-u nikt nie wyśle pieniędzy z twojego konta ani nie wypłaci gotówki. Kto ma twoje PDA z kartą, zobaczy jednak saldo i historię. Po 3 błędnych PIN-ach z rzędu konto blokuje się na 2 minuty, a w historii zostaje ślad.
+Bez PIN-u nikt nie wyśle pieniędzy z twojego konta ani nie wypłaci gotówki. Kto ma twoje PDA z kartą, zobaczy jednak saldo. Historię i resztę konta NanoBank pokaże dopiero po wpisaniu PIN-u. Po 3 błędnych PIN-ach z rzędu konto blokuje się na 2 minuty, a w historii zostaje ślad.
 
 ## Pensja
 Co 15 minut dostajesz pensję z konta swojego działu. Kapitan, Przedstawiciel Nanotrasen i Szkoleniowiec Kadr Nanotrasen nie należą do żadnego działu stacji, więc płaci im bezpośrednio Centralne Dowództwo. Wysokość zależy od pracy:
@@ -52,10 +52,14 @@ Ochrona wystawia mandaty w programie „Mandaty” w swoich PDA. Program działa
 
 Po wystawieniu mandatu PDA drukuje kwitek i daje go wystawiającemu do ręki, a gdy ręce są zajęte, kwitek spada pod nogi. Kwitek możesz wręczyć ukaranemu. Pokazuje mandat taki, jaki był w chwili wystawienia, więc nie zmienia się po zapłacie ani anulowaniu. Aktualny stan mandatu sprawdzisz w PDA albo w bankomacie.
 
-Ukarany widzi mandat w NanoBanku i płaci go sam PIN-em, także z zamrożonego konta. Mandat zapłaci też w bankomacie. Pieniądze trafiają na konto Ochrony. Mandat nie ma terminu: program ochrony pokazuje wszystkie niezapłacone mandaty, a co zrobić z kimś, kto nie płaci, decydują ludzie. Mandat może anulować wystawiający albo Szef Ochrony.
+Ukarany widzi mandat w NanoBanku i płaci go sam, także z zamrożonego konta. Mandat zapłaci też w bankomacie. Pieniądze trafiają na konto Ochrony. Mandat nie ma terminu: program ochrony pokazuje wszystkie niezapłacone mandaty, a co zrobić z kimś, kto nie płaci, decydują ludzie. Mandat może anulować wystawiający albo Szef Ochrony.
 
 ## NanoBank
-Program NanoBank jest w każdym PDA. Pokazuje saldo, następną wypłatę i historię konta karty, która jest w PDA. W NanoBanku wyślesz przelew: wpisz numer konta odbiorcy, sprawdź jego imię, podaj kwotę i PIN. Zapłacisz tu też mandat i zamówisz skrzynię z logistyki. Gotówki NanoBank nie wypłaca ani nie przyjmuje.
+Program NanoBank jest w każdym PDA i otwiera konto karty, która jest w PDA. Na początku pokazuje tylko numer konta, właściciela i saldo, więc saldo sprawdzisz bez PIN-u. Żeby zobaczyć resztę, wpisz PIN i zaloguj się.
+
+Po zalogowaniu NanoBank pokazuje następną wypłatę, mandaty i historię konta, a kolejne operacje nie wymagają już PIN-u. Wyślesz tu przelew: wpisz numer konta odbiorcy, sprawdź jego imię i podaj kwotę. Zapłacisz też mandat i zamówisz skrzynię z logistyki. Gotówki NanoBank nie wypłaca ani nie przyjmuje.
+
+Wylogujesz się, gdy wyjdziesz z NanoBanku do innego programu albo na ekran główny, zamkniesz PDA albo wyjmiesz z niego kartę. Potem trzeba znowu podać PIN. Błędne PIN-y przy logowaniu liczą się do tej samej blokady co w bankomacie.
 
 ## Bankomat
 Gotówkę wypłacasz i wpłacasz tylko w bankomacie. Bankomat potrzebuje prądu. Kolejne kupuje się w logistyce, w katalogu Serwisu.
@@ -105,7 +109,7 @@ Terminal odepniesz od swojego konta PIN-em. Kto nie zna PIN-u właściciela, mo�
 ## Zamówienia prywatne
 W zakładce „Zakupy” w NanoBanku możesz za własne pieniądze zamówić z katalogu logistyki rzeczy dla siebie: jedzenie, rozrywkę, instrumenty, zwierzęta, wyposażenie baru, sprzęt ratunkowy i apteczki. Cena prywatna to koszt zamówienia dla działu plus 10%, zaokrąglone do 10 spesos, a cała kwota trafia na konto logistyki. Sprzęt pracy działów (inżynieria, logistyka, materiały budowlane, poszycia R.I.G. działów), broń, sprzęt ochrony, gazy, granaty i chemia zostają tylko dla działów.
 
-Wybierz produkt, sprawdź cenę i saldo po zakupie, opcjonalnie wpisz powód i podaj PIN. Skrzynia od razu pojawia się na palecie stacji handlowej, a logistyka dostaje komunikat na swoim kanale radia. Na wydruku przy skrzyni jest twoje imię i powód, więc logistyk wie, komu ją oddać. Pilnuj jej jednak, bo skrzynię można ukraść.
+Wybierz produkt, sprawdź cenę i saldo po zakupie, opcjonalnie wpisz powód i zapłać. Skrzynia od razu pojawia się na palecie stacji handlowej, a logistyka dostaje komunikat na swoim kanale radia. Na wydruku przy skrzyni jest twoje imię i powód, więc logistyk wie, komu ją oddać. Pilnuj jej jednak, bo skrzynię można ukraść.
 
 Zamówienia nie da się anulować. Jeśli na stacji handlowej nie ma wolnej palety, zamówienie się nie uda, a pieniądze zostaną na koncie. Skrzynię zamkniętą dostępem działu kupisz, ale otworzy ją tylko ktoś z tym dostępem.
 

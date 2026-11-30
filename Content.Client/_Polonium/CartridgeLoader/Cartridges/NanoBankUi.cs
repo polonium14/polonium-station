@@ -17,10 +17,11 @@ public sealed partial class NanoBankUi : UIFragment
     public override void Setup(BoundUserInterface userInterface, EntityUid? fragmentOwner)
     {
         _fragment = new NanoBankUiFragment();
+        _fragment.OnLogin += pin => Send(new NanoBankLoginMessage(pin), userInterface);
         _fragment.OnLookup += number => Send(new NanoBankLookupMessage(number), userInterface);
-        _fragment.OnTransfer += (number, amount, pin) => Send(new NanoBankTransferMessage(number, amount, pin), userInterface);
-        _fragment.OnOrder += (product, reason, pin) => Send(new NanoBankOrderMessage(product, reason, pin), userInterface);
-        _fragment.OnPayFine += (fine, pin) => Send(new NanoBankPayFineMessage(fine, pin), userInterface);
+        _fragment.OnTransfer += (number, amount) => Send(new NanoBankTransferMessage(number, amount), userInterface);
+        _fragment.OnOrder += (product, reason) => Send(new NanoBankOrderMessage(product, reason), userInterface);
+        _fragment.OnPayFine += fine => Send(new NanoBankPayFineMessage(fine), userInterface);
     }
 
     public override void UpdateState(BoundUserInterfaceState state)

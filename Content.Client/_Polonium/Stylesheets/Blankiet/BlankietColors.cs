@@ -47,4 +47,21 @@ public static class BlankietColors
 
     /// <summary>Stamps and the stripe of stubs that still need action.</summary>
     public static readonly Color Stamp = Color.FromHex("#c3262c");
+
+    // Bank accents, for NanoBank: the same desk with deep blue in place of paper.
+
+    /// <summary>The bank's main buttons, section rules and the focused field.</summary>
+    public static readonly Color Bank = Color.FromHex("#2753c4");
+
+    public static readonly Color BankHovered = Color.FromHex("#3463da");
+    public static readonly Color BankPressed = Color.FromHex("#1f44a3");
+
+    /// <summary>Text on a deep blue button.</summary>
+    public static readonly Color BankText = Color.FromHex("#f3f6ff");
+
+    /// <summary>The balance and money coming in.</summary>
+    public static readonly Color MoneyIn = Color.FromHex("#4fd187");
+
+    /// <summary>Money going out.</summary>
+    public static readonly Color MoneyOut = Color.FromHex("#ff6b62");
 }

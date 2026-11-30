@@ -20,14 +20,20 @@ public enum NanoBankStatus : byte
     NoAccount,
 
     /// <summary>
-    /// The ID card opens an account.
+    /// The ID card opens an account, but its PIN wasn't entered in this session yet. Only the owner,
+    /// the account number and the balance are shown.
+    /// </summary>
+    Login,
+
+    /// <summary>
+    /// The PIN was entered: the whole account is open until the program closes or the card changes.
     /// </summary>
     Account,
 }
 
 /// <summary>
-/// What the NanoBank program shows. Whoever holds the PDA with the card sees the balance and history,
-/// while the PIN guards money leaving the account.
+/// What the NanoBank program shows. Whoever holds the PDA with the card sees the owner, the account number and
+/// the balance; the rest of the account and every action need the PIN, entered once per session.
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class NanoBankUiState(NanoBankStatus status) : BoundUserInterfaceState
@@ -62,6 +68,11 @@ public sealed class NanoBankUiState(NanoBankStatus status) : BoundUserInterfaceS
     /// Round time until which PIN operations are refused, or null if the account isn't locked.
     /// </summary>
     public TimeSpan? LockedUntil;
+
+    /// <summary>
+    /// Wrong PINs that may still be entered before the account locks, shown after a wrong one.
+    /// </summary>
+    public int PinAttemptsLeft;
 
     /// <summary>
     /// The Head of Personnel froze the account, so it pays nothing and gets no salary.
@@ -103,31 +114,37 @@ public sealed class NanoBankLookupMessage(int accountNumber) : CartridgeMessageE
     public readonly int AccountNumber = accountNumber;
 }
 
+/// <summary>
+/// Opens the account of the ID card in the PDA until the program closes or the card changes.
+/// </summary>
 [Serializable, NetSerializable]
-public sealed class NanoBankTransferMessage(int accountNumber, int amount, string pin) : CartridgeMessageEvent
+public sealed class NanoBankLoginMessage(string pin) : CartridgeMessageEvent
+{
+    public readonly string Pin = pin;
+}
+
+[Serializable, NetSerializable]
+public sealed class NanoBankTransferMessage(int accountNumber, int amount) : CartridgeMessageEvent
 {
     public readonly int AccountNumber = accountNumber;
     public readonly int Amount = amount;
-    public readonly string Pin = pin;
 }
 
 /// <summary>
 /// Pays for a cargo product from the account and orders it to the trade station.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class NanoBankOrderMessage(ProtoId<CargoProductPrototype> product, string reason, string pin) : CartridgeMessageEvent
+public sealed class NanoBankOrderMessage(ProtoId<CargoProductPrototype> product, string reason) : CartridgeMessageEvent
 {
     public readonly ProtoId<CargoProductPrototype> Product = product;
     public readonly string Reason = reason;
-    public readonly string Pin = pin;
 }
 
 /// <summary>
 /// Pays one of the account's fines.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class NanoBankPayFineMessage(int fineId, string pin) : CartridgeMessageEvent
+public sealed class NanoBankPayFineMessage(int fineId) : CartridgeMessageEvent
 {
     public readonly int FineId = fineId;
-    public readonly string Pin = pin;
 }

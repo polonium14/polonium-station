@@ -55,4 +55,29 @@ public static class BlankietStyleClass
 
     /// <summary>The one large figure of the form, such as the amount due.</summary>
     public const string PaperFigure = "BlankietPaperFigure";
+
+    // Bank accents (NanoBank)
+    /// <summary>A card with a deep blue outline, such as the balance.</summary>
+    public const string BankCard = "BlankietBankCard";
+
+    /// <summary>2 px deep blue rule under a section heading.</summary>
+    public const string BankRule = "BlankietBankRule";
+
+    /// <summary>The main action of the bank: a deep blue button.</summary>
+    public const string ButtonBank = "BlankietButtonBank";
+
+    /// <summary>A clickable list entry, such as a product in the shop, outlined in deep blue under the mouse. Use it on a plain container button.</summary>
+    public const string BankRow = "BlankietBankRow";
+
+    /// <summary>Add to <see cref="Field"/> to get a deep blue outline while typing.</summary>
+    public const string BankField = "BlankietBankField";
+
+    /// <summary>The large green balance.</summary>
+    public const string Balance = "BlankietBalance";
+
+    /// <summary>Money coming in, green.</summary>
+    public const string MoneyIn = "BlankietMoneyIn";
+
+    /// <summary>Money going out, red.</summary>
+    public const string MoneyOut = "BlankietMoneyOut";
 }

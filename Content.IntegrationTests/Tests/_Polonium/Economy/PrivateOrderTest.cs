@@ -87,7 +87,7 @@ public sealed class PrivateOrderTest : GameTest
     }
 
     /// <summary>
-    /// A private order checks the PIN, puts the crate on a free trade station pallet, takes the price
+    /// A private order puts the crate on a free trade station pallet, takes the price
     /// from the account and pays it to Cargo. Without a free pallet nothing is charged and no order is left behind.
     /// </summary>
     [Test]
@@ -139,15 +139,12 @@ public sealed class PrivateOrderTest : GameTest
             var database = entMan.GetComponent<StationCargoOrderDatabaseComponent>(station);
             var price = catalog.GetPrice(station, protoMan.Index(Candles));
             account.Balance = price * 2;
-            var wrongPin = account.Pin == "0000" ? "1111" : "0000";
 
-            Assert.That(orders.TryOrder(station, account, Lasers, string.Empty, account.Pin, user), Is.Not.Null,
+            Assert.That(orders.TryOrder(station, account, Lasers, string.Empty, user), Is.Not.Null,
                 "Weapons can't be ordered privately.");
-            Assert.That(orders.TryOrder(station, account, Candles, string.Empty, wrongPin, user), Is.Not.Null,
-                "A wrong PIN orders nothing.");
             Assert.That(account.Balance, Is.EqualTo(price * 2));
 
-            Assert.That(orders.TryOrder(station, account, Candles, "na urodziny", account.Pin, user), Is.Null);
+            Assert.That(orders.TryOrder(station, account, Candles, "na urodziny", user), Is.Null);
             Assert.That(account.Balance, Is.EqualTo(price));
             Assert.That(account.History.Last().Kind, Is.EqualTo(PersonalBankTransactionKind.PrivateOrder));
             Assert.That(cargo.GetBalanceFromAccount(station.Owner, Cargo), Is.EqualTo(price), "The whole price goes to Cargo.");
@@ -158,7 +155,7 @@ public sealed class PrivateOrderTest : GameTest
             Assert.That(order.NumDispatched, Is.EqualTo(1), "The crate is on the pallet.");
 
             // The crate now stands on the only pallet.
-            Assert.That(orders.TryOrder(station, account, Candles, string.Empty, account.Pin, user), Is.Not.Null);
+            Assert.That(orders.TryOrder(station, account, Candles, string.Empty, user), Is.Not.Null);
             Assert.That(account.Balance, Is.EqualTo(price), "Nothing is charged without a free pallet.");
             Assert.That(cargo.GetBalanceFromAccount(station.Owner, Cargo), Is.EqualTo(price));
             Assert.That(database.Orders[Cargo], Has.Count.EqualTo(1), "The failed order doesn't stay in the queue.");

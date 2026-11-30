@@ -28,6 +28,8 @@ public sealed class BlankietSheetlet : Sheetlet<NanotrasenStylesheet>
             E<PanelContainer>().Class(BlankietStyleClass.Paper).Panel(PaperBox()),
             E<PanelContainer>().Class(BlankietStyleClass.PaperRule).Panel(Line(BlankietColors.Ink)).MinHeight(2),
             E<PanelContainer>().Class(BlankietStyleClass.PaperDots).Panel(new StyleBoxDotted { DotColor = BlankietColors.InkDots }).MinHeight(1),
+            E<PanelContainer>().Class(BlankietStyleClass.BankCard).Panel(Card(BlankietColors.Bank)),
+            E<PanelContainer>().Class(BlankietStyleClass.BankRule).Panel(Line(BlankietColors.Bank)).MinHeight(2),
         };
 
         // Labels on the desk
@@ -43,6 +45,11 @@ public sealed class BlankietSheetlet : Sheetlet<NanotrasenStylesheet>
         AddTextRules(rules, BlankietStyleClass.PaperTyped, BlankietFonts.Mono(ResCache), BlankietColors.Ink);
         AddTextRules(rules, BlankietStyleClass.PaperFigure, BlankietFonts.Heavy(ResCache, BlankietFonts.AmountSize), BlankietColors.Ink);
 
+        // Bank labels
+        AddTextRules(rules, BlankietStyleClass.Balance, BlankietFonts.Heavy(ResCache, BlankietFonts.AmountSize), BlankietColors.MoneyIn);
+        AddTextRules(rules, BlankietStyleClass.MoneyIn, BlankietFonts.Mono(ResCache), BlankietColors.MoneyIn);
+        AddTextRules(rules, BlankietStyleClass.MoneyOut, BlankietFonts.Mono(ResCache), BlankietColors.MoneyOut);
+
         AddFieldRules(rules);
         AddButtonRules(rules, BlankietStyleClass.ButtonPrimary, BlankietColors.Ink,
             Rounded(BlankietColors.Paper),
@@ -54,6 +61,12 @@ public sealed class BlankietSheetlet : Sheetlet<NanotrasenStylesheet>
             Rounded(BlankietColors.CardHovered, BlankietColors.BorderStrong),
             Rounded(BlankietColors.CardPressed, BlankietColors.BorderStrong),
             Rounded(BlankietColors.Desk, BlankietColors.Border));
+        AddButtonRules(rules, BlankietStyleClass.ButtonBank, BlankietColors.BankText,
+            Rounded(BlankietColors.Bank),
+            Rounded(BlankietColors.BankHovered),
+            Rounded(BlankietColors.BankPressed),
+            Rounded(Color.InterpolateBetween(BlankietColors.Desk, BlankietColors.Bank, 0.35f)));
+        AddRowRules(rules);
 
         return rules.ToArray();
     }
@@ -80,7 +93,25 @@ public sealed class BlankietSheetlet : Sheetlet<NanotrasenStylesheet>
                 .Prop(LineEdit.StylePropertyStyleBox, Rounded(BlankietColors.Card, BlankietColors.BorderFocused, 8)),
             E<LineEdit>().Class(BlankietStyleClass.Field).Pseudo(LineEdit.StylePseudoClassPlaceholder)
                 .FontColor(BlankietColors.Placeholder),
+            E<LineEdit>().Class(BlankietStyleClass.Field).Class(BlankietStyleClass.BankField).Pseudo(BlankietLineEdit.StylePseudoClassFocus)
+                .Prop(LineEdit.StylePropertyStyleBox, Rounded(BlankietColors.Card, BlankietColors.Bank, 8)),
         ]);
+    }
+
+    private void AddRowRules(List<StyleRule> rules)
+    {
+        // A plain container button has no "button" class, unlike Button, so these rules don't ask for it.
+        rules.AddRange([
+            RowRule().PseudoNormal().Box(Row(BlankietColors.Card)),
+            RowRule().PseudoHovered().Box(Row(BlankietColors.CardHovered, BlankietColors.Bank)),
+            RowRule().PseudoPressed().Box(Row(BlankietColors.CardPressed, BlankietColors.Bank)),
+            RowRule().PseudoDisabled().Box(Row(BlankietColors.Desk)),
+        ]);
+    }
+
+    private static MutableSelectorElement RowRule()
+    {
+        return E<ContainerButton>().Class(BlankietStyleClass.BankRow);
     }
 
     private void AddButtonRules(
@@ -95,20 +126,25 @@ public sealed class BlankietSheetlet : Sheetlet<NanotrasenStylesheet>
         var disabledText = textColor.WithAlpha(0.5f);
 
         // The "button" class keeps these rules more specific than the Nano ones, which tint every button.
-        rules.AddRange([
-            ButtonRule(styleClass).MinHeight(ControlHeight),
-            ButtonRule(styleClass).PseudoNormal().Box(normal).Modulate(Color.White),
-            ButtonRule(styleClass).PseudoHovered().Box(hovered).Modulate(Color.White),
-            ButtonRule(styleClass).PseudoPressed().Box(pressed).Modulate(Color.White),
-            ButtonRule(styleClass).PseudoDisabled().Box(disabled).Modulate(Color.White),
-            ButtonRule(styleClass).ParentOf(E<Label>()).Font(BlankietFonts.Strong(ResCache)).FontColor(textColor),
-            ButtonRule(styleClass).PseudoDisabled().ParentOf(E<Label>()).FontColor(disabledText),
-        ]);
+        // Option buttons get the same look, for dropdowns next to Blankiet buttons.
+        // Selectors change in place, so every rule builds its own.
+        foreach (var button in new Func<MutableSelectorElement>[] { () => ButtonRule<Button>(styleClass), () => ButtonRule<OptionButton>(styleClass) })
+        {
+            rules.AddRange([
+                button().MinHeight(ControlHeight),
+                button().PseudoNormal().Box(normal).Modulate(Color.White),
+                button().PseudoHovered().Box(hovered).Modulate(Color.White),
+                button().PseudoPressed().Box(pressed).Modulate(Color.White),
+                button().PseudoDisabled().Box(disabled).Modulate(Color.White),
+                button().ParentOf(E<Label>()).Font(BlankietFonts.Strong(ResCache)).FontColor(textColor),
+                button().PseudoDisabled().ParentOf(E<Label>()).FontColor(disabledText),
+            ]);
+        }
     }
 
-    private static MutableSelectorElement ButtonRule(string styleClass)
+    private static MutableSelectorElement ButtonRule<T>(string styleClass) where T : ContainerButton
     {
-        return E<Button>().Class(ContainerButton.StyleClassButton).Class(styleClass);
+        return E<T>().Class(ContainerButton.StyleClassButton).Class(styleClass);
     }
 
     private static StyleBoxRounded Rounded(Color background, Color? border = null, float horizontalMargin = 12)
@@ -120,6 +156,32 @@ public sealed class BlankietSheetlet : Sheetlet<NanotrasenStylesheet>
             BorderThickness = border == null ? 0 : 1,
         };
         box.SetContentMarginOverride(StyleBox.Margin.Horizontal, horizontalMargin);
+        box.SetContentMarginOverride(StyleBox.Margin.Vertical, 4);
+        return box;
+    }
+
+    private static StyleBoxRounded Card(Color border)
+    {
+        var box = new StyleBoxRounded
+        {
+            BackgroundColor = BlankietColors.Card,
+            BorderColor = border,
+            BorderThickness = 1,
+        };
+        box.SetContentMarginOverride(StyleBox.Margin.Horizontal, 12);
+        box.SetContentMarginOverride(StyleBox.Margin.Vertical, 10);
+        return box;
+    }
+
+    private static StyleBoxFlat Row(Color background, Color? border = null)
+    {
+        var box = new StyleBoxFlat
+        {
+            BackgroundColor = background,
+            BorderColor = border ?? background,
+            BorderThickness = new Thickness(border == null ? 0 : 1),
+        };
+        box.SetContentMarginOverride(StyleBox.Margin.Horizontal, 8);
         box.SetContentMarginOverride(StyleBox.Margin.Vertical, 4);
         return box;
     }

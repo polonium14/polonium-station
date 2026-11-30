@@ -35,14 +35,13 @@ public sealed partial class PrivateOrderSystem : EntitySystem
     private static readonly ProtoId<CargoAccountPrototype> CargoAccount = "Cargo";
 
     /// <summary>
-    /// Checks the PIN, places the order and charges the account.
+    /// Places the order and charges the account. Checks no PIN: NanoBank asks for it once, at login.
     /// </summary>
     /// <returns>Why the order failed, or null if it was placed.</returns>
     public LocId? TryOrder(Entity<PersonalBankComponent> station,
         PersonalBankAccount account,
         ProtoId<CargoProductPrototype> productId,
         string reason,
-        string pin,
         EntityUid user)
     {
         if (!_proto.TryIndex(productId, out var product) || !_catalog.IsAvailable(productId))
@@ -61,10 +60,6 @@ public sealed partial class PrivateOrderSystem : EntitySystem
             return PersonalBankSystem.GetErrorLocId(PersonalBankResult.Frozen);
 
         var price = _catalog.GetPrice(station, product);
-
-        var pinResult = _bank.TryUsePin(station, account, pin, user);
-        if (pinResult != PersonalBankResult.Success)
-            return PersonalBankSystem.GetErrorLocId(pinResult);
 
         if (price > account.Balance)
             return PersonalBankSystem.GetErrorLocId(PersonalBankResult.InsufficientFunds);

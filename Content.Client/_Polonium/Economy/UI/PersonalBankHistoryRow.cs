@@ -7,7 +7,7 @@ using Robust.Shared.Utility;
 namespace Content.Client._Polonium.Economy.UI;
 
 /// <summary>
-/// One line of a personal account's history, the same in NanoBank and on the accounting console.
+/// One line of a personal account's history, the same at the ATM and on the accounting console. NanoBank draws its own.
 /// </summary>
 public static class PersonalBankHistoryRow
 {
@@ -27,9 +27,7 @@ public static class PersonalBankHistoryRow
         });
 
         var description = new RichTextLabel { HorizontalExpand = true };
-        description.SetMarkup(Loc.GetString(GetDescriptionLocId(entry.Kind),
-            ("counterparty", FormattedMessage.EscapeText(entry.Counterparty ?? string.Empty)),
-            ("percent", entry.Percent)));
+        description.SetMarkup(Describe(entry));
         row.AddChild(description);
 
         if (entry.Amount != 0)
@@ -40,6 +38,16 @@ public static class PersonalBankHistoryRow
         }
 
         return row;
+    }
+
+    /// <summary>
+    /// What happened, as markup.
+    /// </summary>
+    public static string Describe(PersonalBankTransaction entry)
+    {
+        return Loc.GetString(GetDescriptionLocId(entry.Kind),
+            ("counterparty", FormattedMessage.EscapeText(entry.Counterparty ?? string.Empty)),
+            ("percent", entry.Percent));
     }
 
     /// <summary>

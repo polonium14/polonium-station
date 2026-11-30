@@ -26,8 +26,8 @@ public sealed class FinesTest : GameTest
     private static readonly ProtoId<CargoAccountPrototype> Security = "Security";
 
     /// <summary>
-    /// A fine is at most one salary and never for the issuer's own account; the fined crew member pays it with
-    /// the PIN, even from a frozen account, and the money goes to Security; only the issuer or the Head of
+    /// A fine is at most one salary and never for the issuer's own account; the fined crew member pays it,
+    /// even from a frozen account, and the money goes to Security; only the issuer or the Head of
     /// Security can cancel it.
     /// </summary>
     [Test]
@@ -73,14 +73,12 @@ public sealed class FinesTest : GameTest
                 Assert.That(fines.TryCancel(otherCard, fine.Id, user), Is.Not.Null);
 
                 engineer.Frozen = true;
-                var wrongPin = engineer.Pin == "0000" ? "1111" : "0000";
                 var start = engineer.Balance;
-                Assert.That(fines.TryPay(station, engineer, fine.Id, wrongPin, user), Is.Not.Null, "A wrong PIN pays nothing.");
-                Assert.That(fines.TryPay(station, engineer, fine.Id, engineer.Pin, user), Is.Null, "A frozen account can pay a fine.");
+                Assert.That(fines.TryPayUnlocked(station, engineer, fine.Id, user), Is.Null, "A frozen account can pay a fine.");
                 Assert.That(engineer.Balance, Is.EqualTo(start - 50));
                 Assert.That(cargo.GetBalanceFromAccount(stationUid, Security), Is.EqualTo(50), "The money goes to Security.");
                 Assert.That(fines.GetFines(null, engineer.Number), Is.Empty);
-                Assert.That(fines.TryPay(station, engineer, fine.Id, engineer.Pin, user), Is.Not.Null, "A fine is paid only once.");
+                Assert.That(fines.TryPayUnlocked(station, engineer, fine.Id, user), Is.Not.Null, "A fine is paid only once.");
 
                 Assert.That(fines.TryIssue(officerCard, engineer.Number, 20, "śmiecenie", user, out _), Is.Null);
                 var second = fines.GetFines(null, engineer.Number).Single();
