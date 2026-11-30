@@ -111,7 +111,7 @@ public sealed class AtmTest : GameTest
                 Assert.That(deposit.Handled);
                 Assert.That(account.Balance, Is.EqualTo(start), "Cash used on the ATM goes back into the account.");
 
-                Assert.That(fines.TryIssue(entMan.Spawn(PassengerCard, MapCoordinates.Nullspace), account.Number, 30, "test", user), Is.Null);
+                Assert.That(fines.TryIssue(entMan.Spawn(PassengerCard, MapCoordinates.Nullspace), account.Number, 30, "test", user, out _), Is.Null);
                 Send(new AtmPayFineMessage(fines.GetFines(null, account.Number).Single().Id));
                 Assert.That(account.Balance, Is.EqualTo(start - 30), "The open ATM pays a fine without asking for the PIN again.");
                 Assert.That(fines.GetFines(null, account.Number), Is.Empty);

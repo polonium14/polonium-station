@@ -1,15 +1,18 @@
 using Content.Server._Polonium.Economy;
 using Content.Shared._Polonium.CartridgeLoader.Cartridges;
+using Content.Shared._Polonium.Economy;
 using Content.Shared.Access.Systems;
 using Content.Shared.CartridgeLoader;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.PDA;
 using Content.Shared.Popups;
+using Robust.Shared.Audio.Systems;
 
 namespace Content.Server._Polonium.CartridgeLoader.Cartridges;
 
 /// <summary>
 /// Handles the Fines PDA program. The checks are in <see cref="FineSystem"/>; this system only finds
-/// the ID card in the PDA, checks its access and reports the result.
+/// the ID card in the PDA, checks its access, reports the result and prints the ticket.
 /// </summary>
 public sealed partial class FinesCartridgeSystem : EntitySystem
 {
@@ -17,6 +20,8 @@ public sealed partial class FinesCartridgeSystem : EntitySystem
     [Dependency] private CartridgeLoaderSystem _cartridgeLoader = default!;
     [Dependency] private FineSystem _fines = default!;
     [Dependency] private PersonalBankSystem _bank = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
@@ -59,9 +64,12 @@ public sealed partial class FinesCartridgeSystem : EntitySystem
 
             case FinesIssueMessage issue:
                 // Strings from the network can be null.
-                component.Error = _fines.TryIssue(card, issue.AccountNumber, issue.Amount, issue.Reason ?? string.Empty, user);
-                if (component.Error == null)
+                component.Error = _fines.TryIssue(card, issue.AccountNumber, issue.Amount, issue.Reason ?? string.Empty, user, out var fine);
+                if (fine != null)
+                {
+                    PrintTicket(ent, fine, loader, user);
                     _popup.PopupEntity(Loc.GetString("fines-popup-issued", ("amount", issue.Amount)), loader, user);
+                }
                 break;
 
             case FinesCancelMessage cancel:
@@ -85,6 +93,26 @@ public sealed partial class FinesCartridgeSystem : EntitySystem
 
             UpdateUiState((uid, app), loader);
         }
+    }
+
+    /// <summary>
+    /// Prints the ticket of a fine just issued into the issuer's hands, or at their feet if their hands are full.
+    /// </summary>
+    private void PrintTicket(Entity<FinesCartridgeComponent> ent, Fine fine, EntityUid loader, EntityUid user)
+    {
+        var ticket = SpawnNextToOrDrop(ent.Comp.TicketPrototype, user);
+        var comp = EnsureComp<FineTicketComponent>(ticket);
+        comp.FineId = fine.Id;
+        comp.AccountNumber = fine.AccountNumber;
+        comp.Name = _bank.TryGetAccount(fine.AccountNumber, out _, out var account) ? account.OwnerName : string.Empty;
+        comp.Amount = fine.Amount;
+        comp.Reason = fine.Reason;
+        comp.IssuedBy = fine.IssuedBy;
+        comp.Time = fine.Time;
+        Dirty(ticket, comp);
+
+        _hands.PickupOrDrop(user, ticket);
+        _audio.PlayPvs(ent.Comp.PrintSound, loader);
     }
 
     /// <summary>

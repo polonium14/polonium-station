@@ -46,6 +46,12 @@ Podwyżkę płaci dział z własnego budżetu, bo dotacja Centralnego Dowództwa
 ## Mandaty
 Ochrona wystawia mandaty w programie „Mandaty” w swoich PDA. Program działa z kartą ID z dostępem Ochrony w PDA. Wpisz numer konta ukaranego (widać go przy oględzinach karty ID z bliska), sprawdź jego imię, podaj kwotę i powód. Mandat to najwyżej jedna pensja ukaranego.
 
+<Box>
+  <GuideEntityEmbed Entity="FineTicket"/>
+</Box>
+
+Po wystawieniu mandatu PDA drukuje kwitek i daje go wystawiającemu do ręki, a gdy ręce są zajęte, kwitek spada pod nogi. Kwitek możesz wręczyć ukaranemu. Pokazuje mandat taki, jaki był w chwili wystawienia, więc nie zmienia się po zapłacie ani anulowaniu. Aktualny stan mandatu sprawdzisz w PDA albo w bankomacie.
+
 Ukarany widzi mandat w NanoBanku i płaci go sam PIN-em, także z zamrożonego konta. Mandat zapłaci też w bankomacie. Pieniądze trafiają na konto Ochrony. Mandat nie ma terminu: program ochrony pokazuje wszystkie niezapłacone mandaty, a co zrobić z kimś, kto nie płaci, decydują ludzie. Mandat może anulować wystawiający albo Szef Ochrony.
 
 ## NanoBank

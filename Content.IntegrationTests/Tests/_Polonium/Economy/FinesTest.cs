@@ -58,11 +58,11 @@ public sealed class FinesTest : GameTest
 
             Assert.Multiple(() =>
             {
-                Assert.That(fines.TryIssue(officerCard, officer.Number, 10, "test", user), Is.Not.Null, "Nobody fines their own account.");
-                Assert.That(fines.TryIssue(officerCard, engineer.Number, salary + 1, "za szybko", user), Is.Not.Null, "A fine is at most one salary.");
-                Assert.That(fines.TryIssue(officerCard, engineer.Number, 50, "   ", user), Is.Not.Null, "A fine needs a reason.");
+                Assert.That(fines.TryIssue(officerCard, officer.Number, 10, "test", user, out _), Is.Not.Null, "Nobody fines their own account.");
+                Assert.That(fines.TryIssue(officerCard, engineer.Number, salary + 1, "za szybko", user, out _), Is.Not.Null, "A fine is at most one salary.");
+                Assert.That(fines.TryIssue(officerCard, engineer.Number, 50, "   ", user, out _), Is.Not.Null, "A fine needs a reason.");
 
-                Assert.That(fines.TryIssue(officerCard, engineer.Number, 50, "bieganie po korytarzu", user), Is.Null);
+                Assert.That(fines.TryIssue(officerCard, engineer.Number, 50, "bieganie po korytarzu", user, out _), Is.Null);
                 var fine = fines.GetFines(null, engineer.Number).Single();
                 Assert.That(fine.Amount, Is.EqualTo(50));
                 Assert.That(engineer.History.Last().Kind, Is.EqualTo(PersonalBankTransactionKind.FineIssued));
@@ -82,7 +82,7 @@ public sealed class FinesTest : GameTest
                 Assert.That(fines.GetFines(null, engineer.Number), Is.Empty);
                 Assert.That(fines.TryPay(station, engineer, fine.Id, engineer.Pin, user), Is.Not.Null, "A fine is paid only once.");
 
-                Assert.That(fines.TryIssue(officerCard, engineer.Number, 20, "śmiecenie", user), Is.Null);
+                Assert.That(fines.TryIssue(officerCard, engineer.Number, 20, "śmiecenie", user, out _), Is.Null);
                 var second = fines.GetFines(null, engineer.Number).Single();
                 Assert.That(fines.TryCancel(hosCard, second.Id, user), Is.Null);
                 Assert.That(fines.GetFines(null, engineer.Number), Is.Empty);

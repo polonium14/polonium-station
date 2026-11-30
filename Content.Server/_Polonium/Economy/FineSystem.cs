@@ -39,9 +39,11 @@ public sealed partial class FineSystem : EntitySystem
     /// <summary>
     /// Issues a fine with the given ID card. The highest fine is one salary of the fined crew member.
     /// </summary>
+    /// <param name="fine">The issued fine, or null if it was refused.</param>
     /// <returns>Why the fine was refused, or null if it was issued.</returns>
-    public LocId? TryIssue(EntityUid card, int accountNumber, int amount, string reason, EntityUid user)
+    public LocId? TryIssue(EntityUid card, int accountNumber, int amount, string reason, EntityUid user, out Fine? fine)
     {
+        fine = null;
         if (!_bank.TryGetAccount(accountNumber, out var station, out var account))
             return "fines-error-no-account";
 
@@ -57,7 +59,7 @@ public sealed partial class FineSystem : EntitySystem
             return "fines-error-amount";
 
         var fines = EnsureComp<FinesComponent>(station.Value);
-        var fine = new Fine
+        fine = new Fine
         {
             Id = fines.NextId++,
             AccountNumber = accountNumber,
