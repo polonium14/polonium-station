@@ -1091,6 +1091,9 @@
   components:
   - type: VendingMachine
     pack: SustenanceInventory
+  - type: PaidVendingMachine # Polonium: prisoners can't pay, so the emagged Nukie can, priced elsewhere, stays free here
+    freeItems:
+    - DrinkNukieCan
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded

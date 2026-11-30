@@ -17,4 +17,10 @@ public sealed partial class PaidVendingMachineComponent : Component
     /// </summary>
     [DataField]
     public ProtoId<CargoAccountPrototype> Account = "Service";
+
+    /// <summary>
+    /// Items that stay free in this machine even though they have a price elsewhere.
+    /// </summary>
+    [DataField]
+    public HashSet<EntProtoId> FreeItems = new();
 }

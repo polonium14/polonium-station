@@ -58,12 +58,20 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
         if (!Resolve(machine, ref machine.Comp, false))
             return null;
 
-        return GetPrice(item);
+        return GetPrice(machine.Comp, item);
+    }
+
+    /// <summary>
+    /// What the item costs in a machine with this component, or null if it is free there.
+    /// </summary>
+    public int? GetPrice(PaidVendingMachineComponent machine, EntProtoId item)
+    {
+        return machine.FreeItems.Contains(item) ? null : GetPrice(item);
     }
 
     private void OnVendAttempt(Entity<PaidVendingMachineComponent> ent, ref VendingMachineVendAttemptEvent args)
     {
-        if (args.Cancelled || args.User is not { } user || GetPrice(args.Item) is not { } price)
+        if (args.Cancelled || args.User is not { } user || GetPrice(ent.Comp, args.Item) is not { } price)
             return;
 
         if (!TryPay(ent, user, args.Item, price))

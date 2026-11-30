@@ -55,7 +55,6 @@ public sealed class PaidVendingTest : GameTest
         {
             var paid = server.EntMan.System<PaidVendingSystem>();
             var pricing = server.EntMan.System<PricingSystem>();
-            var paidName = compFact.GetComponentName<PaidVendingMachineComponent>();
             var vendingName = compFact.GetComponentName<VendingMachineComponent>();
             var checkedItems = new HashSet<string>();
 
@@ -69,24 +68,27 @@ public sealed class PaidVendingTest : GameTest
                 foreach (var proto in protoMan.EnumeratePrototypes<EntityPrototype>())
                 {
                     if (proto.Abstract
-                        || !proto.Components.ContainsKey(paidName)
+                        || !proto.TryComp<PaidVendingMachineComponent>(out var paidMachine, compFact)
                         || !proto.TryGetComponent<VendingMachineComponent>(vendingName, out var vending)
                         || !protoMan.TryIndex(vending.PackPrototypeId, out var pack))
                         continue;
 
-                    // The prisoner vendor's emag stock is shared with the drink machines and may stay priced.
                     var items = pack.StartingInventory.Keys
                         .Concat(pack.ContrabandInventory?.Keys ?? Enumerable.Empty<EntProtoId>())
-                        .Concat(proto.ID == Sustenance ? Enumerable.Empty<EntProtoId>() : pack.EmaggedInventory?.Keys ?? Enumerable.Empty<EntProtoId>());
+                        .Concat(pack.EmaggedInventory?.Keys ?? Enumerable.Empty<EntProtoId>());
 
                     foreach (var item in items)
                     {
-                        var price = paid.GetPrice(item);
+                        var price = paid.GetPrice(paidMachine, item);
                         if (proto.ID == Sustenance)
                         {
                             Assert.That(price, Is.Null, $"{item} in {Sustenance} has a price, but prisoners can't pay.");
                             continue;
                         }
+
+                        // Priced elsewhere, but free in this machine on purpose.
+                        if (price == null && paid.GetPrice(item) != null)
+                            continue;
 
                         Assert.That(price, Is.Not.Null, $"{item} in paid machine {proto.ID} has no price in vending_prices.yml.");
                         if (price == null || !checkedItems.Add(item))
