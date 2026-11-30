@@ -24,6 +24,7 @@ public sealed partial class PaidVendingSystem : SharedPaidVendingSystem
     [Dependency] private PersonalBankSystem _bank = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private SharedVendingMachineSystem _vending = default!;
     [Dependency] private StationSystem _station = default!;
 
@@ -66,6 +67,7 @@ public sealed partial class PaidVendingSystem : SharedPaidVendingSystem
             $"{ToPrettyString(user):user} paid {price} spesos from account {account.Number} for {item} at {ToPrettyString(machine):machine}");
 
         _popup.PopupEntity(Loc.GetString("paid-vending-paid", ("price", price)), machine, user);
+        _ui.ServerSendUiMessage(machine.Owner, VendingMachineUiKey.Key, new PaidVendResultMessage(true), user);
         return true;
     }
 
@@ -73,5 +75,6 @@ public sealed partial class PaidVendingSystem : SharedPaidVendingSystem
     {
         _popup.PopupEntity(message, machine, user);
         _vending.Deny(machine, user);
+        _ui.ServerSendUiMessage(machine, VendingMachineUiKey.Key, new PaidVendResultMessage(false), user);
     }
 }

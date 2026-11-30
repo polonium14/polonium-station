@@ -1,4 +1,5 @@
 ﻿using Content.Client._Polonium.Economy;
+using Content.Shared._Polonium.Economy;
 using Content.Client._Polonium.VendingMachines.UI;
 using Content.Client.VendingMachines;
 using Content.Shared.Access.Components;
@@ -112,6 +113,14 @@ public sealed partial class VendingMachineKeypadBoundUserInterface(EntityUid own
 
         SendPredictedMessage(new VendingMachineEjectMessage(selectedItem.Type, selectedItem.ID));
         return VendingMachineKeypadFeedback.Success;
+    }
+
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
+    {
+        base.ReceiveMessage(message);
+
+        if (message is PaidVendResultMessage result)
+            _menu?.ShowPaymentResult(result.Paid);
     }
 
     protected override void Dispose(bool disposing)
