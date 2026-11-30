@@ -1,2 +1,2 @@
 ent-Atm = bankomat
-    .desc = Wypłaca gotówkę z osobistych kont bankowych i ją na nie wpłaca. Włóż kartę ID i podaj PIN. Kartę oddaje tylko po PIN-ie.
+    .desc = Wypłaca gotówkę z osobistych kont bankowych i ją na nie wpłaca. Włóż kartę ID i podaj PIN. Naraz korzysta z niego jedna osoba.

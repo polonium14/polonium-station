@@ -2,7 +2,7 @@
   parent: [ BaseMachinePowered, StructureHealthMachineMassive ]
   id: Atm
   name: ATM
-  description: Withdraws cash from personal bank accounts and pays it in. Insert an ID card and enter the PIN; the card comes back only with the PIN.
+  description: Withdraws cash from personal bank accounts and pays it in. Insert an ID card and enter the PIN; one person can use it at a time.
   components:
   - type: Sprite
     sprite: _Polonium/Structures/Machines/atm.rsi

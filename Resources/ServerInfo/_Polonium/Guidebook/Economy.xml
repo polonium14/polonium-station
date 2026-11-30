@@ -68,13 +68,15 @@ Gotówkę wypłacasz i wpłacasz tylko w bankomacie. Bankomat potrzebuje prądu.
   <GuideEntityEmbed Entity="Atm"/>
 </Box>
 
-Włóż do bankomatu kartę ID i podaj PIN. Bankomat zostaje odblokowany, dopóki karta jest w środku, i pokazuje saldo, mandaty i historię konta. Możesz wtedy:
+Z bankomatu korzysta naraz jedna osoba: dopóki ktoś ma otwarte jego okno, nikt inny go nie otworzy ani nie włoży karty. Włóż kartę ID i podaj PIN. Bankomat pokaże wtedy saldo i menu:
 
-- wypłacić gotówkę: wybierz gotową kwotę, całe saldo albo wpisz własną, a spesos wypadną z bankomatu,
-- zapłacić mandat,
-- wpłacić gotówkę: użyj spesos na bankomacie z kartą w środku. Wpłata nie wymaga PIN-u, a działa też na zamrożone konto.
+- „Wypłata gotówki”: wybierz gotową kwotę, całe saldo albo wpisz własną, a spesos wypadną z bankomatu,
+- „Mandaty”: zapłać niezapłacone mandaty,
+- „Historia konta”: zobacz ostatnie operacje.
 
-Z zamrożonego konta nie wypłacisz gotówki. Kartę z kontem bankomat odda dopiero po podaniu jej PIN-u, także po odblokowaniu, więc nikt nie zabierze zapomnianej karty. Jeśli jednak zostawisz kartę w odblokowanym bankomacie, ktoś może wypłacić twoje pieniądze. Po 3 błędnych PIN-ach karta zostaje w środku, dopóki konto się nie odblokuje.
+Gotówkę wpłacisz, gdy jesteś zalogowany: użyj spesos na bankomacie. Wpłata działa też na zamrożone konto, ale z zamrożonego konta nie wypłacisz gotówki.
+
+Karty nie wyjmiesz z bankomatu ręką. Przed podaniem PIN-u odda ci ją przycisk „Anuluj”, a po zalogowaniu „Zakończ transakcję”. Jeśli odejdziesz albo zamkniesz okno bez zakończenia transakcji, bankomat wysunie kartę na podłogę, gdzie każdy może ją podnieść. Po 3 błędnych PIN-ach z rzędu bankomat zatrzymuje kartę do końca blokady konta.
 
 Mocno uszkodzony bankomat psuje się i wyrzuca kartę. Działa znowu, gdy ktoś naprawi go spawarką.
 

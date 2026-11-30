@@ -231,7 +231,7 @@ public sealed partial class NanoBankUiFragment : BoxContainer
         _recipientName = state.RecipientName;
         UpdateTransfer();
 
-        UpdateHistory(state.History);
+        BankRows.FillHistory(HistoryContainer, state.History);
     }
 
     /// <summary>
@@ -270,92 +270,8 @@ public sealed partial class NanoBankUiFragment : BoxContainer
 
         foreach (var fine in state.Fines)
         {
-            var top = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 8 };
-            top.AddChild(new Label
-            {
-                Text = Loc.GetString("nanobank-amount", ("amount", fine.Amount)),
-                StyleClasses = { BlankietStyleClass.MoneyOut },
-                HorizontalExpand = true,
-                VerticalAlignment = VAlignment.Center,
-            });
-
-            var pay = new Button
-            {
-                Text = Loc.GetString("nanobank-fine-pay"),
-                StyleClasses = { BlankietStyleClass.ButtonBank },
-            };
-            var id = fine.Id;
-            pay.OnPressed += _ => OnPayFine?.Invoke(id);
-            top.AddChild(pay);
-
-            var details = new RichTextLabel { StyleClasses = { BlankietStyleClass.Muted } };
-            details.SetMessage(FormattedMessage.FromUnformatted(Loc.GetString("nanobank-fine-details",
-                    ("reason", fine.Reason),
-                    ("issuer", fine.IssuedBy))),
-                BlankietColors.TextMuted);
-
-            var column = new BoxContainer { Orientation = LayoutOrientation.Vertical, SeparationOverride = 2 };
-            column.AddChild(top);
-            column.AddChild(details);
-
-            var stub = new PanelContainer { StyleClasses = { BlankietStyleClass.Stub } };
-            stub.AddChild(column);
-            FinesContainer.AddChild(stub);
+            FinesContainer.AddChild(BankRows.CreateFineStub(fine, id => OnPayFine?.Invoke(id)));
         }
-    }
-
-    private void UpdateHistory(List<PersonalBankTransaction> history)
-    {
-        HistoryContainer.RemoveAllChildren();
-        if (history.Count == 0)
-        {
-            HistoryContainer.AddChild(new Label
-            {
-                Text = Loc.GetString("nanobank-history-empty"),
-                StyleClasses = { BlankietStyleClass.Muted },
-            });
-        }
-
-        foreach (var entry in history)
-        {
-            HistoryContainer.AddChild(CreateHistoryRow(entry));
-        }
-    }
-
-    /// <summary>
-    /// A history line: time, what happened and the amount, green when money came in and red when it went out.
-    /// </summary>
-    private static Control CreateHistoryRow(PersonalBankTransaction entry)
-    {
-        var row = new BoxContainer
-        {
-            Orientation = LayoutOrientation.Horizontal,
-            HorizontalExpand = true,
-            SeparationOverride = 8,
-        };
-
-        row.AddChild(new Label
-        {
-            Text = PersonalBankHistoryRow.FormatTime(entry.Time),
-            StyleClasses = { BlankietStyleClass.Muted },
-            VerticalAlignment = VAlignment.Top,
-        });
-
-        var description = new RichTextLabel { HorizontalExpand = true };
-        description.SetMessage(FormattedMessage.FromMarkupOrThrow(PersonalBankHistoryRow.Describe(entry)), BlankietColors.Text);
-        row.AddChild(description);
-
-        if (entry.Amount != 0)
-        {
-            row.AddChild(new Label
-            {
-                Text = Loc.GetString("nanobank-history-signed-amount", ("amount", entry.Amount), ("positive", entry.Amount > 0)),
-                StyleClasses = { entry.Amount > 0 ? BlankietStyleClass.MoneyIn : BlankietStyleClass.MoneyOut },
-                VerticalAlignment = VAlignment.Top,
-            });
-        }
-
-        return row;
     }
 
     private void UpdateShop(NanoBankUiState state)

@@ -17,7 +17,7 @@ public sealed partial class AtmBoundUserInterface(EntityUid owner, Enum uiKey) :
 
         _window = this.CreateWindow<AtmWindow>();
         _window.OnInsertCard += () => SendMessage(new ItemSlotButtonPressedEvent(AtmComponent.CardSlotId));
-        _window.OnEject += pin => SendMessage(new AtmEjectMessage(pin));
+        _window.OnEject += () => SendMessage(new AtmEjectMessage());
         _window.OnUnlock += pin => SendMessage(new AtmUnlockMessage(pin));
         _window.OnWithdraw += amount => SendMessage(new AtmWithdrawMessage(amount));
         _window.OnLink += (number, pin) => SendMessage(new AtmLinkMessage(number, pin));

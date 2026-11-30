@@ -1,17 +1,17 @@
 using Content.Client._Polonium.Stylesheets.Blankiet;
 using Robust.Client.UserInterface.Controls;
 
-namespace Content.Client._Polonium.CartridgeLoader.Cartridges;
+namespace Content.Client._Polonium.Economy.UI;
 
 /// <summary>
 /// The account balance on a card with a deep blue outline: the caption on the left, the amount in green
-/// on the right.
+/// on the right. Shown by NanoBank and the ATM.
 /// </summary>
-public sealed class NanoBankBalanceCard : PanelContainer
+public sealed class BankBalanceCard : PanelContainer
 {
     private readonly Label _amount;
 
-    public NanoBankBalanceCard()
+    public BankBalanceCard()
     {
         StyleClasses.Add(BlankietStyleClass.BankCard);
 

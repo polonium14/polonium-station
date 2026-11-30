@@ -16,9 +16,10 @@ namespace Content.Server._Polonium.Economy;
 
 /// <summary>
 /// The ATM: withdraws and deposits cash, links accounts to new cards and pays fines. The card in the slot picks
-/// the account; its PIN unlocks the ATM until the card comes out. A card that opens an account stays locked
-/// in the slot until someone enters its PIN again, so a forgotten card can't be stolen. All checks of the
-/// account itself happen in <see cref="PersonalBankSystem"/> and <see cref="FineSystem"/>.
+/// the account and its PIN opens a session for whoever has the window open. The card never comes out by hand:
+/// "Cancel" before the PIN and "End transaction" after it give it back into the hands, closing the window drops it,
+/// and after wrong PINs lock the account the ATM keeps it until the lock ends. All checks of the account itself
+/// happen in <see cref="PersonalBankSystem"/> and <see cref="FineSystem"/>.
 /// </summary>
 public sealed partial class AtmSystem : SharedAtmSystem
 {
@@ -26,6 +27,7 @@ public sealed partial class AtmSystem : SharedAtmSystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private PaydaySystem _payday = default!;
     [Dependency] private PersonalBankSystem _bank = default!;
     [Dependency] private PowerReceiverSystem _power = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -38,6 +40,7 @@ public sealed partial class AtmSystem : SharedAtmSystem
         base.Initialize();
 
         SubscribeLocalEvent<AtmComponent, BoundUIOpenedEvent>(OnUiOpened);
+        SubscribeLocalEvent<AtmComponent, BoundUIClosedEvent>(OnUiClosed);
         SubscribeLocalEvent<AtmComponent, EntInsertedIntoContainerMessage>(OnCardChanged);
         SubscribeLocalEvent<AtmComponent, EntRemovedFromContainerMessage>(OnCardChanged);
         SubscribeLocalEvent<AtmComponent, InteractUsingEvent>(OnInteractUsing);
@@ -58,8 +61,24 @@ public sealed partial class AtmSystem : SharedAtmSystem
     }
 
     /// <summary>
-    /// Whatever goes in or comes out of the slot, the ATM locks again. A card with an account gets stuck
-    /// in the slot until its PIN is entered.
+    /// Walking away ends the session and drops the card at the ATM, unless the ATM keeps it after wrong PINs.
+    /// </summary>
+    private void OnUiClosed(Entity<AtmComponent> ent, ref BoundUIClosedEvent args)
+    {
+        if (!args.UiKey.Equals(AtmUiKey.Key))
+            return;
+
+        ent.Comp.UnlockedCard = null;
+        if (ent.Comp.CardSlot.Item == null || IsRetained(ent))
+            return;
+
+        if (ReleaseCard(ent, null))
+            _popup.PopupEntity(Loc.GetString("atm-popup-card-dropped"), ent, args.Actor);
+    }
+
+    /// <summary>
+    /// Whatever goes in or comes out of the slot ends the session. A card in the slot is locked in,
+    /// so only the ATM gives it back.
     /// </summary>
     private void OnCardChanged<T>(Entity<AtmComponent> ent, ref T args) where T : ContainerModifiedMessage
     {
@@ -73,11 +92,40 @@ public sealed partial class AtmSystem : SharedAtmSystem
 
     private void UpdateCardLock(Entity<AtmComponent> ent)
     {
-        _itemSlots.SetLock(ent.Owner, ent.Comp.CardSlot, TryGetAccount(ent, out _, out _));
+        _itemSlots.SetLock(ent.Owner, ent.Comp.CardSlot, ent.Comp.CardSlot.Item != null);
     }
 
     /// <summary>
-    /// Cash used on the ATM goes into the account of the card in the slot. Paying in needs no PIN.
+    /// Gives the card back into <paramref name="user"/>'s hands, or drops it at the ATM without a user.
+    /// </summary>
+    /// <returns>Whether the card came out.</returns>
+    private bool ReleaseCard(Entity<AtmComponent> ent, EntityUid? user)
+    {
+        _itemSlots.SetLock(ent.Owner, ent.Comp.CardSlot, false);
+        var released = user != null
+            ? _itemSlots.TryEjectToHands(ent, ent.Comp.CardSlot, user)
+            : _itemSlots.TryEject(ent, ent.Comp.CardSlot, null, out _);
+
+        if (!released)
+            UpdateCardLock(ent);
+
+        return released;
+    }
+
+    /// <summary>
+    /// Whether the ATM keeps the card: wrong PINs locked its account before a session was opened.
+    /// </summary>
+    private bool IsRetained(Entity<AtmComponent> ent)
+    {
+        return ent.Comp.CardSlot.Item is { } card
+               && ent.Comp.UnlockedCard != card
+               && TryGetAccount(ent, out _, out var account)
+               && _bank.IsLocked(account);
+    }
+
+    /// <summary>
+    /// Cash used on the ATM goes into the account of the open session, only by the person using the ATM.
+    /// A frozen account still takes deposits.
     /// </summary>
     private void OnInteractUsing(Entity<AtmComponent> ent, ref InteractUsingEvent args)
     {
@@ -92,13 +140,14 @@ public sealed partial class AtmSystem : SharedAtmSystem
             return;
         }
 
-        if (!TryGetAccount(ent, out var station, out var account))
+        if (!_ui.IsUiOpen(ent.Owner, AtmUiKey.Key, args.User)
+            || TryGetUnlockedAccount(ent, out var station, out var account) != null)
         {
-            _popup.PopupEntity(Loc.GetString("atm-popup-no-account"), ent, args.User);
+            _popup.PopupEntity(Loc.GetString("atm-popup-login-first"), ent, args.User);
             return;
         }
 
-        var amount = _bank.TryDeposit(station.Value, account, args.Used, args.User);
+        var amount = _bank.TryDeposit(station!.Value, account!, args.Used, args.User);
         if (amount > 0)
             _audio.PlayPvs(ent.Comp.CashSound, ent);
 
@@ -190,26 +239,22 @@ public sealed partial class AtmSystem : SharedAtmSystem
     }
 
     /// <summary>
-    /// Gives the card back into the user's hands. A card without an account comes out freely.
+    /// Ends the session and gives the card back into the user's hands. It works without power too, so a card
+    /// never gets stuck, but not while the ATM keeps the card after wrong PINs.
     /// </summary>
     private void OnEject(Entity<AtmComponent> ent, ref AtmEjectMessage args)
     {
         if (ent.Comp.CardSlot.Item == null)
             return;
 
-        if (TryGetAccount(ent, out var station, out var account))
+        if (IsRetained(ent))
         {
-            var result = _bank.TryUsePin(station.Value, account, args.Pin ?? string.Empty, args.Actor);
-            if (result != PersonalBankResult.Success)
-            {
-                UpdateUi(ent, PersonalBankSystem.GetErrorLocId(result));
-                return;
-            }
+            UpdateUi(ent, "atm-error-retained");
+            return;
         }
 
-        _itemSlots.SetLock(ent.Owner, ent.Comp.CardSlot, false);
-        if (!_itemSlots.TryEjectToHands(ent, ent.Comp.CardSlot, args.Actor))
-            UpdateCardLock(ent);
+        ent.Comp.UnlockedCard = null;
+        ReleaseCard(ent, args.Actor);
     }
 
     /// <summary>
@@ -342,10 +387,12 @@ public sealed partial class AtmSystem : SharedAtmSystem
             WithdrawPresets = ent.Comp.WithdrawPresets,
         };
 
-        if (status != AtmStatus.NoCard && TryGetAccount(ent, out _, out var account))
+        if (status != AtmStatus.NoCard && TryGetAccount(ent, out var station, out var account))
         {
             state.AccountNumber = account.Number;
             state.OwnerName = account.OwnerName;
+            state.LockedUntil = _bank.IsLocked(account) ? _payday.ToRoundTime(account.LockedUntil) : null;
+            state.PinAttemptsLeft = station.Value.Comp.MaxPinAttempts - account.FailedPinAttempts;
 
             // Without the PIN the ATM tells nothing about the money.
             if (status == AtmStatus.Unlocked)

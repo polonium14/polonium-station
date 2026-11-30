@@ -1,5 +1,6 @@
 <cartridges:NanoBankUiFragment xmlns:cartridges="clr-namespace:Content.Client._Polonium.CartridgeLoader.Cartridges"
                                xmlns:controls="clr-namespace:Content.Client._Polonium.UserInterface.Controls"
+                               xmlns:economy="clr-namespace:Content.Client._Polonium.Economy.UI"
                                xmlns="https://spacestation14.io" Margin="1 0 2 0">
     <!-- The Blankiet desk with deep blue bank accents. -->
     <PanelContainer StyleClasses="BlankietDesk" HorizontalExpand="True" VerticalExpand="True">
@@ -28,7 +29,7 @@
                 <Label Name="LoginAttemptsLabel" StyleClasses="BlankietMuted" HorizontalAlignment="Center"/>
                 <Label Name="LoginLockedLabel" StyleClasses="BlankietNegative" HorizontalAlignment="Center"/>
                 <Label Name="LoginFrozenLabel" Text="{Loc 'nanobank-login-frozen'}" StyleClasses="BlankietNegative" HorizontalAlignment="Center"/>
-                <cartridges:NanoBankBalanceCard Name="LoginBalance" Margin="0 8 0 0"/>
+                <economy:BankBalanceCard Name="LoginBalance" Margin="0 8 0 0"/>
             </BoxContainer>
 
             <!-- After the PIN: the account and the shop. -->
@@ -44,7 +45,7 @@
 
                 <ScrollContainer Name="AccountScroll" HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
                     <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6" Margin="0 0 4 0">
-                        <cartridges:NanoBankBalanceCard Name="AccountBalance"/>
+                        <economy:BankBalanceCard Name="AccountBalance"/>
                         <RichTextLabel Name="SalaryLabel" StyleClasses="BlankietMuted"/>
                         <RichTextLabel Name="AdvanceLabel" StyleClasses="BlankietMuted"/>
                         <Label Name="LockedLabel" StyleClasses="BlankietNegative"/>

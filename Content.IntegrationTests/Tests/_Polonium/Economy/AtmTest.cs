@@ -12,6 +12,7 @@ using Content.Shared.Mind;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Repairable;
 using Content.Shared.Roles;
+using Content.Shared.UserInterface;
 using NUnit.Framework;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -30,12 +31,14 @@ public sealed class AtmTest : GameTest
     private static readonly ProtoId<JobPrototype> Engineer = "StationEngineer";
 
     /// <summary>
-    /// The ATM takes only ID cards; the PIN unlocks it until the card comes out, and the card comes out only
-    /// with the PIN. Cash drops on the ATM and goes back in, fines get paid, a frozen account withdraws nothing,
-    /// a fresh card takes over the account, and a broken ATM throws the card out and refuses cards until repaired.
+    /// The ATM takes only ID cards and serves one person at a time. The PIN opens a session; the card never comes
+    /// out by hand, only with "Cancel" or "End transaction", or onto the floor when the window closes. Cash drops
+    /// on the ATM and goes back in during the session, fines get paid, a frozen account withdraws nothing, wrong
+    /// PINs make the ATM keep the card, a fresh card takes over the account, and a broken ATM throws the card out
+    /// and refuses cards until repaired.
     /// </summary>
     [Test]
-    public async Task WithdrawDepositLinkAndBreak()
+    public async Task SessionCardAndCash()
     {
         var server = Pair.Server;
         var entMan = server.EntMan;
@@ -45,9 +48,11 @@ public sealed class AtmTest : GameTest
         var fines = entMan.System<FineSystem>();
         var slots = entMan.System<ItemSlotsSystem>();
         var hands = entMan.System<SharedHandsSystem>();
+        var ui = entMan.System<SharedUserInterfaceSystem>();
 
         EntityUid atm = default;
         EntityUid user = default;
+        EntityUid other = default;
         EntityUid card = default;
         PersonalBankAccount account = default!;
 
@@ -58,6 +63,7 @@ public sealed class AtmTest : GameTest
             var personalBank = entMan.AddComponent<PersonalBankComponent>(station);
 
             user = entMan.Spawn(Mob, new MapCoordinates(Vector2.Zero, map.MapId));
+            other = entMan.Spawn(Mob, new MapCoordinates(Vector2.Zero, map.MapId));
             card = entMan.Spawn(PassengerCard, MapCoordinates.Nullspace);
             var mind = entMan.System<SharedMindSystem>().CreateMind(null, "Jan Kowalski");
             account = bank.OpenAccount((station, personalBank), "Jan Kowalski", Engineer, card, mind, null);
@@ -86,13 +92,26 @@ public sealed class AtmTest : GameTest
                 var pda = entMan.Spawn(Pda, new MapCoordinates(Vector2.Zero, map.MapId));
                 Assert.That(slots.TryInsert(atm, AtmComponent.CardSlotId, pda, null), Is.False, "The ATM takes ID cards, not PDAs.");
 
-                Assert.That(slots.TryInsert(atm, AtmComponent.CardSlotId, card, null));
+                ui.OpenUi(atm, AtmUiKey.Key, user);
+                Assert.That(ui.IsUiOpen(atm, AtmUiKey.Key, user));
+                var attempt = new ActivatableUIOpenAttemptEvent(other, true);
+                entMan.EventBus.RaiseLocalEvent(atm, attempt);
+                Assert.That(attempt.Cancelled, "Only one person uses the ATM at a time.");
+                Assert.That(slots.TryInsert(atm, AtmComponent.CardSlotId, card, other), Is.False,
+                    "Nobody else puts a card in while the ATM is in use.");
+
+                Assert.That(slots.TryInsert(atm, AtmComponent.CardSlotId, card, user));
+                Assert.That(slots.TryEject(atm, AtmComponent.CardSlotId, null, out _), Is.False, "The card can't be pulled out by hand.");
                 Send(new AtmWithdrawMessage(50));
                 Assert.That(account.Balance, Is.EqualTo(start), "Nothing comes out before the PIN.");
 
+                Send(new AtmEjectMessage());
+                Assert.That(hands.EnumerateHeld(user), Does.Contain(card), "Cancel before the PIN gives the card back.");
+                Assert.That(slots.TryInsert(atm, AtmComponent.CardSlotId, card, user));
+
                 Send(new AtmUnlockMessage(wrongPin));
                 Send(new AtmWithdrawMessage(50));
-                Assert.That(account.Balance, Is.EqualTo(start), "A wrong PIN unlocks nothing.");
+                Assert.That(account.Balance, Is.EqualTo(start), "A wrong PIN opens nothing.");
 
                 Send(new AtmUnlockMessage(account.Pin));
                 Send(new AtmWithdrawMessage(50));
@@ -106,14 +125,18 @@ public sealed class AtmTest : GameTest
                 Assert.That(entMan.GetComponent<TransformComponent>(cash).Coordinates,
                     Is.EqualTo(entMan.GetComponent<TransformComponent>(atm).Coordinates), "The cash lies on the ATM.");
 
-                var deposit = new InteractUsingEvent(user, cash, atm, entMan.GetComponent<TransformComponent>(atm).Coordinates);
+                var deposit = new InteractUsingEvent(other, cash, atm, entMan.GetComponent<TransformComponent>(atm).Coordinates);
+                entMan.EventBus.RaiseLocalEvent(atm, deposit);
+                Assert.That(account.Balance, Is.EqualTo(start - 50), "Only the person using the ATM pays in.");
+
+                deposit = new InteractUsingEvent(user, cash, atm, entMan.GetComponent<TransformComponent>(atm).Coordinates);
                 entMan.EventBus.RaiseLocalEvent(atm, deposit);
                 Assert.That(deposit.Handled);
                 Assert.That(account.Balance, Is.EqualTo(start), "Cash used on the ATM goes back into the account.");
 
                 Assert.That(fines.TryIssue(entMan.Spawn(PassengerCard, MapCoordinates.Nullspace), account.Number, 30, "test", user, out _), Is.Null);
                 Send(new AtmPayFineMessage(fines.GetFines(null, account.Number).Single().Id));
-                Assert.That(account.Balance, Is.EqualTo(start - 30), "The open ATM pays a fine without asking for the PIN again.");
+                Assert.That(account.Balance, Is.EqualTo(start - 30), "The session pays a fine without asking for the PIN again.");
                 Assert.That(fines.GetFines(null, account.Number), Is.Empty);
 
                 account.Frozen = true;
@@ -121,20 +144,39 @@ public sealed class AtmTest : GameTest
                 Assert.That(account.Balance, Is.EqualTo(start - 30), "A frozen account withdraws nothing.");
                 account.Frozen = false;
 
-                Assert.That(slots.TryEject(atm, AtmComponent.CardSlotId, null, out _), Is.False, "A card with an account is locked in.");
-                Send(new AtmEjectMessage(wrongPin));
-                Assert.That(comp.CardSlot.Item, Is.EqualTo(card), "A wrong PIN keeps the card in, even while unlocked.");
-                Send(new AtmEjectMessage(account.Pin));
+                Send(new AtmEjectMessage());
                 Assert.That(comp.CardSlot.Item, Is.Null);
-                Assert.That(hands.EnumerateHeld(user), Does.Contain(card), "The card comes back into the hand.");
+                Assert.That(hands.EnumerateHeld(user), Does.Contain(card), "End transaction gives the card back into the hand.");
 
-                Assert.That(slots.TryInsert(atm, AtmComponent.CardSlotId, card, null));
+                Assert.That(slots.TryInsert(atm, AtmComponent.CardSlotId, card, user));
                 Send(new AtmWithdrawMessage(10));
-                Assert.That(account.Balance, Is.EqualTo(start - 30), "Taking the card out locks the ATM again.");
-                Send(new AtmEjectMessage(account.Pin));
+                Assert.That(account.Balance, Is.EqualTo(start - 30), "Putting the card back in starts a new session.");
+
+                Send(new AtmUnlockMessage(account.Pin));
+                ui.CloseUi(atm, AtmUiKey.Key, user);
+                Assert.That(comp.CardSlot.Item, Is.Null, "Walking away drops the card.");
+                Assert.That(hands.EnumerateHeld(user), Does.Not.Contain(card));
+                Assert.That(comp.UnlockedCard, Is.Null, "Walking away ends the session.");
+
+                ui.OpenUi(atm, AtmUiKey.Key, user);
+                Assert.That(slots.TryInsert(atm, AtmComponent.CardSlotId, card, user));
+                for (var i = 0; i < 3; i++)
+                {
+                    Send(new AtmUnlockMessage(wrongPin));
+                }
+
+                Assert.That(bank.IsLocked(account));
+                Send(new AtmEjectMessage());
+                ui.CloseUi(atm, AtmUiKey.Key, user);
+                Assert.That(comp.CardSlot.Item, Is.EqualTo(card), "The ATM keeps the card while wrong PINs lock the account.");
+
+                bank.Unlock(account);
+                ui.OpenUi(atm, AtmUiKey.Key, user);
+                Send(new AtmEjectMessage());
+                Assert.That(comp.CardSlot.Item, Is.Null, "After the lock the card comes back.");
 
                 var newCard = entMan.Spawn(PassengerCard, MapCoordinates.Nullspace);
-                Assert.That(slots.TryInsert(atm, AtmComponent.CardSlotId, newCard, null));
+                Assert.That(slots.TryInsert(atm, AtmComponent.CardSlotId, newCard, user));
                 Send(new AtmLinkMessage(account.Number, wrongPin));
                 Assert.That(bank.TryGetCardAccount(newCard, out _, out _), Is.False, "Linking needs the PIN.");
 
@@ -142,9 +184,8 @@ public sealed class AtmTest : GameTest
                 Assert.That(bank.TryGetCardAccount(newCard, out _, out var linked) && linked == account,
                     "The new card now opens the account.");
                 Assert.That(bank.TryGetCardAccount(card, out _, out _), Is.False, "The old card stops working.");
-                Assert.That(slots.TryEject(atm, AtmComponent.CardSlotId, null, out _), Is.False, "The linked card is locked in.");
                 Send(new AtmWithdrawMessage(10));
-                Assert.That(account.Balance, Is.EqualTo(start - 40), "Linking with the PIN also unlocks the ATM.");
+                Assert.That(account.Balance, Is.EqualTo(start - 40), "Linking with the PIN also opens the session.");
 
                 entMan.System<SharedDestructibleSystem>().BreakEntity(atm);
                 Assert.That(comp.Broken);

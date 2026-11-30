@@ -7,7 +7,7 @@ using Robust.Shared.Utility;
 namespace Content.Client._Polonium.Economy.UI;
 
 /// <summary>
-/// One line of a personal account's history, the same at the ATM and on the accounting console. NanoBank draws its own.
+/// One line of a personal account's history on the accounting console. NanoBank and the ATM use <see cref="BankRows"/>.
 /// </summary>
 public static class PersonalBankHistoryRow
 {

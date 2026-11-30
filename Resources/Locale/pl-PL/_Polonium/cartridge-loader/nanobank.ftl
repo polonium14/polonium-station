@@ -32,8 +32,6 @@ nanobank-salary-not-started = Pensja: { $salary } spesos, wypłaty ruszą z pocz
 nanobank-frozen = Kierownik Personelu zamroził to konto: nie płaci i nie dostaje pensji.
 nanobank-advance-owed = Zaliczka do spłaty z najbliższych wypłat: {$amount} spesos
 nanobank-fines-header = Mandaty do zapłaty
-nanobank-fine = [color=yellow]{$amount} spesos[/color]: {$reason} ({$issuer})
-nanobank-fine-pay-button = Zapłać {$amount}
 nanobank-recipient = Odbiorca: { $name }
 nanobank-recipient-not-found = Nie ma konta o tym numerze.
 

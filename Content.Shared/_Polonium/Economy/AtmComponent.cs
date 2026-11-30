@@ -6,8 +6,10 @@ using Robust.Shared.Serialization;
 namespace Content.Shared._Polonium.Economy;
 
 /// <summary>
-/// An ATM, the only place where cash leaves or enters personal accounts. The ID card in its slot picks
-/// the account; one correct PIN unlocks it until the card comes out, and only the PIN gets the card back.
+/// An ATM, the only place where cash leaves or enters personal accounts. One person at a time uses it: whoever
+/// has its window open. The ID card in its slot picks the account and the PIN opens a session. The card can't be
+/// pulled out by hand; the ATM gives it back when asked, drops it when its user walks away, and keeps it while
+/// wrong PINs lock the account.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState, Access(typeof(SharedAtmSystem))]
 public sealed partial class AtmComponent : Component
@@ -15,7 +17,7 @@ public sealed partial class AtmComponent : Component
     public const string CardSlotId = "Atm-card";
 
     /// <summary>
-    /// Slot for the ID card whose account the ATM serves. It stays locked while the card opens an account.
+    /// Slot for the ID card whose account the ATM serves. It stays locked while a card is inside.
     /// </summary>
     [DataField]
     public ItemSlot CardSlot = new();
@@ -45,7 +47,8 @@ public sealed partial class AtmComponent : Component
     public bool Broken;
 
     /// <summary>
-    /// The card that was unlocked with its PIN. Only the server sets it, and taking the card out clears it.
+    /// The card whose PIN was entered in this session. Only the server sets it; the card coming out or the window
+    /// closing ends the session.
     /// </summary>
     [ViewVariables]
     public EntityUid? UnlockedCard;

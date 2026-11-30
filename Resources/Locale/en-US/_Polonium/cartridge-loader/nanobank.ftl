@@ -32,8 +32,6 @@ nanobank-salary-not-started = Salary: { $salary } spesos, paydays start with the
 nanobank-frozen = The Head of Personnel froze this account: it can't pay and gets no salary.
 nanobank-advance-owed = Advance to pay back from the next paydays: {$amount} spesos
 nanobank-fines-header = Fines to pay
-nanobank-fine = [color=yellow]{$amount} spesos[/color]: {$reason} ({$issuer})
-nanobank-fine-pay-button = Pay {$amount}
 nanobank-recipient = Recipient: { $name }
 nanobank-recipient-not-found = No account with this number.
 
