@@ -33,6 +33,12 @@ public sealed partial class AtmComponent : Component
     public SoundSpecifier CashSound = new SoundPathSpecifier("/Audio/Effects/Cargo/ping.ogg");
 
     /// <summary>
+    /// How long the cash printing animation runs after a withdrawal.
+    /// </summary>
+    [DataField]
+    public TimeSpan PrintDuration = TimeSpan.FromSeconds(1);
+
+    /// <summary>
     /// Heavy damage broke the ATM; it refuses everything until repaired.
     /// </summary>
     [DataField, AutoNetworkedField]
@@ -49,11 +55,16 @@ public sealed partial class AtmComponent : Component
 public enum AtmVisuals : byte
 {
     Broken,
+
+    /// <summary>
+    /// Cash is coming out right now.
+    /// </summary>
+    Printing,
 }
 
 [Serializable, NetSerializable]
 public enum AtmVisualLayers : byte
 {
     Screen,
-    Broken,
+    Printing,
 }

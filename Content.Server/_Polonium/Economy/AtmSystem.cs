@@ -9,6 +9,7 @@ using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Repairable;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Timing;
 using Robust.Shared.Containers;
 
 namespace Content.Server._Polonium.Economy;
@@ -22,7 +23,9 @@ namespace Content.Server._Polonium.Economy;
 public sealed partial class AtmSystem : SharedAtmSystem
 {
     [Dependency] private FineSystem _fines = default!;
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private PersonalBankSystem _bank = default!;
     [Dependency] private PowerReceiverSystem _power = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -148,6 +151,7 @@ public sealed partial class AtmSystem : SharedAtmSystem
             if (result == PersonalBankResult.Success)
             {
                 _audio.PlayPvs(ent.Comp.CashSound, ent);
+                StartPrinting(ent);
                 _popup.PopupEntity(Loc.GetString("atm-popup-withdrawn", ("amount", args.Amount)), ent, args.Actor);
             }
             else
@@ -206,6 +210,34 @@ public sealed partial class AtmSystem : SharedAtmSystem
         _itemSlots.SetLock(ent.Owner, ent.Comp.CardSlot, false);
         if (!_itemSlots.TryEjectToHands(ent, ent.Comp.CardSlot, args.Actor))
             UpdateCardLock(ent);
+    }
+
+    /// <summary>
+    /// Runs the printing animation for a while; a second withdrawal restarts its timer.
+    /// </summary>
+    private void StartPrinting(Entity<AtmComponent> ent)
+    {
+        EnsureComp<AtmPrintingComponent>(ent).End = _timing.CurTime + ent.Comp.PrintDuration;
+        _appearance.SetData(ent, AtmVisuals.Printing, true);
+    }
+
+    /// <summary>
+    /// Stops the printing animations that are over. Only ATMs printing right now have the component.
+    /// </summary>
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var curTime = _timing.CurTime;
+        var query = EntityQueryEnumerator<AtmPrintingComponent>();
+        while (query.MoveNext(out var uid, out var printing))
+        {
+            if (curTime < printing.End)
+                continue;
+
+            _appearance.SetData(uid, AtmVisuals.Printing, false);
+            RemCompDeferred<AtmPrintingComponent>(uid);
+        }
     }
 
     private void OnPayFine(Entity<AtmComponent> ent, ref AtmPayFineMessage args)

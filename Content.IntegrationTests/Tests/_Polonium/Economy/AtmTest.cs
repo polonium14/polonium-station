@@ -98,6 +98,7 @@ public sealed class AtmTest : GameTest
                 Send(new AtmWithdrawMessage(50));
                 Assert.That(account.Balance, Is.EqualTo(start - 50));
                 Assert.That(account.History.Last().Kind, Is.EqualTo(PersonalBankTransactionKind.CashWithdrawal));
+                Assert.That(entMan.HasComponent<AtmPrintingComponent>(atm), "A withdrawal starts the printing animation.");
                 Assert.That(hands.EnumerateHeld(user).Any(e => entMan.HasComponent<CashComponent>(e)), Is.False,
                     "The cash comes out of the ATM, not into the hand.");
 

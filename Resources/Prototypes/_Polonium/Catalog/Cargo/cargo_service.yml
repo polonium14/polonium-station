@@ -21,8 +21,8 @@
 - type: cargoProduct
   id: ServicePaymentTerminal
   icon:
-    sprite: Objects/Devices/signaller.rsi
-    state: advanced
+    sprite: _Polonium/Objects/Devices/payment_terminal.rsi
+    state: icon
   product: CratePaymentTerminal
   cost: 500
   category: cargoproduct-category-name-service
@@ -31,8 +31,8 @@
 - type: cargoProduct
   id: ServiceAtm
   icon:
-    sprite: Structures/Machines/VendingMachines/cart.rsi
-    state: normal-unshaded
+    sprite: _Polonium/Structures/Machines/atm.rsi
+    state: icon
   product: CrateAtm
   cost: 1000
   category: cargoproduct-category-name-service

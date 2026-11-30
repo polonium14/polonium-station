@@ -5,17 +5,16 @@
   description: Withdraws cash from personal bank accounts and pays it in. Insert an ID card and enter the PIN; the card comes back only with the PIN.
   components:
   - type: Sprite
-    # TODO: our own sprite; the cartridge vendor stands in for now.
-    sprite: Structures/Machines/VendingMachines/cart.rsi
+    sprite: _Polonium/Structures/Machines/atm.rsi
     snapCardinals: true
     layers:
-    - state: "off"
-    - state: normal-unshaded
+    - state: icon
+    - state: unshaded
       shader: unshaded
       map: ["enum.AtmVisualLayers.Screen"]
-    - state: broken
+    - state: printing
       visible: false
-      map: ["enum.AtmVisualLayers.Broken"]
+      map: ["enum.AtmVisualLayers.Printing"]
   - type: Appearance
   - type: Damageable
     damageModifierSet: PlasteelMod
