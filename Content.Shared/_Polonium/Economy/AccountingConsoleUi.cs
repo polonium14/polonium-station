@@ -24,6 +24,12 @@ public sealed class AccountingConsoleAccount
     /// </summary>
     public int Salary;
 
+    /// <summary>
+    /// Salary before the account's multiplier and before rounding. Times a multiplier, rounded, it is the salary
+    /// the account would get with it.
+    /// </summary>
+    public float BaseSalary;
+
     public float Multiplier = 1f;
     public bool Frozen;
     public int AdvanceOwed;
@@ -51,6 +57,16 @@ public sealed class AccountingConsoleUiState(bool authorized, string? cardName) 
     /// Name of the ID card in the slot, or null if the slot is empty.
     /// </summary>
     public readonly string? CardName = cardName;
+
+    /// <summary>
+    /// The ID card in the slot, shown as an icon.
+    /// </summary>
+    public NetEntity? Card;
+
+    /// <summary>
+    /// Job title on the ID card in the slot.
+    /// </summary>
+    public string CardJob = string.Empty;
 
     /// <summary>
     /// Why the last action failed, or null if it succeeded.

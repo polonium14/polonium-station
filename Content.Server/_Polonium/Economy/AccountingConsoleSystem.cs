@@ -166,6 +166,8 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
         var authorized = card != null && _accessReader.IsAllowed(card.Value, ent);
         var state = new AccountingConsoleUiState(authorized, card == null ? null : GetCardName(card.Value))
         {
+            Card = GetNetEntity(card),
+            CardJob = card != null && _idCard.TryGetIdCard(card.Value, out var id) ? id.Comp.LocalizedJobTitle ?? string.Empty : string.Empty,
             Error = error,
             MinMultiplier = ent.Comp.MinMultiplier,
             MaxMultiplier = ent.Comp.MaxMultiplier,
@@ -208,6 +210,7 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
             Job = job,
             Balance = account.Balance,
             Salary = salary.Amount,
+            BaseSalary = _bank.GetUnroundedBaseSalary(account),
             Multiplier = account.SalaryMultiplier,
             Frozen = account.Frozen,
             AdvanceOwed = account.AdvanceOwed,

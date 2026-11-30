@@ -55,26 +55,32 @@ economy-round-end-unknown-job = nieznana praca
 accounting-console-window-title = Konsola księgowa
 accounting-console-id-slot = karta ID
 accounting-console-insert-card = Włóż kartę ID
-accounting-console-hint-no-card = Włóż kartę ID z dostępem.
-accounting-console-hint-no-access = Ta karta ID nie ma dostępu do konsoli księgowej.
-accounting-console-hint-authorized = Wybierz konto z listy.
+accounting-console-welcome-title = Konta załogi
+accounting-console-welcome-hint = Włóż kartę ID z dostępem Kierownika Personelu.
+accounting-console-no-access = Brak dostępu
+accounting-console-access-granted = Dostęp przyznany
+accounting-console-eject-button = Wyjmij kartę
+accounting-console-card = {$name} · {$job}
+accounting-console-account-sub = {$job} · konto {$number}
+accounting-console-frozen-tag = ZAMROŻONE
+accounting-console-amount = {$amount} spesos
+accounting-console-tile-balance = Saldo
+accounting-console-tile-salary = Pensja
+accounting-console-tile-advance = Zaliczka do spłaty
+accounting-console-tile-status = Status
+accounting-console-salary-value = {$amount} spesos ({$percent}%)
+accounting-console-status-active = Aktywne
+accounting-console-status-frozen = Zamrożone
+accounting-console-section-salary = Pensja
+accounting-console-section-advance = Zaliczka
+accounting-console-section-freeze = Zamrożenie
+accounting-console-salary-preview = = {$amount} spesos na wypłatę
+accounting-console-salary-apply = Zatwierdź
+accounting-console-freeze-confirm = Na pewno? Zamroź
+accounting-console-freeze-hint = Zamrożone konto nie płaci i nie dostaje pensji.
 accounting-console-search-placeholder = Imię albo numer konta
 accounting-console-no-selection = Nie wybrano konta.
-accounting-console-account-row = {$name}: {$balance}
-accounting-console-account-row-frozen = {$name}: {$balance} (zamrożone)
-accounting-console-account-tooltip = {$name}, {$job}, konto {$number}
-accounting-console-details = [bold]{$name}[/bold], konto {$number}
-    {$job}
-    Saldo: [color=yellow]{$balance} spesos[/color]
-    Pensja: {$salary} spesos na wypłatę ({$percent}%)
-    Zaliczka do spłaty: {$advance} spesos
-    { $frozen ->
-        [true] [color=red]Konto zamrożone[/color]
-        *[false] Konto aktywne
-    }
-accounting-console-multiplier-label = Pensja:
 accounting-console-multiplier = {$percent}%
-accounting-console-set-multiplier-button = Ustaw pensję
 accounting-console-advance-placeholder = Kwota zaliczki
 accounting-console-advance-button = Wypłać zaliczkę
 accounting-console-freeze-button = Zamroź konto

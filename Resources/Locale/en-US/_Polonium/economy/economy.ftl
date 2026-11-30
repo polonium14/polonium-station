@@ -55,26 +55,32 @@ economy-round-end-unknown-job = unknown job
 accounting-console-window-title = Accounting console
 accounting-console-id-slot = ID card
 accounting-console-insert-card = Insert ID card
-accounting-console-hint-no-card = Insert an ID card with access.
-accounting-console-hint-no-access = This ID card has no access to the accounting console.
-accounting-console-hint-authorized = Choose an account on the list.
+accounting-console-welcome-title = Crew accounts
+accounting-console-welcome-hint = Insert an ID card with Head of Personnel access.
+accounting-console-no-access = No access
+accounting-console-access-granted = Access granted
+accounting-console-eject-button = Take out card
+accounting-console-card = {$name} · {$job}
+accounting-console-account-sub = {$job} · account {$number}
+accounting-console-frozen-tag = FROZEN
+accounting-console-amount = {$amount} spesos
+accounting-console-tile-balance = Balance
+accounting-console-tile-salary = Salary
+accounting-console-tile-advance = Advance owed
+accounting-console-tile-status = Status
+accounting-console-salary-value = {$amount} spesos ({$percent}%)
+accounting-console-status-active = Active
+accounting-console-status-frozen = Frozen
+accounting-console-section-salary = Salary
+accounting-console-section-advance = Advance
+accounting-console-section-freeze = Freezing
+accounting-console-salary-preview = = {$amount} spesos per payday
+accounting-console-salary-apply = Confirm
+accounting-console-freeze-confirm = Sure? Freeze
+accounting-console-freeze-hint = A frozen account can't pay and gets no salary.
 accounting-console-search-placeholder = Name or account number
 accounting-console-no-selection = No account chosen.
-accounting-console-account-row = {$name}: {$balance}
-accounting-console-account-row-frozen = {$name}: {$balance} (frozen)
-accounting-console-account-tooltip = {$name}, {$job}, account {$number}
-accounting-console-details = [bold]{$name}[/bold], account {$number}
-    {$job}
-    Balance: [color=yellow]{$balance} spesos[/color]
-    Salary: {$salary} spesos per payday ({$percent}%)
-    Advance to pay back: {$advance} spesos
-    { $frozen ->
-        [true] [color=red]Account frozen[/color]
-        *[false] Account active
-    }
-accounting-console-multiplier-label = Salary:
 accounting-console-multiplier = {$percent}%
-accounting-console-set-multiplier-button = Set salary
 accounting-console-advance-placeholder = Advance amount
 accounting-console-advance-button = Pay advance
 accounting-console-freeze-button = Freeze account

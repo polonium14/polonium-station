@@ -277,7 +277,19 @@ public sealed partial class PersonalBankSystem : EntitySystem
         if (GetJob(account) is not { } job || !_salaries.TryGetValue(job, out var salary))
             return (0, null);
 
-        return ((int) Math.Round(salary.Amount * _salaryMultiplier * accountMultiplier), salary.Account);
+        return ((int) Math.Round(GetUnroundedBaseSalary(account) * accountMultiplier), salary.Account);
+    }
+
+    /// <summary>
+    /// Salary of the owner's job before the account's own multiplier and before rounding. Multiplied by an
+    /// account multiplier and rounded, it gives the salary paid, so the accounting console can preview a raise.
+    /// </summary>
+    public float GetUnroundedBaseSalary(PersonalBankAccount account)
+    {
+        if (GetJob(account) is not { } job || !_salaries.TryGetValue(job, out var salary))
+            return 0;
+
+        return salary.Amount * _salaryMultiplier;
     }
 
     /// <summary>

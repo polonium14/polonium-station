@@ -37,8 +37,8 @@ Kierownik Personelu ma w szafce płytkę konsoli księgowej i buduje ją sam. Za
 
 Konsola pokazuje wszystkie konta stacji z saldem i historią. Na wybranym koncie możesz:
 
-- zmienić pensję od 50% do 150% w krokach co 10%,
-- zamrozić konto: nie płaci wtedy niczym i nie dostaje pensji, ale przelewy na nie dochodzą,
+- zmienić pensję od 50% do 150% w krokach co 10%: przyciskami − i + wybierz procent, sprawdź, ile wyniesie pensja, i zatwierdź,
+- zamrozić konto: nie płaci wtedy niczym i nie dostaje pensji, ale przelewy na nie dochodzą. Przycisk trzeba kliknąć dwa razy, żeby nikt nie zamroził konta przez pomyłkę,
 - wypłacić zaliczkę, najwyżej jedną pensję: płaci ją dział, a odbiera z najbliższych wypłat.
 
 Podwyżkę płaci dział z własnego budżetu, bo dotacja Centralnego Dowództwa pokrywa tylko zwykłe pensje. Nie zmienisz konta własnej karty ID, więc Kierownikowi Personelu pensję zmienia Kapitan, a Kapitanowi Kierownik Personelu. Pensji opłacanych przez Centralne Dowództwo nie da się zmienić ani dostać na nie zaliczki. Każda zmiana zostaje w historii konta z nazwiskiem osoby, która jej dokonała.
