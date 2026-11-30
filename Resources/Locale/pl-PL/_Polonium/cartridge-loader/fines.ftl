@@ -2,17 +2,29 @@ fines-program-name = Mandaty
 
 fines-no-access = Włóż do PDA kartę ID z dostępem.
 fines-issue-header = Nowy mandat
-fines-account-number-placeholder = Numer konta
+fines-account-number-label = Numer konta
 fines-lookup-button = Sprawdź
 fines-recipient = Ukarany: {$name}, najwyżej {$max} spesos
 fines-recipient-not-found = Nie ma konta o tym numerze.
-fines-amount-placeholder = Kwota
-fines-reason-placeholder = Powód
+fines-amount-label = Kwota
+fines-reason-label = Powód
 fines-issue-button = Wystaw mandat
 fines-unpaid-header = Niezapłacone mandaty
 fines-none = Brak niezapłaconych mandatów.
-fines-entry = {$time} [bold]{$name}[/bold] ({$number}): [color=yellow]{$amount} spesos[/color], {$reason}. Wystawił: {$issuer}
+fines-entry-details = {$reason} · {$document} · {$time} · wystawił: {$issuer}
+fines-unpaid-total = razem {$total} spesos
 fines-cancel-button = Anuluj
+fines-paper-brand = Nanotrasen
+fines-paper-title = Wezwanie do zapłaty grzywny
+fines-paper-fined = Ukarany
+fines-paper-fined-value = {$name} · {$number}
+fines-paper-reason = Powód
+fines-paper-issuer = Wystawił
+fines-paper-due = Do zapłaty
+fines-paper-stamp = WYSTAWIONO
+fines-amount = {$amount} spesos
+fines-document-number = PS-{$id}
+
 fines-popup-issued = Wystawiono mandat na {$amount} spesos.
 
 fines-error-access = Karta ID w PDA nie ma dostępu.

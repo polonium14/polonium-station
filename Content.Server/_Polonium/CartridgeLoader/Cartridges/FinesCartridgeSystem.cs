@@ -108,6 +108,7 @@ public sealed partial class FinesCartridgeSystem : EntitySystem
         if (authorized)
         {
             state.Fines = _fines.GetFines(card);
+            state.IssuerName = _fines.GetCardName(card);
             state.LookupNumber = ent.Comp.LookupNumber;
             if (ent.Comp.LookupNumber is { } number && _bank.TryGetAccount(number, out _, out var account))
             {

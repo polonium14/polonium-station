@@ -205,7 +205,10 @@ public sealed partial class FineSystem : EntitySystem
         return false;
     }
 
-    private string GetCardName(EntityUid card)
+    /// <summary>
+    /// Name on an ID card as fines show it: the card's full name, or the entity name if it has none.
+    /// </summary>
+    public string GetCardName(EntityUid card)
     {
         return _idCard.TryGetIdCard(card, out var id) && id.Comp.FullName is { } name
             ? name

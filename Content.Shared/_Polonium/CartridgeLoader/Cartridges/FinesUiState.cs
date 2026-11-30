@@ -33,6 +33,11 @@ public sealed class FinesUiState(bool authorized) : BoundUserInterfaceState
     public int LookupMaxAmount;
 
     /// <summary>
+    /// Name on the ID card in the PDA, printed on a new fine as its issuer.
+    /// </summary>
+    public string IssuerName = string.Empty;
+
+    /// <summary>
     /// Unpaid fines, newest first.
     /// </summary>
     public List<FineEntry> Fines = new();
