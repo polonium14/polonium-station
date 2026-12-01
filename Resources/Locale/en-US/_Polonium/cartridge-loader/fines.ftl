@@ -2,8 +2,12 @@ fines-program-name = Fines
 
 fines-no-access = Put an ID card with access in the PDA.
 fines-issue-header = New fine
-fines-account-number-label = Account number
-fines-lookup-button = Check
+fines-search-label = Fined person
+fines-search-placeholder = Name or account number
+fines-search-clear = ×
+fines-search-number = #{$number}
+fines-search-none = Nobody matches.
+fines-search-more = {$count} more, narrow the search.
 fines-recipient = Fined: {$name}, at most {$max} spesos
 fines-recipient-not-found = There is no account with this number.
 fines-amount-label = Amount

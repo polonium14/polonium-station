@@ -2,8 +2,12 @@ fines-program-name = Mandaty
 
 fines-no-access = Włóż do PDA kartę ID z dostępem.
 fines-issue-header = Nowy mandat
-fines-account-number-label = Numer konta
-fines-lookup-button = Sprawdź
+fines-search-label = Ukarany
+fines-search-placeholder = Imię, nazwisko albo numer konta
+fines-search-clear = ×
+fines-search-number = #{$number}
+fines-search-none = Nikt nie pasuje.
+fines-search-more = I {$count} więcej, doprecyzuj.
 fines-recipient = Ukarany: {$name}, najwyżej {$max} spesos
 fines-recipient-not-found = Nie ma konta o tym numerze.
 fines-amount-label = Kwota

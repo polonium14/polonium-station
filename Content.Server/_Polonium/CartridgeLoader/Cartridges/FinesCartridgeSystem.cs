@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Server._Polonium.Economy;
 using Content.Shared._Polonium.CartridgeLoader.Cartridges;
 using Content.Shared._Polonium.Economy;
@@ -7,6 +8,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.PDA;
 using Content.Shared.Popups;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server._Polonium.CartridgeLoader.Cartridges;
 
@@ -19,6 +21,7 @@ public sealed partial class FinesCartridgeSystem : EntitySystem
     [Dependency] private AccessReaderSystem _accessReader = default!;
     [Dependency] private CartridgeLoaderSystem _cartridgeLoader = default!;
     [Dependency] private FineSystem _fines = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private PersonalBankSystem _bank = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -128,6 +131,13 @@ public sealed partial class FinesCartridgeSystem : EntitySystem
         return true;
     }
 
+    private string GetJobName(PersonalBankAccount account)
+    {
+        return _bank.GetJob(account) is { } job && _proto.TryIndex(job, out var proto)
+            ? proto.LocalizedName
+            : string.Empty;
+    }
+
     private void UpdateUiState(Entity<FinesCartridgeComponent> ent, EntityUid loader)
     {
         var authorized = TryGetAuthorizedCard(ent, loader, out var card);
@@ -143,6 +153,11 @@ public sealed partial class FinesCartridgeSystem : EntitySystem
                 state.LookupName = account.OwnerName;
                 state.LookupMaxAmount = _bank.GetSalary(account).Amount;
             }
+
+            state.Accounts = _bank.GetAllAccounts()
+                .Select(a => new FinesAccountEntry(a.Account.Number, a.Account.OwnerName, GetJobName(a.Account)))
+                .OrderBy(entry => entry.Name, StringComparer.CurrentCultureIgnoreCase)
+                .ToList();
         }
 
         _cartridgeLoader.UpdateCartridgeUiState(loader, state);

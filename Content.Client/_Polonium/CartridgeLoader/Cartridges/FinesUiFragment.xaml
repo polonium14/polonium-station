@@ -15,12 +15,15 @@
                     </BoxContainer>
 
                     <BoxContainer Orientation="Vertical" SeparationOverride="2">
-                        <Label Text="{Loc 'fines-account-number-label'}" StyleClasses="BlankietMuted"/>
+                        <Label Text="{Loc 'fines-search-label'}" StyleClasses="BlankietMuted"/>
                         <BoxContainer Orientation="Horizontal" SeparationOverride="8">
-                            <controls:BlankietLineEdit Name="NumberEdit" StyleClasses="BlankietField" HorizontalExpand="True"/>
-                            <Button Name="LookupButton" Text="{Loc 'fines-lookup-button'}" StyleClasses="BlankietButtonSecondary"/>
+                            <controls:BlankietLineEdit Name="SearchEdit" StyleClasses="BlankietField" HorizontalExpand="True"
+                                                       PlaceHolder="{Loc 'fines-search-placeholder'}"/>
+                            <Button Name="ClearButton" Text="{Loc 'fines-search-clear'}" StyleClasses="BlankietButtonSecondary"/>
                         </BoxContainer>
                     </BoxContainer>
+                    <!-- Matching accounts, shown while searching and hidden once one is picked. -->
+                    <BoxContainer Name="ResultsContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2"/>
                     <Label Name="RecipientLabel" StyleClasses="BlankietPositive"/>
 
                     <BoxContainer Orientation="Horizontal" SeparationOverride="8">

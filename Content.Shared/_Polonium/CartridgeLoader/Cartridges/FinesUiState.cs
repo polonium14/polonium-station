@@ -41,7 +41,18 @@ public sealed class FinesUiState(bool authorized) : BoundUserInterfaceState
     /// Unpaid fines, newest first.
     /// </summary>
     public List<FineEntry> Fines = new();
+
+    /// <summary>
+    /// Every personal account, sorted by name, to find who to fine by name instead of by number.
+    /// </summary>
+    public List<FinesAccountEntry> Accounts = new();
 }
+
+/// <summary>
+/// One account the fines program can search for.
+/// </summary>
+[Serializable, NetSerializable]
+public readonly record struct FinesAccountEntry(int Number, string Name, string Job);
 
 /// <summary>
 /// Looks up the owner of an account and its highest fine before issuing one.

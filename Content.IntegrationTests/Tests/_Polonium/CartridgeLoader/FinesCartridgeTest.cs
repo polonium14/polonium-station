@@ -85,6 +85,51 @@ public sealed class FinesCartridgeTest : GameTest
         await server.WaitPost(() => entMan.DeleteEntity(stationUid));
     }
 
+    /// <summary>
+    /// The program lists every account to search by name, but only for an ID card with Security access.
+    /// </summary>
+    [Test]
+    public async Task AccountsListedOnlyWithAccess()
+    {
+        var pair = Pair;
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var map = await pair.CreateTestMap();
+
+        var bank = entMan.System<PersonalBankSystem>();
+        var loaderSystem = entMan.System<CartridgeLoaderSystem>();
+        var ui = entMan.System<SharedUserInterfaceSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var coords = new MapCoordinates(Vector2.Zero, map.MapId);
+            var stationUid = entMan.Spawn();
+            Entity<PersonalBankComponent> station = (stationUid, entMan.AddComponent<PersonalBankComponent>(stationUid));
+
+            var pda = entMan.Spawn(Pda, coords);
+            var card = entMan.GetComponent<PdaComponent>(pda).ContainedId!.Value;
+            OpenAccount(entMan, bank, station, "Oficer", Officer, card);
+            var engineer = OpenAccount(entMan, bank, station, "Inżynier", Engineer, entMan.Spawn(PassengerCard, MapCoordinates.Nullspace));
+
+            var user = entMan.Spawn(null, coords);
+            var program = loaderSystem.TryGetProgram<FinesCartridgeComponent>(pda)!.Value.Owner;
+            var uiKey = entMan.GetComponent<CartridgeLoaderComponent>(pda).UiKey;
+
+            Send(entMan, program, pda, user, new FinesLookupMessage(engineer.Number));
+            Assert.That(ui.TryGetUiState<FinesUiState>(pda, uiKey, out var state));
+            Assert.That(state!.Accounts.Select(a => a.Name), Is.EquivalentTo(new[] { "Oficer", "Inżynier" }));
+            Assert.That(state.Accounts.Single(a => a.Name == "Inżynier").Number, Is.EqualTo(engineer.Number));
+            Assert.That(state.LookupName, Is.EqualTo("Inżynier"));
+
+            entMan.DeleteEntity(card);
+            Send(entMan, program, pda, user, new FinesLookupMessage(engineer.Number));
+            Assert.That(ui.TryGetUiState(pda, uiKey, out state));
+            Assert.That(state!.Accounts, Is.Empty, "Without access the program lists nobody.");
+
+            entMan.DeleteEntity(stationUid);
+        });
+    }
+
     private static void Send(IEntityManager entMan, EntityUid program, EntityUid pda, EntityUid user, CartridgeMessageEvent message)
     {
         // Typed as the base class, because that's how CartridgeLoaderSystem relays it to the program.

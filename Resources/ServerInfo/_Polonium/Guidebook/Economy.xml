@@ -44,7 +44,7 @@ Konsola pokazuje wszystkie konta stacji z saldem i historią. Na wybranym koncie
 Podwyżkę płaci dział z własnego budżetu, bo dotacja Centralnego Dowództwa pokrywa tylko zwykłe pensje. Nie zmienisz konta własnej karty ID, więc Kierownikowi Personelu pensję zmienia Kapitan, a Kapitanowi Kierownik Personelu. Pensji opłacanych przez Centralne Dowództwo nie da się zmienić ani dostać na nie zaliczki. Każda zmiana zostaje w historii konta z nazwiskiem osoby, która jej dokonała.
 
 ## Mandaty
-Ochrona wystawia mandaty w programie „Mandaty” w swoich PDA. Program działa z kartą ID z dostępem Ochrony w PDA. Wpisz numer konta ukaranego (widać go przy oględzinach karty ID z bliska), sprawdź jego imię, podaj kwotę i powód. Mandat to najwyżej jedna pensja ukaranego.
+Ochrona wystawia mandaty w programie „Mandaty” w swoich PDA. Program działa z kartą ID z dostępem Ochrony w PDA. Wpisz imię, nazwisko albo numer konta ukaranego i wybierz go z listy, która pojawi się pod polem. Potem podaj kwotę i powód. Mandat to najwyżej jedna pensja ukaranego.
 
 <Box>
   <GuideEntityEmbed Entity="FineTicket"/>
