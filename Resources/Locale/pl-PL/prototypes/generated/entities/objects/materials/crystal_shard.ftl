@@ -16,5 +16,3 @@ ent-ShardCrystalGreen = zielony odłamek kryształu
     .desc = { ent-ShardCrystalBase.desc }
 ent-ShardCrystalRed = czerwony odłamek kryształu
     .desc = { ent-ShardCrystalBase.desc }
-ent-ShardCrystalRandom = losowy odłamek kryształu
-    .desc = { ent-ShardCrystalBase.desc }
