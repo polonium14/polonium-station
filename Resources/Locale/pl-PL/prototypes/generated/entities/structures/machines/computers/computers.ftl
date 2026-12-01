@@ -1,5 +1,5 @@
 ent-ComputerAlert = konsola alarmów atmosferycznych
-    .desc = Urządzenie wyświetlające informacje o wszystkich alarmach atmosferycznych i przeciwpożarowych na terenie stacji
+    .desc = Urządzenie wyświetlające informacje o wszystkich alarmach atmosferycznych i przeciwpożarowych na terenie stacji.
 ent-ComputerAtmosMonitoring = monitor sieci atmosferycznej
     .desc = Używany do monitorowania sieci atmosferycznych stacji.
 ent-ComputerEmergencyShuttle = konsola wahadłowca ewakuacyjnego

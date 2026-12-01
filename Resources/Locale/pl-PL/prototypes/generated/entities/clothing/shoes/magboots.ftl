@@ -1,5 +1,5 @@
 ent-ClothingShoesBootsMagBase = buty magnetyczne
-    .desc = Buty magnetyczne, często używane podczas EVA, by noszący został bezpiecznie przy pojeździe.
+    .desc = Buty magnetyczne, których używa się przy pracy poza statkiem, żeby pewnie trzymać się jego powierzchni.
 ent-ClothingShoesBootsMag = { ent-ClothingShoesBootsMagBase }
     .desc = { ent-ClothingShoesBootsMagBase.desc }
 ent-ClothingShoesBootsMagAdv = zaawansowane buty magnetyczne

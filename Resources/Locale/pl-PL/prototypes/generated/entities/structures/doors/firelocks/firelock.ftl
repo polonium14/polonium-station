@@ -4,6 +4,6 @@ ent-Firelock = { ent-BaseFirelock }
     .desc = { ent-BaseFirelock.desc }
 ent-FirelockGlass = szklana śluza przeciwpożarowa
     .desc = { ent-Firelock.desc }
-ent-FirelockEdge = broń czarnoprochowa
+ent-FirelockEdge = śluza przeciwpożarowa
     .suffix = Edge
     .desc = { ent-Firelock.desc }
