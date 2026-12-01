@@ -1,13 +1,4 @@
 ﻿Entries:
-- author: Princess-Cheeseballs
-  changes:
-  - message: You can now late join as Traitor
-    type: Tweak
-  - message: Late join antag odds have been lowered to a fixed 50%
-    type: Tweak
-  id: 9668
-  time: '2026-04-25T09:35:40.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43191
 - author: AffleWaffle
   changes:
   - message: Fixed Pen Energy dagger not showing it's damage upon activation
@@ -5258,3 +5249,12 @@
   id: 10162
   time: '2026-11-29T14:45:38.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1337
+- author: Nikita
+  changes:
+  - message: "Magnes odzysku czasem proponuje bogate z\u0142o\u017Ce, czyli asteroid\u0119\
+      \ z dwa razy wi\u0119ksz\u0105 ilo\u015Bci\u0105 rudy. Po\u0142owa takich asteroid\
+      \ ma \u017Cy\u0142\u0119 diament\xF3w."
+    type: Add
+  id: 10163
+  time: '2026-12-01T20:33:10.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1340
