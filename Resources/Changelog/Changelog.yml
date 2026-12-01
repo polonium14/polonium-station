@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: AffleWaffle
-  changes:
-  - message: Fixed Pen Energy dagger not showing it's damage upon activation
-    type: Fix
-  id: 9669
-  time: '2026-04-25T09:51:50.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43720
 - author: ketufaispikinut
   changes:
   - message: The voice mask and identity implant now start disabled.
@@ -5258,3 +5251,10 @@
   id: 10163
   time: '2026-12-01T20:33:10.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1340
+- author: Nikita
+  changes:
+  - message: "Now\u0105 przegl\u0105darka powt\xF3rek"
+    type: Add
+  id: 10164
+  time: '2026-12-01T21:41:02.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1341
