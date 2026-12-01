@@ -147,7 +147,7 @@ public sealed partial class ReplicatorColossusSystem
 
                 var turn = offset.LengthSquared() < 0.01f
                     ? 0.0
-                    : (offset.ToWorldAngle() - startAngle).Reduced().FlipPositive().Theta / MathHelper.TwoPi;
+                    : (offset.ToWorldAngle() - startAngle).Reduced().FlipPositive().Theta / MathF.Tau;
 
                 ent.Comp.Pending.Add(new ReplicatorColossusPendingConversion(now + ent.Comp.Duration * turn, gridUid, indices));
             }
