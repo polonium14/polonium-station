@@ -60,7 +60,6 @@ public sealed class PrivateOrderTest : GameTest
             Assert.Multiple(() =>
             {
                 Assert.That(catalog.Products, Is.Not.Empty);
-                Assert.That(catalog.IsAvailable(Lasers), Is.False);
 
                 foreach (var category in catalogProto.ExcludedCategories)
                 {

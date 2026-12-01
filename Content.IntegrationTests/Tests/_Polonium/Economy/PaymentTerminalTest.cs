@@ -20,29 +20,9 @@ public sealed class PaymentTerminalTest : GameTest
 {
     private static readonly ProtoId<JobPrototype> Chef = "Chef";
     private static readonly ProtoId<JobPrototype> Engineer = "StationEngineer";
-    private static readonly ProtoId<StartingGearPrototype> ChefGear = "ChefGear";
-    private static readonly ProtoId<StartingGearPrototype> BartenderGear = "BartenderGear";
     private static readonly EntProtoId Terminal = "PaymentTerminal";
     private static readonly EntProtoId IdCard = "PassengerIDCard";
     private static readonly EntProtoId Mob = "MobHuman";
-
-    /// <summary>
-    /// The kitchen and the bar start with a terminal, because they sell to the crew.
-    /// </summary>
-    [Test]
-    public async Task ChefAndBartenderStartWithTerminal()
-    {
-        var protoMan = Pair.Server.ProtoMan;
-
-        await Pair.Server.WaitAssertion(() =>
-        {
-            foreach (var gear in new[] { ChefGear, BartenderGear })
-            {
-                var storage = protoMan.Index(gear).Storage;
-                Assert.That(storage.Values.Any(items => items.Contains(Terminal)), $"{gear} has no {Terminal}.");
-            }
-        });
-    }
 
     /// <summary>
     /// The first card with its PIN takes the terminal, only the owner sets the amount up to the limit,

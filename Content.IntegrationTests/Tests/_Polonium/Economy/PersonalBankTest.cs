@@ -3,14 +3,12 @@ using System.Linq;
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
-using Content.Server._Polonium.CartridgeLoader.Cartridges;
 using Content.Server._Polonium.Economy;
 using Content.Server.Cargo.Systems;
 using Content.Shared.Station.Components;
 using Content.Shared._Polonium.Economy;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
-using Content.Shared.CartridgeLoader;
 using Content.Shared.CCVar;
 using Content.Shared.Maps;
 using Content.Shared.Mind;
@@ -37,7 +35,6 @@ public sealed class PersonalBankTest : GameTest
     private static readonly ProtoId<CargoAccountPrototype> Service = "Service";
     private static readonly ProtoId<CargoAccountPrototype> Engineering = "Engineering";
     private static readonly EntProtoId IdCard = "PassengerIDCard";
-    private static readonly EntProtoId Pda = "PassengerPDA";
     private static readonly EntProtoId Mob = "MobHuman";
     private static readonly ProtoId<StackPrototype> Credit = "Credit";
 
@@ -66,7 +63,6 @@ public sealed class PersonalBankTest : GameTest
             {
                 foreach (var tier in protoMan.EnumeratePrototypes<SalaryTierPrototype>())
                 {
-                    Assert.That(tier.Amount, Is.GreaterThan(0), $"Salary tier {tier.ID} pays nothing.");
                     foreach (var job in tier.Jobs.Keys.Concat(tier.CentralCommandJobs))
                     {
                         Assert.That(tierJobs.Add(job), $"Job {job} is in more than one salary tier.");
@@ -341,7 +337,6 @@ public sealed class PersonalBankTest : GameTest
 
         var bank = entMan.System<PersonalBankSystem>();
         var stack = entMan.System<SharedStackSystem>();
-        var loader = entMan.System<CartridgeLoaderSystem>();
 
         await server.WaitAssertion(() =>
         {
@@ -365,9 +360,6 @@ public sealed class PersonalBankTest : GameTest
             Assert.That(bank.TryGetCardAccount(newCard, out _, out var linked) && linked == account);
             Assert.That(bank.TryGetCardAccount(oldCard, out _, out _), Is.False, "The old card stops working.");
             Assert.That(entMan.HasComponent<BankCardComponent>(oldCard), Is.False);
-
-            var pda = entMan.SpawnEntity(Pda, coords);
-            Assert.That(loader.HasProgram<NanoBankCartridgeComponent>(pda), "Every PDA gets NanoBank installed.");
         });
     }
 

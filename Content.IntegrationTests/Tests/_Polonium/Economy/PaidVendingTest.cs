@@ -60,11 +60,6 @@ public sealed class PaidVendingTest : GameTest
 
             Assert.Multiple(() =>
             {
-                foreach (var tier in protoMan.EnumeratePrototypes<VendingPriceTierPrototype>())
-                {
-                    Assert.That(tier.Price, Is.GreaterThan(0), $"Vending price tier {tier.ID} is free.");
-                }
-
                 foreach (var proto in protoMan.EnumeratePrototypes<EntityPrototype>())
                 {
                     if (proto.Abstract

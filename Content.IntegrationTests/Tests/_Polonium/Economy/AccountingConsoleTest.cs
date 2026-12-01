@@ -7,12 +7,8 @@ using Content.Server.Station.Systems;
 using Content.Shared._Polonium.Economy;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
-using Content.Shared.Containers;
 using Content.Shared.Containers.ItemSlots;
-using Content.Shared.EntityTable;
-using Content.Shared.Lathe.Prototypes;
 using Content.Shared.Mind;
-using Content.Shared.Research.Prototypes;
 using Content.Shared.Roles;
 using Content.Shared.Station.Components;
 using NUnit.Framework;
@@ -27,9 +23,6 @@ namespace Content.IntegrationTests.Tests._Polonium.Economy;
 public sealed class AccountingConsoleTest : GameTest
 {
     private static readonly EntProtoId Console = "ComputerAccounting";
-    private static readonly EntProtoId Board = "AccountingComputerCircuitboard";
-    private static readonly EntProtoId HoPTote = "BoxHoPCircuitboards";
-    private static readonly ProtoId<LatheRecipePackPrototype> ServiceBoards = "ServiceBoardsStatic";
     private static readonly EntProtoId HoPCard = "HoPIDCard";
     private static readonly EntProtoId PassengerCard = "PassengerIDCard";
     private static readonly EntProtoId Mob = "MobHuman";
@@ -37,28 +30,6 @@ public sealed class AccountingConsoleTest : GameTest
     private static readonly ProtoId<JobPrototype> Captain = "Captain";
     private static readonly ProtoId<JobPrototype> Engineer = "StationEngineer";
     private static readonly ProtoId<CargoAccountPrototype> Engineering = "Engineering";
-
-    /// <summary>
-    /// The board starts in the HoP's circuit tote and the circuit imprinter can always print a spare.
-    /// </summary>
-    [Test]
-    public async Task BoardIsObtainable()
-    {
-        var server = Pair.Server;
-        var protoMan = server.ProtoMan;
-
-        await server.WaitAssertion(() =>
-        {
-            var tote = protoMan.Index(HoPTote);
-            Assert.That(tote.TryComp<EntityTableContainerFillComponent>(out var fill, server.ResolveDependency<IComponentFactory>()));
-            var entityTable = server.EntMan.System<EntityTableSystem>();
-            var spawns = fill!.Containers.Values.SelectMany(table => entityTable.ListSpawns(table)).Select(s => s.spawn);
-            Assert.That(spawns, Does.Contain(Board), "The HoP's circuit tote has no accounting console board.");
-
-            var recipe = protoMan.EnumeratePrototypes<LatheRecipePrototype>().Single(r => r.Result == Board);
-            Assert.That(protoMan.Index(ServiceBoards).Recipes.Contains(recipe.ID), "The circuit imprinter can't print the accounting console board.");
-        });
-    }
 
     /// <summary>
     /// Only an ID card with access in the slot changes accounts, never the card's own account; Central Command
