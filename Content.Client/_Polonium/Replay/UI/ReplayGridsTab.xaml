@@ -1,0 +1,11 @@
+<ui:ReplayGridsTab xmlns="https://spacestation14.io"
+                   xmlns:ui="clr-namespace:Content.Client._Polonium.Replay.UI"
+                   Orientation="Vertical"
+                   Margin="4"
+                   SeparationOverride="4">
+    <CheckBox Name="SmallGridsCheck" Text="{Loc 'replay-viewer-grids-show-small'}" />
+    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+        <BoxContainer Name="GridList" Orientation="Vertical" SeparationOverride="2" />
+    </ScrollContainer>
+    <Label Name="EmptyLabel" Text="{Loc 'replay-viewer-grids-empty'}" StyleClasses="LabelSubText" Visible="False" />
+</ui:ReplayGridsTab>

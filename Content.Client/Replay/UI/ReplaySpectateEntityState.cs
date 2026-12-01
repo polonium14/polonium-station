@@ -1,7 +1,7 @@
+using Content.Client._Polonium.Replay.UI;
 using Content.Client.Gameplay;
 using Content.Client.UserInterface.Systems.Chat;
 using Content.Client.UserInterface.Systems.MenuBar.Widgets;
-using Robust.Client.Replays.UI;
 using static Robust.Client.UserInterface.Controls.LayoutContainer;
 
 namespace Content.Client.Replay.UI;
@@ -23,7 +23,7 @@ public partial class ReplaySpectateEntityState : GameplayState
             return;
 
         screen.ShowWidget<GameTopMenuBar>(false);
-        var replayWidget = screen.GetOrAddWidget<ReplayControlWidget>();
+        var replayWidget = screen.GetOrAddWidget<ReplayControlBar>(); // Polonium: own replay controls
         SetAnchorAndMarginPreset(replayWidget, LayoutPreset.TopLeft, margin: 10);
         replayWidget.Visible = !_replayManager.IsScreenshotMode;
 
@@ -38,7 +38,7 @@ public partial class ReplaySpectateEntityState : GameplayState
         var screen = UserInterfaceManager.ActiveScreen;
         if (screen != null)
         {
-            screen.RemoveWidget<ReplayControlWidget>();
+            screen.RemoveWidget<ReplayControlBar>(); // Polonium: own replay controls
             screen.ShowWidget<GameTopMenuBar>(true);
         }
 
