@@ -78,6 +78,8 @@ nanobank-history-advance-repaid = Advance paid back from the salary
 nanobank-history-fine-issued = [color=red]Fine: {$counterparty}[/color]
 nanobank-history-fine-paid = Fine paid: {$counterparty}
 nanobank-history-fine-cancelled = Fine cancelled: {$counterparty}
+nanobank-history-card-payment = Card payment: {$counterparty}
+nanobank-history-card-sale = Card sale: {$counterparty}
 nanobank-history-unknown = Unknown transaction
 
 nanobank-popup-transferred = Sent { $amount } spesos.

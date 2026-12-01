@@ -78,6 +78,8 @@ nanobank-history-advance-repaid = Spłata zaliczki z pensji
 nanobank-history-fine-issued = [color=red]Mandat: {$counterparty}[/color]
 nanobank-history-fine-paid = Zapłacony mandat: {$counterparty}
 nanobank-history-fine-cancelled = Anulowany mandat: {$counterparty}
+nanobank-history-card-payment = Płatność kartą: {$counterparty}
+nanobank-history-card-sale = Sprzedaż terminalem: {$counterparty}
 nanobank-history-unknown = Nieznana transakcja
 
 nanobank-popup-transferred = Wysłano { $amount } spesos.

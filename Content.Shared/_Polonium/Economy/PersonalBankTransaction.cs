@@ -41,4 +41,6 @@ public enum PersonalBankTransactionKind : byte
     FineIssued,
     FinePaid,
     FineCancelled,
+    CardPayment,
+    CardSale,
 }

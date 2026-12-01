@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-NC-SA-3.0",
-    "copyright": "icon and screen: taken from ParadiseSS13 (icons/obj/device.dmi, eftpos) and edited by KashRas2 for AdventureTimeSS14/space_station_ADT, taken from commit https://github.com/AdventureTimeSS14/space_station_ADT/commit/fa8af7cd8a506a7e5453867fc4dd00fa0b4356dd (Resources/Textures/ADT/Objects/Devices/eftpos.rsi). inhand-left and inhand-right: taken from ParadiseSS13/Paradise at commit https://github.com/ParadiseSS13/Paradise/commit/a8eef567fd19653c4cdac9656b801c8f647314cc (icons/mob/inhands/items/devices_lefthand.dmi and devices_righthand.dmi, state electronic), CC-BY-SA-3.0.",
+    "copyright": "icon and screen: taken from ParadiseSS13 (icons/obj/device.dmi, eftpos) and edited by KashRas2 for AdventureTimeSS14/space_station_ADT, taken from commit https://github.com/AdventureTimeSS14/space_station_ADT/commit/fa8af7cd8a506a7e5453867fc4dd00fa0b4356dd (Resources/Textures/ADT/Objects/Devices/eftpos.rsi); screen turned greyscale so the game can colour it. inhand-left and inhand-right: taken from ParadiseSS13/Paradise at commit https://github.com/ParadiseSS13/Paradise/commit/a8eef567fd19653c4cdac9656b801c8f647314cc (icons/mob/inhands/items/devices_lefthand.dmi and devices_righthand.dmi, state electronic), CC-BY-SA-3.0.",
     "size": {
         "x": 32,
         "y": 32

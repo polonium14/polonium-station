@@ -344,14 +344,18 @@ public sealed partial class PersonalBankSystem : EntitySystem
     /// <summary>
     /// Moves money to another account after checking the PIN.
     /// </summary>
+    /// <param name="outKind">History entry of the paying account.</param>
+    /// <param name="inKind">History entry of the receiving account.</param>
     public PersonalBankResult TryTransfer(Entity<PersonalBankComponent> station,
         PersonalBankAccount from,
         int toNumber,
         int amount,
         string pin,
-        EntityUid user)
+        EntityUid user,
+        PersonalBankTransactionKind outKind = PersonalBankTransactionKind.TransferOut,
+        PersonalBankTransactionKind inKind = PersonalBankTransactionKind.TransferIn)
     {
-        return Transfer(station, from, toNumber, amount, pin, user);
+        return Transfer(station, from, toNumber, amount, pin, user, outKind, inKind);
     }
 
     /// <summary>
@@ -373,7 +377,9 @@ public sealed partial class PersonalBankSystem : EntitySystem
         int toNumber,
         int amount,
         string? pin,
-        EntityUid user)
+        EntityUid user,
+        PersonalBankTransactionKind outKind = PersonalBankTransactionKind.TransferOut,
+        PersonalBankTransactionKind inKind = PersonalBankTransactionKind.TransferIn)
     {
         if (amount <= 0)
             return PersonalBankResult.InvalidAmount;
@@ -403,8 +409,8 @@ public sealed partial class PersonalBankSystem : EntitySystem
         from.NextTransfer = _timing.CurTime + station.Comp.TransferCooldown;
         from.Balance -= amount;
         to.Balance += amount;
-        AddHistory(station, from, PersonalBankTransactionKind.TransferOut, -amount, to.OwnerName);
-        AddHistory(toStation.Value, to, PersonalBankTransactionKind.TransferIn, amount, from.OwnerName);
+        AddHistory(station, from, outKind, -amount, to.OwnerName);
+        AddHistory(toStation.Value, to, inKind, amount, from.OwnerName);
 
         _adminLog.Add(LogType.Economy, LogImpact.Low,
             $"{ToPrettyString(user):user} transferred {amount} spesos from account {from.Number} ({from.OwnerName}) to account {to.Number} ({to.OwnerName})");

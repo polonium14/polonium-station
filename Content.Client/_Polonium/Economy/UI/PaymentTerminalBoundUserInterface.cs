@@ -2,6 +2,8 @@ using Content.Shared._Polonium.Economy;
 using JetBrains.Annotations;
 using Robust.Client.Player;
 using Robust.Client.UserInterface;
+using Robust.Shared.Audio.Systems;
+using Robust.Shared.Player;
 
 namespace Content.Client._Polonium.Economy.UI;
 
@@ -19,9 +21,10 @@ public sealed partial class PaymentTerminalBoundUserInterface(EntityUid owner, E
 
         _window = this.CreateWindow<PaymentTerminalWindow>();
         _window.OnSetAmount += amount => SendMessage(new PaymentTerminalSetAmountMessage(amount));
-        _window.OnLink += pin => SendMessage(new PaymentTerminalLinkMessage(pin));
-        _window.OnUnlink += pin => SendMessage(new PaymentTerminalUnlinkMessage(pin));
-        _window.OnPay += pin => SendMessage(new PaymentTerminalPayMessage(pin));
+        _window.OnPin += pin => SendMessage(new PaymentTerminalPinMessage(pin));
+        _window.OnCancel += () => SendMessage(new PaymentTerminalCancelMessage());
+        _window.OnUnlink += () => SendMessage(new PaymentTerminalUnlinkMessage());
+        _window.OnKeyPress += PlayKeySound;
         Refresh();
     }
 
@@ -33,8 +36,15 @@ public sealed partial class PaymentTerminalBoundUserInterface(EntityUid owner, E
         if (_window == null || !EntMan.TryGetComponent(Owner, out PaymentTerminalComponent? terminal))
             return;
 
-        var user = _player.LocalEntity;
-        var account = user == null ? null : EntMan.System<PaymentTerminalSystem>().GetCardAccount(user.Value);
-        _window.Update(terminal, account);
+        _window.Update(terminal, _player.LocalEntity);
+    }
+
+    /// <summary>
+    /// Only the user hears the keys, so nobody around counts the digits of a PIN.
+    /// </summary>
+    private void PlayKeySound()
+    {
+        if (EntMan.TryGetComponent(Owner, out PaymentTerminalComponent? terminal))
+            EntMan.System<SharedAudioSystem>().PlayEntity(terminal.KeySound, Filter.Local(), Owner, false);
     }
 }

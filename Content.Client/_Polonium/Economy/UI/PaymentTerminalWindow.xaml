@@ -1,32 +1,49 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                       Title="{Loc 'payment-terminal-window-title'}"
-                      MinSize="320 160">
-    <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="6">
-        <RichTextLabel Name="OwnerLabel" />
-        <RichTextLabel Name="AmountLabel" />
-
-        <BoxContainer Name="LinkPanel" Orientation="Horizontal" HorizontalExpand="True">
-            <LineEdit Name="LinkPinEdit" PlaceHolder="{Loc 'payment-terminal-pin-placeholder'}" HorizontalExpand="True" />
-            <Button Name="LinkButton" Text="{Loc 'payment-terminal-link-button'}" />
-        </BoxContainer>
-
-        <BoxContainer Name="OwnerPanel" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4">
-            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                <LineEdit Name="AmountEdit" PlaceHolder="{Loc 'payment-terminal-amount-placeholder'}" HorizontalExpand="True" />
-                <Button Name="SetAmountButton" Text="{Loc 'payment-terminal-set-amount-button'}" />
+                      Resizable="False">
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+        <!-- The screen with its two LEDs, like the vending machine keypad. -->
+        <BoxContainer Orientation="Horizontal" Margin="12 12 12 8" HorizontalAlignment="Center">
+            <BoxContainer Orientation="Vertical" Margin="0 0 10 0" SeparationOverride="6" VerticalAlignment="Center">
+                <TextureRect Name="RedLed" TexturePath="/Textures/Interface/NavMap/beveled_circle.png" SetSize="8 8" Stretch="KeepAspectCentered"/>
+                <TextureRect Name="GreenLed" TexturePath="/Textures/Interface/NavMap/beveled_circle.png" SetSize="8 8" Stretch="KeepAspectCentered"/>
             </BoxContainer>
-            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                <LineEdit Name="UnlinkPinEdit" PlaceHolder="{Loc 'payment-terminal-pin-placeholder'}" HorizontalExpand="True" />
-                <Button Name="UnlinkButton" Text="{Loc 'payment-terminal-unlink-button'}" />
-            </BoxContainer>
+            <controls:StripeBack>
+                <PanelContainer Margin="2" SetWidth="240">
+                    <PanelContainer.PanelOverride>
+                        <gfx:StyleBoxFlat BackgroundColor="#0a120a" BorderColor="#1a331a" BorderThickness="2"/>
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" Margin="8 6">
+                        <Label Name="OwnerLabel" StyleClasses="LabelSubText" FontColorOverride="#1f7a1f" ClipText="True"/>
+                        <RichTextLabel Name="StatusLabel"/>
+                        <Label Name="DisplayLabel" StyleClasses="LabelBig" FontColorOverride="#33ff33" HorizontalAlignment="Right" MinHeight="28"/>
+                        <RichTextLabel Name="ErrorLabel"/>
+                    </BoxContainer>
+                </PanelContainer>
+            </controls:StripeBack>
         </BoxContainer>
 
-        <BoxContainer Name="PayPanel" Orientation="Horizontal" HorizontalExpand="True">
-            <LineEdit Name="PayPinEdit" PlaceHolder="{Loc 'payment-terminal-pin-placeholder'}" HorizontalExpand="True" />
-            <Button Name="PayButton" Text="{Loc 'payment-terminal-pay-button'}" StyleClasses="OpenLeft" />
+        <PanelContainer HorizontalAlignment="Center" Margin="12 4 12 8">
+            <PanelContainer.PanelOverride>
+                <gfx:StyleBoxFlat BackgroundColor="#111115" BorderColor="#222228" BorderThickness="1"
+                                  ContentMarginLeftOverride="8" ContentMarginRightOverride="8"
+                                  ContentMarginTopOverride="8" ContentMarginBottomOverride="8"/>
+            </PanelContainer.PanelOverride>
+            <GridContainer Name="KeyGrid" Columns="3" HSeparationOverride="6" VSeparationOverride="6"/>
+        </PanelContainer>
+
+        <BoxContainer Orientation="Horizontal" Margin="12 0 12 12" SeparationOverride="6">
+            <Button Name="CancelButton" Text="{Loc 'payment-terminal-cancel-button'}" StyleClasses="negative" HorizontalExpand="True"/>
+            <Button Name="OkButton" Text="{Loc 'payment-terminal-ok-button'}" StyleClasses="positive" HorizontalExpand="True"/>
         </BoxContainer>
 
-        <Label Name="HintLabel" StyleClasses="LabelSubText" />
+        <controls:Separator StyleClasses="LowDivider"/>
+        <BoxContainer Orientation="Horizontal" Margin="8 4 8 4" MinHeight="24">
+            <Button Name="UnlinkButton" Text="{Loc 'payment-terminal-unlink-button'}" StyleClasses="OpenBoth" VerticalAlignment="Center"/>
+            <Control HorizontalExpand="True"/>
+            <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered" VerticalAlignment="Center" SetSize="19 19"/>
+        </BoxContainer>
     </BoxContainer>
 </controls:FancyWindow>

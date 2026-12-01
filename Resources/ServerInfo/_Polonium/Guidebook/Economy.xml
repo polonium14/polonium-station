@@ -102,11 +102,22 @@ Kucharz i barman zaczynają z terminalem płatniczym w plecaku. Kolejne kupuje s
   <GuideEntityEmbed Entity="PaymentTerminal"/>
 </Box>
 
-Nowy terminal nie jest przypięty do żadnego konta. Otwórz go z kartą ID w PDA albo w ręce i podaj PIN: od tej chwili wpłaty trafiają na twoje konto. Jako właściciel ustawiasz kwotę, najwyżej 1000 spesos.
+Nowy terminal nie jest przypięty do żadnego konta. Przyłóż do niego swoją kartę ID albo PDA i podaj PIN na klawiaturze terminala: od tej chwili wpłaty trafiają na twoje konto.
 
-Klient przykłada do terminala swoją kartę ID albo PDA, sprawdza kwotę i nazwisko odbiorcy, a potem podaje PIN. Po zapłacie kwota się zeruje, a przelew widać w historii obu kont.
+Płatność ma trzy kroki:
+- Ktokolwiek trzyma terminal, wpisuje na klawiaturze kwotę, najwyżej 1000 spesos, i zatwierdza ją OK. Pieniądze zawsze trafiają na konto właściciela, więc terminal możesz dać pomocnikowi.
+- Klient przykłada swoją kartę ID albo PDA. Płaci przyłożona karta, nie ta, którą ktoś ma przy sobie.
+- Klient podaje PIN tej karty. Wpisać go może tylko osoba, która ją przyłożyła. Pozostali widzą na ekranie, że klient wpisuje PIN.
 
-Terminal odepniesz od swojego konta PIN-em. Kto nie zna PIN-u właściciela, może zresetować terminal multitoolem, ale zajmuje to kilka sekund.
+Przy złym PIN-ie można spróbować jeszcze raz, aż konto się zablokuje. Gdy płatność się nie uda z innego powodu, na przykład przez brak środków, terminal pokazuje przyczynę i czeka na kolejną kartę z tą samą kwotą. Płatność w każdej chwili przerwiesz przyciskiem Anuluj.
+
+Po zapłacie ekran robi się zielony, a terminal drukuje paragon do ręki klienta. Płatność widać w historii obu kont. Kolor ekranu widać też z daleka: żółty to czekanie na kartę albo PIN, zielony to zapłacono, a czerwony to błąd.
+
+<Box>
+  <GuideEntityEmbed Entity="PaymentReceipt"/>
+</Box>
+
+Żeby odpiąć terminal od swojego konta, naciśnij Odepnij, przyłóż swoją kartę i podaj PIN. Kto nie zna PIN-u właściciela, może zresetować terminal multitoolem, ale zajmuje to kilka sekund.
 
 ## Zamówienia prywatne
 W zakładce „Zakupy” w NanoBanku możesz za własne pieniądze zamówić z katalogu logistyki rzeczy dla siebie: jedzenie, rozrywkę, instrumenty, zwierzęta, wyposażenie baru, sprzęt ratunkowy i apteczki. Cena prywatna to koszt zamówienia dla działu plus 10%, zaokrąglone do 10 spesos, a cała kwota trafia na konto logistyki. Sprzęt pracy działów (inżynieria, logistyka, materiały budowlane, poszycia R.I.G. działów), broń, sprzęt ochrony, gazy, granaty i chemia zostają tylko dla działów.

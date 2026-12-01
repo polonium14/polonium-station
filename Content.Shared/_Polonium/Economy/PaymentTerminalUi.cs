@@ -10,7 +10,7 @@ public enum PaymentTerminalUiKey : byte
 }
 
 /// <summary>
-/// The owner sets the amount the next customer pays.
+/// Starts a payment of the amount, or replaces the amount while no card is tapped yet.
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class PaymentTerminalSetAmountMessage(int amount) : BoundUserInterfaceMessage
@@ -19,31 +19,25 @@ public sealed class PaymentTerminalSetAmountMessage(int amount) : BoundUserInter
 }
 
 /// <summary>
-/// Links an unlinked terminal to the account of the user's ID card.
+/// The holder of the tapped card enters its PIN: to pay, to link the terminal or to unlink it.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class PaymentTerminalLinkMessage(string pin) : BoundUserInterfaceMessage
+public sealed class PaymentTerminalPinMessage(string pin) : BoundUserInterfaceMessage
 {
     public readonly string Pin = pin;
 }
 
 /// <summary>
-/// The owner unlinks the terminal from their account.
+/// Drops the current payment, linking or unlinking and goes back to idle.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class PaymentTerminalUnlinkMessage(string pin) : BoundUserInterfaceMessage
-{
-    public readonly string Pin = pin;
-}
+public sealed class PaymentTerminalCancelMessage : BoundUserInterfaceMessage;
 
 /// <summary>
-/// A customer pays the set amount from the account of their ID card.
+/// Asks for the owner's card and PIN to unlink the terminal.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class PaymentTerminalPayMessage(string pin) : BoundUserInterfaceMessage
-{
-    public readonly string Pin = pin;
-}
+public sealed class PaymentTerminalUnlinkMessage : BoundUserInterfaceMessage;
 
 /// <summary>
 /// Unlinking the terminal with a tool finished.

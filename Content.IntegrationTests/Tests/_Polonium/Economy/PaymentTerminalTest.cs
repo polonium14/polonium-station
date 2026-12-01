@@ -25,17 +25,18 @@ public sealed class PaymentTerminalTest : GameTest
     private static readonly EntProtoId Mob = "MobHuman";
 
     /// <summary>
-    /// The first card with its PIN takes the terminal, only the owner sets the amount up to the limit,
-    /// and a customer's payment moves the money to the owner and clears the amount.
+    /// Linking with a tapped card and its PIN, then a payment: anyone types the amount, the tapped card pays,
+    /// only whoever tapped it enters the PIN, and a receipt comes out.
     /// </summary>
     [Test]
-    public async Task LinkSetAmountAndPay()
+    public async Task LinkAndPay()
     {
         var server = Pair.Server;
         var entMan = server.EntMan;
         var map = await Pair.CreateTestMap();
 
         var bank = entMan.System<PersonalBankSystem>();
+        var system = entMan.System<PaymentTerminalSystem>();
 
         await server.WaitAssertion(() =>
         {
@@ -44,52 +45,136 @@ public sealed class PaymentTerminalTest : GameTest
             entMan.AddComponent<StationBankAccountComponent>(station);
             var personalBank = (station, entMan.AddComponent<PersonalBankComponent>(station));
 
-            var (seller, sellerAccount) = SpawnWithAccount(entMan, bank, personalBank, coords, "Kucharz", Chef);
-            var (customer, customerAccount) = SpawnWithAccount(entMan, bank, personalBank, coords, "Klient", Engineer);
+            var seller = SpawnWithAccount(entMan, bank, personalBank, coords, "Kucharz", Chef);
+            var customer = SpawnWithAccount(entMan, bank, personalBank, coords, "Klient", Engineer);
+            var sponsor = SpawnWithAccount(entMan, bank, personalBank, coords, "Sponsor", Engineer);
 
-            var terminalUid = entMan.SpawnEntity(Terminal, coords);
-            var terminal = entMan.GetComponent<PaymentTerminalComponent>(terminalUid);
-            var wrongPin = sellerAccount.Pin == "0000" ? "1111" : "0000";
+            var terminalUid = entMan.Spawn(Terminal, coords);
+            var comp = entMan.GetComponent<PaymentTerminalComponent>(terminalUid);
+            var terminal = (terminalUid, comp);
 
-            Send(entMan, terminalUid, new PaymentTerminalLinkMessage(wrongPin) { Actor = seller });
-            Assert.That(terminal.OwnerAccount, Is.Null, "A wrong PIN doesn't link the terminal.");
+            system.TapCard(terminal, seller.Body, seller.Card);
+            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.LinkPin));
 
-            Send(entMan, terminalUid, new PaymentTerminalLinkMessage(sellerAccount.Pin) { Actor = seller });
-            Assert.That(terminal.OwnerAccount, Is.EqualTo(sellerAccount.Number));
-            Assert.That(terminal.OwnerName, Is.EqualTo("Kucharz"));
+            Send(entMan, terminalUid, new PaymentTerminalPinMessage(WrongPin(seller.Account)) { Actor = seller.Body });
+            Assert.That(comp.OwnerAccount, Is.Null, "A wrong PIN doesn't link the terminal.");
+            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.LinkPin), "A wrong PIN can be entered again.");
+            Assert.That(comp.Error, Is.Not.Null);
 
-            Send(entMan, terminalUid, new PaymentTerminalLinkMessage(customerAccount.Pin) { Actor = customer });
-            Assert.That(terminal.OwnerAccount, Is.EqualTo(sellerAccount.Number), "A linked terminal can't be taken over.");
+            Send(entMan, terminalUid, new PaymentTerminalPinMessage(seller.Account.Pin) { Actor = seller.Body });
+            Assert.That(comp.OwnerAccount, Is.EqualTo(seller.Account.Number));
+            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.Idle));
 
-            Send(entMan, terminalUid, new PaymentTerminalSetAmountMessage(50) { Actor = customer });
-            Assert.That(terminal.Amount, Is.EqualTo(0), "Only the owner sets the amount.");
+            system.TapCard(terminal, customer.Body, customer.Card);
+            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.Idle), "A card does nothing without an amount.");
 
-            Send(entMan, terminalUid, new PaymentTerminalSetAmountMessage(terminal.MaxAmount + 1) { Actor = seller });
-            Assert.That(terminal.Amount, Is.EqualTo(0), "The amount can't go over the limit.");
+            Send(entMan, terminalUid, new PaymentTerminalSetAmountMessage(comp.MaxAmount + 1) { Actor = customer.Body });
+            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.Idle), "The amount can't go over the limit.");
 
-            Send(entMan, terminalUid, new PaymentTerminalSetAmountMessage(50) { Actor = seller });
-            Assert.That(terminal.Amount, Is.EqualTo(50));
+            Send(entMan, terminalUid, new PaymentTerminalSetAmountMessage(50) { Actor = customer.Body });
+            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.AwaitingCard), "Anyone can type the amount.");
+            Assert.That(comp.Amount, Is.EqualTo(50));
 
-            var sellerStart = sellerAccount.Balance;
-            var customerStart = customerAccount.Balance;
+            // The customer carries their own card but taps someone else's: the tapped one pays.
+            system.TapCard(terminal, customer.Body, sponsor.Card);
+            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.AwaitingPin));
+            Assert.That(comp.Customer, Is.EqualTo(customer.Body));
+            Assert.That(comp.CustomerName, Is.EqualTo("Sponsor"));
 
-            Send(entMan, terminalUid, new PaymentTerminalPayMessage(sellerAccount.Pin) { Actor = seller });
-            Assert.That(sellerAccount.Balance, Is.EqualTo(sellerStart), "The owner can't pay their own terminal.");
+            system.TapCard(terminal, seller.Body, seller.Card);
+            Assert.That(comp.Customer, Is.EqualTo(customer.Body), "Another card can't take over a started payment.");
 
-            var customerWrongPin = customerAccount.Pin == "0000" ? "1111" : "0000";
-            Send(entMan, terminalUid, new PaymentTerminalPayMessage(customerWrongPin) { Actor = customer });
-            Assert.That(customerAccount.Balance, Is.EqualTo(customerStart), "A wrong PIN pays nothing.");
-            Assert.That(terminal.Amount, Is.EqualTo(50));
+            Send(entMan, terminalUid, new PaymentTerminalSetAmountMessage(10) { Actor = seller.Body });
+            Assert.That(comp.Amount, Is.EqualTo(50), "The amount can't change while the PIN is entered.");
 
-            Send(entMan, terminalUid, new PaymentTerminalPayMessage(customerAccount.Pin) { Actor = customer });
-            Assert.That(customerAccount.Balance, Is.EqualTo(customerStart - 50));
-            Assert.That(sellerAccount.Balance, Is.EqualTo(sellerStart + 50));
-            Assert.That(terminal.Amount, Is.EqualTo(0), "The amount is cleared after a payment.");
-            Assert.That(customerAccount.History.Last().Kind, Is.EqualTo(PersonalBankTransactionKind.TransferOut));
+            var sellerStart = seller.Account.Balance;
+            var customerStart = customer.Account.Balance;
+            var sponsorStart = sponsor.Account.Balance;
 
-            Send(entMan, terminalUid, new PaymentTerminalUnlinkMessage(sellerAccount.Pin) { Actor = seller });
-            Assert.That(terminal.OwnerAccount, Is.Null);
+            Send(entMan, terminalUid, new PaymentTerminalPinMessage(sponsor.Account.Pin) { Actor = seller.Body });
+            Assert.That(sponsor.Account.Balance, Is.EqualTo(sponsorStart), "Only whoever tapped the card enters its PIN.");
+
+            Send(entMan, terminalUid, new PaymentTerminalPinMessage(WrongPin(sponsor.Account)) { Actor = customer.Body });
+            Assert.That(sponsor.Account.Balance, Is.EqualTo(sponsorStart), "A wrong PIN pays nothing.");
+            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.AwaitingPin));
+
+            Send(entMan, terminalUid, new PaymentTerminalPinMessage(sponsor.Account.Pin) { Actor = customer.Body });
+            Assert.That(sponsor.Account.Balance, Is.EqualTo(sponsorStart - 50));
+            Assert.That(customer.Account.Balance, Is.EqualTo(customerStart), "The carried card pays nothing.");
+            Assert.That(seller.Account.Balance, Is.EqualTo(sellerStart + 50));
+            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.Paid));
+            Assert.That(sponsor.Account.History.Last().Kind, Is.EqualTo(PersonalBankTransactionKind.CardPayment));
+            Assert.That(seller.Account.History.Last().Kind, Is.EqualTo(PersonalBankTransactionKind.CardSale));
+
+            var receipts = entMan.EntityQuery<PaymentReceiptComponent>().ToList();
+            Assert.That(receipts, Has.Count.EqualTo(1));
+            Assert.That(receipts[0].Amount, Is.EqualTo(50));
+            Assert.That(receipts[0].Seller, Is.EqualTo("Kucharz"));
+            Assert.That(receipts[0].Customer, Is.EqualTo("Sponsor"));
         });
+    }
+
+    /// <summary>
+    /// A refused payment keeps the amount for the next card, cancelling drops it, and only the owner's card
+    /// with its PIN unlinks the terminal.
+    /// </summary>
+    [Test]
+    public async Task RefuseCancelAndUnlink()
+    {
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+        var map = await Pair.CreateTestMap();
+
+        var bank = entMan.System<PersonalBankSystem>();
+        var system = entMan.System<PaymentTerminalSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var coords = new MapCoordinates(Vector2.Zero, map.MapId);
+            var station = entMan.Spawn();
+            entMan.AddComponent<StationBankAccountComponent>(station);
+            var personalBank = (station, entMan.AddComponent<PersonalBankComponent>(station));
+
+            var seller = SpawnWithAccount(entMan, bank, personalBank, coords, "Barman", Chef);
+            var customer = SpawnWithAccount(entMan, bank, personalBank, coords, "Klient", Engineer);
+
+            var terminalUid = entMan.Spawn(Terminal, coords);
+            var comp = entMan.GetComponent<PaymentTerminalComponent>(terminalUid);
+            var terminal = (terminalUid, comp);
+            system.SetOwner(terminal, seller.Account.Number, seller.Account.OwnerName);
+
+            customer.Account.Balance = 5;
+            Send(entMan, terminalUid, new PaymentTerminalSetAmountMessage(10) { Actor = seller.Body });
+            system.TapCard(terminal, customer.Body, customer.Card);
+            Send(entMan, terminalUid, new PaymentTerminalPinMessage(customer.Account.Pin) { Actor = customer.Body });
+            Assert.That(customer.Account.Balance, Is.EqualTo(5));
+            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.AwaitingCard), "A refused payment waits for another card.");
+            Assert.That(comp.Amount, Is.EqualTo(10));
+            Assert.That(comp.Customer, Is.Null);
+            Assert.That(comp.Error, Is.Not.Null);
+
+            Send(entMan, terminalUid, new PaymentTerminalCancelMessage { Actor = customer.Body });
+            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.Idle));
+            Assert.That(comp.Amount, Is.EqualTo(0));
+
+            Send(entMan, terminalUid, new PaymentTerminalUnlinkMessage { Actor = customer.Body });
+            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.UnlinkCard));
+
+            system.TapCard(terminal, customer.Body, customer.Card);
+            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.UnlinkCard), "Only the owner's card unlinks.");
+
+            system.TapCard(terminal, seller.Body, seller.Card);
+            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.UnlinkPin));
+
+            Send(entMan, terminalUid, new PaymentTerminalPinMessage(seller.Account.Pin) { Actor = seller.Body });
+            Assert.That(comp.OwnerAccount, Is.Null);
+            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.Idle));
+        });
+    }
+
+    private static string WrongPin(PersonalBankAccount account)
+    {
+        return account.Pin == "0000" ? "1111" : "0000";
     }
 
     private static void Send<T>(IEntityManager entMan, EntityUid terminal, T message) where T : BoundUserInterfaceMessage
@@ -100,21 +185,21 @@ public sealed class PaymentTerminalTest : GameTest
     /// <summary>
     /// A body with a mind, holding an ID card that opens a fresh account.
     /// </summary>
-    private static (EntityUid Body, PersonalBankAccount Account) SpawnWithAccount(IEntityManager entMan,
+    private static (EntityUid Body, EntityUid Card, PersonalBankAccount Account) SpawnWithAccount(IEntityManager entMan,
         PersonalBankSystem bank,
         Entity<PersonalBankComponent> station,
         MapCoordinates coords,
         string name,
         ProtoId<JobPrototype> job)
     {
-        var body = entMan.SpawnEntity(Mob, coords);
-        var card = entMan.SpawnEntity(IdCard, coords);
+        var body = entMan.Spawn(Mob, coords);
+        var card = entMan.Spawn(IdCard, coords);
         Assert.That(entMan.System<SharedHandsSystem>().TryPickupAnyHand(body, card));
 
         var mindSystem = entMan.System<SharedMindSystem>();
         var mind = mindSystem.CreateMind(null, name);
         mindSystem.TransferTo(mind, body);
 
-        return (body, bank.OpenAccount(station, name, job, card, mind, null));
+        return (body, card, bank.OpenAccount(station, name, job, card, mind, null));
     }
 }
