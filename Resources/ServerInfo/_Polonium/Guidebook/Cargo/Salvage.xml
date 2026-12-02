@@ -98,11 +98,27 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   [color=#7ee8f7]Magnes Odzysku[/color] to urządzenie, które sprowadza kosmiczne szczątki do pobliskiej przestrzeni.
 
-  Magnes odzysku oferuje losowy zestaw sześciu obiektów od asteroid, przez kosmiczne szczątki, aż po wraki o różnej wielkości. Oferta odświeża się co 3 minuty, dopóki nie zostanie wybrana, po czym kosmiczne szczątki są sprowadzane dla następnej załogi odzysku.[bold]6 minutes[/bold].
+  Magnes odzysku oferuje losowy zestaw sześciu obiektów od asteroid, przez kosmiczne szczątki, aż po wraki o różnej wielkości. Oferta odświeża się co 3 minuty, dopóki nie zostanie wybrana, po czym kosmiczne szczątki są sprowadzane dla następnej załogi odzysku.
 
   Magnes odzysku dostarcza informacji o rodzajach surowców znajdujących się na asteroidzie, co pomaga zdecydować, które z nich należy priorytetowo wydobywać w zależności od aktualnych potrzeb stacji.
 
-  W ciągu tych 6 minut poleć do szczątków, wydobądź wszystko, co ma jakąkolwiek wartość, a następnie wróć na stację. [italic]Jeśli nie wrócisz na czas do wahadłowca, utkniesz w otwartej przestrzeni kosmicznej[/italic]!
+  Magnes trzyma przyciągnięty obiekt przez [bold]6 minut[/bold]. Każdy, kto na nim stoi, widzi ikonę magnesu z odliczaniem. Na 2 minuty i na 30 sekund przed końcem magnes ostrzega przez kanał zaopatrzenia.
+
+  Kiedy czas minie, magnes puszcza obiekt, który przez [bold]90 sekund[/bold] odpływa od stacji. To ostatnia chwila, żeby z niego zeskoczyć i wrócić na wahadłowiec. Potem obiekt znika w przestrzeni razem z łupem, którego nikt nie zabrał. Dopóki stoi na nim ktoś żywy, obiekt nie zniknie, ale będzie już daleko od stacji. Ciała zmarłych nie znikają razem z nim, tylko zostają w przestrzeni.
+
+  <Box>
+    <GuideEntityEmbed Entity="MooringBuoy"/>
+  </Box>
+
+  [color=#7ee8f7]Boja przestrzenna[/color] przybija cenny obiekt w miejscu, żeby został przy stacji na dłużej. To ciężki prochowy kafar, którego nie da się podnieść, więc trzeba go zaciągnąć na obiekt i tam przykręcić kluczem. Jedną boję można wziąć za darmo z automatu odzysku, zapasowa kosztuje 300 kuponów.
+
+  Boja działa dzięki ładunkowi wybuchowemu. Do jej komory pasuje każdy nieuzbrojony ładunek, który da się wziąć do ręki: ładunek sejsmiczny, materiał wybuchowy C-4, granat albo bomba rurowa. Kiedy boja stoi przykręcona na obiekcie, aktywuj ją. Boja piśnie, a po chwili ładunek wybuchnie w komorze. Nie odkręcaj jej w tym czasie, bo odkręcona boja nie przejmie wybuchu i ładunek wybuchnie naprawdę. Boja przejmie całą siłę wybuchu, zrzuci nią ciężki bijak i wbije pal w przestrzeń, co przybije obiekt w miejscu. Dym bije wtedy z kratek wentylacyjnych po bokach komory. Magnes jest od razu wolny i może przyciągnąć następny obiekt. Stacja może trzymać tylko jeden przybity obiekt.
+
+  Im silniejszy ładunek, tym dłużej boja trzyma obiekt. Ile czasu zostało, widać po obejrzeniu boi, a każdy, kto stoi na przybitym obiekcie, widzi ikonę boi z odliczaniem. Zbyt silny wybuch rozerwie boję. Jego nadwyżka wybuchnie wtedy na obiekcie jak zwykły ładunek. Dopóki boja trzyma obiekt, jej komora jest zablokowana i drugiego ładunku nie da się dołożyć.
+
+  Diody na górze boi świecą na zielono, dopóki trzyma ona obiekt. Kiedy boja niczego nie trzyma, świecą na czerwono.
+
+  Na 2 minuty przed puszczeniem obiektu ostrzeżenie przychodzi na kanale zaopatrzenia. Boję może też odkręcić albo zniszczyć każdy. Kiedy przestaje ona trzymać obiekt, na kanale zaopatrzenia pojawia się komunikat i obiekt zaczyna odpływać tak samo jak po końcu pola magnesu. Odpływający obiekt da się jeszcze złapać: wystarczy przykręcić do niego boję i odpalić w niej nowy ładunek. Zatrzyma się on wtedy tam, gdzie go złapano.
 
   Są dwie gówne aktywności które możesz robić z Magnesem Odzysku:
   

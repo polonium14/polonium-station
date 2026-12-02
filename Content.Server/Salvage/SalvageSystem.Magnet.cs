@@ -130,6 +130,11 @@ public sealed partial class SalvageSystem
     /// </summary>
     private void EndMagnet(Entity<SalvageMagnetDataComponent> data)
     {
+        // Polonium: objects drift away from the station instead of vanishing, MagnetDriftSystem deletes them later
+        var release = new Content.Server._Polonium.Salvage.SalvageMagnetReleaseEvent();
+        RaiseLocalEvent(data, ref release);
+        // Polonium end
+
         if (data.Comp.ActiveEntities != null)
         {
             // Handle mobrestrictions getting deleted
