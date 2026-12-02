@@ -11,6 +11,7 @@ mooring-buoy-not-magnet-object = The buoy can only be wrenched to an object pull
 mooring-buoy-not-anchored = Wrench the buoy to an object from the salvage magnet first.
 mooring-buoy-already-moored = This object is already pinned.
 mooring-buoy-station-limit = The station already holds a pinned object. Release that buoy first.
+mooring-buoy-fuse-running = Another buoy of this station is firing its charge right now.
 mooring-buoy-empty = The buoy's breech is empty. Put an unarmed explosive charge in it.
 mooring-buoy-not-a-charge = Only an unarmed explosive charge fits in the breech.
 mooring-buoy-chamber-locked = The breech is locked while the buoy fires or holds an object.

@@ -309,8 +309,14 @@ public sealed partial class MagnetDriftSystem : EntitySystem
 
         while (query.MoveNext(out var uid, out var drift, out var data))
         {
-            if (drift.HoldWarned || data.EndTime is not { } end || end - now > drift.HoldWarning)
+            if (drift.HoldWarned ||
+                data.ActiveEntities is not { Count: > 0 } ||
+                data.EndTime is not { } end ||
+                end <= now ||
+                end - now > drift.HoldWarning)
+            {
                 continue;
+            }
 
             drift.HoldWarned = true;
             AnnounceToSupply(uid, drift.HoldWarningMessage);

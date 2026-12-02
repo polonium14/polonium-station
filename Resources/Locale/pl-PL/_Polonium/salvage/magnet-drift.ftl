@@ -11,6 +11,7 @@ mooring-buoy-not-magnet-object = Boję można przykręcić tylko do obiektu przy
 mooring-buoy-not-anchored = Najpierw przykręć boję kluczem do obiektu z magnesu odzysku.
 mooring-buoy-already-moored = Ten obiekt jest już przybity.
 mooring-buoy-station-limit = Stacja trzyma już jeden przybity obiekt. Najpierw trzeba odczepić tamtą boję.
+mooring-buoy-fuse-running = Inna boja tej stacji właśnie odpala ładunek.
 mooring-buoy-empty = Komora boi jest pusta. Włóż do niej nieuzbrojony ładunek wybuchowy.
 mooring-buoy-not-a-charge = Do komory pasuje tylko nieuzbrojony ładunek wybuchowy.
 mooring-buoy-chamber-locked = Komora jest zablokowana, dopóki boja odpala ładunek albo trzyma obiekt.

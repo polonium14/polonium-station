@@ -37,6 +37,7 @@ public sealed partial class MagnetDriftSystem
     private static readonly LocId NotAnchored = "mooring-buoy-not-anchored";
     private static readonly LocId AlreadyMoored = "mooring-buoy-already-moored";
     private static readonly LocId StationLimit = "mooring-buoy-station-limit";
+    private static readonly LocId FuseRunning = "mooring-buoy-fuse-running";
     private static readonly LocId EmptyChamber = "mooring-buoy-empty";
     private static readonly LocId DudPopup = "mooring-buoy-dud";
     private static readonly LocId OverloadPopup = "mooring-buoy-overloaded";
@@ -126,8 +127,12 @@ public sealed partial class MagnetDriftSystem
         _burntFuses.Clear();
         foreach (var uid in _fuses)
         {
-            if (!TryComp<MooringBuoyComponent>(uid, out var buoy) || buoy.DetonateAt is not { } detonateAt || now >= detonateAt)
+            if (!TryComp<MooringBuoyComponent>(uid, out var buoy) ||
+                buoy.DetonateAt is not { } detonateAt ||
+                now >= detonateAt && !Paused(uid))
+            {
                 _burntFuses.Add(uid);
+            }
         }
 
         foreach (var uid in _burntFuses)
@@ -222,7 +227,29 @@ public sealed partial class MagnetDriftSystem
         if (TryComp<SalvageMagnetDriftComponent>(comp.Station, out var drift) && drift.MooredObject != null)
             return StationLimit;
 
+        if (IsOtherFuseRunning(buoy, comp.Station))
+            return FuseRunning;
+
         return null;
+    }
+
+    /// <summary>
+    /// Whether another buoy anchored on an object of the same station is counting down, which reserves the station's one pinned object.
+    /// </summary>
+    private bool IsOtherFuseRunning(EntityUid buoy, EntityUid station)
+    {
+        foreach (var other in _fuses)
+        {
+            if (other != buoy &&
+                Transform(other) is { Anchored: true, GridUid: { } grid } &&
+                _objectQuery.TryComp(grid, out var obj) &&
+                obj.Station == station)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private void OnBuoyAnchorChanged(Entity<MooringBuoyComponent> ent, ref AnchorStateChangedEvent args)

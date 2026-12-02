@@ -520,6 +520,44 @@ public sealed class MagnetDriftTest : GameTest
     }
 
     [Test]
+    public async Task SecondBuoyWaitsWhileAnotherFuseRuns()
+    {
+        await SetUpStation();
+        var first = await HoldTestObject(new Vector2(30f, 0f));
+        var second = await HoldTestObject(new Vector2(30f, 10f));
+
+        var (user, wrench) = await SpawnWorker(first, new Vector2(1.5f, 1.5f));
+        var buoy = await SpawnBuoy(first, new Vector2(2.5f, 1.5f));
+        await ToggleAnchor(buoy, user, wrench);
+
+        var (otherUser, otherWrench) = await SpawnWorker(second, new Vector2(1.5f, 1.5f));
+        var otherBuoy = await SpawnBuoy(second, new Vector2(2.5f, 1.5f));
+        await ToggleAnchor(otherBuoy, otherUser, otherWrench);
+
+        var otherCharge = await SpawnNear(Charge, otherBuoy);
+        Assert.That(await TryLoad(buoy, await SpawnNear(Charge, buoy)), Is.True);
+        Assert.That(await TryLoad(otherBuoy, otherCharge), Is.True);
+
+        await Server.WaitAssertion(() =>
+        {
+            var drift = SEntMan.System<MagnetDriftSystem>();
+            Assert.That(drift.TryDetonate((buoy, SComp<MooringBuoyComponent>(buoy)), user), Is.True);
+            Assert.That(drift.TryDetonate((otherBuoy, SComp<MooringBuoyComponent>(otherBuoy)), otherUser), Is.False,
+                "The station is reserved while the first fuse runs.");
+        });
+
+        await RunSeconds((float) SComp<MooringBuoyComponent>(buoy).FuseTime.TotalSeconds + 1);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(StateOf(first), Is.EqualTo(MagnetObjectState.Moored));
+            Assert.That(StateOf(second), Is.EqualTo(MagnetObjectState.Drifting), "Pinning the first object frees the magnet.");
+            Assert.That(SEntMan.EntityExists(otherCharge), Is.True, "The refused charge stays unarmed in its chamber.");
+            Assert.That(SComp<ItemSlotsComponent>(otherBuoy).Slots[SComp<MooringBuoyComponent>(otherBuoy).ChargeSlot].Locked, Is.False);
+        });
+    }
+
+    [Test]
     public async Task TooStrongBlastTearsTheBuoyApart()
     {
         await SetUpStation();
