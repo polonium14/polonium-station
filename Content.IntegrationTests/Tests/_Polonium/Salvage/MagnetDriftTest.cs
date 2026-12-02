@@ -54,7 +54,7 @@ public sealed class MagnetDriftTest : GameTest
   parent: [ BaseStation, BaseStationMagnet ]
   components:
   - type: SalvageMagnetData
-    activeTime: 6
+    activeTime: 20
   - type: SalvageMagnetDrift
     driftTime: 6
     accelerationTime: 2
@@ -253,8 +253,13 @@ public sealed class MagnetDriftTest : GameTest
 
     private float DistanceFromStation(EntityUid grid)
     {
-        var xforms = SEntMan.System<SharedTransformSystem>();
-        return (xforms.GetWorldPosition(grid) - xforms.GetWorldPosition(_stationGrid)).Length();
+        var center = WorldBounds(grid).Center;
+        return (center - WorldBounds(_stationGrid).ClosestPoint(center)).Length();
+    }
+
+    private Box2 WorldBounds(EntityUid grid)
+    {
+        return SEntMan.System<SharedTransformSystem>().GetWorldMatrix(grid).TransformBox(SComp<MapGridComponent>(grid).LocalAABB);
     }
 
     [Test]
@@ -278,8 +283,19 @@ public sealed class MagnetDriftTest : GameTest
             grid = Data.ActiveEntities!.First();
             Assert.That(StateOf(grid), Is.EqualTo(MagnetObjectState.Held));
 
-            var tile = SEntMan.System<SharedMapSystem>().GetAllTiles(grid, SEntMan.GetComponent<MapGridComponent>(grid)).First();
-            aboard = tile.GridIndices + new Vector2(0.5f, 0.5f);
+            var maps = SEntMan.System<SharedMapSystem>();
+            var gridComp = SEntMan.GetComponent<MapGridComponent>(grid);
+            var tiles = maps.GetAllTiles(grid, gridComp).Select(t => t.GridIndices).ToHashSet();
+            var tile = tiles.First(t =>
+                tiles.Contains(t + Vector2i.Up) && tiles.Contains(t + Vector2i.Down) &&
+                tiles.Contains(t + Vector2i.Left) && tiles.Contains(t + Vector2i.Right));
+
+            foreach (var rock in maps.GetAnchoredEntities(grid, gridComp, tile).ToList())
+            {
+                SEntMan.DeleteEntity(rock);
+            }
+
+            aboard = tile + new Vector2(0.5f, 0.5f);
         });
 
         var player = await SpawnPlayerOn(grid, aboard);
@@ -296,7 +312,7 @@ public sealed class MagnetDriftTest : GameTest
 
         var holdEnd = Data.EndTime!.Value;
         var startDistance = DistanceFromStation(grid);
-        await RunSeconds((float) (holdEnd - SGameTiming.CurTime).TotalSeconds + 1);
+        await RunSeconds((float) (holdEnd - SGameTiming.CurTime).TotalSeconds + 2);
 
         await Server.WaitAssertion(() =>
         {
