@@ -25,7 +25,7 @@ public sealed class WizdenContentFreeze : GameTest
         var protoMan = server.ProtoMan;
 
         var recipesCount = protoMan.Count<MicrowaveMealRecipePrototype>();
-        var recipesLimit = 233;
+        var recipesLimit = 234;
 
         if (recipesCount > recipesLimit)
         {

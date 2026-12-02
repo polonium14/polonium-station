@@ -1389,3 +1389,6 @@ SurgeryStepHealOrgans: null
 SurgeryInsertKidneys: null
 SurgeryRemoveKidneys: null
 SurgeryStepInsertKidneys: null
+
+# 2026-11-19
+ShardCrystalRandom: CrystalShardSpawner

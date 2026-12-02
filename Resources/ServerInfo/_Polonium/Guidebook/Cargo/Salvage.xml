@@ -102,6 +102,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   Magnes odzysku dostarcza informacji o rodzajach surowców znajdujących się na asteroidzie, co pomaga zdecydować, które z nich należy priorytetowo wydobywać w zależności od aktualnych potrzeb stacji.
 
+  Czasem magnes proponuje asteroidę oznaczoną jako [color=gold]bogate złoże[/color]. Kryje ona znacznie więcej rudy niż zwykła asteroida i bywa w niej żyła diamentów, którą widać na liście surowców jeszcze przed przyciągnięciem.
+
   Magnes trzyma przyciągnięty obiekt przez [bold]6 minut[/bold]. Każdy, kto na nim stoi, widzi ikonę magnesu z odliczaniem. Na 2 minuty i na 30 sekund przed końcem magnes ostrzega przez kanał zaopatrzenia.
 
   Kiedy czas minie, magnes puszcza obiekt, który przez [bold]90 sekund[/bold] odpływa od stacji. To ostatnia chwila, żeby z niego zeskoczyć i wrócić na wahadłowiec. Potem obiekt znika w przestrzeni razem z łupem, którego nikt nie zabrał. Dopóki stoi na nim ktoś żywy, obiekt nie zniknie, ale będzie już daleko od stacji. Ciała zmarłych nie znikają razem z nim, tylko zostają w przestrzeni.

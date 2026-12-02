@@ -942,7 +942,7 @@ public sealed class AbductorLoopTest : GameTest
             Assert.That(cuffSystem.TryAddNewCuffs(specimen, abductor, cuffs, cuffable), Is.True);
             Assert.That(cuffSystem.IsCuffed((specimen, cuffable)), Is.True);
 
-            cuffSystem.Uncuff(specimen, abductor, cuffs, cuffable);
+            cuffSystem.Uncuff((specimen, cuffable), abductor, cuffs);
             Assert.That(cuffSystem.IsCuffed((specimen, cuffable)), Is.False);
         });
     }
