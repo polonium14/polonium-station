@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: ketufaispikinut
-  changes:
-  - message: Ghost roles now work again.
-    type: Fix
-  id: 9671
-  time: '2026-04-27T02:36:33.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43735
 - author: Samuka
   changes:
   - message: The mothership core explodes when destroyed once again!
@@ -5259,3 +5252,23 @@
   id: 10165
   time: '2026-12-02T07:37:59.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1342
+- author: Nikita
+  changes:
+  - message: "Obiekty z magnesu odzysku po ko\u0144cu pola nie znikaj\u0105 od razu,\
+      \ tylko przez 90 sekund odp\u0142ywaj\u0105 od stacji. Dop\xF3ki stoi na nich\
+      \ kto\u015B \u017Cywy, nie znikn\u0105."
+    type: Tweak
+  - message: "Dodano boj\u0119 przestrzenn\u0105. Przykr\u0119cona do obiektu z magnesu\
+      \ i odpalona \u0142adunkiem wybuchowym przybija go w miejscu, a im silniejszy\
+      \ \u0142adunek, tym d\u0142u\u017Cej go trzyma. Jedn\u0105 boj\u0119 mo\u017C\
+      na wzi\u0105\u0107 za darmo z automatu odzysku."
+    type: Add
+  - message: "Kto stoi na obiekcie trzymanym przez magnes albo przybitym boj\u0105\
+      , widzi ikon\u0119 z odliczaniem do jego puszczenia."
+    type: Add
+  - message: "Magnes odzysku ostrzega kana\u0142 zaopatrzenia 2 minuty przed wy\u0142\
+      \u0105czeniem pola."
+    type: Add
+  id: 10166
+  time: '2026-12-02T14:54:08.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1344
