@@ -1,13 +1,6 @@
 ﻿Entries:
 - author: ketufaispikinut
   changes:
-  - message: The voice mask and identity implant now start disabled.
-    type: Tweak
-  id: 9670
-  time: '2026-04-26T17:13:42.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43675
-- author: ketufaispikinut
-  changes:
   - message: Ghost roles now work again.
     type: Fix
   id: 9671
@@ -5258,3 +5251,11 @@
   id: 10164
   time: '2026-12-01T21:41:02.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1341
+- author: Nikita
+  changes:
+  - message: "Poprawiono sprzeczno\u015Bci w wiedze za\u0142ogi o antagonistach w\
+      \ R5"
+    type: Fix
+  id: 10165
+  time: '2026-12-02T07:37:59.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1342
