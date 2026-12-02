@@ -14,7 +14,7 @@ ent-PortableGeneratorSuperPacman = przenośny generator typu S.U.P.E.R.P.A.C.M.A
     .suffix = Uran, 50 kW
 ent-PortableGeneratorJrPacman = przenośny generator typu J.R.P.A.C.M.A.N.
     .desc =
-        Niewielki generator awaryjny przeznaczony do zasilania pojedynczych pomieszczeń.
-        Zasilany paliwem spawalniczym i zapewnia moc do 8 kW.
-        Przeznaczone dla osób w wieku 3 lat i starszych.
+        Niewielki generator, który w razie awarii zasila pojedyncze pomieszczenia.
+        Działa na paliwie spawalniczym i daje moc do 8 kW.
+        Dla osób od 3 lat wzwyż.
     .suffix = Paliwo Spawalnicze, 8 kW
