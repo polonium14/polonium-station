@@ -153,6 +153,7 @@
   abstract: true
   components:
     - type: SalvageMagnetData
+    - type: SalvageMagnetDrift # Polonium: magnet objects drift away and can be moored with a buoy
 
 - type: entity
   id: BaseStationSalvageJobs
