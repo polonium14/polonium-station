@@ -4,7 +4,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._Polonium.CartridgeLoader.Cartridges;
 
 /// <summary>
-/// PDA program for Security: issues fines, prints a ticket for each and lists the unpaid ones. It works only
+/// PDA program for Security: issues fines, prints a ticket for each and lists the unpaid and expired ones. It works only
 /// while the ID card in the PDA passes the program's access reader.
 /// </summary>
 [RegisterComponent, Access(typeof(FinesCartridgeSystem))]

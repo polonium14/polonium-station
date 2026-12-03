@@ -17,7 +17,7 @@ nanobank-login-locked = Locked until { $time }.
 nanobank-login-frozen = The account is frozen.
 nanobank-balance-caption = Balance
 nanobank-amount = { $amount } spesos
-nanobank-fine-details = {$reason} · issued by {$issuer}
+nanobank-fine-details = {$reason} · issued by {$issuer} · pay by {$deadline}
 nanobank-fine-pay = Pay
 nanobank-history-signed-amount = { $positive ->
     [true] +{ $amount }
@@ -78,6 +78,7 @@ nanobank-history-advance-repaid = Advance paid back from the salary
 nanobank-history-fine-issued = [color=red]Fine: {$counterparty}[/color]
 nanobank-history-fine-paid = Fine paid: {$counterparty}
 nanobank-history-fine-cancelled = Fine cancelled: {$counterparty}
+nanobank-history-fine-expired = [color=red]Fine expired unpaid: {$counterparty}[/color]
 nanobank-history-card-payment = Card payment: {$counterparty}
 nanobank-history-card-sale = Card sale: {$counterparty}
 nanobank-history-unknown = Unknown transaction

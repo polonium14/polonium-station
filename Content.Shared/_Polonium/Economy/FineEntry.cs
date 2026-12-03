@@ -3,7 +3,7 @@ using Robust.Shared.Serialization;
 namespace Content.Shared._Polonium.Economy;
 
 /// <summary>
-/// An unpaid fine as a PDA program shows it.
+/// An unpaid or expired fine as a PDA program shows it.
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class FineEntry
@@ -33,6 +33,11 @@ public sealed class FineEntry
     /// Round time at which the fine was issued.
     /// </summary>
     public TimeSpan Time;
+
+    /// <summary>
+    /// Round time by which the fine must be paid, and at which an unpaid fine expires.
+    /// </summary>
+    public TimeSpan Deadline;
 
     /// <summary>
     /// Whether the viewer may cancel this fine: its issuer or the Head of Security.

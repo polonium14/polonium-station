@@ -69,7 +69,7 @@ public static class BankRows
     }
 
     /// <summary>
-    /// An unpaid fine: the amount in red with a pay button, and below it the reason and the issuer.
+    /// An unpaid fine: the amount in red with a pay button, and below it the reason, the issuer and the deadline.
     /// </summary>
     public static Control CreateFineStub(FineEntry fine, Action<int> onPay)
     {
@@ -94,7 +94,8 @@ public static class BankRows
         var details = new RichTextLabel { StyleClasses = { BlankietStyleClass.Muted } };
         details.SetMessage(FormattedMessage.FromUnformatted(Loc.GetString("nanobank-fine-details",
                 ("reason", fine.Reason),
-                ("issuer", fine.IssuedBy))),
+                ("issuer", fine.IssuedBy),
+                ("deadline", PersonalBankHistoryRow.FormatTime(fine.Deadline)))),
             BlankietColors.TextMuted);
 
         var column = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 2 };

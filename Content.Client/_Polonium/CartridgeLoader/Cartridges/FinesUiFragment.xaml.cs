@@ -99,6 +99,7 @@ public sealed partial class FinesUiFragment : BoxContainer
         UpdatePaper();
         UpdateSearch();
         UpdateFines(state.Fines);
+        UpdateExpired(state.ExpiredFines);
     }
 
     private void OnFormEdited()
@@ -212,7 +213,7 @@ public sealed partial class FinesUiFragment : BoxContainer
             ReasonEdit.Text,
             _state?.IssuerName ?? string.Empty,
             amount,
-            _issued == null ? null : (_issued.Id, _issued.Time));
+            _issued == null ? null : (_issued.Id, _issued.Time, _issued.Deadline));
     }
 
     private void UpdateFines(List<FineEntry> fines)
@@ -236,11 +237,22 @@ public sealed partial class FinesUiFragment : BoxContainer
 
         foreach (var fine in fines)
         {
-            FinesContainer.AddChild(CreateStub(fine));
+            FinesContainer.AddChild(CreateStub(fine, "fines-entry-details"));
         }
     }
 
-    private PanelContainer CreateStub(FineEntry fine)
+    private void UpdateExpired(List<FineEntry> fines)
+    {
+        ExpiredPanel.Visible = fines.Count > 0;
+        ExpiredContainer.RemoveAllChildren();
+        foreach (var fine in fines)
+        {
+            ExpiredContainer.AddChild(CreateStub(fine, "fines-expired-details"));
+        }
+    }
+
+    /// <param name="details">Locale string for the line under the name, given the reason, document, times and issuer.</param>
+    private PanelContainer CreateStub(FineEntry fine, LocId details)
     {
         // Name, amount and the button share the top row, so the wrapping details below can take the full width.
         var top = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 8 };
@@ -271,17 +283,18 @@ public sealed partial class FinesUiFragment : BoxContainer
             top.AddChild(cancel);
         }
 
-        var details = new RichTextLabel { StyleClasses = { BlankietStyleClass.Muted } };
-        details.SetMessage(FormattedMessage.FromUnformatted(Loc.GetString("fines-entry-details",
+        var detailsLabel = new RichTextLabel { StyleClasses = { BlankietStyleClass.Muted } };
+        detailsLabel.SetMessage(FormattedMessage.FromUnformatted(Loc.GetString(details,
                 ("reason", fine.Reason),
                 ("document", FineTicketControl.DocumentNumber(fine.Id)),
                 ("time", PersonalBankHistoryRow.FormatTime(fine.Time)),
+                ("deadline", PersonalBankHistoryRow.FormatTime(fine.Deadline)),
                 ("issuer", fine.IssuedBy))),
             BlankietColors.TextMuted);
 
         var column = new BoxContainer { Orientation = LayoutOrientation.Vertical, SeparationOverride = 2 };
         column.AddChild(top);
-        column.AddChild(details);
+        column.AddChild(detailsLabel);
 
         var stub = new PanelContainer { StyleClasses = { BlankietStyleClass.Stub } };
         stub.AddChild(column);

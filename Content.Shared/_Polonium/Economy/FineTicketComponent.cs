@@ -45,6 +45,12 @@ public sealed partial class FineTicketComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public TimeSpan Time;
+
+    /// <summary>
+    /// Round time by which the fine must be paid.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public TimeSpan Deadline;
 }
 
 [Serializable, NetSerializable]

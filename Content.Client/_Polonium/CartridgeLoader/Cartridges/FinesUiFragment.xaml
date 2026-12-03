@@ -50,6 +50,13 @@
                         <PanelContainer StyleClasses="BlankietRule"/>
                     </BoxContainer>
                     <BoxContainer Name="FinesContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4"/>
+
+                    <!-- Fines that expired unpaid, shown only when there are any. -->
+                    <BoxContainer Name="ExpiredPanel" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" Margin="0 8 0 0">
+                        <Label Text="{Loc 'fines-expired-header'}" StyleClasses="BlankietHeading"/>
+                        <PanelContainer StyleClasses="BlankietRule"/>
+                        <BoxContainer Name="ExpiredContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4"/>
+                    </BoxContainer>
                 </BoxContainer>
             </BoxContainer>
         </ScrollContainer>

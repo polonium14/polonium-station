@@ -17,7 +17,7 @@ nanobank-login-locked = Zablokowane do { $time }.
 nanobank-login-frozen = Konto jest zamrożone.
 nanobank-balance-caption = Saldo
 nanobank-amount = { $amount } spesos
-nanobank-fine-details = {$reason} · wystawił: {$issuer}
+nanobank-fine-details = {$reason} · wystawił: {$issuer} · zapłata do {$deadline}
 nanobank-fine-pay = Zapłać
 nanobank-history-signed-amount = { $positive ->
     [true] +{ $amount }
@@ -78,6 +78,7 @@ nanobank-history-advance-repaid = Spłata zaliczki z pensji
 nanobank-history-fine-issued = [color=red]Mandat: {$counterparty}[/color]
 nanobank-history-fine-paid = Zapłacony mandat: {$counterparty}
 nanobank-history-fine-cancelled = Anulowany mandat: {$counterparty}
+nanobank-history-fine-expired = [color=red]Mandat wygasł niezapłacony: {$counterparty}[/color]
 nanobank-history-card-payment = Płatność kartą: {$counterparty}
 nanobank-history-card-sale = Sprzedaż terminalem: {$counterparty}
 nanobank-history-unknown = Nieznana transakcja

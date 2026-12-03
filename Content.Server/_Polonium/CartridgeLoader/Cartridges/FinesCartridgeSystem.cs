@@ -112,6 +112,7 @@ public sealed partial class FinesCartridgeSystem : EntitySystem
         comp.Reason = fine.Reason;
         comp.IssuedBy = fine.IssuedBy;
         comp.Time = fine.Time;
+        comp.Deadline = fine.Deadline;
         Dirty(ticket, comp);
 
         _hands.PickupOrDrop(user, ticket);
@@ -146,6 +147,7 @@ public sealed partial class FinesCartridgeSystem : EntitySystem
         if (authorized)
         {
             state.Fines = _fines.GetFines(card);
+            state.ExpiredFines = _fines.GetExpiredFines();
             state.IssuerName = _fines.GetCardName(card);
             state.LookupNumber = ent.Comp.LookupNumber;
             if (ent.Comp.LookupNumber is { } number && _bank.TryGetAccount(number, out _, out var account))

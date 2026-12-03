@@ -15,6 +15,12 @@ public sealed partial class FinesComponent : Component
     public Dictionary<int, Fine> Fines = new();
 
     /// <summary>
+    /// Fines that expired unpaid this round, oldest first, so Security can still see who didn't pay.
+    /// </summary>
+    [ViewVariables]
+    public List<Fine> Expired = new();
+
+    /// <summary>
     /// Number of the next fine.
     /// </summary>
     [ViewVariables]
@@ -38,4 +44,14 @@ public sealed class Fine
     /// Round time at which the fine was issued.
     /// </summary>
     public TimeSpan Time;
+
+    /// <summary>
+    /// Round time by which the fine must be paid, as programs and the ticket show it.
+    /// </summary>
+    public TimeSpan Deadline;
+
+    /// <summary>
+    /// Game time at which the fine expires if it is still unpaid.
+    /// </summary>
+    public TimeSpan ExpiresAt;
 }

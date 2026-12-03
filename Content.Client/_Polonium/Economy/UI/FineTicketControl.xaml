@@ -38,6 +38,7 @@
             <BoxContainer Orientation="Vertical" HorizontalExpand="True">
                 <Label Text="{Loc 'fines-paper-due'}" StyleClasses="BlankietPaperCaption"/>
                 <Label Name="PaperAmountLabel" StyleClasses="BlankietPaperFigure"/>
+                <Label Name="PaperDeadlineLabel" StyleClasses="BlankietPaperCaption"/>
             </BoxContainer>
             <controls:Barcode Name="PaperBarcode" MinSize="100 24" VerticalAlignment="Bottom"/>
         </BoxContainer>

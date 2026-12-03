@@ -7,24 +7,36 @@ using Content.Shared.Access.Systems;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
+using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
+using Content.Shared.Radio.EntitySystems;
+using Content.Shared.Station.Components;
+using Content.Shared.Station.Systems;
+using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 
 namespace Content.Server._Polonium.Economy;
 
 /// <summary>
 /// Fines issued by Security. A fine waits until the fined crew member pays it with their PIN; the money goes
-/// to the Security department. Its issuer or the Head of Security can cancel it.
+/// to the Security department. Its issuer or the Head of Security can cancel it. A fine still unpaid at its
+/// deadline expires: it can no longer be paid, and Security hears about it on its radio.
 /// </summary>
 public sealed partial class FineSystem : EntitySystem
 {
     [Dependency] private AccessReaderSystem _accessReader = default!;
     [Dependency] private CargoSystem _cargo = default!;
     [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ISharedAdminLogManager _adminLog = default!;
     [Dependency] private PersonalBankSystem _bank = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;
+    [Dependency] private SharedRadioSystem _radio = default!;
+    [Dependency] private StationSystem _station = default!;
 
     /// <summary>
     /// The department that receives fines.
@@ -35,6 +47,58 @@ public sealed partial class FineSystem : EntitySystem
     /// Access that may cancel any fine.
     /// </summary>
     private static readonly ProtoId<AccessLevelPrototype> HeadOfSecurityAccess = "HeadOfSecurity";
+
+    /// <summary>
+    /// How often fines are checked for their deadline. A fine expires at most this late.
+    /// </summary>
+    private static readonly TimeSpan ExpiryCheckInterval = TimeSpan.FromSeconds(1);
+
+    private TimeSpan _deadline;
+    private TimeSpan _nextExpiryCheck;
+
+    /// <summary>
+    /// Fines found past their deadline, reused between checks.
+    /// </summary>
+    private readonly List<Fine> _expiring = new();
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        Subs.CVar(_cfg, CCVars.EconomyFineDeadline, value => _deadline = TimeSpan.FromMinutes(value), true);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var curTime = _timing.CurTime;
+        if (curTime < _nextExpiryCheck)
+            return;
+
+        _nextExpiryCheck = curTime + ExpiryCheckInterval;
+
+        var changed = false;
+        var query = EntityQueryEnumerator<FinesComponent>();
+        while (query.MoveNext(out var station, out var fines))
+        {
+            _expiring.Clear();
+            foreach (var fine in fines.Fines.Values)
+            {
+                if (curTime >= fine.ExpiresAt)
+                    _expiring.Add(fine);
+            }
+
+            foreach (var fine in _expiring)
+            {
+                Expire((station, fines), fine);
+                changed = true;
+            }
+        }
+
+        if (changed)
+            RaiseFinesChanged();
+    }
 
     /// <summary>
     /// Issues a fine with the given ID card. The highest fine is one salary of the fined crew member.
@@ -59,6 +123,7 @@ public sealed partial class FineSystem : EntitySystem
             return "fines-error-amount";
 
         var fines = EnsureComp<FinesComponent>(station.Value);
+        var time = _gameTicker.RoundDuration();
         fine = new Fine
         {
             Id = fines.NextId++,
@@ -67,7 +132,9 @@ public sealed partial class FineSystem : EntitySystem
             Reason = reason,
             IssuedBy = GetCardName(card),
             IssuerAccount = issuerAccount,
-            Time = _gameTicker.RoundDuration(),
+            Time = time,
+            Deadline = time + _deadline,
+            ExpiresAt = _timing.CurTime + _deadline,
         };
         fines.Fines[fine.Id] = fine;
 
@@ -147,23 +214,78 @@ public sealed partial class FineSystem : EntitySystem
                 if (accountNumber != null && fine.AccountNumber != accountNumber)
                     continue;
 
-                var name = _bank.TryGetAccount(fine.AccountNumber, out _, out var account) ? account.OwnerName : string.Empty;
-                entries.Add(new FineEntry
-                {
-                    Id = fine.Id,
-                    AccountNumber = fine.AccountNumber,
-                    Name = name,
-                    Amount = fine.Amount,
-                    Reason = fine.Reason,
-                    IssuedBy = fine.IssuedBy,
-                    Time = fine.Time,
-                    CanCancel = viewerCard != null && CanCancel(viewerCard.Value, fine),
-                });
+                entries.Add(ToEntry(fine, viewerCard != null && CanCancel(viewerCard.Value, fine)));
             }
         }
 
         entries.Sort((a, b) => b.Time.CompareTo(a.Time));
         return entries;
+    }
+
+    /// <summary>
+    /// Fines that expired unpaid this round on every station, newest deadline first. Nobody can cancel them.
+    /// </summary>
+    public List<FineEntry> GetExpiredFines()
+    {
+        var entries = new List<FineEntry>();
+        var query = EntityQueryEnumerator<FinesComponent>();
+        while (query.MoveNext(out var fines))
+        {
+            foreach (var fine in fines.Expired)
+            {
+                entries.Add(ToEntry(fine, false));
+            }
+        }
+
+        entries.Sort((a, b) => b.Deadline.CompareTo(a.Deadline));
+        return entries;
+    }
+
+    private FineEntry ToEntry(Fine fine, bool canCancel)
+    {
+        return new FineEntry
+        {
+            Id = fine.Id,
+            AccountNumber = fine.AccountNumber,
+            Name = _bank.TryGetAccount(fine.AccountNumber, out _, out var account) ? account.OwnerName : string.Empty,
+            Amount = fine.Amount,
+            Reason = fine.Reason,
+            IssuedBy = fine.IssuedBy,
+            Time = fine.Time,
+            Deadline = fine.Deadline,
+            CanCancel = canCancel,
+        };
+    }
+
+    /// <summary>
+    /// Moves a fine past its deadline to the expired ones, so it can no longer be paid, and tells Security.
+    /// </summary>
+    private void Expire(Entity<FinesComponent> station, Fine fine)
+    {
+        station.Comp.Fines.Remove(fine.Id);
+        station.Comp.Expired.Add(fine);
+
+        var name = string.Empty;
+        if (_bank.TryGetAccount(fine.AccountNumber, out var accountStation, out var account))
+        {
+            name = account.OwnerName;
+            _bank.AddHistory(accountStation.Value, account, PersonalBankTransactionKind.FineExpired, 0, fine.Reason);
+        }
+
+        _adminLog.Add(LogType.Economy, LogImpact.Low,
+            $"Fine {fine.Id} of {fine.Amount} spesos on account {fine.AccountNumber} ({name}) expired unpaid on {ToPrettyString(station):station}");
+
+        // Radio needs a source on a map; the station entity itself has no position.
+        if (!TryComp<StationDataComponent>(station, out var data)
+            || _station.GetLargestGrid((station.Owner, data)) is not { } grid
+            || !_proto.TryIndex(SecurityAccount, out var department))
+            return;
+
+        var message = Loc.GetString("fines-radio-expired",
+            ("name", name),
+            ("amount", fine.Amount),
+            ("reason", fine.Reason));
+        _radio.SendRadioMessage(station, message, department.RadioChannel, grid);
     }
 
     private bool CanCancel(EntityUid card, Fine fine)
@@ -210,7 +332,7 @@ public sealed partial class FineSystem : EntitySystem
 }
 
 /// <summary>
-/// Raised broadcast when a fine is issued, cancelled or paid, so open programs refresh.
+/// Raised broadcast when a fine is issued, cancelled, paid or expires, so open programs refresh.
 /// </summary>
 [ByRefEvent]
 public readonly record struct FinesChangedEvent;

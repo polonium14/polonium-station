@@ -27,7 +27,7 @@ public sealed partial class FineTicketWindow : BaseWindow
             ticket.Reason,
             ticket.IssuedBy,
             ticket.Amount,
-            (ticket.FineId, ticket.Time));
+            (ticket.FineId, ticket.Time, ticket.Deadline));
     }
 
     /// <summary>

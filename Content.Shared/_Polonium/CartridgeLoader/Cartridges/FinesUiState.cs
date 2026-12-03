@@ -43,6 +43,11 @@ public sealed class FinesUiState(bool authorized) : BoundUserInterfaceState
     public List<FineEntry> Fines = new();
 
     /// <summary>
+    /// Fines that expired unpaid this round, newest deadline first.
+    /// </summary>
+    public List<FineEntry> ExpiredFines = new();
+
+    /// <summary>
     /// Every personal account, sorted by name, to find who to fine by name instead of by number.
     /// </summary>
     public List<FinesAccountEntry> Accounts = new();

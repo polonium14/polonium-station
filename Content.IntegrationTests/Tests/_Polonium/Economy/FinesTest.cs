@@ -1,16 +1,19 @@
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
+using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server._Polonium.Economy;
 using Content.Server.Cargo.Systems;
 using Content.Shared._Polonium.Economy;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
+using Content.Shared.CCVar;
 using Content.Shared.Mind;
 using Content.Shared.Roles;
 using NUnit.Framework;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 
 namespace Content.IntegrationTests.Tests._Polonium.Economy;
 
@@ -85,6 +88,60 @@ public sealed class FinesTest : GameTest
                 Assert.That(fines.TryCancel(hosCard, second.Id, user), Is.Null);
                 Assert.That(fines.GetFines(null, engineer.Number), Is.Empty);
                 Assert.That(engineer.History.Last().Kind, Is.EqualTo(PersonalBankTransactionKind.FineCancelled));
+            });
+        });
+    }
+
+    /// <summary>
+    /// A fine unpaid at its deadline expires: it leaves the unpaid fines, can no longer be paid, shows among
+    /// the expired ones and is noted in the account history.
+    /// </summary>
+    [Test]
+    [EnsureCVar(Side.Server, typeof(CCVars), nameof(CCVars.EconomyFineDeadline), 0.01f)]
+    public async Task UnpaidFineExpires()
+    {
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+
+        var bank = entMan.System<PersonalBankSystem>();
+        var fines = entMan.System<FineSystem>();
+        var timing = server.ResolveDependency<IGameTiming>();
+
+        Entity<PersonalBankComponent> station = default;
+        PersonalBankAccount engineer = default!;
+        FineEntry fine = default!;
+        var user = EntityUid.Invalid;
+        var start = 0;
+
+        await server.WaitAssertion(() =>
+        {
+            var stationUid = entMan.Spawn();
+            entMan.AddComponent<StationBankAccountComponent>(stationUid);
+            station = (stationUid, entMan.AddComponent<PersonalBankComponent>(stationUid));
+            user = entMan.Spawn();
+
+            var officerCard = entMan.Spawn(SecurityCard, MapCoordinates.Nullspace);
+            OpenAccount(entMan, bank, station, "Oficer", Officer, officerCard);
+            engineer = OpenAccount(entMan, bank, station, "Inżynier", Engineer, entMan.Spawn(PassengerCard, MapCoordinates.Nullspace));
+            start = engineer.Balance;
+
+            Assert.That(fines.TryIssue(officerCard, engineer.Number, 50, "bieganie po korytarzu", user, out _), Is.Null);
+            fine = fines.GetFines(null, engineer.Number).Single();
+            Assert.That(fine.Deadline - fine.Time, Is.EqualTo(TimeSpan.FromMinutes(0.01f)), "The deadline comes from the CVar.");
+        });
+
+        // The deadline is 0.6 seconds and fines are checked every second, so two seconds are enough.
+        await Pair.RunTicksSync((int) Math.Ceiling(2 / timing.TickPeriod.TotalSeconds));
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.Multiple(() =>
+            {
+                Assert.That(fines.GetFines(null, engineer.Number), Is.Empty, "An expired fine is no longer unpaid.");
+                Assert.That(fines.GetExpiredFines().Single().Id, Is.EqualTo(fine.Id));
+                Assert.That(fines.TryPayUnlocked(station, engineer, fine.Id, user), Is.Not.Null, "An expired fine can't be paid.");
+                Assert.That(engineer.Balance, Is.EqualTo(start));
+                Assert.That(engineer.History.Last().Kind, Is.EqualTo(PersonalBankTransactionKind.FineExpired));
             });
         });
     }

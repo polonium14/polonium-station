@@ -36,6 +36,13 @@ public sealed partial class CCVars
         CVarDef.Create("economy.pin_lockout", 2f, CVar.SERVERONLY);
 
     /// <summary>
+    /// Minutes the fined crew member has to pay a fine. After that the fine expires unpaid and Security is told
+    /// on its radio. Changes apply to fines issued afterwards.
+    /// </summary>
+    public static readonly CVarDef<float> EconomyFineDeadline =
+        CVarDef.Create("economy.fine_deadline", 15f, CVar.SERVERONLY);
+
+    /// <summary>
     /// Markup on the department cost of a cargo product ordered with personal money, as a fraction:
     /// 0.1 means 10% more. The whole price goes to the Cargo account. Replicated, so the PDA shows the same price.
     /// </summary>

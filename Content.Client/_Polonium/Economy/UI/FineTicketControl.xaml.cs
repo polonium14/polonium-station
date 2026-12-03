@@ -44,12 +44,12 @@ public sealed partial class FineTicketControl : PanelContainer
     }
 
     /// <summary>
-    /// Fills in the form. The document number, time, barcode and stamp appear only on an issued fine.
+    /// Fills in the form. The document number, time, deadline, barcode and stamp appear only on an issued fine.
     /// </summary>
     /// <param name="name">Owner of the fined account, or null if not known yet.</param>
     /// <param name="number">The fined account number as typed.</param>
-    /// <param name="issued">Number and round time of the issued fine, or null while it is being filled in.</param>
-    public void Fill(string? name, string number, string reason, string issuer, int amount, (int Id, TimeSpan Time)? issued)
+    /// <param name="issued">Number, round time and round-time deadline of the issued fine, or null while it is being filled in.</param>
+    public void Fill(string? name, string number, string reason, string issuer, int amount, (int Id, TimeSpan Time, TimeSpan Deadline)? issued)
     {
         PaperFinedLabel.Text = name == null
             ? number
@@ -60,6 +60,10 @@ public sealed partial class FineTicketControl : PanelContainer
 
         PaperNumberLabel.Text = issued is { } doc ? DocumentNumber(doc.Id) : string.Empty;
         PaperTimeLabel.Text = issued is { } at ? PersonalBankHistoryRow.FormatTime(at.Time) : string.Empty;
+        PaperDeadlineLabel.Visible = issued != null;
+        PaperDeadlineLabel.Text = issued is { } due
+            ? Loc.GetString("fines-paper-deadline", ("deadline", PersonalBankHistoryRow.FormatTime(due.Deadline)))
+            : string.Empty;
         PaperBarcode.Visible = issued != null;
         PaperBarcode.Seed = issued?.Id ?? 0;
         _stamp.Visible = issued != null;
