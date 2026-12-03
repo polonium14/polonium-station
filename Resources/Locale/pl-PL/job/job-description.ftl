@@ -1,6 +1,6 @@
 # Command
 job-description-captain = Utrzymuj funkcjonowanie stację, zlecaj zadania do innych szefów, i wywieraj swoją wolę.
-job-description-ce = Zarządzaj departamentem inżynieryjnym aby zapewnić zasilanie, atmosferę i nieskazitelny stan powłoki stacji.
+job-description-ce = Zarządzaj zasobami i personelem działu Inżynierii, żeby stacja pozostała nienaruszona, sprawna i zdatna do zamieszkania.
 job-description-cmo = Zarządzaj zasobami i personelem departamentu medycznego aby utrzymać załogę przy życiu.
 job-description-hop = Zajmuj się uczciwym przypisywaniem dostępu przy pomocy swojej konsoli ID, zarządzaj departamentem serwisu i opiekuj się Ianem.
 job-description-hos = Zarządzaj siłami ochrony aby byly efektywni, tłum sprzeciwy, i dbaj o bezpieczeństwo innych szefów.
@@ -10,9 +10,9 @@ job-description-rd = Zarządzaj departamentem rozwoju, odblokowywuj technologie,
 job-description-cargotech = Doręczaj pocztę, realizuj zamówienia, pilotuj wahadłowiec logistyczny, kupując i sprzedając towary, oraz dbaj o to, żeby inne działy miały potrzebne zapasy.
 job-description-salvagespec = Przyciągaj magnesem odzysku asteroidy i szczątki, przerabiaj rudę i złom na przydatne materiały, szukaj cennych łupów i odpieraj po drodze niebezpieczną kosmiczną faunę.
 # Engineering
-job-description-atmostech = Optymalizuj układ atmosferyczny stacji, i syntezuj rzadkie gazy do użytku lub sprzedaży.
-job-description-engineer = Utrzymuj główny generator stacji i panele słoneczne działające, optymalizuj sieć energetyczną i przeprowadzaj naprawy w strefach pozbawionych atmosfery przy użyciu swojego skafandra. job-description-ertchaplain = Upewniaj się że ostatnie życzenia załogantów zostaną spełnione.
-job-description-technical-assistant = Naucz się podstaw zarządzania zasilaniem stacji, jak i naprawiania jej powłoki.
+job-description-atmostech = Dbaj o to, żeby na stacji było czym oddychać, utrzymuj w działaniu generator termoelektryczny i syntezuj rzadkie gazy na potrzeby stacji.
+job-description-engineer = Dbaj o działanie sieci energetycznej stacji, naprawiaj uszkodzenia oraz prowadź remonty i rozbudowę.
+job-description-technical-assistant = Naucz się podstaw utrzymywania zasilania stacji i naprawiania uszkodzeń konstrukcji.
 # Medical
 job-description-chemist = Produkuj leki do pracy doktorów, wynajduj etycznie wątpliwe rzadkie chemikalia, i produkuj narzędzia wojny gdy wrogowie pojawią się na stacji.
 job-description-doctor = Diagnozuj i lecz załogantów przy pomocy chemikaliów medycznych, zaawansowanych leków i defibrylatora. Upewnij się, że martwi nie zgniją, i zwłoki są w kostnicy.
@@ -48,7 +48,7 @@ job-description-borg = Pół człowiek, pół maszyna. Wypełniaj swoje prawa, s
 job-description-station-ai = Wykonywuj swoje prawa, służ załodze.
 # Misc.
 job-description-centcommoff = Act as an ambassador to the newest state-of-the-art space station in Nanotrasen's fleet.
-job-description-ertchaplain = Ensure the station crew's last rights are taken care of.
+job-description-ertchaplain = Dopilnuj, żeby członkowie załogi stacji otrzymali ostatnie namaszczenie.
 job-description-ertengineer = Upewniaj się że stacja ma zasilanie i czyste powietrze.
 job-description-ertjanitor = Upewniaj się że stacja jest odpowiednio wyczyszczona — dla morali.
 job-description-ertleader = Prowadź JSR podczas rozwiązywania problemów z zagrożeniami dla własności Nanotrasen.

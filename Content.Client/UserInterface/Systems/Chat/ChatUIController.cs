@@ -185,6 +185,11 @@ public sealed partial class ChatUIController : UIController
     public IReadOnlySet<ChatBox> Chats => _chats;
 
     /// <summary>
+    ///     Shows the speech bubbles of everyone on the map, not only the ones in sight.
+    /// </summary>
+    public bool ShowAllSpeechBubbles { get; set; } // Polonium: replay viewer option
+
+    /// <summary>
     ///     The max amount of characters an entity can send in one message
     /// </summary>
     public int MaxMessageLength => _config.GetCVar(CCVars.ChatMaxMessageLength);
@@ -701,6 +706,13 @@ public sealed partial class ChatUIController : UIController
             }
 
             var otherPos = _transform?.GetMapCoordinates(ent) ?? MapCoordinates.Nullspace;
+
+            // Polonium: replay viewer option
+            if (ShowAllSpeechBubbles && otherPos.MapId == playerPos.MapId)
+            {
+                SetBubbles(bubs, true);
+                continue;
+            }
 
             var distance = (otherPos.Position - playerPos.Position).Length();
 

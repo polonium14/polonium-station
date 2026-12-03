@@ -1,5 +1,5 @@
-role-timer-department-insufficient = Potrzebujesz [color=yellow]{ $time }[/color] więcej czasu gry w [color={ $departmentColor }]{ $department }[/color] aby to odblokować.
-role-timer-department-too-high = Potrzebujesz [color=yellow]{ $time }[/color] mniej czasu gry w [color={ $departmentColor }]{ $department }[/color] aby to odblokować. (Czy naprawdę planujesz wybrać rolę stażysty?)
+role-timer-department-insufficient = Potrzebujesz jeszcze [color=yellow]{ $time }[/color] czasu gry w dziale [color={ $departmentColor }]{ $department }[/color], aby to odblokować.
+role-timer-department-too-high = Masz o [color=yellow]{ $time }[/color] za dużo czasu gry w dziale [color={ $departmentColor }]{ $department }[/color], aby to wybrać. (Czy próbujesz zagrać rolą stażysty?)
 role-timer-overall-insufficient = Potrzebujesz [color=yellow]{ $time }[/color] więcej ogólnego czasu gry aby to odblokować.
 role-timer-overall-too-high = Potrzebujesz [color=yellow]{ $time }[/color] mniej ogólnego czasu gry aby to odblokować. (Czy naprawdę planujesz wybrać rolę stażysty?)
 role-timer-role-insufficient = Potrzebujesz [color=yellow]{ $time }[/color] więcej czasu gry jako [color={ $departmentColor }]{ $job }[/color] aby to wybrać.

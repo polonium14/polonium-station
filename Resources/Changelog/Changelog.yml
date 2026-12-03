@@ -1,34 +1,4 @@
 ﻿Entries:
-- author: Princess-Cheeseballs
-  changes:
-  - message: You can now late join as Traitor
-    type: Tweak
-  - message: Late join antag odds have been lowered to a fixed 50%
-    type: Tweak
-  id: 9668
-  time: '2026-04-25T09:35:40.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43191
-- author: AffleWaffle
-  changes:
-  - message: Fixed Pen Energy dagger not showing it's damage upon activation
-    type: Fix
-  id: 9669
-  time: '2026-04-25T09:51:50.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43720
-- author: ketufaispikinut
-  changes:
-  - message: The voice mask and identity implant now start disabled.
-    type: Tweak
-  id: 9670
-  time: '2026-04-26T17:13:42.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43675
-- author: ketufaispikinut
-  changes:
-  - message: Ghost roles now work again.
-    type: Fix
-  id: 9671
-  time: '2026-04-27T02:36:33.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43735
 - author: Samuka
   changes:
   - message: The mothership core explodes when destroyed once again!
@@ -5258,3 +5228,47 @@
   id: 10162
   time: '2026-11-29T14:45:38.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1337
+- author: Nikita
+  changes:
+  - message: "Magnes odzysku czasem proponuje bogate z\u0142o\u017Ce, czyli asteroid\u0119\
+      \ z dwa razy wi\u0119ksz\u0105 ilo\u015Bci\u0105 rudy. Po\u0142owa takich asteroid\
+      \ ma \u017Cy\u0142\u0119 diament\xF3w."
+    type: Add
+  id: 10163
+  time: '2026-12-01T20:33:10.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1340
+- author: Nikita
+  changes:
+  - message: "Now\u0105 przegl\u0105darka powt\xF3rek"
+    type: Add
+  id: 10164
+  time: '2026-12-01T21:41:02.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1341
+- author: Nikita
+  changes:
+  - message: "Poprawiono sprzeczno\u015Bci w wiedze za\u0142ogi o antagonistach w\
+      \ R5"
+    type: Fix
+  id: 10165
+  time: '2026-12-02T07:37:59.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1342
+- author: Nikita
+  changes:
+  - message: "Obiekty z magnesu odzysku po ko\u0144cu pola nie znikaj\u0105 od razu,\
+      \ tylko przez 90 sekund odp\u0142ywaj\u0105 od stacji. Dop\xF3ki stoi na nich\
+      \ kto\u015B \u017Cywy, nie znikn\u0105."
+    type: Tweak
+  - message: "Dodano boj\u0119 przestrzenn\u0105. Przykr\u0119cona do obiektu z magnesu\
+      \ i odpalona \u0142adunkiem wybuchowym przybija go w miejscu, a im silniejszy\
+      \ \u0142adunek, tym d\u0142u\u017Cej go trzyma. Jedn\u0105 boj\u0119 mo\u017C\
+      na wzi\u0105\u0107 za darmo z automatu odzysku."
+    type: Add
+  - message: "Kto stoi na obiekcie trzymanym przez magnes albo przybitym boj\u0105\
+      , widzi ikon\u0119 z odliczaniem do jego puszczenia."
+    type: Add
+  - message: "Magnes odzysku ostrzega kana\u0142 zaopatrzenia 2 minuty przed wy\u0142\
+      \u0105czeniem pola."
+    type: Add
+  id: 10166
+  time: '2026-12-02T14:54:08.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1344

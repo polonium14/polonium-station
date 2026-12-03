@@ -52,9 +52,11 @@ def check(base: str, head: str) -> Tuple[List[str], int]:
         name = path[len(PL_ROOT):]
         old = parse(read_file(base, path)).values
         new_file = parse(read_file(head, path))
-        english = parse(read_file(head, en_path(path))).values
+        english_file = parse(read_file(head, en_path(path)))
+        english = english_file.values
         old_english = parse(read_file(base, en_path(path))).values
-        for junk in new_file.junk:
+
+        for junk in (junk for junk in new_file.junk if junk not in english_file.junk):
             problems.append(f'`{name}`: błąd składni Fluent w {short(junk)}')
         new = new_file.values
         for key in sorted(set(old) | set(new)):

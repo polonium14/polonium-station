@@ -65,3 +65,24 @@
   - SalvageVendorEquipment
   cost:
     SalvageTicket: 300
+
+- type: listing
+  id: SalvageVendorMooringBuoyFree
+  name: vendor-salvage-mooring-buoy-free
+  description: vendor-salvage-mooring-buoy-desc
+  productEntity: MooringBuoy
+  categories:
+  - SalvageVendorStandard
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: SalvageVendorMooringBuoy
+  name: vendor-salvage-mooring-buoy
+  description: vendor-salvage-mooring-buoy-desc
+  productEntity: MooringBuoy
+  categories:
+  - SalvageVendorEquipment
+  cost:
+    SalvageTicket: 300

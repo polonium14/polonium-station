@@ -5,6 +5,6 @@ ent-CleanerGrenade = czystonat
 ent-TearGasGrenade = granat z gazem łzawiącym
     .desc = Granat do kontroli tłumu z gazem łzawiącym. Powoduje podrażnienie, ból i sprawia, że płaczesz jak bóbr.
 ent-MetalFoamGrenade = granat z metalową pianką
-    .desc = Narzędzie awaryjne do łatania dziur. Prawie tak dobre jak prawdziwe ściany.
+    .desc = Awaryjne narzędzie do łatania wyrw w kadłubie specjalną, szybko zastygającą metalową pianką. Prawie tak dobre jak prawdziwa podłoga!
 ent-AirGrenade = granat powietrzny
     .desc = Specjalny granat chemiczny w stanie stałym, używany do szybkiego uwalniania standardowego powietrza w przestrzeni. Wypełnia do 30 kafelków!
