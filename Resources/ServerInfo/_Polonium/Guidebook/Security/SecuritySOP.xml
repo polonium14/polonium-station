@@ -42,8 +42,33 @@ Stosuj, gdy istnieje podstawa do interwencji wobec podejrzanego, ale nie podją�
 
 [bold]7. Podejmij decyzję:[/bold]
 - [bold]Zwolnij[/bold] — brak podstaw do dalszego postępowania; poinformuj o zakończeniu zatrzymania.
+- [bold]Wystaw mandat[/bold] — gdy wszystkie zarzuty są artykułami stopnia I, a zatrzymany przyjmie mandat. Przejdź do procedury mandatu.
 - [bold]Aresztuj[/bold] — przejdź do procedury aresztowania.
 - [bold]Przekaż[/bold] — przekaż podejrzanego innemu funkcjonariuszowi lub nadzorcy w celu dalszego postępowania.
+
+## Procedura mandatu
+
+Mandat zastępuje zatrzymanie, gdy wszystkie zarzuty są artykułami stopnia I. Zasady i progi: [textlink="Prawo Kosmiczne" link="SpaceLaw"]. Mandat wystawiasz w programie „Mandaty” w PDA z kartą ID z dostępem Ochrony.
+
+[bold]1. Sprawdź recydywę.[/bold] Przejrzyj historię ukaranego w [textlink="rejestrach kryminalnych" link="CriminalRecords"]. Wcześniejszy mandat za ten sam czyn (_XX) podnosi próg o jeden stopień, a powyżej 100% pensji mandatu nie wystawiasz.
+
+[bold]2. Zaproponuj mandat.[/bold] Podaj ustnie artykuł i kwotę. Ukarany może odmówić. Wtedy zatrzymaj go i postępuj według procedury zatrzymania.
+
+[bold]3. Wystaw mandat.[/bold] Dopiero po przyjęciu wpisz w programie ukaranego, kwotę i powód. Powód zaczyna się od artykułu, np. „§102 – kradzież gaśnicy z korytarza”.
+
+[bold]4. Wręcz kwitek.[/bold] Oddaj ukaranemu wydrukowany kwitek i powiedz mu, że ma [bold]15 minut[/bold] na zapłatę w NanoBanku albo w bankomacie.
+
+[bold]5. Zapisz w rejestrach.[/bold] Dopisz mandat do historii ukaranego w [textlink="rejestrach kryminalnych" link="CriminalRecords"]: artykuł, kwotę i godzinę. Program „Mandaty” pokazuje tylko niezapłacone mandaty, więc rejestr jest jedynym śladem do oceny recydywy.
+
+[bold]6. Pilnuj terminu.[/bold] Jeśli mandat po 15 minutach jest nadal niezapłacony, anuluj go w programie i postępuj z ukaranym według [textlink="§200 Nieposłuszeństwo" link="SpaceLawCrimeList"].
+
+Mandat anuluje wystawiający albo [color=#8ec8ff]Komendant[/color]. Anuluj go także wtedy, gdy wystawiłeś go przez pomyłkę albo ukarany okazał się niewinny.
+
+Nie wystawiaj mandatów po to, żeby zasilić konto Ochrony. Mandat służy ukaraniu czynu, a nie zarabianiu na pensje działu.
+
+### Zamrożenie konta
+
+Funkcjonariusz może poprosić [textlink="Kierownika Personelu" link="HoPSOP"] o zamrożenie konta osoby poszukiwanej, skazanej na dożywotni areszt albo podejrzanej o przestępstwo finansowe. Gdy powód minie, poproś o odmrożenie. Zwykły wyrok czasowy nie jest powodem do zamrożenia konta.
 
 ## Procedura aresztowania
 

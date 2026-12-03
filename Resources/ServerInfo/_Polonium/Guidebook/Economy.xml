@@ -2,6 +2,8 @@
 # Ekonomia
 Każdy członek załogi z kartą ID dostaje na początku rundy osobiste konto bankowe. Konto istnieje tylko przez rundę: pieniądze nie przechodzą do następnej. Na koniec rundy podsumowanie pokazuje, ile załoga zarobiła i wydała, oraz trzy najbogatsze osoby (bez opłacanych przez Centralne Dowództwo).
 
+Ta strona opisuje, jak działają urządzenia. Kto i kiedy może ich używać, mówią [textlink="SPO Kierownika Personelu" link="HoPSOP"], [textlink="SPO Ochrony" link="SecuritySOP"], [textlink="SPO Dowództwa" link="CommandSOP"] i [textlink="SPO Działu Serwisowego" link="ServiceSOP"]. Kradzież i oszustwa finansowe opisuje [textlink="Prawo Kosmiczne" link="SpaceLawCrimeList"].
+
 <Box>
   <GuideEntityEmbed Entity="NanoBankCartridge"/>
   <GuideEntityEmbed Entity="SpaceCash"/>
@@ -52,7 +54,7 @@ Ochrona wystawia mandaty w programie „Mandaty” w swoich PDA. Program działa
 
 Po wystawieniu mandatu PDA drukuje kwitek i daje go wystawiającemu do ręki, a gdy ręce są zajęte, kwitek spada pod nogi. Kwitek możesz wręczyć ukaranemu. Pokazuje mandat taki, jaki był w chwili wystawienia, więc nie zmienia się po zapłacie ani anulowaniu. Aktualny stan mandatu sprawdzisz w PDA albo w bankomacie.
 
-Ukarany widzi mandat w NanoBanku i płaci go sam, także z zamrożonego konta. Mandat zapłaci też w bankomacie. Pieniądze trafiają na konto Ochrony. Mandat nie ma terminu: program ochrony pokazuje wszystkie niezapłacone mandaty, a co zrobić z kimś, kto nie płaci, decydują ludzie. Mandat może anulować wystawiający albo Szef Ochrony.
+Ukarany widzi mandat w NanoBanku i płaci go sam, także z zamrożonego konta. Mandat zapłaci też w bankomacie. Pieniądze trafiają na konto Ochrony. Mandat nie ma terminu: program ochrony pokazuje wszystkie niezapłacone mandaty, a co zrobić z kimś, kto nie płaci, decydują ludzie. Mandat może anulować wystawiający albo Szef Ochrony. Kiedy można dać mandat, jakiej wysokości i co grozi za niezapłacenie, opisuje [textlink="Prawo Kosmiczne" link="SpaceLaw"].
 
 ## NanoBank
 Program NanoBank jest w każdym PDA i otwiera konto karty, która jest w PDA. Na początku pokazuje tylko numer konta, właściciela i saldo, więc saldo sprawdzisz bez PIN-u. Żeby zobaczyć resztę, wpisz PIN i zaloguj się.
