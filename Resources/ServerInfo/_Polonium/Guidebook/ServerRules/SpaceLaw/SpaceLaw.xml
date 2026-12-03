@@ -81,7 +81,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   Recydywa, brak zamiaru, stan wyższej konieczności, czynny żal, współpraca, dobrowolne zgłoszenie się, utrudnianie śledztwa oraz ograniczenie do półtorej wartości: [textlink="Okoliczności i wymiar kary" link="SpaceLawModifiers"].
 
   ## Mandaty
-  Gdy wszystkie zarzuty są artykułami stopnia I (§1XX), funkcjonariusz może zamiast zatrzymania zaproponować [bold]mandat[/bold]. Jeżeli choć jeden zarzut ma stopień II lub wyższy, sprawa toczy się zwykłym trybem. Kilka zarzutów stopnia I obejmuje jeden mandat.
+  Gdy wszystkie zarzuty są artykułami stopnia I (§1XX), funkcjonariusz może zamiast aresztowania zaproponować [bold]mandat[/bold]. Jeżeli choć jeden zarzut ma stopień II lub wyższy, sprawa toczy się zwykłym trybem. Kilka zarzutów stopnia I obejmuje jeden mandat, a jego próg wyznacza najcięższy z nich.
 
   Ukarany może odmówić przyjęcia mandatu. Wtedy funkcjonariusz zatrzymuje go z pierwotnych artykułów i sprawa toczy się zwykłym trybem.
 
@@ -90,9 +90,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   - [bold]50%[/bold] pensji: czyn ze szkodą, utrudnieniem pracy innych albo popełniony mimo upomnienia,
   - [bold]100%[/bold] pensji: czyn najcięższy w swoim artykule.
 
-  Ukarany ma [bold]15 minut[/bold] na zapłatę mandatu w NanoBanku albo w bankomacie. Po tym czasie funkcjonariusz anuluje mandat, a ukarany odpowiada z [textlink="§200 Nieposłuszeństwo" link="SpaceLawCrimeList"] w zwykłym trybie.
+  Ukarany ma [bold]15 minut[/bold] na zapłatę mandatu w NanoBanku albo w bankomacie. Godzinę terminu podają kwitek, NanoBank i bankomat. Niezapłacony mandat wygasa po terminie i nie da się go już zapłacić, a ukarany odpowiada z [textlink="§200 Nieposłuszeństwo" link="SpaceLawCrimeList"] w zwykłym trybie.
 
-  Zapłacony mandat liczy się jak odbyta kara, więc ten sam czyn (_XX) popełniony później jest recydywą. Recydywa podnosi mandat o jeden próg: z 25% do 50%, z 50% do 100%. Jeśli mandat musiałby przekroczyć 100% pensji, nie wystawia się go. Sprawcę zatrzymuje się, a wyrok uwzględnia recydywę.
+  Zapłacony mandat liczy się jak odbyta kara, więc ten sam czyn (_XX) popełniony później jest recydywą. Recydywa w którymkolwiek z zarzutów podnosi mandat o jeden próg: z 25% do 50%, z 50% do 100%. Jeśli mandat musiałby przekroczyć 100% pensji, nie wystawia się go. Sprawcę zatrzymuje się, a wyrok uwzględnia recydywę.
 
   Mandat wystawiony bez podstawy albo wyższy niż wynika z powyższych zasad kwalifikuje się jako §206. Procedura wystawiania: [textlink="SPO Ochrony" link="SecuritySOP"].
 
