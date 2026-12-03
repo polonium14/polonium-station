@@ -1,14 +1,13 @@
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Controls;
 using Robust.Client.Graphics;
-using Robust.Client.UserInterface;
-using Robust.Client.UserInterface.Controls;
 
 namespace Content.Client._Polonium.Kitchen.UI;
 
 /// <summary>
 /// A sign printed on the blender's body next to the selector knob. Clicking it turns the knob to that position.
 /// </summary>
-public sealed class GrinderMark : BaseButton
+public sealed class GrinderMark : PixelButton
 {
     private const int TextRise = 4;
 
@@ -25,7 +24,6 @@ public sealed class GrinderMark : BaseButton
 
     public GrinderMark()
     {
-        DefaultCursorShape = CursorShape.Hand;
         MuteSounds = true;
     }
 

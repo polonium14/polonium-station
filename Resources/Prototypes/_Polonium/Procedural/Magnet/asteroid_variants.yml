@@ -1,0 +1,23 @@
+- type: magnetAsteroidVariant
+  id: AsteroidNormal
+  weight: 7
+
+- type: magnetAsteroidVariant
+  id: AsteroidDense
+  weight: 2
+  configs:
+  - BlobAsteroid
+  - SpindlyAsteroid
+  - SwissCheeseAsteroid
+  oreLayerMultiplier: 2
+  extraOre:
+    OreDiamond: 0.5
+  label: salvage-magnet-asteroid-variant-dense
+
+- type: oreDunGen
+  id: OreDiamond
+  replacement: AsteroidRock
+  entity: AsteroidRockDiamond
+  count: 2
+  minGroupSize: 1
+  maxGroupSize: 2

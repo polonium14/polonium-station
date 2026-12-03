@@ -1,9 +1,8 @@
 using System.Numerics;
-using Content.Client._Polonium.Kitchen.UI;
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Controls;
 using Content.Client.Popups;
 using Content.Client.Resources;
-using Content.Shared.CCVar;
 using Content.Shared.Disposal.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -11,9 +10,6 @@ using Robust.Client.Player;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.CustomControls;
-using Robust.Shared.Audio;
-using Robust.Shared.Configuration;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Client._Polonium.Disposal.UI;
@@ -43,10 +39,12 @@ public readonly record struct DisposalDeviceLayout(
 /// <summary>
 /// A disposal or mailing unit drawn as the machine itself: a lever to pull, a mouth to reach into, lamps and keys on the plinth.
 /// </summary>
-public abstract partial class DisposalDeviceWindow : BaseWindow
+/// <remarks>
+/// Both units place and paint everything in the coordinates of the body. The body stands <see cref="DisposalDeviceLayout.Top"/>
+/// below the top of the window and jumps down for a moment when the hatch slams.
+/// </remarks>
+public abstract partial class DisposalDeviceWindow : PixelWindow
 {
-    [Dependency] private IClyde _clyde = default!;
-    [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPlayerManager _player = default!;
@@ -80,24 +78,17 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
     /// </summary>
     private const float BlinkTime = 0.2f;
 
-    private static readonly ProtoId<SoundCollectionPrototype> LeverSounds = "PixelKeyDown";
-
-    private readonly List<(Control Control, UIBox2i Art)> _layout = new();
-    private readonly List<DisposalDeviceLayer> _layers = new();
+    private readonly List<(PixelLayer Layer, UIBox2i Art)> _layers = new();
     private readonly List<Drop> _drops = new();
     private readonly List<Climb> _climbs = new();
     private readonly Dictionary<(string Text, int Width), string> _fitted = new();
     private readonly Dictionary<(string Key, string Value), string> _texts = new();
-    private readonly SoundSpecifier _leverSound = new SoundCollectionSpecifier(LeverSounds);
-    private readonly GrinderSpriteProbe _probe;
-    private readonly PixelKeySoundUIController _keySounds;
     private readonly Texture _body;
-    private readonly DisposalDeviceKey _power;
-    private readonly DisposalDeviceKey _eject;
-    private readonly DisposalDeviceKey _close;
-    private readonly DisposalDeviceKey _mouth;
+    private readonly PixelHotspot _power;
+    private readonly PixelHotspot _eject;
+    private readonly PixelHotspot _close;
+    private readonly PixelHotspot _mouth;
     private readonly Tooltip _statusTip = new();
-    private readonly string _ellipsis = "…";
 
     private HashSet<EntityUid> _known = new();
     private HashSet<EntityUid> _present = new();
@@ -119,15 +110,14 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
 
     protected readonly DisposalDeviceLayout Layout;
     protected readonly PixelFont Font;
-    protected readonly DisposalDeviceGrip Grip;
-    protected readonly DisposalDeviceKey Slip;
+    protected readonly PixelGrip Grip;
+    protected readonly PixelHotspot Slip;
     protected readonly string NoPowerText;
     protected readonly string ReadyText;
     protected readonly string ChargingText;
     protected DisposalDeviceModel? Model;
     protected float LeverPosition;
     protected float Kick;
-    protected bool ReducedMotion;
 
     /// <summary>
     /// Raised by the power key, the eject key and the lever.
@@ -151,44 +141,37 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
 
     protected DisposalDeviceWindow(DisposalDeviceLayout layout)
     {
-        IoCManager.InjectDependencies(this);
-
         Layout = layout;
         Font = PixelFont.Tiny5(_cache);
         _body = _cache.GetTexture(DisposalDeviceArt.TexturePath + layout.Body);
-        _keySounds = UserInterfaceManager.GetUIController<PixelKeySoundUIController>();
-        _probe = new GrinderSpriteProbe(_entMan, _clyde);
 
         NoPowerText = Loc.GetString("polonium-disposal-no-power");
         ReadyText = Loc.GetString("polonium-disposal-ready");
         ChargingText = Loc.GetString("polonium-disposal-charging");
 
-        MouseFilter = MouseFilterMode.Stop;
-        Resizable = false;
-
-        _mouth = new DisposalDeviceKey { MuteSounds = true };
+        _mouth = AddBodyPart(new PixelHotspot { MuteSounds = true }, layout.Mouth);
         _mouth.OnPressed += _ => OnMouth?.Invoke();
-        AddPart(_mouth, layout.Mouth);
 
-        _power = AddKey(UIBox2i.FromDimensions(layout.PowerX, layout.KeyRow, PowerWidth, KeyHeight), Loc.GetString("polonium-disposal-power"));
+        _power = AddBodyKey(UIBox2i.FromDimensions(layout.PowerX, layout.KeyRow, PowerWidth, KeyHeight), Loc.GetString("polonium-disposal-power"));
         _power.OnPressed += _ => OnButton?.Invoke(DisposalUnitUiButton.Power);
 
-        _eject = AddKey(UIBox2i.FromDimensions(layout.EjectX, layout.KeyRow, EjectWidth, KeyHeight), Loc.GetString("polonium-disposal-eject"));
+        _eject = AddBodyKey(UIBox2i.FromDimensions(layout.EjectX, layout.KeyRow, EjectWidth, KeyHeight), Loc.GetString("polonium-disposal-eject"));
         _eject.OnPressed += _ => OnButton?.Invoke(DisposalUnitUiButton.Eject);
 
-        Slip = AddKey(UIBox2i.FromDimensions(layout.SlipX, layout.KeyRow, layout.SlipWidth, KeyHeight), null);
+        Slip = AddBodyKey(UIBox2i.FromDimensions(layout.SlipX, layout.KeyRow, layout.SlipWidth, KeyHeight), null);
 
-        _close = AddKey(UIBox2i.FromDimensions(layout.CloseX, layout.KeyRow, layout.CloseWidth, KeyHeight), Loc.GetString("polonium-disposal-close"));
+        _close = AddBodyKey(UIBox2i.FromDimensions(layout.CloseX, layout.KeyRow, layout.CloseWidth, KeyHeight), Loc.GetString("polonium-disposal-close"));
         _close.OnPressed += _ => Close();
 
-        Grip = new DisposalDeviceGrip();
+        Grip = AddBodyPart(new PixelGrip(), layout.LeverArea);
         Grip.OnGrab += GrabLever;
-        Grip.OnDrag += DragLever;
+        Grip.OnDrag += travel => DragLever(travel.Y);
         Grip.OnRelease += ReleaseLever;
-        AddPart(Grip, layout.LeverArea);
 
         AddLayer(layout.Mouth, DrawDrops);
     }
+
+    protected override Vector2i ArtSize => Layout.Size;
 
     /// <summary>
     /// Tells the window which unit it shows.
@@ -212,23 +195,27 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
     }
 
     /// <summary>
-    /// Adds a control over a part of the picture, placed in the coordinates of the body.
+    /// The place in the window of something whose place is given on the body.
     /// </summary>
-    protected void AddPart(Control control, UIBox2i art)
+    private UIBox2i InWindow(UIBox2i art)
     {
-        AddChild(control);
-        _layout.Add((control, art.Translated(new Vector2i(0, Layout.Top))));
+        return art.Translated(new Vector2i(0, Layout.Top));
     }
 
     /// <summary>
-    /// Adds a key with the sound of a real switch.
+    /// Adds a control over a part of the picture, placed in the coordinates of the body.
     /// </summary>
-    protected DisposalDeviceKey AddKey(UIBox2i art, string? toolTip)
+    protected T AddBodyPart<T>(T part, UIBox2i art) where T : Control
     {
-        var key = new DisposalDeviceKey { ToolTip = toolTip };
-        _keySounds.Attach(key);
-        AddPart(key, art);
-        return key;
+        return AddPart(part, InWindow(art));
+    }
+
+    /// <summary>
+    /// Adds a key that the window paints itself, placed in the coordinates of the body.
+    /// </summary>
+    protected PixelHotspot AddBodyKey(UIBox2i art, string? toolTip)
+    {
+        return AddKey(new PixelHotspot { ToolTip = toolTip }, InWindow(art));
     }
 
     /// <summary>
@@ -236,18 +223,16 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
     /// </summary>
     protected void AddStatusArea(UIBox2i art)
     {
-        AddPart(new Control { MouseFilter = MouseFilterMode.Pass, TooltipSupplier = _ => _statusTip }, art);
+        AddBodyPart(new Control { MouseFilter = MouseFilterMode.Pass, TooltipSupplier = _ => _statusTip }, art);
     }
 
     /// <summary>
-    /// Adds a part drawn over the body and cut off at the given area, which is in the coordinates of the body.
+    /// Adds a part painted over the body and cut off at the given area. Both the area and what is painted
+    /// are in the coordinates of the body.
     /// </summary>
-    protected void AddLayer(UIBox2i art, Action<DisposalDeviceBrush> paint)
+    protected void AddLayer(UIBox2i art, Action<PixelCanvas> paint)
     {
-        var inWindow = art.Translated(new Vector2i(0, Layout.Top));
-        var layer = new DisposalDeviceLayer(inWindow, Layout.Top, (canvas, x, y) => paint(new DisposalDeviceBrush(canvas, Font, x, y)));
-        AddChild(layer);
-        _layers.Add(layer);
+        _layers.Add((AddPart(new PixelLayer(paint) { Origin = -art.TopLeft }), InWindow(art)));
     }
 
     /// <summary>
@@ -258,17 +243,7 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
         if (_fitted.TryGetValue((text, width), out var fitted))
             return fitted;
 
-        var upper = text.ToUpperInvariant();
-        if (Font.Measure(upper) - 1 <= width)
-        {
-            fitted = upper;
-        }
-        else
-        {
-            var count = Font.Fit(upper, width - Font.Measure(_ellipsis));
-            fitted = upper.Substring(0, count).TrimEnd() + _ellipsis;
-        }
-
+        fitted = Font.Ellipsize(text.ToUpperInvariant(), width);
         _fitted[(text, width)] = fitted;
         return fitted;
     }
@@ -310,7 +285,7 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
     /// <summary>
     /// Draws what is specific to this unit on top of its body.
     /// </summary>
-    protected abstract void DrawUnit(DisposalDeviceBrush brush, DisposalDeviceModel model);
+    protected abstract void DrawUnit(PixelCanvas canvas, DisposalDeviceModel model);
 
     /// <summary>
     /// Refreshes the controls and tooltips specific to this unit.
@@ -334,7 +309,6 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
             return;
 
         var dt = args.DeltaSeconds;
-        ReducedMotion = _cfg.GetCVar(CCVars.ReducedMotion);
         model.Refresh();
 
         _blink = (_blink + dt) % (BlinkTime * 2f);
@@ -402,7 +376,7 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
 
     private void GrabLever()
     {
-        _pullFrom = DisposalDeviceArt.Ease(LeverPosition);
+        _pullFrom = PixelMath.Ease(LeverPosition);
         _pullMoved = false;
     }
 
@@ -412,7 +386,7 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
             _pullMoved = true;
 
         if (_pullMoved)
-            LeverPosition = DisposalDeviceArt.Unease(Math.Clamp(LeverAt(_pullFrom, delta), 0f, 1f));
+            LeverPosition = PixelMath.Unease(Math.Clamp(LeverAt(_pullFrom, delta), 0f, 1f));
     }
 
     private void ReleaseLever()
@@ -420,11 +394,11 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
         if (Model is not { } model)
             return;
 
-        if (_pullMoved && DisposalDeviceArt.Ease(LeverPosition) > 0.5f == model.Engaged)
+        if (_pullMoved && PixelMath.Ease(LeverPosition) > 0.5f == model.Engaged)
             return;
 
         _raisedByPlayer = model.Engaged;
-        _keySounds.PlaySignal(_leverSound);
+        KeySounds.PlaySwitch();
         OnButton?.Invoke(DisposalUnitUiButton.Engage);
     }
 
@@ -468,7 +442,7 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
             }
 
             _climbSide = -_climbSide;
-            _probe.Get(uid, Facing(_climbSide));
+            Sprites.Get(uid, Facing(_climbSide));
             _climbs.Add(new Climb(uid, -wait, _climbSide, _nextClimbId++));
             return;
         }
@@ -476,7 +450,7 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
         if (!model.IsItem(uid))
             return;
 
-        _probe.Get(uid);
+        Sprites.Get(uid);
         _drops.Add(new Drop(uid, 0f, 1, 1));
         Kick = InsertKick;
     }
@@ -487,7 +461,7 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
         if (!creature && !model.IsItem(uid))
             return false;
 
-        _probe.Get(uid);
+        Sprites.Get(uid);
         _drops.Add(new Drop(uid, -DropGap * order, -1, creature ? MobScale : 1));
         Kick = TakeKick;
         return true;
@@ -532,7 +506,7 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
     /// </summary>
     private bool Measuring(EntityUid uid, Direction facing, ref float waited, float dt)
     {
-        if (waited >= MeasureLimit || _probe.Get(uid, facing).Palette.Length > 0)
+        if (Measured(uid, facing, waited))
             return false;
 
         waited += dt;
@@ -541,7 +515,7 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
 
     private bool Measured(EntityUid uid, Direction facing, float waited)
     {
-        return waited >= MeasureLimit || _probe.Get(uid, facing).Palette.Length > 0;
+        return waited >= MeasureLimit || Sprites.Get(uid, facing).Measured;
     }
 
     private static Direction Facing(int side)
@@ -589,7 +563,7 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
 
         return time < HopDown
             ? (int) MathF.Ceiling(HopDepth * time / HopDown)
-            : (int) MathF.Round(HopDepth * (1f - DisposalDeviceArt.Ease((time - HopDown) / HopBack)));
+            : (int) MathF.Round(HopDepth * (1f - PixelMath.Ease((time - HopDown) / HopBack)));
     }
 
     private bool TrySprite(EntityUid uid, out SpriteComponent? sprite)
@@ -601,7 +575,7 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
     /// <summary>
     /// Things passing through the mouth, and a faint picture of the held item while the pointer rests on it.
     /// </summary>
-    private void DrawDrops(DisposalDeviceBrush brush)
+    private void DrawDrops(PixelCanvas canvas)
     {
         var mouth = Layout.Mouth;
         var centerX = mouth.Left + mouth.Width / 2;
@@ -610,30 +584,28 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
             if (drop.Time < 0f || !Measured(drop.Uid, Direction.South, drop.Waited) || !TrySprite(drop.Uid, out var sprite))
                 continue;
 
-            var info = _probe.Get(drop.Uid);
+            var info = Sprites.Get(drop.Uid);
             var progress = Math.Min(1f, drop.Time / DropTime);
-            var height = (info.Bottom - info.Top + 1) * drop.Scale;
+            var height = info.Height * drop.Scale;
             var rest = mouth.Top + mouth.Height / 2f + height / 2f;
             var far = (mouth.Height + height) / 1.4f;
             var feet = drop.Direction > 0 ? rest + progress * far : rest + (1f - progress) * far;
-            brush.Entity(drop.Uid, sprite!, centerX - info.CenterX * drop.Scale, (int) MathF.Round(feet) - (info.Bottom + 1) * drop.Scale, drop.Scale);
+            canvas.Entity(drop.Uid, sprite!, centerX - info.CenterX * drop.Scale, (int) MathF.Round(feet) - (info.Bottom + 1) * drop.Scale, new Vector2(drop.Scale));
         }
 
         if (!_mouth.Hovered || _drops.Count > 0 || Model?.Held is not { } held || !TrySprite(held, out var heldSprite))
             return;
 
-        var heldInfo = _probe.Get(held);
-        var heldHeight = heldInfo.Bottom - heldInfo.Top + 1;
-        var heldWidth = heldInfo.Right - heldInfo.Left + 1;
-        var heldFeet = mouth.Top + (mouth.Height + heldHeight) / 2;
-        brush.Entity(held, heldSprite!, centerX - heldInfo.CenterX, heldFeet - (heldInfo.Bottom + 1), 1);
-        brush.Rect(centerX - heldWidth / 2, heldFeet - heldHeight, heldWidth, heldHeight, DisposalDeviceArt.Mouth.WithAlpha(GhostFade));
+        var heldInfo = Sprites.Get(held);
+        var heldFeet = mouth.Top + (mouth.Height + heldInfo.Height) / 2;
+        canvas.Entity(held, heldSprite!, centerX - heldInfo.CenterX, heldFeet - (heldInfo.Bottom + 1), Vector2.One);
+        canvas.Rect(centerX - heldInfo.Width / 2, heldFeet - heldInfo.Height, heldInfo.Width, heldInfo.Height, DisposalDeviceArt.Mouth.WithAlpha(GhostFade));
     }
 
     /// <summary>
     /// Creatures appear right above the mouth, give a small hop and fall in behind its front lip.
     /// </summary>
-    protected void DrawClimbs(DisposalDeviceBrush brush)
+    protected void DrawClimbs(PixelCanvas canvas)
     {
         var mouth = Layout.Mouth;
         var lip = mouth.Top + mouth.Height;
@@ -643,126 +615,100 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
             if (climb.Time < 0f || !Measured(climb.Uid, facing, climb.Waited) || !TrySprite(climb.Uid, out var sprite))
                 continue;
 
-            var info = _probe.Get(climb.Uid, facing);
-            var height = (info.Bottom - info.Top + 1) * MobScale;
+            var info = Sprites.Get(climb.Uid, facing);
+            var height = info.Height * MobScale;
             var progress = Math.Min(1f, climb.Time / ClimbTime);
             float start = Math.Max(mouth.Top + 6, height - 16);
             float end = lip + height + 2;
-            var arc = DisposalDeviceArt.ArcHeight(start, start - MobHop, end);
+            var arc = PixelMath.ArcHeight(start, start - MobHop, end);
             var feet = start + (end - start) * progress - 4f * arc * progress * (1f - progress);
             var x = mouth.Left + mouth.Width / 2f + (climb.Id * 37) % 13 - 6f - climb.Side * 8f * (1f - progress);
-            brush.Entity(climb.Uid, sprite!, (int) MathF.Round(x) - info.CenterX * MobScale, (int) MathF.Round(feet) - (info.Bottom + 1) * MobScale, MobScale, facing);
+            canvas.Entity(climb.Uid, sprite!, (int) MathF.Round(x) - info.CenterX * MobScale, (int) MathF.Round(feet) - (info.Bottom + 1) * MobScale, new Vector2(MobScale), facing);
         }
     }
 
-    protected override DragMode GetDragModeFor(Vector2 relativeMousePos)
+    protected override bool IsOnDevice(Vector2i art)
     {
-        return DragMode.Move;
+        return OnBody(art - new Vector2i(0, Layout.Top));
     }
 
-    protected override bool HasPoint(Vector2 point)
+    /// <summary>
+    /// The layers jump together with the body.
+    /// </summary>
+    protected override void ArrangeParts()
     {
-        var art = (Vector2i) (point * UIScale / PixelCanvas.GetScale(UIScale));
-        return OnBody(new Vector2i(art.X, art.Y - Layout.Top));
-    }
-
-    protected override Vector2 MeasureOverride(Vector2 availableSize)
-    {
-        foreach (var child in Children)
+        foreach (var (layer, art) in _layers)
         {
-            child.Measure(availableSize);
+            Place(layer, art.Translated(new Vector2i(0, _hop)));
         }
-
-        return PixelLayout.Box(UIScale, UIBox2i.FromDimensions(Vector2i.Zero, Layout.Size)).Size;
     }
 
-    protected override Vector2 ArrangeOverride(Vector2 finalSize)
+    protected override void DrawDevice(PixelCanvas canvas)
     {
-        foreach (var (control, art) in _layout)
-        {
-            control.Arrange(PixelLayout.Box(UIScale, art));
-        }
-
-        foreach (var layer in _layers)
-        {
-            layer.Arrange(PixelLayout.Box(UIScale, layer.Art.Translated(new Vector2i(0, _hop))));
-        }
-
-        return finalSize;
-    }
-
-    protected override void Draw(DrawingHandleScreen handle)
-    {
-        base.Draw(handle);
-
-        if (Model is not { } model || PixelSize.X <= 0 || PixelSize.Y <= 0)
+        if (Model is not { } model)
             return;
 
-        _probe.Render(handle);
-
-        var canvas = new PixelCanvas(handle, UIScale);
-        var top = Layout.Top + _hop;
-        canvas.Texture(_body, 0, top);
-        var brush = new DisposalDeviceBrush(canvas, Font, 0, top);
-        DrawUnit(brush, model);
-        DrawKeys(brush, model);
+        var body = canvas.Offset(0, Layout.Top + _hop);
+        body.Texture(_body, 0, 0);
+        DrawUnit(body, model);
+        DrawKeys(body, model);
     }
 
     /// <summary>
     /// The keys on the plinth. They stay lit without power, because they are switches and not screens.
     /// </summary>
-    private void DrawKeys(DisposalDeviceBrush brush, DisposalDeviceModel model)
+    private void DrawKeys(PixelCanvas canvas, DisposalDeviceModel model)
     {
         var y = Layout.KeyRow;
         var x = Layout.PowerX;
         var on = model.SwitchedOn;
         var left = on ? DisposalDeviceArt.RockerDark : DisposalDeviceArt.RockerLight;
         var right = on ? DisposalDeviceArt.RockerLight : DisposalDeviceArt.RockerDark;
-        brush.Rect(x, y, PowerWidth, KeyHeight, DisposalDeviceArt.KeyInk);
-        brush.Rect(x + 1, y + 1, 6, 9, left);
-        brush.Rect(x + 7, y + 1, 6, 9, right);
-        brush.Rect(x + (on ? 7 : 1), y + 1, 6, 1, DisposalDeviceArt.KeyFace);
-        brush.Rect(x + 2, y + 3, 4, 5, DisposalDeviceArt.KeyInk);
-        brush.Rect(x + 3, y + 4, 2, 3, left);
-        brush.Rect(x + 9, y + 3, 2, 5, model.Powered ? DisposalDeviceArt.PowerMark : DisposalDeviceArt.KeyInk);
+        canvas.Rect(x, y, PowerWidth, KeyHeight, DisposalDeviceArt.KeyInk);
+        canvas.Rect(x + 1, y + 1, 6, 9, left);
+        canvas.Rect(x + 7, y + 1, 6, 9, right);
+        canvas.Rect(x + (on ? 7 : 1), y + 1, 6, 1, DisposalDeviceArt.KeyFace);
+        canvas.Rect(x + 2, y + 3, 4, 5, DisposalDeviceArt.KeyInk);
+        canvas.Rect(x + 3, y + 4, 2, 3, left);
+        canvas.Rect(x + 9, y + 3, 2, 5, model.Powered ? DisposalDeviceArt.PowerMark : DisposalDeviceArt.KeyInk);
 
         x = Layout.EjectX;
-        var depth = brush.Key(x, y, EjectWidth, KeyHeight, DisposalDeviceArt.KeyFace, DisposalDeviceArt.KeyHigh, DisposalDeviceArt.KeyLow, _eject.Held);
-        brush.Arrow(x + 6, y + 2 + depth, true, DisposalDeviceArt.KeyInk, 3);
-        brush.Rect(x + 5, y + 5 + depth, 3, 1, DisposalDeviceArt.KeyInk);
-        brush.Rect(x + 3, y + 7 + depth, 7, 1, DisposalDeviceArt.KeyInk);
+        var depth = canvas.FlatKey(x, y, EjectWidth, KeyHeight, DisposalDeviceArt.KeyInk, DisposalDeviceArt.KeyFace, DisposalDeviceArt.KeyHigh, DisposalDeviceArt.KeyLow, _eject.Held);
+        canvas.Arrow(x + 6, y + 2 + depth, true, DisposalDeviceArt.KeyInk, 3);
+        canvas.Rect(x + 5, y + 5 + depth, 3, 1, DisposalDeviceArt.KeyInk);
+        canvas.Rect(x + 3, y + 7 + depth, 7, 1, DisposalDeviceArt.KeyInk);
 
         x = Layout.CloseX;
-        depth = brush.Key(x, y, Layout.CloseWidth, KeyHeight, DisposalDeviceArt.KeyDark, DisposalDeviceArt.KeyDarkHigh, DisposalDeviceArt.KeyDarkLow, _close.Held);
+        depth = canvas.FlatKey(x, y, Layout.CloseWidth, KeyHeight, DisposalDeviceArt.KeyInk, DisposalDeviceArt.KeyDark, DisposalDeviceArt.KeyDarkHigh, DisposalDeviceArt.KeyDarkLow, _close.Held);
         var center = x + (Layout.CloseWidth >> 1);
         for (var i = 0; i < 5; i++)
         {
-            brush.Rect(center - 2 + i, y + 2 + i + depth, 1, 1, DisposalDeviceArt.Cross);
-            brush.Rect(center + 2 - i, y + 2 + i + depth, 1, 1, DisposalDeviceArt.Cross);
+            canvas.Rect(center - 2 + i, y + 2 + i + depth, 1, 1, DisposalDeviceArt.Cross);
+            canvas.Rect(center + 2 - i, y + 2 + i + depth, 1, 1, DisposalDeviceArt.Cross);
         }
     }
 
     /// <summary>
     /// The paper slip in its holder on the plinth.
     /// </summary>
-    protected void DrawSlip(DisposalDeviceBrush brush, string text, bool locked)
+    protected void DrawSlip(PixelCanvas canvas, string text, bool locked)
     {
         var x = Layout.SlipX;
         var y = Layout.KeyRow;
         var width = Layout.SlipWidth;
-        brush.Rect(x, y, width, KeyHeight, DisposalDeviceArt.KeyInk);
-        brush.Rect(x + 1, y + 1, width - 2, 9, DisposalDeviceArt.Paper);
-        brush.Rect(x + 1, y + 8, width - 2, 2, DisposalDeviceArt.PaperLow);
+        canvas.Rect(x, y, width, KeyHeight, DisposalDeviceArt.KeyInk);
+        canvas.Rect(x + 1, y + 1, width - 2, 9, DisposalDeviceArt.Paper);
+        canvas.Rect(x + 1, y + 8, width - 2, 2, DisposalDeviceArt.PaperLow);
         if (!locked)
         {
-            brush.Text(Fit(text, width - 4), x + 2, y + 3, DisposalDeviceArt.Ink);
+            canvas.TextAtCaps(Font, x + 2, y + 3, Fit(text, width - 4), DisposalDeviceArt.Ink);
             return;
         }
 
-        brush.Text(Fit(text, width - 13), x + 2, y + 3, DisposalDeviceArt.PaperFaint);
-        brush.Rect(x + width - 8, y + 5, 5, 4, DisposalDeviceArt.Ink);
-        brush.Rect(x + width - 7, y + 3, 3, 2, DisposalDeviceArt.Ink);
-        brush.Rect(x + width - 6, y + 4, 1, 1, DisposalDeviceArt.Paper);
+        canvas.TextAtCaps(Font, x + 2, y + 3, Fit(text, width - 13), DisposalDeviceArt.PaperFaint);
+        canvas.Rect(x + width - 8, y + 5, 5, 4, DisposalDeviceArt.Ink);
+        canvas.Rect(x + width - 7, y + 3, 3, 2, DisposalDeviceArt.Ink);
+        canvas.Rect(x + width - 6, y + 4, 1, 1, DisposalDeviceArt.Paper);
     }
 
     protected override void ExitedTree()
@@ -770,7 +716,6 @@ public abstract partial class DisposalDeviceWindow : BaseWindow
         base.ExitedTree();
 
         Grip.Drop();
-        _probe.Release();
         _drops.Clear();
         _climbs.Clear();
     }

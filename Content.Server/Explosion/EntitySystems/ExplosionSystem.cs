@@ -324,6 +324,14 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
 
         var posFound = _transformSystem.TryGetMapOrGridCoordinates(uid, out var gridPos, pos);
 
+        // Polonium: lets a space buoy absorb an explosion that goes off in its chamber, a blast it takes whole raises no admin alert
+        var queueing = new Content.Server._Polonium.Explosion.ExplosionQueueingEvent(uid, totalIntensity);
+        RaiseLocalEvent(ref queueing);
+        totalIntensity = queueing.TotalIntensity;
+        if (totalIntensity <= 0)
+            return;
+        // Polonium end
+
         QueueExplosion(mapPos, typeId, totalIntensity, slope, maxTileIntensity, uid, tileBreakScale, maxTileBreak, canCreateVacuum, addLog: false);
 
         if (!addLog)

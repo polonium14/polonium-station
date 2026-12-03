@@ -1,3 +1,4 @@
+using Content.Client._Polonium.Replay;
 using Content.Client.Administration.Managers;
 using Content.Client.Launcher;
 using Content.Client.MainMenu;
@@ -171,6 +172,7 @@ public sealed partial class ContentReplayPlaybackManager
                     _entMan.System<ReplaySpectatorSystem>().SetSpectatorPosition(default);
                 return true;
             case ChatMessage chat:
+                chat = _entMan.System<ReplayViewerSystem>().FilterChatMessage(chat); // Polonium: chat heard near the camera
                 _uiMan.GetUIController<ChatUIController>().ProcessChatMessage(chat, speechBubble: !skipEffects);
                 return true;
         }

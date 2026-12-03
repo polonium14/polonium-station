@@ -126,8 +126,7 @@ public abstract partial class SharedStunSystem
     [SubscribeLocalEvent]
     private void OnCrawlerShutdown(Entity<CrawlerComponent> entity, ref ComponentShutdown args)
     {
-        // Polonium: standing up a deleted mob adds stamina status effects to a terminating entity
-        if (TerminatingOrDeleted(entity))
+        if (args.LifeStage >= EntityLifeStage.Terminating)
             return;
 
         // hate. let me tell you how much i hate...

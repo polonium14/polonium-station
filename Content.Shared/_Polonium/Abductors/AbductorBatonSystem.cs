@@ -16,11 +16,13 @@ using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
+using Robust.Shared.Timing;
 
 namespace Content.Shared._Polonium.Abductors;
 
 public sealed partial class AbductorBatonSystem : EntitySystem
 {
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private ClothingSystem _clothing = default!;
     [Dependency] private MobStateSystem _mobState = default!;
@@ -117,8 +119,8 @@ public sealed partial class AbductorBatonSystem : EntitySystem
             switch (ent.Comp.Mode)
             {
                 case AbductorBatonMode.Stun:
-                    if (HasComp<StaminaComponent>(target))
-                        _stamina.TakeStaminaDamage(target, ent.Comp.StunStamina / staminaTargets, source: args.User, with: ent);
+                    if (TryComp<StaminaComponent>(target, out var stamina))
+                        _stamina.TakeStaminaDamage(target, GetStunDamage(ent.Comp, stamina) / staminaTargets, stamina, args.User, ent);
                     break;
                 case AbductorBatonMode.Sleep:
                     TrySleep(ent, target, args.User);
@@ -146,7 +148,34 @@ public sealed partial class AbductorBatonSystem : EntitySystem
             return;
         }
 
+        var sedation = EnsureComp<AbductorSedationComponent>(target);
+        var now = _timing.CurTime;
+        if (now - sedation.LastHit > ent.Comp.SleepHitWindow)
+            sedation.Hits = 0;
+
+        sedation.Hits++;
+        sedation.LastHit = now;
+        if (sedation.Hits < ent.Comp.SleepHits)
+        {
+            Dirty(target, sedation);
+            _popup.PopupEntity(
+                Loc.GetString("abductor-baton-sleep-progress", ("hits", sedation.Hits), ("needed", ent.Comp.SleepHits)),
+                target,
+                user);
+            return;
+        }
+
+        RemComp<AbductorSedationComponent>(target);
         _status.TryUpdateStatusEffectDuration(target, SleepingSystem.StatusEffectForcedSleeping, ent.Comp.SleepDuration);
+    }
+
+    /// <summary>
+    /// The stamina one hit in stun mode takes, so that the last of <see cref="AbductorBatonComponent.StunHits"/>
+    /// brings a rested target down.
+    /// </summary>
+    public float GetStunDamage(AbductorBatonComponent baton, StaminaComponent stamina)
+    {
+        return stamina.CritThreshold / (Math.Max(1, baton.StunHits) - 0.5f);
     }
 
     private void TryStartCuffing(Entity<AbductorBatonComponent> ent, EntityUid target, EntityUid user)

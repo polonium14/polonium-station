@@ -1,9 +1,7 @@
-using System.Numerics;
-using Content.Client._Polonium.Lathe.UI;
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Controls;
 using Content.Client.Resources;
 using Content.Shared._Polonium.Chemistry;
-using Content.Shared.CCVar;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Popups;
@@ -12,11 +10,8 @@ using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
-using Robust.Client.UserInterface.Controls;
-using Robust.Client.UserInterface.CustomControls;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Configuration;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -26,17 +21,16 @@ namespace Content.Client._Polonium.Chemistry.UI;
 /// <summary>
 /// A bar dispenser drawn as the device it is on its sprite, with a note of what is in the vessel pinned next to it.
 /// </summary>
-public sealed partial class BarDispenserWindow : BaseWindow
+/// <remarks>
+/// The body grows with the number of drinks, so nothing here keeps one place: every part is placed in <see cref="ArrangeParts"/>.
+/// </remarks>
+public sealed partial class BarDispenserWindow : PixelWindow
 {
-    [Dependency] private IClyde _clyde = default!;
-    [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private ILogManager _log = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IResourceCache _cache = default!;
-
-    private const string KeySkinPath = "/Textures/_Polonium/Interface/PixelUi/key_dark.png";
 
     private const int Left = BarDispenserArt.BodyLeft;
     private const int ArtWidth = BarDispenserArt.BodyWidth;
@@ -87,19 +81,16 @@ public sealed partial class BarDispenserWindow : BaseWindow
     private static readonly LocId VolumeTally = "polonium-bar-dispenser-note-volume";
 
     private readonly PixelFont _font;
-    private readonly LatheScreenFont _nameFont;
+    private readonly PixelJersey _nameFont;
     private readonly Texture _controls;
-    private readonly PixelKeySoundUIController _keySounds;
-    private readonly BarSpriteProbe _probe;
-    private readonly BarEntityPainter _painter;
     private readonly BarBottleShelf _shelf;
     private readonly BarDispenserBay _bay;
     private readonly BarLeavingLayer _leaving;
     private readonly PixelKey[] _doseKeys = new PixelKey[Amounts.Length];
-    private readonly BarRoundKey _drain;
-    private readonly BarRoundKey _eject;
-    private readonly BarRoundKey _service;
-    private readonly BarRoundKey _close;
+    private readonly PixelRoundKey _drain;
+    private readonly PixelRoundKey _eject;
+    private readonly PixelRoundKey _service;
+    private readonly PixelRoundKey _close;
     private readonly PixelNote _note;
     private readonly PixelNoteSection _contents;
     private readonly List<PixelNoteRow> _rows = new();
@@ -129,7 +120,6 @@ public sealed partial class BarDispenserWindow : BaseWindow
     private int _noteStamp;
     private bool _noteWritten;
     private bool _serviceMode;
-    private bool _reduced;
 
     public event Action<ItemStorageLocation>? OnDispense;
     public event Action<ItemStorageLocation>? OnEject;
@@ -144,14 +134,9 @@ public sealed partial class BarDispenserWindow : BaseWindow
 
     public BarDispenserWindow()
     {
-        IoCManager.InjectDependencies(this);
-
         _font = PixelFont.Tiny5(_cache);
-        _nameFont = new LatheScreenFont(_cache);
+        _nameFont = new PixelJersey(_cache);
         _controls = _cache.GetTexture(BarDispenserArt.TexturePath + "controls.png");
-        _keySounds = UserInterfaceManager.GetUIController<PixelKeySoundUIController>();
-        _probe = new BarSpriteProbe(_entMan, _clyde);
-        _painter = new BarEntityPainter(_entMan, _clyde);
 
         _doseCaption = new Caption(_font, Loc.GetString("polonium-bar-dispenser-caption-dose"));
         _drainCaption = new Caption(_font, Loc.GetString("polonium-bar-dispenser-caption-drain"));
@@ -167,37 +152,30 @@ public sealed partial class BarDispenserWindow : BaseWindow
         _handsFull = Loc.GetString("polonium-bar-dispenser-hands-full");
         _emptyText = Loc.GetString("polonium-bar-dispenser-note-empty");
 
-        MouseFilter = MouseFilterMode.Stop;
-        Resizable = false;
-
-        _shelf = new BarBottleShelf(_probe, _painter) { Visible = false };
+        _shelf = AddPart(new BarBottleShelf(Sprites, Painter) { Visible = false });
         _shelf.OnPressed += PressDrink;
-        AddChild(_shelf);
 
-        _bay = new BarDispenserBay(_probe, _painter);
+        _bay = AddPart(new BarDispenserBay(Sprites, Painter));
         _bay.OnPressed += insert => OnVesselPressed?.Invoke(insert);
         _bay.OnCue += PlayCue;
-        AddChild(_bay);
 
-        var keySkin = _cache.GetTexture(KeySkinPath);
+        var keySkin = _cache.GetTexture(PixelKit.KeyDark);
         for (var i = 0; i < Amounts.Length; i++)
         {
             var amount = Amounts[i];
-            var key = new PixelKey
+            var key = AddKey(new PixelKey
             {
                 Skin = keySkin,
                 Font = _font,
                 Text = ((int) amount).ToString(),
                 TextColor = DosePrint,
                 ToolTip = Loc.GetString(DoseTip, ("amount", (int) amount)),
-            };
+            });
             key.OnPressed += _ =>
             {
                 _amount = amount;
                 OnAmountSelected?.Invoke(amount);
             };
-            _keySounds.Attach(key);
-            AddChild(key);
             _doseKeys[i] = key;
         }
 
@@ -219,19 +197,19 @@ public sealed partial class BarDispenserWindow : BaseWindow
         _close.ToolTip = Loc.GetString("polonium-bar-dispenser-close");
         _close.OnPressed += _ => Close();
 
-        _note = new PixelNote(_cache.GetTexture(BarDispenserArt.TexturePath + "note.png"), PixelFont.Plain(_cache), NoteWidth)
+        _note = AddPart(new PixelNote(_cache.GetTexture(BarDispenserArt.TexturePath + "note.png"), PixelFont.Plain(_cache), NoteWidth)
         {
             MouseFilter = MouseFilterMode.Pass,
             Interactive = true,
-        };
+        });
         _contents = _note.AddSection(NoteHeading, NoteRows);
         _contents.More = Loc.GetString("polonium-bar-dispenser-note-more");
         _contents.End = Loc.GetString("polonium-bar-dispenser-note-end");
-        AddChild(_note);
 
-        _leaving = new BarLeavingLayer(_probe, _painter);
-        AddChild(_leaving);
+        _leaving = AddPart(new BarLeavingLayer(Sprites, Painter));
     }
+
+    protected override Vector2i ArtSize => new(CanvasWidth, CanvasHeight);
 
     private int BodyTop => Top + (_skin is { ShowContainers: true } ? BarBottleShelf.ArtHeight : BarDispenserArt.LidHeight) - 1;
     private int PanelTop => BodyTop + 3;
@@ -286,9 +264,7 @@ public sealed partial class BarDispenserWindow : BaseWindow
                 if (key.Drink == _armed)
                     PressDrink(key.Drink);
             };
-            _keySounds.Attach(key);
-            AddChild(key);
-            _keys.Add(key);
+            _keys.Add(AddKey(key));
         }
 
         while (_keys.Count > drinks.Count)
@@ -346,12 +322,16 @@ public sealed partial class BarDispenserWindow : BaseWindow
         }
     }
 
-    private BarRoundKey AddRoundKey(UIBox2 icon)
+    private PixelRoundKey AddRoundKey(UIBox2 icon)
     {
-        var key = new BarRoundKey { Atlas = _controls, Icon = icon };
-        _keySounds.Attach(key);
-        AddChild(key);
-        return key;
+        return AddKey(new PixelRoundKey
+        {
+            Atlas = _controls,
+            Face = BarDispenserArt.RoundKey,
+            FaceDown = BarDispenserArt.RoundKeyDown,
+            Icon = icon,
+            LitPrint = BarDispenserArt.Amber,
+        });
     }
 
     private void PressDrink(BarDrink? drink)
@@ -414,7 +394,7 @@ public sealed partial class BarDispenserWindow : BaseWindow
     private void ShowLeaving(BarDrink drink)
     {
         Play(_skin?.ContainerOutSound);
-        if (_reduced || _model is not { } model || _skin is not { } skin || drink.Container is not { } container)
+        if (ReducedMotion || _model is not { } model || _skin is not { } skin || drink.Container is not { } container)
             return;
 
         var drinks = model.Drinks;
@@ -445,12 +425,11 @@ public sealed partial class BarDispenserWindow : BaseWindow
         if (_model is not { } model)
             return;
 
-        _reduced = _cfg.GetCVar(CCVars.ReducedMotion);
         model.Refresh(args.DeltaSeconds);
-        _bay.Advance(model, args.DeltaSeconds, _reduced);
-        _shelf.Advance(model.Drinks, _reduced);
-        _leaving.Advance(args.DeltaSeconds, _reduced);
-        _note.ReducedMotion = _reduced;
+        _bay.Advance(model, args.DeltaSeconds, ReducedMotion);
+        _shelf.Advance(model.Drinks, ReducedMotion);
+        _leaving.Advance(args.DeltaSeconds, ReducedMotion);
+        _note.ReducedMotion = ReducedMotion;
         UpdateControls(model);
         UpdateNote(model);
     }
@@ -533,21 +512,10 @@ public sealed partial class BarDispenserWindow : BaseWindow
         _note.SetRows(_contents, _rows);
     }
 
-    protected override DragMode GetDragModeFor(Vector2 relativeMousePos)
+    protected override bool IsOnDevice(Vector2i art)
     {
-        return DragMode.Move;
-    }
-
-    protected override bool HasPoint(Vector2 point)
-    {
-        var art = ToArt(point);
         return UIBox2i.FromDimensions(Left, Top, ArtWidth, Bottom - Top).Contains(art)
                || UIBox2i.FromDimensions(NoteLeft, NoteTop + NotePin, NoteWidth, NoteHeight - NotePin).Contains(art);
-    }
-
-    private Vector2i ToArt(Vector2 point)
-    {
-        return (Vector2i) (point * UIScale / PixelCanvas.GetScale(UIScale));
     }
 
     protected override void MouseWheel(GUIMouseWheelEventArgs args)
@@ -564,60 +532,36 @@ public sealed partial class BarDispenserWindow : BaseWindow
         args.Handle();
     }
 
-    protected override Vector2 MeasureOverride(Vector2 availableSize)
+    protected override void ArrangeParts()
     {
-        foreach (var child in Children)
-        {
-            child.Measure(availableSize);
-        }
-
-        return PixelLayout.Box(UIScale, 0, 0, CanvasWidth, CanvasHeight).Size;
-    }
-
-    protected override Vector2 ArrangeOverride(Vector2 finalSize)
-    {
-        Place(_shelf, Left, Top, ArtWidth, BarBottleShelf.ArtHeight);
+        Place(_shelf, UIBox2i.FromDimensions(Left, Top, ArtWidth, BarBottleShelf.ArtHeight));
         for (var i = 0; i < _keys.Count; i++)
         {
-            Place(_keys[i], KeysLeft + i % Columns * BarDispenserArt.KeyPitchX, KeyTop(i / Columns - _scroll), BarDispenserArt.KeyWidth, BarDispenserArt.KeyHeight);
+            var left = KeysLeft + i % Columns * BarDispenserArt.KeyPitchX;
+            Place(_keys[i], UIBox2i.FromDimensions(left, KeyTop(i / Columns - _scroll), BarDispenserArt.KeyWidth, BarDispenserArt.KeyHeight));
         }
 
         var band = BandTop;
-        Place(_bay, Left + (ArtWidth - BarDispenserArt.BayWidth) / 2, band + 4, BarDispenserArt.BayWidth, BarDispenserArt.BayHeight);
+        Place(_bay, UIBox2i.FromDimensions(Left + (ArtWidth - BarDispenserArt.BayWidth) / 2, band + 4, BarDispenserArt.BayWidth, BarDispenserArt.BayHeight));
         for (var i = 0; i < _doseKeys.Length; i++)
         {
-            Place(_doseKeys[i], DoseAxis - 26 + i % 3 * 18, band + DoseKeysTop + i / 3 * 13, 17, 12);
+            Place(_doseKeys[i], UIBox2i.FromDimensions(DoseAxis - 26 + i % 3 * 18, band + DoseKeysTop + i / 3 * 13, 17, 12));
         }
 
-        PlaceRound(_drain, RoundAxis - RoundSpread, band + RoundTop);
-        PlaceRound(_eject, RoundAxis + RoundSpread, band + RoundTop);
-        PlaceRound(_service, RoundAxis - RoundSpread, band + RoundTop + RoundPitch);
-        PlaceRound(_close, RoundAxis + RoundSpread, band + RoundTop + RoundPitch);
+        Place(_drain, PixelLayout.Around(RoundAxis - RoundSpread, band + RoundTop, RoundRadius));
+        Place(_eject, PixelLayout.Around(RoundAxis + RoundSpread, band + RoundTop, RoundRadius));
+        Place(_service, PixelLayout.Around(RoundAxis - RoundSpread, band + RoundTop + RoundPitch, RoundRadius));
+        Place(_close, PixelLayout.Around(RoundAxis + RoundSpread, band + RoundTop + RoundPitch, RoundRadius));
 
-        Place(_note, NoteLeft, NoteTop, NoteWidth, NoteHeight);
-        Place(_leaving, 0, 0, CanvasWidth, CanvasHeight);
-        return finalSize;
+        Place(_note, UIBox2i.FromDimensions(NoteLeft, NoteTop, NoteWidth, NoteHeight));
+        Place(_leaving, UIBox2i.FromDimensions(0, 0, CanvasWidth, CanvasHeight));
     }
 
-    private void Place(Control control, int left, int top, int width, int height)
+    protected override void DrawDevice(PixelCanvas canvas)
     {
-        control.Arrange(PixelLayout.Box(UIScale, left, top, width, height));
-    }
-
-    private void PlaceRound(Control key, int centerX, int centerY)
-    {
-        Place(key, centerX - RoundRadius, centerY - RoundRadius, RoundRadius * 2 + 1, RoundRadius * 2 + 1);
-    }
-
-    protected override void Draw(DrawingHandleScreen handle)
-    {
-        base.Draw(handle);
-
-        _probe.Render(handle);
         if (_skin is not { } skin)
             return;
 
-        var canvas = new PixelCanvas(handle, UIScale);
         var ink = BarDispenserArt.Ink;
         if (!skin.ShowContainers)
         {
@@ -629,8 +573,7 @@ public sealed partial class BarDispenserWindow : BaseWindow
 
         var top = BodyTop;
         var height = Bottom - top;
-        canvas.Rect(Left, top, ArtWidth, height, ink);
-        canvas.Rect(Left + 1, top + 1, ArtWidth - 2, height - 2, skin.Body);
+        canvas.OutlinedRect(Left, top, ArtWidth, height, ink, skin.Body);
         canvas.Rect(Left + 1, top + 1, ArtWidth - 2, 1, skin.BodyLight);
         canvas.Rect(Left + 1, top + height - 3, ArtWidth - 2, 2, skin.BodyShade);
 
@@ -638,8 +581,7 @@ public sealed partial class BarDispenserWindow : BaseWindow
         canvas.Rect(Left + 1, band - 1, ArtWidth - 2, 1, skin.BodyShade);
         canvas.Rect(Left + 1, band, ArtWidth - 2, 1, skin.BodyLight);
 
-        canvas.Rect(Left + 5, PanelTop, ArtWidth - 10, PanelHeight, ink);
-        canvas.Rect(Left + 6, PanelTop + 1, ArtWidth - 12, PanelHeight - 2, skin.Well);
+        canvas.OutlinedRect(Left + 5, PanelTop, ArtWidth - 10, PanelHeight, ink, skin.Well);
         if (_rowsTotal > _rowsShown)
         {
             // More rows than the panel shows: a thin slider at its right edge tells where the shown ones are.
@@ -657,25 +599,17 @@ public sealed partial class BarDispenserWindow : BaseWindow
         _closeCaption.Draw(canvas, RoundAxis + RoundSpread, captions + RoundPitch, skin.Print);
     }
 
-    protected override void ExitedTree()
-    {
-        base.ExitedTree();
-
-        _probe.Release();
-        _painter.Release();
-    }
-
     /// <summary>
     /// A word printed on the body, centred on a column.
     /// </summary>
     private readonly struct Caption(PixelFont font, string text)
     {
-        private readonly int _width = font.Measure(text) - 1;
+        private readonly int _width = font.Width(text);
 
         /// <param name="top">The row the tops of the capital letters stand on.</param>
         public void Draw(PixelCanvas canvas, int axis, int top, Color color)
         {
-            canvas.Text(font, axis - _width / 2, top - font.CapTop, text, color);
+            canvas.TextAtCaps(font, axis - _width / 2, top, text, color);
         }
     }
 }

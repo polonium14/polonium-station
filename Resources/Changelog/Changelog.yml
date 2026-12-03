@@ -1,105 +1,4 @@
 ﻿Entries:
-- author: Princess-Cheeseballs
-  changes:
-  - message: Dragons and other flying mobs no longer continue sliding while dead.
-    type: Fix
-  id: 9661
-  time: '2026-04-24T09:31:53.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/38691
-- author: K-Dynamic
-  changes:
-  - message: Detectives can now choose to start the shift in a winter coat.
-    type: Tweak
-  id: 9662
-  time: '2026-04-24T10:07:05.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/39044
-- author: zHonys
-  changes:
-  - message: Falling asleep while crit will no longer cause you to say whatever is
-      typed in your chatbox.
-    type: Fix
-  id: 9663
-  time: '2026-04-24T10:48:17.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/37572
-- author: JacksonBailey
-  changes:
-  - message: Windoors no longer close on their own when someone is standing in them.
-    type: Tweak
-  id: 9664
-  time: '2026-04-24T11:52:23.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/40519
-- author: Princess-Cheeseballs
-  changes:
-  - message: Randomly generated characters will now be colored correctly.
-    type: Fix
-  id: 9665
-  time: '2026-04-24T15:57:58.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43380
-- author: Tuchila-Adi-Bogdan
-  changes:
-  - message: You can no longer eat with the radiation hood on.
-    type: Tweak
-  id: 9666
-  time: '2026-04-24T17:31:12.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43699
-- author: Princess-Cheeseballs
-  changes:
-  - message: You can now boil snails alive in the microwave.
-    type: Add
-  - message: Blood volume has been doubled.
-    type: Tweak
-  - message: Many chef recipes have been changed so the final result better matches
-      the ingredients put in. This means overall the nutritional value of the chef's
-      meals have increased.
-    type: Tweak
-  - message: Many chef recipes have had their ingredients changed
-    type: Tweak
-  - message: Most slicable foods now give a lot more slices.
-    type: Tweak
-  - message: Reagent container sizes have been standardized, at a base of 30 units
-      per inventory square. Most containers can now hold more than they did before.
-    type: Tweak
-  - message: Chemical jugs and bar jugs are now Large (2x4) items.
-    type: Tweak
-  - message: Buckets now hold 360u and are 3x4 items.
-    type: Tweak
-  - message: Nukie medical duffel bag now comes with a bicaridine jug, a mixed puncturase
-      & tranexamic acid jug, a mixed dermaline & pyrazine jug, and a mixed saline
-      & dexalin plus jug.
-    type: Tweak
-  id: 9667
-  time: '2026-04-25T02:15:12.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43412
-- author: Princess-Cheeseballs
-  changes:
-  - message: You can now late join as Traitor
-    type: Tweak
-  - message: Late join antag odds have been lowered to a fixed 50%
-    type: Tweak
-  id: 9668
-  time: '2026-04-25T09:35:40.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43191
-- author: AffleWaffle
-  changes:
-  - message: Fixed Pen Energy dagger not showing it's damage upon activation
-    type: Fix
-  id: 9669
-  time: '2026-04-25T09:51:50.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43720
-- author: ketufaispikinut
-  changes:
-  - message: The voice mask and identity implant now start disabled.
-    type: Tweak
-  id: 9670
-  time: '2026-04-26T17:13:42.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43675
-- author: ketufaispikinut
-  changes:
-  - message: Ghost roles now work again.
-    type: Fix
-  id: 9671
-  time: '2026-04-27T02:36:33.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43735
 - author: Samuka
   changes:
   - message: The mothership core explodes when destroyed once again!
@@ -5243,3 +5142,133 @@
   id: 10155
   time: '2026-11-27T14:59:33.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1330
+- author: Pinkscreen
+  changes:
+  - message: "Otwarta przesy\u0142ka w LogiAppie nie zmienia ju\u017C statusu na \u201E\
+      Zniszczona\u201D po wyrzuceniu albo zutylizowaniu."
+    type: Fix
+  id: 10156
+  time: '2026-11-28T14:11:12.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1328
+- author: Czuat
+  changes:
+  - message: "Naprawiono wytwarzanie stroju atmosja\u0144skiego z metalicznego wodoru"
+    type: Fix
+  id: 10157
+  time: '2026-11-28T15:38:09.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1332
+- author: Saver310
+  changes:
+  - message: Dodano butelki Dr. Gibba!
+    type: Add
+  id: 10158
+  time: '2026-11-28T15:37:22.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1327
+- author: Nikita
+  changes:
+  - message: "Okno mikrofal\xF3wki z otwartymi drzwiczkami nie przechwytuje ju\u017C\
+      \ klikni\u0119\u0107 po swojej lewej stronie."
+    type: Fix
+  id: 10159
+  time: '2026-11-28T16:47:18.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1334
+- author: Nikita
+  changes:
+  - message: "Dodano skaner masy na statek abduktor\xF3w"
+    type: Add
+  id: 10160
+  time: '2026-11-28T16:47:07.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1335
+- author: GibMeClay
+  changes:
+  - message: "Rola Brigmedica dost\u0119pna na mapach : Atlas, Cluster, Gax, Packed"
+    type: Tweak
+  id: 10161
+  time: '2026-11-28T16:57:22.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1329
+- author: Nikita
+  changes:
+  - message: "Po zape\u0142nieniu rejestru Kurator przysy\u0142a porywaczom hipotezy\
+      \ o za\u0142odze, kt\xF3re sprawdza si\u0119 impulsem do gruczo\u0142u albo\
+      \ zamian\u0105 umys\u0142\xF3w dw\xF3ch okaz\xF3w."
+    type: Add
+  - message: "Na koniec rundy Kurator wystawia werdykt z przebiegu bada\u0144 porywaczy."
+    type: Add
+  - message: "Statek porywaczy ma konsol\u0119 nap\u0119du, kt\xF3ra ukrywa go przed\
+      \ radarami i przenosi skokiem w inne miejsce w pobli\u017Cu stacji. Zasila j\u0105\
+      \ sygna\u0142 gruczo\u0142\xF3w pracuj\u0105cych w za\u0142odze."
+    type: Add
+  - message: "Po kilku potwierdzonych hipotezach porywacze mog\u0105 uruchomi\u0107\
+      \ rezonans, podczas kt\xF3rego wszystkie czynne gruczo\u0142y na stacji dzia\u0142\
+      aj\u0105 falami przez kilka minut."
+    type: Add
+  - message: "Gruczo\u0142, kt\xF3ry pracowa\u0142 w czyim\u015B ciele, mo\u017Cna\
+      \ po wyj\u0119ciu zamieni\u0107 na punkty bada\u0144 albo sprzeda\u0107 dro\u017C\
+      ej ni\u017C zwyk\u0142y narz\u0105d."
+    type: Add
+  - message: "Obaj porywacze mog\u0105 naraz patrze\u0107 przez konsol\u0119 obserwacyjn\u0105\
+      , ale steruje ni\u0105 tylko jeden z nich."
+    type: Add
+  - message: "Duch, kt\xF3ry obserwuje porywacza przy konsoli obserwacyjnej, widzi\
+      \ to samo co on."
+    type: Add
+  - message: "Pa\u0142ka porywacza powala i usypia dopiero po trzech trafieniach."
+    type: Tweak
+  - message: "Pod\u0142oga statku porywaczy ma now\u0105 tekstur\u0119, na kt\xF3\
+      rej lepiej wida\u0107 le\u017C\u0105ce przedmioty."
+    type: Tweak
+  - message: "\u015Aciany statku porywaczy s\u0105 wytrzymalsze."
+    type: Tweak
+  - message: "Gruczo\u0142, kt\xF3ry podmienia s\u0142owa nosiciela na przekle\u0144\
+      stwa, odzywa si\u0119 cz\u0119\u015Bciej."
+    type: Tweak
+  - message: "Ze statku porywaczy usuni\u0119to konsol\u0119 ukrywania statku, jej\
+      \ rol\u0119 przej\u0119\u0142a konsola nap\u0119du."
+    type: Remove
+  id: 10162
+  time: '2026-11-29T14:45:38.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1337
+- author: Nikita
+  changes:
+  - message: "Magnes odzysku czasem proponuje bogate z\u0142o\u017Ce, czyli asteroid\u0119\
+      \ z dwa razy wi\u0119ksz\u0105 ilo\u015Bci\u0105 rudy. Po\u0142owa takich asteroid\
+      \ ma \u017Cy\u0142\u0119 diament\xF3w."
+    type: Add
+  id: 10163
+  time: '2026-12-01T20:33:10.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1340
+- author: Nikita
+  changes:
+  - message: "Now\u0105 przegl\u0105darka powt\xF3rek"
+    type: Add
+  id: 10164
+  time: '2026-12-01T21:41:02.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1341
+- author: Nikita
+  changes:
+  - message: "Poprawiono sprzeczno\u015Bci w wiedze za\u0142ogi o antagonistach w\
+      \ R5"
+    type: Fix
+  id: 10165
+  time: '2026-12-02T07:37:59.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1342
+- author: Nikita
+  changes:
+  - message: "Obiekty z magnesu odzysku po ko\u0144cu pola nie znikaj\u0105 od razu,\
+      \ tylko przez 90 sekund odp\u0142ywaj\u0105 od stacji. Dop\xF3ki stoi na nich\
+      \ kto\u015B \u017Cywy, nie znikn\u0105."
+    type: Tweak
+  - message: "Dodano boj\u0119 przestrzenn\u0105. Przykr\u0119cona do obiektu z magnesu\
+      \ i odpalona \u0142adunkiem wybuchowym przybija go w miejscu, a im silniejszy\
+      \ \u0142adunek, tym d\u0142u\u017Cej go trzyma. Jedn\u0105 boj\u0119 mo\u017C\
+      na wzi\u0105\u0107 za darmo z automatu odzysku."
+    type: Add
+  - message: "Kto stoi na obiekcie trzymanym przez magnes albo przybitym boj\u0105\
+      , widzi ikon\u0119 z odliczaniem do jego puszczenia."
+    type: Add
+  - message: "Magnes odzysku ostrzega kana\u0142 zaopatrzenia 2 minuty przed wy\u0142\
+      \u0105czeniem pola."
+    type: Add
+  id: 10166
+  time: '2026-12-02T14:54:08.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1344
