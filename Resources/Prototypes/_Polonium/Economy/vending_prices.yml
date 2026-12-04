@@ -33,7 +33,20 @@
   - DrinkSpaceUpCan
   - DrinkStarkistCan
   - DrinkTeapot
+  - FoodCondimentPacketAstrotame
+  - FoodCondimentPacketBbq
+  - FoodCondimentPacketColdsauce
+  - FoodCondimentPacketCornoil
+  - FoodCondimentPacketHorseradish
+  - FoodCondimentPacketHotsauce
+  - FoodCondimentPacketKetchup
+  - FoodCondimentPacketMustard
+  - FoodCondimentPacketPepper
+  - FoodCondimentPacketSalt
   - FoodCondimentPacketSoy
+  - FoodCondimentPacketSugar
+  - MicroManipulatorStockPart
+  - PowerCellSmallPrinted
 
 - type: vendingPriceTier
   id: VendingPrice10
@@ -44,11 +57,14 @@
   - FoodBagel
   - FoodBagelPoppy
   - FoodBakedBunHoney
+  - FoodCondimentBottleKetchup
   - FoodDonutApple
   - FoodDonutBungo
   - FoodDonutChocolate
   - FoodDonutPink
   - FoodDonutPoison
+  - FoodShakerPepper
+  - FoodShakerSalt
   - FoodSnackBoritos
   - FoodSnackCheesie
   - FoodSnackChips
@@ -65,18 +81,21 @@
   - FoodSnackSus
   - FoodSnackSwirlLollipop
   - FoodSnackSyndi
+  - LeftArmBorg
   - Matchbox
   - PackPaperRollingFilters
   - PairedChopsticks
   - Paper
   - PaperCNCSheet
   - PokerChip10000
+  - ReagentContainerMayo
   - d6Dice
 
 - type: vendingPriceTier
   id: VendingPrice15
   price: 15
   items:
+  - ClothingHandsGlovesColorYellowBudget
   - ClothingNeckAllyPin
   - ClothingNeckAroacePin
   - ClothingNeckAromanticPin
@@ -118,8 +137,18 @@
   id: VendingPrice25
   price: 25
   items:
+  - AloeSeeds
+  - AmbrosiaVulgarisSeeds
+  - AppleSeeds
+  - BananaSeeds
+  - BerrySeeds
   - BooksBag
+  - CabbageSeeds
   - CardBoxBlack
+  - CarrotSeeds
+  - ChanterelleSeeds
+  - CherrySeeds
+  - ChiliSeeds
   - ClothingEyesBlindfold
   - ClothingEyesGlasses
   - ClothingEyesGlassesCheapSunglasses
@@ -207,18 +236,54 @@
   - ClothingShoesSandalsWhiteSocks
   - ClothingUnderSocksBee
   - ClothingUnderSocksCoder
+  - CocoaSeeds
+  - CornSeeds
+  - CottonSeeds
   - DiceBag
+  - EggplantSeeds
+  - FlyAmanitaSeeds
+  - GalaxythistleSeeds
+  - GarlicSeeds
+  - GrapeSeeds
   - GrassBattlemap
   - GroundTobacco
   - Igniter
+  - LemonSeeds
   - Lighter
+  - LimeSeeds
+  - LingzhiSeeds
   - MoonBattlemap
+  - OatSeeds
+  - OnionRedSeeds
+  - OnionSeeds
+  - OrangeSeeds
+  - PeaSeeds
+  - PineappleSeeds
+  - PoppySeeds
+  - PotatoSeeds
+  - PumpkinSeeds
+  - RiceSeeds
   - SandBattlemap
   - Saw
   - ShipBattlemap
   - SnowBattlemap
+  - SoybeanSeeds
+  - SugarcaneSeeds
+  - TeaPlantSeeds
+  - TobaccoSeeds
+  - TomatoSeeds
   - Tourniquet
+  - TowercapSeeds
   - ToyHammer
+  - WatermelonSeeds
+  - WheatSeeds
+
+- type: vendingPriceTier
+  id: VendingPrice30
+  price: 30
+  items:
+  - Crowbar
+  - Wrench
 
 - type: vendingPriceTier
   id: VendingPrice35
@@ -243,6 +308,9 @@
   items:
   - CigPackMixed
   - ClothingBeltStorageWaistbag
+  - Screwdriver
+  - SprayPainterAmmo
+  - Wirecutter
 
 - type: vendingPriceTier
   id: VendingPrice50
@@ -304,13 +372,18 @@
   - ClothingUniformJumpsuitKimono
   - ClothingUniformJumpsuitTacticool
   - ClothingUniformRandomShorts
+  - FlashlightLantern
   - FlippoLighter
   - Magic9Ball
   - ParchisBoard
   - PlushieSharkBlue
   - PlushieSharkGrey
   - PlushieSharkPink
+  - ProximitySensor
+  - RemoteSignaller
   - SmokingPipeFilledTobacco
+  - SprayPainter
+  - Welder
 
 - type: vendingPriceTier
   id: VendingPrice65
@@ -322,6 +395,13 @@
   - CigPackRed
 
 - type: vendingPriceTier
+  id: VendingPrice70
+  price: 70
+  items:
+  - Multitool
+  - NetworkConfigurator
+
+- type: vendingPriceTier
   id: VendingPrice75
   price: 75
   items:
@@ -330,6 +410,12 @@
   - ClothingShoesBling
   - NanotrasenFlippo
   - Vape
+
+- type: vendingPriceTier
+  id: VendingPrice85
+  price: 85
+  items:
+  - CableApcStack
 
 - type: vendingPriceTier
   id: VendingPrice95
@@ -374,13 +460,21 @@
   - CostumeBundleShrineMaiden
   - CostumeBundleSkub
   - CostumeBundleWitch
+  - GasAnalyzer
   - LuxuryPen
   - MysteryFigureBox
+
+- type: vendingPriceTier
+  id: VendingPrice110
+  price: 110
+  items:
+  - TRayScanner
 
 - type: vendingPriceTier
   id: VendingPrice150
   price: 150
   items:
+  - ClothingHandsGlovesColorYellow
   - CostumeBundleYakuza
 
 - type: vendingPriceTier

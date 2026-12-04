@@ -23,4 +23,11 @@ public sealed partial class PaidVendingMachineComponent : Component
     /// </summary>
     [DataField]
     public HashSet<EntProtoId> FreeItems = new();
+
+    /// <summary>
+    /// Makes every item free. For a machine whose parent is paid but which itself hands out work equipment,
+    /// such as the seed vendor locked to Hydroponics, because a child prototype can't remove a component.
+    /// </summary>
+    [DataField]
+    public bool AllItemsFree;
 }

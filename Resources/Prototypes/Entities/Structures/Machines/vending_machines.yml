@@ -195,6 +195,13 @@
   components:
   - type: VendingMachine
     pack: CondimentInventory
+  - type: PaidVendingMachine # Polonium: condiment packets are paid, the plastic cutlery and plates stay free
+    freeItems:
+    - ForkPlastic
+    - SpoonPlastic
+    - KnifePlastic
+    - FoodPlatePlastic
+    - FoodPlateSmallPlastic
   - type: VendingMachineVisuals
     offState: off
   - type: Sprite
@@ -1021,6 +1028,7 @@
   components:
   - type: VendingMachine
     pack: MegaSeedServitorInventory
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -1048,6 +1056,8 @@
   id: VendingMachineSeeds
   suffix: Hydroponics
   components:
+  - type: PaidVendingMachine # Polonium: the public seed vendor is paid, but Hydroponics gets its work seeds for free
+    allItemsFree: true
   - type: AccessReader
     access: [["Hydroponics"]]
 
@@ -1091,9 +1101,10 @@
   components:
   - type: VendingMachine
     pack: SustenanceInventory
-  - type: PaidVendingMachine # Polonium: prisoners can't pay, so the emagged Nukie can, priced elsewhere, stays free here
+  - type: PaidVendingMachine # Polonium: prisoners can't pay, so the emagged Nukie can and the ketchup, priced elsewhere, stay free here
     freeItems:
     - DrinkNukieCan
+    - FoodCondimentPacketKetchup
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -1269,6 +1280,7 @@
   components:
   - type: VendingMachine
     pack: VendomatInventory
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -1334,6 +1346,7 @@
   components:
   - type: VendingMachine
     pack: YouToolInventory
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded

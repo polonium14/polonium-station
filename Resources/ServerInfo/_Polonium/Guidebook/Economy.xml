@@ -83,17 +83,18 @@ Karty nie wyjmiesz z bankomatu ręką. Przed podaniem PIN-u odda ci ją przycisk
 Mocno uszkodzony bankomat psuje się i wyrzuca kartę. Działa znowu, gdy ktoś naprawi go spawarką.
 
 ## Płatne automaty
-Część automatów jest płatna: z papierosami, grami, ubraniami, kostiumami i przypinkami, a także z przekąskami, napojami, gorącymi napojami i zestawami Happy Honk. Cena płatnej pozycji jest w rogu jej okienka w automacie. Ta sama rzecz kosztuje tyle samo w każdym automacie.
+Część automatów jest płatna: z papierosami, grami, ubraniami, kostiumami i przypinkami, a także z przekąskami, napojami, gorącymi napojami i zestawami Happy Honk. Płatne są też publiczne automaty, z których każdy weźmie coś bez dostępu: z narzędziami (YouTool), częściami (Vendomat), nasionami i przyprawami. Cena płatnej pozycji jest w rogu jej okienka w automacie. Ta sama rzecz kosztuje tyle samo w każdym automacie.
 
 <Box>
   <GuideEntityEmbed Entity="VendingMachineCigs"/>
   <GuideEntityEmbed Entity="VendingMachineCola"/>
   <GuideEntityEmbed Entity="VendingMachineCoffee"/>
+  <GuideEntityEmbed Entity="VendingMachineYouTool"/>
 </Box>
 
-Płacisz kartą ID, którą masz w PDA albo w ręce, bez PIN-u. Każdy zakup trafia do historii konta w NanoBanku, a pieniądze idą na konto Serwisu. Jedzenie jest bardzo tanie: napoje w puszkach kosztują 5 spesos, przekąski 10, a posiłki i gorące napoje 15.
+Płacisz kartą ID, którą masz w PDA albo w ręce, bez PIN-u. Każdy zakup trafia do historii konta w NanoBanku, a pieniądze idą na konto Serwisu. Jedzenie jest bardzo tanie: napoje w puszkach i saszetki przypraw kosztują 5 spesos, przekąski 10, a posiłki i gorące napoje 15. Plastikowe sztućce i talerze ze stacji z przyprawami są darmowe. Narzędzia kosztują więcej, od 30 spesos za łom do 110 za skaner T-ray, a paczka nasion 25.
 
-Bez karty z kontem albo bez dość pieniędzy płatnej pozycji nie kupisz, ale darmowe działają jak zawsze. Leki, ubrania i sprzęt do pracy oraz WięźnioMat są darmowe. Przedmioty wyrzucone przez uszkodzony albo zhakowany automat są za darmo.
+Bez karty z kontem albo bez dość pieniędzy płatnej pozycji nie kupisz, ale darmowe działają jak zawsze. Leki, butle z gazem, automaty działów z ubraniami i sprzętem do pracy, automat nasion botaniki oraz WięźnioMat są darmowe. Przedmioty wyrzucone przez uszkodzony albo zhakowany automat są za darmo.
 
 Uważaj na kartę: kto ją ma, może płacić nią w automatach bez PIN-u. Obcy zakup zobaczysz w historii konta.
 

@@ -66,7 +66,15 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
     /// </summary>
     public int? GetPrice(PaidVendingMachineComponent machine, EntProtoId item)
     {
-        return machine.FreeItems.Contains(item) ? null : GetPrice(item);
+        return IsFreeIn(machine, item) ? null : GetPrice(item);
+    }
+
+    /// <summary>
+    /// Whether the machine gives the item away on purpose, whatever it costs elsewhere.
+    /// </summary>
+    public bool IsFreeIn(PaidVendingMachineComponent machine, EntProtoId item)
+    {
+        return machine.AllItemsFree || machine.FreeItems.Contains(item);
     }
 
     private void OnVendAttempt(Entity<PaidVendingMachineComponent> ent, ref VendingMachineVendAttemptEvent args)

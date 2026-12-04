@@ -38,11 +38,16 @@ public sealed class PaidVendingTest : GameTest
     /// </summary>
     private static readonly EntProtoId Sustenance = "VendingMachineSustenance";
 
+    /// <summary>
+    /// Hydroponics' seed vendor inherits the paid component from the public one, but botanists don't pay for work seeds.
+    /// </summary>
+    private static readonly EntProtoId HydroponicsSeeds = "VendingMachineSeeds";
+
     private const double SellValueMargin = 1.25;
 
     /// <summary>
     /// Every item a paid machine can sell has a price, the price is above its cargo sell value,
-    /// and the prisoner vendor stays free.
+    /// and the prisoner and Hydroponics vendors stay free.
     /// </summary>
     [Test]
     public async Task PaidMachinesHavePrices()
@@ -81,8 +86,14 @@ public sealed class PaidVendingTest : GameTest
                             continue;
                         }
 
-                        // Priced elsewhere, but free in this machine on purpose.
-                        if (price == null && paid.GetPrice(item) != null)
+                        if (proto.ID == HydroponicsSeeds)
+                        {
+                            Assert.That(price, Is.Null, $"{item} in {HydroponicsSeeds} has a price, but botanists need seeds for work.");
+                            continue;
+                        }
+
+                        // Free in this machine on purpose, also when it has no price anywhere (cutlery in the condiment station).
+                        if (paid.IsFreeIn(paidMachine, item))
                             continue;
 
                         Assert.That(price, Is.Not.Null, $"{item} in paid machine {proto.ID} has no price in vending_prices.yml.");
