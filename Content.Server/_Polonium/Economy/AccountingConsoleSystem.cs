@@ -33,7 +33,7 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
         SubscribeLocalEvent<AccountingConsoleComponent, AccountingConsoleSetMultiplierMessage>(OnSetMultiplier);
         SubscribeLocalEvent<AccountingConsoleComponent, AccountingConsoleSetFrozenMessage>(OnSetFrozen);
         SubscribeLocalEvent<AccountingConsoleComponent, AccountingConsoleAdvanceMessage>(OnAdvance);
-        SubscribeLocalEvent<PersonalBankAccountChangedEvent>(OnAccountChanged);
+        SubscribeLocalEvent<PersonalBankAccountsChangedEvent>(OnAccountsChanged);
     }
 
     private void OnUiOpened(Entity<AccountingConsoleComponent> ent, ref BoundUIOpenedEvent args)
@@ -47,7 +47,7 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
             UpdateUi(ent, null);
     }
 
-    private void OnAccountChanged(ref PersonalBankAccountChangedEvent args)
+    private void OnAccountsChanged(ref PersonalBankAccountsChangedEvent args)
     {
         var query = EntityQueryEnumerator<AccountingConsoleComponent>();
         while (query.MoveNext(out var uid, out var console))

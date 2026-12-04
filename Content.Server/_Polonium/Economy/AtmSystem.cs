@@ -51,7 +51,7 @@ public sealed partial class AtmSystem : SharedAtmSystem
         SubscribeLocalEvent<AtmComponent, AtmLinkMessage>(OnLink);
         SubscribeLocalEvent<AtmComponent, AtmEjectMessage>(OnEject);
         SubscribeLocalEvent<AtmComponent, AtmPayFineMessage>(OnPayFine);
-        SubscribeLocalEvent<PersonalBankAccountChangedEvent>(OnAccountChanged);
+        SubscribeLocalEvent<PersonalBankAccountsChangedEvent>(OnAccountsChanged);
         SubscribeLocalEvent<PersonalBankPinResetEvent>(OnPinReset);
         SubscribeLocalEvent<FinesChangedEvent>(OnFinesChanged);
     }
@@ -299,7 +299,7 @@ public sealed partial class AtmSystem : SharedAtmSystem
         UpdateUi(ent, error);
     }
 
-    private void OnAccountChanged(ref PersonalBankAccountChangedEvent args)
+    private void OnAccountsChanged(ref PersonalBankAccountsChangedEvent args)
     {
         UpdateOpenUis();
     }

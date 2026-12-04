@@ -54,6 +54,12 @@ public sealed partial class PersonalBankSystem : EntitySystem
     private float _salaryMultiplier;
     private TimeSpan _pinLockout;
 
+    /// <summary>
+    /// Accounts changed this tick. A payday changes every account at once, so open programs are told once
+    /// per tick instead of once per change.
+    /// </summary>
+    private readonly HashSet<int> _changedAccounts = new();
+
     public override void Initialize()
     {
         base.Initialize();
@@ -67,6 +73,18 @@ public sealed partial class PersonalBankSystem : EntitySystem
         Subs.CVar(_cfg, CCVars.EconomyPinLockout, value => _pinLockout = TimeSpan.FromMinutes(value), true);
 
         LoadSalaries();
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        if (_changedAccounts.Count == 0)
+            return;
+
+        var ev = new PersonalBankAccountsChangedEvent(_changedAccounts);
+        RaiseLocalEvent(ref ev);
+        _changedAccounts.Clear();
     }
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
@@ -533,7 +551,7 @@ public sealed partial class PersonalBankSystem : EntitySystem
     }
 
     /// <summary>
-    /// Adds a history entry and tells open programs that the account changed.
+    /// Adds a history entry. Open programs learn that the account changed at the end of the tick.
     /// </summary>
     public void AddHistory(Entity<PersonalBankComponent> station,
         PersonalBankAccount account,
@@ -546,8 +564,7 @@ public sealed partial class PersonalBankSystem : EntitySystem
         if (account.History.Count > station.Comp.HistoryLength)
             account.History.RemoveRange(0, account.History.Count - station.Comp.HistoryLength);
 
-        var ev = new PersonalBankAccountChangedEvent(account.Number);
-        RaiseLocalEvent(ref ev);
+        _changedAccounts.Add(account.Number);
     }
 
     /// <summary>
@@ -730,10 +747,11 @@ public enum PersonalBankResult : byte
 }
 
 /// <summary>
-/// Raised broadcast whenever a personal account's balance or history changes.
+/// Raised broadcast once per tick with every personal account whose balance or history changed in it.
 /// </summary>
+/// <param name="Accounts">Account numbers. The set is cleared after the event, so don't keep it.</param>
 [ByRefEvent]
-public readonly record struct PersonalBankAccountChangedEvent(int AccountNumber);
+public readonly record struct PersonalBankAccountsChangedEvent(IReadOnlySet<int> Accounts);
 
 /// <summary>
 /// Raised broadcast when an account gets a new PIN, so sessions opened with the old one end.

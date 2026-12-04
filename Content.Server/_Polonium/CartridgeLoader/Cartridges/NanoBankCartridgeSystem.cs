@@ -34,7 +34,7 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
         SubscribeLocalEvent<NanoBankCartridgeComponent, CartridgeMessageEvent>(OnUiMessage);
         SubscribeLocalEvent<NanoBankCartridgeComponent, CartridgeDeactivatedEvent>(OnDeactivated);
         SubscribeLocalEvent<CartridgeLoaderComponent, BoundUIClosedEvent>(OnLoaderUiClosed);
-        SubscribeLocalEvent<PersonalBankAccountChangedEvent>(OnAccountChanged);
+        SubscribeLocalEvent<PersonalBankAccountsChangedEvent>(OnAccountsChanged);
         SubscribeLocalEvent<PersonalBankPinResetEvent>(OnPinReset);
     }
 
@@ -179,7 +179,7 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
             _popup.PopupEntity(Loc.GetString(successMessage, args), loader, user);
     }
 
-    private void OnAccountChanged(ref PersonalBankAccountChangedEvent args)
+    private void OnAccountsChanged(ref PersonalBankAccountsChangedEvent args)
     {
         var query = EntityQueryEnumerator<NanoBankCartridgeComponent, CartridgeComponent>();
         while (query.MoveNext(out var uid, out var app, out var cartridge))
@@ -189,7 +189,7 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
                 || !TryComp<PdaComponent>(loader, out var pda)
                 || pda.ContainedId is not { } card
                 || !_bank.TryGetCardAccount(card, out _, out var account)
-                || account.Number != args.AccountNumber)
+                || !args.Accounts.Contains(account.Number))
                 continue;
 
             UpdateUiState((uid, app), loader);
