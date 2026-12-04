@@ -144,6 +144,12 @@ public sealed class AtmTest : GameTest
                 Assert.That(account.Balance, Is.EqualTo(start - 30), "A frozen account withdraws nothing.");
                 account.Frozen = false;
 
+                bank.ResetPin(account);
+                Send(new AtmWithdrawMessage(10));
+                Assert.That(account.Balance, Is.EqualTo(start - 30), "A new PIN from an admin ends the session.");
+                Assert.That(comp.CardSlot.Item, Is.EqualTo(card), "The card stays in for the new PIN.");
+                Send(new AtmUnlockMessage(account.Pin));
+
                 Send(new AtmEjectMessage());
                 Assert.That(comp.CardSlot.Item, Is.Null);
                 Assert.That(hands.EnumerateHeld(user), Does.Contain(card), "End transaction gives the card back into the hand.");

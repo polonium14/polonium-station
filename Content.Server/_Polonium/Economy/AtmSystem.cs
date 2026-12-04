@@ -52,6 +52,7 @@ public sealed partial class AtmSystem : SharedAtmSystem
         SubscribeLocalEvent<AtmComponent, AtmEjectMessage>(OnEject);
         SubscribeLocalEvent<AtmComponent, AtmPayFineMessage>(OnPayFine);
         SubscribeLocalEvent<PersonalBankAccountChangedEvent>(OnAccountChanged);
+        SubscribeLocalEvent<PersonalBankPinResetEvent>(OnPinReset);
         SubscribeLocalEvent<FinesChangedEvent>(OnFinesChanged);
     }
 
@@ -301,6 +302,24 @@ public sealed partial class AtmSystem : SharedAtmSystem
     private void OnAccountChanged(ref PersonalBankAccountChangedEvent args)
     {
         UpdateOpenUis();
+    }
+
+    /// <summary>
+    /// A new PIN ends the sessions opened with the old one. The card stays in the slot and asks for the new PIN.
+    /// </summary>
+    private void OnPinReset(ref PersonalBankPinResetEvent args)
+    {
+        var query = EntityQueryEnumerator<AtmComponent>();
+        while (query.MoveNext(out var uid, out var atm))
+        {
+            if (atm.UnlockedCard == null
+                || !TryGetAccount((uid, atm), out _, out var account)
+                || account.Number != args.AccountNumber)
+                continue;
+
+            atm.UnlockedCard = null;
+            UpdateUi((uid, atm), null);
+        }
     }
 
     private void OnFinesChanged(ref FinesChangedEvent args)
