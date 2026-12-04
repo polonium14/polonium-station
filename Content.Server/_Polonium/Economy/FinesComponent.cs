@@ -19,12 +19,6 @@ public sealed partial class FinesComponent : Component
     /// </summary>
     [ViewVariables]
     public List<Fine> Expired = new();
-
-    /// <summary>
-    /// Number of the next fine.
-    /// </summary>
-    [ViewVariables]
-    public int NextId = 1;
 }
 
 public sealed class Fine

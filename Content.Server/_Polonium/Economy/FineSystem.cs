@@ -57,6 +57,11 @@ public sealed partial class FineSystem : EntitySystem
     private TimeSpan _nextExpiryCheck;
 
     /// <summary>
+    /// Number of the next fine. One counter for every station, so a number finds a single fine.
+    /// </summary>
+    private int _nextId = 1;
+
+    /// <summary>
     /// Fines found past their deadline, reused between checks.
     /// </summary>
     private readonly List<Fine> _expiring = new();
@@ -65,7 +70,14 @@ public sealed partial class FineSystem : EntitySystem
     {
         base.Initialize();
 
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
+
         Subs.CVar(_cfg, CCVars.EconomyFineDeadline, value => _deadline = TimeSpan.FromMinutes(value), true);
+    }
+
+    private void OnRoundRestartCleanup(RoundRestartCleanupEvent args)
+    {
+        _nextId = 1;
     }
 
     public override void Update(float frameTime)
@@ -126,7 +138,7 @@ public sealed partial class FineSystem : EntitySystem
         var time = _gameTicker.RoundDuration();
         fine = new Fine
         {
-            Id = fines.NextId++,
+            Id = _nextId++,
             AccountNumber = accountNumber,
             Amount = amount,
             Reason = reason,

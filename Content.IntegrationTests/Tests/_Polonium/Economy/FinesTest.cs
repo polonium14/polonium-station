@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
@@ -89,6 +90,52 @@ public sealed class FinesTest : GameTest
                 Assert.That(fines.GetFines(null, engineer.Number), Is.Empty);
                 Assert.That(engineer.History.Last().Kind, Is.EqualTo(PersonalBankTransactionKind.FineCancelled));
             });
+        });
+    }
+
+    /// <summary>
+    /// Fine numbers are unique across stations, so a fine on the second station is found and paid by its number.
+    /// </summary>
+    [Test]
+    public async Task FineNumbersUniqueAcrossStations()
+    {
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+
+        var bank = entMan.System<PersonalBankSystem>();
+        var fines = entMan.System<FineSystem>();
+        var cargo = entMan.System<CargoSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var user = entMan.Spawn();
+            var officerCard = entMan.Spawn(SecurityCard, MapCoordinates.Nullspace);
+            var engineers = new List<(Entity<PersonalBankComponent> Station, PersonalBankAccount Account)>();
+            for (var i = 0; i < 2; i++)
+            {
+                var stationUid = entMan.Spawn();
+                entMan.AddComponent<StationBankAccountComponent>(stationUid);
+                Entity<PersonalBankComponent> station = (stationUid, entMan.AddComponent<PersonalBankComponent>(stationUid));
+                cargo.TrySetBankAccount(stationUid, Security, 0);
+                var engineer = OpenAccount(entMan, bank, station, $"Inżynier {i}", Engineer, entMan.Spawn(PassengerCard, MapCoordinates.Nullspace));
+                engineers.Add((station, engineer));
+                Assert.That(fines.TryIssue(officerCard, engineer.Number, 10, "śmiecenie", user, out _), Is.Null);
+            }
+
+            var first = fines.GetFines(null, engineers[0].Account.Number).Single();
+            var second = fines.GetFines(null, engineers[1].Account.Number).Single();
+            Assert.That(second.Id, Is.Not.EqualTo(first.Id), "Each fine has its own number, whatever the station.");
+
+            var (secondStation, secondEngineer) = engineers[1];
+            Assert.That(fines.TryPayUnlocked(secondStation, secondEngineer, second.Id, user), Is.Null,
+                "The second station's fine is paid by its number.");
+            Assert.That(fines.GetFines(null, engineers[0].Account.Number), Has.Count.EqualTo(1), "The other fine stays.");
+
+            // The server is shared between tests, which list every station's fines.
+            foreach (var (station, _) in engineers)
+            {
+                entMan.DeleteEntity(station);
+            }
         });
     }
 
