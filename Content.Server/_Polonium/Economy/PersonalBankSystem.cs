@@ -355,7 +355,7 @@ public sealed partial class PersonalBankSystem : EntitySystem
         PersonalBankTransactionKind outKind = PersonalBankTransactionKind.TransferOut,
         PersonalBankTransactionKind inKind = PersonalBankTransactionKind.TransferIn)
     {
-        return Transfer(station, from, toNumber, amount, pin, user, outKind, inKind);
+        return Transfer(station, from, toNumber, amount, true, pin, user, outKind, inKind);
     }
 
     /// <summary>
@@ -368,14 +368,16 @@ public sealed partial class PersonalBankSystem : EntitySystem
         int amount,
         EntityUid user)
     {
-        return Transfer(station, from, toNumber, amount, null, user);
+        return Transfer(station, from, toNumber, amount, false, null, user);
     }
 
-    /// <param name="pin">The PIN to check, or null if it was already entered.</param>
+    /// <param name="checkPin">False only when the PIN was already entered in this session.</param>
+    /// <param name="pin">The PIN to check. Null, as a client may send it, is a wrong PIN when it is checked.</param>
     private PersonalBankResult Transfer(Entity<PersonalBankComponent> station,
         PersonalBankAccount from,
         int toNumber,
         int amount,
+        bool checkPin,
         string? pin,
         EntityUid user,
         PersonalBankTransactionKind outKind = PersonalBankTransactionKind.TransferOut,
@@ -396,9 +398,9 @@ public sealed partial class PersonalBankSystem : EntitySystem
         if (_timing.CurTime < from.NextTransfer)
             return PersonalBankResult.TooFast;
 
-        if (pin != null)
+        if (checkPin)
         {
-            var pinResult = TryUsePin(station, from, pin, user);
+            var pinResult = TryUsePin(station, from, pin ?? string.Empty, user);
             if (pinResult != PersonalBankResult.Success)
                 return pinResult;
         }

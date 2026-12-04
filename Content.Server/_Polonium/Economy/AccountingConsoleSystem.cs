@@ -70,6 +70,13 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
 
     private void OnSetMultiplier(Entity<AccountingConsoleComponent> ent, ref AccountingConsoleSetMultiplierMessage args)
     {
+        // NaN gets through the clamp, because every comparison with it is false.
+        if (!float.IsFinite(args.Multiplier))
+        {
+            Log.Info($"{ToPrettyString(args.Actor)} sent salary multiplier {args.Multiplier} to {ToPrettyString(ent)}, ignored");
+            return;
+        }
+
         var error = TryGetTarget(ent, args.Account, out var station, out var account, out var changedBy);
         if (error == null)
         {

@@ -91,6 +91,9 @@ public sealed class AccountingConsoleTest : GameTest
                 Send(new AccountingConsoleSetMultiplierMessage(engineer.Number, 9f));
                 Assert.That(engineer.SalaryMultiplier, Is.EqualTo(1.5f).Within(0.001f), "The multiplier stays in range.");
 
+                Send(new AccountingConsoleSetMultiplierMessage(engineer.Number, float.NaN));
+                Assert.That(engineer.SalaryMultiplier, Is.EqualTo(1.5f).Within(0.001f), "A multiplier that is not a number is ignored.");
+
                 Send(new AccountingConsoleSetFrozenMessage(hop.Number, true));
                 Assert.That(hop.Frozen, Is.False, "Nobody changes the account of their own card.");
 

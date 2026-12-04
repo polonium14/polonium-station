@@ -25,8 +25,8 @@ public sealed class PaymentTerminalTest : GameTest
     private static readonly EntProtoId Mob = "MobHuman";
 
     /// <summary>
-    /// Linking with a tapped card and its PIN, then a payment: anyone types the amount, the tapped card pays,
-    /// only whoever tapped it enters the PIN, and a receipt comes out.
+    /// Linking with a tapped card and its PIN, then a payment: whoever holds the terminal types the amount, the
+    /// tapped card pays, only whoever tapped it enters the PIN, and a receipt comes out.
     /// </summary>
     [Test]
     public async Task LinkAndPay()
@@ -68,12 +68,21 @@ public sealed class PaymentTerminalTest : GameTest
             system.TapCard(terminal, customer.Body, customer.Card);
             Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.Idle), "A card does nothing without an amount.");
 
-            Send(entMan, terminalUid, new PaymentTerminalSetAmountMessage(comp.MaxAmount + 1) { Actor = customer.Body });
+            Send(entMan, terminalUid, new PaymentTerminalSetAmountMessage(50) { Actor = customer.Body });
+            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.Idle), "Only whoever holds the terminal types the amount.");
+
+            // The seller hands the terminal to a helper: the money still goes to the seller's account.
+            Assert.That(entMan.System<SharedHandsSystem>().TryPickupAnyHand(sponsor.Body, terminalUid));
+
+            Send(entMan, terminalUid, new PaymentTerminalSetAmountMessage(comp.MaxAmount + 1) { Actor = sponsor.Body });
             Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.Idle), "The amount can't go over the limit.");
 
-            Send(entMan, terminalUid, new PaymentTerminalSetAmountMessage(50) { Actor = customer.Body });
-            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.AwaitingCard), "Anyone can type the amount.");
+            Send(entMan, terminalUid, new PaymentTerminalSetAmountMessage(50) { Actor = sponsor.Body });
+            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.AwaitingCard));
             Assert.That(comp.Amount, Is.EqualTo(50));
+
+            Send(entMan, terminalUid, new PaymentTerminalSetAmountMessage(1) { Actor = customer.Body });
+            Assert.That(comp.Amount, Is.EqualTo(50), "A customer can't lower the price before paying.");
 
             // The customer carries their own card but taps someone else's: the tapped one pays.
             system.TapCard(terminal, customer.Body, sponsor.Card);
@@ -84,7 +93,7 @@ public sealed class PaymentTerminalTest : GameTest
             system.TapCard(terminal, seller.Body, seller.Card);
             Assert.That(comp.Customer, Is.EqualTo(customer.Body), "Another card can't take over a started payment.");
 
-            Send(entMan, terminalUid, new PaymentTerminalSetAmountMessage(10) { Actor = seller.Body });
+            Send(entMan, terminalUid, new PaymentTerminalSetAmountMessage(10) { Actor = sponsor.Body });
             Assert.That(comp.Amount, Is.EqualTo(50), "The amount can't change while the PIN is entered.");
 
             var sellerStart = seller.Account.Balance;
@@ -96,6 +105,11 @@ public sealed class PaymentTerminalTest : GameTest
 
             Send(entMan, terminalUid, new PaymentTerminalPinMessage(WrongPin(sponsor.Account)) { Actor = customer.Body });
             Assert.That(sponsor.Account.Balance, Is.EqualTo(sponsorStart), "A wrong PIN pays nothing.");
+            Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.AwaitingPin));
+
+            // A modified client can send no PIN at all.
+            Send(entMan, terminalUid, new PaymentTerminalPinMessage(null!) { Actor = customer.Body });
+            Assert.That(sponsor.Account.Balance, Is.EqualTo(sponsorStart), "A missing PIN is a wrong PIN.");
             Assert.That(comp.Stage, Is.EqualTo(PaymentTerminalStage.AwaitingPin));
 
             Send(entMan, terminalUid, new PaymentTerminalPinMessage(sponsor.Account.Pin) { Actor = customer.Body });
@@ -142,6 +156,7 @@ public sealed class PaymentTerminalTest : GameTest
             var comp = entMan.GetComponent<PaymentTerminalComponent>(terminalUid);
             var terminal = (terminalUid, comp);
             system.SetOwner(terminal, seller.Account.Number, seller.Account.OwnerName);
+            Assert.That(entMan.System<SharedHandsSystem>().TryPickupAnyHand(seller.Body, terminalUid));
 
             customer.Account.Balance = 5;
             Send(entMan, terminalUid, new PaymentTerminalSetAmountMessage(10) { Actor = seller.Body });

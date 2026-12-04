@@ -132,14 +132,21 @@ public sealed partial class PaymentTerminalSystem : SharedPaymentTerminalSystem
     }
 
     /// <summary>
-    /// Anyone can type the amount: the money always goes to the linked account. It can't change while a
-    /// customer enters their PIN.
+    /// Anyone holding the terminal can type the amount: the money always goes to the linked account. A customer
+    /// with the window open can't, so they can't lower the price before paying. It can't change while a customer
+    /// enters their PIN.
     /// </summary>
     private void OnSetAmount(Entity<PaymentTerminalComponent> ent, ref PaymentTerminalSetAmountMessage args)
     {
         if (ent.Comp.OwnerAccount == null
             || ent.Comp.Stage is not (PaymentTerminalStage.Idle or PaymentTerminalStage.AwaitingCard or PaymentTerminalStage.Paid))
             return;
+
+        if (!_hands.IsHolding(args.Actor, ent.Owner))
+        {
+            _popup.PopupEntity(Loc.GetString("payment-terminal-hold-to-type"), ent, args.Actor);
+            return;
+        }
 
         if (args.Amount <= 0 || args.Amount > ent.Comp.MaxAmount)
         {

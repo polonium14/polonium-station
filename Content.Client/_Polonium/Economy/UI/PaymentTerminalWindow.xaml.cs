@@ -129,7 +129,8 @@ public sealed partial class PaymentTerminalWindow : FancyWindow
     /// Shows the terminal as the viewer sees it. A typed amount or PIN is kept until the terminal moves on.
     /// </summary>
     /// <param name="user">The local player, who can enter the PIN only for a card they tapped.</param>
-    public void Update(PaymentTerminalComponent terminal, EntityUid? user)
+    /// <param name="holding">Whether the local player holds the terminal, which they need to type the amount.</param>
+    public void Update(PaymentTerminalComponent terminal, EntityUid? user, bool holding)
     {
         _terminal = terminal;
         _user = user;
@@ -146,7 +147,7 @@ public sealed partial class PaymentTerminalWindow : FancyWindow
         var mine = terminal.Customer != null && terminal.Customer == user;
         _mode = terminal.Stage switch
         {
-            PaymentTerminalStage.Idle or PaymentTerminalStage.AwaitingCard or PaymentTerminalStage.Paid when linked
+            PaymentTerminalStage.Idle or PaymentTerminalStage.AwaitingCard or PaymentTerminalStage.Paid when linked && holding
                 => KeypadMode.Amount,
             PaymentTerminalStage.AwaitingPin or PaymentTerminalStage.LinkPin or PaymentTerminalStage.UnlinkPin when mine
                 => KeypadMode.Pin,

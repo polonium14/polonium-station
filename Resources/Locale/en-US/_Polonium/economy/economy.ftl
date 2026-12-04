@@ -37,6 +37,7 @@ payment-terminal-screen-customer-unlinking = { $customer } IS UNLINKING…
 payment-terminal-no-account = This card has no bank account.
 payment-terminal-busy = Someone else is paying with this terminal.
 payment-terminal-no-amount = Type in the amount first.
+payment-terminal-hold-to-type = Hold the terminal in your hand to type in the amount.
 payment-terminal-not-owner = This is not the card of the terminal's owner.
 payment-terminal-invalid-amount = Enter an amount from 1 to { $max } spesos.
 payment-terminal-linked = The terminal now pays into your account.

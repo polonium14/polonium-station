@@ -37,6 +37,7 @@ payment-terminal-screen-customer-unlinking = { $customer } ODPINA TERMINAL…
 payment-terminal-no-account = Ta karta nie ma konta bankowego.
 payment-terminal-busy = Ktoś inny właśnie płaci tym terminalem.
 payment-terminal-no-amount = Najpierw trzeba wpisać kwotę.
+payment-terminal-hold-to-type = Żeby wpisać kwotę, weź terminal do ręki.
 payment-terminal-not-owner = To nie jest karta właściciela terminala.
 payment-terminal-invalid-amount = Podaj kwotę od 1 do { $max } spesos.
 payment-terminal-linked = Wpłaty z terminala trafiają teraz na twoje konto.

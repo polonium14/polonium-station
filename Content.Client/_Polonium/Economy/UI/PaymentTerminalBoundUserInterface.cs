@@ -1,4 +1,5 @@
 using Content.Shared._Polonium.Economy;
+using Content.Shared.Hands.EntitySystems;
 using JetBrains.Annotations;
 using Robust.Client.Player;
 using Robust.Client.UserInterface;
@@ -36,7 +37,9 @@ public sealed partial class PaymentTerminalBoundUserInterface(EntityUid owner, E
         if (_window == null || !EntMan.TryGetComponent(Owner, out PaymentTerminalComponent? terminal))
             return;
 
-        _window.Update(terminal, _player.LocalEntity);
+        var user = _player.LocalEntity;
+        var holding = user != null && EntMan.System<SharedHandsSystem>().IsHolding(user.Value, Owner);
+        _window.Update(terminal, user, holding);
     }
 
     /// <summary>
