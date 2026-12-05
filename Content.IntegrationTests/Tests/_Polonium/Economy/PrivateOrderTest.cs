@@ -5,6 +5,7 @@ using Content.Server._Polonium.Economy;
 using Content.Server.Cargo.Components;
 using Content.Server.Cargo.Systems;
 using Content.Server.Station.Systems;
+using Content.Shared._Polonium.Cargo;
 using Content.Shared._Polonium.Economy;
 using Content.Shared.Access;
 using Content.Shared.Access.Components;
@@ -86,8 +87,8 @@ public sealed class PrivateOrderTest : GameTest
     }
 
     /// <summary>
-    /// A private order puts the crate on a free trade station pallet, takes the price
-    /// from the account and pays it to Cargo. Without a free pallet nothing is charged and no order is left behind.
+    /// A private order puts the crate on a free trade station pallet and takes the price
+    /// from the account. Cargo keeps only the markup: the crate costs what a department order costs. Without a free pallet nothing is charged and no order is left behind.
     /// </summary>
     [Test]
     public async Task OrderChargesAccountAndSpawnsCrate()
@@ -137,6 +138,8 @@ public sealed class PrivateOrderTest : GameTest
         {
             var database = entMan.GetComponent<StationCargoOrderDatabaseComponent>(station);
             var price = catalog.GetPrice(station, protoMan.Index(Candles));
+            var markup = price - entMan.System<CargoPriceMultiplierSystem>().GetBuyCost(station, protoMan.Index(Candles));
+            Assert.That(markup, Is.Positive);
             account.Balance = price * 2;
 
             Assert.That(orders.TryOrder(station, account, Lasers, string.Empty, user), Is.Not.Null,
@@ -146,7 +149,7 @@ public sealed class PrivateOrderTest : GameTest
             Assert.That(orders.TryOrder(station, account, Candles, "na urodziny", user), Is.Null);
             Assert.That(account.Balance, Is.EqualTo(price));
             Assert.That(account.History.Last().Kind, Is.EqualTo(PersonalBankTransactionKind.PrivateOrder));
-            Assert.That(cargo.GetBalanceFromAccount(station.Owner, Cargo), Is.EqualTo(price), "The whole price goes to Cargo.");
+            Assert.That(cargo.GetBalanceFromAccount(station.Owner, Cargo), Is.EqualTo(markup), "Cargo keeps only the markup.");
 
             var order = database.Orders[Cargo].Single();
             Assert.That(order.Requester, Is.EqualTo("Jan Kowalski"));
@@ -156,7 +159,7 @@ public sealed class PrivateOrderTest : GameTest
             // The crate now stands on the only pallet.
             Assert.That(orders.TryOrder(station, account, Candles, string.Empty, user), Is.Not.Null);
             Assert.That(account.Balance, Is.EqualTo(price), "Nothing is charged without a free pallet.");
-            Assert.That(cargo.GetBalanceFromAccount(station.Owner, Cargo), Is.EqualTo(price));
+            Assert.That(cargo.GetBalanceFromAccount(station.Owner, Cargo), Is.EqualTo(markup));
             Assert.That(database.Orders[Cargo], Has.Count.EqualTo(1), "The failed order doesn't stay in the queue.");
         });
     }

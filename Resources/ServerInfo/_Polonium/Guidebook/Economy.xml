@@ -124,7 +124,7 @@ Po zapłacie ekran robi się zielony, a terminal drukuje paragon do ręki klient
 Żeby odpiąć terminal od swojego konta, naciśnij Odepnij, przyłóż swoją kartę i podaj PIN. Kto nie zna PIN-u właściciela, może zresetować terminal multitoolem, ale zajmuje to kilka sekund.
 
 ## Zamówienia prywatne
-W zakładce „Zakupy” w NanoBanku możesz za własne pieniądze zamówić z katalogu logistyki rzeczy dla siebie: jedzenie, rozrywkę, instrumenty, zwierzęta, wyposażenie baru, sprzęt ratunkowy i apteczki. Cena prywatna to koszt zamówienia dla działu plus 10%, zaokrąglone do 10 spesos, a cała kwota trafia na konto logistyki. Sprzęt pracy działów (inżynieria, logistyka, materiały budowlane, poszycia R.I.G. działów), broń, sprzęt ochrony, gazy, granaty i chemia zostają tylko dla działów.
+W zakładce „Zakupy” w NanoBanku możesz za własne pieniądze zamówić z katalogu logistyki rzeczy dla siebie: jedzenie, rozrywkę, instrumenty, zwierzęta, wyposażenie baru, sprzęt ratunkowy i apteczki. Cena prywatna to koszt zamówienia dla działu plus 10%, zaokrąglone do 10 spesos. Koszt zamówienia znika jak przy zamówieniu działu, a logistyka dostaje dopłatę 10% za obsługę. Sprzęt pracy działów (inżynieria, logistyka, materiały budowlane, poszycia R.I.G. działów), broń, sprzęt ochrony, gazy, granaty i chemia zostają tylko dla działów.
 
 Wybierz produkt, sprawdź cenę i saldo po zakupie, opcjonalnie wpisz powód i zapłać. Skrzynia od razu pojawia się na palecie stacji handlowej, a logistyka dostaje komunikat na swoim kanale radia. Na wydruku przy skrzyni jest twoje imię i powód, więc logistyk wie, komu ją oddać. Pilnuj jej jednak, bo skrzynię można ukraść.
 

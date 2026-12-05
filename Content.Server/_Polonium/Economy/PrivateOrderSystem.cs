@@ -1,5 +1,6 @@
 using Content.Server.Cargo.Components;
 using Content.Server.Cargo.Systems;
+using Content.Shared._Polonium.Cargo;
 using Content.Shared._Polonium.Economy;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Cargo.Components;
@@ -26,11 +27,12 @@ public sealed partial class PrivateOrderSystem : EntitySystem
     [Dependency] private EconomySummarySystem _summary = default!;
     [Dependency] private PersonalBankSystem _bank = default!;
     [Dependency] private PrivateOrderCatalogSystem _catalog = default!;
+    [Dependency] private CargoPriceMultiplierSystem _priceMultiplier = default!;
     [Dependency] private SharedRadioSystem _radio = default!;
     [Dependency] private StationSystem _station = default!;
 
     /// <summary>
-    /// The department that ships the order and receives the whole price.
+    /// The department that ships the order and keeps the markup.
     /// </summary>
     private static readonly ProtoId<CargoAccountPrototype> CargoAccount = "Cargo";
 
@@ -81,7 +83,9 @@ public sealed partial class PrivateOrderSystem : EntitySystem
         }
 
         _bank.AdjustBalance(station, account, -price, PersonalBankTransactionKind.PrivateOrder, product.Name);
-        _cargo.UpdateBankAccount((station, departments), price, CargoAccount);
+        // The crate costs what a department order costs and that money leaves the round, so Cargo keeps
+        // only the markup. Paying Cargo the whole price would make crates free for whoever runs its budget.
+        _cargo.UpdateBankAccount((station, departments), price - _priceMultiplier.GetBuyCost(station, product), CargoAccount);
         _summary.Add(station, EconomyTotal.PrivateOrders, price);
 
         _adminLog.Add(LogType.Economy, LogImpact.Low,
