@@ -1,13 +1,15 @@
 using Content.Server.Cargo.Components;
 using Content.Shared.Body;
 using Content.Shared.Cargo;
+using Content.Shared.Humanoid;
+using Content.Shared.Mind.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Robust.Shared.Random;
 
 namespace Content.Server._Polonium.Body;
 
 /// <summary>
-/// Prices organs that came out of a body. See <see cref="OrganPriceComponent"/>.
+/// Prices organs that came out of a player's body. See <see cref="OrganPriceComponent"/>.
 /// </summary>
 public sealed partial class OrganPriceSystem : EntitySystem
 {
@@ -17,18 +19,30 @@ public sealed partial class OrganPriceSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<OrganPriceComponent, OrganGotInsertedEvent>(OnInserted);
+        SubscribeLocalEvent<BodyComponent, MindAddedMessage>(OnMindAdded);
         SubscribeLocalEvent<OrganPriceComponent, PriceCalculationEvent>(OnPriceCalculation);
     }
 
-    private void OnInserted(Entity<OrganPriceComponent> ent, ref OrganGotInsertedEvent args)
+    private void OnMindAdded(Entity<BodyComponent> ent, ref MindAddedMessage args)
     {
-        if (ent.Comp.Harvested)
+        // Crew species only: a ghost role in a monkey or a pet doesn't make its organs sell.
+        if (ent.Comp.Organs is not { } organs || !HasComp<HumanoidProfileComponent>(ent))
             return;
 
-        ent.Comp.Harvested = true;
-        if (ent.Comp.MaxPrice is { } max)
-            ent.Comp.Price = Math.Round(_random.NextDouble(ent.Comp.Price, max));
+        var born = MetaData(ent).CreationTick;
+        foreach (var organ in organs.ContainedEntities)
+        {
+            // Born in the same tick as the body: an organ put in later, e.g. a printed one, never earns a price.
+            // ponytail: an organ printed in the very tick a player body spawns would pass; mark organs at the initial fill if that ever matters.
+            if (!TryComp<OrganPriceComponent>(organ, out var price)
+                || price.Harvested
+                || MetaData(organ).CreationTick != born)
+                continue;
+
+            price.Harvested = true;
+            if (price.MaxPrice is { } max)
+                price.Price = Math.Round(_random.NextDouble(price.Price, max));
+        }
     }
 
     private void OnPriceCalculation(Entity<OrganPriceComponent> ent, ref PriceCalculationEvent args)
