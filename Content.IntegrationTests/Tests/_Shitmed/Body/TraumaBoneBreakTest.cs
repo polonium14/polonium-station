@@ -6,6 +6,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
+using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
@@ -13,6 +14,7 @@ using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Body;
+using Content.Shared.CCVar;
 using Content.Shared.Body.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -630,6 +632,9 @@ public sealed class TraumaBoneBreakTest : GameTest
     {
         var pair = Pair;
         var server = pair.Server;
+
+        // A loose organ decays once every ten seconds of game time; this test is about the value an organ starts with.
+        await OverrideCVar(Side.Server, CCVars.OrgansDecayTime, 0f);
 
         var sEntMan = server.ResolveDependency<IEntityManager>();
         var map = await pair.CreateTestMap();
