@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: Samuka
-  changes:
-  - message: The mothership core explodes when destroyed once again!
-    type: Fix
-  id: 9672
-  time: '2026-04-27T03:21:05.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43768
 - author: ScarKy0
   changes:
   - message: Entity examine text will no longer have an extra line after the description.
@@ -5272,3 +5265,24 @@
   id: 10166
   time: '2026-12-02T14:54:08.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1344
+- author: pinkscreen
+  changes:
+  - message: "Dodano ekonomi\u0119: osobiste konta bankowe z PIN-em, pensje co 15\
+      \ minut, NanoBank w PDA i bankomat."
+    type: Add
+  - message: "Dodano p\u0142atne automaty, jednor\u0119kich bandyt\xF3w oraz terminal\
+      \ p\u0142atniczy dla kucharza i barmana."
+    type: Add
+  - message: "Ochrona mo\u017Ce wystawia\u0107 mandaty w programie \u201EMandaty\u201D\
+      \ w PDA. HoP dosta\u0142 konsol\u0119 ksi\u0119gow\u0105."
+    type: Add
+  - message: "Wyp\u0142aca\u0107 i przelewa\u0107 pieni\u0105dze z bud\u017Cetu dzia\u0142\
+      u mo\u017Ce tylko szef dzia\u0142u, najwy\u017Cej 20% salda raz na minut\u0119\
+      ."
+    type: Tweak
+  - message: "Kaucjomat p\u0142aci 2 spesos za puszk\u0119 i 3 za butelk\u0119, mniej\
+      \ ni\u017C kosztuje nap\xF3j w automacie."
+    type: Tweak
+  id: 10167
+  time: '2026-12-05T15:30:35.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1343
