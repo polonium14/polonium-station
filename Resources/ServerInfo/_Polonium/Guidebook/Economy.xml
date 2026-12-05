@@ -29,7 +29,7 @@ Pensję liczy się z pracy w rekordach stacji, więc awans u Kierownika Personel
 Pensję dostaje tylko ktoś, kto żyje, nie leży w kriosnie i jest w rundzie co najmniej 5 minut przed wypłatą. Stan krytyczny nie odbiera pensji.
 
 ## Skąd dział ma pieniądze
-Na początku każdego 15-minutowego cyklu Centralne Dowództwo wpłaca na konto działu dotację o 10% większą niż suma pensji jego ludzi. Jeśli szef wyda te pieniądze, na przykład na zamówienia w logistyce, przy wypłacie zabraknie środków. Wtedy każdy w dziale dostaje taki sam procent pensji, a radio działu ogłasza brak środków.
+5 minut przed każdą wypłatą Centralne Dowództwo wpłaca na konto działu dotację o 10% większą niż suma pensji jego ludzi. Zamrożone konta nie dostają dotacji. Jeśli w tych 5 minutach szef wyda pieniądze, na przykład na zamówienia w logistyce, przy wypłacie może zabraknąć środków. Wtedy każdy w dziale dostaje taki sam procent pensji, a radio działu ogłasza brak środków.
 
 ## Konsola księgowa
 Kierownik Personelu ma w szafce płytkę konsoli księgowej i buduje ją sam. Zapasową płytkę wydrukuje drukarka płytek. Konsola działa tylko z kartą ID z dostępem Kierownika Personelu włożoną do slotu, więc mogą jej używać Kierownik Personelu i Kapitan.

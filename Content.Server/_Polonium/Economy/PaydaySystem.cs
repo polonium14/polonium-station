@@ -20,9 +20,10 @@ using Robust.Shared.Timing;
 namespace Content.Server._Polonium.Economy;
 
 /// <summary>
-/// Runs the pay cycle. When a cycle starts, Central Command pays every department a subsidy for the salaries
-/// its people will be owed. When it ends, the department pays them. If the department spent the subsidy,
-/// everyone gets the same share of their salary and the department radio announces it.
+/// Runs the pay cycle. Shortly before payday (economy.payday_min_playtime, the time a newcomer needs to get paid),
+/// Central Command pays every department a subsidy for the salaries its people will be owed. At payday the
+/// department pays them. If the department spent the subsidy, everyone gets the same share of their salary
+/// and the department radio announces it.
 /// Jobs outside every department are paid by Central Command directly, in full.
 /// </summary>
 public sealed partial class PaydaySystem : EntitySystem
@@ -85,7 +86,15 @@ public sealed partial class PaydaySystem : EntitySystem
         var query = EntityQueryEnumerator<PersonalBankComponent>();
         while (query.MoveNext(out var uid, out var bank))
         {
-            if (!bank.CycleStarted || curTime < bank.NextPayday)
+            if (!bank.CycleStarted)
+                continue;
+
+            // Paid this late so the department can't spend it long before payday, and so it covers the
+            // same people the payday will: anyone who joins later is too new to be paid.
+            if (!bank.SubsidyPaid && curTime >= bank.NextPayday - _minPlaytime)
+                PaySubsidy((uid, bank));
+
+            if (curTime < bank.NextPayday)
                 continue;
 
             RunPayday((uid, bank));
@@ -94,12 +103,21 @@ public sealed partial class PaydaySystem : EntitySystem
     }
 
     /// <summary>
-    /// Starts a pay cycle and pays every department its subsidy for the people currently on the station.
+    /// Starts a pay cycle. The subsidy comes shortly before its payday.
     /// </summary>
     public void StartCycle(Entity<PersonalBankComponent> station)
     {
         station.Comp.CycleStarted = true;
+        station.Comp.SubsidyPaid = false;
         station.Comp.NextPayday = _timing.CurTime + _interval;
+    }
+
+    /// <summary>
+    /// Pays every department its subsidy for the people currently on the station who can be paid.
+    /// </summary>
+    public void PaySubsidy(Entity<PersonalBankComponent> station)
+    {
+        station.Comp.SubsidyPaid = true;
 
         if (!TryComp<StationBankAccountComponent>(station, out var departments))
             return;
@@ -107,9 +125,9 @@ public sealed partial class PaydaySystem : EntitySystem
         var owed = new Dictionary<ProtoId<CargoAccountPrototype>, int>();
         foreach (var account in station.Comp.Accounts.Values)
         {
-            // Salaries Central Command pays directly need no subsidy. Raises from the accounting console aren't
-            // subsidized, so they cost the department.
-            if (!IsEligible(account, TimeSpan.Zero) || _bank.GetBaseSalary(account) is not { Amount: > 0, Account: { } department } salary)
+            // Salaries Central Command pays directly need no subsidy, and neither does a frozen account, which
+            // won't be paid. Raises from the accounting console aren't subsidized, so they cost the department.
+            if (account.Frozen || !IsEligible(account, TimeSpan.Zero) || _bank.GetBaseSalary(account) is not { Amount: > 0, Account: { } department } salary)
                 continue;
 
             owed[department] = owed.GetValueOrDefault(department) + salary.Amount;

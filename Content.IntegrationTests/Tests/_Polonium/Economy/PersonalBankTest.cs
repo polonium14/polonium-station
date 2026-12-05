@@ -116,7 +116,7 @@ public sealed class PersonalBankTest : GameTest
             Assert.That(account.Balance, Is.EqualTo(salary.Amount), "The account starts with one salary.");
 
             cargo.TrySetBankAccount(station.Owner, Engineering, 0);
-            payday.StartCycle(station);
+            payday.PaySubsidy(station);
             Assert.That(cargo.GetBalanceFromAccount(station.Owner, Engineering), Is.EqualTo(220),
                 "The subsidy is 1.1 times the salaries owed.");
 
@@ -154,7 +154,7 @@ public sealed class PersonalBankTest : GameTest
             Assert.That(bank.GetSalary(account).Amount, Is.EqualTo(300));
 
             cargo.TrySetBankAccount(station.Owner, Engineering, 0);
-            payday.StartCycle(station);
+            payday.PaySubsidy(station);
             Assert.That(cargo.GetBalanceFromAccount(station.Owner, Engineering), Is.EqualTo(220),
                 "The subsidy covers the salary without the raise.");
 
@@ -202,7 +202,7 @@ public sealed class PersonalBankTest : GameTest
             Assert.That(salary.Amount, Is.EqualTo(500));
 
             cargo.TrySetBankAccount(station.Owner, Service, 0);
-            payday.StartCycle(station);
+            payday.PaySubsidy(station);
             Assert.That(cargo.GetBalanceFromAccount(station.Owner, Service), Is.EqualTo(0), "No subsidy for a salary nobody on the station pays.");
 
             payday.RunPayday(station);
@@ -243,6 +243,62 @@ public sealed class PersonalBankTest : GameTest
             payday.RunPayday(station);
             Assert.That(first.Balance, Is.EqualTo(300), "An empty department pays nothing.");
             Assert.That(first.History.Last().Kind, Is.EqualTo(PersonalBankTransactionKind.SalaryMissed));
+        });
+    }
+
+    /// <summary>
+    /// The subsidy comes only the minimum playtime before payday, so the department can't spend it during
+    /// the cycle, and it skips frozen accounts, which won't be paid.
+    /// </summary>
+    [Test]
+    public async Task SubsidyComesBeforePayday()
+    {
+        await OverrideCVar(Side.Server, CCVars.EconomyPaydayInterval, 0.2f);
+        await OverrideCVar(Side.Server, CCVars.EconomyPaydayMinPlaytime, 0.1f);
+
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+        var map = await Pair.CreateTestMap();
+
+        var bank = entMan.System<PersonalBankSystem>();
+        var payday = entMan.System<PaydaySystem>();
+        var cargo = entMan.System<CargoSystem>();
+        var ticksPerSecond = (int) server.Timing.TickRate;
+
+        Entity<PersonalBankComponent> station = default;
+        PersonalBankAccount worker = default!;
+
+        await server.WaitPost(() =>
+        {
+            station = CreateStation(entMan);
+            worker = OpenAccount(entMan, bank, station, map.MapId, "Jan Kowalski");
+            var frozen = OpenAccount(entMan, bank, station, map.MapId, "Anna Nowak");
+            bank.SetFrozen(station, frozen, true, "Kierownik", entMan.Spawn());
+
+            cargo.TrySetBankAccount(station.Owner, Engineering, 0);
+            payday.StartCycle(station);
+        });
+
+        // The cycle lasts 12 seconds and the subsidy comes 6 seconds before its end.
+        await server.WaitRunTicks(3 * ticksPerSecond);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(cargo.GetBalanceFromAccount(station.Owner, Engineering), Is.Zero,
+                "No subsidy early in the cycle.");
+        });
+
+        await server.WaitRunTicks(5 * ticksPerSecond);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(cargo.GetBalanceFromAccount(station.Owner, Engineering), Is.EqualTo(220),
+                "The subsidy covers the worker, but not the frozen account.");
+        });
+
+        await server.WaitRunTicks(5 * ticksPerSecond);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(worker.Balance, Is.EqualTo(400), "Payday came.");
+            Assert.That(cargo.GetBalanceFromAccount(station.Owner, Engineering), Is.EqualTo(20));
         });
     }
 

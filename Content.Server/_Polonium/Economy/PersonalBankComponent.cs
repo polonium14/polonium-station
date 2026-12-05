@@ -27,6 +27,12 @@ public sealed partial class PersonalBankComponent : Component
     public bool CycleStarted;
 
     /// <summary>
+    /// Whether Central Command already paid the salary subsidy of the current pay cycle.
+    /// </summary>
+    [ViewVariables]
+    public bool SubsidyPaid;
+
+    /// <summary>
     /// When the current pay cycle ends with a payday.
     /// </summary>
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
