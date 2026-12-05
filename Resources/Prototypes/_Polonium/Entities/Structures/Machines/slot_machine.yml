@@ -115,6 +115,15 @@
   name: little one-armed bandit
   description: A one-armed bandit for small change. One spin costs 50 spesos.
   components:
+  - type: Sprite
+    sprite: _Polonium/Structures/Machines/slot_machine.rsi
+    layers:
+    - state: slotmachine_small
+    - state: slotmachine_small_spin
+      visible: false
+      map: [ "slotmachine_spin" ]
+    - state: panel
+      map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
   - type: DatasetVocalizer
     dataset: SlotMachineSmallAds
   - type: SlotMachine
