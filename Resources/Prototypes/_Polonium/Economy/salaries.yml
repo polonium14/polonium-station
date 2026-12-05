@@ -62,7 +62,6 @@
   id: Assistants
   amount: 100
   jobs:
-    Passenger: Service
     TechnicalAssistant: Engineering
     MedicalIntern: Medical
     ResearchAssistant: Science
@@ -70,3 +69,10 @@
     Clown: Service
     Mime: Service
     Musician: Service
+
+# Passengers have no duties, so they earn less than the assistants who learn a job.
+- type: salaryTier
+  id: Passengers
+  amount: 50
+  jobs:
+    Passenger: Service
