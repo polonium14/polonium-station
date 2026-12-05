@@ -12,6 +12,7 @@ namespace Content.Server._Polonium.Economy;
 /// <summary>
 /// The accounting console: lists the personal accounts of its station and lets whoever has the console's access
 /// on the inserted ID card change salaries, freeze accounts and pay advances. Nobody can change their own account.
+/// An admin console needs no card and works with the accounts of every station.
 /// </summary>
 public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSystem
 {
@@ -127,6 +128,15 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
         account = null;
         changedBy = string.Empty;
 
+        if (ent.Comp.AdminSignature is { } signature)
+        {
+            if (!TryGetStationAccount(ent, number, out station, out account))
+                return "accounting-console-error-no-account";
+
+            changedBy = Loc.GetString(signature);
+            return null;
+        }
+
         if (ent.Comp.IdSlot.Item is not { } card || !_accessReader.IsAllowed(card, ent))
             return "accounting-console-error-access";
 
@@ -141,16 +151,17 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
     }
 
     /// <summary>
-    /// Finds an account of the console's own station. Accounts of other stations stay hidden.
+    /// Finds an account of the console's own station. Accounts of other stations stay hidden,
+    /// except on an admin console, which finds any account.
     /// </summary>
-    private bool TryGetStationAccount(EntityUid console,
+    private bool TryGetStationAccount(Entity<AccountingConsoleComponent> console,
         int number,
         out Entity<PersonalBankComponent> station,
         [NotNullWhen(true)] out PersonalBankAccount? account)
     {
         station = default;
         if (!_bank.TryGetAccount(number, out var accountStation, out account)
-            || accountStation.Value.Owner != _station.GetOwningStation(console))
+            || console.Comp.AdminSignature == null && accountStation.Value.Owner != _station.GetOwningStation(console))
         {
             account = null;
             return false;
@@ -169,12 +180,17 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
 
     private void UpdateUi(Entity<AccountingConsoleComponent> ent, LocId? error)
     {
-        var card = ent.Comp.IdSlot.Item;
-        var authorized = card != null && _accessReader.IsAllowed(card.Value, ent);
-        var state = new AccountingConsoleUiState(authorized, card == null ? null : GetCardName(card.Value))
+        var admin = ent.Comp.AdminSignature;
+        var card = admin == null ? ent.Comp.IdSlot.Item : null;
+        var authorized = admin != null || card != null && _accessReader.IsAllowed(card.Value, ent);
+        var cardName = admin != null ? Loc.GetString(admin.Value) : card == null ? null : GetCardName(card.Value);
+        var state = new AccountingConsoleUiState(authorized, cardName)
         {
             Card = GetNetEntity(card),
-            CardJob = card != null && _idCard.TryGetIdCard(card.Value, out var id) ? id.Comp.LocalizedJobTitle ?? string.Empty : string.Empty,
+            CardJob = admin != null
+                ? Loc.GetString("accounting-console-full-access")
+                : card != null && _idCard.TryGetIdCard(card.Value, out var id) ? id.Comp.LocalizedJobTitle ?? string.Empty : string.Empty,
+            NoCard = admin != null,
             Error = error,
             MinMultiplier = ent.Comp.MinMultiplier,
             MaxMultiplier = ent.Comp.MaxMultiplier,
@@ -182,12 +198,14 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
         };
 
         // Without access the console shows nothing about the accounts.
-        if (authorized && _station.GetOwningStation(ent) is { } station)
+        // An admin console lists every station, a normal one only its own.
+        var station = admin == null ? _station.GetOwningStation(ent) : null;
+        if (authorized && (admin != null || station != null))
         {
-            int? own = _bank.TryGetCardAccount(card!.Value, out _, out var ownAccount) ? ownAccount.Number : null;
+            int? own = card != null && _bank.TryGetCardAccount(card.Value, out _, out var ownAccount) ? ownAccount.Number : null;
 
             state.Accounts = _bank.GetAllAccounts()
-                .Where(a => a.Station.Owner == station)
+                .Where(a => admin != null || a.Station.Owner == station)
                 .Select(a => ToEntry(a.Account, own))
                 .OrderBy(entry => entry.Name, StringComparer.CurrentCultureIgnoreCase)
                 .ToList();

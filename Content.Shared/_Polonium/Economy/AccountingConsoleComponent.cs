@@ -37,6 +37,13 @@ public sealed partial class AccountingConsoleComponent : Component
     public float MultiplierStep = 0.1f;
 
     /// <summary>
+    /// Set on admin consoles: they need no ID card and have no card slot, list the accounts of every station
+    /// wherever they stand, and sign changes in the account history with this text.
+    /// </summary>
+    [DataField]
+    public LocId? AdminSignature;
+
+    /// <summary>
     /// Account whose details and history the console shows. Only the server sets it.
     /// </summary>
     [ViewVariables]

@@ -114,6 +114,8 @@ public sealed partial class AccountingConsoleWindow : FancyWindow
         }
 
         CardIcon.SetEntity(card);
+        CardIcon.Visible = !state.NoCard;
+        EjectButton.Visible = !state.NoCard;
         CardLabel.Text = CardText(state);
 
         ErrorLabel.Visible = state.Error != null;
