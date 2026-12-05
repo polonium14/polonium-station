@@ -1,2 +1,2 @@
 ent-ForensicPad = podkładka kryminalistyczna
-    .desc = Wkładka kryminalistyczna do pobierania odcisków palców lub włókien.
+    .desc = Podkładka kryminalistyczna do pobierania odcisków palców lub włókien.
