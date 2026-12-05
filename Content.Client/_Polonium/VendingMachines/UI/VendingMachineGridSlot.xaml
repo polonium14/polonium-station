@@ -8,6 +8,7 @@
     <LayoutContainer Name="SlotLayout">
         <EntityPrototypeView Name="ItemSprite" />
         <Label Name="CodeLabel" StyleClasses="DimNormal" />
+        <Label Name="PriceLabel" StyleClasses="LabelSmall" FontColorOverride="#ffd966" Visible="False" />
         <PanelContainer Name="AmountBadge" StyleClasses="StripeBack">
             <Label Name="AmountLabel" HorizontalAlignment="Center" VerticalAlignment="Center" />
         </PanelContainer>

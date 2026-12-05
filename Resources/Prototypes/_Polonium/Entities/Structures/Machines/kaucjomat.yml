@@ -10,11 +10,13 @@
       - Trash
       - DrinkCan
       - DrinkBottle
+    # A deposit stays below the 5 spesos a drink costs in paid vending machines,
+    # so buying drinks just to return them loses money.
     deposits:
     - tag: DrinkCan
-      payout: 50
+      payout: 2
     - tag: DrinkBottle
-      payout: 75
+      payout: 3
   - type: AmbientSound
     volume: -5
     range: 5

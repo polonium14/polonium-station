@@ -1,0 +1,147 @@
+<Document>
+# Ekonomia
+Każdy członek załogi z kartą ID dostaje na początku rundy osobiste konto bankowe. Konto istnieje tylko przez rundę: pieniądze nie przechodzą do następnej. Na koniec rundy podsumowanie pokazuje, ile załoga zarobiła i wydała, oraz trzy najbogatsze osoby (bez opłacanych przez Centralne Dowództwo).
+
+Ta strona opisuje, jak działają urządzenia. Kto i kiedy może ich używać, mówią [textlink="SPO Kierownika Personelu" link="HoPSOP"], [textlink="SPO Ochrony" link="SecuritySOP"], [textlink="SPO Dowództwa" link="CommandSOP"] i [textlink="SPO Działu Serwisowego" link="ServiceSOP"]. Kradzież i oszustwa finansowe opisuje [textlink="Prawo Kosmiczne" link="SpaceLawCrimeList"].
+
+<Box>
+  <GuideEntityEmbed Entity="NanoBankCartridge"/>
+  <GuideEntityEmbed Entity="SpaceCash"/>
+</Box>
+
+## Numer konta i PIN
+Twój 6-cyfrowy numer konta i 4-cyfrowy PIN znajdziesz w oknie postaci. Konto otwiera twoja karta ID: numer widać, gdy ktoś obejrzy kartę z bliska, więc łatwo ci zapłacić.
+
+Bez PIN-u nikt nie wyśle pieniędzy z twojego konta ani nie wypłaci gotówki. Kto ma twoje PDA z kartą, zobaczy jednak saldo. Historię i resztę konta NanoBank pokaże dopiero po wpisaniu PIN-u. Po 3 błędnych PIN-ach z rzędu konto blokuje się na 2 minuty, a w historii zostaje ślad.
+
+## Pensja
+Co 15 minut dostajesz pensję z konta swojego działu. Kapitan, Przedstawiciel Nanotrasen i Szkoleniowiec Kadr Nanotrasen nie należą do żadnego działu stacji, więc płaci im bezpośrednio Centralne Dowództwo. Wysokość zależy od pracy:
+
+- Kapitan: 500 spesos,
+- szefowie działów, Kierownik Personelu i Przedstawiciel Nanotrasen: 400 spesos,
+- specjaliści (np. Chemik, Technik Atmosferyki, Robotyk, Detektyw, Nadzorca Ochrony, Prawnik): 250 spesos,
+- załoga (np. Inżynier Stacji, Doktor Medyczny, Naukowiec, Oficer Ochrony, Logistyk, Kucharz, Woźny): 200 spesos,
+- pomocnicy i stażyści (np. Kadet Ochrony, Klaun, Mim): 100 spesos,
+- Pasażer: 50 spesos.
+
+Pensję liczy się z pracy w rekordach stacji, więc awans u Kierownika Personelu od razu ją zmienia. Na start dostajesz jedną pensję.
+
+Pensję dostaje tylko ktoś, kto żyje, nie leży w kriosnie i jest w rundzie co najmniej 5 minut przed wypłatą. Stan krytyczny nie odbiera pensji.
+
+## Skąd dział ma pieniądze
+5 minut przed każdą wypłatą Centralne Dowództwo wpłaca na konto działu dotację o 10% większą niż suma pensji jego ludzi. Zamrożone konta nie dostają dotacji. Jeśli w tych 5 minutach szef wyda pieniądze, na przykład na zamówienia w logistyce, przy wypłacie może zabraknąć środków. Wtedy każdy w dziale dostaje taki sam procent pensji, a radio działu ogłasza brak środków.
+
+## Konsola księgowa
+Kierownik Personelu ma w szafce płytkę konsoli księgowej i buduje ją sam. Zapasową płytkę wydrukuje drukarka płytek. Konsola działa tylko z kartą ID z dostępem Kierownika Personelu włożoną do slotu, więc mogą jej używać Kierownik Personelu i Kapitan.
+
+<Box>
+  <GuideEntityEmbed Entity="ComputerAccounting"/>
+</Box>
+
+Konsola pokazuje wszystkie konta stacji z saldem i historią. Na wybranym koncie możesz:
+
+- zmienić pensję od 50% do 150% w krokach co 10%: przyciskami − i + wybierz procent, sprawdź, ile wyniesie pensja, i zatwierdź,
+- zamrozić konto: nie płaci wtedy niczym i nie dostaje pensji, ale przelewy na nie dochodzą. Przycisk trzeba kliknąć dwa razy, żeby nikt nie zamroził konta przez pomyłkę,
+- wypłacić zaliczkę, najwyżej jedną pensję: płaci ją dział, a odbiera z najbliższych wypłat.
+
+Podwyżkę płaci dział z własnego budżetu, bo dotacja Centralnego Dowództwa pokrywa tylko zwykłe pensje. Nie zmienisz konta własnej karty ID, więc Kierownikowi Personelu pensję zmienia Kapitan, a Kapitanowi Kierownik Personelu. Pensji opłacanych przez Centralne Dowództwo nie da się zmienić ani dostać na nie zaliczki. Każda zmiana zostaje w historii konta z nazwiskiem osoby, która jej dokonała.
+
+## Mandaty
+Ochrona wystawia mandaty w programie „Mandaty” w swoich PDA. Program działa z kartą ID z dostępem Ochrony w PDA. Wpisz imię, nazwisko albo numer konta ukaranego i wybierz go z listy, która pojawi się pod polem. Potem podaj kwotę i powód. Mandat to najwyżej jedna pensja ukaranego.
+
+<Box>
+  <GuideEntityEmbed Entity="FineTicket"/>
+</Box>
+
+Po wystawieniu mandatu PDA drukuje kwitek i daje go wystawiającemu do ręki, a gdy ręce są zajęte, kwitek spada pod nogi. Kwitek możesz wręczyć ukaranemu. Pokazuje mandat taki, jaki był w chwili wystawienia, więc nie zmienia się po zapłacie ani anulowaniu. Aktualny stan mandatu sprawdzisz w PDA albo w bankomacie.
+
+Ukarany widzi mandat w NanoBanku i płaci go sam, także z zamrożonego konta. Mandat zapłaci też w bankomacie. Pieniądze trafiają na konto Ochrony. Na zapłatę jest 15 minut, a godzinę terminu pokazują kwitek, NanoBank i bankomat. Niezapłacony mandat wygasa po terminie: nie da się go już zapłacić, Ochrona dostaje komunikat na swoim kanale radiowym, a program „Mandaty” pokazuje go do końca rundy w sekcji „Wygasłe, niezapłacone”. Przed terminem mandat może anulować wystawiający albo Komendant. Kiedy można dać mandat, jakiej wysokości i co grozi za niezapłacenie, opisuje [textlink="Prawo Kosmiczne" link="SpaceLaw"].
+
+## NanoBank
+Program NanoBank jest w każdym PDA i otwiera konto karty, która jest w PDA. Na początku pokazuje tylko numer konta, właściciela i saldo, więc saldo sprawdzisz bez PIN-u. Żeby zobaczyć resztę, wpisz PIN i zaloguj się.
+
+Po zalogowaniu NanoBank pokazuje następną wypłatę, mandaty i historię konta, a kolejne operacje nie wymagają już PIN-u. Wyślesz tu przelew: wpisz numer konta odbiorcy, sprawdź jego imię i podaj kwotę. Zapłacisz też mandat i zamówisz skrzynię z logistyki. Gotówki NanoBank nie wypłaca ani nie przyjmuje.
+
+Wylogujesz się, gdy wyjdziesz z NanoBanku do innego programu albo na ekran główny, zamkniesz PDA albo wyjmiesz z niego kartę. Potem trzeba znowu podać PIN. Błędne PIN-y przy logowaniu liczą się do tej samej blokady co w bankomacie.
+
+## Bankomat
+Gotówkę wypłacasz i wpłacasz tylko w bankomacie. Bankomat potrzebuje prądu. Kolejne kupuje się w logistyce, w katalogu Serwisu.
+
+<Box>
+  <GuideEntityEmbed Entity="Atm"/>
+</Box>
+
+Z bankomatu korzysta naraz jedna osoba: dopóki ktoś ma otwarte jego okno, nikt inny go nie otworzy ani nie włoży karty. Włóż kartę ID i podaj PIN. Bankomat pokaże wtedy saldo i menu:
+
+- „Wypłata gotówki”: wybierz gotową kwotę, całe saldo albo wpisz własną, a spesos wypadną z bankomatu,
+- „Mandaty”: zapłać niezapłacone mandaty,
+- „Historia konta”: zobacz ostatnie operacje.
+
+Gotówkę wpłacisz, gdy jesteś zalogowany: użyj spesos na bankomacie. Wpłata działa też na zamrożone konto, ale z zamrożonego konta nie wypłacisz gotówki.
+
+Karty nie wyjmiesz z bankomatu ręką. Przed podaniem PIN-u odda ci ją przycisk „Anuluj”, a po zalogowaniu „Zakończ transakcję”. Jeśli odejdziesz albo zamkniesz okno bez zakończenia transakcji, bankomat wysunie kartę na podłogę, gdzie każdy może ją podnieść. Po 3 błędnych PIN-ach z rzędu bankomat zatrzymuje kartę do końca blokady konta.
+
+Mocno uszkodzony bankomat psuje się i wyrzuca kartę. Działa znowu, gdy ktoś naprawi go spawarką.
+
+## Płatne automaty
+Część automatów jest płatna: z papierosami, grami, ubraniami, kostiumami i przypinkami, a także z przekąskami, napojami, gorącymi napojami i zestawami Happy Honk. Płatne są też publiczne automaty, z których każdy weźmie coś bez dostępu: z narzędziami (YouTool), częściami (Vendomat), nasionami i przyprawami. Cena płatnej pozycji jest w rogu jej okienka w automacie. Ta sama rzecz kosztuje tyle samo w każdym automacie.
+
+<Box>
+  <GuideEntityEmbed Entity="VendingMachineCigs"/>
+  <GuideEntityEmbed Entity="VendingMachineCola"/>
+  <GuideEntityEmbed Entity="VendingMachineCoffee"/>
+  <GuideEntityEmbed Entity="VendingMachineYouTool"/>
+</Box>
+
+Płacisz kartą ID, którą masz w PDA albo w ręce, bez PIN-u. Każdy zakup trafia do historii konta w NanoBanku, a pieniądze idą na konto Serwisu. Jedzenie jest bardzo tanie: napoje w puszkach i saszetki przypraw kosztują 5 spesos, przekąski 10, a posiłki i gorące napoje 15. Plastikowe sztućce i talerze ze stacji z przyprawami są darmowe. Narzędzia kosztują więcej, od 30 spesos za łom do 110 za skaner T-ray, a paczka nasion 25.
+
+Bez karty z kontem albo bez dość pieniędzy płatnej pozycji nie kupisz, ale darmowe działają jak zawsze. Leki, butle z gazem, automaty działów z ubraniami i sprzętem do pracy, automat nasion botaniki oraz WięźnioMat są darmowe. Przedmioty wyrzucone przez uszkodzony albo zhakowany automat są za darmo.
+
+Uważaj na kartę: kto ją ma, może płacić nią w automatach bez PIN-u. Obcy zakup zobaczysz w historii konta.
+
+## Terminal płatniczy
+Kucharz i barman zaczynają z terminalem płatniczym w plecaku. Kolejne kupuje się w logistyce, w skrzyni z dwoma terminalami.
+
+<Box>
+  <GuideEntityEmbed Entity="PaymentTerminal"/>
+</Box>
+
+Nowy terminal nie jest przypięty do żadnego konta. Przyłóż do niego swoją kartę ID albo PDA i podaj PIN na klawiaturze terminala: od tej chwili wpłaty trafiają na twoje konto.
+
+Płatność ma trzy kroki:
+- Ktokolwiek trzyma terminal, wpisuje na klawiaturze kwotę, najwyżej 1000 spesos, i zatwierdza ją OK. Pieniądze zawsze trafiają na konto właściciela, więc terminal możesz dać pomocnikowi.
+- Klient przykłada swoją kartę ID albo PDA. Płaci przyłożona karta, nie ta, którą ktoś ma przy sobie.
+- Klient podaje PIN tej karty. Wpisać go może tylko osoba, która ją przyłożyła. Pozostali widzą na ekranie, że klient wpisuje PIN.
+
+Przy złym PIN-ie można spróbować jeszcze raz, aż konto się zablokuje. Gdy płatność się nie uda z innego powodu, na przykład przez brak środków, terminal pokazuje przyczynę i czeka na kolejną kartę z tą samą kwotą. Płatność w każdej chwili przerwiesz przyciskiem Anuluj.
+
+Po zapłacie ekran robi się zielony, a terminal drukuje paragon do ręki klienta. Płatność widać w historii obu kont. Kolor ekranu widać też z daleka: żółty to czekanie na kartę albo PIN, zielony to zapłacono, a czerwony to błąd.
+
+<Box>
+  <GuideEntityEmbed Entity="PaymentReceipt"/>
+</Box>
+
+Żeby odpiąć terminal od swojego konta, naciśnij Odepnij, przyłóż swoją kartę i podaj PIN. Kto nie zna PIN-u właściciela, może zresetować terminal multitoolem, ale zajmuje to kilka sekund.
+
+## Zamówienia prywatne
+W zakładce „Zakupy” w NanoBanku możesz za własne pieniądze zamówić z katalogu logistyki rzeczy dla siebie: jedzenie, rozrywkę, instrumenty, zwierzęta, wyposażenie baru, sprzęt ratunkowy i apteczki. Cena prywatna to koszt zamówienia dla działu plus 10%, zaokrąglone do 10 spesos. Koszt zamówienia znika jak przy zamówieniu działu, a logistyka dostaje dopłatę 10% za obsługę. Sprzęt pracy działów (inżynieria, logistyka, materiały budowlane, poszycia R.I.G. działów), broń, sprzęt ochrony, gazy, granaty i chemia zostają tylko dla działów.
+
+Wybierz produkt, sprawdź cenę i saldo po zakupie, opcjonalnie wpisz powód i zapłać. Skrzynia od razu pojawia się na palecie stacji handlowej, a logistyka dostaje komunikat na swoim kanale radia. Na wydruku przy skrzyni jest twoje imię i powód, więc logistyk wie, komu ją oddać. Pilnuj jej jednak, bo skrzynię można ukraść.
+
+Zamówienia nie da się anulować. Jeśli na stacji handlowej nie ma wolnej palety, zamówienie się nie uda, a pieniądze zostaną na koncie. Skrzynię zamkniętą dostępem działu kupisz, ale otworzy ją tylko ktoś z tym dostępem.
+
+## Jednoręki bandyta
+Jednorękich bandytów kupuje się w logistyce, w katalogu Serwisu. Grasz gotówką z bankomatu: włóż spesos do automatu i użyj go, żeby zakręcić. Stawka za obrót znika, a wygrana wypada z automatu w gotówce.
+
+<Box>
+  <GuideEntityEmbed Entity="SlotMachine"/>
+  <GuideEntityEmbed Entity="SlotMachineSmall"/>
+</Box>
+
+Duży jednoręki bandyta bierze 250 spesos za obrót, a jego główna wygrana to 30 000 spesos. Mały jednoręki bandyta wygląda tak samo, ale gra na drobne: obrót kosztuje 50 spesos, a każda wygrana jest pięć razy mniejsza. Na dłuższą metę oba automaty oddają średnio około dwóch trzecich stawki, więc gra się dla emocji, nie dla zarobku.
+
+## Zgubiona karta
+Jeśli zgubisz kartę albo dostaniesz nową, włóż nową kartę do bankomatu. Wpisz numer konta i PIN, żeby przypiąć konto do nowej karty. Stara karta przestanie wtedy działać.
+
+Uważaj, komu zdradzasz PIN. Kto zna numer twojego konta i PIN, może przypiąć je do własnej karty i wyczyścić je do zera.
+</Document>

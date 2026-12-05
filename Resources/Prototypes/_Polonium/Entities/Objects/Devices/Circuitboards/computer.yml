@@ -1,0 +1,10 @@
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: AccountingComputerCircuitboard
+  name: accounting computer board
+  description: A computer printed circuit board for an accounting console.
+  components:
+  - type: Sprite
+    state: cpu_command
+  - type: ComputerBoard
+    prototype: ComputerAccounting

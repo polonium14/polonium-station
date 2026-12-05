@@ -195,6 +195,13 @@
   components:
   - type: VendingMachine
     pack: CondimentInventory
+  - type: PaidVendingMachine # Polonium: condiment packets are paid, the plastic cutlery and plates stay free
+    freeItems:
+    - ForkPlastic
+    - SpoonPlastic
+    - KnifePlastic
+    - FoodPlatePlastic
+    - FoodPlateSmallPlastic
   - type: VendingMachineVisuals
     offState: off
   - type: Sprite
@@ -375,6 +382,7 @@
   components:
   - type: VendingMachine
     pack: CigaretteMachineInventory
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -401,6 +409,7 @@
   components:
   - type: VendingMachine
     pack: ClothesMateInventory
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineVisuals
     denyState: deny-unshaded
   - type: DatasetVocalizer
@@ -430,6 +439,7 @@
   components:
   - type: VendingMachine
     pack: WinterDrobeInventory
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineVisuals
     denyState: deny-unshaded
   - type: DatasetVocalizer
@@ -460,6 +470,7 @@
   - type: VendingMachine
     pack: HotDrinksMachineInventory
     initialStockQuality: 0.33
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineEject
     ejectDelay: 5
     soundVend: /Audio/Machines/machine_vend_hot_drink.ogg
@@ -498,6 +509,7 @@
   - type: VendingMachine
     pack: RobustSoftdrinksInventory
     initialStockQuality: 0.33
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineEject
     ejectDelay: 1.9
   - type: VendingMachineVisuals
@@ -640,6 +652,7 @@
   - type: VendingMachine
     pack: ShamblersJuiceInventory
     initialStockQuality: 0.33
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineEject
     ejectDelay: 1.9
   - type: VendingMachineVisuals
@@ -671,6 +684,7 @@
   - type: VendingMachine
     pack: PwrGameInventory
     initialStockQuality: 0.33
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineEject
     ejectDelay: 1.9
   - type: VendingMachineVisuals
@@ -704,6 +718,7 @@
   - type: VendingMachine
     pack: DrGibbInventory
     initialStockQuality: 0.33
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineEject
     ejectDelay: 1.9
   - type: VendingMachineVisuals
@@ -747,6 +762,7 @@
   - type: VendingMachine
     pack: SmiteInventory
     initialStockQuality: 0.33
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineEject
     ejectDelay: 1.9
   - type: VendingMachineVisuals
@@ -828,6 +844,7 @@
   - type: VendingMachine
     pack: DiscountDansInventory
     initialStockQuality: 0.33
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: DatasetVocalizer
     dataset: DiscountDansAds
   - type: SpeakOnUIClosed
@@ -1011,6 +1028,7 @@
   components:
   - type: VendingMachine
     pack: MegaSeedServitorInventory
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -1038,6 +1056,8 @@
   id: VendingMachineSeeds
   suffix: Hydroponics
   components:
+  - type: PaidVendingMachine # Polonium: the public seed vendor is paid, but Hydroponics gets its work seeds for free
+    allItemsFree: true
   - type: AccessReader
     access: [["Hydroponics"]]
 
@@ -1050,6 +1070,7 @@
   - type: VendingMachine
     pack: GetmoreChocolateCorpInventory
     initialStockQuality: 0.33
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -1080,6 +1101,10 @@
   components:
   - type: VendingMachine
     pack: SustenanceInventory
+  - type: PaidVendingMachine # Polonium: prisoners can't pay, so the emagged Nukie can and the ketchup, priced elsewhere, stay free here
+    freeItems:
+    - DrinkNukieCan
+    - FoodCondimentPacketKetchup
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -1188,6 +1213,7 @@
   - type: VendingMachine
     pack: BodaInventory
     initialStockQuality: 0.33
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -1219,6 +1245,7 @@
   components:
   - type: VendingMachine
     pack: AutoDrobeInventory
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -1253,6 +1280,7 @@
   components:
   - type: VendingMachine
     pack: VendomatInventory
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -1318,6 +1346,7 @@
   components:
   - type: VendingMachine
     pack: YouToolInventory
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineVisuals
     ejectState: eject-unshaded
     denyState: deny-unshaded
@@ -1344,6 +1373,7 @@
   components:
   - type: VendingMachine
     pack: GoodCleanFunInventory
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineEject
     ejectDelay: 1.8
   - type: VendingMachineVisuals
@@ -1376,6 +1406,7 @@
   - type: VendingMachine
     pack: ChangInventory
     initialStockQuality: 0.33
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: DatasetVocalizer
     dataset: ChangAds
   - type: SpeakOnUIClosed
@@ -1434,6 +1465,7 @@
   - type: VendingMachine
     pack: DonutInventory
     initialStockQuality: 0.33
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: DatasetVocalizer
     dataset: DonutAds
   - type: SpeakOnUIClosed
@@ -1998,6 +2030,7 @@
   - type: VendingMachine
     pack: HappyHonkDispenserInventory
     initialStockQuality: 1.0 # Nobody knows how Honk does it, but their vending machines always seem well-stocked...
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: VendingMachineEject
     ejectDelay: 1.9
     soundVend: /Audio/Items/bikehorn.ogg
@@ -2034,6 +2067,7 @@
   components:
   - type: VendingMachine
     pack: PrideDrobeInventory
+  - type: PaidVendingMachine # Polonium: items with a vending price are paid from the personal account
   - type: DatasetVocalizer
     dataset: PrideDrobeAds
   - type: SpeakOnUIClosed
