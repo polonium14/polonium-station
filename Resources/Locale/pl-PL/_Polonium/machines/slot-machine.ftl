@@ -1,6 +1,7 @@
 slotmachine-slot-money = spesosy
 slotmachine-busy = Jednoręki bandyta jeszcze się kręci!
 slotmachine-no-money = Za mało pieniędzy!
+slotmachine-examine-money = W środku jest [color=yellow]{$amount}[/color] spesos.
 
 slotmachine-win-minor = Wygrywasz 10 spesos.
 slotmachine-win-small = Wygrywasz 100 spesos!

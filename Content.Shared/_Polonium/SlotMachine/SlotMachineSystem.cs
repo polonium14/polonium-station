@@ -7,6 +7,7 @@ using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.EntityTable;
+using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Power.EntitySystems;
@@ -40,6 +41,35 @@ public sealed partial class SlotMachineSystem : EntitySystem
 
         SubscribeLocalEvent<SlotMachineComponent, ActivateInWorldEvent>(OnActivate);
         SubscribeLocalEvent<SlotMachineComponent, SlotMachineDoAfterEvent>(OnSpinDoAfter);
+        SubscribeLocalEvent<SlotMachineComponent, InteractUsingEvent>(OnInteractUsing, before: [typeof(ItemSlotsSystem)]);
+        SubscribeLocalEvent<SlotMachineComponent, ExaminedEvent>(OnExamined);
+    }
+
+    /// <summary>
+    /// Cash used on a machine that already holds cash is added to it. Without this the item slot would swap the two stacks.
+    /// </summary>
+    private void OnInteractUsing(Entity<SlotMachineComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled
+            || !_itemSlots.TryGetSlot(ent.Owner, ent.Comp.MoneySlot, out var slot)
+            || slot.Item is not { } money)
+            return;
+
+        // A stack of another type or a full slot falls through to the item slot.
+        if (!_stack.TryMergeStacks(args.Used, money, out _))
+            return;
+
+        args.Handled = true;
+        _audio.PlayPredicted(slot.InsertSound, ent.Owner, args.User);
+    }
+
+    private void OnExamined(Entity<SlotMachineComponent> ent, ref ExaminedEvent args)
+    {
+        var amount = _itemSlots.TryGetSlot(ent.Owner, ent.Comp.MoneySlot, out var slot) && slot.Item is { } money
+            ? _stack.GetCount(money)
+            : 0;
+
+        args.PushMarkup(Loc.GetString("slotmachine-examine-money", ("amount", amount)));
     }
 
     private void OnActivate(Entity<SlotMachineComponent> ent, ref ActivateInWorldEvent args)

@@ -1,6 +1,7 @@
 slotmachine-slot-money = spesos
 slotmachine-busy = The slot machine is still spinning!
 slotmachine-no-money = Not enough money!
+slotmachine-examine-money = There are [color=yellow]{$amount}[/color] spesos inside.
 
 slotmachine-win-minor = You've won 10 spesos.
 slotmachine-win-small = You've won 100 spesos!

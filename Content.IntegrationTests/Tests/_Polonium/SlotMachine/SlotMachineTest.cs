@@ -92,4 +92,15 @@ public sealed class SlotMachineTest : InteractionTest
         Assert.That(comp.IsSpinning, Is.False);
         Assert.That(MoneyInSlot(comp), Is.EqualTo(100));
     }
+
+    [Test]
+    public async Task MoreCashIsAddedNotSwapped()
+    {
+        var comp = await SpawnPoweredMachine();
+        await InteractUsing("SpaceCash100", 100);
+        await InteractUsing("SpaceCash500", 500);
+
+        Assert.That(MoneyInSlot(comp), Is.EqualTo(600));
+        Assert.That(CashOnMap(), Is.EqualTo(600), "The second stack should be merged into the machine, not left in the hand.");
+    }
 }
