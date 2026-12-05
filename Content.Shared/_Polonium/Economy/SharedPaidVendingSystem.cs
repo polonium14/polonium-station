@@ -82,6 +82,8 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
         if (args.Cancelled || args.User is not { } user || GetPrice(ent.Comp, args.Item) is not { } price)
             return;
 
+        // the client never predicts a paid vend, see TryPay
+        args.Unpredicted = true;
         if (!TryPay(ent, user, args.Item, price))
             args.Cancelled = true;
     }
