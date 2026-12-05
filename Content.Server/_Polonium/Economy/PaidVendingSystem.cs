@@ -74,7 +74,8 @@ public sealed partial class PaidVendingSystem : SharedPaidVendingSystem
     private void Refuse(EntityUid machine, EntityUid user, string message)
     {
         _popup.PopupEntity(message, machine, user);
-        _vending.Deny(machine, user);
+        // no user: the client didn't predict the vend, so the user must hear the server's deny sound too
+        _vending.Deny(machine);
         _ui.ServerSendUiMessage(machine, VendingMachineUiKey.Key, new PaidVendResultMessage(false), user);
     }
 }
