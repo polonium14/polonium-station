@@ -1,2 +1,2 @@
 ent-DeployableBarrier = rozkładana bariera
-    .desc = Rozkładana bariera. Zeskanuj swoje ID, aby zablokować/odblokować
+    .desc = Rozkładana bariera. Przyłóż identyfikator, aby ją zablokować lub odblokować.

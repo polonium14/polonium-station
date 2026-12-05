@@ -15,4 +15,4 @@ ent-ClothingBeltPlant = pas botanika
 ent-ClothingBeltChef = pas kucharza
     .desc = Pas na noże kuchenne i przyprawy, pod ręką.
 ent-ClothingBeltSecurity = pas ochrony
-    .desc = Mieści sprzęt ochrony, jak kajdanki i flesze.
+    .desc = Mieści sprzęt ochrony, taki jak kajdanki i błyski.
