@@ -1,0 +1,64 @@
+<cartridges:FinesUiFragment xmlns:cartridges="clr-namespace:Content.Client._Polonium.CartridgeLoader.Cartridges"
+                            xmlns:controls="clr-namespace:Content.Client._Polonium.UserInterface.Controls"
+                            xmlns:economy="clr-namespace:Content.Client._Polonium.Economy.UI"
+                            xmlns="https://spacestation14.io" Margin="1 0 2 0">
+    <PanelContainer StyleClasses="BlankietDesk" HorizontalExpand="True" VerticalExpand="True">
+        <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="12" SeparationOverride="8">
+                <Label Name="ErrorLabel" StyleClasses="BlankietNegative" HorizontalAlignment="Center"/>
+                <Label Name="NoAccessLabel" Text="{Loc 'fines-no-access'}" StyleClasses="BlankietMuted" HorizontalAlignment="Center"/>
+
+                <BoxContainer Name="MainPanel" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="8">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                        <Label Text="{Loc 'fines-issue-header'}" StyleClasses="BlankietHeading"/>
+                        <PanelContainer StyleClasses="BlankietRule"/>
+                    </BoxContainer>
+
+                    <BoxContainer Orientation="Vertical" SeparationOverride="2">
+                        <Label Text="{Loc 'fines-search-label'}" StyleClasses="BlankietMuted"/>
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                            <controls:BlankietLineEdit Name="SearchEdit" StyleClasses="BlankietField" HorizontalExpand="True"
+                                                       PlaceHolder="{Loc 'fines-search-placeholder'}"/>
+                            <Button Name="ClearButton" Text="{Loc 'fines-search-clear'}" StyleClasses="BlankietButtonSecondary"/>
+                        </BoxContainer>
+                    </BoxContainer>
+                    <!-- Matching accounts, shown while searching and hidden once one is picked. -->
+                    <BoxContainer Name="ResultsContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2"/>
+                    <Label Name="RecipientLabel" StyleClasses="BlankietPositive"/>
+
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                        <BoxContainer Orientation="Vertical" SeparationOverride="2" MinWidth="90">
+                            <Label Text="{Loc 'fines-amount-label'}" StyleClasses="BlankietMuted"/>
+                            <controls:BlankietLineEdit Name="AmountEdit" StyleClasses="BlankietField"/>
+                        </BoxContainer>
+                        <BoxContainer Orientation="Vertical" SeparationOverride="2" HorizontalExpand="True">
+                            <Label Text="{Loc 'fines-reason-label'}" StyleClasses="BlankietMuted"/>
+                            <controls:BlankietLineEdit Name="ReasonEdit" StyleClasses="BlankietField"/>
+                        </BoxContainer>
+                    </BoxContainer>
+
+                    <!-- The fine as printed, filled in while typing. -->
+                    <economy:FineTicketControl Name="FinePaper"/>
+
+                    <Button Name="IssueButton" Text="{Loc 'fines-issue-button'}" StyleClasses="BlankietButtonPrimary"/>
+
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="0 8 0 0">
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                            <Label Text="{Loc 'fines-unpaid-header'}" StyleClasses="BlankietHeading" HorizontalExpand="True"/>
+                            <Label Name="UnpaidTotalLabel" StyleClasses="BlankietMuted" VerticalAlignment="Bottom"/>
+                        </BoxContainer>
+                        <PanelContainer StyleClasses="BlankietRule"/>
+                    </BoxContainer>
+                    <BoxContainer Name="FinesContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4"/>
+
+                    <!-- Fines that expired unpaid, shown only when there are any. -->
+                    <BoxContainer Name="ExpiredPanel" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" Margin="0 8 0 0">
+                        <Label Text="{Loc 'fines-expired-header'}" StyleClasses="BlankietHeading"/>
+                        <PanelContainer StyleClasses="BlankietRule"/>
+                        <BoxContainer Name="ExpiredContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4"/>
+                    </BoxContainer>
+                </BoxContainer>
+            </BoxContainer>
+        </ScrollContainer>
+    </PanelContainer>
+</cartridges:FinesUiFragment>

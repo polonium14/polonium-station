@@ -6,3 +6,21 @@
   components:
   - type: Flatpack
     entity: SlotMachine
+
+- type: entity
+  parent: BaseFlatpack
+  id: SlotMachineSmallFlatpack
+  name: little one-armed bandit flatpack
+  description: A flatpack used for constructing a little one-armed bandit.
+  components:
+  - type: Flatpack
+    entity: SlotMachineSmall
+
+- type: entity
+  parent: BaseFlatpack
+  id: AtmFlatpack
+  name: ATM flatpack
+  description: A flatpack used for constructing an ATM.
+  components:
+  - type: Flatpack
+    entity: Atm

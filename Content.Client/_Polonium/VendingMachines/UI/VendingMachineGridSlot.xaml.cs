@@ -62,6 +62,7 @@ public sealed partial class VendingMachineGridSlot : PanelContainer
         LayoutContainer.SetPosition(ItemSprite, _restingPos);
 
         LayoutContainer.SetPosition(CodeLabel, new Vector2(2f, 2f));
+        LayoutContainer.SetPosition(PriceLabel, new Vector2(2f, SlotSize - BadgeSize - 2f));
 
         AmountBadge.SetSize = new Vector2(BadgeSize, BadgeSize);
         LayoutContainer.SetPosition(AmountBadge, new Vector2(SlotSize - BadgeSize - 2f, SlotSize - BadgeSize - 2f));
@@ -76,9 +77,13 @@ public sealed partial class VendingMachineGridSlot : PanelContainer
         LayoutContainer.SetPosition(SearchFrame, Vector2.Zero);
     }
 
-    public void SetItem(EntProtoId protoId, string code, uint amount, bool soldOut)
+    /// <param name="price">Spesos the item costs in a paid machine, or null if it is free.</param>
+    public void SetItem(EntProtoId protoId, string code, uint amount, bool soldOut, int? price = null)
     {
         CodeLabel.Text = code;
+        PriceLabel.Visible = price != null;
+        if (price != null)
+            PriceLabel.Text = _loc.GetString("vending-machine-keypad-price", ("price", price));
         ItemSprite.SetPrototype(protoId);
         _searchText = string.Empty;
 
@@ -110,6 +115,9 @@ public sealed partial class VendingMachineGridSlot : PanelContainer
             ToolTip = string.IsNullOrWhiteSpace(proto.Description)
                 ? tooltipText
                 : $"{tooltipText}\n{proto.Description}";
+
+            if (price != null)
+                ToolTip += "\n" + _loc.GetString("vending-machine-keypad-price-tooltip", ("price", price));
         }
 
         SetAmount(amount, soldOut);

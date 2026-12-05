@@ -1,0 +1,122 @@
+<cartridges:NanoBankUiFragment xmlns:cartridges="clr-namespace:Content.Client._Polonium.CartridgeLoader.Cartridges"
+                               xmlns:controls="clr-namespace:Content.Client._Polonium.UserInterface.Controls"
+                               xmlns:economy="clr-namespace:Content.Client._Polonium.Economy.UI"
+                               xmlns="https://spacestation14.io" Margin="1 0 2 0">
+    <!-- The Blankiet desk with deep blue bank accents. -->
+    <PanelContainer StyleClasses="BlankietDesk" HorizontalExpand="True" VerticalExpand="True">
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="12" SeparationOverride="8">
+            <Label Name="ErrorLabel" StyleClasses="BlankietNegative" HorizontalAlignment="Center"/>
+            <Label Name="NoCardLabel" Text="{Loc 'nanobank-no-card'}" StyleClasses="BlankietMuted" HorizontalAlignment="Center"/>
+            <RichTextLabel Name="NoAccountLabel" StyleClasses="BlankietMuted"/>
+
+            <!-- Before the PIN: who owns the account and how much is on it. -->
+            <BoxContainer Name="LoginPanel" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True"
+                          SeparationOverride="8" VerticalAlignment="Center" Margin="4 0">
+                <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                    <Label Text="{Loc 'nanobank-login-header'}" StyleClasses="BlankietHeading"/>
+                    <PanelContainer StyleClasses="BlankietBankRule"/>
+                </BoxContainer>
+                <BoxContainer Orientation="Vertical">
+                    <Label Name="LoginOwnerLabel" StyleClasses="BlankietHeading" ClipText="True"/>
+                    <Label Name="LoginNumberLabel" StyleClasses="BlankietMuted"/>
+                </BoxContainer>
+                <BoxContainer Orientation="Vertical" SeparationOverride="2" Margin="0 4 0 0">
+                    <Label Text="{Loc 'nanobank-pin-placeholder'}" StyleClasses="BlankietMuted"/>
+                    <controls:BlankietLineEdit Name="LoginPinEdit" StyleClasses="BlankietField BlankietBankField"/>
+                </BoxContainer>
+                <Button Name="LoginButton" Text="{Loc 'nanobank-login-button'}" StyleClasses="BlankietButtonBank"/>
+                <Label Name="LoginErrorLabel" StyleClasses="BlankietNegative" HorizontalAlignment="Center"/>
+                <Label Name="LoginAttemptsLabel" StyleClasses="BlankietMuted" HorizontalAlignment="Center"/>
+                <Label Name="LoginLockedLabel" StyleClasses="BlankietNegative" HorizontalAlignment="Center"/>
+                <Label Name="LoginFrozenLabel" Text="{Loc 'nanobank-login-frozen'}" StyleClasses="BlankietNegative" HorizontalAlignment="Center"/>
+                <economy:BankBalanceCard Name="LoginBalance" Margin="0 8 0 0"/>
+            </BoxContainer>
+
+            <!-- After the PIN: the account and the shop. -->
+            <BoxContainer Name="AccountPanel" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="8">
+                <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                        <Label Name="OwnerLabel" StyleClasses="BlankietHeading" ClipText="True"/>
+                        <Label Name="NumberLabel" StyleClasses="BlankietMuted"/>
+                    </BoxContainer>
+                    <Button Name="AccountTabButton" Text="{Loc 'nanobank-tab-account'}" StyleClasses="BlankietButtonBank" VerticalAlignment="Center"/>
+                    <Button Name="ShopTabButton" Text="{Loc 'nanobank-tab-shop'}" StyleClasses="BlankietButtonSecondary" VerticalAlignment="Center"/>
+                </BoxContainer>
+
+                <ScrollContainer Name="AccountScroll" HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6" Margin="0 0 4 0">
+                        <economy:BankBalanceCard Name="AccountBalance"/>
+                        <RichTextLabel Name="SalaryLabel" StyleClasses="BlankietMuted"/>
+                        <RichTextLabel Name="AdvanceLabel" StyleClasses="BlankietMuted"/>
+                        <Label Name="LockedLabel" StyleClasses="BlankietNegative"/>
+                        <RichTextLabel Name="FrozenLabel" StyleClasses="BlankietNegative"/>
+
+                        <BoxContainer Name="FinesPanel" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" Margin="0 6 0 0">
+                            <Label Text="{Loc 'nanobank-fines-header'}" StyleClasses="BlankietHeading"/>
+                            <PanelContainer StyleClasses="BlankietBankRule"/>
+                            <BoxContainer Name="FinesContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4"/>
+                        </BoxContainer>
+
+                        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" Margin="0 6 0 0">
+                            <Label Text="{Loc 'nanobank-transfer-header'}" StyleClasses="BlankietHeading"/>
+                            <PanelContainer StyleClasses="BlankietBankRule"/>
+                        </BoxContainer>
+                        <!-- The account number is checked as soon as it is complete; sending waits for the owner's name. -->
+                        <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="8">
+                            <controls:BlankietLineEdit Name="TransferNumberEdit" PlaceHolder="{Loc 'nanobank-account-number-placeholder'}"
+                                                       StyleClasses="BlankietField BlankietBankField" HorizontalExpand="True"/>
+                            <controls:BlankietLineEdit Name="TransferAmountEdit" PlaceHolder="{Loc 'nanobank-amount-placeholder'}"
+                                                       StyleClasses="BlankietField BlankietBankField" MinWidth="90"/>
+                            <Button Name="TransferButton" Text="{Loc 'nanobank-transfer-button'}" StyleClasses="BlankietButtonBank"/>
+                        </BoxContainer>
+                        <Label Name="RecipientLabel" StyleClasses="BlankietPositive"/>
+                        <Label Text="{Loc 'nanobank-cash-hint'}" StyleClasses="BlankietMuted"/>
+
+                        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" Margin="0 6 0 0">
+                            <Label Text="{Loc 'nanobank-history-header'}" StyleClasses="BlankietHeading"/>
+                            <PanelContainer StyleClasses="BlankietBankRule"/>
+                        </BoxContainer>
+                        <BoxContainer Name="HistoryContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2"/>
+                    </BoxContainer>
+                </ScrollContainer>
+
+                <BoxContainer Name="ShopPanel" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="6">
+                    <BoxContainer Name="ShopListPanel" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="6">
+                        <Label Text="{Loc 'nanobank-shop-hint'}" StyleClasses="BlankietMuted"/>
+                        <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="8">
+                            <controls:BlankietLineEdit Name="ShopSearch" PlaceHolder="{Loc 'nanobank-shop-search-placeholder'}"
+                                                       StyleClasses="BlankietField BlankietBankField" HorizontalExpand="True"/>
+                            <OptionButton Name="ShopCategories" StyleClasses="BlankietButtonSecondary" MinWidth="120"/>
+                        </BoxContainer>
+                        <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
+                            <BoxContainer Name="ProductsContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2" Margin="0 0 4 0"/>
+                        </ScrollContainer>
+                    </BoxContainer>
+
+                    <BoxContainer Name="ConfirmPanel" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="8" Visible="False">
+                        <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="8">
+                            <TextureRect Name="ConfirmIcon" MinSize="32 32" RectClipContent="True" Stretch="KeepAspectCentered"/>
+                            <Label Name="ConfirmProduct" StyleClasses="BlankietHeading" HorizontalExpand="True" VerticalAlignment="Center" ClipText="True"/>
+                        </BoxContainer>
+                        <PanelContainer StyleClasses="BlankietBankRule"/>
+                        <BoxContainer Orientation="Horizontal">
+                            <Label Text="{Loc 'nanobank-shop-price-caption'}" StyleClasses="BlankietMuted" HorizontalExpand="True"/>
+                            <Label Name="ConfirmPrice" StyleClasses="BlankietMoneyOut"/>
+                        </BoxContainer>
+                        <BoxContainer Orientation="Horizontal">
+                            <Label Text="{Loc 'nanobank-shop-balance-after-caption'}" StyleClasses="BlankietMuted" HorizontalExpand="True"/>
+                            <Label Name="ConfirmBalance" StyleClasses="BlankietMoneyIn"/>
+                        </BoxContainer>
+                        <controls:BlankietLineEdit Name="ReasonEdit" PlaceHolder="{Loc 'nanobank-shop-reason-placeholder'}"
+                                                   StyleClasses="BlankietField BlankietBankField" HorizontalExpand="True"/>
+                        <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="8">
+                            <Button Name="PayButton" StyleClasses="BlankietButtonBank" HorizontalExpand="True"/>
+                            <Button Name="CancelOrderButton" Text="{Loc 'nanobank-shop-cancel-button'}" StyleClasses="BlankietButtonSecondary"/>
+                        </BoxContainer>
+                        <Label Text="{Loc 'nanobank-shop-confirm-hint'}" StyleClasses="BlankietMuted"/>
+                    </BoxContainer>
+                </BoxContainer>
+            </BoxContainer>
+        </BoxContainer>
+    </PanelContainer>
+</cartridges:NanoBankUiFragment>

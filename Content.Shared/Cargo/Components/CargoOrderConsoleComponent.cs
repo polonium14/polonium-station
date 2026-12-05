@@ -92,6 +92,15 @@ public sealed partial class CargoOrderConsoleComponent : Component
     [DataField]
     public HashSet<ProtoId<AccessLevelPrototype>> RemoveLimitAccess = new();
 
+    // Polonium: only the head of the department withdraws or transfers its funds
+    /// <summary>
+    /// Access needed, on top of the console's own, to withdraw or transfer funds. Empty lets anyone who may use
+    /// the console do it. An emagged console ignores it.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public HashSet<ProtoId<AccessLevelPrototype>> AccountActionAccess = new();
+    // Polonium end
+
     /// <summary>
     /// Radio channel on which order approval announcements are transmitted
     /// </summary>

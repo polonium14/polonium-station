@@ -42,3 +42,4 @@
   text: "/ServerInfo/_Polonium/Guidebook/Survival.xml"
   children: # Polonium: smoking page
   - Smoking
+  - Economy # Polonium: personal bank accounts and salaries

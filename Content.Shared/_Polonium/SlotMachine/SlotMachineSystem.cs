@@ -1,6 +1,7 @@
 // Ported from Goob-Station (https://github.com/Goob-Station/Goob-Station/pull/4929), AGPL-3.0-or-later.
 
 using Content.Shared.Administration.Logs;
+using Content.Shared.Cargo.Components;
 using Content.Shared.Chat;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Database;
@@ -102,21 +103,35 @@ public sealed partial class SlotMachineSystem : EntitySystem
         Dirty(ent);
         _appearance.SetData(ent.Owner, SlotMachineVisuals.Spinning, false);
 
+        // The stake is gone even when the spin is cancelled.
+        var spun = new SlotMachineSpunEvent(ent.Comp.SpinCost, 0);
         if (args.Cancelled)
+        {
+            RaiseLocalEvent(ent, ref spun);
             return;
+        }
 
         var prize = PickPrize(ent.Comp.Prizes);
         if (prize == null)
+        {
+            RaiseLocalEvent(ent, ref spun);
             return;
+        }
 
+        var payout = 0;
         if (prize.PrizeTable != null)
         {
             var coords = Transform(ent.Owner).Coordinates;
             foreach (var item in _entityTable.GetSpawns(prize.PrizeTable))
             {
-                PredictedSpawnAtPosition(item, coords);
+                var spawned = PredictedSpawnAtPosition(item, coords);
+                if (HasComp<CashComponent>(spawned) && TryComp<StackComponent>(spawned, out var stack))
+                    payout += stack.Count;
             }
         }
+
+        spun = spun with { Payout = payout };
+        RaiseLocalEvent(ent, ref spun);
 
         _audio.PlayPvs(prize.WinSound, ent.Owner);
 
