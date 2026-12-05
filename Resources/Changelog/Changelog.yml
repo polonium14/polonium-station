@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: ScarKy0
-  changes:
-  - message: Entity examine text will no longer have an extra line after the description.
-    type: Fix
-  id: 9673
-  time: '2026-04-27T15:53:41.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43722
 - author: GR1231
   changes:
   - message: Salvage cyborgs can now magnetize ore with integrated ore bags.
@@ -5286,3 +5279,10 @@
   id: 10167
   time: '2026-12-05T15:30:35.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1343
+- author: haze
+  changes:
+  - message: "Naprawiono ceny organ\xF3w!"
+    type: Fix
+  id: 10168
+  time: '2026-12-05T23:50:28.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1351
