@@ -5,7 +5,7 @@ namespace Content.Client._Polonium.Economy.UI;
 
 /// <summary>
 /// The account balance on a card with a deep blue outline: the caption on the left, the amount in green
-/// on the right. Shown by NanoBank and the ATM.
+/// (red when in debt) on the right. Shown by NanoBank and the ATM.
 /// </summary>
 public sealed class BankBalanceCard : PanelContainer
 {
@@ -36,5 +36,7 @@ public sealed class BankBalanceCard : PanelContainer
     public void SetBalance(int balance)
     {
         _amount.Text = Loc.GetString("nanobank-amount", ("amount", balance));
+        // Admins can leave an account in debt.
+        _amount.FontColorOverride = balance < 0 ? BlankietColors.MoneyOut : null;
     }
 }

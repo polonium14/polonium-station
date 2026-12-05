@@ -121,6 +121,7 @@ command-description-personalbank-unlock =
     Zdejmuje blokadę PIN-u z osobistych kont bankowych.
 command-description-personalbank-resetpin =
     Nadaje osobistym kontom bankowym nowe, losowe PIN-y.
+command-error-personalbank-out-of-range = Saldo konta {$number} wyszłoby poza dozwolony zakres.
 
 atm-window-title = Bankomat
 atm-card-slot = karta ID

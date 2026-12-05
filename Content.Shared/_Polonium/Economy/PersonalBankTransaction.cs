@@ -44,4 +44,5 @@ public enum PersonalBankTransactionKind : byte
     CardPayment,
     CardSale,
     FineExpired,
+    AdminUnlock,
 }

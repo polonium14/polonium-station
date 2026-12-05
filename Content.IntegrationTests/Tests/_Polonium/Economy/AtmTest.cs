@@ -177,6 +177,8 @@ public sealed class AtmTest : GameTest
                 Assert.That(comp.CardSlot.Item, Is.EqualTo(card), "The ATM keeps the card while wrong PINs lock the account.");
 
                 bank.Unlock(account);
+                Assert.That(account.History.Last().Kind, Is.EqualTo(PersonalBankTransactionKind.AdminUnlock),
+                    "Lifting the lock shows in the account's history.");
                 ui.OpenUi(atm, AtmUiKey.Key, user);
                 Send(new AtmEjectMessage());
                 Assert.That(comp.CardSlot.Item, Is.Null, "After the lock the card comes back.");

@@ -121,6 +121,7 @@ command-description-personalbank-unlock =
     Lifts the PIN lockout of the personal bank accounts.
 command-description-personalbank-resetpin =
     Gives the personal bank accounts new random PINs.
+command-error-personalbank-out-of-range = The balance of account {$number} would go out of range.
 
 atm-window-title = ATM
 atm-card-slot = ID card

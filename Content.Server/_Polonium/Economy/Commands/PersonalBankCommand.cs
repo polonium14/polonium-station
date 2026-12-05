@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Linq;
 using Content.Server.Administration;
 using Content.Shared._Polonium.Economy;
@@ -5,6 +6,8 @@ using Content.Shared.Administration;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Robust.Shared.Toolshed;
+using Robust.Shared.Toolshed.Errors;
+using Robust.Shared.Utility;
 
 namespace Content.Server._Polonium.Economy.Commands;
 
@@ -41,12 +44,19 @@ public sealed partial class PersonalBankCommand : ToolshedCommand
     {
         _bank ??= GetSys<PersonalBankSystem>();
 
+        // Not lazy: the console collects errors before it enumerates the output.
+        var changed = new List<PersonalBankAccountRef>();
         foreach (var account in accounts)
         {
+            if (!CheckInRange(ctx, account, (long) account.Account.Balance + by))
+                continue;
+
             _bank.AdjustBalance(account.Station, account.Account, by, PersonalBankTransactionKind.AdminAdjustment);
             Log(ctx, $"adjusted personal account {account.Account.Number} ({account.Account.OwnerName}) by {by} spesos");
-            yield return account;
+            changed.Add(account);
         }
+
+        return changed;
     }
 
     [CommandImplementation("set")]
@@ -56,12 +66,21 @@ public sealed partial class PersonalBankCommand : ToolshedCommand
     {
         _bank ??= GetSys<PersonalBankSystem>();
 
+        // Not lazy: the console collects errors before it enumerates the output.
+        var changed = new List<PersonalBankAccountRef>();
         foreach (var account in accounts)
         {
-            _bank.AdjustBalance(account.Station, account.Account, balance - account.Account.Balance, PersonalBankTransactionKind.AdminAdjustment);
+            // The change itself overflows when an indebted account gets a huge balance.
+            var change = (long) balance - account.Account.Balance;
+            if (!CheckInRange(ctx, account, change))
+                continue;
+
+            _bank.AdjustBalance(account.Station, account.Account, (int) change, PersonalBankTransactionKind.AdminAdjustment);
             Log(ctx, $"set personal account {account.Account.Number} ({account.Account.OwnerName}) to {balance} spesos");
-            yield return account;
+            changed.Add(account);
         }
+
+        return changed;
     }
 
     [CommandImplementation("unlock")]
@@ -92,6 +111,18 @@ public sealed partial class PersonalBankCommand : ToolshedCommand
         }
     }
 
+    /// <summary>
+    /// Reports an error and leaves the account alone when the amount doesn't fit in a balance.
+    /// </summary>
+    private static bool CheckInRange(IInvocationContext ctx, PersonalBankAccountRef account, long amount)
+    {
+        if (amount is >= int.MinValue and <= int.MaxValue)
+            return true;
+
+        ctx.ReportError(new PersonalBankOutOfRangeError(account.Account.Number));
+        return false;
+    }
+
     private void Log(IInvocationContext ctx, string action)
     {
         _adminLog.Add(LogType.Economy, LogImpact.High, $"{ctx.Session?.Name ?? "Server console"} {action}");
@@ -111,4 +142,19 @@ public readonly record struct PersonalBankAccountRef(
         var locked = Bank.IsLocked(Account) ? ", locked" : string.Empty;
         return $"{Account.Number} {Account.OwnerName}: {Account.Balance} (PIN {Account.Pin}{locked})";
     }
+}
+
+/// <summary>
+/// The account's balance would not fit in an int.
+/// </summary>
+public record struct PersonalBankOutOfRangeError(int Number) : IConError
+{
+    public FormattedMessage DescribeInner()
+    {
+        return FormattedMessage.FromUnformatted(Loc.GetString("command-error-personalbank-out-of-range", ("number", Number)));
+    }
+
+    public string? Expression { get; set; }
+    public Vector2i? IssueSpan { get; set; }
+    public StackTrace? Trace { get; set; }
 }

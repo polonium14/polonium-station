@@ -68,6 +68,7 @@ nanobank-history-cash-withdrawal = Wypłata gotówki
 nanobank-history-card-linked = Przypięcie do nowej karty ID
 nanobank-history-pin-lockout = [color=red]Blokada po błędnych PIN-ach[/color]
 nanobank-history-admin = Korekta Centralnego Dowództwa
+nanobank-history-admin-unlock = Odblokowanie przez Centralne Dowództwo
 nanobank-history-purchase = Zakup: { $counterparty }
 nanobank-history-private-order = Zamówienie: { $counterparty }
 nanobank-history-salary-changed = Pensja ustawiona na {$percent}% przez: {$counterparty}

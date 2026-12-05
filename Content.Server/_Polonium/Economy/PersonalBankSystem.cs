@@ -528,12 +528,18 @@ public sealed partial class PersonalBankSystem : EntitySystem
     }
 
     /// <summary>
-    /// Admin tool: lifts a PIN lockout.
+    /// Admin tool: lifts a PIN lockout. Lifting an active lockout leaves an entry in the account's history.
     /// </summary>
     public void Unlock(PersonalBankAccount account)
     {
+        var wasLocked = IsLocked(account);
         account.LockedUntil = TimeSpan.Zero;
         account.FailedPinAttempts = 0;
+
+        if (wasLocked && TryGetAccount(account.Number, out var station, out _))
+            AddHistory(station.Value, account, PersonalBankTransactionKind.AdminUnlock, 0);
+        else
+            _changedAccounts.Add(account.Number); // Open windows still show the old attempts left.
     }
 
     /// <summary>
