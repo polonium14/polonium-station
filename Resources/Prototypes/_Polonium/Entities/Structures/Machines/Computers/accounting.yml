@@ -58,3 +58,4 @@
   - type: Construction
     graph: ComputerAdmeme
     node: computer
+    deconstructionTarget: null
