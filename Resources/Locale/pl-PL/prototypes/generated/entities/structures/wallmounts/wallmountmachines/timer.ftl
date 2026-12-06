@@ -3,6 +3,6 @@ ent-SignalTimer = licznik sygnałowy
 ent-ScreenTimer = licznik ekranowy
     .desc = Licznik do wysyłania sygnałów po określonym czasie z wbudowanym ekranem.
 ent-BrigTimer = licznik brygu
-    .desc = Licznik do celi więziennych.
+    .desc = Licznik czasu dla cel więziennych.
 ent-TimerFrame = rama licznika
     .desc = Rama konstrukcyjna licznika.
