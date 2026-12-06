@@ -65,6 +65,7 @@
             Mime: [ 0, 1 ]
             Musician: [ 0, 1 ]
             Reporter: [ 0,1 ]
+            Lawyer: [ 0, 1 ] # Polonium: lawyer office added to the map
 
         # Goobstation blob-config-start SMALL+
         # Polonium: disabled blob-config (no blob implemented yet)
