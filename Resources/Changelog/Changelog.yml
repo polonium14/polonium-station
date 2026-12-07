@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: jessicamaybe
-  changes:
-  - message: Loot now spawns on the VGRoid again.
-    type: Fix
-  id: 9675
-  time: '2026-04-28T15:37:53.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/39269
 - author: AndrewFenriz
   changes:
   - message: Amanita and Plump pies have been given new sprites
@@ -5290,3 +5283,11 @@
   id: 10169
   time: '2026-12-07T19:54:27.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1350
+- author: Nikita
+  changes:
+  - message: "Dodano nowe, animowane t\u0142o z czarn\u0105 dziur\u0105 w menu g\u0142\
+      \xF3wnym."
+    type: Add
+  id: 10170
+  time: '2026-12-07T21:06:23.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1356
