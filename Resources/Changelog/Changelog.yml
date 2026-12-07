@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: GR1231
-  changes:
-  - message: Salvage cyborgs can now magnetize ore with integrated ore bags.
-    type: Add
-  id: 9674
-  time: '2026-04-28T15:20:44.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/39970
 - author: jessicamaybe
   changes:
   - message: Loot now spawns on the VGRoid again.
@@ -5286,3 +5279,14 @@
   id: 10168
   time: '2026-12-05T23:50:28.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1351
+- author: thepinkscreen
+  changes:
+  - message: "P\u0142atne automaty z towarem odtwarzaj\u0105 kupuj\u0105cemu d\u017A\
+      wi\u0119k wydania, a przy odmowie p\u0142atno\u015Bci tak\u017Ce brz\u0119czyk."
+    type: Fix
+  - message: "D\u0142ugie imiona na li\u015Bcie kont w konsoli ksi\u0119gowej zawijaj\u0105\
+      \ si\u0119 i nie wychodz\u0105 poza przycisk."
+    type: Fix
+  id: 10169
+  time: '2026-12-07T19:54:27.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1350
