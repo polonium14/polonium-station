@@ -41,3 +41,21 @@
     containers:
       board: !type:Container
       AccountingConsole-id: !type:ContainerSlot
+
+- type: entity
+  parent: ComputerAccounting
+  id: ComputerAccountingAdmeme
+  suffix: Admeme, DO NOT MAP
+  description: Central Command terminal for every personal account on every station. Needs no ID card.
+  components:
+  - type: AccountingConsole
+    adminSignature: accounting-console-admin-signature
+    minMultiplier: 0
+    maxMultiplier: 3
+  - type: ApcPowerReceiver
+    needsPower: false
+  - type: Godmode
+  - type: Construction
+    graph: ComputerAdmeme
+    node: computer
+    deconstructionTarget: null

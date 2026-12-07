@@ -4,6 +4,7 @@ namespace Content.Shared._Polonium.Economy;
 
 /// <summary>
 /// Registers the ID card slot of the accounting console on both sides, so inserting a card is predicted.
+/// Admin consoles get no slot.
 /// </summary>
 public abstract partial class SharedAccountingConsoleSystem : EntitySystem
 {
@@ -19,11 +20,18 @@ public abstract partial class SharedAccountingConsoleSystem : EntitySystem
 
     private void OnComponentInit(Entity<AccountingConsoleComponent> ent, ref ComponentInit args)
     {
+        // admin consoles take no card
+        if (ent.Comp.AdminSignature != null)
+            return;
+
         _itemSlots.AddItemSlot(ent.Owner, AccountingConsoleComponent.IdSlotId, ent.Comp.IdSlot);
     }
 
     private void OnComponentRemove(Entity<AccountingConsoleComponent> ent, ref ComponentRemove args)
     {
+        if (ent.Comp.AdminSignature != null)
+            return;
+
         _itemSlots.RemoveItemSlot(ent.Owner, ent.Comp.IdSlot);
     }
 

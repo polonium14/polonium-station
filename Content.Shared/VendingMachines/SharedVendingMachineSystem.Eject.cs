@@ -178,7 +178,7 @@ public abstract partial class SharedVendingMachineSystem
         Dirty(uid, ejectComponent);
         UpdateUI((uid, vendComponent));
         OnEjectStateChanged((uid, vendComponent), ejectComponent);
-        Audio.PlayPredicted(ejectComponent.SoundVend, uid, user);
+        Audio.PlayPredicted(ejectComponent.SoundVend, uid, attempt.Unpredicted ? null : user); // Polonium: the user's client didn't predict a paid vend, so it must hear the server's sound
     }
 
     public void Deny(Entity<VendingMachineComponent?> entity, EntityUid? user = null, VendingMachineEjectComponent? ejectComponent = null)

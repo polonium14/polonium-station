@@ -69,6 +69,11 @@ public sealed class AccountingConsoleUiState(bool authorized, string? cardName) 
     public string CardJob = string.Empty;
 
     /// <summary>
+    /// An admin console that works without a card: the header shows its signature instead of a card.
+    /// </summary>
+    public bool NoCard;
+
+    /// <summary>
     /// Why the last action failed, or null if it succeeded.
     /// </summary>
     public LocId? Error;

@@ -16,4 +16,10 @@ public record struct VendingMachineVendAttemptEvent(EntityUid? User, string Item
     /// Whether the vend was stopped.
     /// </summary>
     public bool Cancelled;
+
+    /// <summary>
+    /// Set when the user's client doesn't predict this vend (it waits for the server, e.g. to charge the account),
+    /// so the server plays the vend sound to the user as well.
+    /// </summary>
+    public bool Unpredicted;
 }
