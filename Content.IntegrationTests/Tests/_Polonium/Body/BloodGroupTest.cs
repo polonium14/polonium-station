@@ -11,6 +11,7 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
+using Content.Shared.Forensics.Components;
 using NUnit.Framework;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
@@ -41,12 +42,12 @@ public sealed class BloodGroupTest : GameTest
     /// <summary>
     /// A DNA string whose blood has the group with this name.
     /// </summary>
-    private string DnaOfGroup(BloodGroupSystem groups, string name)
+    private string DnaOfGroup(BloodGroupSystem groups, string name, string reagent = Blood)
     {
         for (var i = 0; i < 10000; i++)
         {
             var dna = $"TESTDNA{i}";
-            if (groups.GetGroup(Blood, dna)?.Name == name)
+            if (groups.GetGroup(reagent, dna)?.Name == name)
                 return dna;
         }
 
@@ -145,6 +146,87 @@ public sealed class BloodGroupTest : GameTest
                 Assert.That(InBlood(fitting, universal), Is.EqualTo(FixedPoint2.New(20)), "Fitting blood should stay in the bloodstream.");
                 Assert.That(Poison(wrong), Is.GreaterThan(FixedPoint2.Zero), "Blood of the wrong group should poison.");
                 Assert.That(InBlood(wrong, everyAntigen), Is.LessThan(FixedPoint2.New(20)), "Blood of the wrong group is metabolised.");
+            });
+        });
+    }
+
+    /// <summary>
+    /// A blood group trait gives the body that group, and its blood carries it; a Vox keeps only the Rh part.
+    /// </summary>
+    [Test]
+    public async Task BloodGroupTraitSetsTheGroup()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            PatientIntakeMachineTest.AddAir(SEntMan, map.MapUid);
+            var groups = SEntMan.System<BloodGroupSystem>();
+            var human = SEntMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            var vox = SEntMan.SpawnAtPosition("MobVox", map.GridCoords);
+            foreach (var body in new[] { human, vox })
+            {
+                SEntMan.AddComponent(body, new BloodGroupTraitComponent { Antigens = new HashSet<string> { "A", "B" } });
+            }
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(groups.GetGroup((human, null, null))?.Name.Id, Is.EqualTo("blood-group-ab-neg"));
+                Assert.That(groups.GetGroup((vox, null, null))?.Name.Id, Is.EqualTo("blood-group-neg"), "A and B mean nothing to Vox blood.");
+                var own = SEntMan.GetComponent<BloodstreamComponent>(human).BloodReferenceSolution.Contents[0].Reagent;
+                Assert.That(groups.Fits((human, null, null), own), "The body's own blood still fits after the new DNA.");
+            });
+        });
+    }
+
+    /// <summary>
+    /// Human blood crosses over to another blood reagent by RhD alone, becoming 75% as much of the
+    /// recipient's own blood; an Rh- recipient refuses Rh+ human blood, which stays foreign.
+    /// </summary>
+    [Test]
+    public async Task HumanBloodFitsOtherSpeciesByRhAlone()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid positive = default, negative = default;
+        ReagentId positiveOwn = default, negativeOwn = default;
+        var humanRhPos = default(ReagentId);
+        FixedPoint2 positiveBefore = 0;
+
+        await Server.WaitAssertion(() =>
+        {
+            PatientIntakeMachineTest.AddAir(SEntMan, map.MapUid);
+            var groups = SEntMan.System<BloodGroupSystem>();
+            positive = SEntMan.SpawnAtPosition("MobVox", map.GridCoords);
+            negative = SEntMan.SpawnAtPosition("MobVox", map.GridCoords);
+            SEntMan.GetComponent<DnaComponent>(positive).DNA = DnaOfGroup(groups, "blood-group-pos", "AmmoniaBlood");
+            SEntMan.GetComponent<DnaComponent>(negative).DNA = DnaOfGroup(groups, "blood-group-neg", "AmmoniaBlood");
+            positiveOwn = SEntMan.GetComponent<BloodstreamComponent>(positive).BloodReferenceSolution.Contents[0].Reagent;
+            negativeOwn = SEntMan.GetComponent<BloodstreamComponent>(negative).BloodReferenceSolution.Contents[0].Reagent;
+            positiveBefore = InBlood(positive, positiveOwn);
+
+            // A human of group B Rh+: B means nothing to a Vox, RhD does.
+            humanRhPos = Donor(DnaOfGroup(groups, "blood-group-b-pos"));
+            Assert.That(groups.Fits((positive, null, null), humanRhPos), "An Rh+ Vox takes Rh+ human blood of any group.");
+            Assert.That(groups.Fits((negative, null, null), humanRhPos), Is.False, "An Rh- Vox refuses Rh+ human blood.");
+            Assert.That(groups.Fits((negative, null, null), Donor(DnaOfGroup(groups, "blood-group-ab-neg"))), "An Rh- Vox takes Rh- human blood of any group.");
+
+            var bloodstream = SEntMan.System<BloodstreamSystem>();
+            foreach (var vox in new[] { positive, negative })
+            {
+                var donation = new Solution();
+                donation.AddReagent(humanRhPos, 100);
+                Assert.That(bloodstream.TryAddToBloodstream(vox, donation));
+            }
+        });
+
+        await Pair.RunTicksSync(2);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.Multiple(() =>
+            {
+                Assert.That(InBlood(positive, humanRhPos), Is.EqualTo(FixedPoint2.Zero), "Fitting human blood does not stay human.");
+                Assert.That((InBlood(positive, positiveOwn) - positiveBefore).Float(), Is.EqualTo(75f).Within(1f), "100u of human blood becomes 75u of the Vox's own.");
+                Assert.That(InBlood(negative, humanRhPos), Is.GreaterThan(FixedPoint2.Zero), "Blood that doesn't fit stays foreign.");
             });
         });
     }

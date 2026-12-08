@@ -2,6 +2,7 @@
 # other blood reagents a single antigen, so two groups. Slime and Sap have no groups.
 - type: bloodGroupSet
   id: Blood
+  foreignEfficiency: 0.75 # other blood reagents take human blood by RhD alone, 100u becoming 75u of their own
   groups:
   - name: blood-group-a-pos
     antigens: [ A, RhD ]

@@ -108,9 +108,11 @@ Płuca i nerki są parą: lewe i prawe płuco oraz lewa i prawa nerka to osobne 
 
 ## Grupy krwi
 
-Każdy pacjent ma grupę krwi, którą analizator pokazuje obok poziomu krwi. Ludzie, krasnoludy, felinidy, harpie, reptilianie i gryzonie mają grupy A, B, AB i 0 z Rh+ albo Rh−. Pozostałe gatunki mają tylko Rh+ albo Rh−, a szlam i diona nie mają grup.
+Każdy pacjent ma grupę krwi, którą analizator pokazuje obok poziomu krwi. Ludzie, krasnoludy, felinidy, harpie, reptilianie i gryzonie mają grupy A, B, AB i 0 z Rh+ albo Rh−. Pozostałe gatunki mają tylko Rh+ albo Rh−, a szlam i diona nie mają grup. Grupę wybiera się w cechach postaci i wtedy jest stała. Bez wyboru losuje się co rundę.
 
-Krew dawcy pasuje, gdy biorca ma wszystkie jej antygeny: 0 Rh− pasuje każdemu, a AB Rh+ przyjmie każdą krew. Zgodna krew zostaje w krwiobiegu i uzupełnia jej poziom. Niezgodna krew, a także krew innego rodzaju (na przykład ludzka u ćmy), truje i uszkadza nerki: przerwij wlew, a dializa ją usunie. Worek krwi uniwersalnej z automatu medycznego pasuje każdemu z czerwoną krwią. Sól fizjologiczna uzupełnia krew kilka razy wolniej niż kroplówka z krwią, więc wystarczy na czas szukania dawcy, ale nie zastąpi transfuzji.
+Krew dawcy pasuje, gdy biorca ma wszystkie jej antygeny: 0 Rh− pasuje każdemu, a AB Rh+ przyjmie każdą krew. Zgodna krew zostaje w krwiobiegu i uzupełnia jej poziom. Niezgodna krew truje i uszkadza nerki: przerwij wlew, a dializa ją usunie.
+
+Ludzka krew pasuje też gatunkom z inną krwią, na przykład ćmie albo Voxowi, i zamienia się w ich krew: ze 100 jednostek ludzkiej krwi powstaje 75 jednostek ich własnej. Liczy się wtedy tylko Rh: biorca Rh+ przyjmie każdą ludzką krew, a biorca Rh− tylko ludzką krew Rh−. Krew innych gatunków nie pasuje nikomu spoza ich rodzaju. Worek krwi uniwersalnej z automatu medycznego pasuje każdemu z krwią, ale szlamowi i dionie szkodzi jak każda obca krew. Sól fizjologiczna uzupełnia krew kilka razy wolniej niż kroplówka z krwią, więc wystarczy na czas szukania dawcy, ale nie zastąpi transfuzji.
 
 <Box>
 <GuideEntityEmbed Entity="IVBagBloodUniversal"/>

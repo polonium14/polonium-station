@@ -18,6 +18,13 @@ public sealed partial class BloodGroupSetPrototype : IPrototype
     /// </summary>
     [DataField(required: true)]
     public List<BloodGroup> Groups = new();
+
+    /// <summary>
+    /// Share of this blood that turns into the recipient's own blood in a body of another blood reagent,
+    /// when the antigens that body's blood knows fit. Zero: this blood never fits another reagent.
+    /// </summary>
+    [DataField]
+    public float ForeignEfficiency;
 }
 
 [DataDefinition]
