@@ -18,6 +18,8 @@
       reagents:
       - ReagentId: GrayBlood
         Quantity: 300
+  # alien surgeons operate in combat gloves and no mask; their probing never infects
+  - type: Sanitized
 
 - type: damageModifierSet
   id: Abductor

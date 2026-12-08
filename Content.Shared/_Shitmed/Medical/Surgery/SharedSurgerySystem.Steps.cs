@@ -22,7 +22,10 @@ using Content.Shared.DoAfter;
 using Content.Shared.FixedPoint;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
+using Content.Shared.Nutrition;
+using Content.Shared.Nutrition.Components;
 using Content.Shared.Popups;
+using Content.Shared.Tag;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -598,10 +601,26 @@ public abstract partial class SharedSurgerySystem
 
     #region Helper Methods
 
+    private static readonly ProtoId<TagPrototype> SurgicalGlovesTag = "SurgicalGloves";
+
+    /// <summary>
+    /// Whether the surgeon wears medical gloves and something that covers the mouth and nose.
+    /// A cigarette in the mask slot or a mask pulled down does not count.
+    /// </summary>
+    public bool IsSterile(EntityUid user)
+    {
+        if (!_inventory.TryGetSlotEntity(user, "gloves", out var gloves) || !_tag.HasTag(gloves.Value, SurgicalGlovesTag))
+            return false;
+
+        // The same check that stops eating through a mask; the blocker must be worn gear, not a full cheek pouch.
+        var attempt = new IngestionAttemptEvent(SlotFlags.HEAD | SlotFlags.MASK);
+        RaiseLocalEvent(user, ref attempt);
+        return attempt.Blocker is { } blocker && HasComp<IngestionBlockerComponent>(blocker);
+    }
+
     private void HandleSanitization(SurgeryStepEvent args)
     {
-        if (_inventory.TryGetSlotEntity(args.User, "gloves", out var _)
-            && _inventory.TryGetSlotEntity(args.User, "mask", out var _))
+        if (IsSterile(args.User))
             return;
 
         var sepsisEv = new SurgerySanitizationEvent();
