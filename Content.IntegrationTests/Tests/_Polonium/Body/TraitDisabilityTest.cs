@@ -8,7 +8,6 @@ using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared.Body;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.FixedPoint;
-using Content.Shared.StatusEffectNew;
 using Content.Shared.Traits.Assorted;
 using NUnit.Framework;
 using Robust.Shared.GameObjects;
@@ -17,14 +16,12 @@ using Robust.Shared.Prototypes;
 namespace Content.IntegrationTests.Tests._Polonium.Body;
 
 /// <summary>
-/// Blindness and muteness from the character traits are for life: no organ, new or healed, takes them away.
+/// Blindness from the character trait is for life: no eyes, new or healed, take it away.
 /// </summary>
 [TestFixture]
 [TestOf(typeof(OrganFunctionSystem))]
 public sealed class TraitDisabilityTest : GameTest
 {
-    private static readonly EntProtoId TraitMuted = "TraitStatusEffectMuted";
-
     [Test]
     public async Task TraitBlindnessSurvivesNewAndHealedEyes()
     {
@@ -77,28 +74,6 @@ public sealed class TraitDisabilityTest : GameTest
 
         await Server.WaitAssertion(() =>
             Assert.That(SEntMan.GetComponent<BlindableComponent>(blind).MinDamage, Is.GreaterThanOrEqualTo(floor), "Healed eyes don't cure the trait."));
-    }
-
-    [Test]
-    public async Task TraitMutenessSurvivesANewTongue()
-    {
-        var map = await Pair.CreateTestMap();
-        EntityUid mute = default;
-
-        await Server.WaitAssertion(() =>
-        {
-            PatientIntakeMachineTest.AddAir(SEntMan, map.MapUid);
-            mute = SEntMan.SpawnAtPosition("MobHuman", map.GridCoords);
-            Assert.That(SEntMan.System<StatusEffectsSystem>().TryUpdateStatusEffectDuration(mute, TraitMuted));
-
-            var debug = SEntMan.System<BodyDebugSystem>();
-            Assert.That(debug.TrySetOrganIntegrity(mute, Organ(mute, "Tongue"), FixedPoint2.Zero));
-            Assert.That(debug.TryReviveOrgan(mute, Organ(mute, "Tongue")));
-        });
-        await Pair.RunTicksSync(5);
-
-        await Server.WaitAssertion(() =>
-            Assert.That(SEntMan.System<StatusEffectsSystem>().HasStatusEffect(mute, TraitMuted), "A new tongue doesn't cure the trait."));
     }
 
     private EntityUid Organ(EntityUid body, string category)

@@ -52,11 +52,13 @@ public sealed class AutodocTest : GameTest
 
     /// <summary>
     /// A medic gets everything the autodoc can do for free: the bone set, bleeding stopped, blood back, the organ repaired.
+    /// A stasis bed works as well as an operating table.
     /// </summary>
-    [Test]
-    public async Task MedicTreatsForFree()
+    [TestCase("OperatingTable")]
+    [TestCase("StasisBed")]
+    public async Task MedicTreatsForFree(string bed)
     {
-        var (station, autodoc, patient) = await Setup(Pair);
+        var (station, autodoc, patient) = await Setup(Pair, bed: bed);
         var server = Pair.Server;
         var entMan = server.EntMan;
 
@@ -196,24 +198,6 @@ public sealed class AutodocTest : GameTest
         }
 
         Assert.That(mobState.IsDead(patient), "The wounds killed the patient.");
-    }
-
-    /// <summary>
-    /// A stasis bed works as well as an operating table, so a long treatment doesn't kill the patient.
-    /// </summary>
-    [Test]
-    public async Task TreatsOnAStasisBed()
-    {
-        var (_, autodoc, patient) = await Setup(Pair, bed: "StasisBed");
-        var entMan = Pair.Server.EntMan;
-
-        await Injure(Pair, patient);
-        var medic = await SpawnUser(Pair, autodoc, "MedicalIDCard");
-        await Send(Pair, autodoc, medic, new AutodocStartMessage());
-        await Pair.RunTicksSync(30);
-
-        await Pair.Server.WaitAssertion(() =>
-            Assert.That(entMan.System<PatientIntakeCheckSystem>().Check(patient).Select(f => f.Kind), Does.Not.Contain(IntakeFailureKind.Trauma)));
     }
 
     public static async Task<(EntityUid Station, EntityUid Autodoc, EntityUid Patient)> Setup(TestPair pair, bool instant = true, string bed = "OperatingTable")
