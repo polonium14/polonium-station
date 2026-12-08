@@ -15,12 +15,6 @@ public sealed partial class TapeComponent : Component
     [DataField]
     public TimeSpan RemoveDelay = TimeSpan.FromSeconds(1.5);
 
-    /// <summary>
-    /// vs with cutting tools
-    /// </summary>
-    [DataField]
-    public TimeSpan CutDelay = TimeSpan.FromSeconds(0.5);
-
     [DataField]
     public SoundSpecifier RemoveSound = new SoundPathSpecifier("/Audio/Effects/poster_broken.ogg");
 }

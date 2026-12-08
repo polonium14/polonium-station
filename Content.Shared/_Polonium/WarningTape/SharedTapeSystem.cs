@@ -62,7 +62,7 @@ public sealed partial class SharedTapeSystem : EntitySystem
             delay,
             new TapeRemoveDoAfterEvent(),
             ent.Owner,
-            target: null,
+            target: ent.Owner,
             used: null)
         {
             BreakOnMove = true,

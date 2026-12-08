@@ -127,7 +127,8 @@ public sealed partial class TapeRollSystem : EntitySystem
         var maxTiles = _cfg.GetCVar(CCVars.WarningTapeMaxTiles);
         var rawTiles = rawLength / roll.TileLength;
 
-        if (rawTiles > maxTiles)
+        // maxTiles < 1 would make Math.Clamp below throw
+        if (maxTiles < 1 || rawTiles > maxTiles)
         {
             _popup.PopupEntity(Loc.GetString("warning-tape-roll-too-far"), args.User, args.User);
             return;
