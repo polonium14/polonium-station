@@ -1,0 +1,8 @@
+# Ported from https://github.com/funky-station/forky-station/pull/327
+- type: entity
+  parent: ClothingHeadHatCone
+  id: ClothingHeadHatConeFull
+  suffix: Full
+  components:
+  - type: Stack
+    count: 8

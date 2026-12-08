@@ -22,6 +22,7 @@
     RadioHandheldSecurity: 5
     SecurityBola: 6
     Breathalyzer: 3 # Polonium
+    WarningTapeRollSecurity: 6 # Polonium: warning tape from forky-station
   # security officers need to follow a diet regimen!
   contrabandInventory:
     WeaponMeleeNeedle: 2

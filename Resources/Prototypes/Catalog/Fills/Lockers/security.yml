@@ -229,6 +229,7 @@
     - id: HandLabeler
     - id: PlushieLizardJobDetective
       prob: 0.02
+    - id: WarningTapeRollSecurity # Polonium: warning tape from forky-station
 
 - type: entity
   id: ClosetBombFilled
