@@ -1,0 +1,73 @@
+# Blood groups by blood reagent. Human-like species (Blood) get ABO and Rh with Polish frequencies;
+# other blood reagents a single antigen, so two groups. Slime and Sap have no groups.
+- type: bloodGroupSet
+  id: Blood
+  groups:
+  - name: blood-group-a-pos
+    antigens: [ A, RhD ]
+    weight: 32
+  - name: blood-group-o-pos
+    antigens: [ RhD ]
+    weight: 31
+  - name: blood-group-b-pos
+    antigens: [ B, RhD ]
+    weight: 15
+  - name: blood-group-ab-pos
+    antigens: [ A, B, RhD ]
+    weight: 7
+  - name: blood-group-o-neg
+    weight: 6
+  - name: blood-group-a-neg
+    antigens: [ A ]
+    weight: 6
+  - name: blood-group-b-neg
+    antigens: [ B ]
+    weight: 2
+  - name: blood-group-ab-neg
+    antigens: [ A, B ]
+    weight: 1
+
+- type: bloodGroupSet
+  id: CopperBlood
+  groups:
+  - name: blood-group-pos
+    antigens: [ RhD ]
+    weight: 85
+  - name: blood-group-neg
+    weight: 15
+
+- type: bloodGroupSet
+  id: InsectBlood
+  groups:
+  - name: blood-group-pos
+    antigens: [ RhD ]
+    weight: 85
+  - name: blood-group-neg
+    weight: 15
+
+- type: bloodGroupSet
+  id: AmmoniaBlood
+  groups:
+  - name: blood-group-pos
+    antigens: [ RhD ]
+    weight: 85
+  - name: blood-group-neg
+    weight: 15
+
+- type: bloodGroupSet
+  id: SulfurBlood
+  groups:
+  - name: blood-group-pos
+    antigens: [ RhD ]
+    weight: 85
+  - name: blood-group-neg
+    weight: 15
+
+- type: bloodGroupSet
+  id: ShimmeringBlood
+  groups:
+  - name: blood-group-pos
+    antigens: [ RhD ]
+    weight: 85
+  - name: blood-group-neg
+    weight: 15

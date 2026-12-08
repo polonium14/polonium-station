@@ -854,7 +854,7 @@
           satiationType: Thirst
           factor: 6
         - !type:ModifyBloodLevel
-          amount: 12 # NFZ bumped 6 -> 12
+          amount: 0.5 # Polonium: a slow stopgap, about 3x slower than a blood drip, so transfusions matter (was 12)
         - !type:HealOrgans # Polonium: an IV drip supports the kidneys, like drunk water
           categories: [ Kidneys ]
           amount: 0.5

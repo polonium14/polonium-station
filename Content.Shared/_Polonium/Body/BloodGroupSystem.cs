@@ -1,0 +1,143 @@
+using Content.Shared.Body.Components;
+using Content.Shared.Body.Events;
+using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Chemistry.Reagent;
+using Content.Shared.Forensics.Components;
+using Robust.Shared.Prototypes;
+
+namespace Content.Shared._Polonium.Body;
+
+/// <summary>
+/// Blood groups. A body's group follows from its DNA, so donated blood, which carries the donor's DNA, keeps
+/// its group in a bag or a syringe. Blood that fits stays in the bloodstream and counts as blood; blood that
+/// does not is metabolised like any foreign blood and harms the recipient.
+/// </summary>
+public sealed partial class BloodGroupSystem : EntitySystem
+{
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        // Bloodstream itself keeps the body's own blood out of metabolism; this adds blood from donors that fits.
+        SubscribeLocalEvent<DnaComponent, MetabolismExclusionEvent>(OnMetabolismExclusion);
+    }
+
+    private void OnMetabolismExclusion(Entity<DnaComponent> ent, ref MetabolismExclusionEvent args)
+    {
+        if (!TryComp<BloodstreamComponent>(ent, out var bloodstream)
+            || !_solutions.TryGetSolution(ent.Owner, bloodstream.BloodSolutionName, out _, out var blood))
+            return;
+
+        foreach (var (reagent, _) in blood.Contents)
+        {
+            if (!args.Reagents.Contains(reagent) && Fits((ent, bloodstream, ent.Comp), reagent))
+                args.Reagents.Add(reagent);
+        }
+    }
+
+    /// <summary>
+    /// The group of a body, or null when its blood has no groups or its DNA is unknown.
+    /// </summary>
+    public BloodGroup? GetGroup(Entity<BloodstreamComponent?, DnaComponent?> body)
+    {
+        if (!Resolve(body, ref body.Comp1, false)
+            || !Resolve(body, ref body.Comp2, false)
+            || body.Comp1.BloodReferenceSolution.Contents.Count == 0)
+            return null;
+
+        return GetGroup(body.Comp1.BloodReferenceSolution.Contents[0].Reagent.Prototype, body.Comp2.DNA);
+    }
+
+    /// <summary>
+    /// The group of blood with this reagent and DNA. Null when the reagent has no groups or the DNA is missing
+    /// or unknown: such blood fits anyone of the same reagent.
+    /// </summary>
+    public BloodGroup? GetGroup(string reagent, string? dna)
+    {
+        if (string.IsNullOrEmpty(dna)
+            || dna == Loc.GetString("forensics-dna-unknown")
+            || !_proto.TryIndex<BloodGroupSetPrototype>(reagent, out var set)
+            || set.Groups.Count == 0)
+            return null;
+
+        var total = 0f;
+        foreach (var group in set.Groups)
+        {
+            total += group.Weight;
+        }
+
+        var roll = StableHash(dna) / (double) uint.MaxValue * total;
+        foreach (var group in set.Groups)
+        {
+            roll -= group.Weight;
+            if (roll <= 0)
+                return group;
+        }
+
+        return set.Groups[^1];
+    }
+
+    /// <summary>
+    /// Whether this blood can stay in the body's bloodstream: the body's own blood, or blood of the same reagent
+    /// whose antigens the body also has.
+    /// </summary>
+    public bool Fits(Entity<BloodstreamComponent?, DnaComponent?> body, ReagentId blood)
+    {
+        if (!Resolve(body, ref body.Comp1, false) || !IsBloodOf(body.Comp1, blood.Prototype))
+            return false;
+
+        Resolve(body, ref body.Comp2, false);
+        var donorDna = GetDna(blood);
+        if (donorDna != null && donorDna == body.Comp2?.DNA)
+            return true;
+
+        if (GetGroup(blood.Prototype, donorDna) is not { } donor)
+            return true;
+
+        // A recipient of unknown group takes only universal blood.
+        return GetGroup(body) is { } recipient && donor.Antigens.IsSubsetOf(recipient.Antigens);
+    }
+
+    private static bool IsBloodOf(BloodstreamComponent bloodstream, string reagent)
+    {
+        foreach (var (own, _) in bloodstream.BloodReferenceSolution)
+        {
+            if (own.Prototype == reagent)
+                return true;
+        }
+
+        return false;
+    }
+
+    private static string? GetDna(ReagentId blood)
+    {
+        if (blood.Data == null)
+            return null;
+
+        foreach (var data in blood.Data)
+        {
+            if (data is DnaData dna)
+                return dna.DNA;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// FNV-1a: the same on client and server, unlike <see cref="string.GetHashCode()"/>.
+    /// </summary>
+    private static uint StableHash(string text)
+    {
+        var hash = 2166136261u;
+        foreach (var c in text)
+        {
+            hash ^= c;
+            hash *= 16777619u;
+        }
+
+        return hash;
+    }
+}

@@ -41,7 +41,7 @@ Ważna uwaga: większość leków ma próg przedawkowania, którego przekroczeni
   - Zatrucie: Dylowen
   - Promieniowanie: Hyronalina
   - Niedotlenienie: Deksalina lub Epinefryna
-  - Utrata krwi: Deksalina lub Sól fizjologiczna
+  - Utrata krwi: zgodna krew z kroplówki, doraźnie sól fizjologiczna (działa kilka razy wolniej)
   - Krwawienie: Rolki gazy lub kauteryzacja (przyżeganie ran)
 
 Wiele stacji posiada zapasy apteczek w magazynach, a wszyscy medycy mają pewien sprzęt w swoim pasie startowym.
@@ -104,6 +104,17 @@ Płuca i nerki są parą: lewe i prawe płuco oraz lewa i prawa nerka to osobne 
 
 <Box>
 <GuideEntityEmbed Entity="OrganSpleen" Caption="śledziona"/>
+</Box>
+
+## Grupy krwi
+
+Każdy pacjent ma grupę krwi, którą analizator pokazuje obok poziomu krwi. Ludzie, krasnoludy, felinidy, harpie, reptilianie i gryzonie mają grupy A, B, AB i 0 z Rh+ albo Rh−. Pozostałe gatunki mają tylko Rh+ albo Rh−, a szlam i diona nie mają grup.
+
+Krew dawcy pasuje, gdy biorca ma wszystkie jej antygeny: 0 Rh− pasuje każdemu, a AB Rh+ przyjmie każdą krew. Zgodna krew zostaje w krwiobiegu i uzupełnia jej poziom. Niezgodna krew, a także krew innego rodzaju (na przykład ludzka u ćmy), truje i uszkadza nerki: przerwij wlew, a dializa ją usunie. Worek krwi uniwersalnej z automatu medycznego pasuje każdemu z czerwoną krwią. Sól fizjologiczna uzupełnia krew kilka razy wolniej niż kroplówka z krwią, więc wystarczy na czas szukania dawcy, ale nie zastąpi transfuzji.
+
+<Box>
+<GuideEntityEmbed Entity="IVBagBloodUniversal"/>
+<GuideEntityEmbed Entity="IVBagSaline"/>
 </Box>
 
 ## Co niszczy narządy

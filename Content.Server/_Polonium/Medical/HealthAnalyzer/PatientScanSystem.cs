@@ -40,6 +40,7 @@ namespace Content.Server._Polonium.Medical.HealthAnalyzer;
 public sealed partial class PatientScanSystem : EntitySystem
 {
     [Dependency] private BloodstreamSystem _bloodstreamSystem = default!;
+    [Dependency] private BloodGroupSystem _bloodGroups = default!;
     [Dependency] private CirculationSystem _circulation = default!;
     [Dependency] private OrganHealingSystem _organHealing = default!;
     [Dependency] private OrganRepairSurgerySystem _organRepair = default!;
@@ -100,6 +101,7 @@ public sealed partial class PatientScanSystem : EntitySystem
             scan.NormalBloodVolume = bloodstream.BloodReferenceSolution.Volume;
             scan.BloodVolume = scan.NormalBloodVolume * scan.BloodLevel;
             scan.BloodlossThreshold = bloodstream.BloodlossThreshold;
+            scan.BloodGroup = _bloodGroups.GetGroup((patient, bloodstream, null))?.Name;
             // An open surgical incision bleeds through the same pool; the scan already reports the surgery.
             var surgical = CompOrNull<UnfinishedSurgeryPenaltyComponent>(patient)?.PenaltyBleed ?? 0f;
             scan.SystemicBleeding = bloodstream.BleedAmountNotFromWounds - surgical > 0.01f;

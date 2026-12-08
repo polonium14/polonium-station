@@ -40,6 +40,11 @@ public sealed class HealthAnalyzerScanMessage : BoundUserInterfaceMessage
     public FixedPoint2 NormalBloodVolume;
 
     /// <summary>
+    /// Name of the patient's blood group, null when their blood has no groups.
+    /// </summary>
+    public LocId? BloodGroup;
+
+    /// <summary>
     /// Pulse oximeter reading in percent; null when the patient does not breathe or is dead.
     /// </summary>
     public float? SpO2;

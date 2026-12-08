@@ -302,6 +302,8 @@ public sealed partial class PatientScanWindow : FancyWindow
                 : ("health-analyzer-scan-normal", Healthy);
             SetState(BloodState, word, color);
             BloodState.Text = $"{scan.BloodLevel * 100:0}% · {BloodState.Text}";
+            if (scan.BloodGroup is { } group)
+                BloodState.Text = $"{BloodState.Text} · {Loc.GetString(group)}";
             BloodBar.Mode = BarMode.Fill;
             BloodBar.Color = color;
             BloodBar.Target = scan.BloodLevel;
