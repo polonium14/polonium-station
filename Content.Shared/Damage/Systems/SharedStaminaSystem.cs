@@ -345,7 +345,8 @@ public abstract partial class SharedStaminaSystem : EntitySystem
     }
 
     public void TakeStaminaDamage(EntityUid uid, float value, StaminaComponent? component = null,
-        EntityUid? source = null, EntityUid? with = null, bool visual = true, SoundSpecifier? sound = null, bool ignoreResist = false)
+        EntityUid? source = null, EntityUid? with = null, bool visual = true, SoundSpecifier? sound = null, bool ignoreResist = false,
+        bool log = true) // Polonium: sprinting spends stamina several times a second and must not flood the admin log
     {
         if (!Resolve(uid, ref component, false))
             return;
@@ -408,7 +409,7 @@ public abstract partial class SharedStaminaSystem : EntitySystem
         EnsureComp<ActiveStaminaComponent>(uid);
         Dirty(uid, component);
 
-        if (value <= 0)
+        if (value <= 0 || !log) // Polonium: log
             return;
         if (source != null)
         {
