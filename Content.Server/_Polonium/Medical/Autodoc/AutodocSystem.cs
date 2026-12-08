@@ -362,7 +362,7 @@ public sealed partial class AutodocSystem : EntitySystem
                         forSurgeon.Add(Loc.GetString("autodoc-surgeon-organ", ("subject", failure.Subject ?? string.Empty)));
                     break;
                 case IntakeFailureKind.MissingPart:
-                    forSurgeon.Add(Loc.GetString("autodoc-surgeon-missing", ("subject", failure.Subject ?? string.Empty)));
+                    forSurgeon.Add(Loc.GetString("autodoc-surgeon-missing", ("subject", failure.Subject is { } part ? _intake.PartName(part) : string.Empty)));
                     break;
                 case IntakeFailureKind.Blind:
                     // Blindness from the trait is for life: nobody treats it, so it is not listed.

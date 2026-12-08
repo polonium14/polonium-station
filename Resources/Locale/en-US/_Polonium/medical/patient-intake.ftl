@@ -88,7 +88,7 @@ patient-intake-receipt-gibbed = {$name}: [color=red]body destroyed[/color], {$am
 patient-intake-receipt-destroyed = {$name}: [color=red]body lost[/color], {$amount} spesos charged.
 patient-intake-receipt-mind = {$name}: [color=red]body taken over[/color], {$amount} spesos charged.
 patient-intake-receipt-missing = Case marked as missing, {$amount} spesos charged.
-patient-intake-receipt-expired = Case expired: nobody finished it within twice the time limit, {$amount} spesos charged.
+patient-intake-receipt-expired = Case expired: the time to complete it ran out. {$amount} spesos charged.
 patient-intake-receipt-gear = - Missing personal effects ({$count}): -{$amount} spesos ({$percent}%)
 patient-intake-receipt-time = - Time: {$time} (limit {$limit} min)
 patient-intake-receipt-time-unopened = - Time: the tray was never opened
@@ -239,13 +239,16 @@ patient-intake-console-stamp-open = To be carried out
 patient-intake-console-stamp-locked = On hold: no staff
 patient-intake-console-reject = Reject offer
 patient-intake-console-accept = Accept case
-patient-intake-console-pay = {$amount} sp
+patient-intake-console-pay = {$amount} spesos
 patient-intake-console-case-number = Case no. {$number}
 patient-intake-console-patient = {$name} · {$species}
-patient-intake-console-limit = Time limit: {$minutes} minutes
+patient-intake-console-limit = Time limit: {$minutes} { $minutes ->
+    [one] minute
+   *[other] minutes
+}
 patient-intake-console-bullet = • {$line}
 patient-intake-console-to-spawn = More patients on the way: {$count}
-patient-intake-console-missing = Report missing (-{$amount} sp)
+patient-intake-console-missing = Report missing (-{$amount} spesos)
 patient-intake-console-return = Return patient
 patient-intake-console-receipt = Receipt
 patient-intake-console-receipt-shift = Cases this shift

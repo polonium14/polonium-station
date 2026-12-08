@@ -1,3 +1,3 @@
-ent-AutodocMachineCircuitboard = autodoc (płytka maszynowa)
-    .desc = Płytka maszynowa do autodoca.
+ent-AutodocMachineCircuitboard = Autodoc NFZ (płytka maszynowa)
+    .desc = Płytka maszynowa do Autodoca NFZ.
     .suffix = Płytka maszynowa

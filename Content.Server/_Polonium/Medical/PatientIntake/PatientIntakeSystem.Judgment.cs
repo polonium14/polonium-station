@@ -230,7 +230,7 @@ public sealed partial class PatientIntakeSystem
     /// <summary>
     /// Organ categories are prototype ids; show their localized name when there is one.
     /// </summary>
-    private string PartName(string subject)
+    public string PartName(string subject)
     {
         return Loc.TryGetString($"patient-intake-part-{subject.ToLowerInvariant()}", out var name) ? name : subject;
     }

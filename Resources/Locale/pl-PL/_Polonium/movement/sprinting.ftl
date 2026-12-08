@@ -1,1 +1,1 @@
-sprint-too-tired = Brakuje ci sił, żeby biec.
+sprint-too-tired = Nie masz siły biec.
