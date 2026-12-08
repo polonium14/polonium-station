@@ -860,7 +860,7 @@ public sealed partial class PatientScanWindow : FancyWindow
         return _proto.TryIndex<DamageTypePrototype>(type, out var proto) ? proto.LocalizedName : type;
     }
 
-    private static Color GroupColor(string group)
+    internal static Color GroupColor(string group)
     {
         // Darker than the threshold lines (orange for critical, red for death), so the lines stay readable on top,
         // and dark enough for the white labels.

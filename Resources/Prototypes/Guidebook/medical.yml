@@ -29,6 +29,7 @@
   - Medicalpatches
   - Surgery # Polonium: surgery pages, see _Polonium/Guidebook/surgery.yml
   - PatientIntake # Polonium: Bluespace NFZ page, see _Polonium/Guidebook/patient_intake.yml
+  - Autodoc # Polonium: autodoc page, see _Polonium/Guidebook/autodoc.yml
 
 - type: guideEntry
   id: MedicalDoctor

@@ -44,7 +44,8 @@ public enum IntakeFailureKind : byte
 }
 
 /// <param name="Subject">Organ/part/reagent name for the receipt, if the failure is about one.</param>
-public readonly record struct IntakeFailure(IntakeFailureKind Kind, string? Subject = null);
+/// <param name="Target">The organ or body part the failure is about, if any.</param>
+public readonly record struct IntakeFailure(IntakeFailureKind Kind, string? Subject = null, EntityUid? Target = null);
 
 /// <summary>
 /// The "whole body healthy" judgment the patient intake machine runs on return. Also used by
@@ -136,15 +137,15 @@ public sealed partial class PatientIntakeCheckSystem : EntitySystem
             if (TryComp<WoundableComponent>(organ, out var woundable))
             {
                 if (woundable.IntegrityCap - woundable.WoundableIntegrity > DamageTolerance)
-                    failures.Add(new(IntakeFailureKind.LimbDamage, name));
+                    failures.Add(new(IntakeFailureKind.LimbDamage, name, organ));
 
                 if (woundable.Bleeds > 0)
-                    failures.Add(new(IntakeFailureKind.Bleeding, name));
+                    failures.Add(new(IntakeFailureKind.Bleeding, name, organ));
 
                 // Judged by the bone the analyzer tags, not by the trauma entity: a healed wound stays
                 // as a scar holding its bone trauma until the bone is back to exactly full integrity.
                 if (woundable.Bone?.ContainedEntities.Any(b => TryComp<BoneComponent>(b, out var bone) && bone.BoneSeverity >= BoneSeverity.Cracked) == true)
-                    failures.Add(new(IntakeFailureKind.Trauma, name));
+                    failures.Add(new(IntakeFailureKind.Trauma, name, organ));
             }
 
             // Poison wear, a repair surgery and failure scars leave an organ short of full integrity
@@ -154,13 +155,13 @@ public sealed partial class PatientIntakeCheckSystem : EntitySystem
                 || TryComp<OrganIntegrityComponent>(organ, out var integrity)
                 && (integrity.IntegrityCap > FixedPoint2.Zero && (integrity.OrganIntegrity / integrity.IntegrityCap).Float() < MinOrganIntegrity
                     || _organRepair.FailureNeedsSurgery(organ)))
-                failures.Add(new(IntakeFailureKind.OrganDamage, name));
+                failures.Add(new(IntakeFailureKind.OrganDamage, name, organ));
 
             if (_surgery.HasUnfinishedSurgerySteps(organ))
-                failures.Add(new(IntakeFailureKind.UnfinishedSurgery, name));
+                failures.Add(new(IntakeFailureKind.UnfinishedSurgery, name, organ));
 
             if (_cavity.GetContents(organ) != null)
-                failures.Add(new(IntakeFailureKind.CavityItem, name));
+                failures.Add(new(IntakeFailureKind.CavityItem, name, organ));
         }
 
         foreach (var expected in body.ExpectedOrgans.Concat(expectedParts ?? []).Distinct())

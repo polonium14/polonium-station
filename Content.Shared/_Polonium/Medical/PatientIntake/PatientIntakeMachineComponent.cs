@@ -52,7 +52,12 @@ public sealed partial class PatientIntakeMachineComponent : Component
     /// or psychologist alone doesn't get one.
     /// </summary>
     [DataField]
-    public List<ProtoId<JobPrototype>> ClinicalJobs = new() { "MedicalDoctor", "ChiefMedicalOfficer", "Paramedic", "MedicalIntern" };
+    public List<ProtoId<JobPrototype>> ClinicalJobs = new(DefaultClinicalJobs);
+
+    /// <summary>
+    /// The clinical jobs everywhere a machine asks whether medbay is staffed, such as the autodoc.
+    /// </summary>
+    public static readonly ProtoId<JobPrototype>[] DefaultClinicalJobs = ["MedicalDoctor", "ChiefMedicalOfficer", "Paramedic", "MedicalIntern"];
 
     /// <summary>
     /// A case nobody finishes expires this many time limits after its patient was delivered (or the

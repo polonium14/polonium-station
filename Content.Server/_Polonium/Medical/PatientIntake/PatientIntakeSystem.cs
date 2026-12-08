@@ -38,6 +38,7 @@ using Content.Shared.Paper;
 using Content.Shared.Popups;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Random.Helpers;
+using Content.Shared.Roles;
 using Content.Shared.Roles.Jobs;
 using Content.Shared.Station.Systems;
 using Content.Shared.Storage.Components;
@@ -242,13 +243,20 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
     /// </summary>
     private int CountMedics(Entity<PatientIntakeMachineComponent> ent)
     {
-        var station = _station.GetOwningStation(ent);
+        return CountMedics(_station.GetOwningStation(ent), ent.Comp.ClinicalJobs.ToArray());
+    }
+
+    /// <summary>
+    /// Living, connected crew in one of <paramref name="jobs"/> on <paramref name="station"/>.
+    /// </summary>
+    public int CountMedics(EntityUid? station, ProtoId<JobPrototype>[] jobs)
+    {
         var count = 0;
         foreach (var mind in _mind.GetAliveHumans())
         {
             if (mind.Comp.UserId is not { } user
                 || !_player.TryGetSessionById(user, out _)
-                || !_jobs.MindHasJobWithId(mind, ent.Comp.ClinicalJobs.ToArray())
+                || !_jobs.MindHasJobWithId(mind, jobs)
                 || mind.Comp.OwnedEntity is not { } body
                 || _station.GetOwningStation(body) != station)
                 continue;

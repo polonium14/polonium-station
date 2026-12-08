@@ -1,0 +1,17 @@
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: AutodocMachineCircuitboard
+  name: autodoc machine board
+  description: A machine printed circuit board for an autodoc.
+  suffix: Machine Board
+  components:
+  - type: Sprite
+    state: medical
+  - type: MachineBoard
+    prototype: Autodoc
+    stackRequirements:
+      Manipulator: 4
+      Capacitor: 2
+      Steel: 5
+      Glass: 2
+      Cable: 5
