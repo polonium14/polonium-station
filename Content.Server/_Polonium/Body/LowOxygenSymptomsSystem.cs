@@ -5,7 +5,6 @@ using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Humanoid;
 using Content.Shared.Mobs.Systems;
-using Content.Shared.StatusEffectNew;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -25,7 +24,6 @@ public sealed partial class LowOxygenSymptomsSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private IRobustRandom _random = default!;
-    [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
     private static readonly ProtoId<EmotePrototype> Cough = "Cough";
     private static readonly ProtoId<EmotePrototype> Gasp = "Gasp";
@@ -35,12 +33,13 @@ public sealed partial class LowOxygenSymptomsSystem : EntitySystem
 
     /// <summary>
     /// Whether the body's saturation reads low enough to show: below the cough threshold, awake and alive.
+    /// A sleeping or sedated body shows nothing; the analyzer still reads its SpO2.
     /// </summary>
     public bool HasSymptoms(EntityUid body, out bool severe)
     {
         severe = false;
         if (_mobState.IsIncapacitated(body)
-            || _statusEffects.HasStatusEffect(body, CirculationSystem.Unconscious)
+            || _circulation.IsUnresponsive(body)
             || _circulation.ReadSpO2(body) is not { } spo2
             || spo2 >= _cfg.GetCVar(CCVars.OrgansCoughSpO2))
             return false;

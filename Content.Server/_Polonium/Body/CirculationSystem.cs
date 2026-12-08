@@ -7,6 +7,7 @@ using Content.Shared._Polonium.Medical.Dialysis;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
+using Content.Shared.Bed.Sleep;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
@@ -191,9 +192,19 @@ public sealed partial class CirculationSystem : EntitySystem
 
     private void OnBeforeEmote(Entity<OxygenLimitComponent> ent, ref BeforeEmoteEvent args)
     {
-        // The respirator makes a suffocating body gasp no matter what; an unconscious one does not.
-        if (_statusEffects.HasStatusEffect(ent, Unconscious))
+        // The respirator makes a suffocating body gasp no matter what; one that cannot react does not.
+        if (IsUnresponsive(ent))
             args.Cancel();
+    }
+
+    /// <summary>
+    /// Whether the body is out cold or asleep (sedation included), so it does not cough or gasp.
+    /// Critical and dead bodies are left to their own rules: crit still gasps, death still deathgasps.
+    /// </summary>
+    public bool IsUnresponsive(EntityUid body)
+    {
+        return _statusEffects.HasStatusEffect(body, Unconscious)
+            || HasComp<SleepingComponent>(body);
     }
 
     /// <summary>

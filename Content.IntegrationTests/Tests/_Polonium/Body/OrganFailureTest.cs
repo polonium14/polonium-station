@@ -746,4 +746,39 @@ public sealed class OrganFailureTest : GameTest
             Assert.That(SEntMan.System<CirculationSystem>().ReadSpO2(body), Is.LessThan(88f));
         });
     }
+
+    /// <summary>
+    /// A sedated patient with low saturation does not cough or gasp, while an awake one does.
+    /// </summary>
+    [Test]
+    public async Task SedatedPatientShowsNoLowOxygenSymptoms()
+    {
+        SetChances(0f, 0f, 0f);
+        // No air on this map.
+        var map = await Pair.CreateTestMap();
+        EntityUid awake = default, sedated = default;
+
+        await Server.WaitAssertion(() =>
+        {
+            awake = SEntMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            sedated = SEntMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            Assert.That(SEntMan.System<StatusEffectsSystem>()
+                .TryUpdateStatusEffectDuration(sedated, "StatusEffectForcedSleeping", TimeSpan.FromMinutes(1)));
+        });
+
+        await Pair.RunSeconds(12);
+
+        await Server.WaitAssertion(() =>
+        {
+            var circulation = SEntMan.System<CirculationSystem>();
+            var symptoms = SEntMan.System<LowOxygenSymptomsSystem>();
+            Assert.Multiple(() =>
+            {
+                Assert.That(circulation.ReadSpO2(sedated), Is.LessThan(88f), "Sanity check: the sedated patient reads low.");
+                Assert.That(symptoms.HasSymptoms(awake, out _), Is.True, "Sanity check: an awake patient this low coughs.");
+                Assert.That(circulation.IsUnresponsive(sedated), Is.True);
+                Assert.That(symptoms.HasSymptoms(sedated, out _), Is.False, "A sedated patient should not cough or gasp.");
+            });
+        });
+    }
 }
