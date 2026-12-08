@@ -1,0 +1,15 @@
+<ui:ReplayPlayersTab xmlns="https://spacestation14.io"
+                     xmlns:ui="clr-namespace:Content.Client._Polonium.Replay.UI"
+                     Orientation="Vertical"
+                     Margin="4"
+                     SeparationOverride="4">
+    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+        <LineEdit Name="FilterEdit" HorizontalExpand="True" PlaceHolder="{Loc 'replay-viewer-players-filter'}" />
+        <CheckBox Name="AntagOnlyCheck" Text="{Loc 'replay-viewer-players-antags-only'}" />
+    </BoxContainer>
+    <Label Name="SummaryLabel" StyleClasses="LabelSubText" Margin="2 0" />
+    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+        <BoxContainer Name="PlayerList" Orientation="Vertical" SeparationOverride="2" />
+    </ScrollContainer>
+    <Label Name="EmptyLabel" Text="{Loc 'replay-viewer-players-empty'}" StyleClasses="LabelSubText" Visible="False" />
+</ui:ReplayPlayersTab>

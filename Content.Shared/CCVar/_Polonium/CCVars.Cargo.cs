@@ -12,6 +12,7 @@ public sealed partial class CCVars
 
     /// <summary>
     /// Multiplier for the money received from selling goods on cargo pallets. Read when a station is created, so changes apply from the next round.
+    /// Capped at 1 and at <see cref="CargoBuyPriceMultiplier"/>, so buying to sell never makes money.
     /// </summary>
     public static readonly CVarDef<float> CargoSellPriceMultiplier =
         CVarDef.Create("cargo.sell_price_multiplier", 1f, CVar.SERVERONLY);

@@ -706,3 +706,38 @@ binds:
   type: State
   key: MouseRight
   canFocus: true
+# Polonium: replay viewer, the functions exist only while a replay is playing
+- function: ReplayTogglePause
+  type: State
+  key: Space
+  priority: 1
+- function: ReplaySkipBackward
+  type: State
+  key: J
+  priority: 1
+- function: ReplaySkipForward
+  type: State
+  key: L
+  priority: 1
+- function: ReplaySkipBackwardLong
+  type: State
+  key: J
+  mod1: Shift
+  priority: 1
+- function: ReplaySkipForwardLong
+  type: State
+  key: L
+  mod1: Shift
+  priority: 1
+- function: ReplaySlower
+  type: State
+  key: Minus
+  priority: 1
+- function: ReplayFaster
+  type: State
+  key: Equal
+  priority: 1
+- function: ReplayAddBookmark
+  type: State
+  key: M
+  priority: 1

@@ -32,6 +32,7 @@
   components:
     - type: StationBankAccount
     - type: CargoPriceMultiplier # Polonium: per-round cargo price multipliers
+    - type: PersonalBank # Polonium: personal bank accounts and salaries paid from the department accounts
     - type: StationCargoOrderDatabase
       orders:
         Cargo: [ ]
@@ -153,6 +154,7 @@
   abstract: true
   components:
     - type: SalvageMagnetData
+    - type: SalvageMagnetDrift # Polonium: magnet objects drift away and can be moored with a buoy
 
 - type: entity
   id: BaseStationSalvageJobs

@@ -142,12 +142,12 @@ public sealed class LatheScreen : Control
 
     protected override Vector2 ArrangeOverride(Vector2 finalSize)
     {
-        var scale = PixelCanvas.GetScale(UIScale);
-        var face = _font.Face(scale);
+        var scale = PixelLayout.GetScale(UIScale);
+        var face = _font.Text(scale);
         var searchLeft = Padding * 2 + face.Font.Measure(_prompt) * face.Dot / (float) scale;
-        _search.Arrange(LatheLayout.Box(UIScale, searchLeft, HeaderHeight, PaneWidth - Padding - searchLeft, PromptHeight));
-        _catalog.Arrange(LatheLayout.Box(UIScale, 0, ListTop, PaneWidth - 1, SoftTop - ListTop));
-        _plot.Arrange(LatheLayout.Box(UIScale, PaneWidth, HeaderHeight, LathePlot.ArtWidth, LathePlot.ArtHeight));
+        _search.Arrange(PixelLayout.Box(UIScale, searchLeft, HeaderHeight, PaneWidth - Padding - searchLeft, PromptHeight));
+        _catalog.Arrange(PixelLayout.Box(UIScale, 0, ListTop, PaneWidth - 1, SoftTop - ListTop));
+        _plot.Arrange(PixelLayout.Box(UIScale, PaneWidth, HeaderHeight, LathePlot.ArtWidth, LathePlot.ArtHeight));
         _overlay.Arrange(UIBox2.FromDimensions(Vector2.Zero, finalSize));
         return finalSize;
     }
@@ -157,16 +157,17 @@ public sealed class LatheScreen : Control
         base.Draw(handle);
 
         var canvas = new LatheScreenCanvas(handle, _font, UIScale);
-        DrawCatalogHeader(canvas);
+        var header = new LatheScreenCanvas(handle, _font, UIScale, pixel: true);
+        DrawCatalogHeader(header);
         canvas.Text(Padding, HeaderHeight, PromptHeight, PaneWidth, _prompt, LathePalette.Screen);
         canvas.RuleAbove(0, ListTop, PaneWidth, LathePalette.ScreenDim);
         canvas.RuleLeftOf(PaneWidth, 0, SoftTop, LathePalette.ScreenDim);
 
         canvas.Rect(PaneWidth, 0, ArtWidth - PaneWidth, HeaderHeight, LathePalette.Screen);
-        DrawTitle(canvas, PaneWidth + Padding, _plotTitle, PlotGlitchSalt);
+        DrawTitle(header, PaneWidth + Padding, _plotTitle, PlotGlitchSalt);
         Digits(_head, 2, _plot.Head.X);
         Digits(_head, 8, _plot.Head.Y);
-        canvas.TextRight(ArtWidth - Padding, 0, HeaderHeight, _head, LathePalette.ScreenBack);
+        header.TextRight(ArtWidth - Padding, 0, HeaderHeight, _head, LathePalette.ScreenBack);
 
         DrawReadout(canvas);
         DrawSoft(canvas);
@@ -389,7 +390,7 @@ public sealed class LatheScreenOverlay : Control
     {
         base.Draw(handle);
 
-        var scale = PixelCanvas.GetScale(UIScale);
+        var scale = PixelLayout.GetScale(UIScale);
         var dot = LatheScreenCanvas.GetDot(scale);
         if (_model.Emagged)
         {

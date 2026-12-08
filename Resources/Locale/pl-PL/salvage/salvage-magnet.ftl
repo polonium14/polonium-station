@@ -3,7 +3,7 @@ salvage-system-announcement-spawn-debris-disintegrated = Fragmenty rozpadły si�
 salvage-system-announcement-spawn-no-debris-available = Magnes nie mógł odzyskać żadnych fragmentów.
 salvage-system-announcement-arrived = Fragment nadający się do odzysku został przyciągnięty. Szacowany czas utrzymania: { $timeLeft } sekund.
 salvage-asteroid-name = Asteroida
-salvage-magnet-window-title = Magnes odzyskiwania
+salvage-magnet-window-title = Magnes odzysku
 salvage-expedition-window-progression = Postęp
 salvage-magnet-resources =
     { $resource ->

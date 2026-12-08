@@ -159,8 +159,8 @@ public sealed partial class LatheTextField : Control
         if (Font == null || PixelSize.X <= 0 || PixelSize.Y <= 0)
             return;
 
-        var scale = PixelCanvas.GetScale(UIScale);
-        var face = Readout ? new LatheScreenFace(Font.Coarse, scale, LatheScreenFont.CoarseLine) : Font.Face(scale);
+        var scale = PixelLayout.GetScale(UIScale);
+        var face = Readout ? Font.Jersey.Large(scale) : Font.Text(scale);
         var dot = face.Dot;
         var focused = HasKeyboardFocus();
         var empty = _text.Length == 0;

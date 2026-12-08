@@ -30,3 +30,19 @@
     state: icon
   name: alerts-replicator-recall-immune-name
   description: alerts-replicator-recall-immune-desc
+
+- type: alert
+  id: MagnetObjectHold
+  icons:
+  - sprite: /Textures/_Polonium/Interface/Alerts/magnet_hold.rsi
+    state: icon
+  name: alerts-magnet-object-hold-name
+  description: alerts-magnet-object-hold-desc
+
+- type: alert
+  id: MagnetObjectMoored
+  icons:
+  - sprite: /Textures/_Polonium/Interface/Alerts/buoy_moored.rsi
+    state: icon
+  name: alerts-magnet-object-moored-name
+  description: alerts-magnet-object-moored-desc

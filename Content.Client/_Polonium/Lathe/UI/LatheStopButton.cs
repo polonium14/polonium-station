@@ -1,14 +1,13 @@
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Controls;
 using Robust.Client.Graphics;
-using Robust.Client.UserInterface;
-using Robust.Client.UserInterface.Controls;
 
 namespace Content.Client._Polonium.Lathe.UI;
 
 /// <summary>
 /// The emergency stop. It can always be pressed, also when there is nothing to stop.
 /// </summary>
-public sealed class LatheStopButton : BaseButton
+public sealed class LatheStopButton : PixelButton
 {
     public const int ArtSize = 40;
 
@@ -25,8 +24,7 @@ public sealed class LatheStopButton : BaseButton
         _texture = texture;
         _font = font;
         _text = text;
-        _textWidth = font.Measure(text) - 1;
-        DefaultCursorShape = CursorShape.Hand;
+        _textWidth = font.Width(text);
     }
 
     protected override void Draw(DrawingHandleScreen handle)
@@ -34,9 +32,8 @@ public sealed class LatheStopButton : BaseButton
         base.Draw(handle);
 
         var canvas = new PixelCanvas(handle, UIScale);
-        var pressed = DrawMode == DrawModeEnum.Pressed;
-        canvas.Region(_texture, pressed ? PressedFrame : RaisedFrame, 0, 0);
-        var top = (ArtSize - _font.CapHeight) / 2 - _font.CapTop + (pressed ? 1 : 0);
+        canvas.Region(_texture, Held ? PressedFrame : RaisedFrame, 0, 0);
+        var top = (ArtSize - _font.CapHeight) / 2 - _font.CapTop + (Held ? 1 : 0);
         canvas.Text(_font, (ArtSize - _textWidth) / 2, top, _text, Color.White);
     }
 }

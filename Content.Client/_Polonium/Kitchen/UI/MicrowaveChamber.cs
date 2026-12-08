@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Controls;
 using Content.Client.Resources;
 using Content.Shared.Access.Components;
 using Content.Shared.Mobs.Components;
@@ -336,7 +337,7 @@ public sealed partial class MicrowaveChamber : Control
     /// <summary>
     /// Lists what is on the plate in the order it was put in, including things that only exist as a picture by now.
     /// </summary>
-    public void CopyRows(List<MicrowaveRow> rows)
+    public void CopyRows(List<PixelNoteRow> rows)
     {
         rows.Clear();
         foreach (var item in _items)
@@ -347,7 +348,7 @@ public sealed partial class MicrowaveChamber : Control
             if (item.Uid.IsValid() && _entMan.TryGetComponent(item.Uid, out MetaDataComponent? meta))
                 item.Name = meta.EntityName;
 
-            rows.Add(new MicrowaveRow(item.Uid, item.Name));
+            rows.Add(new PixelNoteRow(item.Uid, item.Name));
         }
     }
 
@@ -1066,15 +1067,14 @@ public sealed partial class MicrowaveChamber : Control
         if (_mouse is not { } mouse)
         {
             Hovered = null;
-            DefaultCursorShape = CursorShape.Arrow;
+            this.SetClickable(false);
             return;
         }
 
         EntityUid? hovered = null;
         if (Interactive)
         {
-            var scale = PixelCanvas.GetScale(UIScale);
-            var point = new Vector2i((int) (mouse.X / scale), (int) (mouse.Y / scale));
+            var point = PixelLayout.PixelToArt(UIScale, mouse);
             for (var i = _drawOrder.Count - 1; i >= 0; i--)
             {
                 var item = _drawOrder[i];
@@ -1086,7 +1086,7 @@ public sealed partial class MicrowaveChamber : Control
             }
         }
 
-        DefaultCursorShape = hovered == null ? CursorShape.Arrow : CursorShape.Hand;
+        this.SetClickable(hovered != null);
         if (hovered == Hovered)
             return;
 

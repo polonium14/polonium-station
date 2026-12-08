@@ -1,5 +1,5 @@
 ent-BaseSMES = SMES
-    .desc = Jednostka wysokopojemnościowego superkonduktorowo magnetycznego magazynu energetycznego (SMES)
+    .desc = Nadprzewodnikowy magnetyczny magazyn energii (SMES) o dużej pojemności.
 ent-SMESBasic = { ent-BaseSMES }
     .suffix = Podstawowy, 16MJ
     .desc = { ent-BaseSMES.desc }

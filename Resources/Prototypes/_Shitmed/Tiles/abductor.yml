@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: tile
+  parent: BaseStationTile
+  id: FloorAbductor
+  name: tiles-abductor-floor
+  sprite: /Textures/_Polonium/Tiles/abductor_floor.png # Polonium: calmer floor, items were lost on the tg octagon pattern
+  footstepSounds:
+    collection: FootstepAsteroid

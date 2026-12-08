@@ -1,0 +1,33 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:ui="clr-namespace:Content.Client.Shuttles.UI"
+                      Title="{Loc 'abductor-drive-ui-title'}"
+                      MinSize="1060 700"
+                      SetSize="1060 700"
+                      Resizable="False">
+    <BoxContainer Orientation="Horizontal" Margin="4" SeparationOverride="10">
+        <ui:ShuttleNavControl Name="RadarScreen" />
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="0 6 6 0" SeparationOverride="6">
+            <BoxContainer Orientation="Horizontal">
+                <Label Text="{Loc 'abductor-drive-ui-charge'}" HorizontalExpand="True" />
+                <Label Name="ChargeLabel" />
+            </BoxContainer>
+            <ProgressBar Name="ChargeBar" MinHeight="18" />
+            <Label Name="FlowLabel" StyleClasses="LabelSubText" />
+            <controls:Separator />
+            <Label Name="CloakLabel" />
+            <Button Name="CloakButton" />
+            <controls:Separator />
+            <Label Name="JumpLabel" />
+            <Button Name="JumpButton" />
+            <controls:Separator />
+            <Label Name="CreditLabel" />
+            <Button Name="BurnButton" />
+            <BoxContainer Name="ResonanceBox" Orientation="Vertical" SeparationOverride="6" Visible="False">
+                <controls:Separator />
+                <Label Name="ResonanceLabel" />
+                <controls:ConfirmButton Name="ResonanceButton" />
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

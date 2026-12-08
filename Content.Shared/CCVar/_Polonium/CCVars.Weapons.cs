@@ -6,7 +6,7 @@ public sealed partial class CCVars
 {
     /// <summary>
     /// Whether admins get an alert when the server refuses where a predicting client said it fired from.
-    /// Lag can also cause it, so it only hints at cheating.
+    /// Latency alone can trigger it, so a single alert is only a hint.
     /// </summary>
     public static readonly CVarDef<bool> GunOriginRejectionAlerts =
         CVarDef.Create("gun.origin_rejection_alerts", false, CVar.SERVERONLY);

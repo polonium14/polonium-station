@@ -1,0 +1,61 @@
+- type: entity
+  parent: BaseComputerAiAccess
+  id: ComputerAccounting
+  name: accounting computer
+  description: Terminal for managing the crew's personal accounts. Insert an ID card with access to change salaries, freeze accounts and pay advances.
+  components:
+  - type: AccountingConsole
+    idSlot:
+      name: accounting-console-id-slot
+      ejectSound: /Audio/Machines/id_swipe.ogg
+      insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+      ejectOnBreak: true
+      swap: false
+      whitelist:
+        components:
+        - IdCard
+  - type: AccessReader
+    access: [["HeadOfPersonnel"]]
+  - type: ActivatableUI
+    key: enum.AccountingConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.AccountingConsoleUiKey.Key:
+        type: AccountingConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: ComputerVisuals
+    stateScreen: transfer
+    stateKeys: id_key
+  - type: Computer
+    board: AccountingComputerCircuitboard
+  - type: GuideHelp
+    guides:
+    - Economy
+  - type: PointLight
+    radius: 1.5
+    energy: 4.0
+    color: "#3c5eb5"
+  - type: ItemSlots
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+      AccountingConsole-id: !type:ContainerSlot
+
+- type: entity
+  parent: ComputerAccounting
+  id: ComputerAccountingAdmeme
+  suffix: Admeme, DO NOT MAP
+  description: Central Command terminal for every personal account on every station. Needs no ID card.
+  components:
+  - type: AccountingConsole
+    adminSignature: accounting-console-admin-signature
+    minMultiplier: 0
+    maxMultiplier: 3
+  - type: ApcPowerReceiver
+    needsPower: false
+  - type: Godmode
+  - type: Construction
+    graph: ComputerAdmeme
+    node: computer
+    deconstructionTarget: null

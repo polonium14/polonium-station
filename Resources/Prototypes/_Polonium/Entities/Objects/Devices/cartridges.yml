@@ -1,0 +1,61 @@
+- type: entity
+  parent: BasePDACartridge
+  id: LogiAppCartridge
+  name: CargApp cartridge
+  description: A program that lets you know about parcels addressed to you and tracks their delivery.
+  components:
+  - type: Sprite
+    state: cart-y
+  - type: UIFragment
+    ui: !type:LogiAppUi
+  - type: Cartridge
+    programName: logiapp-program-name
+    icon:
+      sprite: _Polonium/Interface/Misc/program_icons.rsi
+      state: logiapp
+  - type: LogiAppCartridge
+
+- type: entity
+  parent: BasePDACartridge
+  id: NanoBankCartridge
+  name: NanoBank cartridge
+  description: A program for your personal bank account. Shows the balance and history, sends transfers, pays fines and orders crates.
+  components:
+  - type: Sprite
+    state: cart-y
+  - type: UIFragment
+    ui: !type:NanoBankUi
+  - type: Cartridge
+    programName: nanobank-program-name
+    icon:
+      sprite: Objects/Economy/cash.rsi
+      state: cash_100
+  - type: NanoBankCartridge
+  - type: GuideHelp
+    guides:
+    - Economy
+
+- type: entity
+  parent: BasePDACartridge
+  id: FinesCartridge
+  name: fines cartridge
+  description: A program for Security to issue fines and see the unpaid ones. Works with an ID card with Security access in the PDA.
+  components:
+  - type: Sprite
+    state: cart-sec
+  - type: Icon
+    sprite: Objects/Devices/cartridge.rsi
+    state: cart-sec
+  - type: UIFragment
+    ui: !type:FinesUi
+  - type: Cartridge
+    programName: fines-program-name
+    icon:
+      sprite: Objects/Misc/bureaucracy.rsi
+      state: paper_receipt_words
+  - type: FinesCartridge
+  - type: AccessReader
+    access: [["Security"]]
+  - type: GuideHelp
+    guides:
+    - Economy

@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Controls;
 using Content.Client.Materials.UI;
 using Content.Shared.Materials;
 using Robust.Client.GameObjects;
@@ -239,7 +240,7 @@ public sealed partial class LatheMaterials : Control
             var left = i * CellPitch - _scroll;
             for (var k = 0; k < _cells[i].Keys.Length; k++)
             {
-                _cells[i].Keys[k].Arrange(LatheLayout.Box(UIScale, left + k * KeyPitch, KeyTop, KeyWidth, KeyHeight));
+                _cells[i].Keys[k].Arrange(PixelLayout.Box(UIScale, left + k * KeyPitch, KeyTop, KeyWidth, KeyHeight));
             }
         }
 

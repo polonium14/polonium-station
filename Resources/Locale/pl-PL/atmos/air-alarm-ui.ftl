@@ -3,7 +3,7 @@
 
 ## Window
 
-air-alarm-ui-title = Alarm Atmosferyczny
+air-alarm-ui-title = Alarm atmosferyczny
 air-alarm-ui-access-denied = Brak wystarczających uprawnień!
 air-alarm-ui-window-pressure-label = Ciśnienie
 air-alarm-ui-window-temperature-label = Temperatura
@@ -18,7 +18,7 @@ air-alarm-ui-window-auto-mode-label = Tryb automatyczny
     { $state ->
         [normal] Normalny
         [warning] Ostrzeżenie
-        [danger] Niebezpieczeństwo
+        [danger] Zagrożenie
         [emagged] Zhakowane
        *[invalid] Nieprawidłowe
     }
@@ -30,8 +30,8 @@ air-alarm-ui-window-temperature-indicator = Temperatura: [color={ $color }]{ $te
 air-alarm-ui-window-alarm-state = [color={$color}]{-air-alarm-state-name(state: $state)}[/color]
 air-alarm-ui-window-alarm-state-indicator = Status: [color={$color}]{-air-alarm-state-name(state: $state)}[/color]
 
-air-alarm-ui-window-tab-vents = Odpowietrzniki
-air-alarm-ui-window-tab-scrubbers = Filtry
+air-alarm-ui-window-tab-vents = Otwory wentylacyjne
+air-alarm-ui-window-tab-scrubbers = Oczyszczacze
 air-alarm-ui-window-tab-sensors = Czujniki
 air-alarm-ui-gases = { $gas }: { $amount } mol ({ $percentage }%)
 air-alarm-ui-gases-indicator = { $gas }: [color={ $color }]{ $amount } mol ({ $percentage }%)[/color]
@@ -56,13 +56,13 @@ air-alarm-ui-widget-gas-filters = Filtry gazowe
 
 air-alarm-ui-widget-enable = Włączone
 air-alarm-ui-widget-copy = Skopiuj ustawienia do podobnych urządzeń
-air-alarm-ui-widget-copy-tooltip = Kopiuje ustawienia tego urządzenia do wszystkich urządzeń w tej zakładce alarmu powietrza.
+air-alarm-ui-widget-copy-tooltip = Kopiuje ustawienia tego urządzenia do wszystkich urządzeń w tej zakładce alarmu atmosferycznego.
 air-alarm-ui-widget-ignore = Ignoruj
 air-alarm-ui-atmos-net-device-label = Adres: { $address }
 
 ### Vent pumps
 
-air-alarm-ui-vent-pump-label = Kierunek odpowietrzania
+air-alarm-ui-vent-pump-label = Kierunek wentylacji
 air-alarm-ui-vent-pressure-label = Granica ciśnienia
 air-alarm-ui-vent-external-bound-label = Granica zewnętrzna
 air-alarm-ui-vent-internal-bound-label = Granica wewnętrzna
@@ -82,9 +82,9 @@ air-alarm-ui-sensor-thresholds = Progi
 air-alarm-ui-thresholds-pressure-title = Progi ciśnienia (kPa)
 air-alarm-ui-thresholds-temperature-title = Progi temperatury (K)
 air-alarm-ui-thresholds-gas-title = Progi gazów (%)
-air-alarm-ui-thresholds-upper-bound = Niebezpieczeństwo powyżej
-air-alarm-ui-thresholds-lower-bound = Niebezpieczeństwo poniżej
+air-alarm-ui-thresholds-upper-bound = Górny próg zagrożenia
+air-alarm-ui-thresholds-lower-bound = Dolny próg zagrożenia
 air-alarm-ui-thresholds-upper-warning-bound = Ostrzeżenie powyżej
 air-alarm-ui-thresholds-lower-warning-bound = Ostrzeżenie poniżej
 air-alarm-ui-thresholds-copy = Skopiuj progi do wszystkich urządzeń
-air-alarm-ui-thresholds-copy-tooltip = Kopiuje progi czujników tego urządzenia do wszystkich urządzeń w tej zakładce alarmu powietrza.
+air-alarm-ui-thresholds-copy-tooltip = Kopiuje progi czujników tego urządzenia do wszystkich urządzeń w tej zakładce alarmu atmosferycznego.
