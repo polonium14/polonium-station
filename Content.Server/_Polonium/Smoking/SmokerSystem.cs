@@ -7,6 +7,7 @@ using Content.Shared.Chat.Prototypes;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Jittering;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -25,6 +26,7 @@ public sealed partial class SmokerSystem : EntitySystem
     [Dependency] private OrganHealingSystem _organs = default!;
     [Dependency] private SharedChatSystem _chat = default!;
     [Dependency] private SharedJitteringSystem _jitter = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
 
@@ -68,6 +70,14 @@ public sealed partial class SmokerSystem : EntitySystem
                 continue;
 
             smoker.NextCheck = now + CheckInterval;
+
+            // A dead body does not crave: hold the withdrawal clock so it does not shake and revives where it left off.
+            if (_mobState.IsDead(uid))
+            {
+                smoker.LastNicotine += CheckInterval;
+                continue;
+            }
+
             Check((uid, smoker), bloodstream, now);
         }
     }

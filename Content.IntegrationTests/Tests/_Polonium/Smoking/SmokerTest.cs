@@ -8,6 +8,9 @@ using Content.Shared.Body;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.FixedPoint;
+using Content.Shared.Jittering;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Systems;
 using NUnit.Framework;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -84,5 +87,32 @@ public sealed class SmokerTest : GameTest
 
         await Server.WaitAssertion(() =>
             Assert.That(SEntMan.GetComponent<SmokerComponent>(_mob).Stage, Is.Zero, "Nicotine should end the withdrawal."));
+    }
+
+    [Test]
+    public async Task DeadSmokerDoesNotWithdraw()
+    {
+        await SpawnSmoker();
+
+        await Server.WaitPost(() =>
+        {
+            SEntMan.System<MobStateSystem>().ChangeMobState(_mob, MobState.Dead);
+            var smoker = SEntMan.GetComponent<SmokerComponent>(_mob);
+            smoker.LastNicotine = Server.ResolveDependency<IGameTiming>().CurTime - TimeSpan.FromMinutes(25);
+        });
+        await Pair.RunSeconds(5);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.GetComponent<SmokerComponent>(_mob).Stage, Is.Zero, "A dead smoker should not go through withdrawal.");
+            Assert.That(SEntMan.HasComponent<JitteringComponent>(_mob), Is.False, "A dead smoker should not shake.");
+        });
+
+        await Server.WaitPost(() => SEntMan.System<MobStateSystem>().ChangeMobState(_mob, MobState.Alive));
+        await Pair.RunSeconds(2);
+
+        await Server.WaitAssertion(() =>
+            Assert.That(SEntMan.GetComponent<SmokerComponent>(_mob).Stage, Is.EqualTo(2),
+                "Withdrawal should resume where it stopped, not run on while dead."));
     }
 }
