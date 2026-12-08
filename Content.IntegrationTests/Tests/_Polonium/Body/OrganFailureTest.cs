@@ -5,6 +5,7 @@ using System.Reflection;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Tests._Polonium.Medical;
 using Content.Server._Polonium.Body;
+using Content.Server._Shitmed.PartStatus;
 using Content.Server.Body.Components;
 using Content.Server.Medical.HealthAnalyzer;
 using Content.Shared._Polonium.Body;
@@ -45,6 +46,7 @@ public sealed class OrganFailureTest : GameTest
 
     private static readonly ProtoId<SatiationTypePrototype> Thirst = "Thirst";
     private static readonly ProtoId<DamageTypePrototype> PoisonType = "Poison";
+    private static readonly EntProtoId Analgesia = "StatusEffectAnalgesia";
 
     private OrganHealingSystem Healing => SEntMan.System<OrganHealingSystem>();
     private OrganFailureSystem Failure => SEntMan.System<OrganFailureSystem>();
@@ -186,6 +188,37 @@ public sealed class OrganFailureTest : GameTest
             var ev = new SurgeryStepEvent(body, body, Organ(body, "Torso"), body, lungRepair, step);
             SEntMan.EventBus.RaiseLocalEvent(step, ref ev);
             Assert.That(FailureOf(lung).Stage, Is.Zero, "The repair surgery ends stage 3.");
+        });
+    }
+
+    /// <summary>
+    /// Checking for injuries shows a failing organ: the patient notices how it feels, others see the signs.
+    /// Pain is hidden under painkillers, and a healthy organ shows nothing.
+    /// </summary>
+    [Test]
+    public async Task FailingOrgansShowWhenCheckingForInjuries()
+    {
+        SetChances(0f, 0f, 0f);
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var status = SEntMan.System<PartStatusSystem>();
+            var felt = Server.ResolveDependency<Robust.Shared.Localization.ILocalizationManager>().GetString("organ-failure-felt-liver");
+            var body = SEntMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            var medic = SEntMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            Assert.That(status.GetOrganSymptoms(body, body), Is.Empty, "A healthy body shows nothing.");
+
+            var liver = Organ(body, "Liver");
+            Wear(liver, 0.5f);
+            Failure.SetStage((liver, FailureOf(liver)), 1);
+
+            Assert.That(status.GetOrganSymptoms(body, body), Is.EqualTo(new[] { felt }));
+            Assert.That(status.GetOrganSymptoms(body, medic), Has.Count.EqualTo(1), "A medic sees the yellowed eyes and skin.");
+            Assert.That(status.GetOrganSymptoms(body, medic)[0], Is.Not.EqualTo(felt));
+
+            SEntMan.System<StatusEffectsSystem>().TryAddStatusEffectDuration(body, Analgesia, TimeSpan.FromMinutes(1));
+            Assert.That(status.GetOrganSymptoms(body, body), Is.Empty, "Liver pain is hidden under painkillers.");
+            Assert.That(status.GetOrganSymptoms(body, medic), Has.Count.EqualTo(1), "The signs stay visible.");
         });
     }
 

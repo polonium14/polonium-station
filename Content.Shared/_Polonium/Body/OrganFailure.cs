@@ -39,6 +39,24 @@ public sealed partial class OrganFailurePrototype : IPrototype
     /// </summary>
     [DataField(required: true)]
     public List<OrganFailureStage> Stages = new();
+
+    /// <summary>
+    /// What the patient notices when checking themselves for injuries, from the first stage on.
+    /// </summary>
+    [DataField]
+    public LocId? Felt;
+
+    /// <summary>
+    /// The felt line is pain: hidden under anesthesia and painkillers.
+    /// </summary>
+    [DataField]
+    public bool FeltIsPain;
+
+    /// <summary>
+    /// What anyone checking the patient for injuries can see, from the first stage on, with the patient as <c>$name</c>.
+    /// </summary>
+    [DataField]
+    public LocId? Seen;
 }
 
 [DataDefinition]

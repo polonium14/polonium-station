@@ -8,6 +8,10 @@
 
 - type: organFailure
   id: Kidneys
+  # Shown when checking for injuries, from the first stage on.
+  felt: organ-failure-felt-kidneys
+  feltIsPain: true
+  seen: organ-failure-seen-kidneys
   stages:
   - selfDamage: 0
     symptoms:
@@ -48,6 +52,10 @@
 
 - type: organFailure
   id: Liver
+  # Shown when checking for injuries, from the first stage on.
+  felt: organ-failure-felt-liver
+  feltIsPain: true
+  seen: organ-failure-seen-liver
   stages:
   - selfDamage: 0
     symptoms:
@@ -89,6 +97,9 @@
 
 - type: organFailure
   id: Lungs
+  # Shown when checking for injuries, from the first stage on.
+  felt: organ-failure-felt-lungs
+  seen: organ-failure-seen-lungs
   stages:
   - selfDamage: 0
     symptoms:
@@ -133,6 +144,9 @@
 # A failing heart pumps less blood, so less oxygen reaches the body.
 - type: organFailure
   id: Heart
+  # Shown when checking for injuries, from the first stage on.
+  felt: organ-failure-felt-heart
+  seen: organ-failure-seen-heart
   stages:
   - selfDamage: 0
     saturationCap: 0.8
