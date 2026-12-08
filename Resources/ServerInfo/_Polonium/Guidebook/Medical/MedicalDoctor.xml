@@ -114,6 +114,120 @@ Krew dawcy pasuje, gdy biorca ma wszystkie jej antygeny: 0 Rh− pasuje każdemu
 
 Ludzka krew pasuje też gatunkom z inną krwią, na przykład ćmie albo Voxowi, i zamienia się w ich krew: ze 100 jednostek ludzkiej krwi powstaje 75 jednostek ich własnej. Liczy się wtedy tylko Rh: biorca Rh+ przyjmie każdą ludzką krew, a biorca Rh− tylko ludzką krew Rh−. Krew innych gatunków nie pasuje nikomu spoza ich rodzaju. Worek krwi uniwersalnej z automatu medycznego pasuje każdemu z krwią, ale szlamowi i dionie szkodzi jak każda obca krew. Sól fizjologiczna uzupełnia krew kilka razy wolniej niż kroplówka z krwią, więc wystarczy na czas szukania dawcy, ale nie zastąpi transfuzji.
 
+Kto od kogo może przyjąć krew (krew uniwersalna i krew bez dawcy pasuje wszystkim z krwią):
+<Table Columns="2">
+  <ColorBox>
+    <Box>
+      Biorca
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      Może przyjąć krew
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      0 Rh−
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      0 Rh−
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      0 Rh+
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      0 Rh−, 0 Rh+
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      A Rh−
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      0 Rh−, A Rh−
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      A Rh+
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      0 Rh−, 0 Rh+, A Rh−, A Rh+
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      B Rh−
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      0 Rh−, B Rh−
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      B Rh+
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      0 Rh−, 0 Rh+, B Rh−, B Rh+
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      AB Rh−
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      0 Rh−, A Rh−, B Rh−, AB Rh−
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      AB Rh+
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      każdą ludzką
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      Rh− innego gatunku
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      jego Rh− i każdą ludzką Rh− (75%)
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      Rh+ innego gatunku
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      jego Rh− i Rh+ oraz każdą ludzką (75%)
+    </Box>
+  </ColorBox>
+</Table>
+
 <Box>
 <GuideEntityEmbed Entity="IVBagBloodUniversal"/>
 <GuideEntityEmbed Entity="IVBagSaline"/>
