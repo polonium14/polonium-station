@@ -10,22 +10,20 @@ patient-intake-popup-access = Access denied! Switching it on needs medical acces
 patient-intake-popup-missing-access = Access denied! Only the Chief Medical Officer or the Captain can do that.
 patient-intake-popup-mind = The tray won't close! A crew member is lying on it.
 patient-intake-popup-no-patient = The tray won't close! Only the issued patient's body may go in.
-patient-intake-popup-locked = The tray stays open for another {$seconds} { $seconds ->
-    [one] second
-   *[other] seconds
-}.
 
 patient-intake-examine-running = It is [color=green]accepting cases[/color].
 patient-intake-examine-stopped = It is [color=red]not accepting cases[/color].
 patient-intake-examine-case = Active case: {$case}.
 patient-intake-examine-time = About {$minutes} min left on the clock.
 patient-intake-examine-overdue = [color=red]The time limit has passed.[/color]
-patient-intake-examine-clock-waiting = The patient is in stasis. The clock starts when the tray is opened.
+patient-intake-examine-stasis = [color=lightblue]Still in stasis for {$seconds} s: metabolism and medicine are slowed.[/color]
 
 patient-intake-examine-fit = [color=green]Fit for discharge.[/color]
 patient-intake-examine-unfit = [color=red]Not fit for discharge:[/color]
 patient-intake-examine-line = - {$line}
 
+patient-intake-radio-warning = Bluespace NFZ: {$minutes} min left on the time limit for {$name}. After it the pay drops.
+patient-intake-radio-warning-debit = Bluespace NFZ: {$minutes} min left on the time limit for {$name}. After it the department is charged.
 patient-intake-radio-arrived = Bluespace NFZ: {$name} has arrived ({$case}{ $total ->
     [1] {""}
    *[other] , patient {$patient} of {$total}
@@ -90,6 +88,7 @@ patient-intake-receipt-gibbed = {$name}: [color=red]body destroyed[/color], {$am
 patient-intake-receipt-destroyed = {$name}: [color=red]body lost[/color], {$amount} spesos charged.
 patient-intake-receipt-mind = {$name}: [color=red]body taken over[/color], {$amount} spesos charged.
 patient-intake-receipt-missing = Case marked as missing, {$amount} spesos charged.
+patient-intake-receipt-expired = Case expired: nobody finished it within twice the time limit, {$amount} spesos charged.
 patient-intake-receipt-gear = - Missing personal effects ({$count}): -{$amount} spesos ({$percent}%)
 patient-intake-receipt-time = - Time: {$time} (limit {$limit} min)
 patient-intake-receipt-time-unopened = - Time: the tray was never opened
@@ -202,6 +201,56 @@ cmd-patientintake_start-arg-machine = <machine uid>
 cmd-patientintake_start-arg-case = [case id]
 cmd-patientintake_start-no-machine = {$uid} is not a Bluespace NFZ machine.
 cmd-patientintake_start-busy = That machine already has an active case.
-cmd-patientintake_start-open = Close the tray first.
+cmd-patientintake_start-open = Clear the tray first.
 cmd-patientintake_start-no-case = No Bluespace NFZ case called {$case}.
 cmd-patientintake_start-started = Started case {$case}.
+
+guide-entry-patient-intake = Bluespace NFZ
+
+patient-intake-popup-use-console = The tray is worked from the Bluespace NFZ console.
+patient-intake-popup-console-access = Access denied! Cases need medical access.
+patient-intake-popup-staff = Not enough clinical staff: this case needs {$count}.
+patient-intake-popup-tray-busy = Clear the tray first: a body is lying on it.
+patient-intake-popup-no-return = There is no patient on the tray.
+patient-intake-return-unfit = {$name} is not fit for discharge:
+
+patient-intake-console-title = Bluespace NFZ
+patient-intake-console-staff = Clinical staff {$count}
+patient-intake-console-next-offers = New offers in {$time}
+patient-intake-console-offers = Offers
+patient-intake-console-no-offers = No offers right now.
+patient-intake-console-offer-meta = {$minutes} min · {$patients} { $patients ->
+    [one] patient
+   *[other] patients
+} · min. staff {$staff}
+patient-intake-console-offer-locked = Not enough clinical staff
+patient-intake-console-offer-debit = Lateness charges the department
+patient-intake-console-card = NFZ case card
+patient-intake-console-field-kind = Kind
+patient-intake-console-field-pay = Pay
+patient-intake-console-field-limit = Time limit
+patient-intake-console-field-patients = Patients
+patient-intake-console-field-late = If late
+patient-intake-console-symptoms = Reported symptoms
+patient-intake-console-minutes = {$minutes} min
+patient-intake-console-late-pay = pay drops to zero
+patient-intake-console-late-debit = -{$amount} spesos from the department
+patient-intake-console-stamp-open = To be carried out
+patient-intake-console-stamp-locked = On hold: no staff
+patient-intake-console-reject = Reject offer
+patient-intake-console-accept = Accept case
+patient-intake-console-pay = {$amount} sp
+patient-intake-console-case-number = Case no. {$number}
+patient-intake-console-patient = {$name} · {$species}
+patient-intake-console-limit = Time limit: {$minutes} minutes
+patient-intake-console-bullet = • {$line}
+patient-intake-console-to-spawn = More patients on the way: {$count}
+patient-intake-console-missing = Report missing (-{$amount} sp)
+patient-intake-console-return = Return patient
+patient-intake-console-receipt = Receipt
+patient-intake-console-receipt-shift = Cases this shift
+patient-intake-console-history = {$number} {$case}
+patient-intake-console-confirm-title = Return the patient anyway?
+patient-intake-console-confirm-hint = Returned now, the patient earns nothing. The tray closes and everything on it disappears.
+patient-intake-console-confirm-back = Back to treatment
+patient-intake-console-confirm-return = Return anyway

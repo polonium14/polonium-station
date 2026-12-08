@@ -457,6 +457,9 @@ public sealed partial class PatientScanWindow : FancyWindow
         if (scan.Lobotomized)
             alerts.Add((Loc.GetString("health-analyzer-scan-alert-lobotomy"), false));
 
+        if (scan.EyeDamage > 0)
+            alerts.Add((Loc.GetString("health-analyzer-scan-alert-eye-damage", ("value", scan.EyeDamage)), false));
+
         if (!float.IsNaN(scan.BloodLevel) && scan.BloodLevel < scan.BloodlossThreshold)
             alerts.Add((Loc.GetString("health-analyzer-scan-alert-blood", ("value", $"{scan.BloodLevel * 100:0}")), true));
 

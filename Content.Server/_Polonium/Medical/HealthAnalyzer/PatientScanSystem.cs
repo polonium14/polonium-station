@@ -24,6 +24,7 @@ using Content.Shared.Body;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Temperature.Components;
@@ -123,6 +124,7 @@ public sealed partial class PatientScanSystem : EntitySystem
         scan.CirculationStopped = _circulation.IsStopped(patient);
         scan.Lobotomized = body.Organs?.ContainedEntities.Any(HasComp<LobotomizedComponent>) ?? false;
         scan.XenoEmbryo = HasComp<XenoInfectedComponent>(patient);
+        scan.EyeDamage = CompOrNull<BlindableComponent>(patient)?.EyeDamage ?? 0;
         // The reasons the circulation sets (no heart, no brain) are hidden from the old analyzer's trait line, not from this.
         if (TryComp<UnrevivableComponent>(patient, out var unrevivable)
             && (unrevivable.Analyzable || HasComp<MissingVitalOrganComponent>(patient)))

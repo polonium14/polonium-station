@@ -28,6 +28,7 @@
   - Cryogenics
   - Medicalpatches
   - Surgery # Polonium: surgery pages, see _Polonium/Guidebook/surgery.yml
+  - PatientIntake # Polonium: Bluespace NFZ page, see _Polonium/Guidebook/patient_intake.yml
 
 - type: guideEntry
   id: MedicalDoctor

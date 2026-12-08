@@ -7,6 +7,7 @@ using Content.Server.Body.Systems;
 using Content.Server.Cargo.Systems;
 using Content.Server.Fax;
 using Content.Server.GameTicking;
+using Content.Server.Ghost;
 using Content.Server.Radio.EntitySystems;
 using Content.Server.Station.Systems;
 using Content.Server.Storage.EntitySystems;
@@ -42,9 +43,9 @@ using Content.Shared.Station.Systems;
 using Content.Shared.Storage.Components;
 using Content.Shared.Verbs;
 using Robust.Server.Player;
-using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
 using Robust.Shared.Containers;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -77,9 +78,10 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedJobSystem _jobs = default!;
     [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private GhostSystem _ghost = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
-    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private StationSpawningSystem _spawning = default!;
@@ -87,13 +89,9 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
     [Dependency] private TraumaSystem _trauma = default!;
     [Dependency] private WoundSystem _wound = default!;
     [Dependency] private SurgicalCavitySystem _cavity = default!;
+    [Dependency] private PatientIntakeStasisSystem _stasis = default!;
 
     private static readonly ProtoId<OrganCategoryPrototype> Torso = "Torso";
-
-    /// <summary>
-    /// How often a machine that is due for a case rechecks the spawn conditions.
-    /// </summary>
-    private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(5);
 
     public override void Initialize()
     {
@@ -112,6 +110,9 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
         SubscribeLocalEvent<PatientIntakePatientComponent, ExaminedEvent>(OnPatientExamined);
 
         SubscribeLocalEvent<RoundEndTextAppendEvent>(OnRoundEndText);
+
+        InitializeGhostRole();
+        InitializeConsole();
     }
 
     private void OnRoundEndText(ref RoundEndTextAppendEvent args)
@@ -152,28 +153,46 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
             if (!enabled)
                 continue;
 
+            UpdateConsole(ent);
+
             if (machine.Case is { } activeCase)
             {
-                if (activeCase.ToSpawn > 0 && _timing.CurTime >= activeCase.NextPop && IsReadyForPatient(storage))
+                if (activeCase.ToSpawn > 0 && _timing.CurTime >= activeCase.NextPop && IsTrayClear(uid, storage))
                     PopPatient(ent, activeCase, storage);
 
-                BeepIfWaiting((uid, machine), storage, frameTime);
+                if (IsExpired(ent, activeCase))
+                    MarkMissing(ent, activeCase, "patient-intake-receipt-expired");
+                WarnNearLimit(ent, activeCase);
                 continue;
             }
 
             if (!IsRunning(ent))
                 continue;
 
-            machine.UntilNextCase -= TimeSpan.FromSeconds(frameTime);
-            if (machine.UntilNextCase > TimeSpan.Zero)
+            if (machine.Offers.Count > 0)
+            {
+                if (_timing.CurTime >= machine.NextOffers)
+                    RollOffers(ent);
                 continue;
+            }
 
-            var medics = IsReadyForPatient(storage) ? CountMedics(ent) : 0;
-            if (medics > 0)
-                StartCase(ent, storage, medics);
-            else
-                machine.UntilNextCase = RetryDelay;
+            machine.UntilNextCase -= TimeSpan.FromSeconds(frameTime);
+            if (machine.UntilNextCase <= TimeSpan.Zero)
+                RollOffers(ent);
         }
+    }
+
+    private bool IsExpired(Entity<PatientIntakeMachineComponent> ent, PatientIntakeCase activeCase)
+    {
+        var limit = activeCase.Window * ent.Comp.ExpireAfterWindows;
+        foreach (var patient in activeCase.Patients)
+        {
+            var start = CompOrNull<PatientIntakePatientComponent>(patient)?.ClockStart ?? activeCase.Started;
+            if (_timing.CurTime - start > limit)
+                return true;
+        }
+
+        return false;
     }
 
     private PatientIntakeStatus GetStatus(Entity<PatientIntakeMachineComponent> ent, EntityStorageComponent storage, bool enabled)
@@ -182,25 +201,26 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
             return PatientIntakeStatus.Off;
 
         if (ent.Comp.Case != null)
-            return IsPatientWaiting(storage) ? PatientIntakeStatus.PatientWaiting : PatientIntakeStatus.Busy;
+            return PatientIntakeStatus.Busy;
 
         return enabled && ent.Comp.Enabled ? PatientIntakeStatus.Ready : PatientIntakeStatus.Off;
     }
 
-    private bool IsPatientWaiting(EntityStorageComponent storage)
+    private void WarnNearLimit(Entity<PatientIntakeMachineComponent> ent, PatientIntakeCase activeCase)
     {
-        return !storage.Open && storage.Contents.ContainedEntities.Any(HasComp<PatientIntakePatientComponent>);
-    }
+        foreach (var patient in activeCase.Patients)
+        {
+            if (!TryComp<PatientIntakePatientComponent>(patient, out var comp)
+                || comp.Warned
+                || comp.ClockStart is not { } start
+                || _timing.CurTime < start + activeCase.Window - ent.Comp.WarnBefore)
+                continue;
 
-    private void BeepIfWaiting(Entity<PatientIntakeMachineComponent> ent, EntityStorageComponent storage, float frameTime)
-    {
-        ent.Comp.UntilWaitingSound -= TimeSpan.FromSeconds(frameTime);
-        if (ent.Comp.UntilWaitingSound > TimeSpan.Zero)
-            return;
-
-        ent.Comp.UntilWaitingSound = ent.Comp.WaitingSoundDelay;
-        if (IsPatientWaiting(storage))
-            _audio.PlayPvs(ent.Comp.WaitingSound, ent);
+            comp.Warned = true;
+            var key = _proto.Index(activeCase.Proto).DebitOnTimeout ? "patient-intake-radio-warning-debit" : "patient-intake-radio-warning";
+            _radio.SendRadioMessage(ent, Loc.GetString(key,
+                ("name", Name(patient)), ("minutes", (int) Math.Ceiling(ent.Comp.WarnBefore.TotalMinutes))), ent.Comp.Channel, ent);
+        }
     }
 
     public bool IsRunning(Entity<PatientIntakeMachineComponent> ent)
@@ -208,13 +228,17 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
         return ent.Comp.Enabled && _power.IsPowered(ent.Owner);
     }
 
-    private bool IsReadyForPatient(EntityStorageComponent storage)
+    /// <summary>
+    /// No body on the tray, or in it, that a delivered patient would land on.
+    /// </summary>
+    public bool IsTrayClear(EntityUid machine, EntityStorageComponent storage)
     {
-        return !storage.Open && !storage.Contents.ContainedEntities.Any(HasComp<BodyComponent>);
+        return !storage.Contents.ContainedEntities.Any(HasComp<BodyComponent>)
+            && (!storage.Open || !GetTrayEntities(machine, storage).Any(HasComp<BodyComponent>));
     }
 
     /// <summary>
-    /// Living, connected members of the machine's department on the same station.
+    /// Living, connected crew in a clinical job on the same station.
     /// </summary>
     private int CountMedics(Entity<PatientIntakeMachineComponent> ent)
     {
@@ -224,7 +248,7 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
         {
             if (mind.Comp.UserId is not { } user
                 || !_player.TryGetSessionById(user, out _)
-                || !_jobs.MindIsInDepartment(mind, ent.Comp.Department)
+                || !_jobs.MindHasJobWithId(mind, ent.Comp.ClinicalJobs.ToArray())
                 || mind.Comp.OwnedEntity is not { } body
                 || _station.GetOwningStation(body) != station)
                 continue;
@@ -235,33 +259,23 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
         return count;
     }
 
-    /// <summary>
-    /// Rolls a case kind the current staff can handle.
-    /// </summary>
-    public void StartCase(Entity<PatientIntakeMachineComponent> ent, EntityStorageComponent storage, int medics)
-    {
-        var weights = _proto.EnumeratePrototypes<PatientIntakeCasePrototype>()
-            .Where(c => c.Weight > 0 && c.MinMedics <= medics)
-            .ToDictionary(c => c, c => c.Weight);
-
-        if (weights.Count == 0)
-        {
-            ent.Comp.UntilNextCase = RetryDelay;
-            return;
-        }
-
-        StartCase(ent, storage, _random.Pick(weights));
-    }
-
     public void StartCase(Entity<PatientIntakeMachineComponent> ent, EntityStorageComponent storage, PatientIntakeCasePrototype caseProto)
     {
-        var patients = _random.Next(caseProto.PatientsMin, caseProto.PatientsMax + 1);
+        StartCase(ent, storage, RollOffer(ent, caseProto));
+    }
+
+    private void StartCase(Entity<PatientIntakeMachineComponent> ent, EntityStorageComponent storage, PatientIntakeOffer offer)
+    {
+        var caseProto = _proto.Index(offer.Proto);
+        var patients = offer.Patients;
+        ent.Comp.Offers.Clear();
         ent.Comp.CaseCount++;
         ent.Comp.Case = new PatientIntakeCase
         {
             Proto = caseProto.ID,
-            Payout = _random.Next(caseProto.PayMin, caseProto.PayMax + 1),
-            Window = caseProto.WindowMin + (caseProto.WindowMax - caseProto.WindowMin) * _random.NextDouble(),
+            Payout = offer.Payout,
+            Started = _timing.CurTime,
+            Window = offer.Window,
             PatientsTotal = patients,
             ToSpawn = patients,
             Station = _station.GetOwningStation(ent),
@@ -273,23 +287,29 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
         PopPatient(ent, ent.Comp.Case, storage);
     }
 
+    /// <summary>
+    /// Opens the tray if needed and delivers the next patient onto it, with its clock running.
+    /// </summary>
     private void PopPatient(Entity<PatientIntakeMachineComponent> ent, PatientIntakeCase activeCase, EntityStorageComponent storage)
     {
+        if (!storage.Open)
+            _storage.OpenStorage((ent, storage));
+
         var caseProto = _proto.Index(activeCase.Proto);
-        var patient = SpawnPatient(ent, caseProto, Transform(ent).Coordinates);
-        _container.Insert(patient, storage.Contents, force: true);
-        SetFrozen(patient, true);
+        var tray = TrayCoordinates(ent, storage);
+        var patient = SpawnPatient(ent, caseProto, tray);
 
         activeCase.Patients.Add(patient);
         activeCase.ToSpawn--;
         activeCase.NextPop = _timing.CurTime + ent.Comp.PopDelay;
+        StartPatient(ent, patient);
 
         var caseFile = BuildCaseFile(ent, activeCase, caseProto, patient);
         if (!TrySendToFax(ent, caseFile.Name, caseFile.Content))
         {
-            // No fax: the file rides in the tray with the patient.
+            // No fax: the file lands on the tray with the patient.
             var paper = SpawnPaper(ent, caseFile.Name, caseFile.Content);
-            _container.Insert(paper, storage.Contents, force: true);
+            _transform.SetCoordinates(paper, tray);
         }
 
         _radio.SendRadioMessage(ent, Loc.GetString("patient-intake-radio-arrived",
@@ -299,48 +319,30 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
             ("total", activeCase.PatientsTotal)), ent.Comp.Channel, ent);
     }
 
-    #region Freezing
-
-    /// <summary>
-    /// Pauses the patient and every organ in it, so nothing deteriorates before the tray is opened.
-    /// </summary>
-    private void SetFrozen(EntityUid patient, bool frozen)
-    {
-        if (TryComp<PatientIntakePatientComponent>(patient, out var comp))
-            comp.Frozen = frozen;
-
-        SetPausedRecursive(patient, frozen);
-    }
-
-    private void SetPausedRecursive(EntityUid uid, bool paused)
-    {
-        _metaData.SetEntityPaused(uid, paused);
-        var children = Transform(uid).ChildEnumerator;
-        while (children.MoveNext(out var child))
-        {
-            SetPausedRecursive(child, paused);
-        }
-    }
-
-    #endregion
-
     #region Storage
 
-    protected override void OnOpened(Entity<PatientIntakeMachineComponent> ent)
+    /// <summary>
+    /// The tray tile, where an opening ejects its contents.
+    /// </summary>
+    private EntityCoordinates TrayCoordinates(EntityUid machine, EntityStorageComponent storage)
     {
-        if (ent.Comp.Case is not { } activeCase)
-            return;
+        var (pos, rot) = _transform.GetWorldPositionRotation(machine);
+        return _transform.ToCoordinates(new MapCoordinates(pos + rot.RotateVec(storage.EnteringOffset), Transform(machine).MapID));
+    }
 
-        // The tray contents are already ejected onto the tray here.
-        foreach (var patient in activeCase.Patients)
-        {
-            if (!TryComp<PatientIntakePatientComponent>(patient, out var comp) || !comp.Frozen)
-                continue;
-
-            SetFrozen(patient, false);
-            comp.ClockStart = _timing.CurTime;
-            Dirty(patient, comp);
-        }
+    /// <summary>
+    /// Starts a delivered patient's clock, its short stasis and the ghost role offer.
+    /// </summary>
+    private void StartPatient(Entity<PatientIntakeMachineComponent> ent, EntityUid patient)
+    {
+        var comp = Comp<PatientIntakePatientComponent>(patient);
+        comp.ClockStart = _timing.CurTime;
+        Dirty(patient, comp);
+        // Marks the patient as just delivered, so returning an earlier one leaves it on the tray.
+        ent.Comp.LastOpened = _timing.CurTime;
+        Dirty(ent);
+        _stasis.Start(patient, ent.Comp.StasisTime, ent.Comp.StasisMultiplier);
+        OfferGhostRole((patient, comp));
     }
 
     private void OnAfterClose(Entity<PatientIntakeMachineComponent> ent, ref StorageAfterCloseEvent args)
@@ -363,11 +365,19 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
 
         foreach (var entity in contents)
         {
+            // A ghost playing the patient goes back to the ghosts; only a played patient can get here with a mind.
+            if (_mind.TryGetMind(entity, out var mindId, out var mind))
+                _ghost.SpawnGhost((mindId, mind), entity);
+
             RemComp<PatientIntakePatientComponent>(entity);
             QueueDel(entity);
         }
 
         TryFinishCase(ent);
+
+        // The tray stays open while the case has patients out or still to come.
+        if (ent.Comp.Case != null)
+            _storage.OpenStorage((ent, storage));
     }
 
     #endregion
@@ -376,6 +386,10 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
 
     private void OnPatientMindAdded(Entity<PatientIntakePatientComponent> ent, ref MindAddedMessage args)
     {
+        // A ghost who took the offered role plays the patient; any other mind voids it.
+        if (ent.Comp.GhostRoleOffered)
+            return;
+
         FailPatient(ent, "patient-intake-receipt-mind");
     }
 
@@ -396,8 +410,6 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
     {
         var machine = ent.Comp.Machine;
         RemCompDeferred<PatientIntakePatientComponent>(ent);
-        if (ent.Comp.Frozen)
-            SetFrozen(ent, false);
 
         // Map teardown at round end deletes everything: the case is void, not failed.
         if (TerminatingOrDeleted(machine) || TerminatingOrDeleted(Transform(machine).MapUid))
@@ -503,7 +515,7 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
     /// <summary>
     /// Debits the case, leaves the patients as ordinary bodies and frees the machine.
     /// </summary>
-    public void MarkMissing(Entity<PatientIntakeMachineComponent> ent, PatientIntakeCase activeCase)
+    public void MarkMissing(Entity<PatientIntakeMachineComponent> ent, PatientIntakeCase activeCase, LocId? receipt = null)
     {
         // Patients already judged were paid or debited on return; only the outstanding ones count.
         var outstanding = activeCase.Patients.Count + activeCase.ToSpawn;
@@ -525,15 +537,15 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
 
         var debit = Debit(activeCase) * outstanding;
         activeCase.Net -= debit;
-        activeCase.Receipt.Add(Loc.GetString("patient-intake-receipt-missing", ("amount", debit)));
+        receipt ??= "patient-intake-receipt-missing";
+        activeCase.Receipt.Add(Loc.GetString(receipt.Value, ("amount", debit)));
+        _adminLogger.Add(LogType.Action, LogImpact.Low,
+            $"{ToPrettyString(ent):machine} closed case #{ent.Comp.CaseCount} with {outstanding} patients outstanding ({receipt}), debit {debit}");
         TryFinishCase(ent);
     }
 
     private void ReleasePatient(EntityUid patient)
     {
-        if (TryComp<PatientIntakePatientComponent>(patient, out var comp) && comp.Frozen)
-            SetFrozen(patient, false);
-
         RemComp<PatientIntakePatientComponent>(patient);
     }
 
@@ -594,10 +606,7 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
             }
 
             if (earliest is not { } start)
-            {
-                args.PushMarkup(Loc.GetString("patient-intake-examine-clock-waiting"));
                 return;
-            }
 
             var left = start + activeCase.Window - _timing.CurTime;
             args.PushMarkup(left > TimeSpan.Zero

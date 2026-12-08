@@ -93,9 +93,8 @@ public sealed partial class PatientIntakeSystem
             var missingGear = comp.Gear.Count(g => !IsInside(g, ent));
             if (missingGear > 0)
             {
-                var cut = _random.NextFloat(ent.Comp.GearCutMin, ent.Comp.GearCutMax);
-                gearPercent = (int) MathF.Round(cut * 100);
-                gearCut = (int) ((basePay - timeCut) * cut);
+                gearPercent = (int) MathF.Round(ent.Comp.GearCut * 100);
+                gearCut = (int) ((basePay - timeCut) * ent.Comp.GearCut);
             }
 
             amount = Math.Max(0, basePay - timeCut - gearCut);
@@ -123,6 +122,11 @@ public sealed partial class PatientIntakeSystem
 
         activeCase.Net += amount;
         activeCase.Receipt.AddRange(lines);
+
+        // What each patient failed on, so the rates can be tuned from real rounds.
+        var failed = failures.Count == 0 ? "none" : string.Join(", ", failures.Select(f => f.Subject is { } subject ? $"{f.Kind} ({subject})" : f.Kind.ToString()));
+        _adminLogger.Add(LogType.Action, LogImpact.Low,
+            $"{ToPrettyString(ent):machine} judged {ToPrettyString(patient):patient} in case #{ent.Comp.CaseCount} ({activeCase.Proto}): {amount} spesos, {elapsed.TotalSeconds:0}s of {activeCase.Window.TotalSeconds:0}s, failures: {failed}");
     }
 
     private string TimeLine(PatientIntakePatientComponent comp, PatientIntakeCase activeCase)
@@ -166,6 +170,9 @@ public sealed partial class PatientIntakeSystem
         ent.Comp.LastNet = charged;
         ent.Comp.CasesClosed++;
         ent.Comp.TotalNet += charged;
+        ent.Comp.History.Insert(0, new PatientIntakeHistoryData(ent.Comp.CaseCount, activeCase.Proto, charged));
+        if (ent.Comp.History.Count > ent.Comp.HistoryLength)
+            ent.Comp.History.RemoveAt(ent.Comp.History.Count - 1);
         ent.Comp.UntilNextCase = TimeSpan.FromMinutes(_random.NextFloat(
             _cfg.GetCVar(CCVars.PatientIntakeGapMin), _cfg.GetCVar(CCVars.PatientIntakeGapMax)));
 
@@ -260,12 +267,9 @@ public sealed partial class PatientIntakeSystem
 
         content.AppendLine(Loc.GetString(caseProto.FullIssueList ? "patient-intake-file-issues" : "patient-intake-file-symptoms"));
         var index = 0;
-        foreach (var id in comp.Issues.Distinct())
+        foreach (var line in IssueLines(comp, caseProto))
         {
-            var issue = _proto.Index(id);
-            var line = caseProto.FullIssueList ? issue.Description : issue.Symptom;
-            var part = comp.IssueParts.TryGetValue(id, out var category) ? PartName(category) : string.Empty;
-            content.AppendLine(Loc.GetString("patient-intake-doc-item", ("index", ++index), ("line", Loc.GetString(line, ("part", part)))));
+            content.AppendLine(Loc.GetString("patient-intake-doc-item", ("index", ++index), ("line", line)));
         }
 
         content.AppendLine(Loc.GetString("patient-intake-file-gear"));
@@ -278,6 +282,23 @@ public sealed partial class PatientIntakeSystem
         content.AppendLine();
         content.Append(Loc.GetString("patient-intake-doc-footer"));
         return (Loc.GetString("patient-intake-file-name", ("name", Name(patient))), content.ToString());
+    }
+
+    /// <summary>
+    /// What the case file lists for the patient: symptoms, or the full issues for cases that name them.
+    /// </summary>
+    private List<string> IssueLines(PatientIntakePatientComponent comp, PatientIntakeCasePrototype caseProto)
+    {
+        var lines = new List<string>();
+        foreach (var id in comp.Issues.Distinct())
+        {
+            var issue = _proto.Index(id);
+            var line = caseProto.FullIssueList ? issue.Description : issue.Symptom;
+            var part = comp.IssueParts.TryGetValue(id, out var category) ? PartName(category) : string.Empty;
+            lines.Add(Loc.GetString(line, ("part", part)));
+        }
+
+        return lines;
     }
 
     /// <summary>

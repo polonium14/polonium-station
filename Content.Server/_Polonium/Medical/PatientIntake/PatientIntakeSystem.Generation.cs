@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using Content.Server._Polonium.Body;
 using Content.Server._Polonium.Tutorial;
 using Content.Shared._Polonium.Body;
 using Content.Shared._Polonium.Medical.PatientIntake;
@@ -51,6 +52,8 @@ public sealed partial class PatientIntakeSystem
         _tutorialNpc.KeepAwake(patient);
         var comp = AddComp<PatientIntakePatientComponent>(patient);
         comp.Machine = machine;
+        // A ghost may play the patient later; that must not make its organs sell.
+        EnsureComp<UnpricedOrgansComponent>(patient);
         Dirty(patient, comp);
 
         if (machine.Comp.Outfits.Count > 0)
@@ -185,10 +188,11 @@ public sealed partial class PatientIntakeSystem
                     || InduceWound(limb) is not { } inflicter)
                     return false;
 
+                var severity = Comp<OrganIntegrityComponent>(organ).IntegrityCap * issue.Severity;
                 // Same path a real organ trauma takes: surgery only heals modifiers owned by a trauma.
-                var trauma = _trauma.AddTrauma(organ, limb, inflicter, TraumaType.OrganDamage, issue.Severity);
+                var trauma = _trauma.AddTrauma(organ, limb, inflicter, TraumaType.OrganDamage, severity);
                 return trauma != EntityUid.Invalid
-                    && _trauma.TryCreateOrganDamageModifier(organ, issue.Severity, trauma, "WoundableDamage");
+                    && _trauma.TryCreateOrganDamageModifier(organ, severity, trauma, "WoundableDamage");
             }
 
             case PatientIntakeIssueKind.Poison:

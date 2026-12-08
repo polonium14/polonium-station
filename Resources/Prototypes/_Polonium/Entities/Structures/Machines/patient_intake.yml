@@ -52,6 +52,13 @@
     range: 30
     ports:
     - PatientIntakeFax
+  - type: UserInterface
+    interfaces:
+      enum.PatientIntakeUiKey.Key:
+        type: PatientIntakeBoundUserInterface
+  - type: GuideHelp
+    guides:
+    - PatientIntake
   - type: PatientIntakeMachine
     outfits:
     - PatientIntakeCivilian

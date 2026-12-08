@@ -45,7 +45,7 @@ public sealed partial class PatientIntakeStartCommand : LocalizedEntityCommands
             return;
         }
 
-        if (storage.Open)
+        if (!_intake.IsTrayClear(machine.Value, storage))
         {
             shell.WriteError(Loc.GetString("cmd-patientintake_start-open"));
             return;
@@ -54,7 +54,7 @@ public sealed partial class PatientIntakeStartCommand : LocalizedEntityCommands
         var ent = (machine.Value, comp);
         if (args.Length == 1)
         {
-            _intake.StartCase(ent, storage, int.MaxValue);
+            _intake.StartRandomCase(ent, storage);
         }
         else if (_proto.TryIndex<PatientIntakeCasePrototype>(args[1], out var caseProto))
         {

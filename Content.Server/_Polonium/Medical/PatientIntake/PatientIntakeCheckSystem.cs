@@ -54,7 +54,7 @@ public sealed partial class PatientIntakeCheckSystem : EntitySystem
 {
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private MobStateSystem _mobState = default!;
-    [Dependency] private TraumaSystem _trauma = default!;
+    [Dependency] private OrganRepairSurgerySystem _organRepair = default!;
     [Dependency] private SharedSurgerySystem _surgery = default!;
     [Dependency] private SurgicalCavitySystem _cavity = default!;
     [Dependency] private BloodstreamSystem _bloodstream = default!;
@@ -70,6 +70,16 @@ public sealed partial class PatientIntakeCheckSystem : EntitySystem
     /// Minimum blood level fraction for a pass.
     /// </summary>
     public const float MinBloodLevel = 0.9f;
+
+    /// <summary>
+    /// Organ integrity fraction for a pass, the same as <see cref="SurgeryRepairOrganStepComponent.RepairTo"/>.
+    /// </summary>
+    public const float MinOrganIntegrity = 0.6f;
+
+    /// <summary>
+    /// Bleeding below this is not shown by the health analyzer, so it doesn't fail either.
+    /// </summary>
+    public const float BleedTolerance = 0.01f;
 
     /// <param name="expectedParts">
     /// Organ categories the body had when the case started. Limbs aren't in
@@ -91,7 +101,9 @@ public sealed partial class PatientIntakeCheckSystem : EntitySystem
 
         if (TryComp<BloodstreamComponent>(patient, out var bloodstream))
         {
-            if (bloodstream.BleedAmount > 0)
+            // Wounds bleed through their limbs, checked below; an unfinished surgery fails on its own.
+            var surgical = CompOrNull<UnfinishedSurgeryPenaltyComponent>(patient)?.PenaltyBleed ?? 0f;
+            if (bloodstream.BleedAmountNotFromWounds - surgical > BleedTolerance)
                 failures.Add(new(IntakeFailureKind.Bleeding));
 
             if (_bloodstream.GetBloodLevel((patient, bloodstream)) < MinBloodLevel)
@@ -129,15 +141,19 @@ public sealed partial class PatientIntakeCheckSystem : EntitySystem
                 if (woundable.Bleeds > 0)
                     failures.Add(new(IntakeFailureKind.Bleeding, name));
 
-                if (_trauma.TryGetWoundableTrauma(organ, out var traumas, woundableComp: woundable)
-                    && traumas.Any(t => !IsRemovedOrganTrauma(t, body))
-                    || woundable.Bone?.ContainedEntities.Any(b => TryComp<BoneComponent>(b, out var bone) && bone.BoneSeverity != BoneSeverity.Normal) == true)
+                // Judged by the bone the analyzer tags, not by the trauma entity: a healed wound stays
+                // as a scar holding its bone trauma until the bone is back to exactly full integrity.
+                if (woundable.Bone?.ContainedEntities.Any(b => TryComp<BoneComponent>(b, out var bone) && bone.BoneSeverity >= BoneSeverity.Cracked) == true)
                     failures.Add(new(IntakeFailureKind.Trauma, name));
             }
 
-            // Any missing integrity counts: an organ stays in the Normal severity down to 35% integrity.
-            if (TryComp<OrganIntegrityComponent>(organ, out var integrity) && integrity.OrganIntegrity < integrity.IntegrityCap
-                || HasComp<DeadOrganComponent>(organ))
+            // Poison wear, a repair surgery and failure scars leave an organ short of full integrity
+            // that only medicine or a transplant restores, so a working organ passes from the level
+            // repair surgery brings it back to.
+            if (HasComp<DeadOrganComponent>(organ)
+                || TryComp<OrganIntegrityComponent>(organ, out var integrity)
+                && (integrity.IntegrityCap > FixedPoint2.Zero && (integrity.OrganIntegrity / integrity.IntegrityCap).Float() < MinOrganIntegrity
+                    || _organRepair.FailureNeedsSurgery(organ)))
                 failures.Add(new(IntakeFailureKind.OrganDamage, name));
 
             if (_surgery.HasUnfinishedSurgerySteps(organ))
@@ -152,17 +168,6 @@ public sealed partial class PatientIntakeCheckSystem : EntitySystem
             if (!present.Contains(expected))
                 failures.Add(new(IntakeFailureKind.MissingPart, expected.Id));
         }
-    }
-
-    /// <summary>
-    /// Organ damage stays on the limb's wound after the organ is taken out (surgery doesn't clean it
-    /// up), but transplanting a healthy organ in its place fixed the problem.
-    /// </summary>
-    private static bool IsRemovedOrganTrauma(Entity<TraumaComponent> trauma, BodyComponent body)
-    {
-        return trauma.Comp.TraumaType == TraumaType.OrganDamage
-            && trauma.Comp.TraumaTarget is { } target
-            && body.Organs?.Contains(target) != true;
     }
 
     private void CheckReagents(EntityUid patient, BloodstreamComponent bloodstream, List<IntakeFailure> failures)

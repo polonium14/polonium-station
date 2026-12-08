@@ -67,6 +67,11 @@ public sealed class HealthAnalyzerScanMessage : BoundUserInterfaceMessage
     public bool Lobotomized;
 
     /// <summary>
+    /// Eye damage, which blurs and then blinds sight.
+    /// </summary>
+    public int EyeDamage;
+
+    /// <summary>
     /// A xeno embryo grows inside the patient.
     /// </summary>
     public bool XenoEmbryo;

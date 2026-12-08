@@ -10,23 +10,20 @@ patient-intake-popup-access = Brak dostępu! Do włączenia potrzebny jest dost�
 patient-intake-popup-missing-access = Brak dostępu! Może to zrobić tylko ordynator albo kapitan.
 patient-intake-popup-mind = Szuflada się nie zamknie! Leży na niej członek załogi.
 patient-intake-popup-no-patient = Szuflada się nie zamknie! Do środka może trafić tylko ciało przydzielonego pacjenta.
-patient-intake-popup-locked = Szuflada zostanie otwarta jeszcze przez {$seconds} { $seconds ->
-    [one] sekundę
-    [few] sekundy
-   *[other] sekund
-}.
 
 patient-intake-examine-running = [color=green]Przyjmuje zlecenia[/color].
 patient-intake-examine-stopped = [color=red]Nie przyjmuje zleceń[/color].
 patient-intake-examine-case = Aktywne zlecenie: {$case}.
 patient-intake-examine-time = Zostało około {$minutes} min.
 patient-intake-examine-overdue = [color=red]Limit czasu minął.[/color]
-patient-intake-examine-clock-waiting = Pacjent jest w stazie. Czas zacznie upływać po otwarciu szuflady.
+patient-intake-examine-stasis = [color=lightblue]Jeszcze {$seconds} s w stazie: metabolizm i leki działają wolniej.[/color]
 
 patient-intake-examine-fit = [color=green]Gotowość do wypisu.[/color]
 patient-intake-examine-unfit = [color=red]Nie nadaje się do wypisu:[/color]
 patient-intake-examine-line = - {$line}
 
+patient-intake-radio-warning = Bluespace NFZ: zostało {$minutes} min limitu czasu dla pacjenta {$name}. Potem wypłata maleje.
+patient-intake-radio-warning-debit = Bluespace NFZ: zostało {$minutes} min limitu czasu dla pacjenta {$name}. Potem dział dostanie obciążenie.
 patient-intake-radio-arrived = Bluespace NFZ: przybył pacjent {$name} ({$case}{ $total ->
     [1] {""}
    *[other] , pacjent {$patient} z {$total}
@@ -91,6 +88,7 @@ patient-intake-receipt-gibbed = {$name}: [color=red]ciało zniszczone[/color], o
 patient-intake-receipt-destroyed = {$name}: [color=red]ciało utracone[/color], obciążenie {$amount} spesos.
 patient-intake-receipt-mind = {$name}: [color=red]ciało przejęte[/color], obciążenie {$amount} spesos.
 patient-intake-receipt-missing = Zlecenie zgłoszone jako zaginione, obciążenie {$amount} spesos.
+patient-intake-receipt-expired = Zlecenie wygasło, bo nikt nie zakończył go w dwukrotności limitu czasu. Obciążenie {$amount} spesos.
 patient-intake-receipt-gear = - Brak rzeczy osobistych (sztuk: {$count}): -{$amount} spesos ({$percent}%)
 patient-intake-receipt-time = - Czas: {$time} (limit {$limit} min)
 patient-intake-receipt-time-unopened = - Czas: szuflada nie została otwarta
@@ -203,6 +201,59 @@ cmd-patientintake_start-arg-machine = <uid maszyny>
 cmd-patientintake_start-arg-case = [id zlecenia]
 cmd-patientintake_start-no-machine = {$uid} nie jest maszyną Bluespace NFZ.
 cmd-patientintake_start-busy = Ta maszyna ma już aktywne zlecenie.
-cmd-patientintake_start-open = Najpierw zamknij szufladę.
+cmd-patientintake_start-open = Najpierw opróżnij szufladę.
 cmd-patientintake_start-no-case = Nie ma zlecenia Bluespace NFZ o nazwie {$case}.
 cmd-patientintake_start-started = Rozpoczęto zlecenie {$case}.
+
+guide-entry-patient-intake = Bluespace NFZ
+
+patient-intake-popup-use-console = Szufladę obsługuje się z konsoli Bluespace NFZ.
+patient-intake-popup-console-access = Brak dostępu! Zlecenia wymagają dostępu medycznego.
+patient-intake-popup-staff = Za mało personelu klinicznego: to zlecenie wymaga { $count ->
+    [one] {$count} osoby
+   *[other] {$count} osób
+}.
+patient-intake-popup-tray-busy = Najpierw opróżnij szufladę: leży na niej ciało.
+patient-intake-popup-no-return = Na szufladzie nie ma pacjenta.
+patient-intake-return-unfit = {$name} nie nadaje się do wypisu:
+
+patient-intake-console-title = Bluespace NFZ
+patient-intake-console-staff = Personel kliniczny {$count}
+patient-intake-console-next-offers = Nowe oferty za {$time}
+patient-intake-console-offers = Oferty
+patient-intake-console-no-offers = Na razie brak ofert.
+patient-intake-console-offer-meta = {$minutes} min · {$patients} { $patients ->
+    [one] pacjent
+   *[other] pacjentów
+} · min. obsada {$staff}
+patient-intake-console-offer-locked = Za mało personelu klinicznego
+patient-intake-console-offer-debit = Spóźnienie obciąża dział
+patient-intake-console-card = Karta zlecenia NFZ
+patient-intake-console-field-kind = Rodzaj
+patient-intake-console-field-pay = Stawka
+patient-intake-console-field-limit = Limit czasu
+patient-intake-console-field-patients = Pacjenci
+patient-intake-console-field-late = Za spóźnienie
+patient-intake-console-symptoms = Zgłaszane objawy
+patient-intake-console-minutes = {$minutes} min
+patient-intake-console-late-pay = wypłata maleje do zera
+patient-intake-console-late-debit = -{$amount} spesos z konta działu
+patient-intake-console-stamp-open = Do realizacji
+patient-intake-console-stamp-locked = Wstrzymane: brak obsady
+patient-intake-console-reject = Odrzuć ofertę
+patient-intake-console-accept = Przyjmij zlecenie
+patient-intake-console-pay = {$amount} sp
+patient-intake-console-case-number = Zlecenie nr {$number}
+patient-intake-console-patient = {$name} · {$species}
+patient-intake-console-limit = Limit czasu: {$minutes} minut
+patient-intake-console-bullet = • {$line}
+patient-intake-console-to-spawn = Kolejni pacjenci w drodze: {$count}
+patient-intake-console-missing = Zgłoś zaginięcie (-{$amount} sp)
+patient-intake-console-return = Oddaj pacjenta
+patient-intake-console-receipt = Pokwitowanie
+patient-intake-console-receipt-shift = Zlecenia tej zmiany
+patient-intake-console-history = {$number} {$case}
+patient-intake-console-confirm-title = Oddać pacjenta mimo braków?
+patient-intake-console-confirm-hint = Oddany teraz pacjent nie przyniesie zapłaty. Szuflada zamknie się, a wszystko, co na niej leży, zniknie.
+patient-intake-console-confirm-back = Wróć do leczenia
+patient-intake-console-confirm-return = Oddaj mimo to
