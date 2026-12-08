@@ -28,7 +28,7 @@ Gdy pacjent zejdzie ze stołu albo łóżka albo zabraknie prądu, autodoc przer
 - opatrzenie ran, każda kończyna osobno,
 - leczenie oczu.
 
-Nie robi przeszczepów, nie przyszywa kończyn i nie leczy trwałej ślepoty. Te pozycje pokazuje na liście z dopiskiem „wymaga chirurga”.
+Nie robi przeszczepów i nie przyszywa kończyn. Te pozycje pokazuje pod listą jako „Wymaga chirurga”. Wrodzonej ślepoty z cechy postaci nie leczy nikt, więc autodoc jej nie wymienia.
 
 ## Opłaty
 

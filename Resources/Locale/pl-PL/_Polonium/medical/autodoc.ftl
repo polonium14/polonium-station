@@ -49,7 +49,6 @@ autodoc-procedure-eyes = Leczenie oczu
 autodoc-surgeon-revive = Wskrzeszenie
 autodoc-surgeon-organ = Przeszczep narządu: { $subject }
 autodoc-surgeon-missing = Brak części ciała: { $subject }
-autodoc-surgeon-blind = Trwała ślepota
 
 autodoc-charge-scan = skan w autodocu
 

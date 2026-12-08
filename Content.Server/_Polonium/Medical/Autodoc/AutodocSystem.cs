@@ -365,9 +365,8 @@ public sealed partial class AutodocSystem : EntitySystem
                     forSurgeon.Add(Loc.GetString("autodoc-surgeon-missing", ("subject", failure.Subject ?? string.Empty)));
                     break;
                 case IntakeFailureKind.Blind:
-                    if (HasComp<PermanentBlindnessComponent>(patient))
-                        forSurgeon.Add(Loc.GetString("autodoc-surgeon-blind"));
-                    else
+                    // Blindness from the trait is for life: nobody treats it, so it is not listed.
+                    if (!HasComp<PermanentBlindnessComponent>(patient))
                         tasks.Add(new(AutodocProcedure.Eyes, null, null));
                     break;
             }

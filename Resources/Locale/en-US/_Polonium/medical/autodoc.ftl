@@ -49,7 +49,6 @@ autodoc-procedure-eyes = Eye treatment
 autodoc-surgeon-revive = Revival
 autodoc-surgeon-organ = Organ transplant: { $subject }
 autodoc-surgeon-missing = Missing body part: { $subject }
-autodoc-surgeon-blind = Permanent blindness
 
 autodoc-charge-scan = autodoc scan
 

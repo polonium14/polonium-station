@@ -9,6 +9,7 @@ using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Eye.Blinding.Systems;
 using Content.Shared.Speech.Muting;
 using Content.Shared.StatusEffectNew;
+using Content.Shared.Traits.Assorted;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._Shitmed.Medical;
@@ -59,6 +60,18 @@ public sealed partial class OrganFunctionSystem : EntitySystem
         }
     }
 
+    /// <summary>
+    /// The eye damage the blindness trait keeps whatever the eyes, the same as it sets when the body spawns.
+    /// No eyes, however healthy, take it away.
+    /// </summary>
+    public int TraitEyeFloor(EntityUid body)
+    {
+        if (!TryComp<PermanentBlindnessComponent>(body, out var blindness))
+            return 0;
+
+        return blindness.Blindness != 0 ? blindness.Blindness : (int) BlurryVisionComponent.MaxMagnitude;
+    }
+
     private void OnOrganInserted(Entity<OrganComponent> ent, ref OrganGotInsertedEvent args)
     {
         if (_timing.ApplyingState)
@@ -75,7 +88,8 @@ public sealed partial class OrganFunctionSystem : EntitySystem
             case "Eyes":
                 if (TryComp<BlindableComponent>(args.Target, out var blindable))
                 {
-                    _blindable.SetMinDamage((args.Target, blindable), 0);
+                    // New eyes do not cure blindness someone was born with.
+                    _blindable.SetMinDamage((args.Target, blindable), TraitEyeFloor(args.Target));
                     _blindable.AdjustEyeDamage((args.Target, blindable), -blindable.EyeDamage);
                 }
 

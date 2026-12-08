@@ -1,4 +1,5 @@
 using Content.Shared._Polonium.Body;
+using Content.Shared._Shitmed.Medical;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas;
 using Content.Shared._Shitmed.Medical.Surgery.Steps.Parts;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
@@ -35,6 +36,7 @@ public sealed partial class SensesComponent : Component
 public sealed partial class SensesSystem : EntitySystem
 {
     [Dependency] private BlindableSystem _blindable = default!;
+    [Dependency] private OrganFunctionSystem _organFunction = default!;
     [Dependency] private PolishLispSystem _lisp = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
 
@@ -178,7 +180,8 @@ public sealed partial class SensesSystem : EntitySystem
 
         var lowered = body.Comp.EyeFloor - floor;
         body.Comp.EyeFloor = floor;
-        _blindable.SetMinDamage((body, blindable), floor);
+        // Healing eyes never lift the blindness trait's floor.
+        _blindable.SetMinDamage((body, blindable), Math.Max(floor, _organFunction.TraitEyeFloor(body)));
 
         // Lowering the floor does not lower the damage already sitting on it.
         if (lowered > 0)
