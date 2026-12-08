@@ -11,6 +11,9 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
+using Content.Server.Cloning;
+using Content.Shared.Cloning;
+using Content.Shared.Forensics;
 using Content.Shared.Forensics.Components;
 using NUnit.Framework;
 using Robust.Shared.GameObjects;
@@ -24,6 +27,7 @@ public sealed class BloodGroupTest : GameTest
 {
     private static readonly ProtoId<DamageTypePrototype> PoisonType = "Poison";
     private const string Blood = "Blood";
+    private static readonly ProtoId<CloningSettingsPrototype> ChangelingCloning = "ChangelingCloningSettings";
 
     private FixedPoint2 Poison(EntityUid body)
     {
@@ -148,6 +152,62 @@ public sealed class BloodGroupTest : GameTest
                 Assert.That(InBlood(wrong, everyAntigen), Is.LessThan(FixedPoint2.New(20)), "Blood of the wrong group is metabolised.");
             });
         });
+    }
+
+    /// <summary>
+    /// A changeling taking a victim's form takes their DNA, so its group too; its blood has to follow, or every
+    /// drop it had would stop fitting and poison it.
+    /// </summary>
+    [Test]
+    public async Task ChangelingTransformKeepsItsBloodFitting()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid changeling = default;
+        string victimGroup = string.Empty;
+
+        await Server.WaitAssertion(() =>
+        {
+            PatientIntakeMachineTest.AddAir(SEntMan, map.MapUid);
+            var groups = SEntMan.System<BloodGroupSystem>();
+            changeling = SEntMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            var victim = SEntMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            SetDna(changeling, DnaOfGroup(groups, "blood-group-ab-pos"));
+            SetDna(victim, DnaOfGroup(groups, "blood-group-o-neg"));
+            victimGroup = groups.GetGroup((victim, null, null))!.Name;
+
+            SEntMan.System<CloningSystem>().CloneComponents(victim, changeling, Server.ProtoMan.Index(ChangelingCloning));
+            Assert.That(groups.GetGroup((changeling, null, null))?.Name, Is.EqualTo(victimGroup), "The changeling takes the victim's group.");
+
+            // Some of the blood is lost and grows back after the transform.
+            SEntMan.System<BloodstreamSystem>().TryModifyBloodLevel(changeling, -100);
+        });
+
+        await Pair.RunSeconds(30);
+
+        await Server.WaitAssertion(() =>
+        {
+            var groups = SEntMan.System<BloodGroupSystem>();
+            var bloodstream = SEntMan.GetComponent<BloodstreamComponent>(changeling);
+            Entity<SolutionComponent>? blood = null;
+            SEntMan.System<SharedSolutionContainerSystem>().ResolveSolution(changeling, bloodstream.BloodSolutionName, ref blood);
+            Assert.Multiple(() =>
+            {
+                foreach (var (reagent, _) in blood!.Value.Comp.Solution.Contents)
+                {
+                    Assert.That(groups.Fits((changeling, null, null), reagent), $"{reagent} in the changeling's blood fits its new group.");
+                }
+
+                Assert.That(Poison(changeling), Is.EqualTo(FixedPoint2.Zero), "Its own blood does not poison it.");
+            });
+        });
+    }
+
+    private void SetDna(EntityUid body, string dna)
+    {
+        var comp = SEntMan.GetComponent<DnaComponent>(body);
+        comp.DNA = dna;
+        var ev = new GenerateDnaEvent { Owner = body, DNA = dna };
+        SEntMan.EventBus.RaiseLocalEvent(body, ref ev);
     }
 
     /// <summary>
