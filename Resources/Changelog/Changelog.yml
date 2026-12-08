@@ -1,22 +1,4 @@
 ﻿Entries:
-- author: AndrewFenriz
-  changes:
-  - message: Amanita and Plump pies have been given new sprites
-    type: Tweak
-  - message: Amanita and Plump pies can now be sliced
-    type: Add
-  id: 9676
-  time: '2026-04-30T01:39:33.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43674
-- author: themias
-  changes:
-  - message: Butter and butter slices can be mixed into solutions
-    type: Tweak
-  - message: Pie dough and non-vegan cake dough can now be made again
-    type: Fix
-  id: 9677
-  time: '2026-04-30T02:14:30.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43810
 - author: riccardi48
   changes:
   - message: Added missing localization to cargo sale console.
@@ -5291,3 +5273,22 @@
   id: 10170
   time: '2026-12-07T21:06:23.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1356
+- author: Saver310
+  changes:
+  - message: "Naprawiono podw\xF3jne Dr. Gibby w dozowniku napoj\xF3w"
+    type: Fix
+  id: 10171
+  time: '2026-12-08T20:35:00.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1354
+- author: AraiMaia, Zergologist, thepinkscreen
+  changes:
+  - message: "Dodano ta\u015Bm\u0119 ostrzegawcz\u0105 i ta\u015Bm\u0119 ochrony do\
+      \ odgradzania miejsc."
+    type: Add
+  - message: "Pacho\u0142ki ostrzegawcze \u0142\u0105cz\u0105 si\u0119 w stosy."
+    type: Add
+  - message: "Engivend wydaje stosy pacho\u0142k\xF3w i reflektory."
+    type: Tweak
+  id: 10172
+  time: '2026-12-08T20:33:40.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1357
