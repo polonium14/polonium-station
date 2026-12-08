@@ -48,6 +48,7 @@
         - id: HolofanProjector
         - id: GasAnalyzer
         - id: TRayScanner
+        - id: WarningTapeRollEngineering # Polonium: warning tape from forky-station
         - id: ClothingMaskWeldingGas # Jak na funky
 
 - type: entityTable
@@ -59,6 +60,7 @@
       amount: 2
     - id: HoloprojectorSecurity
     - id: RadioHandheldSecurity
+    - id: WarningTapeRollSecurity # Polonium: warning tape from forky-station
 
 - type: entity
   id: ClothingBeltSecurityFilled
