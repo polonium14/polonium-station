@@ -7,7 +7,6 @@ using Content.Shared._Polonium.Medical.Dialysis;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
-using Content.Shared.Bed.Sleep;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
@@ -44,6 +43,7 @@ namespace Content.Server._Polonium.Body;
 /// </summary>
 public sealed partial class CirculationSystem : EntitySystem
 {
+    [Dependency] private AwarenessSystem _awareness = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _proto = default!;
@@ -67,7 +67,7 @@ public sealed partial class CirculationSystem : EntitySystem
     /// <summary>
     /// Out cold without being asleep, so there is no snoring popup and a shove does not wake the body up.
     /// </summary>
-    public static readonly EntProtoId Unconscious = "StatusEffectUnconscious";
+    public static readonly EntProtoId Unconscious = AwarenessSystem.Unconscious;
 
     private static readonly TimeSpan UpdateInterval = TimeSpan.FromSeconds(1);
 
@@ -129,7 +129,6 @@ public sealed partial class CirculationSystem : EntitySystem
         SubscribeLocalEvent<HumanoidProfileComponent, OrganInsertedIntoEvent>(OnOrganInserted);
         SubscribeLocalEvent<HumanoidProfileComponent, OrganRemovedFromEvent>(OnOrganRemoved);
         SubscribeLocalEvent<HumanoidProfileComponent, DamageDealtEvent>(OnDamageDealt);
-        SubscribeLocalEvent<OxygenLimitComponent, BeforeEmoteEvent>(OnBeforeEmote);
 
         Subs.CVar(_cfg, CCVars.OrgansNoHeartSaturationLoss, value => _saturationLoss = value, true);
         Subs.CVar(_cfg, CCVars.OrgansDeadOrganPoison, value => _deadOrganPoison = value, true);
@@ -190,21 +189,13 @@ public sealed partial class CirculationSystem : EntitySystem
             _healing.DamageOrgan(_random.Pick(organs), amount);
     }
 
-    private void OnBeforeEmote(Entity<OxygenLimitComponent> ent, ref BeforeEmoteEvent args)
-    {
-        // The respirator makes a suffocating body gasp no matter what; one that cannot react does not.
-        if (IsUnresponsive(ent))
-            args.Cancel();
-    }
-
     /// <summary>
     /// Whether the body is out cold or asleep (sedation included), so it does not cough or gasp.
     /// Critical and dead bodies are left to their own rules: crit still gasps, death still deathgasps.
     /// </summary>
     public bool IsUnresponsive(EntityUid body)
     {
-        return _statusEffects.HasStatusEffect(body, Unconscious)
-            || HasComp<SleepingComponent>(body);
+        return _awareness.IsUnresponsive(body);
     }
 
     /// <summary>

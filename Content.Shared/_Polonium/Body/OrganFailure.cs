@@ -118,6 +118,12 @@ public sealed partial class OrganFailureSymptom
     public ProtoId<EmotePrototype>? Emote;
 
     /// <summary>
+    /// The symptom is pain: a patient under anesthesia or painkillers does not show it.
+    /// </summary>
+    [DataField]
+    public bool Pain;
+
+    /// <summary>
     /// The patient passes out for this long.
     /// </summary>
     [DataField]

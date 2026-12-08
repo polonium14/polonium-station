@@ -85,6 +85,7 @@
   - type: Sprite
     sprite: Mobs/Species/Human/organs.rsi
     state: tongue
+    color: "#8c8278" # no dead sprite of its own: the living one darkened and greyed like the others
 
 - type: entity
   parent: OrganDeadBase
@@ -96,6 +97,7 @@
   - type: Sprite
     sprite: Mobs/Species/Human/organs.rsi
     state: ears
+    color: "#8c8278" # no dead sprite of its own: the living one darkened and greyed like the others
 
 - type: entity
   parent: OrganDeadBase

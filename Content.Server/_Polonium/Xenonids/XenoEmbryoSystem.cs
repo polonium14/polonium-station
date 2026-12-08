@@ -1,3 +1,4 @@
+using Content.Shared._Polonium.Body;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
 using Content.Shared._Polonium.Xenonids;
@@ -43,6 +44,8 @@ public sealed partial class XenoEmbryoSystem : EntitySystem
     {
         DamageDict = { ["Slash"] = 40 },
     };
+
+    [Dependency] private AwarenessSystem _awareness = default!;
 
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -170,9 +173,13 @@ public sealed partial class XenoEmbryoSystem : EntitySystem
         if (_mobState.IsDead(host))
             return;
 
+        // A host asleep (the facehugger's sleep included), out cold or in crit notices none of it.
+        var aware = !_awareness.IsOblivious(host);
+
         if (embryo.Comp.Stage >= embryo.Comp.MaxStage)
         {
-            _popup.PopupEntity(Loc.GetString("xeno-embryo-symptom-tearing"), host, host, PopupType.LargeCaution);
+            if (aware)
+                _popup.PopupEntity(Loc.GetString("xeno-embryo-symptom-tearing"), host, host, PopupType.LargeCaution);
             _damageable.TryChangeDamage(host, new DamageSpecifier { DamageDict = { ["Poison"] = 10 } }, ignoreResistances: true);
             return;
         }
@@ -181,23 +188,27 @@ public sealed partial class XenoEmbryoSystem : EntitySystem
         {
             case 2:
             case 3:
-                CommonSymptoms(host);
-                if (_random.Prob(0.02f))
+                if (aware)
+                    CommonSymptoms(host);
+                if (aware && _random.Prob(0.02f))
                     _popup.PopupEntity(Loc.GetString("xeno-embryo-symptom-throat"), host, host, PopupType.SmallCaution);
-                if (_random.Prob(0.02f))
+                if (aware && _random.Prob(0.02f))
                     _popup.PopupEntity(Loc.GetString("xeno-embryo-symptom-mucus"), host, host, PopupType.SmallCaution);
                 break;
             case 4:
-                CommonSymptoms(host);
+                if (aware)
+                    CommonSymptoms(host);
                 if (_random.Prob(0.04f))
                 {
-                    _popup.PopupEntity(Loc.GetString("xeno-embryo-symptom-muscles"), host, host, PopupType.SmallCaution);
+                    if (aware)
+                        _popup.PopupEntity(Loc.GetString("xeno-embryo-symptom-muscles"), host, host, PopupType.SmallCaution);
                     if (_random.Prob(0.2f))
                         _damageable.TryChangeDamage(host, new DamageSpecifier { DamageDict = { ["Blunt"] = 1 } });
                 }
                 if (_random.Prob(0.04f))
                 {
-                    _popup.PopupEntity(Loc.GetString("xeno-embryo-symptom-stomach"), host, host, PopupType.SmallCaution);
+                    if (aware)
+                        _popup.PopupEntity(Loc.GetString("xeno-embryo-symptom-stomach"), host, host, PopupType.SmallCaution);
                     if (_random.Prob(0.2f))
                         _damageable.TryChangeDamage(host, new DamageSpecifier { DamageDict = { ["Poison"] = 1 } });
                 }

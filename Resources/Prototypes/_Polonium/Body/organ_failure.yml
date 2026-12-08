@@ -17,6 +17,7 @@
       others: organ-failure-shudder
     - chance: 0.025
       self: organ-failure-abdomen
+      pain: true
   - selfDamage: 0.00025
     cureAt: 0.6
     symptoms:
@@ -24,10 +25,13 @@
       others: organ-failure-pale
     - chance: 0.02
       others: organ-failure-groan
+      pain: true
     - chance: 0.025
       self: organ-failure-back
+      pain: true
     - chance: 0.015
       self: organ-failure-flank
+      pain: true
     - chance: 0.015
       faint: 3
   - selfDamage: 0.001
@@ -53,6 +57,7 @@
       others: organ-failure-shudder
     - chance: 0.025
       self: organ-failure-abdomen
+      pain: true
   - selfDamage: 0.00025
     cureAt: 0.6
     symptoms:
@@ -60,10 +65,13 @@
       others: organ-failure-pale
     - chance: 0.02
       others: organ-failure-groan
+      pain: true
     - chance: 0.025
       self: organ-failure-back
+      pain: true
     - chance: 0.015
       self: organ-failure-upper-abdomen
+      pain: true
     - chance: 0.015
       faint: 3
   - selfDamage: 0.001
@@ -77,6 +85,7 @@
       others: organ-failure-twitch
     - chance: 0.05
       others: organ-failure-groan
+      pain: true
 
 - type: organFailure
   id: Lungs
@@ -89,6 +98,7 @@
       others: organ-failure-shudder
     - chance: 0.025
       self: organ-failure-ribs
+      pain: true
   - selfDamage: 0.00025
     cureAt: 0.6
     symptoms:
@@ -96,8 +106,10 @@
       others: organ-failure-pale
     - chance: 0.02
       others: organ-failure-groan
+      pain: true
     - chance: 0.05
       self: organ-failure-breathing-hurts
+      pain: true
     - chance: 0.03
       emote: Cough
     - chance: 0.015
@@ -116,6 +128,7 @@
       emote: Gasp
     - chance: 0.05
       self: organ-failure-cant-breathe
+      pain: true
 
 # A failing heart pumps less blood, so less oxygen reaches the body.
 - type: organFailure

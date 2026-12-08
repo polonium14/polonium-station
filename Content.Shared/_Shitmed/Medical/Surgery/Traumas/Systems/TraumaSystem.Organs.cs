@@ -87,19 +87,29 @@ public partial class TraumaSystem
 
     private void OnOrganSeverityChanged(Entity<BodyComponent> body, ref OrganDamageSeverityChangedOnWoundable args)
     {
-        if (args.Organ.Comp.Body is not { } bodyUid || args.NewSeverity < args.OldSeverity)
+        // Getting better only says so once the organ is back to normal.
+        if (args.Organ.Comp.Body is not { } bodyUid
+            || args.NewSeverity < args.OldSeverity && args.NewSeverity != OrganSeverity.Normal)
             return;
 
-        _popup.PopupClient(Loc.GetString($"popup-trauma-OrganDamage-{args.NewSeverity.ToString()}", ("part", args.Organ.Owner)),
-            bodyUid,
-            bodyUid,
-            PopupType.SmallCaution);
+        // Felt, so not by a body that notices nothing; the pain of a worse organ not under painkillers either.
+        var feels = !_awareness.IsOblivious(bodyUid)
+            && (args.NewSeverity == OrganSeverity.Normal || !_awareness.IsPainless(bodyUid));
+        if (feels)
+        {
+            _popup.PopupClient(Loc.GetString($"popup-trauma-OrganDamage-{args.NewSeverity.ToString()}", ("part", args.Organ.Owner)),
+                bodyUid,
+                bodyUid,
+                PopupType.SmallCaution);
+        }
 
         if (args.NewSeverity != OrganSeverity.Destroyed)
             return;
 
         if (_consciousness.TryGetNerveSystem(bodyUid, out var nerveSys)
-            && !_mobState.IsDead(bodyUid))
+            && !_mobState.IsDead(bodyUid)
+            && !_awareness.IsUnresponsive(bodyUid)
+            && !_awareness.IsPainless(bodyUid))
         {
             var sex = Sex.Unsexed;
             if (TryComp<HumanoidProfileComponent>(bodyUid, out var humanoid))

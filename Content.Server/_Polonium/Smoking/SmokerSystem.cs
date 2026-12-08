@@ -1,3 +1,4 @@
+using Content.Shared._Polonium.Body;
 using Content.Server._Polonium.Body;
 using Content.Shared._Polonium.Smoking;
 using Content.Shared.Body;
@@ -21,6 +22,7 @@ namespace Content.Server._Polonium.Smoking;
 /// </summary>
 public sealed partial class SmokerSystem : EntitySystem
 {
+    [Dependency] private AwarenessSystem _awareness = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private OrganHealingSystem _organs = default!;
@@ -85,12 +87,14 @@ public sealed partial class SmokerSystem : EntitySystem
     private void Check(Entity<SmokerComponent> ent, BloodstreamComponent bloodstream, TimeSpan now)
     {
         var smoker = ent.Comp;
+        // Asleep, sedated, out cold or in crit, the craving goes on but the smoker notices none of it.
+        var aware = !_awareness.IsOblivious(ent);
 
         if (_solution.TryGetSolution(ent.Owner, bloodstream.BloodSolutionName, out _, out var blood)
             && blood.GetTotalPrototypeQuantity(Nicotine) > 0)
         {
             smoker.LastNicotine = now;
-            if (smoker.Stage > 0)
+            if (smoker.Stage > 0 && aware)
                 _popup.PopupEntity(Loc.GetString("smoker-relief"), ent, ent);
 
             smoker.Stage = 0;
@@ -104,21 +108,21 @@ public sealed partial class SmokerSystem : EntitySystem
                 stage++;
         }
 
-        if (stage > smoker.Stage)
+        if (stage > smoker.Stage && aware)
             _popup.PopupEntity(Loc.GetString($"smoker-withdrawal-{stage}"), ent, ent, PopupType.Medium);
 
         smoker.Stage = stage;
         if (stage == 0)
             return;
 
-        if (_random.Prob(smoker.CravingChance))
+        if (aware && _random.Prob(smoker.CravingChance))
             _popup.PopupEntity(Loc.GetString($"smoker-craving-{_random.Next(1, CravingMessages + 1)}"), ent, ent);
 
         var index = Math.Min(stage, smoker.JitterAmplitudes.Length) - 1;
         if (smoker.JitterAmplitudes[index] > 0f)
             _jitter.DoJitter(ent, JitterTime, true, smoker.JitterAmplitudes[index]);
 
-        if (_random.Prob(smoker.CoughChances[Math.Min(stage, smoker.CoughChances.Length) - 1]))
+        if (aware && _random.Prob(smoker.CoughChances[Math.Min(stage, smoker.CoughChances.Length) - 1]))
             _chat.TryEmoteWithChat(ent, Cough);
     }
 }
