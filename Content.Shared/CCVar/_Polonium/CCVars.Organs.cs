@@ -66,6 +66,24 @@ public sealed partial class CCVars
         CVarDef.Create("organs.gasp_spo2", 92f, CVar.SERVERONLY);
 
     /// <summary>
+    /// Below this saturation reading the sound the player hears starts to fade.
+    /// </summary>
+    public static readonly CVarDef<float> OrgansMuffleSpO2 =
+        CVarDef.Create("organs.muffle_spo2", 92f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// At this saturation reading and below, the sound is as muffled as it gets.
+    /// </summary>
+    public static readonly CVarDef<float> OrgansMuffleFullSpO2 =
+        CVarDef.Create("organs.muffle_full_spo2", 80f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// How much of the volume the strongest muffling takes away, 0 to 1. Below 1 the player still hears something.
+    /// </summary>
+    public static readonly CVarDef<float> OrgansMuffleMax =
+        CVarDef.Create("organs.muffle_max", 0.6f, CVar.SERVERONLY);
+
+    /// <summary>
     /// Chance every 5 seconds that a body with a low saturation reading coughs or gasps.
     /// </summary>
     public static readonly CVarDef<float> OrgansCoughChance =

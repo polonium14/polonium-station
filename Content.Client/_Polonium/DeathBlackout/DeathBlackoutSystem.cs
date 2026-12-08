@@ -1,3 +1,4 @@
+using Content.Shared._Polonium.Body;
 using Content.Shared._Polonium.DeathBlackout;
 using Content.Shared._Polonium.Mobs;
 using Content.Shared.FixedPoint;
@@ -20,6 +21,7 @@ namespace Content.Client._Polonium.DeathBlackout;
 /// <summary>
 /// Covers the game view and HUD in black and mutes the audio during the death blackout,
 /// and fades both gradually while the local player is in critical state. Windows stay above the black.
+/// It owns the master volume, so low oxygen saturation muffles the sound through it too.
 /// </summary>
 public sealed partial class DeathBlackoutSystem : EntitySystem
 {
@@ -36,12 +38,14 @@ public sealed partial class DeathBlackoutSystem : EntitySystem
     [Dependency] private EntityQuery<MobStateComponent> _mobStateQuery = default!;
     [Dependency] private EntityQuery<MobThresholdsComponent> _thresholdsQuery = default!;
     [Dependency] private EntityQuery<SoftCritComponent> _softCritQuery = default!;
+    [Dependency] private EntityQuery<HypoxiaMuffleComponent> _muffleQuery = default!;
 
     // how fast the crit fade catches up with the damage value
     private const float FadeCatchUp = 4f;
 
     private PanelContainer? _panel;
     private float _level;
+    private float _muffle;
     private bool _fadingOut;
     private float _lastGain = -1f;
     private bool _muffled;
@@ -86,6 +90,12 @@ public sealed partial class DeathBlackoutSystem : EntitySystem
             if (target <= 0f && _level < 0.001f)
                 _level = 0f;
         }
+
+        // Eased like the crit fade, so it follows the breaths without stepping.
+        var muffleTarget = _player.LocalEntity is { } local && _muffleQuery.TryComp(local, out var muffle) ? muffle.Level : 0f;
+        _muffle += (muffleTarget - _muffle) * MathF.Min(1f, frameTime * FadeCatchUp);
+        if (muffleTarget <= 0f && _muffle < 0.001f)
+            _muffle = 0f;
 
         UpdatePanel();
         UpdateAudio();
@@ -172,16 +182,18 @@ public sealed partial class DeathBlackoutSystem : EntitySystem
         _panel.Modulate = Color.White.WithAlpha(_level);
     }
 
-    // scales master gain down with the level, squared so the fade is gentle at first
+    // scales master gain down with the level or the low oxygen muffling, whichever is stronger,
+    // squared so the fade is gentle at first
     private void UpdateAudio()
     {
-        if (_level <= 0f)
+        var level = MathF.Max(_level, _muffle);
+        if (level <= 0f)
         {
             RestoreAudio();
             return;
         }
 
-        var gain = _cfg.GetCVar(CVars.AudioMasterVolume) * (1f - _level) * (1f - _level);
+        var gain = _cfg.GetCVar(CVars.AudioMasterVolume) * (1f - level) * (1f - level);
 
         _muffled = true;
 
