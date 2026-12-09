@@ -113,8 +113,9 @@ public sealed partial class PatientIntakeCheckSystem : EntitySystem
             CheckReagents(patient, bloodstream, failures);
         }
 
+        // The floor is the blur of damaged, dead or missing eyes, which the organ check judges; this one judges what lies above it.
         if (HasComp<PermanentBlindnessComponent>(patient)
-            || TryComp<BlindableComponent>(patient, out var blindable) && blindable.EyeDamage > 0)
+            || TryComp<BlindableComponent>(patient, out var blindable) && blindable.EyeDamage > blindable.MinDamage)
             failures.Add(new(IntakeFailureKind.Blind));
 
         return failures;

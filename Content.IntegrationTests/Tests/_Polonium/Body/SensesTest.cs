@@ -114,7 +114,8 @@ public sealed class SensesTest : GameTest
 
         await Server.WaitAssertion(() =>
         {
-            Assert.That(SEntMan.GetComponent<BlindableComponent>(body).MinDamage, Is.Zero, "Above 35% the eyes see fine.");
+            var blindable = SEntMan.GetComponent<BlindableComponent>(body);
+            Assert.That(blindable.MinDamage, Is.EqualTo((blindable.MaxDamage - 1) / 2), "Half the eyes' integrity lost, half the blur.");
             Wear(body, "Eyes", 0.7f); // 50% - 30% = 20% left
         });
 

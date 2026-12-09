@@ -94,4 +94,17 @@ public sealed partial class CCVars
     /// </summary>
     public static readonly CVarDef<float> OrgansTraumaDamageMultiplier =
         CVarDef.Create("organs.trauma_damage_multiplier", 0.25f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Least share of the eyes' maximum integrity one use of a welder takes without eye protection.
+    /// Partial protection, such as sunglasses, scales it down.
+    /// </summary>
+    public static readonly CVarDef<float> OrgansWeldingEyeDamageMin =
+        CVarDef.Create("organs.welding_eye_damage_min", 0.1f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Greatest share of the eyes' maximum integrity one use of a welder takes without eye protection.
+    /// </summary>
+    public static readonly CVarDef<float> OrgansWeldingEyeDamageMax =
+        CVarDef.Create("organs.welding_eye_damage_max", 0.25f, CVar.SERVERONLY);
 }

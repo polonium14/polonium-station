@@ -1,0 +1,11 @@
+# Hears like someone with dead ears, e.g. right after a flashbang.
+- type: entity
+  parent: MobStatusEffectDebuff
+  id: StatusEffectDeafened
+  name: deafened
+  components:
+  - type: StatusEffect
+    whitelist:
+      components:
+      - MobState
+  - type: DeafenedStatusEffect

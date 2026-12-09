@@ -9,6 +9,7 @@
     state: icon_alt
   - type: Clothing
     equippedPrefix: alt
+  - type: EarProtection # Polonium: over-ear headsets keep a flashbang's bang out
 
 - type: entity
   parent: ClothingHeadsetAlt

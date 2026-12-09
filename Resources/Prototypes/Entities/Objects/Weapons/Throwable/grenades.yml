@@ -33,6 +33,10 @@
     keysIn:
     - timer
     range: 7
+  - type: FlashbangDamageOnTrigger # Polonium: the bang hurts ears and the flash hurts eyes
+    keysIn:
+    - timer
+    range: 7
   - type: EmitSoundOnTrigger
     keysIn:
     - timer
