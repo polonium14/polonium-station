@@ -6,7 +6,6 @@ using Content.Shared.Body;
 using Content.Shared.Database;
 using Content.Shared.Flash;
 using Content.Shared.Inventory;
-using Content.Shared.Popups;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.Trigger;
 using Content.Shared.Trigger.Systems;
@@ -23,7 +22,6 @@ public sealed partial class FlashbangDamageSystem : XOnTriggerSystem<FlashbangDa
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private OrganHealingSystem _organs = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private StatusEffectsSystem _status = default!;
 
@@ -61,7 +59,6 @@ public sealed partial class FlashbangDamageSystem : XOnTriggerSystem<FlashbangDa
             if (!_status.TryUpdateStatusEffectDuration(body, ent.Comp.DeafenEffect, deafen))
                 continue;
 
-            _popup.PopupEntity(Loc.GetString("flashbang-deafened"), body, body, PopupType.MediumCaution);
             _adminLogger.Add(LogType.Damaged, LogImpact.Low,
                 $"{ToPrettyString(target):grenade} deafened {ToPrettyString(body):target} for {deafen.TotalSeconds:0}s and took {damage:0.#} ear integrity");
         }

@@ -9,3 +9,8 @@
       components:
       - MobState
   - type: DeafenedStatusEffect
+  - type: ExaminableStatusEffect
+    messageId: status-effect-examine-deafened
+    requiresConciousness: true
+  - type: StatusEffectAlert
+    alert: DeafenedAlert
