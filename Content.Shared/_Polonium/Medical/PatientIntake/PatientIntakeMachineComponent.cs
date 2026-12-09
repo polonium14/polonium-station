@@ -145,6 +145,12 @@ public sealed partial class PatientIntakeMachineComponent : Component
     [ViewVariables]
     public TimeSpan UntilNextCase;
 
+    /// <summary>
+    /// Full length of the current wait before offers, for the console's countdown bar.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan NextCaseWait;
+
     [ViewVariables]
     public PatientIntakeCase? Case;
 

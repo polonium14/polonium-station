@@ -237,7 +237,7 @@ public sealed partial class PatientIntakeWindow : FancyWindow
             if (until < TimeSpan.Zero)
                 until = TimeSpan.Zero;
             NextOffersLabel.Text = Loc.GetString("patient-intake-console-next-offers", ("time", $"{(int) until.TotalMinutes}:{until.Seconds:D2}"));
-            NextOffersBar.Value = _state.OfferRefresh > TimeSpan.Zero ? (float) Math.Clamp(until / _state.OfferRefresh, 0, 1) : 0;
+            NextOffersBar.Value = _state.NextOffersWait > TimeSpan.Zero ? (float) Math.Clamp(until / _state.NextOffersWait, 0, 1) : 0;
         }
     }
 

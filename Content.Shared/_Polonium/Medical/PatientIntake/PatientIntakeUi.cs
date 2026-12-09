@@ -14,7 +14,7 @@ public enum PatientIntakeUiKey : byte
 public sealed class PatientIntakeBuiState(
     int staff,
     TimeSpan? nextOffers,
-    TimeSpan offerRefresh,
+    TimeSpan nextOffersWait,
     List<PatientIntakeOfferData> offers,
     PatientIntakeActiveData? active,
     List<PatientIntakeHistoryData> history) : BoundUserInterfaceState
@@ -30,9 +30,9 @@ public sealed class PatientIntakeBuiState(
     public readonly TimeSpan? NextOffers = nextOffers;
 
     /// <summary>
-    /// How long offers last, for the countdown bar.
+    /// Full length of the wait that ends at <see cref="NextOffers"/>, for the countdown bar.
     /// </summary>
-    public readonly TimeSpan OfferRefresh = offerRefresh;
+    public readonly TimeSpan NextOffersWait = nextOffersWait;
 
     public readonly List<PatientIntakeOfferData> Offers = offers;
     public readonly PatientIntakeActiveData? Active = active;

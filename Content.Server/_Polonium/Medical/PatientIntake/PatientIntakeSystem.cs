@@ -138,7 +138,7 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
 
     private void OnMapInit(Entity<PatientIntakeMachineComponent> ent, ref MapInitEvent args)
     {
-        ent.Comp.UntilNextCase = TimeSpan.FromMinutes(_cfg.GetCVar(CCVars.PatientIntakeFirstDelay));
+        ent.Comp.UntilNextCase = ent.Comp.NextCaseWait = TimeSpan.FromMinutes(_cfg.GetCVar(CCVars.PatientIntakeFirstDelay));
     }
 
     public override void Update(float frameTime)

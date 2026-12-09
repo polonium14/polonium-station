@@ -225,10 +225,11 @@ public sealed partial class PatientIntakeSystem
         }
 
         TimeSpan? nextOffers = null;
+        var wait = ent.Comp.Offers.Count > 0 ? ent.Comp.OfferRefresh : ent.Comp.NextCaseWait;
         if (ent.Comp.Case == null && IsRunning(ent))
             nextOffers = ent.Comp.Offers.Count > 0 ? ent.Comp.NextOffers : _timing.CurTime + ent.Comp.UntilNextCase;
 
         _ui.SetUiState(ent.Owner, PatientIntakeUiKey.Key,
-            new PatientIntakeBuiState(CountMedics(ent), nextOffers, ent.Comp.OfferRefresh, offers, active, ent.Comp.History));
+            new PatientIntakeBuiState(CountMedics(ent), nextOffers, wait, offers, active, ent.Comp.History));
     }
 }

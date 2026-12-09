@@ -173,7 +173,7 @@ public sealed partial class PatientIntakeSystem
         ent.Comp.History.Insert(0, new PatientIntakeHistoryData(ent.Comp.CaseCount, activeCase.Proto, charged));
         if (ent.Comp.History.Count > ent.Comp.HistoryLength)
             ent.Comp.History.RemoveAt(ent.Comp.History.Count - 1);
-        ent.Comp.UntilNextCase = TimeSpan.FromMinutes(_random.NextFloat(
+        ent.Comp.UntilNextCase = ent.Comp.NextCaseWait = TimeSpan.FromMinutes(_random.NextFloat(
             _cfg.GetCVar(CCVars.PatientIntakeGapMin), _cfg.GetCVar(CCVars.PatientIntakeGapMax)));
 
         _adminLogger.Add(LogType.Action, LogImpact.Low,
