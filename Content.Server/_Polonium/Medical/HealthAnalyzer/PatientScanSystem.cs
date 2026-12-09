@@ -126,7 +126,9 @@ public sealed partial class PatientScanSystem : EntitySystem
         scan.CirculationStopped = _circulation.IsStopped(patient);
         scan.Lobotomized = body.Organs?.ContainedEntities.Any(HasComp<LobotomizedComponent>) ?? false;
         scan.XenoEmbryo = HasComp<XenoInfectedComponent>(patient);
-        scan.EyeDamage = CompOrNull<BlindableComponent>(patient)?.EyeDamage ?? 0;
+        // The floor follows the eye organ, which the organ rows already show; only the damage above it is treatable on its own.
+        if (TryComp<BlindableComponent>(patient, out var blindable))
+            scan.EyeDamage = Math.Max(0, blindable.EyeDamage - blindable.MinDamage);
         // The reasons the circulation sets (no heart, no brain) are hidden from the old analyzer's trait line, not from this.
         if (TryComp<UnrevivableComponent>(patient, out var unrevivable)
             && (unrevivable.Analyzable || HasComp<MissingVitalOrganComponent>(patient)))

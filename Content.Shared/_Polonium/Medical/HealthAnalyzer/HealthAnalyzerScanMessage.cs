@@ -72,7 +72,7 @@ public sealed class HealthAnalyzerScanMessage : BoundUserInterfaceMessage
     public bool Lobotomized;
 
     /// <summary>
-    /// Eye damage, which blurs and then blinds sight.
+    /// Eye damage above the floor the eye organ and the blindness trait set, which blurs and then blinds sight.
     /// </summary>
     public int EyeDamage;
 
