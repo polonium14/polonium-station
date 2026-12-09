@@ -58,7 +58,6 @@
     - id: Stunbaton # Funky - Polonium revent - good old non-lethal that doesn't kill
     - id: Handcuffs
       amount: 2
-    - id: HoloprojectorSecurity
     - id: RadioHandheldSecurity
     - id: WarningTapeRollSecurity # Polonium: warning tape from forky-station
 
