@@ -1,0 +1,28 @@
+{
+    "version": 1,
+    "license": "CC0-1.0",
+    "copyright": "Created by EmoGarbage, reshaded by Checkraze. Taken from new-frontiers-14/frontier-station-14 at commit https://github.com/new-frontiers-14/frontier-station-14/commit/01d2ef4ed2fa912fc0a80c63a8762751adfafc2f (Resources/Textures/_NF/Structures/Machines/atm/atm.rsi).",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "icon"
+        },
+        {
+            "name": "unshaded"
+        },
+        {
+            "name": "printing",
+            "delays": [
+                [
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25
+                ]
+            ]
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+# Ported from https://github.com/funky-station/forky-station/pull/327
+- type: stack
+  id: WarningCone
+  name: stack-cone
+  spawn: ClothingHeadHatCone
+  maxCount: 8
+  icon:
+    sprite: _Polonium/Clothing/Head/Misc/cone.rsi
+    state: icon

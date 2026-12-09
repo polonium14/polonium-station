@@ -1,57 +1,4 @@
 ﻿Entries:
-- author: Samuka
-  changes:
-  - message: The mothership core explodes when destroyed once again!
-    type: Fix
-  id: 9672
-  time: '2026-04-27T03:21:05.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43768
-- author: ScarKy0
-  changes:
-  - message: Entity examine text will no longer have an extra line after the description.
-    type: Fix
-  id: 9673
-  time: '2026-04-27T15:53:41.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43722
-- author: GR1231
-  changes:
-  - message: Salvage cyborgs can now magnetize ore with integrated ore bags.
-    type: Add
-  id: 9674
-  time: '2026-04-28T15:20:44.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/39970
-- author: jessicamaybe
-  changes:
-  - message: Loot now spawns on the VGRoid again.
-    type: Fix
-  id: 9675
-  time: '2026-04-28T15:37:53.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/39269
-- author: AndrewFenriz
-  changes:
-  - message: Amanita and Plump pies have been given new sprites
-    type: Tweak
-  - message: Amanita and Plump pies can now be sliced
-    type: Add
-  id: 9676
-  time: '2026-04-30T01:39:33.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43674
-- author: themias
-  changes:
-  - message: Butter and butter slices can be mixed into solutions
-    type: Tweak
-  - message: Pie dough and non-vegan cake dough can now be made again
-    type: Fix
-  id: 9677
-  time: '2026-04-30T02:14:30.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43810
-- author: riccardi48
-  changes:
-  - message: Added missing localization to cargo sale console.
-    type: Fix
-  id: 9678
-  time: '2026-05-01T14:58:18.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43831
 - author: Princess-Cheeseballs
   changes:
   - message: Solutions now overflow again.
@@ -5272,3 +5219,76 @@
   id: 10166
   time: '2026-12-02T14:54:08.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1344
+- author: pinkscreen
+  changes:
+  - message: "Dodano ekonomi\u0119: osobiste konta bankowe z PIN-em, pensje co 15\
+      \ minut, NanoBank w PDA i bankomat."
+    type: Add
+  - message: "Dodano p\u0142atne automaty, jednor\u0119kich bandyt\xF3w oraz terminal\
+      \ p\u0142atniczy dla kucharza i barmana."
+    type: Add
+  - message: "Ochrona mo\u017Ce wystawia\u0107 mandaty w programie \u201EMandaty\u201D\
+      \ w PDA. HoP dosta\u0142 konsol\u0119 ksi\u0119gow\u0105."
+    type: Add
+  - message: "Wyp\u0142aca\u0107 i przelewa\u0107 pieni\u0105dze z bud\u017Cetu dzia\u0142\
+      u mo\u017Ce tylko szef dzia\u0142u, najwy\u017Cej 20% salda raz na minut\u0119\
+      ."
+    type: Tweak
+  - message: "Kaucjomat p\u0142aci 2 spesos za puszk\u0119 i 3 za butelk\u0119, mniej\
+      \ ni\u017C kosztuje nap\xF3j w automacie."
+    type: Tweak
+  id: 10167
+  time: '2026-12-05T15:30:35.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1343
+- author: haze
+  changes:
+  - message: "Naprawiono ceny organ\xF3w!"
+    type: Fix
+  id: 10168
+  time: '2026-12-05T23:50:28.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1351
+- author: thepinkscreen
+  changes:
+  - message: "P\u0142atne automaty z towarem odtwarzaj\u0105 kupuj\u0105cemu d\u017A\
+      wi\u0119k wydania, a przy odmowie p\u0142atno\u015Bci tak\u017Ce brz\u0119czyk."
+    type: Fix
+  - message: "D\u0142ugie imiona na li\u015Bcie kont w konsoli ksi\u0119gowej zawijaj\u0105\
+      \ si\u0119 i nie wychodz\u0105 poza przycisk."
+    type: Fix
+  id: 10169
+  time: '2026-12-07T19:54:27.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1350
+- author: Nikita
+  changes:
+  - message: "Dodano nowe, animowane t\u0142o z czarn\u0105 dziur\u0105 w menu g\u0142\
+      \xF3wnym."
+    type: Add
+  id: 10170
+  time: '2026-12-07T21:06:23.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1356
+- author: Saver310
+  changes:
+  - message: "Naprawiono podw\xF3jne Dr. Gibby w dozowniku napoj\xF3w"
+    type: Fix
+  id: 10171
+  time: '2026-12-08T20:35:00.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1354
+- author: AraiMaia, Zergologist, thepinkscreen
+  changes:
+  - message: "Dodano ta\u015Bm\u0119 ostrzegawcz\u0105 i ta\u015Bm\u0119 ochrony do\
+      \ odgradzania miejsc."
+    type: Add
+  - message: "Pacho\u0142ki ostrzegawcze \u0142\u0105cz\u0105 si\u0119 w stosy."
+    type: Add
+  - message: "Engivend wydaje stosy pacho\u0142k\xF3w i reflektory."
+    type: Tweak
+  id: 10172
+  time: '2026-12-08T20:33:40.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1357
+- author: Koilak
+  changes:
+  - message: "Holoprojektory z standardowego wyposa\u017Cenia (ta\u015Bma jest)"
+    type: Remove
+  id: 10173
+  time: '2026-12-09T11:47:36.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1358

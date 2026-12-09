@@ -34,6 +34,7 @@
       - DoorRemote
       - Whistle
       - BalloonPopper
+      - TapeRoll # Polonium: warning tape from forky-station
 
 - type: entity
   parent: FuClothingBeltSecurityWebbing

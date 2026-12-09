@@ -11,6 +11,6 @@ comp-space-heater-ui-Low-power-consumption = Niski
 comp-space-heater-ui-Medium-power-consumption = Średni
 comp-space-heater-ui-High-power-consumption = Wysoki
 comp-space-heater-device-name = termomaszyna kosmiczna
-comp-space-heater-unanchored = { $device } nie jest zakotwiczony.
+comp-space-heater-unanchored = Urządzenie { $device } nie jest zakotwiczone.
 comp-space-heater-ui-status-disabled = Wył.
 comp-space-heater-ui-status-enabled = Wł.

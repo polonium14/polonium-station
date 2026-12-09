@@ -3,7 +3,7 @@
 
 # Bound Interface
 
-gas-canister-bound-user-interface-title = Kanister z gazem
+gas-canister-bound-user-interface-title = Zbiornik z gazem
 # Popup
 gas-canister-popup-denied = Dostęp zabroniony
 

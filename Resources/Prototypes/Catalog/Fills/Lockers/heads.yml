@@ -329,11 +329,11 @@
     - id: ClothingShoesBootsJack
     - id: FlashlightSeclite
     - id: DoorRemoteSecurity
-    - id: HoloprojectorSecurity
     - id: RubberStampHos
     - id: BoxHoSCircuitboards
     - id: WeaponTaser
     - id: WantedListCartridge
+    - id: FinesCartridge # Polonium: a spare fines program for Security
     - id: DrinkHosFlask
     - id: PlushieLizardJobHeadofsecurity
       prob: 0.02

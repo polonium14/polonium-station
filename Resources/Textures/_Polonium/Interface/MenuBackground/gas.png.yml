@@ -1,0 +1,5 @@
+sample:
+  filter: true
+  wrap: repeat
+srgb: false
+preload: false

@@ -1,0 +1,123 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="{Loc 'accounting-console-window-title'}"
+                      MinSize="800 540">
+    <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="8">
+        <!-- Without a card with access, the whole window asks for one. -->
+        <BoxContainer Name="WelcomePanel" Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True"
+                      HorizontalAlignment="Center" VerticalAlignment="Center" SeparationOverride="8">
+            <EntityPrototypeView Name="WelcomeEmptyIcon" Scale="3 3" SetSize="96 96" HorizontalAlignment="Center" Modulate="#ffffff66"/>
+            <SpriteView Name="WelcomeCardIcon" Scale="3 3" SetSize="96 96" HorizontalAlignment="Center" OverrideDirection="South"/>
+            <Label Text="{Loc 'accounting-console-welcome-title'}" StyleClasses="LabelHeadingBigger" HorizontalAlignment="Center"/>
+            <Label Name="WelcomeHintLabel" Text="{Loc 'accounting-console-welcome-hint'}" StyleClasses="LabelSubText" HorizontalAlignment="Center"/>
+            <Label Name="WelcomeCardLabel" StyleClasses="LabelHeading" HorizontalAlignment="Center"/>
+            <Label Name="WelcomeNoAccessLabel" Text="{Loc 'accounting-console-no-access'}" StyleClasses="negative" HorizontalAlignment="Center"/>
+            <Button Name="WelcomeButton" MinWidth="200" HorizontalAlignment="Center" Margin="0 8 0 0"/>
+        </BoxContainer>
+
+        <BoxContainer Name="MainPanel" Orientation="Vertical" VerticalExpand="True" SeparationOverride="8">
+            <!-- The card in the console -->
+            <PanelContainer StyleClasses="PanelDark">
+                <BoxContainer Orientation="Horizontal" Margin="8 4" SeparationOverride="10">
+                    <SpriteView Name="CardIcon" SetSize="32 32" OverrideDirection="South" VerticalAlignment="Center"/>
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center">
+                        <Label Name="CardLabel" StyleClasses="LabelHeading" ClipText="True"/>
+                        <Label Text="{Loc 'accounting-console-access-granted'}" StyleClasses="positive"/>
+                    </BoxContainer>
+                    <Button Name="EjectButton" Text="{Loc 'accounting-console-eject-button'}" VerticalAlignment="Center"/>
+                </BoxContainer>
+            </PanelContainer>
+            <Label Name="ErrorLabel" StyleClasses="negative"/>
+
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="10">
+                <!-- Accounts -->
+                <BoxContainer Orientation="Vertical" MinWidth="300" SeparationOverride="4">
+                    <LineEdit Name="SearchEdit" PlaceHolder="{Loc 'accounting-console-search-placeholder'}"/>
+                    <PanelContainer StyleClasses="PanelInsetDark" VerticalExpand="True">
+                        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                            <BoxContainer Name="AccountsContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2" Margin="2"/>
+                        </ScrollContainer>
+                    </PanelContainer>
+                </BoxContainer>
+
+                <!-- The chosen account -->
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                    <Label Name="NoSelectionLabel" Text="{Loc 'accounting-console-no-selection'}" StyleClasses="LabelSubText"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" VerticalExpand="True"/>
+                    <BoxContainer Name="DetailsPanel" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="6">
+                        <BoxContainer Orientation="Vertical">
+                            <Label Name="NameLabel" StyleClasses="LabelHeadingBigger" ClipText="True"/>
+                            <Label Name="SubLabel" StyleClasses="LabelSubText"/>
+                        </BoxContainer>
+
+                        <GridContainer Columns="2" HSeparationOverride="6" VSeparationOverride="6" HorizontalExpand="True">
+                            <PanelContainer StyleClasses="PanelDark" HorizontalExpand="True">
+                                <BoxContainer Orientation="Vertical" Margin="8 4">
+                                    <Label Text="{Loc 'accounting-console-tile-balance'}" StyleClasses="LabelSubText"/>
+                                    <Label Name="BalanceValue" StyleClasses="LabelHeading" ClipText="True"/>
+                                </BoxContainer>
+                            </PanelContainer>
+                            <PanelContainer StyleClasses="PanelDark" HorizontalExpand="True">
+                                <BoxContainer Orientation="Vertical" Margin="8 4">
+                                    <Label Text="{Loc 'accounting-console-tile-salary'}" StyleClasses="LabelSubText"/>
+                                    <Label Name="SalaryValue" StyleClasses="LabelHeading" ClipText="True"/>
+                                </BoxContainer>
+                            </PanelContainer>
+                            <PanelContainer StyleClasses="PanelDark" HorizontalExpand="True">
+                                <BoxContainer Orientation="Vertical" Margin="8 4">
+                                    <Label Text="{Loc 'accounting-console-tile-advance'}" StyleClasses="LabelSubText"/>
+                                    <Label Name="AdvanceValue" StyleClasses="LabelHeading" ClipText="True"/>
+                                </BoxContainer>
+                            </PanelContainer>
+                            <PanelContainer StyleClasses="PanelDark" HorizontalExpand="True">
+                                <BoxContainer Orientation="Vertical" Margin="8 4">
+                                    <Label Text="{Loc 'accounting-console-tile-status'}" StyleClasses="LabelSubText"/>
+                                    <Label Name="StatusValue" StyleClasses="LabelHeading" ClipText="True"/>
+                                </BoxContainer>
+                            </PanelContainer>
+                        </GridContainer>
+
+                        <Label Text="{Loc 'accounting-console-section-salary'}" StyleClasses="LabelHeading" Margin="0 4 0 0"/>
+                        <controls:Separator StyleClasses="LowDivider"/>
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                            <Button Name="MultiplierDownButton" Text="−" StyleClasses="OpenRight" MinWidth="32"/>
+                            <PanelContainer StyleClasses="PanelDark" MinWidth="64">
+                                <Label Name="MultiplierLabel" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </PanelContainer>
+                            <Button Name="MultiplierUpButton" Text="+" StyleClasses="OpenLeft" MinWidth="32"/>
+                            <Label Name="SalaryPreviewLabel" HorizontalExpand="True" VerticalAlignment="Center" Margin="6 0 0 0" ClipText="True"/>
+                            <Button Name="SetMultiplierButton" Text="{Loc 'accounting-console-salary-apply'}"/>
+                        </BoxContainer>
+                        <!-- Hints wrap, so a long one doesn't push the panel out of the window. -->
+                        <RichTextLabel Name="SalaryHintLabel"/>
+
+                        <Label Text="{Loc 'accounting-console-section-advance'}" StyleClasses="LabelHeading" Margin="0 4 0 0"/>
+                        <controls:Separator StyleClasses="LowDivider"/>
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                            <LineEdit Name="AdvanceEdit" PlaceHolder="{Loc 'accounting-console-advance-placeholder'}" HorizontalExpand="True"/>
+                            <Button Name="AdvanceButton" Text="{Loc 'accounting-console-advance-button'}"/>
+                        </BoxContainer>
+                        <RichTextLabel Name="AdvanceHintLabel"/>
+
+                        <Label Text="{Loc 'accounting-console-section-freeze'}" StyleClasses="LabelHeading" Margin="0 4 0 0"/>
+                        <controls:Separator StyleClasses="LowDivider"/>
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                            <controls:ConfirmButton Name="FreezeButton" Text="{Loc 'accounting-console-freeze-button'}"
+                                                    ConfirmationText="{Loc 'accounting-console-freeze-confirm'}" StyleClasses="negative"/>
+                            <Button Name="UnfreezeButton" Text="{Loc 'accounting-console-unfreeze-button'}" StyleClasses="positive"/>
+                        </BoxContainer>
+                        <RichTextLabel Name="FreezeHintLabel"/>
+
+                        <Label Text="{Loc 'accounting-console-history-header'}" StyleClasses="LabelHeading" Margin="0 4 0 0"/>
+                        <controls:Separator StyleClasses="LowDivider"/>
+                        <PanelContainer StyleClasses="PanelInsetDark" VerticalExpand="True" MinHeight="100">
+                            <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                                <BoxContainer Name="HistoryContainer" Orientation="Vertical" HorizontalExpand="True" Margin="4"/>
+                            </ScrollContainer>
+                        </PanelContainer>
+                    </BoxContainer>
+                </BoxContainer>
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

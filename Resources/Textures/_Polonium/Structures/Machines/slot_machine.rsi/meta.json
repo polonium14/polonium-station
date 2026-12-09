@@ -47,6 +47,45 @@
         ]
     },
     {
+        "name": "slotmachine_small",
+        "directions": 4
+    },
+    {
+        "name": "slotmachine_small_spin",
+        "directions": 4,
+        "delays":
+        [
+            [
+                0.1,
+                0.1,
+                0.1,
+                0.1,
+                0.1
+            ],
+            [
+                0.1,
+                0.1,
+                0.1,
+                0.1,
+                0.1
+            ],
+            [
+                0.1,
+                0.1,
+                0.1,
+                0.1,
+                0.1
+            ],
+            [
+                0.1,
+                0.1,
+                0.1,
+                0.1,
+                0.1
+            ]
+        ]
+    },
+    {
         "name": "panel",
         "directions": 4
     }
