@@ -175,7 +175,7 @@
   components:
   - type: HolosignProjector
     signProto: HolosignSecurity
-    chargeUse: 90
+    chargeUse: 60
   - type: Sprite
     sprite: Objects/Devices/Holoprojectors/security.rsi
     state: icon
