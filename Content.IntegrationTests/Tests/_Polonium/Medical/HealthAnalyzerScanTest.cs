@@ -44,7 +44,6 @@ public sealed class HealthAnalyzerScanTest : GameTest
             Assert.That(Debug.TryKillOrgan(body, Part(body, "LungLeft")));
             var heart = Part(body, "Heart");
             Assert.That(Debug.TrySetOrganIntegrity(body, heart, SEntMan.GetComponent<OrganIntegrityComponent>(heart).IntegrityCap * 0.2f));
-            Assert.That(Debug.TrySetFailureStage(body, heart, 2));
             Assert.That(Debug.TrySetBoneIntegrity(body, Part(body, "Torso"), FixedPoint2.Zero));
             Assert.That(Debug.TryAddWound(body, Part(body, "ArmLeft"), "Slash", 30));
             Assert.That(Debug.TryRemoveOrgan(body, Part(body, "Spleen")));
@@ -55,6 +54,8 @@ public sealed class HealthAnalyzerScanTest : GameTest
 
         await Server.WaitAssertion(() =>
         {
+            // Set after the wait: a failing organ rolls to move up a stage on every update.
+            Assert.That(Debug.TrySetFailureStage(body, Part(body, "Heart"), 2));
             var scan = Analyzer.BuildScan(body, true);
             Assert.Multiple(() =>
             {
