@@ -829,7 +829,7 @@ public sealed class PatientIntakeMachineTest : GameTest
     }
 
     [Test]
-    public async Task StartCommandStartsTheRequestedCase()
+    public async Task StartCommandEndsTheWait()
     {
         var pair = Pair;
         var server = pair.Server;
@@ -841,15 +841,15 @@ public sealed class PatientIntakeMachineTest : GameTest
         {
             AddAir(entMan, map.MapUid);
             machine = entMan.SpawnEntity("PatientIntakeMachine", map.GridCoords);
+            entMan.GetComponent<PatientIntakeMachineComponent>(machine).UntilNextCase = TimeSpan.FromMinutes(10);
             var console = server.ResolveDependency<Robust.Shared.Console.IConsoleHost>();
-            console.ExecuteCommand($"patientintake_start {entMan.GetNetEntity(machine)} PatientIntakeTestPoisoned");
+            console.ExecuteCommand($"patientintake_start {entMan.GetNetEntity(machine)}");
         });
-        await pair.RunTicksSync(2);
         await server.WaitAssertion(() =>
         {
             var comp = entMan.GetComponent<PatientIntakeMachineComponent>(machine);
-            Assert.That(comp.Case, Is.Not.Null, "No medic online and no timer: the command must start it anyway.");
-            Assert.That(comp.Case!.Proto.Id, Is.EqualTo("PatientIntakeTestPoisoned"));
+            Assert.That(comp.UntilNextCase, Is.EqualTo(TimeSpan.Zero));
+            Assert.That(comp.Case, Is.Null, "The command only ends the wait; the medics still pick the case.");
         });
     }
 

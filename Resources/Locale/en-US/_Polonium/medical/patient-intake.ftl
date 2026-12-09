@@ -194,16 +194,11 @@ signal-port-description-patient-intake-fax-receiver = Prints case files and rece
 
 ## Admin command
 
-cmd-patientintake_start-desc = Starts a Bluespace NFZ case right away, skipping the timer and the staffing check.
-cmd-patientintake_start-help = Usage: patientintake_start <machine uid> [case id]
-    Without a case id, any case kind can roll.
+cmd-patientintake_start-desc = Ends the wait for the next Bluespace NFZ offers, so they appear right away.
+cmd-patientintake_start-help = Usage: patientintake_start <machine uid>
 cmd-patientintake_start-arg-machine = <machine uid>
-cmd-patientintake_start-arg-case = [case id]
 cmd-patientintake_start-no-machine = {$uid} is not a Bluespace NFZ machine.
-cmd-patientintake_start-busy = That machine already has an active case.
-cmd-patientintake_start-open = Clear the tray first.
-cmd-patientintake_start-no-case = No Bluespace NFZ case called {$case}.
-cmd-patientintake_start-started = Started case {$case}.
+cmd-patientintake_start-done = Wait ended. The offers will appear while the machine is on and powered.
 
 guide-entry-patient-intake = Bluespace NFZ
 

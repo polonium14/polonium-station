@@ -59,17 +59,6 @@ public sealed partial class PatientIntakeSystem
     }
 
     /// <summary>
-    /// Starts a case of any kind, regardless of staff.
-    /// </summary>
-    public void StartRandomCase(Entity<PatientIntakeMachineComponent> ent, EntityStorageComponent storage)
-    {
-        var weights = _proto.EnumeratePrototypes<PatientIntakeCasePrototype>()
-            .Where(c => c.Weight > 0)
-            .ToDictionary(c => c, c => c.Weight);
-        StartCase(ent, storage, _random.Pick(weights));
-    }
-
-    /// <summary>
     /// Replaces the offers with different case kinds. Kinds the staff can't take are offered too,
     /// locked, so the medics see what more hands would bring.
     /// </summary>

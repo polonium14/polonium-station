@@ -194,16 +194,11 @@ signal-port-description-patient-intake-fax-receiver = Drukuje karty pacjentów i
 
 ## Admin komendy
 
-cmd-patientintake_start-desc = Od razu rozpoczyna zlecenie Bluespace NFZ, z pominięciem licznika czasu i wymogu obsady.
-cmd-patientintake_start-help = Użycie: patientintake_start <uid maszyny> [id zlecenia]
-    Bez id zlecenia może zostać wylosowany dowolny rodzaj.
+cmd-patientintake_start-desc = Kończy oczekiwanie na kolejne oferty Bluespace NFZ, więc pojawią się od razu.
+cmd-patientintake_start-help = Użycie: patientintake_start <uid maszyny>
 cmd-patientintake_start-arg-machine = <uid maszyny>
-cmd-patientintake_start-arg-case = [id zlecenia]
 cmd-patientintake_start-no-machine = {$uid} nie jest maszyną Bluespace NFZ.
-cmd-patientintake_start-busy = Ta maszyna ma już aktywne zlecenie.
-cmd-patientintake_start-open = Najpierw opróżnij szufladę.
-cmd-patientintake_start-no-case = Nie ma zlecenia Bluespace NFZ o nazwie {$case}.
-cmd-patientintake_start-started = Rozpoczęto zlecenie {$case}.
+cmd-patientintake_start-done = Zakończono oczekiwanie. Oferty pojawią się, gdy maszyna będzie włączona i zasilana.
 
 guide-entry-patient-intake = Bluespace NFZ
 
