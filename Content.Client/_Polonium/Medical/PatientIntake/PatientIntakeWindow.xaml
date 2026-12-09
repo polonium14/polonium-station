@@ -28,7 +28,8 @@
                                 <Label Name="OfferStamp" StyleClasses="BlankietPaperCaption"/>
                             </BoxContainer>
                             <PanelContainer StyleClasses="BlankietPaperRule"/>
-                            <GridContainer Columns="2" HSeparationOverride="16" VSeparationOverride="8">
+                            <!-- Equal gaps: RT GridContainer measures rows with the vertical gap but arranges them with the horizontal one. -->
+                            <GridContainer Columns="2" HSeparationOverride="16" VSeparationOverride="16">
                                 <Label Text="{Loc 'patient-intake-console-field-kind'}" StyleClasses="BlankietPaperCaption"/>
                                 <Label Name="OfferKind" StyleClasses="BlankietPaperTyped"/>
                                 <Label Text="{Loc 'patient-intake-console-field-pay'}" StyleClasses="BlankietPaperCaption"/>
