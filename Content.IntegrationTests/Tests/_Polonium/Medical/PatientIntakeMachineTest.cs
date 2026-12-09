@@ -7,6 +7,7 @@ using System.Linq;
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._Polonium.Body;
+using Content.Server._Polonium.Economy;
 using Content.Server._Polonium.Medical.PatientIntake;
 using Content.Server.Ghost.Roles;
 using Content.Server.Ghost.Roles.Components;
@@ -18,6 +19,7 @@ using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
 using Content.Shared.CombatMode.Pacification;
 using Content.Server.Storage.EntitySystems;
+using Content.Shared._Polonium.Economy;
 using Content.Shared._Polonium.Medical.PatientIntake;
 using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Systems;
@@ -717,6 +719,45 @@ public sealed class PatientIntakeMachineTest : GameTest
         await Pair.Server.WaitAssertion(() =>
             Assert.That(entMan.GetComponent<PatientIntakeMachineComponent>(machine).LastNet, Is.EqualTo(-100),
                 "The stats record what the account actually lost."));
+    }
+
+    /// <summary>
+    /// Whoever returns a passed patient gets their share on the personal account of their ID card,
+    /// out of the case's pay: the department gets the rest.
+    /// </summary>
+    [Test]
+    public async Task ReturnerGetsABonusOutOfThePay()
+    {
+        var (machine, _) = await StartCase(HealthyCase);
+        var entMan = Pair.Server.EntMan;
+        var (bank, department) = await GiveCaseABank(machine, 0);
+        var medic = await SpawnMedic(machine);
+
+        PersonalBankAccount account = default!;
+        var before = 0;
+        await Pair.Server.WaitPost(() =>
+        {
+            var station = entMan.Spawn();
+            var card = entMan.System<SharedHandsSystem>().GetActiveItem(medic)!.Value;
+            var mind = entMan.System<SharedMindSystem>().CreateMind(null, "Medyk");
+            account = entMan.System<PersonalBankSystem>().OpenAccount((station, entMan.AddComponent<PersonalBankComponent>(station)),
+                "Medyk", "MedicalDoctor", card, mind, null);
+            before = account.Balance;
+        });
+
+        await SendConsole(machine, medic, new PatientIntakeReturnMessage(true));
+
+        await Pair.Server.WaitAssertion(() =>
+        {
+            var comp = entMan.GetComponent<PatientIntakeMachineComponent>(machine);
+            var bonus = account.Balance - before;
+            var departmentGot = entMan.GetComponent<StationBankAccountComponent>(bank).Accounts[department];
+            Assert.That(comp.Case, Is.Null);
+            Assert.That(bonus, Is.GreaterThan(0), "The returner is paid a bonus.");
+            Assert.That(bonus, Is.EqualTo((int) ((departmentGot + bonus) * comp.BonusFraction)), "The bonus is the set share of the pay.");
+            Assert.That(comp.LastNet, Is.EqualTo(departmentGot), "The department gets the pay minus the bonus.");
+            Assert.That(account.History.Last().Kind, Is.EqualTo(PersonalBankTransactionKind.IntakeBonus));
+        });
     }
 
     /// <summary>

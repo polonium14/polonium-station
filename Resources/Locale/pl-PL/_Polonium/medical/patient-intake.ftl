@@ -95,6 +95,9 @@ patient-intake-receipt-time-unopened = - Czas: szuflada nie została otwarta
 patient-intake-receipt-base = - Stawka podstawowa: {$amount} spesos
 patient-intake-receipt-time-cut = - Kara za czas: -{$amount} spesos
 patient-intake-receipt-total = [bold]Razem: {$amount} spesos.[/bold]
+patient-intake-receipt-bonus = - Premia {$percent}%, {$name}: {$amount} spesos na konto osobiste
+patient-intake-receipt-bonus-kept = - Premia, {$name}: {$amount} spesos zostaje w dziale (brak aktywnego konta osobistego)
+patient-intake-receipt-bonus-none = - Bez premii dla personelu: zlecenie rozliczone na minusie
 
 ## Niezaliczone
 

@@ -97,6 +97,13 @@ public sealed partial class PatientIntakeMachineComponent : Component
     public float GearCut = 0.5f;
 
     /// <summary>
+    /// Share of a passed patient's pay that goes to the personal account of whoever returned them.
+    /// Taken out of the case's pay, so the department gets the rest.
+    /// </summary>
+    [DataField]
+    public float BonusFraction = 0.1f;
+
+    /// <summary>
     /// How many case offers the console shows at once.
     /// </summary>
     [DataField]
@@ -263,6 +270,11 @@ public sealed class PatientIntakeCase
     public List<string> Receipt = new();
 
     /// <summary>
+    /// Who returned each passed patient and what that patient earned, paid out when the case ends.
+    /// </summary>
+    public List<PatientIntakeBonus> Bonuses = new();
+
+    /// <summary>
     /// The station whose account the case settles with, fixed when the case starts so moving
     /// the machine off the station doesn't skip the charge.
     /// </summary>
@@ -288,3 +300,11 @@ public enum PatientIntakeVisualLayers : byte
 {
     Light,
 }
+
+/// <summary>
+/// A returner's claim to a bonus for one passed patient.
+/// </summary>
+/// <param name="Account">Personal account of the returner's ID card, null when they had none.</param>
+/// <param name="Name">Returner's name for the receipt.</param>
+/// <param name="Earned">What the patient earned for the case.</param>
+public readonly record struct PatientIntakeBonus(int? Account, string Name, int Earned);

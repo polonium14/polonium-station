@@ -365,7 +365,7 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
 
         foreach (var patient in returned)
         {
-            JudgePatient(ent, activeCase, patient);
+            JudgePatient(ent, activeCase, patient, args.User);
         }
 
         _adminLogger.Add(LogType.EntityDelete, LogImpact.Medium,
@@ -588,7 +588,7 @@ public sealed partial class PatientIntakeSystem : SharedPatientIntakeSystem
         _adminLogger.Add(LogType.Action, LogImpact.Medium,
             $"{ToPrettyString(ent):machine} destroyed during patient intake case #{ent.Comp.CaseCount}, net {net}");
 
-        ent.Comp.TotalNet += ChargeAccount(ent, activeCase, net);
+        ent.Comp.TotalNet += ChargeAccount(ent, activeCase, PayBonuses(ent, activeCase, net, null));
     }
 
     private void OnMachineExamined(Entity<PatientIntakeMachineComponent> ent, ref ExaminedEvent args)

@@ -95,6 +95,9 @@ patient-intake-receipt-time-unopened = - Time: the tray was never opened
 patient-intake-receipt-base = - Base pay: {$amount} spesos
 patient-intake-receipt-time-cut = - Time penalty: -{$amount} spesos
 patient-intake-receipt-total = [bold]Total: {$amount} spesos.[/bold]
+patient-intake-receipt-bonus = - Bonus for {$name} ({$percent}%): {$amount} spesos to their personal account
+patient-intake-receipt-bonus-kept = - Bonus for {$name}: {$amount} spesos stays with the department, no active personal account
+patient-intake-receipt-bonus-none = - No staff bonus: the case closed at a loss
 
 ## Failures
 

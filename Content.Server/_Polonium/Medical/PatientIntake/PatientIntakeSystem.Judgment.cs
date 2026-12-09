@@ -4,8 +4,11 @@
 
 using System.Linq;
 using System.Text;
+using Content.Server._Polonium.Economy;
+using Content.Shared._Polonium.Economy;
 using Content.Shared._Polonium.Body;
 using Content.Shared._Polonium.Medical.PatientIntake;
+using Content.Shared.Access.Systems;
 using Content.Shared.Body;
 using Content.Shared.CCVar;
 using Content.Shared.Cargo.Components;
@@ -21,6 +24,8 @@ namespace Content.Server._Polonium.Medical.PatientIntake;
 public sealed partial class PatientIntakeSystem
 {
     [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private PersonalBankSystem _bank = default!;
+    [Dependency] private SharedIdCardSystem _idCard = default!;
 
     /// <summary>
     /// Everything that would fail this patient right now, including unfinished requests.
@@ -49,7 +54,7 @@ public sealed partial class PatientIntakeSystem
         return (int) (activeCase.Payout / (float) activeCase.PatientsTotal * _proto.Index(activeCase.Proto).DebitFraction);
     }
 
-    private void JudgePatient(Entity<PatientIntakeMachineComponent> ent, PatientIntakeCase activeCase, EntityUid patient)
+    private void JudgePatient(Entity<PatientIntakeMachineComponent> ent, PatientIntakeCase activeCase, EntityUid patient, EntityUid? user)
     {
         var comp = Comp<PatientIntakePatientComponent>(patient);
         var caseProto = _proto.Index(activeCase.Proto);
@@ -123,6 +128,14 @@ public sealed partial class PatientIntakeSystem
         activeCase.Net += amount;
         activeCase.Receipt.AddRange(lines);
 
+        if (amount > 0 && user is { } returner)
+        {
+            int? account = _idCard.TryFindIdCard(returner, out var card) && _bank.TryGetCardAccount(card, out _, out var personal)
+                ? personal.Number
+                : null;
+            activeCase.Bonuses.Add(new PatientIntakeBonus(account, Name(returner), amount));
+        }
+
         // What each patient failed on, so the rates can be tuned from real rounds.
         var failed = failures.Count == 0 ? "none" : string.Join(", ", failures.Select(f => f.Subject is { } subject ? $"{f.Kind} ({subject})" : f.Kind.ToString()));
         _adminLogger.Add(LogType.Action, LogImpact.Low,
@@ -165,7 +178,8 @@ public sealed partial class PatientIntakeSystem
         if (ent.Comp.Case is not { } activeCase || activeCase.Patients.Count > 0 || activeCase.ToSpawn > 0)
             return;
 
-        var charged = ChargeAccount(ent, activeCase, activeCase.Net);
+        var bonusLines = new List<string>();
+        var charged = ChargeAccount(ent, activeCase, PayBonuses(ent, activeCase, activeCase.Net, bonusLines));
         ent.Comp.Case = null;
         ent.Comp.LastNet = charged;
         ent.Comp.CasesClosed++;
@@ -189,6 +203,10 @@ public sealed partial class PatientIntakeSystem
 
         content.AppendLine();
         content.AppendLine(Loc.GetString("patient-intake-receipt-total", ("amount", activeCase.Net)));
+        foreach (var line in bonusLines)
+        {
+            content.AppendLine(line);
+        }
         content.AppendLine();
         content.Append(Loc.GetString("patient-intake-doc-footer"));
 
@@ -198,6 +216,53 @@ public sealed partial class PatientIntakeSystem
 
         _radio.SendRadioMessage(ent, Loc.GetString(charged < 0 ? "patient-intake-radio-finished-debit" : "patient-intake-radio-finished",
             ("case", Loc.GetString(caseProto.Name)), ("amount", Math.Abs(charged))), ent.Comp.Channel, ent);
+    }
+
+    /// <summary>
+    /// Pays the returners their share of what their patients earned and returns what is left of the net
+    /// for the department. Bonuses only come out of a positive net, scaled down when it doesn't cover them,
+    /// so the department never pays extra. A bonus without an open account stays with the department.
+    /// </summary>
+    private int PayBonuses(Entity<PatientIntakeMachineComponent> ent, PatientIntakeCase activeCase, int net, List<string>? receipt)
+    {
+        var fraction = ent.Comp.BonusFraction;
+        int Owed(PatientIntakeBonus bonus) => (int) (bonus.Earned * fraction);
+        var owed = activeCase.Bonuses.Sum(Owed);
+        if (owed <= 0)
+            return net;
+
+        if (net <= 0)
+        {
+            receipt?.Add(Loc.GetString("patient-intake-receipt-bonus-none"));
+            return net;
+        }
+
+        var pool = Math.Min(net, owed);
+        var percent = (int) MathF.Round(fraction * 100);
+        var caseName = Loc.GetString(_proto.Index(activeCase.Proto).Name);
+        var paid = 0;
+        foreach (var bonus in activeCase.Bonuses)
+        {
+            var amount = (int) ((long) Owed(bonus) * pool / owed);
+            if (amount <= 0)
+                continue;
+
+            if (bonus.Account is not { } number
+                || !_bank.TryGetAccount(number, out var station, out var account)
+                || account.Frozen)
+            {
+                receipt?.Add(Loc.GetString("patient-intake-receipt-bonus-kept", ("name", bonus.Name), ("amount", amount)));
+                continue;
+            }
+
+            _bank.AdjustBalance(station.Value, account, amount, PersonalBankTransactionKind.IntakeBonus, caseName);
+            paid += amount;
+            receipt?.Add(Loc.GetString("patient-intake-receipt-bonus", ("name", bonus.Name), ("amount", amount), ("percent", percent)));
+            _adminLogger.Add(LogType.Action, LogImpact.Low,
+                $"{ToPrettyString(ent):machine} paid a {amount} spesos bonus for case #{ent.Comp.CaseCount} to account {number} ({bonus.Name})");
+        }
+
+        return net - paid;
     }
 
     /// <summary>
