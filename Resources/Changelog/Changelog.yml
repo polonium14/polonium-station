@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: riccardi48
-  changes:
-  - message: Added missing localization to cargo sale console.
-    type: Fix
-  id: 9678
-  time: '2026-05-01T14:58:18.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43831
 - author: Princess-Cheeseballs
   changes:
   - message: Solutions now overflow again.
@@ -5292,3 +5285,10 @@
   id: 10172
   time: '2026-12-08T20:33:40.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1357
+- author: Koilak
+  changes:
+  - message: "Holoprojektory z standardowego wyposa\u017Cenia (ta\u015Bma jest)"
+    type: Remove
+  id: 10173
+  time: '2026-12-09T11:47:36.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1358
