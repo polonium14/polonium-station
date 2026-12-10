@@ -107,4 +107,24 @@ public sealed partial class CCVars
     /// </summary>
     public static readonly CVarDef<float> OrgansWeldingEyeDamageMax =
         CVarDef.Create("organs.welding_eye_damage_max", 0.25f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Brain efficiency below which a damaged brain shows symptoms: headaches, dizziness, slurred speech, clumsiness.
+    /// </summary>
+    public static readonly CVarDef<float> OrgansBrainSymptomsBelow =
+        CVarDef.Create("organs.brain_symptoms_below", 0.7f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Brain efficiency below which seizures and fainting join the symptoms.
+    /// </summary>
+    public static readonly CVarDef<float> OrgansBrainSeizureBelow =
+        CVarDef.Create("organs.brain_seizure_below", 0.3f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Chance every 5 seconds of one brain symptom for a brain that does not work at all,
+    /// scaled down linearly to nothing at <see cref="OrgansBrainSymptomsBelow"/>.
+    /// The default shows one about every 35 seconds at the lowest brain integrity and every 90 at half of it.
+    /// </summary>
+    public static readonly CVarDef<float> OrgansBrainSymptomChance =
+        CVarDef.Create("organs.brain_symptom_chance", 0.2f, CVar.SERVERONLY);
 }

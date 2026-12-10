@@ -30,7 +30,7 @@ public sealed partial class SensesComponent : Component
 /// <summary>
 /// Damaged eyes, tongue and ears of a humanoid weaken their sense step by step, in proportion to the organ's
 /// integrity times the brain's. Bad hearing starts below <see cref="SickBelow"/>; sight blurs from the eyes'
-/// first damage, and from a damaged brain below the same line; the tongue lisps from the first damage. Dead or missing eyes and tongue blind and mute as before,
+/// first damage, and from a damaged brain below <see cref="BrainBlurBelow"/>; the tongue lisps from the first damage. Dead or missing eyes and tongue blind and mute as before,
 /// dead or missing ears deafen.
 /// </summary>
 public sealed partial class SensesSystem : EntitySystem
@@ -51,6 +51,12 @@ public sealed partial class SensesSystem : EntitySystem
     /// Efficiency at which sight and hearing start to fail, the same line as a sick organ.
     /// </summary>
     public const float SickBelow = 0.35f;
+
+    /// <summary>
+    /// Efficiency of eyes times brain below which a damaged brain blurs sight, even with healthy eyes.
+    /// Higher than <see cref="SickBelow"/>, so the brain's lowest 20% blurs sight strongly.
+    /// </summary>
+    public const float BrainBlurBelow = 0.7f;
 
     /// <summary>
     /// Bodies to refresh next tick. Deferred, because organ insertion restores sight only after the body hears of it.
@@ -100,6 +106,14 @@ public sealed partial class SensesSystem : EntitySystem
         }
 
         _dirty.Clear();
+    }
+
+    /// <summary>
+    /// How well the brain works, from its integrity and a lobotomy; null if the body never had one.
+    /// </summary>
+    public float? GetBrainEfficiency(EntityUid body)
+    {
+        return GetIntegrity(body, Brain)?.Brain;
     }
 
     /// <summary>
@@ -181,9 +195,9 @@ public sealed partial class SensesSystem : EntitySystem
         // The eyes blur from their first damage, in step with the integrity they lost.
         var strongest = blindable.MaxDamage - 1;
         var eyes = (int) MathF.Round((1f - parts.Organ) * strongest);
-        // A damaged brain blurs them only below the sick line, so a light concussion doesn't.
+        // A damaged brain blurs them only below its own line, so a light concussion doesn't.
         var efficiency = parts.Organ * parts.Brain;
-        var brain = efficiency >= SickBelow ? 0 : (int) MathF.Round((1f - efficiency / SickBelow) * strongest);
+        var brain = efficiency >= BrainBlurBelow ? 0 : (int) MathF.Round((1f - efficiency / BrainBlurBelow) * strongest);
         var floor = Math.Max(eyes, brain);
 
         if (floor == body.Comp.EyeFloor)

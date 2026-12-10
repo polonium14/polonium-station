@@ -38,7 +38,10 @@ public sealed partial class OrganFailureSystem : EntitySystem
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
     [Dependency] private SharedSurgerySystem _surgery = default!;
 
-    private bool FeelsNoPain(EntityUid body)
+    /// <summary>
+    /// Whether anesthesia or a painkiller hides the body's pain.
+    /// </summary>
+    public bool FeelsNoPain(EntityUid body)
     {
         return _surgery.FeelsNoPain(body) || _statusEffects.HasEffectComp<PainNumbnessStatusEffectComponent>(body);
     }
