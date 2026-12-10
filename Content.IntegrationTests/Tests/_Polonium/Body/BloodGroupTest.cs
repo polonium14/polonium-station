@@ -126,34 +126,6 @@ public sealed class BloodGroupTest : GameTest
     }
 
     /// <summary>
-    /// A blood group trait gives the body that group, and its blood carries it; a Vox keeps only the Rh part.
-    /// </summary>
-    [Test]
-    public async Task BloodGroupTraitSetsTheGroup()
-    {
-        var map = await Pair.CreateTestMap();
-        await Server.WaitAssertion(() =>
-        {
-            PatientIntakeMachineTest.AddAir(SEntMan, map.MapUid);
-            var groups = SEntMan.System<BloodGroupSystem>();
-            var human = SEntMan.SpawnAtPosition("MobHuman", map.GridCoords);
-            var vox = SEntMan.SpawnAtPosition("MobVox", map.GridCoords);
-            foreach (var body in new[] { human, vox })
-            {
-                SEntMan.AddComponent(body, new BloodGroupTraitComponent { Antigens = new HashSet<string> { "A", "B" } });
-            }
-
-            Assert.Multiple(() =>
-            {
-                Assert.That(groups.GetGroup((human, null, null))?.Name.Id, Is.EqualTo("blood-group-ab-neg"));
-                Assert.That(groups.GetGroup((vox, null, null))?.Name.Id, Is.EqualTo("blood-group-neg"), "A and B mean nothing to Vox blood.");
-                var own = SEntMan.GetComponent<BloodstreamComponent>(human).BloodReferenceSolution.Contents[0].Reagent;
-                Assert.That(groups.Fits((human, null, null), own), "The body's own blood still fits after the new DNA.");
-            });
-        });
-    }
-
-    /// <summary>
     /// Human blood crosses over to another blood reagent by RhD alone, becoming 75% as much of the
     /// recipient's own blood; an Rh- recipient refuses Rh+ human blood, which stays foreign.
     /// </summary>

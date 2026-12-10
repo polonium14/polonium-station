@@ -3,10 +3,7 @@ using Content.Shared.Body.Events;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
-using Content.Shared.Forensics;
 using Content.Shared.Forensics.Components;
-using Content.Shared.Forensics.Systems;
-using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Polonium.Body;
@@ -20,8 +17,6 @@ namespace Content.Shared._Polonium.Body;
 public sealed partial class BloodGroupSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _proto = default!;
-    [Dependency] private INetManager _net = default!;
-    [Dependency] private ForensicsSystem _forensics = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
 
     public override void Initialize()
@@ -31,47 +26,6 @@ public sealed partial class BloodGroupSystem : EntitySystem
         // Bloodstream itself keeps the body's own blood out of metabolism; this adds blood from donors that fits.
         SubscribeLocalEvent<DnaComponent, MetabolismExclusionEvent>(OnMetabolismExclusion);
         SubscribeLocalEvent<DnaComponent, SolutionChangedEvent>(OnSolutionChanged);
-        SubscribeLocalEvent<BloodGroupTraitComponent, MapInitEvent>(OnTraitMapInit);
-    }
-
-    /// <summary>
-    /// The group follows from the DNA, which donated blood carries, so the chosen group is made by rerolling the
-    /// DNA until it gives that group.
-    /// </summary>
-    private void OnTraitMapInit(Entity<BloodGroupTraitComponent> ent, ref MapInitEvent args)
-    {
-        // Random, and traits are applied by the server anyway.
-        if (_net.IsClient
-            || !TryComp<BloodstreamComponent>(ent, out var bloodstream)
-            || !TryComp<DnaComponent>(ent, out var dna)
-            || bloodstream.BloodReferenceSolution.Contents.Count == 0)
-            return;
-
-        var reagent = bloodstream.BloodReferenceSolution.Contents[0].Reagent.Prototype;
-        if (!_proto.TryIndex<BloodGroupSetPrototype>(reagent, out var set))
-            return;
-
-        // Only the antigens this blood knows: a Vox choosing A Rh+ is Rh+.
-        var wanted = new HashSet<string>(ent.Comp.Antigens);
-        wanted.RemoveWhere(a => !set.Groups.Exists(g => g.Antigens.Contains(a)));
-        if (!set.Groups.Exists(g => g.Antigens.SetEquals(wanted)))
-            return;
-
-        // The rarest group is 1 in 100; a thousand tries miss it about once in twenty thousand spawns.
-        for (var i = 0; i < 1000; i++)
-        {
-            var candidate = _forensics.GenerateDNA();
-            if (GetGroup(reagent, candidate)?.Antigens.SetEquals(wanted) != true)
-                continue;
-
-            dna.DNA = candidate;
-            var ev = new GenerateDnaEvent { Owner = ent.Owner, DNA = candidate };
-            RaiseLocalEvent(ent.Owner, ref ev);
-            Dirty(ent.Owner, dna);
-            return;
-        }
-
-        Log.Warning($"No DNA found for the chosen blood group of {ToPrettyString(ent)}.");
     }
 
     /// <summary>
