@@ -48822,10 +48822,6 @@ entities:
       pos: 0.5,-17.5
     - type: AtmosPipeColor
       color: '#FF0000FF'
-    - type: LinkedDeviceNetwork
-      deviceLists: []
-      configurators:
-      - invalid
   - uid: 4086
     components:
     - type: Transform
