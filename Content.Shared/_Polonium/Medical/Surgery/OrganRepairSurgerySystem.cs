@@ -22,18 +22,29 @@ public sealed partial class OrganRepairSurgerySystem : EntitySystem
     {
         organ = default;
         target = FixedPoint2.Zero;
-        if (!TryComp<SurgeryRepairOrganStepComponent>(step, out var repair)
-            || !TryComp<SurgeryOrganConditionComponent>(surgery, out var condition)
-            || !TryComp<BodyComponent>(body, out var bodyComp)
-            || !LimbTargetMap.TryGetOrganByCategory(EntityManager, bodyComp, condition.Category, out var uid)
-            || HasComp<OrganRepairedComponent>(uid)
+        return TryComp<SurgeryRepairOrganStepComponent>(step, out var repair)
+            && TryComp<SurgeryOrganConditionComponent>(surgery, out var condition)
+            && TryComp<BodyComponent>(body, out var bodyComp)
+            && LimbTargetMap.TryGetOrganByCategory(EntityManager, bodyComp, condition.Category, out var uid)
+            && TryGetRepairTarget(uid, repair.RepairTo, out organ, out target);
+    }
+
+    /// <summary>
+    /// Whether the organ can still be repaired, once, to <paramref name="repairTo"/> of its full integrity,
+    /// with the integrity it would be brought to.
+    /// </summary>
+    public bool TryGetRepairTarget(EntityUid uid, float repairTo, out Entity<OrganIntegrityComponent> organ, out FixedPoint2 target)
+    {
+        organ = default;
+        target = FixedPoint2.Zero;
+        if (HasComp<OrganRepairedComponent>(uid)
             || !TryComp<OrganIntegrityComponent>(uid, out var integrity)
             || integrity.IntegrityCap <= FixedPoint2.Zero
-            || (integrity.OrganIntegrity / integrity.IntegrityCap).Float() >= repair.RepairTo && !FailureNeedsSurgery(uid))
+            || (integrity.OrganIntegrity / integrity.IntegrityCap).Float() >= repairTo && !FailureNeedsSurgery(uid))
             return false;
 
         organ = (uid, integrity);
-        target = FixedPoint2.Max(integrity.IntegrityCap * repair.RepairTo, integrity.OrganIntegrity);
+        target = FixedPoint2.Max(integrity.IntegrityCap * repairTo, integrity.OrganIntegrity);
         return true;
     }
 

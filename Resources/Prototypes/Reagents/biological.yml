@@ -34,11 +34,17 @@
           Brute: -3
           Burn: -1.25
     Bloodstream: # Don't inject someone else's blood into yourself! Your own blood won't actually metabolise.
+      # Polonium: blood of a fitting group stays in the bloodstream (BloodGroupSystem), so only blood that
+      # does not fit gets here: a transfusion reaction that poisons and wears the kidneys
       effects:
       - !type:HealthChange
         damage:
           types:
-            Poison: 0.2
+            Poison: 0.5
+      - !type:DamageOrgans
+        categories: [ Kidneys ]
+        amount: 0.05
+      # Polonium end
   plantMetabolism:
   - !type:PlantAdjustWater
     amount: 0.5

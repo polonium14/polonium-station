@@ -136,6 +136,21 @@ public sealed partial class SprinterComponent : Component
         }
     };
 
+    // Polonium: sprinting spends stamina instead of the sprint capacity above
+    /// <summary>
+    /// Stamina damage per second of sprinting, for a body with stamina. A sprint stops at the first stamina
+    /// slowdown threshold and never knocks the runner down.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public float SprintStaminaPerSecond = 11f;
+
+    /// <summary>
+    /// The stamina ran out mid-sprint: the runner stays slowed until it may sprint again.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool StaminaExhausted;
+    // Polonium end
+
     /// <summary>
     ///     What string do we use to tag stamina drain?
     /// </summary>

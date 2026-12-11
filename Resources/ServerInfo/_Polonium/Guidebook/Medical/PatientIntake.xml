@@ -1,0 +1,50 @@
+<Document>
+# Bluespace NFZ
+<Box>
+<GuideEntityEmbed Entity="PatientIntakeMachine"/>
+</Box>
+Bluespace NFZ to automat Nanotrasen podobny do szuflady w kostnicy. Dostarcza pacjentów z urazami, a za każdego zwróconego w zdrowiu płaci na konto działu medycznego. Obsługuje się go z konsoli, która otwiera się po kliknięciu automatu. Szuflady nie da się otworzyć ani zamknąć ręcznie.
+
+## Włączanie i zlecenia
+Automat włącza się przełącznikiem z menu pod prawym przyciskiem myszy. Do włączenia potrzebny jest dostęp medyczny, a wyłączyć go może każdy. Bez zasilania automat nie działa.
+
+Konsola pokazuje trzy oferty zleceń z rodzajem, stawką, limitem czasu, liczbą pacjentów i minimalną obsadą. Obsada to żywi i obecni lekarze, ordynator, ratownicy medyczni i stażyści. Chemik i psycholog się nie liczą. Zlecenia, na które brakuje obsady, są widoczne, ale nie da się ich przyjąć. Odrzucona oferta znika, a nieprzyjęte oferty zmieniają się co 5 minut. Po zakończonym zleceniu nowe oferty pojawiają się po 5–10 minutach. Przyjmować i odrzucać zlecenia może tylko ktoś z dostępem medycznym.
+
+Po przyjęciu zlecenia szuflada sama się otwiera i leży na niej pacjent. W zdarzeniu masowym kolejni pacjenci przychodzą co minutę, gdy szuflada jest wolna. Automat daje znać o każdym przez radio medyczne. Kartę pacjenta drukuje faks połączony z automatem, a bez faksu karta leży na szufladzie razem z pacjentem.
+
+## Czas
+Zegar rusza, gdy pacjent pojawia się na szufladzie. Konsola pokazuje, ile czasu zostało każdemu pacjentowi. Przez pierwsze 15 sekund pacjent jest w stazie jak na łóżku stazy: krwawienie, oddech i leki działają dziesięć razy wolniej, więc jest czas, żeby przenieść go na łóżko.
+
+Limit czasu wynosi zwykle 10–15 minut. W zleceniu pilnym jest to 5–7 minut, a w krytycznym 20–25 minut. Minutę przed końcem limitu automat ostrzega przez radio.
+
+## Ocena pacjenta
+Zbadaj pacjenta, trzymając w ręce analizator zdrowia. Zobaczysz, czy nadaje się do wypisu, a jeśli nie, listę braków. Automat ocenia to samo, co pokazuje analizator:
+- obrażenia ciała i kończyn powyżej 1 punktu,
+- pękniętą albo złamaną kość,
+- narząd poniżej 60% integralności, martwy albo w niewydolności, która wymaga operacji,
+- brakującą część ciała,
+- krwawienie i poziom krwi poniżej 90%,
+- szkodliwą substancję we krwi,
+- uszkodzenie oczu,
+- niedokończoną operację i przedmiot w jamie ciała,
+- niespełnione życzenie pacjenta, np. wymianę narządu albo protezę.
+
+## Zwrot pacjenta
+Połóż pacjenta i jego rzeczy na szufladzie i wybierz w konsoli „Oddaj pacjenta”. Szuflada się zamyka, a wszystko, co na niej leży, znika razem z pacjentem. Konsola odmówi, gdy na szufladzie nie ma pacjenta, leży na niej ktoś z załogi albo ciało, które nie jest przydzielonym pacjentem.
+
+Jeśli pacjent nie nadaje się jeszcze do wypisu, konsola najpierw pokazuje listę braków. Możesz wrócić do leczenia albo oddać pacjenta mimo to. Zegar w tym czasie biegnie dalej. Gdy zlecenie ma jeszcze innych pacjentów, szuflada od razu otwiera się z powrotem.
+
+## Wypłata
+Po zakończeniu zlecenia faks drukuje pokwitowanie, a bez faksu leży ono przy automacie.
+- Pacjent zdrowy i oddany w limicie: pełna stawka.
+- Po limicie stawka maleje do zera przez kolejny taki sam czas. W zleceniach pilnych i krytycznych spóźnienie oznacza obciążenie konta działu połową stawki pacjenta.
+- Brak którejkolwiek rzeczy osobistej pacjenta: stawka mniejsza o połowę.
+- Pacjent z brakami: nic.
+- Pacjent martwy: obciążenie połową stawki pacjenta.
+
+Obciążenie nigdy nie schodzi poniżej zera na koncie działu.
+
+Ordynator albo kapitan może zgłosić zlecenie jako zaginione przyciskiem w konsoli. Dział dostaje wtedy obciążenie za każdego nieoddanego pacjenta, a pacjenci zostają na stacji jako zwykłe ciała. Zlecenie, którego nikt nie zakończy, wygasa samo po dwukrotności limitu czasu z takim samym obciążeniem.
+
+Pacjenta może zagrać duch. Taki pacjent nie może nikogo zaatakować, a jego ucieczka albo śmierć liczą się jak zwykła porażka. Narządy pacjentów automatu nie mają ceny w cargo.
+</Document>

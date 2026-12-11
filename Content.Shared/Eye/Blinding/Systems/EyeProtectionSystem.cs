@@ -1,3 +1,4 @@
+using Content.Shared._Polonium.Body;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.Inventory;
 using Content.Shared.Eye.Blinding.Components;
@@ -53,8 +54,14 @@ namespace Content.Shared.Eye.Blinding.Systems
 
             // Add permanent eye damage if they had zero protection, also somewhat scale their temporary blindness by
             // how much damage they already accumulated.
-            _blindingSystem.AdjustEyeDamage((args.User, blindable), 1);
-            var statusTimeSpan = TimeSpan.FromSeconds(time * MathF.Sqrt(blindable.EyeDamage));
+            // Polonium: bodies with eye organs burn the organ instead, and the blurry sight follows its integrity
+            var burned = new EyesBurnedEvent((float) (time / component.StatusEffectTime.TotalSeconds));
+            RaiseLocalEvent(args.User, ref burned);
+            if (!burned.Handled)
+                _blindingSystem.AdjustEyeDamage((args.User, blindable), 1);
+            // At least one, so the first burn of healthy eyes still dazzles before the organ damage shows.
+            var statusTimeSpan = TimeSpan.FromSeconds(time * MathF.Sqrt(Math.Max(1, blindable.EyeDamage)));
+            // Polonium end
             _statusEffectsSystem.TryAddStatusEffectDuration(args.User, BlindnessSystem.BlindingStatusEffect, statusTimeSpan);
         }
 

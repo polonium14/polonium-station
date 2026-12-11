@@ -41,7 +41,7 @@ public sealed partial class RespiratorSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedEntityConditionsSystem _entityConditions = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
-    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!; // Polonium: no gasp while out cold
+    [Dependency] private Content.Server._Polonium.Body.CirculationSystem _circulation = default!; // Polonium: no gasp while out cold or asleep
 
     private static readonly ProtoId<MetabolismStagePrototype> RespirationStage = new("Respiration");
 
@@ -113,8 +113,8 @@ public sealed partial class RespiratorSystem : EntitySystem
             if (respirator.Saturation < respirator.SuffocationThreshold)
             {
                 if (_gameTiming.CurTime >= respirator.LastGaspEmoteTime + respirator.GaspEmoteCooldown
-                    // Polonium: an unconscious body does not gasp; a blocked gasp would show "you can't gasp" to the player
-                    && !_statusEffects.HasStatusEffect(uid, Content.Server._Polonium.Body.CirculationSystem.Unconscious))
+                    // Polonium: a body that cannot react (out cold, asleep, sedated) does not gasp; a blocked gasp would show "you can't gasp" to the player
+                    && !_circulation.IsUnresponsive(uid))
                 {
                     respirator.LastGaspEmoteTime = _gameTiming.CurTime;
                     _chat.TryEmoteWithChat(uid,

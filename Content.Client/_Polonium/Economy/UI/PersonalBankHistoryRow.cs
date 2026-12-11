@@ -86,6 +86,7 @@ public static class PersonalBankHistoryRow
             PersonalBankTransactionKind.CardSale => "nanobank-history-card-sale",
             PersonalBankTransactionKind.FineExpired => "nanobank-history-fine-expired",
             PersonalBankTransactionKind.AdminUnlock => "nanobank-history-admin-unlock",
+            PersonalBankTransactionKind.IntakeBonus => "nanobank-history-intake-bonus",
             _ => "nanobank-history-unknown",
         };
     }

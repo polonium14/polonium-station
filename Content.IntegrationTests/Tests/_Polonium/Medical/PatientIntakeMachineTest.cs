@@ -6,28 +6,37 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
+using Content.Server._Polonium.Body;
+using Content.Server._Polonium.Economy;
 using Content.Server._Polonium.Medical.PatientIntake;
+using Content.Server.Ghost.Roles;
+using Content.Server.Ghost.Roles.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.GameTicking;
 using Content.Shared.Atmos;
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
+using Content.Shared.CombatMode.Pacification;
 using Content.Server.Storage.EntitySystems;
+using Content.Shared._Polonium.Economy;
 using Content.Shared._Polonium.Medical.PatientIntake;
 using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Systems;
 using Content.Shared.Fax.Components;
 using Content.Shared.GameTicking;
+using Content.Shared.Ghost.Components;
 using Content.Shared.Gibbing;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Mind;
+using Content.Shared.Movement.Components;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Roles;
 using Content.Shared.SSDIndicator;
 using Content.Shared.Paper;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared.Body;
+using Content.Shared.Body.Components;
 using Content.Shared.Storage.Components;
 using NUnit.Framework;
 using Robust.Shared.GameObjects;
@@ -55,6 +64,7 @@ public sealed class PatientIntakeMachineTest : GameTest
   payMax: 1000
   windowMin: 600
   windowMax: 600
+  minMedics: 0
   issues: []
 
 - type: patientIntakeCase
@@ -127,10 +137,16 @@ public sealed class PatientIntakeMachineTest : GameTest
                 var failures = intake.GetFailures((patient, entMan.GetComponent<PatientIntakePatientComponent>(patient)));
                 Assert.That(failures, Is.Not.Empty, $"{issue.ID} left a body that passes the check. expected=[{string.Join(",", entMan.GetComponent<PatientIntakePatientComponent>(patient).ExpectedParts)}] present=[{string.Join(",", PartCategories(entMan, patient))}]");
 
-                if (issue.Kind is PatientIntakeIssueKind.Bone or PatientIntakeIssueKind.Organ)
+                if (issue.Kind is PatientIntakeIssueKind.Bone)
                 {
                     Assert.That(failures.Select(f => f.Kind), Does.Contain(IntakeFailureKind.Trauma),
-                        $"{issue.ID} must go through a trauma, or surgery can't treat it.");
+                        $"{issue.ID} must break the bone the analyzer shows.");
+                }
+
+                if (issue.Kind is PatientIntakeIssueKind.Organ)
+                {
+                    Assert.That(failures.Select(f => f.Kind), Does.Contain(IntakeFailureKind.OrganDamage),
+                        $"{issue.ID} must take the organ below the passing integrity.");
                 }
             }
         });
@@ -170,18 +186,12 @@ public sealed class PatientIntakeMachineTest : GameTest
 
         await server.WaitAssertion(() =>
         {
-            Assert.That(entMan.GetComponent<MetaDataComponent>(patient).EntityPaused, Is.True, "Frozen until first opened.");
             Assert.That(entMan.HasComponent<SSDIndicatorComponent>(patient), Is.False, "No player ever controls a patient, so it must not fall into SSD sleep.");
-            Assert.That(entMan.GetComponent<EntityStorageComponent>(machine).Contents.Contains(patient));
-        });
-
-        await server.WaitPost(() => storage.OpenStorage(machine));
-        await Pair.RunTicksSync(5);
-        await server.WaitAssertion(() =>
-        {
-            var comp = entMan.GetComponent<PatientIntakeMachineComponent>(machine);
+            var tray = entMan.GetComponent<EntityStorageComponent>(machine);
+            Assert.That(tray.Open, Is.True, "The tray opens for the delivered patient.");
+            Assert.That(tray.Contents.Contains(patient), Is.False, "The patient lies on the tray, not in it.");
             Assert.That(entMan.GetComponent<MetaDataComponent>(patient).EntityPaused, Is.False);
-            Assert.That(entMan.GetComponent<PatientIntakePatientComponent>(patient).ClockStart, Is.Not.Null, "The clock starts on first open.");
+            Assert.That(entMan.GetComponent<PatientIntakePatientComponent>(patient).ClockStart, Is.Not.Null, "The clock starts on delivery.");
         });
 
         await server.WaitPost(() => storage.CloseStorage(machine));
@@ -231,8 +241,8 @@ public sealed class PatientIntakeMachineTest : GameTest
     }
 
     /// <summary>
-    /// Returning one mass casualty patient opens the tray, which ejects the next one. Closing must
-    /// take back only the returned patient, even with someone standing on the tray tile.
+    /// In a mass casualty the next patient lands on the tray as soon as it is clear. Returning an
+    /// earlier patient takes back only that one, even with someone standing on the tray tile.
     /// </summary>
     [Test]
     public async Task ReturningAPatientLeavesTheNextOneOnTheTray()
@@ -240,18 +250,11 @@ public sealed class PatientIntakeMachineTest : GameTest
         var (machine, first) = await StartCase("PatientIntakeTestMass", popDelay: TimeSpan.Zero);
         var server = Pair.Server;
         var entMan = server.EntMan;
-        var storage = entMan.System<EntityStorageSystem>();
         var xforms = entMan.System<SharedTransformSystem>();
         var away = new EntityCoordinates(machine, new Vector2(3, 0));
 
-        // Take the first patient away and close the empty tray, so the second one pops in.
-        await server.WaitPost(() => storage.OpenStorage(machine));
-        await Pair.RunTicksSync(5);
-        await server.WaitPost(() =>
-        {
-            xforms.SetCoordinates(first, away);
-            storage.CloseStorage(machine);
-        });
+        // Take the first patient off the tray: the second one arrives while the first is out.
+        await server.WaitPost(() => xforms.SetCoordinates(first, away));
         await Pair.RunTicksSync(5);
 
         EntityUid second = default;
@@ -259,13 +262,11 @@ public sealed class PatientIntakeMachineTest : GameTest
         {
             var comp = entMan.GetComponent<PatientIntakeMachineComponent>(machine);
             second = comp.Case!.Patients.Single(p => p != first);
-            Assert.That(entMan.GetComponent<EntityStorageComponent>(machine).Contents.Contains(second));
+            Assert.That(entMan.GetComponent<EntityStorageComponent>(machine).Open, Is.True);
         });
 
-        // Open to return the first: the second lands on the tray, next to a standing bystander.
+        // Bring the first back next to the second and a standing bystander, and return it.
         EntityUid bystander = default;
-        await server.WaitPost(() => storage.OpenStorage(machine));
-        await Pair.RunTicksSync(5);
         await server.WaitPost(() =>
         {
             var tray = new EntityCoordinates(machine, entMan.GetComponent<EntityStorageComponent>(machine).EnteringOffset);
@@ -275,32 +276,37 @@ public sealed class PatientIntakeMachineTest : GameTest
             bystander = entMan.SpawnEntity("MobHuman", tray);
         });
         await Pair.RunTicksSync(5);
-        await server.WaitPost(() =>
-        {
-            entMan.GetComponent<PatientIntakeMachineComponent>(machine).CloseLockedUntil = TimeSpan.Zero;
-            Assert.That(storage.TryCloseStorage(machine, machine), Is.True, "A standing bystander must not block the close.");
-        });
-        await Pair.RunTicksSync(5);
+        await ReturnByConsole(machine, confirmed: true);
 
         await server.WaitAssertion(() =>
         {
             var comp = entMan.GetComponent<PatientIntakeMachineComponent>(machine);
             Assert.That(entMan.Deleted(first) || entMan.IsQueuedForDeletion(first), Is.True, "The returned patient is judged.");
-            Assert.That(entMan.Deleted(second) || entMan.IsQueuedForDeletion(second), Is.False, "The patient just ejected stays out.");
+            Assert.That(entMan.Deleted(second) || entMan.IsQueuedForDeletion(second), Is.False, "The patient delivered since stays out.");
             Assert.That(entMan.Deleted(bystander) || entMan.IsQueuedForDeletion(bystander), Is.False);
             Assert.That(comp.Case, Is.Not.Null, "The second patient is still out.");
             Assert.That(comp.Case!.Patients, Is.EquivalentTo(new[] { second }));
+            Assert.That(entMan.GetComponent<EntityStorageComponent>(machine).Open, Is.True, "The tray reopens while patients are out.");
         });
     }
 
     [Test]
     public async Task UntreatedReturnPaysNothing()
     {
-        var (machine, _) = await StartCase("PatientIntakeTestPoisoned");
-        await OpenAndClose(machine);
+        var (machine, patient) = await StartCase("PatientIntakeTestPoisoned");
+        var entMan = Pair.Server.EntMan;
+        await ReturnByConsole(machine, confirmed: false);
         await Pair.Server.WaitAssertion(() =>
         {
-            var comp = Pair.Server.EntMan.GetComponent<PatientIntakeMachineComponent>(machine);
+            Assert.That(entMan.GetComponent<EntityStorageComponent>(machine).Open, Is.True, "A failing patient is not taken without confirming.");
+            Assert.That(entMan.GetComponent<PatientIntakeMachineComponent>(machine).Case, Is.Not.Null, "Nothing is judged yet.");
+            Assert.That(entMan.EntityExists(patient), Is.True);
+        });
+
+        await ReturnByConsole(machine, confirmed: true);
+        await Pair.Server.WaitAssertion(() =>
+        {
+            var comp = entMan.GetComponent<PatientIntakeMachineComponent>(machine);
             Assert.That(comp.Case, Is.Null);
             Assert.That(comp.LastNet, Is.EqualTo(0), "Easy cases never debit for a failed check.");
         });
@@ -351,23 +357,167 @@ public sealed class PatientIntakeMachineTest : GameTest
     }
 
     [Test]
-    public async Task TrayStaysOpenAfterOpening()
+    public async Task RadioWarnsOnceBeforeTheLimit()
+    {
+        var (machine, patient) = await StartCase("PatientIntakeTestHealthy");
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+
+        await server.WaitPost(() => entMan.System<EntityStorageSystem>().OpenStorage(machine));
+        await Pair.RunTicksSync(5);
+        await server.WaitAssertion(() =>
+            Assert.That(entMan.GetComponent<PatientIntakePatientComponent>(patient).Warned, Is.False, "The limit is far away."));
+
+        await server.WaitPost(() =>
+        {
+            var window = entMan.GetComponent<PatientIntakeMachineComponent>(machine).Case!.Window;
+            entMan.GetComponent<PatientIntakePatientComponent>(patient).ClockStart -= window - TimeSpan.FromSeconds(30);
+        });
+        await Pair.RunTicksSync(5);
+        await server.WaitAssertion(() =>
+            Assert.That(entMan.GetComponent<PatientIntakePatientComponent>(patient).Warned, Is.True, "Half a minute left."));
+    }
+
+    /// <summary>
+    /// The console is the only way to work the tray: hands can't close it, nor open it once closed.
+    /// </summary>
+    [Test]
+    public async Task HandsNeverOpenOrCloseTheTray()
     {
         var (machine, _) = await StartCase("PatientIntakeTestHealthy");
         var server = Pair.Server;
         var entMan = server.EntMan;
         var storage = entMan.System<EntityStorageSystem>();
 
+        await server.WaitAssertion(() =>
+        {
+            var user = entMan.SpawnEntity("MobHuman", new EntityCoordinates(machine, new Vector2(2, 0)));
+            Assert.That(storage.TryCloseStorage(machine, user), Is.False, "Hands can't close the tray.");
+            Assert.That(entMan.GetComponent<EntityStorageComponent>(machine).Open, Is.True);
+
+            storage.CloseStorage(machine);
+            Assert.That(storage.TryOpenStorage(user, machine), Is.False, "Hands can't open the tray.");
+        });
+    }
+
+    [Test]
+    public async Task ConsoleNeedsMedicalAccess()
+    {
+        var (machine, patient) = await StartCase("PatientIntakeTestHealthy");
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+
+        EntityUid stranger = default;
+        await server.WaitPost(() => stranger = entMan.SpawnEntity("MobHuman", new EntityCoordinates(machine, new Vector2(2, 0))));
+        await SendConsole(machine, stranger, new PatientIntakeReturnMessage(true));
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.GetComponent<EntityStorageComponent>(machine).Open, Is.True, "No medical access, no return.");
+            Assert.That(entMan.EntityExists(patient), Is.True);
+        });
+    }
+
+    [Test]
+    public async Task ReturnWithNoPatientOnTheTrayIsRefused()
+    {
+        var (machine, patient) = await StartCase("PatientIntakeTestHealthy");
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+
+        await server.WaitPost(() => entMan.System<SharedTransformSystem>().SetCoordinates(patient, new EntityCoordinates(machine, new Vector2(3, 0))));
+        await ReturnByConsole(machine, confirmed: true);
+        await server.WaitAssertion(() =>
+            Assert.That(entMan.GetComponent<EntityStorageComponent>(machine).Open, Is.True, "The tray must not shut on loose items mid-case."));
+    }
+
+    [Test]
+    public async Task CrewOnTheTrayRefusesTheReturn()
+    {
+        var (machine, patient) = await StartCase("PatientIntakeTestHealthy");
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+
+        EntityUid crew = default;
+        await server.WaitPost(() =>
+        {
+            var tray = new EntityCoordinates(machine, entMan.GetComponent<EntityStorageComponent>(machine).EnteringOffset);
+            crew = entMan.SpawnEntity("MobHuman", tray);
+            var minds = entMan.System<SharedMindSystem>();
+            minds.TransferTo(minds.CreateMind(null), crew);
+            entMan.System<Content.Shared.Standing.StandingStateSystem>().Down(crew);
+        });
+        await Pair.RunTicksSync(2);
+        await ReturnByConsole(machine, confirmed: true);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.GetComponent<EntityStorageComponent>(machine).Open, Is.True, "A crew member on the tray stops the return.");
+            Assert.That(entMan.EntityExists(crew) && !entMan.IsQueuedForDeletion(crew), Is.True);
+            Assert.That(entMan.EntityExists(patient), Is.True);
+        });
+    }
+
+    /// <summary>
+    /// Accepting an offer from the console delivers the patient onto the open tray, also after a
+    /// case was reported missing and left its released patient behind elsewhere.
+    /// </summary>
+    [Test]
+    public async Task AcceptingAnOfferDeliversThePatient()
+    {
+        var (machine, old) = await StartCase("PatientIntakeTestHealthy");
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+
+        await server.WaitPost(() =>
+        {
+            var comp = entMan.GetComponent<PatientIntakeMachineComponent>(machine);
+            entMan.System<SharedTransformSystem>().SetCoordinates(old, new EntityCoordinates(machine, new Vector2(3, 0)));
+            entMan.System<PatientIntakeSystem>().MarkMissing((machine, comp), comp.Case!);
+            entMan.System<SharedPowerReceiverSystem>().SetNeedsPower(machine, false);
+            comp.NextOffers = server.ResolveDependency<IGameTiming>().CurTime + TimeSpan.FromMinutes(10);
+            comp.Offers.Add(new PatientIntakeOffer { Id = 77, Proto = HealthyCase, Payout = 1000, Window = TimeSpan.FromMinutes(10), Patients = 1 });
+            // Needs three clinical staff; nobody is on the station.
+            comp.Offers.Add(new PatientIntakeOffer { Id = 78, Proto = "PatientIntakeTimed", Payout = 1000, Window = TimeSpan.FromMinutes(6), Patients = 1 });
+        });
+        await AcceptByConsole(machine, 78);
+        await server.WaitAssertion(() =>
+            Assert.That(entMan.GetComponent<PatientIntakeMachineComponent>(machine).Case, Is.Null, "Too few staff for the case."));
+
+        await AcceptByConsole(machine, 77);
+        await server.WaitAssertion(() =>
+        {
+            var comp = entMan.GetComponent<PatientIntakeMachineComponent>(machine);
+            Assert.That(comp.Case, Is.Not.Null);
+            Assert.That(comp.Offers, Is.Empty, "Taking a case clears the offers.");
+            var patient = comp.Case!.Patients.Single();
+            Assert.That(entMan.GetComponent<PatientIntakePatientComponent>(patient).ClockStart, Is.Not.Null);
+            Assert.That(entMan.GetComponent<EntityStorageComponent>(machine).Open, Is.True);
+        });
+    }
+
+    [Test]
+    public async Task EjectedPatientStartsInStasis()
+    {
+        var (machine, patient) = await StartCase("PatientIntakeTestHealthy");
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+        var storage = entMan.System<EntityStorageSystem>();
+
         await server.WaitPost(() => storage.OpenStorage(machine));
         await Pair.RunTicksSync(2);
-        await server.WaitPost(() => storage.TryCloseStorage(machine, machine));
         await server.WaitAssertion(() =>
-            Assert.That(entMan.GetComponent<EntityStorageComponent>(machine).Open, Is.True, "Closing right after opening must be refused."));
+        {
+            Assert.That(entMan.HasComponent<PatientIntakeStasisComponent>(patient));
+            Assert.That(entMan.GetComponent<BloodstreamComponent>(patient).UpdateIntervalMultiplier, Is.EqualTo(10f), "Slowed like on a stasis bed.");
+        });
 
-        await server.WaitPost(() => entMan.GetComponent<PatientIntakeMachineComponent>(machine).CloseLockedUntil = TimeSpan.Zero);
-        await server.WaitPost(() => storage.TryCloseStorage(machine, machine));
+        // Restarting with no time left ends it on the next update.
+        await server.WaitPost(() => entMan.System<PatientIntakeStasisSystem>().Start(patient, TimeSpan.Zero, 10f));
+        await Pair.RunTicksSync(2);
         await server.WaitAssertion(() =>
-            Assert.That(entMan.GetComponent<EntityStorageComponent>(machine).Open, Is.False, "Once the lock runs out the tray closes."));
+        {
+            Assert.That(entMan.HasComponent<PatientIntakeStasisComponent>(patient), Is.False);
+            Assert.That(entMan.GetComponent<BloodstreamComponent>(patient).UpdateIntervalMultiplier, Is.EqualTo(1f));
+        });
     }
 
     [Test]
@@ -389,10 +539,9 @@ public sealed class PatientIntakeMachineTest : GameTest
             xform.SetCoordinates(patient, new EntityCoordinates(machine, new Vector2(5, 5)));
             var stranger = entMan.SpawnEntity("MobHuman", new EntityCoordinates(machine, new Vector2(0, -1)));
             entMan.System<Content.Shared.Standing.StandingStateSystem>().Down(stranger);
-            entMan.GetComponent<PatientIntakeMachineComponent>(machine).CloseLockedUntil = TimeSpan.Zero;
-            storage.TryCloseStorage(machine, machine);
         });
         await Pair.RunTicksSync(2);
+        await ReturnByConsole(machine, confirmed: true);
         await server.WaitAssertion(() =>
         {
             Assert.That(entMan.GetComponent<EntityStorageComponent>(machine).Open, Is.True, "The close must be refused.");
@@ -418,29 +567,13 @@ public sealed class PatientIntakeMachineTest : GameTest
             var stranger = entMan.SpawnEntity("MobHuman", tray);
             storage.Insert(stranger, bag);
             storage.CloseStorage(bag);
-            entMan.GetComponent<PatientIntakeMachineComponent>(machine).CloseLockedUntil = TimeSpan.Zero;
-            storage.TryCloseStorage(machine, machine);
         });
         await Pair.RunTicksSync(2);
+        await ReturnByConsole(machine, confirmed: true);
         await server.WaitAssertion(() =>
         {
             Assert.That(entMan.GetComponent<EntityStorageComponent>(machine).Open, Is.True, "The close must be refused.");
             Assert.That(entMan.EntityExists(patient), Is.True);
-        });
-    }
-
-    [Test]
-    public async Task FrozenPatientsOrgansAndGearArePausedToo()
-    {
-        var (_, patient) = await StartCase("PatientIntakeTestHealthy");
-        var entMan = Pair.Server.EntMan;
-        await Pair.Server.WaitAssertion(() =>
-        {
-            var comp = entMan.GetComponent<PatientIntakePatientComponent>(patient);
-            var organs = entMan.GetComponent<BodyComponent>(patient).Organs!.ContainedEntities;
-            Assert.That(organs, Is.Not.Empty);
-            Assert.That(organs.Concat(comp.Gear).All(e => entMan.GetComponent<MetaDataComponent>(e).EntityPaused), Is.True,
-                "Organs and worn gear must be frozen with the body, or the patient deteriorates before the tray opens.");
         });
     }
 
@@ -451,6 +584,8 @@ public sealed class PatientIntakeMachineTest : GameTest
         var entMan = Pair.Server.EntMan;
         await Pair.Server.WaitPost(() =>
         {
+            // Only a ghost taking the offered role may play the patient; an offer withdrawn, any mind voids it.
+            entMan.GetComponent<PatientIntakePatientComponent>(patient).GhostRoleOffered = false;
             var minds = entMan.System<SharedMindSystem>();
             var mind = minds.CreateMind(null);
             minds.TransferTo(mind, patient);
@@ -462,6 +597,50 @@ public sealed class PatientIntakeMachineTest : GameTest
             Assert.That(comp.Case, Is.Null);
             Assert.That(comp.LastNet, Is.EqualTo(-500));
             Assert.That(entMan.HasComponent<PatientIntakePatientComponent>(patient), Is.False, "The body becomes an ordinary one.");
+        });
+    }
+
+    /// <summary>
+    /// Opening the tray offers the patient to ghosts; a ghost who takes it plays the patient without failing the case,
+    /// and its organs still never sell.
+    /// </summary>
+    [Test]
+    public async Task GhostTakingTheOfferedPatientKeepsTheCase()
+    {
+        var (machine, patient) = await StartCase("PatientIntakeTestHealthy");
+        var entMan = Pair.Server.EntMan;
+
+        await Pair.Server.WaitPost(() =>
+        {
+            Assert.That(entMan.HasComponent<GhostTakeoverAvailableComponent>(patient), "A delivered patient is offered to ghosts.");
+            Assert.That(entMan.HasComponent<PacifiedComponent>(patient), "A patient played by a ghost is a pacifist.");
+            Assert.That(ServerSession, Is.Not.Null, "Sanity check: a connected player takes the role.");
+            var id = entMan.GetComponent<GhostRoleComponent>(patient).Identifier;
+            entMan.System<GhostRoleSystem>().Takeover(ServerSession!, id);
+        });
+        await Pair.RunTicksSync(10);
+
+        await Pair.Server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.GetComponent<PatientIntakeMachineComponent>(machine).Case, Is.Not.Null, "The case goes on with a ghost in the patient.");
+            Assert.That(entMan.HasComponent<PatientIntakePatientComponent>(patient));
+            Assert.That(ServerSession!.AttachedEntity, Is.EqualTo(patient), "The player plays the patient.");
+            Assert.That(entMan.HasComponent<InputMoverComponent>(patient), "The patient can walk.");
+            foreach (var organ in entMan.GetComponent<BodyComponent>(patient).Organs!.ContainedEntities)
+            {
+                if (entMan.TryGetComponent<OrganPriceComponent>(organ, out var price))
+                    Assert.That(price.Harvested, Is.False, "A played patient's organs must not sell.");
+            }
+        });
+
+        // Returning the played patient is not blocked by its player; the player ends up a ghost.
+        await ReturnByConsole(machine, confirmed: true);
+        await Pair.RunTicksSync(5);
+
+        await Pair.Server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.Deleted(patient), "The returned patient is taken away.");
+            Assert.That(entMan.HasComponent<GhostComponent>(ServerSession!.AttachedEntity), "The player becomes a ghost.");
         });
     }
 
@@ -540,6 +719,45 @@ public sealed class PatientIntakeMachineTest : GameTest
         await Pair.Server.WaitAssertion(() =>
             Assert.That(entMan.GetComponent<PatientIntakeMachineComponent>(machine).LastNet, Is.EqualTo(-100),
                 "The stats record what the account actually lost."));
+    }
+
+    /// <summary>
+    /// Whoever returns a passed patient gets their share on the personal account of their ID card,
+    /// out of the case's pay: the department gets the rest.
+    /// </summary>
+    [Test]
+    public async Task ReturnerGetsABonusOutOfThePay()
+    {
+        var (machine, _) = await StartCase(HealthyCase);
+        var entMan = Pair.Server.EntMan;
+        var (bank, department) = await GiveCaseABank(machine, 0);
+        var medic = await SpawnMedic(machine);
+
+        PersonalBankAccount account = default!;
+        var before = 0;
+        await Pair.Server.WaitPost(() =>
+        {
+            var station = entMan.Spawn();
+            var card = entMan.System<SharedHandsSystem>().GetActiveItem(medic)!.Value;
+            var mind = entMan.System<SharedMindSystem>().CreateMind(null, "Medyk");
+            account = entMan.System<PersonalBankSystem>().OpenAccount((station, entMan.AddComponent<PersonalBankComponent>(station)),
+                "Medyk", "MedicalDoctor", card, mind, null);
+            before = account.Balance;
+        });
+
+        await SendConsole(machine, medic, new PatientIntakeReturnMessage(true));
+
+        await Pair.Server.WaitAssertion(() =>
+        {
+            var comp = entMan.GetComponent<PatientIntakeMachineComponent>(machine);
+            var bonus = account.Balance - before;
+            var departmentGot = entMan.GetComponent<StationBankAccountComponent>(bank).Accounts[department];
+            Assert.That(comp.Case, Is.Null);
+            Assert.That(bonus, Is.GreaterThan(0), "The returner is paid a bonus.");
+            Assert.That(bonus, Is.EqualTo((int) ((departmentGot + bonus) * comp.BonusFraction)), "The bonus is the set share of the pay.");
+            Assert.That(comp.LastNet, Is.EqualTo(departmentGot), "The department gets the pay minus the bonus.");
+            Assert.That(account.History.Last().Kind, Is.EqualTo(PersonalBankTransactionKind.IntakeBonus));
+        });
     }
 
     /// <summary>
@@ -631,9 +849,9 @@ public sealed class PatientIntakeMachineTest : GameTest
 
         await server.WaitAssertion(() =>
         {
-            var file = entMan.GetComponent<EntityStorageComponent>(machine).Contents.ContainedEntities
-                .Single(e => entMan.HasComponent<PaperComponent>(e));
-            var paper = entMan.GetComponent<PaperComponent>(file);
+            var tray = new EntityCoordinates(machine, entMan.GetComponent<EntityStorageComponent>(machine).EnteringOffset);
+            var file = entMan.System<EntityLookupSystem>().GetEntitiesInRange<PaperComponent>(tray, 0.5f).Single();
+            var paper = file.Comp;
             Assert.That(paper.Content, Does.Contain("NFZ-MED"), "The case file uses the letterhead.");
             Assert.That(paper.StampedBy, Has.Count.EqualTo(1), "The case file comes stamped.");
         });
@@ -652,7 +870,7 @@ public sealed class PatientIntakeMachineTest : GameTest
     }
 
     [Test]
-    public async Task StartCommandStartsTheRequestedCase()
+    public async Task StartCommandEndsTheWait()
     {
         var pair = Pair;
         var server = pair.Server;
@@ -664,15 +882,15 @@ public sealed class PatientIntakeMachineTest : GameTest
         {
             AddAir(entMan, map.MapUid);
             machine = entMan.SpawnEntity("PatientIntakeMachine", map.GridCoords);
+            entMan.GetComponent<PatientIntakeMachineComponent>(machine).UntilNextCase = TimeSpan.FromMinutes(10);
             var console = server.ResolveDependency<Robust.Shared.Console.IConsoleHost>();
-            console.ExecuteCommand($"patientintake_start {entMan.GetNetEntity(machine)} PatientIntakeTestPoisoned");
+            console.ExecuteCommand($"patientintake_start {entMan.GetNetEntity(machine)}");
         });
-        await pair.RunTicksSync(2);
         await server.WaitAssertion(() =>
         {
             var comp = entMan.GetComponent<PatientIntakeMachineComponent>(machine);
-            Assert.That(comp.Case, Is.Not.Null, "No medic online and no timer: the command must start it anyway.");
-            Assert.That(comp.Case!.Proto.Id, Is.EqualTo("PatientIntakeTestPoisoned"));
+            Assert.That(comp.UntilNextCase, Is.EqualTo(TimeSpan.Zero));
+            Assert.That(comp.Case, Is.Null, "The command only ends the wait; the medics still pick the case.");
         });
     }
 
@@ -729,12 +947,9 @@ public sealed class PatientIntakeMachineTest : GameTest
             var receipt = string.Join("\n", entMan.EntityQuery<PaperComponent>().Select(p => p.Content));
             var loc = server.ResolveDependency<Robust.Shared.Localization.ILocalizationManager>();
             Assert.That(receipt, Does.Contain(loc.GetString("patient-intake-receipt-base", ("amount", 1000))));
-            var gearPrefix = loc.GetString("patient-intake-receipt-gear", ("count", 1), ("amount", 0), ("percent", 0));
-            gearPrefix = gearPrefix[..gearPrefix.IndexOf("-0", System.StringComparison.Ordinal)];
-            Assert.That(receipt, Does.Contain(gearPrefix), "The missing-effects cut is listed with its amount.");
-
-            var net = entMan.GetComponent<PatientIntakeMachineComponent>(machine).LastNet;
-            Assert.That(net, Is.InRange(200, 550), "A 50-75% cut off ~1000 spesos.");
+            Assert.That(receipt, Does.Contain(loc.GetString("patient-intake-receipt-gear", ("count", 1), ("amount", 500), ("percent", 50))),
+                "The missing-effects cut is a fixed half, listed with its amount.");
+            Assert.That(entMan.GetComponent<PatientIntakeMachineComponent>(machine).LastNet, Is.EqualTo(500));
         });
     }
 
@@ -793,6 +1008,39 @@ public sealed class PatientIntakeMachineTest : GameTest
             var storage = entMan.GetComponent<EntityStorageComponent>(machine);
             Assert.That(storage.Open, Is.True);
             Assert.That(storage.Contents.Contains(patient), Is.False);
+        });
+    }
+
+    /// <summary>
+    /// A case nobody finishes expires after twice its time limit.
+    /// </summary>
+    [Test]
+    public async Task UnfinishedCaseExpires()
+    {
+        var (machine, patient) = await StartCase("PatientIntakeTestHealthy");
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+        await server.WaitPost(() =>
+        {
+            var activeCase = entMan.GetComponent<PatientIntakeMachineComponent>(machine).Case!;
+            entMan.GetComponent<PatientIntakePatientComponent>(patient).ClockStart -= activeCase.Window * 1.9;
+        });
+        await Pair.RunTicksSync(5);
+        await server.WaitAssertion(() =>
+            Assert.That(entMan.GetComponent<PatientIntakeMachineComponent>(machine).Case, Is.Not.Null, "Not yet twice the limit."));
+
+        await server.WaitPost(() =>
+        {
+            var activeCase = entMan.GetComponent<PatientIntakeMachineComponent>(machine).Case!;
+            entMan.GetComponent<PatientIntakePatientComponent>(patient).ClockStart -= activeCase.Window * 0.2;
+        });
+        await Pair.RunTicksSync(5);
+        await server.WaitAssertion(() =>
+        {
+            var comp = entMan.GetComponent<PatientIntakeMachineComponent>(machine);
+            Assert.That(comp.Case, Is.Null);
+            Assert.That(comp.LastNet, Is.EqualTo(-500), "Same debit as marking it missing.");
+            Assert.That(entMan.HasComponent<PatientIntakePatientComponent>(patient), Is.False);
         });
     }
 
@@ -859,6 +1107,40 @@ public sealed class PatientIntakeMachineTest : GameTest
         moles[(int) Gas.Oxygen] = 21.824779f;
         moles[(int) Gas.Nitrogen] = 82.10312f;
         entMan.System<AtmosphereSystem>().SetMapAtmosphere(map, false, new GasMixture(moles, Atmospherics.T20C));
+    }
+
+    private async Task SendConsole(EntityUid machine, EntityUid user, BoundUserInterfaceMessage message)
+    {
+        message.UiKey = PatientIntakeUiKey.Key;
+        message.Actor = user;
+        await Pair.Server.WaitPost(() => Pair.Server.EntMan.EventBus.RaiseLocalEvent(machine, (object) message));
+        await Pair.RunTicksSync(5);
+    }
+
+    /// <summary>
+    /// A medic off the tray tile, with a medical ID in hand.
+    /// </summary>
+    private async Task<EntityUid> SpawnMedic(EntityUid machine)
+    {
+        var entMan = Pair.Server.EntMan;
+        EntityUid medic = default;
+        await Pair.Server.WaitPost(() =>
+        {
+            var coords = new EntityCoordinates(machine, new Vector2(2, 0));
+            medic = entMan.SpawnEntity("MobHuman", coords);
+            entMan.System<SharedHandsSystem>().TryPickupAnyHand(medic, entMan.SpawnEntity("MedicalIDCard", coords));
+        });
+        return medic;
+    }
+
+    private async Task ReturnByConsole(EntityUid machine, bool confirmed)
+    {
+        await SendConsole(machine, await SpawnMedic(machine), new PatientIntakeReturnMessage(confirmed));
+    }
+
+    private async Task AcceptByConsole(EntityUid machine, int offer)
+    {
+        await SendConsole(machine, await SpawnMedic(machine), new PatientIntakeAcceptMessage(offer));
     }
 
     private async Task OpenAndClose(EntityUid machine)

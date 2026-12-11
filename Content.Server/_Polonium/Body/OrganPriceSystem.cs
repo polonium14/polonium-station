@@ -26,7 +26,7 @@ public sealed partial class OrganPriceSystem : EntitySystem
     private void OnMindAdded(Entity<BodyComponent> ent, ref MindAddedMessage args)
     {
         // Crew species only: a ghost role in a monkey or a pet doesn't make its organs sell.
-        if (ent.Comp.Organs is not { } organs || !HasComp<HumanoidProfileComponent>(ent))
+        if (ent.Comp.Organs is not { } organs || !HasComp<HumanoidProfileComponent>(ent) || HasComp<UnpricedOrgansComponent>(ent))
             return;
 
         var born = MetaData(ent).CreationTick;

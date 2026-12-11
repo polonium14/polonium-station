@@ -7,6 +7,8 @@ using System.Linq;
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._Polonium.Medical.PatientIntake;
+using Content.Shared._Shitmed.Medical.Surgery.Traumas;
+using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared.Bed.Sleep;
@@ -148,7 +150,8 @@ public sealed class PatientIntakeCheckTest : GameTest
             var bone = entMan.GetComponent<WoundableComponent>(leg).Bone!.ContainedEntities[0];
             trauma.ApplyDamageToBone(bone, 50);
             var heart = Organ(entMan, patient, "Heart");
-            trauma.TryCreateOrganDamageModifier(heart, 10, patient, "PatientIntakeTest");
+            var heartCap = entMan.GetComponent<OrganIntegrityComponent>(heart).IntegrityCap;
+            trauma.TryCreateOrganDamageModifier(heart, heartCap * 0.5, patient, "PatientIntakeTest");
             var bloodstream = entMan.System<BloodstreamSystem>();
             bloodstream.TryModifyBleedAmount(patient, 5);
             bloodstream.TryModifyBloodLevel(patient, -150);
@@ -172,6 +175,46 @@ public sealed class PatientIntakeCheckTest : GameTest
         await pair.RunTicksSync(2);
         await server.WaitAssertion(() =>
             Assert.That(check.Check(patient, parts), Does.Contain(new IntakeFailure(IntakeFailureKind.MissingPart, "LegRight"))));
+    }
+
+    /// <summary>
+    /// What the health analyzer shows as fine passes: a bruised bone that is not cracked and an organ
+    /// worn down to the level repair surgery leaves it at.
+    /// </summary>
+    [Test]
+    public async Task WhatTheAnalyzerShowsAsFinePasses()
+    {
+        var pair = Pair;
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var check = entMan.System<PatientIntakeCheckSystem>();
+        var map = await pair.CreateTestMap();
+
+        EntityUid patient = default;
+        EntityUid bone = default;
+        HashSet<ProtoId<OrganCategoryPrototype>> parts = default!;
+        await server.WaitPost(() =>
+        {
+            PatientIntakeMachineTest.AddAir(entMan, map.MapUid);
+            patient = entMan.SpawnEntity("MobHuman", new MapCoordinates(Vector2.Zero, map.MapId));
+        });
+        await pair.RunTicksSync(5);
+        await server.WaitPost(() =>
+        {
+            parts = PartCategories(entMan, patient);
+            var trauma = entMan.System<TraumaSystem>();
+            bone = entMan.GetComponent<WoundableComponent>(Organ(entMan, patient, "LegLeft")).Bone!.ContainedEntities[0];
+            trauma.ApplyDamageToBone(bone, 25);
+            var liver = Organ(entMan, patient, "Liver");
+            var cap = entMan.GetComponent<OrganIntegrityComponent>(liver).IntegrityCap;
+            trauma.TryCreateOrganDamageModifier(liver, cap * 0.3, patient, "PatientIntakeTest");
+        });
+        await pair.RunTicksSync(2);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.GetComponent<BoneComponent>(bone).BoneSeverity, Is.EqualTo(BoneSeverity.Damaged), "Precondition: hurt, not cracked.");
+            Assert.That(check.Check(patient, parts), Is.Empty);
+        });
     }
 
     [Test]

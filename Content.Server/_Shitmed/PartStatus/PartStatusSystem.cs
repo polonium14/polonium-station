@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Server.Chat.Managers;
+using Content.Shared._Polonium.Body;
 using Content.Shared._Shitmed.Body;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
@@ -30,6 +31,7 @@ public sealed partial class PartStatusSystem : EntitySystem
     [Dependency] private HealthExaminableSystem _healthExaminable = default!;
     [Dependency] private MobStateSystem _mobStateSystem = default!;
     [Dependency] private IChatManager _chat = default!;
+    [Dependency] private AwarenessSystem _awareness = default!;
 
     private static readonly TargetBodyPart[] PartOrder =
     {
@@ -193,6 +195,7 @@ public sealed partial class PartStatusSystem : EntitySystem
         message.PushNewline();
         AddLine(message);
         CreateBodyPartMessage(partStatusSet, message);
+        AddOrganSymptoms(entity, examiner, message);
 
         if (styling)
         {
@@ -226,6 +229,56 @@ public sealed partial class PartStatusSystem : EntitySystem
                 message.Pop();
             }
 
+            message.PushNewline();
+        }
+    }
+
+    private static readonly Color FeltColor = Color.FromHex("#c9a0dc");
+    private static readonly Color SeenColor = Color.FromHex("#e8c547");
+
+    /// <summary>
+    /// Failing organs show from their first stage: checking yourself you notice how it feels,
+    /// checking someone else you see the signs.
+    /// </summary>
+    public List<string> GetOrganSymptoms(EntityUid entity, EntityUid examiner)
+    {
+        var lines = new List<string>();
+        if (!TryComp<BodyComponent>(entity, out var body) || body.Organs is null)
+            return lines;
+
+        var self = entity == examiner;
+        if (self && _awareness.IsOblivious(entity))
+            return lines;
+
+        var painless = _awareness.IsPainless(entity);
+        foreach (var organ in body.Organs.ContainedEntities)
+        {
+            if (!TryComp<OrganFailureComponent>(organ, out var failure)
+                || failure.Stage <= 0
+                || !_proto.TryIndex(failure.Failure, out var proto))
+                continue;
+
+            string? line = null;
+            if (self && proto.Felt is { } felt && !(proto.FeltIsPain && painless))
+                line = Loc.GetString(felt);
+            else if (!self && proto.Seen is { } seen)
+                line = Loc.GetString(seen, ("name", Identity.Entity(entity, EntityManager)));
+
+            if (line != null && !lines.Contains(line))
+                lines.Add(line);
+        }
+
+        return lines;
+    }
+
+    private void AddOrganSymptoms(EntityUid entity, EntityUid examiner, FormattedMessage message)
+    {
+        foreach (var line in GetOrganSymptoms(entity, examiner))
+        {
+            message.AddText("    ");
+            message.PushColor(entity == examiner ? FeltColor : SeenColor);
+            message.AddText(line);
+            message.Pop();
             message.PushNewline();
         }
     }

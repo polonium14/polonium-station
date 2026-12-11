@@ -1,0 +1,67 @@
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
+  id: Autodoc
+  name: NFZ autodoc
+  description: An automatic surgeon for the patient strapped to the operating table or stasis bed next to it. Slower than a surgeon, free for medical staff, paid with an ID card and its PIN by everyone else.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Structures/Machines/autodoc.rsi
+    state: idle
+  - type: Autodoc
+    scanPrice: 10
+    procedures:
+      # Simple ones take about as long as the hand version's slowest steps, surgical ones about half again
+      # as long as the full hand surgery (organ repair is ~30 s of steps), so a surgeon stays faster.
+      Revive: { price: 0, duration: 20 }
+      StopBleeding: { price: 100, duration: 20 }
+      Blood: { price: 50, duration: 15 }
+      RepairOrgan: { price: 100, duration: 45 }
+      SetBone: { price: 100, duration: 40 }
+      CloseIncision: { price: 50, duration: 15 }
+      RemoveForeignObject: { price: 100, duration: 30 }
+      Dialysis: { price: 50, duration: 20 }
+      TreatWounds: { price: 10, duration: 8 } # per body part
+      Eyes: { price: 100, duration: 30 }
+  - type: ApcPowerReceiver
+    powerLoad: 2000
+  - type: ExtensionCableReceiver
+  - type: ItemSlots
+    slots:
+      Autodoc-card:
+        name: autodoc-card-slot
+        insertSound: /Audio/Machines/id_insert.ogg
+        ejectSound: /Audio/Machines/id_swipe.ogg
+        swap: false
+        whitelist:
+          components:
+          - IdCard
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      Autodoc-card: !type:ContainerSlot
+  - type: ActivatableUI
+    key: enum.AutodocUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.AutodocUiKey.Key:
+        type: AutodocBoundUserInterface
+  - type: Machine
+    board: AutodocMachineCircuitboard
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: GuideHelp
+    guides:
+    - Autodoc

@@ -11,6 +11,8 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Robust.Shared.Audio.Systems;
 
+using Content.Shared._Polonium.Body; // Polonium
+
 namespace Content.Shared.Changeling.Systems;
 
 public sealed partial class RegenerativeStasisSystem : EntitySystem
@@ -130,6 +132,10 @@ public sealed partial class RegenerativeStasisSystem : EntitySystem
             _bloodstream.TryRegulateBloodLevel((target, bloodstream), bloodstream.BloodReferenceSolution.MaxVolume);
             _bloodstream.TryModifyBleedAmount((target, bloodstream), -bloodstream.BleedAmount);
         }
+
+        // Polonium: the organ system heals the organs too, before the revival, so a dead heart does not stop it again
+        var organsEv = new RegenerativeStasisExitEvent();
+        RaiseLocalEvent(target, ref organsEv);
 
         // Revive.
         _mobs.ChangeMobState(target, MobState.Alive);

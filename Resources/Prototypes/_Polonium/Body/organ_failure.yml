@@ -8,6 +8,10 @@
 
 - type: organFailure
   id: Kidneys
+  # Shown when checking for injuries, from the first stage on.
+  felt: organ-failure-felt-kidneys
+  feltIsPain: true
+  seen: organ-failure-seen-kidneys
   stages:
   - selfDamage: 0
     symptoms:
@@ -17,6 +21,7 @@
       others: organ-failure-shudder
     - chance: 0.025
       self: organ-failure-abdomen
+      pain: true
   - selfDamage: 0.00025
     cureAt: 0.6
     symptoms:
@@ -24,10 +29,13 @@
       others: organ-failure-pale
     - chance: 0.02
       others: organ-failure-groan
+      pain: true
     - chance: 0.025
       self: organ-failure-back
+      pain: true
     - chance: 0.015
       self: organ-failure-flank
+      pain: true
     - chance: 0.015
       faint: 3
   - selfDamage: 0.001
@@ -44,6 +52,10 @@
 
 - type: organFailure
   id: Liver
+  # Shown when checking for injuries, from the first stage on.
+  felt: organ-failure-felt-liver
+  feltIsPain: true
+  seen: organ-failure-seen-liver
   stages:
   - selfDamage: 0
     symptoms:
@@ -53,6 +65,7 @@
       others: organ-failure-shudder
     - chance: 0.025
       self: organ-failure-abdomen
+      pain: true
   - selfDamage: 0.00025
     cureAt: 0.6
     symptoms:
@@ -60,10 +73,13 @@
       others: organ-failure-pale
     - chance: 0.02
       others: organ-failure-groan
+      pain: true
     - chance: 0.025
       self: organ-failure-back
+      pain: true
     - chance: 0.015
       self: organ-failure-upper-abdomen
+      pain: true
     - chance: 0.015
       faint: 3
   - selfDamage: 0.001
@@ -77,9 +93,13 @@
       others: organ-failure-twitch
     - chance: 0.05
       others: organ-failure-groan
+      pain: true
 
 - type: organFailure
   id: Lungs
+  # Shown when checking for injuries, from the first stage on.
+  felt: organ-failure-felt-lungs
+  seen: organ-failure-seen-lungs
   stages:
   - selfDamage: 0
     symptoms:
@@ -89,6 +109,7 @@
       others: organ-failure-shudder
     - chance: 0.025
       self: organ-failure-ribs
+      pain: true
   - selfDamage: 0.00025
     cureAt: 0.6
     symptoms:
@@ -96,8 +117,10 @@
       others: organ-failure-pale
     - chance: 0.02
       others: organ-failure-groan
+      pain: true
     - chance: 0.05
       self: organ-failure-breathing-hurts
+      pain: true
     - chance: 0.03
       emote: Cough
     - chance: 0.015
@@ -116,10 +139,14 @@
       emote: Gasp
     - chance: 0.05
       self: organ-failure-cant-breathe
+      pain: true
 
 # A failing heart pumps less blood, so less oxygen reaches the body.
 - type: organFailure
   id: Heart
+  # Shown when checking for injuries, from the first stage on.
+  felt: organ-failure-felt-heart
+  seen: organ-failure-seen-heart
   stages:
   - selfDamage: 0
     saturationCap: 0.8

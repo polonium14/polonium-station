@@ -102,3 +102,7 @@
 
 - type: Tag
   id: ModSuitPlatingSecurity
+
+# Polonium: medical gloves (latex, nitrile) that keep surgery sterile.
+- type: Tag
+  id: SurgicalGloves

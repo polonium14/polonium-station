@@ -5,8 +5,10 @@ using Content.Shared._Polonium.Body;
 using Content.Shared._Shitmed.Medical.Surgery.Steps.Parts;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared.Body;
+using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using Content.Shared.Eye.Blinding.Components;
+using Content.Shared.StatusEffectNew;
 using NUnit.Framework;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
@@ -114,7 +116,8 @@ public sealed class SensesTest : GameTest
 
         await Server.WaitAssertion(() =>
         {
-            Assert.That(SEntMan.GetComponent<BlindableComponent>(body).MinDamage, Is.Zero, "Above 35% the eyes see fine.");
+            var blindable = SEntMan.GetComponent<BlindableComponent>(body);
+            Assert.That(blindable.MinDamage, Is.EqualTo((blindable.MaxDamage - 1) / 2), "Half the eyes' integrity lost, half the blur.");
             Wear(body, "Eyes", 0.7f); // 50% - 30% = 20% left
         });
 
@@ -165,6 +168,38 @@ public sealed class SensesTest : GameTest
                 Assert.That(SEntMan.GetComponent<PolishLispComponent>(body).Chance, Is.EqualTo(0.7f).Within(0.02f));
             });
         });
+    }
+
+    [Test]
+    public async Task DamagedBrainShowsSymptoms()
+    {
+        // A roll every interval, mild symptoms only, so each roll leaves a status effect three times in four.
+        Server.CfgMan.SetCVar(CCVars.OrgansBrainSymptomChance, 10f);
+        Server.CfgMan.SetCVar(CCVars.OrgansBrainSeizureBelow, 0f);
+        var map = await Pair.CreateTestMap();
+        EntityUid healthy = default, damaged = default;
+        string[] effects = ["StatusEffectWoozy", "StatusEffectSlurred", "StatusEffectStutter", "StatusEffectClumsyDrunk"];
+
+        await Server.WaitAssertion(() =>
+        {
+            healthy = SEntMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            damaged = SEntMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            Wear(damaged, "Brain", 0.2f);
+        });
+
+        var status = SEntMan.System<StatusEffectsSystem>();
+        var shown = false;
+        for (var i = 0; i < 12 && !shown; i++)
+        {
+            await Pair.RunSeconds(5);
+            await Server.WaitAssertion(() =>
+            {
+                shown = effects.Any(effect => status.HasStatusEffect(damaged, effect));
+                Assert.That(effects.Any(effect => status.HasStatusEffect(healthy, effect)), Is.False, "A healthy brain shows nothing.");
+            });
+        }
+
+        Assert.That(shown, "A damaged brain shows symptoms.");
     }
 
     [Test]

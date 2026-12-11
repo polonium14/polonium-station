@@ -47,9 +47,13 @@ public partial class TraumaSystem
 
         var part = bone.Comp.BoneWoundable.Value;
 
-        _popup.PopupClient(Loc.GetString($"popup-trauma-BoneDamage-{args.NewSeverity.ToString()}", ("part", part)),
-            body,
-            PopupType.SmallCaution);
+        // Felt pain: not by a body that is asleep, sedated, out cold or numb. The crack is heard all the same.
+        if (!_awareness.IsOblivious(body) && !_awareness.IsPainless(body))
+        {
+            _popup.PopupClient(Loc.GetString($"popup-trauma-BoneDamage-{args.NewSeverity.ToString()}", ("part", part)),
+                body,
+                PopupType.SmallCaution);
+        }
 
         var volumeFloat = args.NewSeverity switch
         {

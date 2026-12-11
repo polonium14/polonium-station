@@ -72,11 +72,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   Also known as Regenerative Stasis, changelings have the ability to 'kill' themselves, and appear dead. After an uncertain amount of time, the changeling can revive at will, fully healed of all injuries and illness.
   Entering stasis drains all the changeling's chemicals, and leaving costs 60. Chemicals will still regenerate while a changeling is dead, meaning it can always enter stasis unless its biomass levels are critical.
 
+  Leaving stasis also heals damaged and dead organs, but it cannot grow back an organ that was cut out: a changeling without a heart or a brain stays dead.
+
   Changelings can also choose to revive by defibrillator, making it even harder to tell if they are one or not.
 
   This makes them nigh-unkillable, as they can fully regenerate themselves even from death, should they have enough chemicals.
   Spaced changelings may also be able to make it back on station, given enough time.
-  The best way to permanently deal with a changeling is to starve it to death, putting them on mining colonies or in solitary confinement.
+  The best way to permanently deal with a changeling is to starve it to death, putting them on mining colonies or in solitary confinement, or to cut out its heart or brain.
 
   ## Going Solo or Teaming Up
   Like traitors, changelings operate individually and are in no way obligated to assist each other.

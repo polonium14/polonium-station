@@ -558,7 +558,8 @@ public partial class PainSystem
 
         if (_timing.CurTime > nerveSys.NextCritScream)
         {
-            if (_mobState.IsCritical(body))
+            // A sedated, painless or passed-out body in crit makes no pain sounds.
+            if (_mobState.IsCritical(body) && !_awareness.IsUnresponsive(body) && !_awareness.IsPainless(body))
             {
                 var sex = Sex.Unsexed;
                 if (TryComp<HumanoidProfileComponent>(body, out var humanoid))

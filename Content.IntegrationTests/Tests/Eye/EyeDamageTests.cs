@@ -52,7 +52,8 @@ public sealed class EyeDamageTests : InteractionTest
 
         await InteractUsing(Weld);
 
-        Assert.That(blindableComponent.EyeDamage, Is.EqualTo(ExpectedWelderEyeDamage), "Unexpected eye damage amount");
+        // Polonium: a weld burns 10-25% of the eye organ, which blurs sight by 1 or 2
+        Assert.That(blindableComponent.EyeDamage, Is.InRange(ExpectedWelderEyeDamage, 2), "Unexpected eye damage amount");
 
         // Welding with protection prevents eye damage
         var initialEyeDamage = blindableComponent.EyeDamage;

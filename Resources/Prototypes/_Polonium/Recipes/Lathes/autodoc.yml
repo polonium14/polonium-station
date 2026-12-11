@@ -1,0 +1,4 @@
+- type: latheRecipe
+  parent: [ BaseGoldCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
+  id: AutodocMachineCircuitboard
+  result: AutodocMachineCircuitboard

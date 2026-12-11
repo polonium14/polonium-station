@@ -41,8 +41,12 @@ public sealed class PatientIntakePlayerTest : GameTest
 {
     public override PoolSettings PoolSettings => new() { Connected = true, Dirty = true };
 
+    /// <summary>
+    /// When due, the machine offers cases for the console and counts the clinical staff, but
+    /// never starts one by itself.
+    /// </summary>
     [Test]
-    public async Task MachineStartsACaseOnlyWithAMedicOnline()
+    public async Task MachineOffersCasesButNeverStartsOne()
     {
         var pair = Pair;
         var server = pair.Server;
@@ -55,14 +59,7 @@ public sealed class PatientIntakePlayerTest : GameTest
             PatientIntakeMachineTest.AddAir(entMan, map.MapUid);
             machine = entMan.SpawnEntity("PatientIntakeMachine", map.GridCoords);
             entMan.System<SharedPowerReceiverSystem>().SetNeedsPower(machine, false);
-            entMan.GetComponent<PatientIntakeMachineComponent>(machine).UntilNextCase = TimeSpan.Zero;
-        });
-        await pair.RunTicksSync(5);
-        await server.WaitAssertion(() =>
-            Assert.That(entMan.GetComponent<PatientIntakeMachineComponent>(machine).Case, Is.Null, "Nobody from medical is online."));
 
-        await server.WaitPost(() =>
-        {
             // The test client's player becomes a living medical doctor.
             var medic = entMan.SpawnEntity("MobHuman", map.GridCoords);
             var minds = entMan.System<SharedMindSystem>();
@@ -71,14 +68,13 @@ public sealed class PatientIntakePlayerTest : GameTest
             entMan.System<SharedRoleSystem>().MindAddJobRole(mind, silent: true, jobPrototype: "MedicalDoctor");
             entMan.GetComponent<PatientIntakeMachineComponent>(machine).UntilNextCase = TimeSpan.Zero;
         });
-        // The machine rechecks every few seconds while it is due.
-        await pair.RunSeconds(6);
+        await pair.RunSeconds(2);
         await server.WaitAssertion(() =>
         {
             var comp = entMan.GetComponent<PatientIntakeMachineComponent>(machine);
-            Assert.That(comp.Case, Is.Not.Null, "A medic is online and the tray is empty: a case should arrive.");
-            Assert.That(server.ProtoMan.Index(comp.Case!.Proto).MinMedics, Is.LessThanOrEqualTo(1),
-                "With one medic, only cases needing one medic may roll.");
+            Assert.That(comp.Case, Is.Null, "Only the console starts a case.");
+            Assert.That(comp.Offers, Has.Count.EqualTo(comp.OfferCount));
+            Assert.That(comp.Offers.Select(o => o.Proto).Distinct().Count(), Is.EqualTo(comp.OfferCount), "Each offer is a different kind of case.");
         });
     }
 

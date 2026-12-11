@@ -47,8 +47,24 @@ public sealed partial class PatientIntakeMachineComponent : Component
     [DataField]
     public ProtoId<RadioChannelPrototype> Channel = "Medical";
 
+    /// <summary>
+    /// Jobs that can treat a patient. Only these count as staff when rolling a case, so a chemist
+    /// or psychologist alone doesn't get one.
+    /// </summary>
     [DataField]
-    public ProtoId<DepartmentPrototype> Department = "Medical";
+    public List<ProtoId<JobPrototype>> ClinicalJobs = new(DefaultClinicalJobs);
+
+    /// <summary>
+    /// The clinical jobs everywhere a machine asks whether medbay is staffed, such as the autodoc.
+    /// </summary>
+    public static readonly ProtoId<JobPrototype>[] DefaultClinicalJobs = ["MedicalDoctor", "ChiefMedicalOfficer", "Paramedic", "MedicalIntern"];
+
+    /// <summary>
+    /// A case nobody finishes expires this many time limits after its patient was delivered (or the
+    /// tray opened), with the same debit as marking it missing, so an unstaffed shift doesn't block the machine.
+    /// </summary>
+    [DataField]
+    public float ExpireAfterWindows = 2f;
 
     [DataField]
     public ProtoId<SourcePortPrototype> FaxPort = "PatientIntakeFax";
@@ -75,49 +91,108 @@ public sealed partial class PatientIntakeMachineComponent : Component
     public TimeSpan PopDelay = TimeSpan.FromMinutes(1);
 
     /// <summary>
-    /// Payout cut range when any issued gear is missing from the tray.
+    /// Payout cut when any issued gear is missing from the tray. Fixed, so it never outweighs the treatment.
     /// </summary>
     [DataField]
-    public float GearCutMin = 0.5f;
-
-    [DataField]
-    public float GearCutMax = 0.75f;
+    public float GearCut = 0.5f;
 
     /// <summary>
-    /// Played while a patient waits in the closed tray, like a morgue holding a live body.
+    /// Share of a passed patient's pay that goes to the personal account of whoever returned them.
+    /// Taken out of the case's pay, so the department gets the rest.
     /// </summary>
     [DataField]
-    public SoundSpecifier WaitingSound = new SoundPathSpecifier("/Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg");
+    public float BonusFraction = 0.1f;
 
     /// <summary>
-    /// How long the tray stays open after opening, so a patient isn't sent back by a misclick.
+    /// How many case offers the console shows at once.
     /// </summary>
     [DataField]
-    public TimeSpan CloseLockTime = TimeSpan.FromSeconds(5);
-
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField, AutoPausedField]
-    public TimeSpan CloseLockedUntil;
+    public int OfferCount = 3;
 
     /// <summary>
-    /// When the tray was last opened. Patients whose clock started then were just ejected by that opening.
+    /// How often untaken offers are replaced with new ones.
+    /// </summary>
+    [DataField]
+    public TimeSpan OfferRefresh = TimeSpan.FromMinutes(5);
+
+    /// <summary>
+    /// Finished cases kept for the console's shift list.
+    /// </summary>
+    [DataField]
+    public int HistoryLength = 5;
+
+    /// <summary>
+    /// How long a patient stays in stasis after the tray ejects them, so they can be moved to a bed.
+    /// </summary>
+    [DataField]
+    public TimeSpan StasisTime = TimeSpan.FromSeconds(15);
+
+    /// <summary>
+    /// Metabolism slowdown during that stasis, the same as a stasis bed.
+    /// </summary>
+    [DataField]
+    public float StasisMultiplier = 10f;
+
+    /// <summary>
+    /// When the tray last opened or delivered a patient. Patients whose clock started then were just
+    /// delivered, so returning an earlier patient leaves them on the tray.
     /// </summary>
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField, AutoPausedField]
     public TimeSpan LastOpened;
 
+    /// <summary>
+    /// How long before a patient's time limit the machine warns on the radio.
+    /// </summary>
     [DataField]
-    public TimeSpan WaitingSoundDelay = TimeSpan.FromSeconds(30);
-
-    [ViewVariables]
-    public TimeSpan UntilWaitingSound;
+    public TimeSpan WarnBefore = TimeSpan.FromMinutes(1);
 
     /// <summary>
-    /// Time left until the next case. Only counts down while the machine is on and powered.
+    /// Time left until offers appear after a case. Only counts down while the machine is on and powered.
     /// </summary>
     [ViewVariables]
     public TimeSpan UntilNextCase;
 
+    /// <summary>
+    /// Full length of the current wait before offers, for the console's countdown bar.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan NextCaseWait;
+
     [ViewVariables]
     public PatientIntakeCase? Case;
+
+    /// <summary>
+    /// Cases the medics can take. Empty while a case runs or before the first offers.
+    /// </summary>
+    [ViewVariables]
+    public List<PatientIntakeOffer> Offers = new();
+
+    /// <summary>
+    /// When untaken offers are replaced.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan NextOffers;
+
+    [ViewVariables]
+    public int NextOfferId;
+
+    /// <summary>
+    /// Recently finished cases, newest first.
+    /// </summary>
+    [ViewVariables]
+    public List<PatientIntakeHistoryData> History = new();
+
+    /// <summary>
+    /// Set while the console closes the tray, the only way it closes. Hands never open or close it.
+    /// </summary>
+    [ViewVariables]
+    public bool ConsoleClosing;
+
+    /// <summary>
+    /// When the console UI was last refreshed for open windows.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan NextUiUpdate;
 
     /// <summary>
     /// Running case number, printed on papers.
@@ -144,6 +219,22 @@ public sealed partial class PatientIntakeMachineComponent : Component
     public int TotalNet;
 }
 
+/// <summary>
+/// A case the console offers, rolled in advance so the card shows what accepting it gives.
+/// </summary>
+public sealed class PatientIntakeOffer
+{
+    public int Id;
+
+    public ProtoId<PatientIntakeCasePrototype> Proto;
+
+    public int Payout;
+
+    public TimeSpan Window;
+
+    public int Patients;
+}
+
 public sealed class PatientIntakeCase
 {
     public ProtoId<PatientIntakeCasePrototype> Proto;
@@ -151,6 +242,11 @@ public sealed class PatientIntakeCase
     public int Payout;
 
     public TimeSpan Window;
+
+    /// <summary>
+    /// When the case started; the clock for an expiry while the tray stays shut.
+    /// </summary>
+    public TimeSpan Started;
 
     public int PatientsTotal;
 
@@ -172,6 +268,11 @@ public sealed class PatientIntakeCase
     public int Net;
 
     public List<string> Receipt = new();
+
+    /// <summary>
+    /// Who returned each passed patient and what that patient earned, paid out when the case ends.
+    /// </summary>
+    public List<PatientIntakeBonus> Bonuses = new();
 
     /// <summary>
     /// The station whose account the case settles with, fixed when the case starts so moving
@@ -199,3 +300,11 @@ public enum PatientIntakeVisualLayers : byte
 {
     Light,
 }
+
+/// <summary>
+/// A returner's claim to a bonus for one passed patient.
+/// </summary>
+/// <param name="Account">Personal account of the returner's ID card, null when they had none.</param>
+/// <param name="Name">Returner's name for the receipt.</param>
+/// <param name="Earned">What the patient earned for the case.</param>
+public readonly record struct PatientIntakeBonus(int? Account, string Name, int Earned);

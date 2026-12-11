@@ -10,6 +10,8 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.StatusEffectNew;
+using Content.Shared.Traits.Assorted;
+using Content.Shared._Shitmed.Medical.Surgery;
 using Robust.Shared.Configuration;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -34,6 +36,15 @@ public sealed partial class OrganFailureSystem : EntitySystem
     [Dependency] private OrganHealingSystem _healing = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private SharedSurgerySystem _surgery = default!;
+
+    /// <summary>
+    /// Whether anesthesia or a painkiller hides the body's pain.
+    /// </summary>
+    public bool FeelsNoPain(EntityUid body)
+    {
+        return _surgery.FeelsNoPain(body) || _statusEffects.HasEffectComp<PainNumbnessStatusEffectComponent>(body);
+    }
 
     private const float UpdateInterval = 1f;
 
@@ -195,7 +206,11 @@ public sealed partial class OrganFailureSystem : EntitySystem
 
     private void ShowSymptom(EntityUid body, OrganFailureSymptom symptom)
     {
-        if (symptom.Self is { } self)
+        // Pain stays hidden under anesthesia and painkillers; nothing is felt while asleep or out cold.
+        if (symptom.Pain && FeelsNoPain(body))
+            return;
+
+        if (symptom.Self is { } self && !_circulation.IsUnresponsive(body))
             _popup.PopupEntity(Loc.GetString(self), body, body, PopupType.SmallCaution);
 
         if (symptom.Others is { } others)

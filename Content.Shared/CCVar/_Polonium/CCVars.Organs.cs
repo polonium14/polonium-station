@@ -66,6 +66,24 @@ public sealed partial class CCVars
         CVarDef.Create("organs.gasp_spo2", 92f, CVar.SERVERONLY);
 
     /// <summary>
+    /// Below this saturation reading the sound the player hears starts to fade.
+    /// </summary>
+    public static readonly CVarDef<float> OrgansMuffleSpO2 =
+        CVarDef.Create("organs.muffle_spo2", 92f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// At this saturation reading and below, the sound is as muffled as it gets.
+    /// </summary>
+    public static readonly CVarDef<float> OrgansMuffleFullSpO2 =
+        CVarDef.Create("organs.muffle_full_spo2", 80f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// How much of the volume the strongest muffling takes away, 0 to 1. Below 1 the player still hears something.
+    /// </summary>
+    public static readonly CVarDef<float> OrgansMuffleMax =
+        CVarDef.Create("organs.muffle_max", 0.6f, CVar.SERVERONLY);
+
+    /// <summary>
     /// Chance every 5 seconds that a body with a low saturation reading coughs or gasps.
     /// </summary>
     public static readonly CVarDef<float> OrgansCoughChance =
@@ -76,4 +94,37 @@ public sealed partial class CCVars
     /// </summary>
     public static readonly CVarDef<float> OrgansTraumaDamageMultiplier =
         CVarDef.Create("organs.trauma_damage_multiplier", 0.25f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Least share of the eyes' maximum integrity one use of a welder takes without eye protection.
+    /// Partial protection, such as sunglasses, scales it down.
+    /// </summary>
+    public static readonly CVarDef<float> OrgansWeldingEyeDamageMin =
+        CVarDef.Create("organs.welding_eye_damage_min", 0.1f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Greatest share of the eyes' maximum integrity one use of a welder takes without eye protection.
+    /// </summary>
+    public static readonly CVarDef<float> OrgansWeldingEyeDamageMax =
+        CVarDef.Create("organs.welding_eye_damage_max", 0.25f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Brain efficiency below which a damaged brain shows symptoms: headaches, dizziness, slurred speech, clumsiness.
+    /// </summary>
+    public static readonly CVarDef<float> OrgansBrainSymptomsBelow =
+        CVarDef.Create("organs.brain_symptoms_below", 0.7f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Brain efficiency below which seizures and fainting join the symptoms.
+    /// </summary>
+    public static readonly CVarDef<float> OrgansBrainSeizureBelow =
+        CVarDef.Create("organs.brain_seizure_below", 0.3f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Chance every 5 seconds of one brain symptom for a brain that does not work at all,
+    /// scaled down linearly to nothing at <see cref="OrgansBrainSymptomsBelow"/>.
+    /// The default shows one about every 35 seconds at the lowest brain integrity and every 90 at half of it.
+    /// </summary>
+    public static readonly CVarDef<float> OrgansBrainSymptomChance =
+        CVarDef.Create("organs.brain_symptom_chance", 0.2f, CVar.SERVERONLY);
 }

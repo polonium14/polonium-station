@@ -53,14 +53,21 @@ public sealed partial class PatientIntakePatientComponent : Component
     public List<ProtoId<PatientIntakeIssuePrototype>> Issues = new();
 
     /// <summary>
-    /// When this patient's tray was first opened. Each mass casualty patient gets its own clock.
+    /// When the tray delivered this patient. Each mass casualty patient gets its own clock.
     /// </summary>
     [ViewVariables, AutoNetworkedField, AutoPausedField]
     public TimeSpan? ClockStart;
 
     /// <summary>
-    /// Frozen until the tray is first opened.
+    /// The radio already warned that this patient's time limit is near.
     /// </summary>
     [ViewVariables]
-    public bool Frozen;
+    public bool Warned;
+
+    /// <summary>
+    /// Ghosts may take this patient over. A mind that arrives this way keeps the case going,
+    /// and returning the patient on the tray ends the role.
+    /// </summary>
+    [ViewVariables, AutoNetworkedField]
+    public bool GhostRoleOffered;
 }
