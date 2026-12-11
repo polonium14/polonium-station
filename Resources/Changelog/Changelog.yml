@@ -1,14 +1,6 @@
 ﻿Entries:
 - author: Princess-Cheeseballs
   changes:
-  - message: Grindable entities as sources of reagents show up in the chemistry guidebook
-      again.
-    type: Fix
-  id: 9680
-  time: '2026-05-01T20:14:44.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43743
-- author: Princess-Cheeseballs
-  changes:
   - message: Spray effects work again.
     type: Fix
   - message: Items that purge solutions now work again.
@@ -5288,3 +5280,56 @@
   id: 10174
   time: '2026-12-10T13:35:29.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1346
+- author: haze
+  changes:
+  - message: "Medyk, kt\xF3ry zwr\xF3ci pacjenta Bluespace NFZ, dostaje 10% stawki\
+      \ zlecenia na swoje konto bankowe."
+    type: Add
+  - message: "Dodano Autodoc NFZ, automatycznego chirurga p\u0142atnego kart\u0105\
+      \ ID, darmowego dla personelu medycznego."
+    type: Add
+  - message: Dodano grupy krwi. Niezgodna krew truje i uszkadza nerki.
+    type: Add
+  - message: "Dodano przepis na morfin\u0119."
+    type: Add
+  - message: "Granaty b\u0142yskowe uszkadzaj\u0105 oczy i uszy i na chwil\u0119 og\u0142\
+      uszaj\u0105."
+    type: Add
+  - message: "Uszkodzony m\xF3zg powoduje b\xF3le i zawroty g\u0142owy, be\u0142kot,\
+      \ niezdarno\u015B\u0107, a przy ci\u0119\u017Ckim uszkodzeniu drgawki i omdlenia."
+    type: Add
+  - message: "Zmieniono konsol\u0119 Bluespace NFZ z ofertami zlece\u0144, limitem\
+      \ czasu i staz\u0105 dla nowych pacjent\xF3w."
+    type: Tweak
+  - message: "Spawanie bez maski uszkadza oczy, a rozmycie wzroku ro\u015Bnie razem\
+      \ z uszkodzeniem oczu."
+    type: Tweak
+  - message: "Uszkodzony m\xF3zg rozmywa wzrok nawet przy zdrowych oczach."
+    type: Tweak
+  - message: "Operacja jest sterylna tylko w r\u0119kawiczkach medycznych i z zakrytymi\
+      \ ustami."
+    type: Tweak
+  - message: "Przy niskim poziomie tlenu we krwi d\u017Awi\u0119k staje si\u0119 przyt\u0142\
+      umiony."
+    type: Tweak
+  - message: "Sprint zu\u017Cywa wytrzyma\u0142o\u015B\u0107. (kontrowersyjne, wiem)"
+    type: Tweak
+  - message: "Niewydolno\u015B\u0107 narz\u0105d\xF3w wida\u0107 przy sprawdzaniu\
+      \ obra\u017Ce\u0144."
+    type: Tweak
+  - message: "Staza zmiennokszta\u0142tnego leczy i o\u017Cywia narz\u0105dy."
+    type: Tweak
+  - message: "Chemia lecz\u0105ca ko\u0144czyny trafia tylko do zranionych ko\u0144\
+      czyn."
+    type: Fix
+  - message: "\u015Api\u0105cy i nieprzytomni pacjenci nie czuj\u0105 ju\u017C b\xF3\
+      lu, nie j\u0119cz\u0105 i nie kaszl\u0105."
+    type: Fix
+  - message: "Martwi palacze nie przechodz\u0105 ju\u017C g\u0142odu nikotynowego."
+    type: Fix
+  - message: "Cechy \u015Blepoty i niemoty nie znikaj\u0105 ju\u017C po przeszczepie\
+      \ narz\u0105du."
+    type: Fix
+  id: 10175
+  time: '2026-12-11T08:54:00.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1359
