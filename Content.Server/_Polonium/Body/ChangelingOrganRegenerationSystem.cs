@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Shared._Polonium.Body;
+using Content.Shared._Shitmed.Body;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared.Body;
 using Content.Shared.FixedPoint;
@@ -7,12 +8,13 @@ using Content.Shared.FixedPoint;
 namespace Content.Server._Polonium.Body;
 
 /// <summary>
-/// Regenerative stasis heals the changeling's organs as well as its wounds: damaged ones heal, dead ones come back to
-/// life and failures end. What was cut out does not grow back, so taking out the heart or brain still kills it.
+/// Regenerative stasis heals the changeling's body as well as its damage: wounds close, bleeding stops, bones mend,
+/// missing organs and limbs grow back, dead organs come back to life and failures end.
 /// </summary>
 public sealed partial class ChangelingOrganRegenerationSystem : EntitySystem
 {
     [Dependency] private BodyDebugSystem _bodyDebug = default!;
+    [Dependency] private BodyRejuvenateSystem _bodyRejuvenate = default!;
     [Dependency] private CirculationSystem _circulation = default!;
     [Dependency] private OrganFailureSystem _failure = default!;
     [Dependency] private OrganHealingSystem _healing = default!;
@@ -26,6 +28,9 @@ public sealed partial class ChangelingOrganRegenerationSystem : EntitySystem
 
     private void OnStasisExit(Entity<BodyComponent> ent, ref RegenerativeStasisExitEvent args)
     {
+        // First, so organs it grows back also go through the revival and healing below.
+        _bodyRejuvenate.HealBody(ent);
+
         foreach (var organ in ent.Comp.Organs?.ContainedEntities.ToList() ?? [])
         {
             if (HasComp<DeadOrganComponent>(organ))
