@@ -72,7 +72,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   Also known as Regenerative Stasis, changelings have the ability to 'kill' themselves, and appear dead. After an uncertain amount of time, the changeling can revive at will, fully healed of all injuries and illness.
   Entering stasis drains all the changeling's chemicals, and leaving costs 60. Chemicals will still regenerate while a changeling is dead, meaning it can always enter stasis unless its biomass levels are critical.
 
-  Leaving stasis also heals damaged and dead organs, but it cannot grow back an organ that was cut out: a changeling without a heart or a brain stays dead.
+  Leaving stasis also heals damaged and dead organs, closes wounds, stops bleeding, mends broken bones and grows back organs and limbs that were cut off. The brain is the exception: the changeling's mind leaves the body with it, so a changeling whose brain was cut out cannot leave stasis.
 
   Changelings can also choose to revive by defibrillator, making it even harder to tell if they are one or not.
 

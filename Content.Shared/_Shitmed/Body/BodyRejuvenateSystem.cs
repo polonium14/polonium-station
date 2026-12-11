@@ -32,6 +32,16 @@ public sealed partial class BodyRejuvenateSystem : EntitySystem
 
     private void OnRejuvenate(EntityUid uid, BodyComponent component, RejuvenateEvent args)
     {
+        HealBody((uid, component));
+    }
+
+    /// <summary>
+    /// Heals the body itself: removes traumas, clears organ and limb damage, mends bones, stops bleeding, heals
+    /// wounds and grows back missing organs and limbs. Used by rejuvenate and by changeling regenerative stasis.
+    /// </summary>
+    public void HealBody(Entity<BodyComponent> ent)
+    {
+        var (uid, component) = ent;
         if (component.Organs is null)
             return;
 
