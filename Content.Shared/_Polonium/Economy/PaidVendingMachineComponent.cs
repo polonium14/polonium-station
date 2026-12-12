@@ -5,11 +5,12 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._Polonium.Economy;
 
 /// <summary>
-/// Makes a vending machine charge the user's personal bank account for every item that has a price
-/// in a <see cref="VendingPriceTierPrototype"/>. Items without a price stay free.
-/// Items the machine throws out on its own (wires, EMP) are free too.
+/// Makes a vending machine charge for every item that has a price in a <see cref="VendingPriceTierPrototype"/>.
+/// The buyer pays either with cash put into the machine or with an ID card tapped on it; the last of the two
+/// the buyer used decides. Items without a price stay free. Items the machine throws out on its own (wires, EMP)
+/// are free too.
 /// </summary>
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedPaidVendingSystem))]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, Access(typeof(SharedPaidVendingSystem))]
 public sealed partial class PaidVendingMachineComponent : Component
 {
     /// <summary>
@@ -30,4 +31,17 @@ public sealed partial class PaidVendingMachineComponent : Component
     /// </summary>
     [DataField]
     public bool AllItemsFree;
+
+    /// <summary>
+    /// Who tapped an ID card on the machine to pay with it. Cleared when they close the machine's window
+    /// or put cash in. Anyone else at the machine pays with the cash inside it.
+    /// </summary>
+    [AutoNetworkedField]
+    public EntityUid? CardUser;
+
+    /// <summary>
+    /// The card <see cref="CardUser"/> tapped, which pays as long as they still carry it.
+    /// </summary>
+    [AutoNetworkedField]
+    public EntityUid? Card;
 }

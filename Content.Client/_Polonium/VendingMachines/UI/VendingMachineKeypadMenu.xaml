@@ -90,6 +90,20 @@
 
             </BoxContainer>
 
+            <!-- Paid machines: how the user pays, the cash inside and the change button. -->
+            <BoxContainer Name="WalletPanel" Orientation="Vertical" Margin="12 0 12 8" SeparationOverride="6" Visible="False">
+                <PanelContainer>
+                    <PanelContainer.PanelOverride>
+                        <gfx:StyleBoxFlat BackgroundColor="#0a120a" BorderColor="#1a331a" BorderThickness="2" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" Margin="8 6" HorizontalAlignment="Center">
+                        <Label Name="WalletModeLabel" StyleClasses="LabelSubText" FontColorOverride="#1a551a" HorizontalAlignment="Center" />
+                        <Label Name="WalletCreditLabel" FontColorOverride="#33ff33" HorizontalAlignment="Center" />
+                    </BoxContainer>
+                </PanelContainer>
+                <Button Name="EjectCashButton" Text="{Loc 'paid-vending-eject-cash'}" />
+            </BoxContainer>
+
             <Control VerticalExpand="True" />
 
             <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="12 0 12 12">

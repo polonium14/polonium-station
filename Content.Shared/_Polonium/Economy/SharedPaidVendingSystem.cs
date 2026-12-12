@@ -1,15 +1,37 @@
 using Content.Shared._Polonium.VendingMachines;
+using Content.Shared.Access.Systems;
+using Content.Shared.Cargo.Components;
+using Content.Shared.Containers.ItemSlots;
+using Content.Shared.Examine;
+using Content.Shared.Interaction;
+using Content.Shared.Stacks;
+using Content.Shared.VendingMachines;
+using Content.Shared.Whitelist;
+using Robust.Shared.Audio.Systems;
+using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Polonium.Economy;
 
 /// <summary>
-/// Prices of items in paid vending machines. The server charges the user's account before the vend starts.
+/// Prices of items in paid vending machines and how the buyer pays: cash put into the machine's cash slot,
+/// or an ID card tapped on the machine. The server takes the money before the vend starts.
 /// The client never predicts a paid vend, because only the server knows the balance.
 /// </summary>
 public abstract partial class SharedPaidVendingSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!;
     [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedIdCardSystem _idCard = default!;
+    [Dependency] private SharedStackSystem _stack = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+
+    /// <summary>
+    /// The item slot that holds the cash put into a paid machine.
+    /// </summary>
+    public const string CashSlot = "paid_vending_cash";
 
     private readonly Dictionary<EntProtoId, int> _prices = new();
 
@@ -17,10 +39,133 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
     {
         base.Initialize();
 
+        SubscribeLocalEvent<PaidVendingMachineComponent, ComponentInit>(OnInit);
+        SubscribeLocalEvent<PaidVendingMachineComponent, ComponentRemove>(OnRemove);
         SubscribeLocalEvent<PaidVendingMachineComponent, VendingMachineVendAttemptEvent>(OnVendAttempt);
+        SubscribeLocalEvent<PaidVendingMachineComponent, InteractUsingEvent>(OnInteractUsing, before: [typeof(ItemSlotsSystem)]);
+        SubscribeLocalEvent<PaidVendingMachineComponent, ExaminedEvent>(OnExamined);
+        Subs.BuiEvents<PaidVendingMachineComponent>(VendingMachineUiKey.Key, subs =>
+        {
+            subs.Event<BoundUIClosedEvent>(OnUiClosed);
+            subs.Event<PaidVendEjectCashMessage>(OnEjectCash);
+        });
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
 
         LoadPrices();
+    }
+
+    private void OnInit(Entity<PaidVendingMachineComponent> ent, ref ComponentInit args)
+    {
+        if (ent.Comp.AllItemsFree)
+            return;
+
+        _itemSlots.AddItemSlot(ent.Owner, CashSlot, new ItemSlot
+        {
+            Name = "paid-vending-slot-cash",
+            Whitelist = new EntityWhitelist { Components = ["Cash"] },
+            // More cash is added to the cash inside, see OnInteractUsing, so the slot never swaps two stacks.
+            Swap = false,
+        });
+    }
+
+    private void OnRemove(Entity<PaidVendingMachineComponent> ent, ref ComponentRemove args)
+    {
+        if (_itemSlots.TryGetSlot(ent.Owner, CashSlot, out var slot))
+            _itemSlots.RemoveItemSlot(ent.Owner, slot);
+    }
+
+    /// <summary>
+    /// How many spesos are in the machine's cash slot, ready to pay for items or to come back as change.
+    /// </summary>
+    public int GetCredit(EntityUid machine)
+    {
+        return _itemSlots.TryGetSlot(machine, CashSlot, out var slot) && slot.Item is { } cash
+            ? _stack.GetCount(cash)
+            : 0;
+    }
+
+    /// <summary>
+    /// Whether the user tapped a card on the machine and pays with it.
+    /// </summary>
+    public bool PaysByCard(PaidVendingMachineComponent machine, EntityUid user)
+    {
+        return machine.CardUser == user && machine.Card != null;
+    }
+
+    /// <summary>
+    /// Cash put in switches the user to paying with cash and is added to the cash already inside, like the slot machine
+    /// does. A tapped ID card, or a PDA with one, switches the user to paying with that card and opens the machine.
+    /// </summary>
+    private void OnInteractUsing(Entity<PaidVendingMachineComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled || ent.Comp.AllItemsFree)
+            return;
+
+        if (HasComp<CashComponent>(args.Used))
+        {
+            ForgetCard(ent, args.User);
+
+            // An empty slot takes the cash itself, after this handler.
+            if (!_itemSlots.TryGetSlot(ent.Owner, CashSlot, out var slot)
+                || slot.Item is not { } cash
+                || !_stack.TryMergeStacks(args.Used, cash, out _))
+                return;
+
+            args.Handled = true;
+            _audio.PlayPredicted(slot.InsertSound, ent.Owner, args.User);
+            return;
+        }
+
+        if (!_idCard.TryGetIdCard(args.Used, out var card))
+            return;
+
+        args.Handled = true;
+        ent.Comp.CardUser = args.User;
+        ent.Comp.Card = card;
+        Dirty(ent);
+        // The server opens the window: a predicted open would be raised again on the server.
+        if (_net.IsServer)
+            _ui.OpenUi(ent.Owner, VendingMachineUiKey.Key, args.User);
+
+        OnCardTapped(ent, args.User, card);
+    }
+
+    /// <summary>
+    /// Tells the user which account the tapped card pays from, or that it can't pay. Only the server knows the accounts.
+    /// </summary>
+    protected virtual void OnCardTapped(Entity<PaidVendingMachineComponent> machine, EntityUid user, EntityUid card)
+    {
+    }
+
+    /// <summary>
+    /// The card payment lasts while the user has the machine open.
+    /// </summary>
+    private void OnUiClosed(Entity<PaidVendingMachineComponent> ent, ref BoundUIClosedEvent args)
+    {
+        ForgetCard(ent, args.Actor);
+    }
+
+    protected void ForgetCard(Entity<PaidVendingMachineComponent> ent, EntityUid user)
+    {
+        if (ent.Comp.CardUser != user)
+            return;
+
+        ent.Comp.CardUser = null;
+        ent.Comp.Card = null;
+        Dirty(ent);
+    }
+
+    private void OnEjectCash(Entity<PaidVendingMachineComponent> ent, ref PaidVendEjectCashMessage args)
+    {
+        if (_itemSlots.TryGetSlot(ent.Owner, CashSlot, out var slot) && slot.HasItem)
+            _itemSlots.TryEjectToHands(ent.Owner, slot, args.Actor);
+    }
+
+    private void OnExamined(Entity<PaidVendingMachineComponent> ent, ref ExaminedEvent args)
+    {
+        var credit = GetCredit(ent);
+        if (credit > 0)
+            args.PushMarkup(Loc.GetString("paid-vending-examine-credit", ("amount", credit)));
     }
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)

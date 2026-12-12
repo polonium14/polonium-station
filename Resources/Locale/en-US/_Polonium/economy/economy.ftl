@@ -10,6 +10,18 @@ paid-vending-no-account = You need an ID card with a bank account to pay here.
 paid-vending-insufficient-funds = Not enough money: this costs { $price } spesos and you have { $balance }.
 paid-vending-paid = Paid { $price } spesos.
 paid-vending-frozen = Your account is frozen, so it can't pay.
+paid-vending-pay-first = Put cash into the machine or tap your ID card on it first.
+paid-vending-not-enough-cash = Not enough cash: this costs { $price } spesos and the machine holds { $credit }.
+paid-vending-paid-cash = Paid { $price } spesos in cash, { $credit } left in the machine.
+paid-vending-card-tapped = Paying by card from account { $number }.
+paid-vending-card-gone = You no longer have the card you tapped. Tap it again or pay with cash.
+paid-vending-slot-cash = cash
+paid-vending-examine-credit = There are [color=yellow]{ $amount } spesos[/color] in the machine.
+paid-vending-eject-cash = Return change
+paid-vending-screen-card = PAYING BY CARD
+paid-vending-screen-cash = PAYING IN CASH
+paid-vending-screen-pay = CASH OR CARD
+paid-vending-screen-credit = CASH: { $amount }
 vending-machine-keypad-price = { $price } sp
 vending-machine-keypad-price-tooltip = Price: { $price } spesos, paid with your ID card.
 

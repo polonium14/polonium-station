@@ -10,6 +10,18 @@ paid-vending-no-account = Żeby tu zapłacić, potrzebujesz karty ID z kontem ba
 paid-vending-insufficient-funds = Za mało pieniędzy: to kosztuje { $price } spesos, a masz { $balance }.
 paid-vending-paid = Zapłacono { $price } spesos.
 paid-vending-frozen = Twoje konto jest zamrożone, więc nie można nim płacić.
+paid-vending-pay-first = Najpierw wrzuć gotówkę do automatu albo przyłóż do niego kartę ID.
+paid-vending-not-enough-cash = Za mało gotówki: to kosztuje { $price } spesos, a w automacie jest { $credit }.
+paid-vending-paid-cash = Zapłacono { $price } spesos gotówką, w automacie zostało { $credit }.
+paid-vending-card-tapped = Płatność kartą z konta { $number }.
+paid-vending-card-gone = Nie masz już przyłożonej karty. Przyłóż ją jeszcze raz albo zapłać gotówką.
+paid-vending-slot-cash = gotówka
+paid-vending-examine-credit = W automacie jest [color=yellow]{ $amount } spesos[/color].
+paid-vending-eject-cash = Wydaj resztę
+paid-vending-screen-card = PŁACISZ KARTĄ
+paid-vending-screen-cash = PŁACISZ GOTÓWKĄ
+paid-vending-screen-pay = GOTÓWKA ALBO KARTA
+paid-vending-screen-credit = GOTÓWKA: { $amount }
 vending-machine-keypad-price = { $price } sp
 vending-machine-keypad-price-tooltip = Cena: { $price } spesos, płatne kartą ID.
 
