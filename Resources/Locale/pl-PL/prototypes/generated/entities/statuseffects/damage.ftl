@@ -4,5 +4,5 @@ ent-StatusEffectRadiationProtection = ochrona przed promieniowaniem
     .desc = { ent-StatusEffectDamageModifierBase.desc }
 ent-StatusEffectDamageModifierDebuffBase = { ent-StatusEffectDamageModifierBase }
     .desc = { ent-StatusEffectDamageModifierBase.desc }
-ent-StatusEffectFrail = frailty
+ent-StatusEffectFrail = osłabienie
     .desc = { ent-StatusEffectDamageModifierDebuffBase.desc }

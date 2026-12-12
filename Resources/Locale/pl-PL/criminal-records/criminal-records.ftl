@@ -1,4 +1,4 @@
-criminal-records-console-window-title = Komputer Kart Karnych
+criminal-records-console-window-title = Konsola do rejestrów kryminalnych
 criminal-records-console-records-list-title = Członkowie załogi
 criminal-records-console-select-record-info = Wybierz kartę.
 criminal-records-console-no-records = Nie znaleziono żadnych kart!
@@ -36,16 +36,16 @@ criminal-records-permission-denied = Brak uprawnień
 
 criminal-records-console-wanted = { $name } ({ $job }) został oznaczony jako poszukiwany przez { $officer } za: { $reason }.
 criminal-records-console-not-wanted = { $officer } usunął status poszukiwanego z { $name } ({ $job }).
-criminal-records-console-suspected = { $officer } oznaczył { $name } ({ $job }) jako podejrzanego z powodu: { $reason }
+criminal-records-console-suspected = { $officer } oznaczył { $name } ({ $job }) jako podejrzanego z powodu: { $reason }.
 criminal-records-console-not-suspected = { $name } ({ $job }) został oczyszczony z podejrzeń przez { $officer }.
 criminal-records-console-detained = { $name } ({ $job }) został zatrzymany przez { $officer }.
 criminal-records-console-released = { $name } ({ $job }) został wypuszczony przez { $officer }.
 criminal-records-console-paroled = { $name } ({ $job }) został warunkowo zwolniony przez { $officer }.
 criminal-records-console-not-parole = { $officer } usunął status warunkowego zwolnienia z { $name } ({ $job }).
-criminal-records-console-hostile = { $name } ({ $job }) został oznaczony jako wróg przez: { $officer } for: { $reason }.
-criminal-records-console-not-hostile = { $name } ({ $job }) nie jest już oznaczony jako wróg przez: { $officer }.
-criminal-records-console-eliminated = { $name } ({ $job }) Został oznaczony jako wyeliminowany przez: { $officer }.
-criminal-records-console-not-eliminated = { $name } ({ $job }) nie jest już oznaczony jako wyeliminowany przez: { $officer }
+criminal-records-console-hostile = { $name } ({ $job }) został oznaczony jako wróg przez { $officer } za: { $reason }.
+criminal-records-console-not-hostile = { $officer } usunął status wroga z { $name } ({ $job }).
+criminal-records-console-eliminated = { $name } ({ $job }) został oznaczony jako wyeliminowany przez { $officer }.
+criminal-records-console-not-eliminated = { $officer } usunął status wyeliminowanego z { $name } ({ $job }).
 criminal-records-console-unknown-officer = <nieznany>
 
 ## Filters

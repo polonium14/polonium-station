@@ -1,2 +1,2 @@
 ent-OperatingTable = stół operacyjny
-    .desc = Used for advanced Medyczny procedures.
+    .desc = Specjalny stół medyczny do przeprowadzania operacji. Przyspiesza etapy zabiegu u pacjenta przypiętego do stołu.
