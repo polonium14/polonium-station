@@ -35,8 +35,8 @@ public sealed partial class PaidVendingSystem : SharedPaidVendingSystem
     {
         var itemName = _proto.TryIndex(item, out var itemProto) ? itemProto.Name : item.Id;
 
-        if (PaysByCard(machine.Comp, user))
-            return TryPayByCard(machine, user, machine.Comp.Card!.Value, item, itemName, price);
+        if (machine.Comp.Cards.TryGetValue(user, out var card))
+            return TryPayByCard(machine, user, card, item, itemName, price);
 
         var credit = GetCredit(machine);
         if (credit == 0)

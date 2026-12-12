@@ -208,6 +208,84 @@ public sealed class PaidVendingTest : GameTest
     }
 
     /// <summary>
+    /// Everyone at the machine keeps their own payment: another user tapping a card or putting cash in doesn't end
+    /// the first user's card payment, so the first user's purchase still comes from their account, not the cash inside.
+    /// </summary>
+    [Test]
+    public async Task TwoUsersKeepTheirOwnCards()
+    {
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+        var map = await Pair.CreateTestMap();
+
+        var paid = entMan.System<PaidVendingSystem>();
+        var bank = entMan.System<PersonalBankSystem>();
+        var vending = entMan.System<SharedVendingMachineSystem>();
+        var power = entMan.System<SharedPowerReceiverSystem>();
+        var interaction = entMan.System<SharedInteractionSystem>();
+        var hands = entMan.System<SharedHandsSystem>();
+        var mindSystem = entMan.System<SharedMindSystem>();
+
+        EntityUid machine = default;
+        EntityUid alice = default, aliceCard = default, bob = default, bobCard = default;
+        PersonalBankAccount aliceAccount = default!, bobAccount = default!;
+
+        await server.WaitPost(() =>
+        {
+            var coords = new MapCoordinates(Vector2.Zero, map.MapId);
+            var station = entMan.Spawn();
+            entMan.AddComponent<StationDataComponent>(station);
+            entMan.AddComponent<StationBankAccountComponent>(station);
+            var personalBank = entMan.AddComponent<PersonalBankComponent>(station);
+            entMan.System<ServerStationSystem>().AddGridToStation(station, map.Grid);
+
+            (alice, aliceCard, aliceAccount) = SpawnCustomer("Anna Nowak");
+            (bob, bobCard, bobAccount) = SpawnCustomer("Jan Kowalski");
+
+            machine = entMan.SpawnEntity(Cigs, new EntityCoordinates(map.Grid, Vector2.Zero));
+            power.SetNeedsPower(machine, false);
+
+            (EntityUid, EntityUid, PersonalBankAccount) SpawnCustomer(string name)
+            {
+                var mob = entMan.SpawnEntity(Mob, coords);
+                var card = entMan.SpawnEntity(IdCard, coords);
+                Assert.That(hands.TryPickupAnyHand(mob, card));
+                var mind = mindSystem.CreateMind(null, name);
+                mindSystem.TransferTo(mind, mob);
+                return (mob, card, bank.OpenAccount((station, personalBank), name, Engineer, card, mind, null));
+            }
+        });
+
+        await Pair.RunTicksSync(5);
+
+        await server.WaitAssertion(() =>
+        {
+            var paidComp = entMan.GetComponent<PaidVendingMachineComponent>(machine);
+            var vendComp = entMan.GetComponent<VendingMachineComponent>(machine);
+            var coords = entMan.GetComponent<TransformComponent>(machine).Coordinates;
+            var price = paid.GetPrice(CigPack)!.Value;
+            var aliceStart = aliceAccount.Balance;
+            var bobStart = bobAccount.Balance;
+
+            interaction.InteractUsing(alice, aliceCard, machine, coords, false, false);
+            interaction.InteractUsing(bob, bobCard, machine, coords, false, false);
+            Assert.That(paid.PaysByCard(paidComp, alice), "Another user's card doesn't end the first user's card payment.");
+            Assert.That(paid.PaysByCard(paidComp, bob));
+
+            var cash = entMan.SpawnEntity(Cash, entMan.GetComponent<TransformComponent>(bob).Coordinates);
+            Assert.That(hands.TryPickupAnyHand(bob, cash));
+            interaction.InteractUsing(bob, cash, machine, coords, false, false);
+            Assert.That(paid.PaysByCard(paidComp, bob), Is.False, "Cash switches only the user who put it in.");
+            Assert.That(paid.PaysByCard(paidComp, alice));
+
+            vending.AuthorizedVend(machine, alice, InventoryType.Regular, CigPack, vendComp);
+            Assert.That(aliceAccount.Balance, Is.EqualTo(aliceStart - price), "The first user still pays from their account.");
+            Assert.That(bobAccount.Balance, Is.EqualTo(bobStart));
+            Assert.That(paid.GetCredit(machine), Is.EqualTo(100), "The other user's cash stays in the machine.");
+        });
+    }
+
+    /// <summary>
     /// Cash put into the machine pays for items without any account and goes to Service. Too little cash refuses the
     /// item, more cash adds to the cash inside, and the change comes back.
     /// </summary>

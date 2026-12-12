@@ -89,7 +89,7 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
     /// </summary>
     public bool PaysByCard(PaidVendingMachineComponent machine, EntityUid user)
     {
-        return machine.CardUser == user && machine.Card != null;
+        return machine.Cards.ContainsKey(user);
     }
 
     /// <summary>
@@ -120,8 +120,7 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
             return;
 
         args.Handled = true;
-        ent.Comp.CardUser = args.User;
-        ent.Comp.Card = card;
+        ent.Comp.Cards[args.User] = card;
         Dirty(ent);
         // The server opens the window: a predicted open would be raised again on the server.
         if (_net.IsServer)
@@ -147,12 +146,8 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
 
     protected void ForgetCard(Entity<PaidVendingMachineComponent> ent, EntityUid user)
     {
-        if (ent.Comp.CardUser != user)
-            return;
-
-        ent.Comp.CardUser = null;
-        ent.Comp.Card = null;
-        Dirty(ent);
+        if (ent.Comp.Cards.Remove(user))
+            Dirty(ent);
     }
 
     private void OnEjectCash(Entity<PaidVendingMachineComponent> ent, ref PaidVendEjectCashMessage args)
