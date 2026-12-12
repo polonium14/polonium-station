@@ -9,8 +9,6 @@ nanobank-transfer-button = Wyślij
 nanobank-tab-account = Konto
 nanobank-tab-shop = Zakupy
 
-nanobank-login-header = Logowanie
-nanobank-login-account = Konto { $number }
 nanobank-login-button = Zaloguj się
 nanobank-login-attempts = Pozostałe próby do blokady: { $attempts }
 nanobank-login-locked = Zablokowane do { $time }.
@@ -41,7 +39,7 @@ nanobank-cash-hint = Gotówkę wypłacasz i wpłacasz w bankomacie.
 nanobank-shop-hint = Skrzynię przywiezie Cargo. Bez zwrotów.
 nanobank-shop-search-placeholder = Szukaj
 nanobank-shop-category-all = Wszystkie
-nanobank-shop-price = { $price } spesos
+nanobank-currency = spesos
 nanobank-shop-empty = Nic nie pasuje do wyszukiwania.
 nanobank-shop-reason-placeholder = Powód (opcjonalnie)
 nanobank-shop-pay-button = Zapłać { $price } spesos

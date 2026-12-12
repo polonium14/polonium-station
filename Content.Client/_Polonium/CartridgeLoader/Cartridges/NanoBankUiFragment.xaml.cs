@@ -202,7 +202,7 @@ public sealed partial class NanoBankUiFragment : BoxContainer
     }
 
     /// <summary>
-    /// Switches between the account, the shop and the contracts; the open one gets the deep blue button.
+    /// Switches between the account, the shop and the contracts; the open tab is underlined.
     /// </summary>
     private void ShowTab(Tab tab)
     {
@@ -216,9 +216,10 @@ public sealed partial class NanoBankUiFragment : BoxContainer
 
     private static void SetTabStyle(Button button, bool open)
     {
-        // Only the Blankiet class changes: the button's own base class has to stay.
-        button.RemoveStyleClass(open ? BlankietStyleClass.ButtonSecondary : BlankietStyleClass.ButtonBank);
-        button.AddStyleClass(open ? BlankietStyleClass.ButtonBank : BlankietStyleClass.ButtonSecondary);
+        if (open)
+            button.AddStyleClass(BlankietStyleClass.BankTabOpen);
+        else
+            button.RemoveStyleClass(BlankietStyleClass.BankTabOpen);
     }
 
     public void UpdateState(NanoBankUiState state)
@@ -245,11 +246,9 @@ public sealed partial class NanoBankUiFragment : BoxContainer
 
         UpdateShop(state);
 
-        OwnerLabel.Text = state.OwnerName;
-        NumberLabel.Text = Loc.GetString("nanobank-login-account", ("number", state.AccountNumber));
+        AccountBalance.SetAccount(state.OwnerName, state.AccountNumber);
         AccountBalance.SetBalance(state.Balance);
-
-        SetMarkup(SalaryLabel, state.NextPayday is { } payday
+        AccountBalance.SetNote(state.NextPayday is { } payday
             ? Loc.GetString("nanobank-salary", ("salary", state.Salary), ("time", PersonalBankHistoryRow.FormatTime(payday)))
             : Loc.GetString("nanobank-salary-not-started", ("salary", state.Salary)));
 
@@ -285,8 +284,7 @@ public sealed partial class NanoBankUiFragment : BoxContainer
 
     private void UpdateLogin(NanoBankUiState state)
     {
-        LoginOwnerLabel.Text = state.OwnerName;
-        LoginNumberLabel.Text = Loc.GetString("nanobank-login-account", ("number", state.AccountNumber));
+        LoginBalance.SetAccount(state.OwnerName, state.AccountNumber);
         LoginBalance.SetBalance(state.Balance);
 
         LoginErrorLabel.Visible = state.Error != null;
@@ -365,7 +363,7 @@ public sealed partial class NanoBankUiFragment : BoxContainer
 
     private Control CreateContractRow(BankContractEntry contract, bool arbiter)
     {
-        var column = new BoxContainer { Orientation = LayoutOrientation.Vertical, SeparationOverride = 2, Margin = new Thickness(6, 4) };
+        var column = new BoxContainer { Orientation = LayoutOrientation.Vertical, SeparationOverride = 4, Margin = new Thickness(4, 4) };
 
         var top = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 8 };
         top.AddChild(new Label
@@ -375,16 +373,12 @@ public sealed partial class NanoBankUiFragment : BoxContainer
             HorizontalExpand = true,
             ClipText = true,
         });
-        top.AddChild(new Label
-        {
-            Text = Loc.GetString("nanobank-amount", ("amount", contract.Reward)),
-            StyleClasses = { BlankietStyleClass.MoneyIn },
-        });
+        top.AddChild(BankRows.CreateAmount(contract.Reward, BlankietStyleClass.MoneyIn));
         column.AddChild(top);
 
         if (contract.Description.Length > 0)
         {
-            var description = new RichTextLabel { HorizontalExpand = true };
+            var description = new RichTextLabel { HorizontalExpand = true, StyleClasses = { BlankietStyleClass.Body } };
             description.SetMessage(FormattedMessage.FromUnformatted(contract.Description), BlankietColors.Text);
             column.AddChild(description);
         }
@@ -394,7 +388,7 @@ public sealed partial class NanoBankUiFragment : BoxContainer
             : Loc.GetString("nanobank-contract-status-open", ("poster", contract.PosterName));
         column.AddChild(new Label { Text = status, StyleClasses = { BlankietStyleClass.Muted }, ClipText = true });
 
-        var buttons = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 6 };
+        var buttons = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 8, Margin = new Thickness(0, 4, 0, 0) };
         var open = contract.Status == BankContractStatus.Open;
         if (contract.Mine && open)
             AddContractButton(buttons, contract, BankContractAction.Cancel, "nanobank-contract-cancel", false);
@@ -515,12 +509,7 @@ public sealed partial class NanoBankUiFragment : BoxContainer
             VerticalAlignment = VAlignment.Center,
             ClipText = true,
         });
-        content.AddChild(new Label
-        {
-            Text = Loc.GetString("nanobank-shop-price", ("price", _catalog.GetPrice(_station, product))),
-            StyleClasses = { BlankietStyleClass.Mono },
-            VerticalAlignment = VAlignment.Center,
-        });
+        content.AddChild(BankRows.CreateAmount(_catalog.GetPrice(_station, product), BlankietStyleClass.BankFigure));
 
         var row = new ContainerButton
         {
