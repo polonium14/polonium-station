@@ -1,9 +1,9 @@
 # Command
 job-description-captain = Utrzymuj funkcjonowanie stację, zlecaj zadania do innych szefów, i wywieraj swoją wolę.
 job-description-ce = Zarządzaj zasobami i personelem działu Inżynierii, żeby stacja pozostała nienaruszona, sprawna i zdatna do zamieszkania.
-job-description-cmo = Zarządzaj zasobami i personelem departamentu medycznego aby utrzymać załogę przy życiu.
+job-description-cmo = Zarządzaj zasobami i personelem działu medycznego, aby załoga stacji pozostała przy życiu i w dobrym zdrowiu.
 job-description-hop = Zajmuj się uczciwym przypisywaniem dostępu przy pomocy swojej konsoli ID, zarządzaj departamentem serwisu i opiekuj się Ianem.
-job-description-hos = Zarządzaj siłami ochrony aby byly efektywni, tłum sprzeciwy, i dbaj o bezpieczeństwo innych szefów.
+job-description-hos = Zarządzaj zasobami i personelem Ochrony, aby załoga stacji pozostała bezpieczna i przestrzegała prawa.
 job-description-qm = Zarządzaj zasobami i personelem działu Logistyki, żeby stacja była dobrze zaopatrzona i żeby pieniądze wciąż płynęły.
 job-description-rd = Zarządzaj departamentem rozwoju, odblokowywuj technologie, pozyskuj i badaj artefakty oraz przeprowadzaj eksperymenty.
 # Cargo
@@ -14,20 +14,20 @@ job-description-atmostech = Dbaj o to, żeby na stacji było czym oddychać, utr
 job-description-engineer = Dbaj o działanie sieci energetycznej stacji, naprawiaj uszkodzenia oraz prowadź remonty i rozbudowę.
 job-description-technical-assistant = Naucz się podstaw utrzymywania zasilania stacji i naprawiania uszkodzeń konstrukcji.
 # Medical
-job-description-chemist = Produkuj leki do pracy doktorów, wynajduj etycznie wątpliwe rzadkie chemikalia, i produkuj narzędzia wojny gdy wrogowie pojawią się na stacji.
-job-description-doctor = Diagnozuj i lecz załogantów przy pomocy chemikaliów medycznych, zaawansowanych leków i defibrylatora. Upewnij się, że martwi nie zgniją, i zwłoki są w kostnicy.
-job-description-intern = Naucz się podstaw podawania lekarstw, chemikaliów i używania narzędzi medycznych.
-job-description-paramedic = Ratuj pacjentów z krytycznymi urazami z całej stacji, czasami z paza niej. Stabilizuj ich stan, a następnie przewieź ich do medbeja, po czym wróć po następnych!
-job-description-psychologist = Dawaj emocjonalne wsparcie dla ztraumatyzowanej załogi.
+job-description-chemist = Wytwarzaj leki, preparaty dla botaników i wszelkie inne chemikalia, których potrzebuje stacja.
+job-description-doctor = Diagnozuj i lecz rannych członków załogi oraz dopilnuj, by zwłoki były właściwie przechowywane w kostnicy.
+job-description-intern = Naucz się podstaw podawania leków, leczenia urazów i ratowania rannych członków załogi.
+job-description-paramedic = Ratuj ciężko rannych członków załogi, stabilizuj ich stan i przewoź ich do działu medycznego.
+job-description-psychologist = Zapewniaj załodze wsparcie emocjonalne i pomoc psychologiczną.
 # Science
 job-description-research-assistant = Naucz sie podstaw jak badać różne artefakty, anomalie i zajmować się robotyką.
 job-description-scientist = Badaj obce artefakty, odblokowywuj technologie, buduj nowe i lepsze maszyny dla stacji i uczyń wszystko bardziej efektywnym.
 job-description-roboticist = Build and maintain the station's silicons, repair IPCs, and create mechs & various cybernetic enchancements for the crew.
 # Security
-job-description-cadet = Naucz się podstaw aresztowania kryminalistów i zarządzania więzieniem. Słuchaj swoich przełożonych i czuj się wolny zadawać im pytania po jakąkolwiek pomoc.
-job-description-detective = Przeprowadzaj dochodzenia scen zbrodni przy użyciu narzędzi kryminalistycznych, aby odszukać winowajcę, i wypalić parę fajek.
-job-description-security = Łap kryminalistów i zagrożenia dla stacji, egzekwuj prawo, upewniaj się że stacja nie pogrąży się w chaosie.
-job-description-warden = Patroluj departament ochrony, upewniaj się że nikt nie kradnie z arsenału, wszyscy więźniowie mają nałożone wyroki i są wypuszczeni po ich odbyciu.
+job-description-cadet = Naucz się podstaw prowadzenia dochodzeń i aresztowania przestępców.
+job-description-detective = Badaj miejsca przestępstw narzędziami kryminalistycznymi, aby odnaleźć winnych.
+job-description-security = Stój na straży prawa, aresztuj przestępców i dopilnuj, aby na stacji nie zapanował chaos.
+job-description-warden = Strzeż działu Ochrony, zarządzaj zbrojownią i dopilnuj, aby wszyscy więźniowie mieli prawidłowo postawione zarzuty i odbyli wyrok bez incydentów.
 # Service
 job-description-bartender = Zarządzaj barem i utrzymuj go żywym, rozdawaj drinki, i słuchaj opowieści załogi.
 job-description-botanist = Siej jedzenie dla kucharza, leki dla medbeja i innych roślin aby zapewnić sobie rozrywkę.
@@ -55,5 +55,5 @@ job-description-ertleader = Prowadź JSR podczas rozwiązywania problemów z zag
 job-description-ertmedic = Upewniaj się że załoga stacji jest trzymana przy życiu i zdrowiu.
 job-description-ertsecurity = Upewniaj się że aktywne zagrożenia dla stacji zostaną zneutralizowane.
 job-description-visitor = Rozkoszuj się swoją wizytą na stacji.
-job-description-brigmedic = Walcz na tyłach departamentu ochrony, o życia swoich towarzyszy! Jesteś pierwszą i ostatnią nadzieją swojego zespołu. Niech cię Hippokrates błogosławi.
+job-description-brigmedic = Walcz o życie swoich towarzyszy na tyłach Ochrony! Jesteś pierwszą i ostatnią nadzieją swojego zespołu. Niech cię Hipokrates błogosławi.
 job-description-trainee = Naucz się, jak radzić sobie w kosmosie.

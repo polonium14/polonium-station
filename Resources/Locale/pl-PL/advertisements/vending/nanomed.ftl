@@ -1,5 +1,5 @@
 advertisement-nanomed-1 = Idź ratować życia!
-advertisement-nanomed-2 = Najlepsze rzeczy do twojego medbaya.
+advertisement-nanomed-2 = Najlepszy sprzęt dla twojego działu medycznego.
 advertisement-nanomed-3 = Tylko najlepsze narzędzia.
 advertisement-nanomed-4 = Naturalne chemikalia!
 advertisement-nanomed-5 = Te rzeczy ratują życie.

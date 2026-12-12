@@ -17,12 +17,12 @@ log-probe-scan = Pobrano logi z { $device }!
 log-probe-label-time = Czas
 log-probe-label-accessor = Odblokowane przez:
 log-probe-label-number = #
-log-probe-print-button = Wydrukuj Logi
-log-probe-printout-device = Zeskanowane Urządzenie: { $name }
+log-probe-print-button = Wydrukuj logi
+log-probe-printout-device = Zeskanowane urządzenie: { $name }
 log-probe-printout-header = Najnowsze logi:
 log-probe-printout-entry = #{ $number } / { $time } / { $accessor }
 astro-nav-program-name = AstroNaw
-med-tek-program-name = MedTech
+med-tek-program-name = MedTek
 plant-scan-program-name = RoślinSkan
 
 # NanoTask cartridge
@@ -72,24 +72,26 @@ nano-task-printed-high-priority = [bold]Priorytet[/bold]: [color=red]Wysoki[/col
 nano-task-printed-medium-priority = [bold]Priorytet[/bold]: Średni
 nano-task-printed-low-priority = [bold]Priorytet[/bold]: Niski
 # Wanted list cartridge
-wanted-list-program-name = Lista Poszukiwanych
-wanted-list-label-no-records = Jest wszystko dobrze, żołnierzu!
-wanted-list-search-placeholder = Szukaj poprzez imie i status
+wanted-list-program-name = Lista poszukiwanych
+wanted-list-label-no-records = Wszystko spokojnie, kowboju.
+wanted-list-search-placeholder = Szukaj po imieniu i statusie
 wanted-list-age-label = [color=darkgray]Wiek:[/color] [color=white]{ $age }[/color]
 wanted-list-job-label = [color=darkgray]Zawód:[/color] [color=white]{ $job }[/color]
 wanted-list-species-label = [color=darkgray]Gatunek:[/color] [color=white]{ $species }[/color]
 wanted-list-gender-label = [color=darkgray]Płeć:[/color] [color=white]{ $gender }[/color]
 wanted-list-reason-label = [color=darkgray]Powód:[/color] [color=white]{ $reason }[/color]
-wanted-list-unknown-reason-label = Nieznany Powód
+wanted-list-unknown-reason-label = nieznany powód
 wanted-list-initiator-label = [color=darkgray]Inicjator:[/color] [color=white]{ $initiator }[/color]
-wanted-list-unknown-initiator-label = Nieznany Inicjator
+wanted-list-unknown-initiator-label = nieznany inicjator
 wanted-list-status-label = [color=darkgray]status:[/color] { $status ->
         [suspected] [color=yellow]podejrzany[/color]
         [wanted] [color=red]poszukiwany[/color]
         [detained] [color=#b18644]zatrzymany[/color]
-        [paroled] [color=green]zwol. warunkowo[/color]
-        [discharged] [color=green]zwoloniony[/color]
-       *[other] nic
+        [paroled] [color=green]warunkowo zwolniony[/color]
+        [discharged] [color=green]zwolniony[/color]
+        [hostile] [color=darkred]wróg[/color]
+        [eliminated] [color=gray]wyeliminowany[/color]
+       *[other] brak
     }
 wanted-list-history-table-time-col = Czas
 wanted-list-history-table-reason-col = Przestępstwo
