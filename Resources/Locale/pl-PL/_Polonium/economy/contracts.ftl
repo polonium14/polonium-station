@@ -1,10 +1,9 @@
 nanobank-tab-contracts = Zlecenia
-nanobank-contracts-hint = Płatne zadania dla załogi. Nagroda od razu schodzi z konta i trafia do wykonawcy, gdy potwierdzisz wykonanie. Minimum {$min} spesos, opłata {$fee}%.
+nanobank-contracts-hint = Płatne zadania dla załogi. Nagroda od razu schodzi z konta i trafia do wykonawcy, gdy potwierdzisz wykonanie. Minimum {$min} spesos.
 nanobank-contract-title-placeholder = Co trzeba zrobić
 nanobank-contract-description-placeholder = Szczegóły (opcjonalnie)
 nanobank-contract-reward-placeholder = Nagroda
 nanobank-contract-post-button = Wystaw
-nanobank-contract-post-button-cost = Wystaw za {$cost} spesos
 nanobank-contracts-empty = Na tablicy nie ma zleceń.
 nanobank-contract-status-open = Wystawia: {$poster} · wolne
 nanobank-contract-status-taken = Wystawia: {$poster} · wykonuje: {$taker}

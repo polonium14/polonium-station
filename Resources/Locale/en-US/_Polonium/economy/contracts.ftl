@@ -1,10 +1,9 @@
 nanobank-tab-contracts = Contracts
-nanobank-contracts-hint = Paid tasks for the crew. The reward leaves your account at once and goes to whoever does the job when you confirm it. Minimum {$min} spesos, fee {$fee}%.
+nanobank-contracts-hint = Paid tasks for the crew. The reward leaves your account at once and goes to whoever does the job when you confirm it. Minimum {$min} spesos.
 nanobank-contract-title-placeholder = What needs doing
 nanobank-contract-description-placeholder = Details (optional)
 nanobank-contract-reward-placeholder = Reward
 nanobank-contract-post-button = Post
-nanobank-contract-post-button-cost = Post for {$cost} spesos
 nanobank-contracts-empty = No contracts on the board.
 nanobank-contract-status-open = Posted by {$poster} · open
 nanobank-contract-status-taken = Posted by {$poster} · taken by {$taker}

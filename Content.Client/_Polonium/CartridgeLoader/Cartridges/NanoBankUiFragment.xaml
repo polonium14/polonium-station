@@ -129,7 +129,7 @@
                                                    StyleClasses="BlankietField BlankietBankField" HorizontalExpand="True"/>
                         <controls:BlankietLineEdit Name="ContractRewardEdit" PlaceHolder="{Loc 'nanobank-contract-reward-placeholder'}"
                                                    StyleClasses="BlankietField BlankietBankField" MinWidth="80"/>
-                        <Button Name="ContractPostButton" StyleClasses="BlankietButtonBank"/>
+                        <Button Name="ContractPostButton" Text="{Loc 'nanobank-contract-post-button'}" StyleClasses="BlankietButtonBank"/>
                     </BoxContainer>
                     <PanelContainer StyleClasses="BlankietBankRule"/>
                     <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">

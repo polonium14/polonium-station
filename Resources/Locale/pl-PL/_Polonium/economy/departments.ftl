@@ -15,7 +15,7 @@ nanobank-error-not-in-department = Ta osoba nie należy do działu.
 nanobank-history-bonus = Premia od: {$counterparty}
 
 department-contracts-tab-title = Zlecenia
-department-contracts-hint = Zlecenia opłaca konto działu: {$department}. Nagroda i opłata {$fee}% wliczają się do limitu premii i zleceń: w tym cyklu dział może jeszcze wydać {$limit} spesos. Najmniejsza nagroda to {$min} spesos.
+department-contracts-hint = Zlecenia opłaca konto działu: {$department}. Nagroda wlicza się do limitu premii i zleceń: w tym cyklu dział może jeszcze wydać {$limit} spesos. Najmniejsza nagroda to {$min} spesos.
 department-contracts-section-post = Nowe zlecenie
 department-contracts-section-list = Zlecenia działu
 department-contracts-empty = Dział nie ma otwartych zleceń.

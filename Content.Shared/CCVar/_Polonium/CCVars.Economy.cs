@@ -63,12 +63,6 @@ public sealed partial class CCVars
         CVarDef.Create("economy.contract_min_reward", 20, CVar.SERVERONLY);
 
     /// <summary>
-    /// Fee for posting a contract, as a fraction of its reward, rounded up. The fee leaves the round and isn't refunded.
-    /// </summary>
-    public static readonly CVarDef<float> EconomyContractFee =
-        CVarDef.Create("economy.contract_fee", 0.05f, CVar.SERVERONLY);
-
-    /// <summary>
     /// How many unfinished contracts one account can have posted at once, against spam.
     /// </summary>
     public static readonly CVarDef<int> EconomyContractMaxOpen =

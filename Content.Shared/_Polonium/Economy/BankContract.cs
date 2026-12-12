@@ -3,21 +3,12 @@ using Robust.Shared.Serialization;
 namespace Content.Shared._Polonium.Economy;
 
 /// <summary>
-/// Limits and fees of contracts on the NanoBank contract board, shared so the PDA shows what the server charges.
+/// Limits of contracts on the NanoBank contract board, shared so the PDA checks the same lengths as the server.
 /// </summary>
 public static class BankContracts
 {
     public const int MaxTitleLength = 50;
     public const int MaxDescriptionLength = 200;
-
-    /// <summary>
-    /// Fee for posting a contract, rounded up. Counted in decimal, because 5% of 40 in floating point
-    /// is a hair above 2 and would round up to 3.
-    /// </summary>
-    public static int GetFee(int reward, float fee)
-    {
-        return (int) Math.Ceiling(reward * (decimal) fee);
-    }
 }
 
 [Serializable, NetSerializable]

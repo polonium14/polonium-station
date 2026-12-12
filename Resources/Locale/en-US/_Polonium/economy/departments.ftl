@@ -15,7 +15,7 @@ nanobank-error-not-in-department = This person doesn't belong to the department.
 nanobank-history-bonus = Bonus from {$counterparty}
 
 department-contracts-tab-title = Contracts
-department-contracts-hint = Contracts are paid from the account of {$department}. The reward and the {$fee}% fee count towards the limit of bonuses and contracts: the department can still spend {$limit} spesos in this pay cycle. The smallest reward is {$min} spesos.
+department-contracts-hint = Contracts are paid from the account of {$department}. The reward counts towards the limit of bonuses and contracts: the department can still spend {$limit} spesos in this pay cycle. The smallest reward is {$min} spesos.
 department-contracts-section-post = New contract
 department-contracts-section-list = The department's contracts
 department-contracts-empty = The department has no open contracts.

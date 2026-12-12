@@ -135,11 +135,6 @@ public sealed class AccountingConsoleUiState(bool authorized, string? cardName) 
     /// Smallest reward of a new contract.
     /// </summary>
     public int ContractMinReward;
-
-    /// <summary>
-    /// Fee for posting a contract, as a fraction of its reward.
-    /// </summary>
-    public float ContractFee;
 }
 
 [Serializable, NetSerializable]

@@ -27,7 +27,6 @@ public sealed partial class DepartmentContractsPanel : BoxContainer
     public event Action<int, int, BankContractAction>? OnAction;
 
     private int _minReward;
-    private float _fee;
     private int _limit;
 
     /// <summary>
@@ -73,14 +72,12 @@ public sealed partial class DepartmentContractsPanel : BoxContainer
     public void UpdateState(AccountingConsoleUiState state)
     {
         _minReward = state.ContractMinReward;
-        _fee = state.ContractFee;
         _limit = state.DepartmentLimit;
 
         SetHint(HintLabel, Loc.GetString("department-contracts-hint",
             ("department", state.Departments),
             ("limit", state.DepartmentLimit),
-            ("min", state.ContractMinReward),
-            ("fee", (int) MathF.Round(state.ContractFee * 100))));
+            ("min", state.ContractMinReward)));
 
         ErrorLabel.Visible = state.Error != null;
         if (state.Error is { } error)
@@ -123,18 +120,16 @@ public sealed partial class DepartmentContractsPanel : BoxContainer
     }
 
     /// <summary>
-    /// Shows what posting costs the department: the reward plus the fee.
+    /// The reward must fit in what the department can still spend in this pay cycle; the button says so.
     /// </summary>
     private void UpdateForm()
     {
         var hasReward = int.TryParse(RewardEdit.Text, out var reward);
-        var cost = hasReward ? (long) reward + BankContracts.GetFee(reward, _fee) : 0;
-        PostButton.Text = !hasReward
-            ? Loc.GetString("nanobank-contract-post-button")
-            : cost > _limit
-                ? Loc.GetString("department-contracts-over-limit", ("cost", cost))
-                : Loc.GetString("nanobank-contract-post-button-cost", ("cost", cost));
-        PostButton.Disabled = TitleEdit.Text.Trim().Length == 0 || !hasReward || reward < _minReward || cost > _limit;
+        var overLimit = hasReward && reward > _limit;
+        PostButton.Text = overLimit
+            ? Loc.GetString("department-contracts-over-limit", ("cost", reward))
+            : Loc.GetString("nanobank-contract-post-button");
+        PostButton.Disabled = TitleEdit.Text.Trim().Length == 0 || !hasReward || reward < _minReward || overLimit;
     }
 
     private Control CreateRow(BankContractEntry contract)

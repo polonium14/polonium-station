@@ -118,11 +118,6 @@ public sealed class NanoBankUiState(NanoBankStatus status) : BoundUserInterfaceS
     /// Smallest reward of a new contract.
     /// </summary>
     public int ContractMinReward;
-
-    /// <summary>
-    /// Fee for posting a contract, as a fraction of its reward.
-    /// </summary>
-    public float ContractFee;
 }
 
 /// <summary>
@@ -170,7 +165,7 @@ public sealed class NanoBankPayFineMessage(int fineId) : CartridgeMessageEvent
 }
 
 /// <summary>
-/// Posts a contract on the station's board. The reward and the fee leave the account at once.
+/// Posts a contract on the station's board. The reward leaves the account at once.
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class NanoBankContractPostMessage(string title, string description, int reward) : CartridgeMessageEvent

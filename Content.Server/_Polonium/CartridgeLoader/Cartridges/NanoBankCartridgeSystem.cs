@@ -366,7 +366,6 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
     {
         state.Arbiter = IsArbiter(ent, loader);
         state.ContractMinReward = _contracts.MinReward;
-        state.ContractFee = _contracts.Fee;
 
         var contracts = _contracts.GetContracts(station);
         for (var i = contracts.Count - 1; i >= 0; i--)

@@ -22,7 +22,7 @@ public sealed class ContractBoardTest : GameTest
     private static readonly ProtoId<CargoAccountPrototype> Engineering = "Engineering";
 
     /// <summary>
-    /// Posting takes the reward and the fee; withdrawing an open contract returns the reward; the reward reaches
+    /// Posting takes the reward; withdrawing an open contract returns the reward; the reward reaches
     /// whoever took the contract only when the poster confirms; an arbiter settles taken contracts of others.
     /// </summary>
     [Test]
@@ -55,14 +55,13 @@ public sealed class ContractBoardTest : GameTest
                 Assert.That(poster.Balance, Is.EqualTo(1000), "Nothing is charged for a refused contract.");
 
                 Assert.That(contracts.TryPost(station, poster, "Przynieś kawę", "Do mostka", 100, user), Is.Null);
-                var fee = contracts.GetFee(100);
-                Assert.That(poster.Balance, Is.EqualTo(1000 - 100 - fee), "The reward and the fee leave the account.");
+                Assert.That(poster.Balance, Is.EqualTo(1000 - 100), "The reward leaves the account.");
 
                 var contract = contracts.GetContracts(stationUid)[0];
                 Assert.That(contracts.TryAct(station, poster, contract.Id, contract.Revision, BankContractAction.Take, false, user), Is.Not.Null,
                     "The poster can't take their own contract.");
                 Assert.That(contracts.TryAct(station, poster, contract.Id, contract.Revision, BankContractAction.Cancel, false, user), Is.Null);
-                Assert.That(poster.Balance, Is.EqualTo(1000 - fee), "Withdrawing returns the reward but not the fee.");
+                Assert.That(poster.Balance, Is.EqualTo(1000), "Withdrawing returns the whole reward.");
                 Assert.That(contracts.GetContracts(stationUid), Is.Empty);
 
                 Assert.That(contracts.TryPost(station, poster, "Napraw okno", "", 200, user), Is.Null);
@@ -124,15 +123,14 @@ public sealed class ContractBoardTest : GameTest
                     "Only real departments post contracts.");
 
                 // 20% of 1000 by default.
-                Assert.That(contracts.TryPostForDepartment(station, Engineering, "Za drogie", "", 200, "Szef", user), Is.Not.Null,
-                    "The reward and the fee must fit in the limit.");
+                Assert.That(contracts.TryPostForDepartment(station, Engineering, "Za drogie", "", 201, "Szef", user), Is.Not.Null,
+                    "The reward must fit in the limit.");
                 Assert.That(Balance(), Is.EqualTo(1000), "Nothing is charged for a refused contract.");
 
                 Assert.That(contracts.TryPostForDepartment(station, Engineering, "Napraw silnik", "", 150, "Szef", user), Is.Null);
-                var cost = 150 + contracts.GetFee(150);
-                Assert.That(Balance(), Is.EqualTo(1000 - cost), "The department pays the reward and the fee.");
-                Assert.That(bank.GetBonusLimit(station, Engineering), Is.EqualTo(200 - cost), "The contract counts towards the bonus limit.");
-                Assert.That(bank.TrySpendDepartmentMoney(station, Engineering, 50), Is.EqualTo(PersonalBankResult.BonusLimit),
+                Assert.That(Balance(), Is.EqualTo(1000 - 150), "The department pays the reward.");
+                Assert.That(bank.GetBonusLimit(station, Engineering), Is.EqualTo(200 - 150), "The contract counts towards the bonus limit.");
+                Assert.That(bank.TrySpendDepartmentMoney(station, Engineering, 51), Is.EqualTo(PersonalBankResult.BonusLimit),
                     "Bonuses and contracts share one limit.");
 
                 var contract = contracts.GetContracts(stationUid)[0];
@@ -152,7 +150,7 @@ public sealed class ContractBoardTest : GameTest
                 contract = contracts.GetContracts(stationUid)[0];
                 Assert.That(contracts.TryActForDepartment(station, Engineering, contract.Id, contract.Revision, BankContractAction.Cancel,
                     new HashSet<int>(), user), Is.Null);
-                Assert.That(Balance(), Is.EqualTo(before + 20), "A withdrawn reward goes back to the department, the fee doesn't.");
+                Assert.That(Balance(), Is.EqualTo(before + 20), "A withdrawn reward goes back to the department.");
 
                 Assert.That(contracts.TryPostForDepartment(station, Engineering, "Sporne", "", 20, "Szef", user), Is.Null);
                 before = Balance();

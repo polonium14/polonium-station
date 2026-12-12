@@ -61,13 +61,13 @@ Szef zmienia pensję, daje zaliczkę i premię tylko tym, którym pensję płaci
 Podwyżkę płaci dział z własnego budżetu, bo dotacja Centralnego Dowództwa pokrywa tylko zwykłe pensje. Szef działu nie zmieni konta żadnej karty ID, którą ma przy sobie. Kierownik Personelu sam zmienia swoją pensję, bo płaci mu Serwis. Pensji opłacanych przez Centralne Dowództwo, w tym pensji Kapitana, nie da się zmienić na konsolach stacji ani dostać na nie zaliczki. Każda zmiana zostaje w historii konta z nazwiskiem osoby, która jej dokonała.
 
 ## Tablica zleceń
-W zakładce „Zlecenia” w NanoBanku każdy może wystawić płatne zadanie dla reszty załogi, na przykład dostarczenie czegoś, zrobienie jedzenia albo naprawę. Wpisz, co trzeba zrobić, szczegóły i nagrodę, najmniej 20 spesos. Nagroda i opłata 5% od razu schodzą z twojego konta. Opłata przepada, a nagroda czeka na tablicy. Naraz możesz mieć najwyżej 3 niezakończone zlecenia.
+W zakładce „Zlecenia” w NanoBanku każdy może wystawić płatne zadanie dla reszty załogi, na przykład dostarczenie czegoś, zrobienie jedzenia albo naprawę. Wpisz, co trzeba zrobić, szczegóły i nagrodę, najmniej 20 spesos. Nagroda od razu schodzi z twojego konta i czeka na tablicy. Naraz możesz mieć najwyżej 3 niezakończone zlecenia.
 
 Ktoś przyjmuje zlecenie przyciskiem „Przyjmuję”, a gdy się rozmyśli, „Rezygnuję” zwalnia je dla innych. Kiedy praca jest zrobiona, zleceniodawca naciska „Potwierdź i zapłać” i nagroda trafia do wykonawcy. Wolne zlecenie zleceniodawca może wycofać, a nagroda wraca na jego konto.
 
 Jeśli zleceniodawca nie chce zapłacić za zrobioną pracę, spór rozstrzyga Kierownik Personelu. Z kartą ID z dostępem Kierownika Personelu w PDA widzi przy cudzych zleceniach przyciski, którymi płaci wykonawcy albo zwraca nagrodę zleceniodawcy.
 
-Szef działu może zlecić pracę komuś spoza działu, na przykład pasażerowi, i zapłacić z konta działu. Robi to w zakładce „Zlecenia” konsoli zamówień swojego działu, tak samo jak w NanoBanku. Nagroda i opłata schodzą z konta działu i liczą się do tego samego limitu co premie: w jednym cyklu wypłat dział wyda na premie i zlecenia razem najwyżej 20% swojego salda. Dział ma naraz najwyżej 3 niezakończone zlecenia. Na tablicy w NanoBanku zleceniodawcą jest dział.
+Szef działu może zlecić pracę komuś spoza działu, na przykład pasażerowi, i zapłacić z konta działu. Robi to w zakładce „Zlecenia” konsoli zamówień swojego działu, tak samo jak w NanoBanku. Nagroda schodzi z konta działu i liczy się do tego samego limitu co premie: w jednym cyklu wypłat dział wyda na premie i zlecenia razem najwyżej 20% swojego salda. Dział ma naraz najwyżej 3 niezakończone zlecenia. Na tablicy w NanoBanku zleceniodawcą jest dział.
 
 W tej zakładce szef, Kierownik Personelu i Kapitan wycofują wolne zlecenia działu i potwierdzają wykonane. Wycofana nagroda wraca na konto działu, ale limitu z tego cyklu nie zwalnia. Kto przyjął zlecenie działu, nie potwierdzi go sam: robi to ktoś inny z prawem do tej zakładki albo, w sporze, Kierownik Personelu w NanoBanku.
 

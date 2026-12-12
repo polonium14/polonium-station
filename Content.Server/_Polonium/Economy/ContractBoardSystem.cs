@@ -10,8 +10,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._Polonium.Economy;
 
 /// <summary>
-/// Contracts the crew posts for each other in NanoBank. Posting takes the reward and a fee from the poster's
-/// account; the reward waits on the board until the poster confirms the work and it goes to whoever took the
+/// Contracts the crew posts for each other in NanoBank. Posting takes the reward from the poster's account; the reward waits on the board until the poster confirms the work and it goes to whoever took the
 /// contract. An open contract can be withdrawn for the reward back. A dispute over a taken contract is settled
 /// by an arbiter, the Head of Personnel, who pays either side.
 /// A department head can also post a contract for the department on its request console: the department's account
@@ -24,7 +23,6 @@ public sealed partial class ContractBoardSystem : EntitySystem
     [Dependency] private PersonalBankSystem _bank = default!;
 
     private int _minReward;
-    private float _fee;
     private int _maxOpen;
 
     /// <summary>
@@ -32,26 +30,12 @@ public sealed partial class ContractBoardSystem : EntitySystem
     /// </summary>
     public int MinReward => _minReward;
 
-    /// <summary>
-    /// Fee for posting, as a fraction of the reward.
-    /// </summary>
-    public float Fee => _fee;
-
     public override void Initialize()
     {
         base.Initialize();
 
         Subs.CVar(_cfg, CCVars.EconomyContractMinReward, value => _minReward = Math.Max(1, value), true);
-        Subs.CVar(_cfg, CCVars.EconomyContractFee, value => _fee = Math.Clamp(value, 0f, 1f), true);
         Subs.CVar(_cfg, CCVars.EconomyContractMaxOpen, value => _maxOpen = Math.Max(1, value), true);
-    }
-
-    /// <summary>
-    /// Fee for posting a contract with the given reward.
-    /// </summary>
-    public int GetFee(int reward)
-    {
-        return BankContracts.GetFee(reward, _fee);
     }
 
     /// <summary>
@@ -63,7 +47,7 @@ public sealed partial class ContractBoardSystem : EntitySystem
     }
 
     /// <summary>
-    /// Posts a contract and takes its reward and the fee from the account.
+    /// Posts a contract and takes its reward from the account.
     /// </summary>
     /// <returns>Why it failed, or null if it was posted.</returns>
     public LocId? TryPost(Entity<PersonalBankComponent> station,
@@ -85,9 +69,7 @@ public sealed partial class ContractBoardSystem : EntitySystem
         if (CountPosted(board, account.Number, null) >= _maxOpen)
             return "contract-board-error-too-many";
 
-        // Checked as a long, so a huge reward can't overflow past the balance check.
-        var fee = GetFee(reward);
-        if ((long) reward + fee > account.Balance)
+        if (reward > account.Balance)
             return PersonalBankSystem.GetErrorLocId(PersonalBankResult.InsufficientFunds);
 
         var added = new BankContract
@@ -101,15 +83,15 @@ public sealed partial class ContractBoardSystem : EntitySystem
         };
         board.Contracts.Add(added);
 
-        _bank.AdjustBalance(station, account, -(reward + fee), PersonalBankTransactionKind.ContractPosted, title);
+        _bank.AdjustBalance(station, account, -reward, PersonalBankTransactionKind.ContractPosted, title);
         _adminLog.Add(LogType.Economy, LogImpact.Low,
-            $"{ToPrettyString(user):user} posted contract {added.Id} \"{title}\" for {reward} spesos (fee {fee}) from account {account.Number} ({account.OwnerName})");
+            $"{ToPrettyString(user):user} posted contract {added.Id} \"{title}\" for {reward} spesos from account {account.Number} ({account.OwnerName})");
         Changed(station);
         return null;
     }
 
     /// <summary>
-    /// Posts a contract for a department and takes its reward and the fee from the department's account. They count
+    /// Posts a contract for a department and takes its reward from the department's account. It counts
     /// towards the department's limit of bonuses and contracts in the pay cycle.
     /// </summary>
     /// <param name="postedBy">Name of the head who posted it, for the admin log.</param>
@@ -134,12 +116,7 @@ public sealed partial class ContractBoardSystem : EntitySystem
         if (CountPosted(board, null, department) >= _maxOpen)
             return "contract-board-error-too-many-department";
 
-        // Checked as a long, so a huge reward can't overflow.
-        var fee = GetFee(reward);
-        if ((long) reward + fee > int.MaxValue)
-            return PersonalBankSystem.GetErrorLocId(PersonalBankResult.BonusLimit);
-
-        var result = _bank.TrySpendDepartmentMoney(station, department, reward + fee);
+        var result = _bank.TrySpendDepartmentMoney(station, department, reward);
         if (result != PersonalBankResult.Success)
             return PersonalBankSystem.GetErrorLocId(result);
 
@@ -155,7 +132,7 @@ public sealed partial class ContractBoardSystem : EntitySystem
         board.Contracts.Add(added);
 
         _adminLog.Add(LogType.Economy, LogImpact.Medium,
-            $"{ToPrettyString(user):user} ({postedBy}) posted contract {added.Id} \"{title}\" for {reward} spesos (fee {fee}) from department {department}");
+            $"{ToPrettyString(user):user} ({postedBy}) posted contract {added.Id} \"{title}\" for {reward} spesos from department {department}");
         Changed(station);
         return null;
     }

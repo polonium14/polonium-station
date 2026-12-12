@@ -65,7 +65,6 @@ public sealed partial class NanoBankUiFragment : BoxContainer
     private int? _balanceBeforeOrder;
 
     private int _contractMinReward;
-    private float _contractFee;
 
     /// <summary>
     /// Highest contract number on the board when the player pressed post, or null when no post waits for an answer.
@@ -319,10 +318,8 @@ public sealed partial class NanoBankUiFragment : BoxContainer
     private void UpdateContracts(NanoBankUiState state)
     {
         _contractMinReward = state.ContractMinReward;
-        _contractFee = state.ContractFee;
         SetMarkup(ContractsHintLabel, FormattedMessage.EscapeText(Loc.GetString("nanobank-contracts-hint",
-            ("min", state.ContractMinReward),
-            ("fee", (int) MathF.Round(state.ContractFee * 100)))));
+            ("min", state.ContractMinReward))));
 
         if (_lastIdBeforePost is { } before)
         {
@@ -360,16 +357,9 @@ public sealed partial class NanoBankUiFragment : BoxContainer
         }
     }
 
-    /// <summary>
-    /// Shows what posting costs: the reward plus the fee.
-    /// </summary>
     private void UpdateContractForm()
     {
         var hasReward = int.TryParse(ContractRewardEdit.Text, out var reward);
-        var fee = hasReward ? BankContracts.GetFee(reward, _contractFee) : 0;
-        ContractPostButton.Text = hasReward
-            ? Loc.GetString("nanobank-contract-post-button-cost", ("cost", (long) reward + fee))
-            : Loc.GetString("nanobank-contract-post-button");
         ContractPostButton.Disabled = ContractTitleEdit.Text.Trim().Length == 0 || !hasReward || reward < _contractMinReward;
     }
 
