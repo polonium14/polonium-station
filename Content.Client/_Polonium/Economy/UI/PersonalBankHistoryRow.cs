@@ -87,8 +87,6 @@ public static class PersonalBankHistoryRow
             PersonalBankTransactionKind.FineExpired => "nanobank-history-fine-expired",
             PersonalBankTransactionKind.AdminUnlock => "nanobank-history-admin-unlock",
             PersonalBankTransactionKind.Bonus => "nanobank-history-bonus",
-            PersonalBankTransactionKind.HelperJoined => "nanobank-history-helper-joined",
-            PersonalBankTransactionKind.HelperLeft => "nanobank-history-helper-left",
             PersonalBankTransactionKind.ContractPosted => "nanobank-history-contract-posted",
             PersonalBankTransactionKind.ContractRefunded => "nanobank-history-contract-refunded",
             PersonalBankTransactionKind.ContractReward => "nanobank-history-contract-reward",

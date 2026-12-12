@@ -7,7 +7,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._Polonium.Economy;
 
 /// <summary>
-/// The console for personal accounts: salary multipliers, bonuses, department helpers, freezing and salary advances.
+/// The console for personal accounts: salary multipliers, bonuses, freezing and salary advances.
 /// It works only with an ID card in its slot. A card with <see cref="FullAccess"/> manages everyone,
 /// a card with one of <see cref="DepartmentAccess"/> only that head's department, any other card nobody.
 /// On a request console with a <see cref="Department"/> it is a tab of the console's screen instead,
@@ -64,7 +64,8 @@ public sealed partial class AccountingConsoleComponent : Component
     /// <summary>
     /// Set on department request consoles. The accounts are then a tab of the console's own screen, with no card
     /// slot: the ID the user carries decides, and only this department's people are listed. Full access manages
-    /// them all and can freeze, the head's access only the head's own department.
+    /// them all and can freeze, the head's access only the head's own department. Another tab there posts and
+    /// manages the department's contracts, paid from its account.
     /// </summary>
     [DataField]
     public ProtoId<CargoAccountPrototype>? Department;

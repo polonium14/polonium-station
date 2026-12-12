@@ -104,8 +104,9 @@ namespace Content.Client.Cargo.BUI
                 SendMessage(new CargoConsoleToggleLimitMessage());
             };
 
-            // Polonium: the accounts tab
+            // Polonium: the accounts and contracts tabs
             _menu.AccountsPanel.SendMessagesWith(SendMessage);
+            _menu.ContractsPanel.SendMessagesWith(SendMessage);
             _menu.OnAccountsRefresh += () => SendMessage(new AccountingConsoleRefreshMessage());
             // Polonium end
 
@@ -157,7 +158,10 @@ namespace Content.Client.Cargo.BUI
             base.ReceiveMessage(message);
 
             if (message is AccountingConsoleStateMessage accounts)
+            {
                 _menu?.AccountsPanel.UpdateState(accounts.State);
+                _menu?.ContractsPanel.UpdateState(accounts.State);
+            }
         }
         // Polonium end
 

@@ -35,14 +35,14 @@ Pensję dostaje tylko ktoś, kto żyje, nie leży w kriosnie i jest w rundzie co
 Kierownik Personelu ma w szafce płytkę konsoli księgowej i buduje ją sam. Zapasową płytkę wydrukuje drukarka płytek, więc szef działu może postawić konsolę także u siebie. Konsola działa z kartą ID włożoną do slotu:
 
 - karta z dostępem Kierownika Personelu (Kierownik Personelu i Kapitan) widzi wszystkie konta i może wszystko, także zamrażać konta,
-- karta szefa działu (Główny Inżynier, Ordynator, Komendant, Kierownik Badań, Kwatermistrz) widzi tylko ludzi swojego działu i jego pomocników. Nie zamraża kont.
+- karta szefa działu (Główny Inżynier, Ordynator, Komendant, Kierownik Badań, Kwatermistrz) widzi tylko ludzi swojego działu. Nie zamraża kont.
 
 Nie każdy dział ma miejsce na osobną konsolę, dlatego konsole zamówień działów (także główna konsola logistyki) mają zakładkę „Księgowość”. Nie wkłada się do nich karty: zakładki zależą od karty ID, którą masz przy sobie, w ręce albo w PDA.
 
 - Każdy z dostępem działu widzi zamówienia.
-- Szef tego działu, Kierownik Personelu i Kapitan widzą też zakładki „Fundusze” (wypłaty i przelewy z konta działu) oraz „Księgowość”.
+- Szef tego działu, Kierownik Personelu i Kapitan widzą też zakładki „Fundusze” (wypłaty i przelewy z konta działu), „Księgowość” i „Zlecenia” (zlecenia działu, opisane w „Tablicy zleceń”).
 
-Zakładka „Księgowość” pokazuje tylko ludzi działu tej konsoli i jego pomocników. Kierownik Personelu i Kapitan mogą w niej wszystko, co w konsoli księgowej, także zamrażać konta.
+Zakładka „Księgowość” pokazuje tylko ludzi działu tej konsoli. Kierownik Personelu i Kapitan mogą w niej wszystko, co w konsoli księgowej, także zamrażać konta.
 
 <Box>
   <GuideEntityEmbed Entity="ComputerAccounting"/>
@@ -54,17 +54,11 @@ Konsola pokazuje wszystkie konta stacji z saldem i historią. Na wybranym koncie
 - zmienić pensję od 50% do 150% w krokach co 10%: przyciskami − i + wybierz procent, sprawdź, ile wyniesie pensja, i zatwierdź,
 - zamrozić konto: nie płaci wtedy niczym i nie dostaje pensji, ale przelewy na nie dochodzą. Przycisk trzeba kliknąć dwa razy, żeby nikt nie zamroził konta przez pomyłkę,
 - wypłacić zaliczkę, najwyżej jedną pensję: płaci ją dział, a odbiera z najbliższych wypłat,
-- wypłacić jednorazową premię z konta działu. W jednym cyklu wypłat dział może dać w premiach najwyżej 20% swojego salda, a konsola pokazuje, ile jeszcze zostało,
-- przyjąć albo odrzucić zgłoszenie pomocnika działu i odwołać pomocnika.
+- wypłacić jednorazową premię z konta działu. W jednym cyklu wypłat dział może wydać na premie i zlecenia działu razem najwyżej 20% swojego salda, a konsola pokazuje, ile jeszcze zostało.
 
-Szef zmienia pensję i daje zaliczkę tylko tym, którym pensję płaci jego dział. Premię daje swoim ludziom i pomocnikom swojego działu.
+Szef zmienia pensję, daje zaliczkę i premię tylko tym, którym pensję płaci jego dział.
 
 Podwyżkę płaci dział z własnego budżetu, bo dotacja Centralnego Dowództwa pokrywa tylko zwykłe pensje. Szef działu nie zmieni konta żadnej karty ID, którą ma przy sobie. Kierownik Personelu sam zmienia swoją pensję, bo płaci mu Serwis. Pensji opłacanych przez Centralne Dowództwo, w tym pensji Kapitana, nie da się zmienić na konsolach stacji ani dostać na nie zaliczki. Każda zmiana zostaje w historii konta z nazwiskiem osoby, która jej dokonała.
-
-## Pomocnik działu
-Pasażer może zgłosić się do pomocy w wybranym dziale. W NanoBanku, w sekcji „Pomocnik działu”, wybierz dział i naciśnij „Zgłoś się”. Zgłoszenie widzi szef tego działu w konsoli księgowej i może je przyjąć albo odrzucić.
-
-Pomocnik zachowuje swoją pensję, a szef działu może dawać mu premie z konta działu za pomoc. Status pomocnika nie daje dostępu do pomieszczeń działu: o dostęp trzeba poprosić Kierownika Personelu. Pomocnik może w każdej chwili zrezygnować w NanoBanku, a szef może go odwołać w konsoli.
 
 ## Tablica zleceń
 W zakładce „Zlecenia” w NanoBanku każdy może wystawić płatne zadanie dla reszty załogi, na przykład dostarczenie czegoś, zrobienie jedzenia albo naprawę. Wpisz, co trzeba zrobić, szczegóły i nagrodę, najmniej 20 spesos. Nagroda i opłata 5% od razu schodzą z twojego konta. Opłata przepada, a nagroda czeka na tablicy. Naraz możesz mieć najwyżej 3 niezakończone zlecenia.
@@ -72,6 +66,10 @@ W zakładce „Zlecenia” w NanoBanku każdy może wystawić płatne zadanie dl
 Ktoś przyjmuje zlecenie przyciskiem „Przyjmuję”, a gdy się rozmyśli, „Rezygnuję” zwalnia je dla innych. Kiedy praca jest zrobiona, zleceniodawca naciska „Potwierdź i zapłać” i nagroda trafia do wykonawcy. Wolne zlecenie zleceniodawca może wycofać, a nagroda wraca na jego konto.
 
 Jeśli zleceniodawca nie chce zapłacić za zrobioną pracę, spór rozstrzyga Kierownik Personelu. Z kartą ID z dostępem Kierownika Personelu w PDA widzi przy cudzych zleceniach przyciski, którymi płaci wykonawcy albo zwraca nagrodę zleceniodawcy.
+
+Szef działu może zlecić pracę komuś spoza działu, na przykład pasażerowi, i zapłacić z konta działu. Robi to w zakładce „Zlecenia” konsoli zamówień swojego działu, tak samo jak w NanoBanku. Nagroda i opłata schodzą z konta działu i liczą się do tego samego limitu co premie: w jednym cyklu wypłat dział wyda na premie i zlecenia razem najwyżej 20% swojego salda. Dział ma naraz najwyżej 3 niezakończone zlecenia. Na tablicy w NanoBanku zleceniodawcą jest dział.
+
+W tej zakładce szef, Kierownik Personelu i Kapitan wycofują wolne zlecenia działu i potwierdzają wykonane. Wycofana nagroda wraca na konto działu, ale limitu z tego cyklu nie zwalnia. Kto przyjął zlecenie działu, nie potwierdzi go sam: robi to ktoś inny z prawem do tej zakładki albo, w sporze, Kierownik Personelu w NanoBanku.
 
 ## Mandaty
 Ochrona wystawia mandaty w programie „Mandaty” w swoich PDA. Program działa z kartą ID z dostępem Ochrony w PDA. Wpisz imię, nazwisko albo numer konta ukaranego i wybierz go z listy, która pojawi się pod polem. Potem podaj kwotę i powód. Mandat to najwyżej jedna pensja ukaranego.

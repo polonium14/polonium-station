@@ -97,6 +97,8 @@ namespace Content.Client.Cargo.UI
             TabContainer.SetTabTitle(1, Loc.GetString("cargo-console-menu-tab-title-funds"));
             TabContainer.SetTabTitle(2, Loc.GetString("accounting-console-tab-title")); // Polonium
             TabContainer.SetTabVisible(2, false); // Polonium
+            TabContainer.SetTabTitle(3, Loc.GetString("department-contracts-tab-title")); // Polonium
+            TabContainer.SetTabVisible(3, false); // Polonium
 
             ActionOptions.OnItemSelected += idx =>
             {
@@ -354,8 +356,8 @@ namespace Content.Client.Cargo.UI
 
             AccountLimitToggleButton.Visible = orderConsole.RemoveLimitAccess.Count > 0;
 
-            // The accounts tab for whoever manages the department's people: its head, the Head of Personnel
-            // and the Captain. The server sends the accounts only to them and checks every change.
+            // The accounts and contracts tabs for whoever manages the department's people: its head, the Head
+            // of Personnel and the Captain. The server sends the state only to them and checks every change.
             var canUseAccounts = _player.LocalEntity is { } accountsUser
                                  && _entityManager.TryGetComponent<AccountingConsoleComponent>(_owner, out var accounting)
                                  && accounting.Department != null
@@ -364,6 +366,7 @@ namespace Content.Client.Cargo.UI
             {
                 _canUseAccounts = canUseAccounts;
                 SetTabShown(2, canUseAccounts);
+                SetTabShown(3, canUseAccounts);
                 if (canUseAccounts)
                     OnAccountsRefresh?.Invoke();
             }

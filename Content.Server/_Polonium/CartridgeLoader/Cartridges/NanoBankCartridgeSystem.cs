@@ -1,7 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Server._Polonium.Economy;
 using Content.Shared._Polonium.CartridgeLoader.Cartridges;
-using Content.Shared._Polonium.Economy;
 using Content.Shared.Access.Systems;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.PDA;
@@ -63,7 +62,7 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
         }
 
         if (args is not (NanoBankLookupMessage or NanoBankTransferMessage or NanoBankOrderMessage or NanoBankPayFineMessage
-            or NanoBankHelperRequestMessage or NanoBankHelperEndMessage or NanoBankContractPostMessage or NanoBankContractActionMessage))
+            or NanoBankContractPostMessage or NanoBankContractActionMessage))
             return;
 
         // The client may still send an action from a session that just ended.
@@ -73,7 +72,6 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
             return;
         }
 
-        PersonalBankResult result;
         switch (args)
         {
             case NanoBankLookupMessage lookup:
@@ -82,7 +80,7 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
                 break;
 
             case NanoBankTransferMessage transfer:
-                result = _bank.TryTransferUnlocked(station.Value, account, transfer.AccountNumber, transfer.Amount, user);
+                var result = _bank.TryTransferUnlocked(station.Value, account, transfer.AccountNumber, transfer.Amount, user);
                 Report(component, result, loader, user, "nanobank-popup-transferred", ("amount", transfer.Amount));
                 break;
 
@@ -96,18 +94,6 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
                 component.Error = _fines.TryPayUnlocked(station.Value, account, payFine.FineId, user);
                 if (component.Error == null)
                     _popup.PopupEntity(Loc.GetString("nanobank-popup-fine-paid"), loader, user);
-                break;
-
-            case NanoBankHelperRequestMessage helper:
-                result = _bank.TryRequestHelper(station.Value, account, helper.Department, user);
-                // The name only after the request passed, because the department may be forged.
-                Report(component, result, loader, user, "nanobank-popup-helper-requested",
-                    ("department", result == PersonalBankResult.Success ? _bank.DepartmentName(helper.Department) : string.Empty));
-                break;
-
-            case NanoBankHelperEndMessage:
-                _bank.EndHelper(station.Value, account, user);
-                component.Error = null;
                 break;
 
             // Strings from the network can be null.
@@ -362,7 +348,6 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
                 RecipientNumber = ent.Comp.RecipientNumber,
             };
             state.History.Reverse();
-            FillDepartments(state, station.Value, account);
             FillContracts(state, ent, loader, station.Value, account);
 
             if (ent.Comp.RecipientNumber is { } recipient && _bank.TryGetAccount(recipient, out _, out var recipientAccount))
@@ -371,21 +356,6 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
 
         state.Error = ent.Comp.Error;
         _cartridgeLoader.UpdateCartridgeUiState(loader, state);
-    }
-
-    private void FillDepartments(NanoBankUiState state, Entity<PersonalBankComponent> station, PersonalBankAccount account)
-    {
-        state.CanBeHelper = _bank.CanBeHelper(station, account);
-        state.HelperDepartment = account.HelperDepartment is { } helper ? _bank.DepartmentName(helper) : null;
-        state.HelperRequest = account.HelperRequest is { } request ? _bank.DepartmentName(request) : null;
-
-        if (!state.CanBeHelper)
-            return;
-
-        foreach (var department in _bank.GetDepartments())
-        {
-            state.HelperDepartments.Add(new NanoBankDepartment(department, _bank.DepartmentName(department)));
-        }
     }
 
     private void FillContracts(NanoBankUiState state,
@@ -401,20 +371,7 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
         var contracts = _contracts.GetContracts(station);
         for (var i = contracts.Count - 1; i >= 0; i--)
         {
-            var contract = contracts[i];
-            state.Contracts.Add(new BankContractEntry
-            {
-                Id = contract.Id,
-                Title = contract.Title,
-                Description = contract.Description,
-                Reward = contract.Reward,
-                PosterName = contract.PosterName,
-                TakerName = contract.TakerName,
-                Status = contract.Status,
-                Revision = contract.Revision,
-                Mine = contract.PosterAccount == account.Number,
-                TakenByMe = contract.TakerAccount == account.Number,
-            });
+            state.Contracts.Add(_contracts.ToEntry(contracts[i], account.Number));
         }
     }
 }

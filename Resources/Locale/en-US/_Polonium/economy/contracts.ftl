@@ -24,6 +24,7 @@ contract-board-error-no-title = Write what needs doing.
 contract-board-error-too-long = The contract is too long.
 contract-board-error-min-reward = The reward is too low.
 contract-board-error-too-many = You have too many unfinished contracts.
+contract-board-error-too-many-department = The department has too many unfinished contracts.
 contract-board-error-gone = This contract is no longer on the board.
 contract-board-error-changed = This contract changed in the meantime. Check who has it now.
 contract-board-error-not-allowed = You can't do that with this contract.

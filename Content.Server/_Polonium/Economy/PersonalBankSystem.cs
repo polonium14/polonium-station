@@ -690,8 +690,6 @@ public sealed partial class PersonalBankSystem : EntitySystem
             PersonalBankResult.DepartmentShort => "nanobank-error-department-short",
             PersonalBankResult.BonusLimit => "nanobank-error-bonus-limit",
             PersonalBankResult.NotInDepartment => "nanobank-error-not-in-department",
-            PersonalBankResult.NotHelperJob => "nanobank-error-not-helper-job",
-            PersonalBankResult.AlreadyHelper => "nanobank-error-already-helper",
             _ => "nanobank-error-unknown",
         };
     }
@@ -758,24 +756,14 @@ public enum PersonalBankResult : byte
     DepartmentShort,
 
     /// <summary>
-    /// The department already paid as much in bonuses as it may in this pay cycle.
+    /// The department already paid as much in bonuses and contracts as it may in this pay cycle.
     /// </summary>
     BonusLimit,
 
     /// <summary>
-    /// The account doesn't belong to the department, or nothing waits for the department's answer.
+    /// The account doesn't belong to the department.
     /// </summary>
     NotInDepartment,
-
-    /// <summary>
-    /// The owner's job can't sign up as a department helper.
-    /// </summary>
-    NotHelperJob,
-
-    /// <summary>
-    /// The owner already helps a department.
-    /// </summary>
-    AlreadyHelper,
 }
 
 /// <summary>

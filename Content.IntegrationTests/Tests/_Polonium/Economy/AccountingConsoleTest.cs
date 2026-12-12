@@ -36,7 +36,7 @@ public sealed class AccountingConsoleTest : GameTest
     private static readonly ProtoId<CargoAccountPrototype> Medical = "Medical";
 
     /// <summary>
-    /// Only an ID card with access in the slot changes accounts, never the card's own account; Central Command
+    /// Only an ID card with access in the slot changes accounts, full access its own one too; Central Command
     /// salaries stay fixed; a frozen account can't pay; an advance is at most one salary and only one at a time.
     /// </summary>
     [Test]
@@ -98,8 +98,11 @@ public sealed class AccountingConsoleTest : GameTest
                 Send(new AccountingConsoleSetMultiplierMessage(engineer.Number, float.NaN));
                 Assert.That(engineer.SalaryMultiplier, Is.EqualTo(1.5f).Within(0.001f), "A multiplier that is not a number is ignored.");
 
+                // Full access manages the whole crew, its holder included; department heads are tested below.
                 Send(new AccountingConsoleSetFrozenMessage(hop.Number, true));
-                Assert.That(hop.Frozen, Is.False, "Nobody changes the account of their own card.");
+                Assert.That(hop.Frozen, Is.True, "The Head of Personnel changes their own account too.");
+                Send(new AccountingConsoleSetFrozenMessage(hop.Number, false));
+                Assert.That(hop.Frozen, Is.False);
 
                 Send(new AccountingConsoleSetMultiplierMessage(captain.Number, 1.5f));
                 Assert.That(captain.SalaryMultiplier, Is.EqualTo(1f), "Central Command salaries are fixed.");
@@ -137,7 +140,7 @@ public sealed class AccountingConsoleTest : GameTest
     }
 
     /// <summary>
-    /// A department head sees and changes only their own department and its helpers, can't freeze accounts and
+    /// A department head sees and changes only their own department, can't freeze accounts and
     /// pays bonuses only up to the department's limit for the pay cycle.
     /// </summary>
     [Test]
@@ -205,22 +208,10 @@ public sealed class AccountingConsoleTest : GameTest
                 Send(new AccountingConsoleBonusMessage(doctor.Number, 10));
                 Assert.That(doctor.Balance, Is.EqualTo(doctorStart), "No bonuses for another department.");
 
-                // A passenger signs up, the head accepts and pays a bonus from Engineering.
-                Assert.That(bank.TryRequestHelper(station, doctor, Engineering, user), Is.EqualTo(PersonalBankResult.NotHelperJob));
-                Assert.That(bank.TryRequestHelper(station, passenger, Engineering, user), Is.EqualTo(PersonalBankResult.Success));
-                Send(new AccountingConsoleHelperMessage(passenger.Number, true));
-                Assert.That(passenger.HelperDepartment, Is.EqualTo(Engineering));
-                Assert.That(passenger.HelperRequest, Is.Null);
-
+                // Someone from outside the department gets paid through a department contract instead.
                 var passengerStart = passenger.Balance;
-                Send(new AccountingConsoleBonusMessage(passenger.Number, 50));
-                Assert.That(passenger.Balance, Is.EqualTo(passengerStart + 50), "The head pays bonuses to helpers.");
-
-                Send(new AccountingConsoleSetMultiplierMessage(passenger.Number, 1.5f));
-                Assert.That(passenger.SalaryMultiplier, Is.EqualTo(1f), "A helper's salary stays with the department that pays it.");
-
-                Send(new AccountingConsoleHelperMessage(passenger.Number, false));
-                Assert.That(passenger.HelperDepartment, Is.Null, "The head can let a helper go.");
+                Send(new AccountingConsoleBonusMessage(passenger.Number, 10));
+                Assert.That(passenger.Balance, Is.EqualTo(passengerStart), "No bonuses for someone outside the department.");
 
                 payday.StartCycle(station);
                 Assert.That(bank.GetBonusLimit(station, Engineering), Is.EqualTo((int) (0.2 * cargo.GetBalanceFromAccount(stationUid, Engineering))),

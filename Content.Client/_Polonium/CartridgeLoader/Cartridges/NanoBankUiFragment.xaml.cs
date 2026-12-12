@@ -27,8 +27,6 @@ public sealed partial class NanoBankUiFragment : BoxContainer
     public event Action<int, int>? OnTransfer;
     public event Action<ProtoId<CargoProductPrototype>, string>? OnOrder;
     public event Action<int>? OnPayFine;
-    public event Action<ProtoId<CargoAccountPrototype>>? OnHelperRequest;
-    public event Action? OnHelperEnd;
     public event Action<string, string, int>? OnContractPost;
     public event Action<int, int, BankContractAction>? OnContractAction;
 
@@ -65,11 +63,6 @@ public sealed partial class NanoBankUiFragment : BoxContainer
     /// The order went through once the balance drops below it.
     /// </summary>
     private int? _balanceBeforeOrder;
-
-    /// <summary>
-    /// Departments a helper can sign up to, by their index in the option button.
-    /// </summary>
-    private readonly List<ProtoId<CargoAccountPrototype>> _helperDepartments = new();
 
     private int _contractMinReward;
     private float _contractFee;
@@ -114,14 +107,6 @@ public sealed partial class NanoBankUiFragment : BoxContainer
         ShopTabButton.OnPressed += _ => ShowTab(Tab.Shop);
         ContractsTabButton.OnPressed += _ => ShowTab(Tab.Contracts);
         ShowTab(Tab.Account);
-
-        HelperDepartments.OnItemSelected += args => HelperDepartments.SelectId(args.Id);
-        HelperRequestButton.OnPressed += _ =>
-        {
-            if (HelperDepartments.SelectedId >= 0 && HelperDepartments.SelectedId < _helperDepartments.Count)
-                OnHelperRequest?.Invoke(_helperDepartments[HelperDepartments.SelectedId]);
-        };
-        HelperEndButton.OnPressed += _ => OnHelperEnd?.Invoke();
 
         ContractTitleEdit.IsValid = s => s.Length <= BankContracts.MaxTitleLength;
         ContractDescriptionEdit.IsValid = s => s.Length <= BankContracts.MaxDescriptionLength;
@@ -282,7 +267,6 @@ public sealed partial class NanoBankUiFragment : BoxContainer
             SetMarkup(AdvanceLabel, Loc.GetString("nanobank-advance-owed", ("amount", state.AdvanceOwed)));
 
         UpdateFines(state);
-        UpdateHelper(state);
         UpdateContracts(state);
 
         _recipientNumber = state.RecipientNumber;
@@ -329,39 +313,6 @@ public sealed partial class NanoBankUiFragment : BoxContainer
         foreach (var fine in state.Fines)
         {
             FinesContainer.AddChild(BankRows.CreateFineStub(fine, id => OnPayFine?.Invoke(id)));
-        }
-    }
-
-    private void UpdateHelper(NanoBankUiState state)
-    {
-        HelperPanel.Visible = state.CanBeHelper || state.HelperDepartment != null || state.HelperRequest != null;
-        if (!HelperPanel.Visible)
-            return;
-
-        var text = state.HelperDepartment is { } helper
-            ? Loc.GetString("nanobank-helper-current", ("department", helper))
-            : state.HelperRequest is { } request
-                ? Loc.GetString("nanobank-helper-pending", ("department", request))
-                : Loc.GetString("nanobank-helper-hint");
-        SetMarkup(HelperLabel, FormattedMessage.EscapeText(text));
-
-        var canRequest = state.CanBeHelper && state.HelperDepartment == null;
-        HelperRequestRow.Visible = canRequest;
-        HelperEndButton.Visible = state.HelperDepartment != null || state.HelperRequest != null;
-        HelperEndButton.Text = Loc.GetString(state.HelperDepartment != null
-            ? "nanobank-helper-leave-button"
-            : "nanobank-helper-cancel-button");
-
-        // The list is the same all round, so it is filled once and keeps the player's choice.
-        if (!canRequest || _helperDepartments.Count == state.HelperDepartments.Count)
-            return;
-
-        _helperDepartments.Clear();
-        HelperDepartments.Clear();
-        foreach (var department in state.HelperDepartments)
-        {
-            HelperDepartments.AddItem(department.Name, _helperDepartments.Count);
-            _helperDepartments.Add(department.Id);
         }
     }
 

@@ -41,7 +41,6 @@ public sealed partial class AccountingConsolePanel : BoxContainer
     public event Action<int, bool>? OnSetFrozen;
     public event Action<int, int>? OnAdvance;
     public event Action<int, int>? OnBonus;
-    public event Action<int, bool>? OnHelper;
 
     private AccountingConsoleUiState? _state;
     private readonly List<float> _multipliers = new();
@@ -102,17 +101,6 @@ public sealed partial class AccountingConsolePanel : BoxContainer
             if (Selected() is { } account && int.TryParse(BonusEdit.Text, out var amount))
                 OnBonus?.Invoke(account.Number, amount);
         };
-
-        HelperAcceptButton.OnPressed += _ =>
-        {
-            if (Selected() is { } account)
-                OnHelper?.Invoke(account.Number, true);
-        };
-        HelperEndButton.OnPressed += _ =>
-        {
-            if (Selected() is { } account)
-                OnHelper?.Invoke(account.Number, false);
-        };
     }
 
     /// <summary>
@@ -126,7 +114,6 @@ public sealed partial class AccountingConsolePanel : BoxContainer
         OnSetFrozen += (account, frozen) => send(new AccountingConsoleSetFrozenMessage(account, frozen));
         OnAdvance += (account, amount) => send(new AccountingConsoleAdvanceMessage(account, amount));
         OnBonus += (account, amount) => send(new AccountingConsoleBonusMessage(account, amount));
-        OnHelper += (account, accept) => send(new AccountingConsoleHelperMessage(account, accept));
     }
 
     private AccountingConsoleAccount? Selected()
@@ -237,23 +224,6 @@ public sealed partial class AccountingConsolePanel : BoxContainer
             HorizontalExpand = true,
             ClipText = true,
         });
-        if (account.HelperRequest != null)
-        {
-            bottom.AddChild(new Label
-            {
-                Text = Loc.GetString("accounting-console-helper-request-tag"),
-                StyleClasses = { StyleClass.Positive },
-            });
-        }
-        else if (account.HelperDepartment != null)
-        {
-            bottom.AddChild(new Label
-            {
-                Text = Loc.GetString("accounting-console-helper-tag"),
-                StyleClasses = { StyleClass.LabelSubText },
-            });
-        }
-
         if (account.Frozen)
         {
             bottom.AddChild(new Label
@@ -342,8 +312,6 @@ public sealed partial class AccountingConsolePanel : BoxContainer
                 ? Loc.GetString("accounting-console-hint-bonus", ("department", bonusDepartment), ("limit", account.BonusLimit))
                 : Loc.GetString("accounting-console-hint-no-bonus"));
 
-        UpdateHelper(account);
-
         FreezeSection.Visible = _state.CanFreeze;
         FreezeButton.Visible = !account.Frozen;
         UnfreezeButton.Visible = account.Frozen;
@@ -360,28 +328,6 @@ public sealed partial class AccountingConsolePanel : BoxContainer
         {
             HistoryContainer.AddChild(PersonalBankHistoryRow.Create(entry));
         }
-    }
-
-    /// <summary>
-    /// A request to help a department waits for an answer; a helper can be let go.
-    /// </summary>
-    private void UpdateHelper(AccountingConsoleAccount account)
-    {
-        HelperSection.Visible = account.HelperRequest != null || account.HelperDepartment != null;
-        if (!HelperSection.Visible)
-            return;
-
-        var text = account.HelperRequest is { } request
-            ? Loc.GetString("accounting-console-helper-request", ("department", request))
-            : Loc.GetString("accounting-console-helper-current", ("department", account.HelperDepartment ?? string.Empty));
-        SetHint(HelperLabel, text);
-
-        HelperAcceptButton.Visible = account.HelperRequest != null;
-        HelperAcceptButton.Disabled = !account.CanManageHelper || account.Own;
-        HelperEndButton.Text = Loc.GetString(account.HelperRequest != null
-            ? "accounting-console-helper-reject"
-            : "accounting-console-helper-end");
-        HelperEndButton.Disabled = !account.CanManageHelper || account.Own;
     }
 
     private void PickMultiplier(int index)

@@ -1,9 +1,12 @@
 using Content.Shared._Polonium.Economy;
+using Content.Shared.Cargo.Prototypes;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server._Polonium.Economy;
 
 /// <summary>
-/// The station's board of contracts that crew members post for each other in NanoBank. Lives on the station
+/// The station's board of contracts that crew members post for each other in NanoBank and department heads post
+/// for their department on its request console. Lives on the station
 /// entity and is added with the first contract. Finished contracts are removed; the account histories keep them.
 /// </summary>
 [RegisterComponent, Access(typeof(ContractBoardSystem))]
@@ -39,8 +42,18 @@ public sealed class BankContract
     [ViewVariables]
     public int Reward;
 
+    /// <summary>
+    /// Personal account that posted the contract and paid for it, or null when a department did.
+    /// </summary>
     [ViewVariables]
-    public int PosterAccount;
+    public int? PosterAccount;
+
+    /// <summary>
+    /// Department whose account paid for the contract, posted by its head on the department's request console,
+    /// or null when a person did.
+    /// </summary>
+    [ViewVariables]
+    public ProtoId<CargoAccountPrototype>? PosterDepartment;
 
     [ViewVariables]
     public string PosterName = string.Empty;

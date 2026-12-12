@@ -72,7 +72,7 @@ public enum BankContractAction : byte
 }
 
 /// <summary>
-/// One contract as the PDA shows it.
+/// One contract as a PDA or a request console shows it.
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class BankContractEntry

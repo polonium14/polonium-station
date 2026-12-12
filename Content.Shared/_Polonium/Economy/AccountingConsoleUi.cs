@@ -56,24 +56,9 @@ public sealed class AccountingConsoleAccount
     public string? BonusDepartment;
 
     /// <summary>
-    /// How much that department can still pay in bonuses in this pay cycle.
+    /// How much that department can still pay in bonuses and contracts in this pay cycle.
     /// </summary>
     public int BonusLimit;
-
-    /// <summary>
-    /// Name of the department the owner helps out, or null.
-    /// </summary>
-    public string? HelperDepartment;
-
-    /// <summary>
-    /// Name of the department the owner asked to help, or null.
-    /// </summary>
-    public string? HelperRequest;
-
-    /// <summary>
-    /// The card in the console manages the department of the helper or of the request, so it can answer it.
-    /// </summary>
-    public bool CanManageHelper;
 }
 
 [Serializable, NetSerializable]
@@ -135,6 +120,26 @@ public sealed class AccountingConsoleUiState(bool authorized, string? cardName) 
     /// Departments the card manages, as shown in the header. Empty with full access.
     /// </summary>
     public string Departments = string.Empty;
+
+    /// <summary>
+    /// The department's unfinished contracts, newest first. Only on a department request console.
+    /// </summary>
+    public List<BankContractEntry> Contracts = new();
+
+    /// <summary>
+    /// How much the console's department can still pay in bonuses and contracts in this pay cycle.
+    /// </summary>
+    public int DepartmentLimit;
+
+    /// <summary>
+    /// Smallest reward of a new contract.
+    /// </summary>
+    public int ContractMinReward;
+
+    /// <summary>
+    /// Fee for posting a contract, as a fraction of its reward.
+    /// </summary>
+    public float ContractFee;
 }
 
 [Serializable, NetSerializable]
@@ -175,13 +180,25 @@ public sealed class AccountingConsoleBonusMessage(int account, int amount) : Bou
 }
 
 /// <summary>
-/// Accepts a request to help the department, or turns it down or ends the helper's time there.
+/// Posts a contract for the console's department, paid from the department's account.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class AccountingConsoleHelperMessage(int account, bool accept) : BoundUserInterfaceMessage
+public sealed class AccountingConsoleContractPostMessage(string title, string description, int reward) : BoundUserInterfaceMessage
 {
-    public readonly int Account = account;
-    public readonly bool Accept = accept;
+    public readonly string Title = title;
+    public readonly string Description = description;
+    public readonly int Reward = reward;
+}
+
+/// <summary>
+/// Withdraws an open contract of the console's department or confirms a taken one.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class AccountingConsoleContractActionMessage(int contract, int revision, BankContractAction action) : BoundUserInterfaceMessage
+{
+    public readonly int Contract = contract;
+    public readonly int Revision = revision;
+    public readonly BankContractAction Action = action;
 }
 
 /// <summary>

@@ -193,8 +193,10 @@
                   <Button Name="AccountLimitToggleButton" Text="{ Loc 'cargo-console-menu-toggle-account-lock-button'}" MinHeight="45" MinWidth="120"/>
               </BoxContainer>
           </BoxContainer>
-          <!-- Polonium: accounts of the department's people, for its head -->
+          <!-- Polonium: accounts of the department's people and its contracts, for its head -->
           <economy:AccountingConsolePanel Name="AccountsPanel" Access="Public"/>
+          <economy:DepartmentContractsPanel Name="ContractsPanel" Access="Public"/>
+          <!-- Polonium end -->
         </TabContainer>
 
         <!-- Footer -->

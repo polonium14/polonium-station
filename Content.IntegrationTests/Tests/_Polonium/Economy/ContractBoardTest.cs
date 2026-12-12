@@ -1,6 +1,10 @@
+using System.Collections.Generic;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._Polonium.Economy;
+using Content.Server.Cargo.Systems;
 using Content.Shared._Polonium.Economy;
+using Content.Shared.Cargo.Components;
+using Content.Shared.Cargo.Prototypes;
 using Content.Shared.Mind;
 using Content.Shared.Roles;
 using NUnit.Framework;
@@ -15,6 +19,7 @@ namespace Content.IntegrationTests.Tests._Polonium.Economy;
 public sealed class ContractBoardTest : GameTest
 {
     private static readonly ProtoId<JobPrototype> Passenger = "Passenger";
+    private static readonly ProtoId<CargoAccountPrototype> Engineering = "Engineering";
 
     /// <summary>
     /// Posting takes the reward and the fee; withdrawing an open contract returns the reward; the reward reaches
@@ -82,6 +87,80 @@ public sealed class ContractBoardTest : GameTest
                     "An arbiter can't settle their own contract.");
                 Assert.That(contracts.TryAct(station, arbiter, contract.Id, contract.Revision, BankContractAction.PayTaker, true, user), Is.Null);
                 Assert.That(taker.Balance, Is.EqualTo(takerStart + 250));
+            });
+        });
+    }
+
+    /// <summary>
+    /// A department's contract is paid from the department's account within the limit it shares with bonuses;
+    /// whoever took it can't confirm it for the department; a withdrawn or refunded reward goes back to the department.
+    /// </summary>
+    [Test]
+    public async Task DepartmentPaysItsContracts()
+    {
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+
+        var bank = entMan.System<PersonalBankSystem>();
+        var cargo = entMan.System<CargoSystem>();
+        var contracts = entMan.System<ContractBoardSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var stationUid = entMan.Spawn();
+            entMan.AddComponent<StationBankAccountComponent>(stationUid);
+            Entity<PersonalBankComponent> station = (stationUid, entMan.AddComponent<PersonalBankComponent>(stationUid));
+            cargo.TrySetBankAccount(stationUid, Engineering, 1000);
+            var user = entMan.Spawn(null, MapCoordinates.Nullspace);
+
+            var taker = OpenAccount(entMan, bank, station, "Pasażer");
+            var arbiter = OpenAccount(entMan, bank, station, "Kierownik");
+            var takerStart = taker.Balance;
+            int Balance() => cargo.GetBalanceFromAccount(stationUid, Engineering);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(contracts.TryPostForDepartment(station, "Nonexistent", "Zadanie", "", 50, "Szef", user), Is.Not.Null,
+                    "Only real departments post contracts.");
+
+                // 20% of 1000 by default.
+                Assert.That(contracts.TryPostForDepartment(station, Engineering, "Za drogie", "", 200, "Szef", user), Is.Not.Null,
+                    "The reward and the fee must fit in the limit.");
+                Assert.That(Balance(), Is.EqualTo(1000), "Nothing is charged for a refused contract.");
+
+                Assert.That(contracts.TryPostForDepartment(station, Engineering, "Napraw silnik", "", 150, "Szef", user), Is.Null);
+                var cost = 150 + contracts.GetFee(150);
+                Assert.That(Balance(), Is.EqualTo(1000 - cost), "The department pays the reward and the fee.");
+                Assert.That(bank.GetBonusLimit(station, Engineering), Is.EqualTo(200 - cost), "The contract counts towards the bonus limit.");
+                Assert.That(bank.TrySpendDepartmentMoney(station, Engineering, 50), Is.EqualTo(PersonalBankResult.BonusLimit),
+                    "Bonuses and contracts share one limit.");
+
+                var contract = contracts.GetContracts(stationUid)[0];
+                Assert.That(contract.PosterAccount, Is.Null);
+                Assert.That(contracts.TryAct(station, taker, contract.Id, contract.Revision, BankContractAction.Take, false, user), Is.Null,
+                    "Anyone takes a department's contract in NanoBank.");
+                Assert.That(contracts.TryActForDepartment(station, Engineering, contract.Id, contract.Revision, BankContractAction.Confirm,
+                    new HashSet<int> { taker.Number }, user), Is.Not.Null, "Whoever took it can't confirm it for the department.");
+                Assert.That(contracts.TryActForDepartment(station, "Medical", contract.Id, contract.Revision, BankContractAction.Confirm,
+                    new HashSet<int>(), user), Is.Not.Null, "Another department can't confirm it.");
+                Assert.That(contracts.TryActForDepartment(station, Engineering, contract.Id, contract.Revision, BankContractAction.Confirm,
+                    new HashSet<int>(), user), Is.Null);
+                Assert.That(taker.Balance, Is.EqualTo(takerStart + 150), "The reward goes to whoever took the contract.");
+
+                Assert.That(contracts.TryPostForDepartment(station, Engineering, "Wolne", "", 20, "Szef", user), Is.Null);
+                var before = Balance();
+                contract = contracts.GetContracts(stationUid)[0];
+                Assert.That(contracts.TryActForDepartment(station, Engineering, contract.Id, contract.Revision, BankContractAction.Cancel,
+                    new HashSet<int>(), user), Is.Null);
+                Assert.That(Balance(), Is.EqualTo(before + 20), "A withdrawn reward goes back to the department, the fee doesn't.");
+
+                Assert.That(contracts.TryPostForDepartment(station, Engineering, "Sporne", "", 20, "Szef", user), Is.Null);
+                before = Balance();
+                contract = contracts.GetContracts(stationUid)[0];
+                Assert.That(contracts.TryAct(station, taker, contract.Id, contract.Revision, BankContractAction.Take, false, user), Is.Null);
+                Assert.That(contracts.TryAct(station, arbiter, contract.Id, contract.Revision, BankContractAction.RefundPoster, true, user), Is.Null);
+                Assert.That(Balance(), Is.EqualTo(before + 20), "The arbiter refunds a department's contract to the department.");
+                Assert.That(taker.Balance, Is.EqualTo(takerStart + 150));
             });
         });
     }

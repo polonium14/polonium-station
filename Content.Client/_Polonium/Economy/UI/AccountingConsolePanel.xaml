@@ -110,17 +110,6 @@
                     </BoxContainer>
                     <RichTextLabel Name="BonusHintLabel"/>
 
-                    <!-- Only for someone who helps a department or asked to. -->
-                    <BoxContainer Name="HelperSection" Orientation="Vertical" SeparationOverride="6">
-                        <Label Text="{Loc 'accounting-console-section-helper'}" StyleClasses="LabelHeading" Margin="0 4 0 0"/>
-                        <controls:Separator StyleClasses="LowDivider"/>
-                        <RichTextLabel Name="HelperLabel"/>
-                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-                            <Button Name="HelperAcceptButton" Text="{Loc 'accounting-console-helper-accept'}" StyleClasses="positive"/>
-                            <Button Name="HelperEndButton" StyleClasses="negative"/>
-                        </BoxContainer>
-                    </BoxContainer>
-
                     <!-- Only with full access: department heads can't freeze accounts. -->
                     <BoxContainer Name="FreezeSection" Orientation="Vertical" SeparationOverride="6">
                         <Label Text="{Loc 'accounting-console-section-freeze'}" StyleClasses="LabelHeading" Margin="0 4 0 0"/>

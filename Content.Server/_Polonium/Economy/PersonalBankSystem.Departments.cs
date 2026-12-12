@@ -9,8 +9,8 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._Polonium.Economy;
 
 /// <summary>
-/// Departments and their people: which department an account belongs to, bonuses a head pays from the
-/// department's money and department helpers, who sign up from NanoBank and are accepted by the head.
+/// Departments and their people: which department an account belongs to, and the money a head hands out from the
+/// department's account in bonuses and contracts, limited together in each pay cycle.
 /// </summary>
 public sealed partial class PersonalBankSystem
 {
@@ -37,8 +37,7 @@ public sealed partial class PersonalBankSystem
     private static readonly ProtoId<DepartmentPrototype> CivilianDepartment = "Civilian";
 
     /// <summary>
-    /// Department accounts and the departments they belong to, for showing their names. Helpers can sign up
-    /// to each of them.
+    /// Department accounts and the departments they belong to, for showing their names.
     /// </summary>
     private static readonly Dictionary<ProtoId<CargoAccountPrototype>, ProtoId<DepartmentPrototype>> Departments = new()
     {
@@ -51,14 +50,6 @@ public sealed partial class PersonalBankSystem
     };
 
     /// <summary>
-    /// Department accounts a helper can sign up to.
-    /// </summary>
-    public IEnumerable<ProtoId<CargoAccountPrototype>> GetDepartments()
-    {
-        return Departments.Keys;
-    }
-
-    /// <summary>
     /// The department that pays the owner's salary, or null when Central Command pays it or there is none.
     /// </summary>
     public ProtoId<CargoAccountPrototype>? GetDepartment(PersonalBankAccount account)
@@ -66,21 +57,10 @@ public sealed partial class PersonalBankSystem
         return GetSalary(account).Account;
     }
 
-    /// <summary>
-    /// Whether the account belongs to the department: it pays the owner's salary, the owner helps there
-    /// or asked to help there.
-    /// </summary>
-    public bool IsInDepartment(PersonalBankAccount account, ProtoId<CargoAccountPrototype> department)
-    {
-        return GetDepartment(account) == department
-               || account.HelperDepartment == department
-               || account.HelperRequest == department;
-    }
-
-    #region Bonuses
+    #region Department money
 
     /// <summary>
-    /// How much the department can still pay in bonuses in this pay cycle.
+    /// How much the department can still pay in bonuses and contracts in this pay cycle.
     /// </summary>
     public int GetBonusLimit(Entity<PersonalBankComponent> station, ProtoId<CargoAccountPrototype> department)
     {
@@ -98,7 +78,7 @@ public sealed partial class PersonalBankSystem
     /// <summary>
     /// Pays a one-off bonus from the department's account to the owner.
     /// </summary>
-    /// <param name="department">The department that pays. The owner must belong to it or help there.</param>
+    /// <param name="department">The department that pays. The owner must belong to it.</param>
     /// <param name="changedBy">Name of whoever gave it, for the account's history.</param>
     public PersonalBankResult TryGiveBonus(Entity<PersonalBankComponent> station,
         PersonalBankAccount account,
@@ -107,17 +87,32 @@ public sealed partial class PersonalBankSystem
         string changedBy,
         EntityUid user)
     {
-        // A helper who got another job since no longer counts, or two departments could pay one person.
-        if (account.HelperDepartment != null && !CanBeHelper(station, account))
-            ClearHelper(station, account);
-
-        if (GetDepartment(account) != department && account.HelperDepartment != department)
+        if (GetDepartment(account) != department)
             return PersonalBankResult.NotInDepartment;
 
         // Freezing stops every payment, and a head can't lift it.
         if (account.Frozen)
             return PersonalBankResult.Frozen;
 
+        var result = TrySpendDepartmentMoney(station, department, amount);
+        if (result != PersonalBankResult.Success)
+            return result;
+
+        AdjustBalance(station, account, amount, PersonalBankTransactionKind.Bonus, changedBy);
+
+        _adminLog.Add(LogType.Economy, LogImpact.Medium,
+            $"{ToPrettyString(user):user} paid a bonus of {amount} spesos from {department} to account {account.Number} ({account.OwnerName})");
+        return PersonalBankResult.Success;
+    }
+
+    /// <summary>
+    /// Takes money a head hands out, in a bonus or a contract, from the department's account and counts it towards
+    /// the limit of the pay cycle.
+    /// </summary>
+    public PersonalBankResult TrySpendDepartmentMoney(Entity<PersonalBankComponent> station,
+        ProtoId<CargoAccountPrototype> department,
+        int amount)
+    {
         if (amount <= 0)
             return PersonalBankResult.InvalidAmount;
 
@@ -129,123 +124,28 @@ public sealed partial class PersonalBankSystem
 
         _cargo.UpdateBankAccount((station, departments), -amount, department);
         station.Comp.BonusesPaid[department] = station.Comp.BonusesPaid.GetValueOrDefault(department) + amount;
-        AdjustBalance(station, account, amount, PersonalBankTransactionKind.Bonus, changedBy);
-
-        _adminLog.Add(LogType.Economy, LogImpact.Medium,
-            $"{ToPrettyString(user):user} paid a bonus of {amount} spesos from {department} to account {account.Number} ({account.OwnerName})");
         return PersonalBankResult.Success;
+    }
+
+    /// <summary>
+    /// Gives money back to the department's account, e.g. the reward of a withdrawn contract. The limit of the pay
+    /// cycle stays used, because the money may come back in a later cycle than the one it left in.
+    /// </summary>
+    public void RefundDepartment(EntityUid station, ProtoId<CargoAccountPrototype> department, int amount)
+    {
+        if (amount > 0 && TryComp<StationBankAccountComponent>(station, out var departments))
+            _cargo.UpdateBankAccount((station, departments), amount, department);
+    }
+
+    /// <summary>
+    /// Whether the id names one of the department accounts heads manage. Ids from the network can be anything.
+    /// </summary>
+    public bool IsDepartment(ProtoId<CargoAccountPrototype> department)
+    {
+        return department.Id != null && Departments.ContainsKey(department);
     }
 
     #endregion
-
-    #region Helpers
-
-    /// <summary>
-    /// Whether the owner's job lets them sign up as a department helper.
-    /// </summary>
-    public bool CanBeHelper(Entity<PersonalBankComponent> station, PersonalBankAccount account)
-    {
-        return GetJob(account) is { } job && station.Comp.HelperJobs.Contains(job);
-    }
-
-    /// <summary>
-    /// Ends helping and drops requests of everyone on the station whose job no longer allows it, e.g. a passenger
-    /// who was hired since. Runs at the start of each pay cycle.
-    /// </summary>
-    public void ClearStaleHelpers(Entity<PersonalBankComponent> station)
-    {
-        foreach (var account in station.Comp.Accounts.Values)
-        {
-            if ((account.HelperDepartment != null || account.HelperRequest != null) && !CanBeHelper(station, account))
-                ClearHelper(station, account);
-        }
-    }
-
-    private void ClearHelper(Entity<PersonalBankComponent> station, PersonalBankAccount account)
-    {
-        account.HelperRequest = null;
-        _changedAccounts.Add(account.Number);
-        if (account.HelperDepartment is not { } department)
-            return;
-
-        account.HelperDepartment = null;
-        AddHistory(station, account, PersonalBankTransactionKind.HelperLeft, 0, DepartmentName(department));
-    }
-
-    /// <summary>
-    /// Asks the department's head to take the owner on as a helper. Replaces an earlier request.
-    /// </summary>
-    public PersonalBankResult TryRequestHelper(Entity<PersonalBankComponent> station,
-        PersonalBankAccount account,
-        ProtoId<CargoAccountPrototype> department,
-        EntityUid user)
-    {
-        if (!CanBeHelper(station, account))
-            return PersonalBankResult.NotHelperJob;
-
-        if (account.HelperDepartment != null)
-            return PersonalBankResult.AlreadyHelper;
-
-        // The client picks from GetDepartments, so anything else is a forged message. Ids from the network can be null.
-        if (department.Id == null || !Departments.ContainsKey(department))
-            return PersonalBankResult.NotInDepartment;
-
-        account.HelperRequest = department;
-        _changedAccounts.Add(account.Number);
-
-        _adminLog.Add(LogType.Economy, LogImpact.Low,
-            $"{ToPrettyString(user):user} asked to help {department} with account {account.Number} ({account.OwnerName})");
-        return PersonalBankResult.Success;
-    }
-
-    /// <summary>
-    /// Accepts the owner's request to help the department.
-    /// </summary>
-    /// <param name="changedBy">Name of the head who accepted, for the account's history.</param>
-    public PersonalBankResult TryAcceptHelper(Entity<PersonalBankComponent> station,
-        PersonalBankAccount account,
-        string changedBy,
-        EntityUid user)
-    {
-        if (account.HelperRequest is not { } department)
-            return PersonalBankResult.NotInDepartment;
-
-        // The owner asked as a passenger but may have got another job since.
-        if (!CanBeHelper(station, account))
-        {
-            ClearHelper(station, account);
-            return PersonalBankResult.NotHelperJob;
-        }
-
-        account.HelperRequest = null;
-        account.HelperDepartment = department;
-        AddHistory(station, account, PersonalBankTransactionKind.HelperJoined, 0, DepartmentName(department));
-
-        _adminLog.Add(LogType.Economy, LogImpact.Low,
-            $"{ToPrettyString(user):user} ({changedBy}) accepted account {account.Number} ({account.OwnerName}) as a helper of {department}");
-        return PersonalBankResult.Success;
-    }
-
-    /// <summary>
-    /// Turns down a request or ends the owner's time as a helper. Both the owner and the head can do it.
-    /// </summary>
-    public void EndHelper(Entity<PersonalBankComponent> station, PersonalBankAccount account, EntityUid user)
-    {
-        if (account.HelperRequest != null)
-        {
-            account.HelperRequest = null;
-            _changedAccounts.Add(account.Number);
-        }
-
-        if (account.HelperDepartment is not { } department)
-            return;
-
-        account.HelperDepartment = null;
-        AddHistory(station, account, PersonalBankTransactionKind.HelperLeft, 0, DepartmentName(department));
-
-        _adminLog.Add(LogType.Economy, LogImpact.Low,
-            $"{ToPrettyString(user):user} ended the helper status of account {account.Number} ({account.OwnerName}) in {department}");
-    }
 
     /// <summary>
     /// Name of the department behind a department account, as players see it.
@@ -257,6 +157,4 @@ public sealed partial class PersonalBankSystem
 
         return _proto.TryIndex(department, out var account) ? Loc.GetString(account.Name) : department.Id;
     }
-
-    #endregion
 }
