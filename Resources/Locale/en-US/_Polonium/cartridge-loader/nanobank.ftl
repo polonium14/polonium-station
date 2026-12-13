@@ -100,3 +100,12 @@ nanobank-error-fixed-salary = Central Command sets this salary.
 nanobank-error-advance-outstanding = The previous advance isn't paid back yet.
 nanobank-error-department-short = The department has too little money for that.
 nanobank-error-unknown = The operation failed.
+
+nanobank-notification-transfer-in = Incoming transfer: +{ $amount } spesos from { $counterparty }.
+nanobank-notification-salary = { $percent ->
+    [100] Payday: +{ $amount } spesos ({ $counterparty }).
+    *[other] Payday: +{ $amount } spesos ({ $counterparty }, { $percent }% of the salary).
+}
+nanobank-notification-bonus = Bonus: +{ $amount } spesos from { $counterparty }.
+nanobank-notification-contract-reward = Contract reward "{ $counterparty }": +{ $amount } spesos.
+nanobank-notification-card-sale = Card payment received: +{ $amount } spesos from { $counterparty }.

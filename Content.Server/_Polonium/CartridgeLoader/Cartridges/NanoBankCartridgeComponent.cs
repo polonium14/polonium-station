@@ -1,3 +1,4 @@
+using Content.Shared._Polonium.Economy;
 using Content.Shared.Access;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
@@ -53,4 +54,18 @@ public sealed partial class NanoBankCartridgeComponent : Component
     /// </summary>
     [DataField]
     public List<ProtoId<AccessLevelPrototype>> ArbiterAccess = new() { "HeadOfPersonnel" };
+
+    /// <summary>
+    /// Money coming into the account that rings the PDA holding its ID card, with the notification text for each kind.
+    /// The text gets <c>$amount</c>, <c>$counterparty</c> and <c>$percent</c>.
+    /// </summary>
+    [DataField]
+    public Dictionary<PersonalBankTransactionKind, LocId> IncomeNotifications = new()
+    {
+        { PersonalBankTransactionKind.TransferIn, "nanobank-notification-transfer-in" },
+        { PersonalBankTransactionKind.Salary, "nanobank-notification-salary" },
+        { PersonalBankTransactionKind.Bonus, "nanobank-notification-bonus" },
+        { PersonalBankTransactionKind.ContractReward, "nanobank-notification-contract-reward" },
+        { PersonalBankTransactionKind.CardSale, "nanobank-notification-card-sale" },
+    };
 }

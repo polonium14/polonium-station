@@ -89,6 +89,8 @@ Po zalogowaniu NanoBank pokazuje następną wypłatę, mandaty i historię konta
 
 Wylogujesz się, gdy wyjdziesz z NanoBanku do innego programu albo na ekran główny, zamkniesz PDA albo wyjmiesz z niego kartę. Potem trzeba znowu podać PIN. Błędne PIN-y przy logowaniu liczą się do tej samej blokady co w bankomacie.
 
+Gdy na konto wpłynie przelew, pensja, premia, nagroda za zlecenie albo płatność z terminala, PDA z twoją kartą dzwoni, a na czacie pojawia się powiadomienie z kwotą i nadawcą. Działa to bez logowania, ale tylko wtedy, gdy karta konta jest w PDA.
+
 ## Bankomat
 Gotówkę wypłacasz i wpłacasz tylko w bankomacie. Bankomat potrzebuje prądu. Kolejne kupuje się w logistyce, w katalogu Serwisu.
 

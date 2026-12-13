@@ -5,6 +5,7 @@ using Content.Shared.Access.Systems;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.PDA;
 using Content.Shared.Popups;
+using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -26,6 +27,7 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
     [Dependency] private PaydaySystem _payday = default!;
     [Dependency] private PersonalBankSystem _bank = default!;
     [Dependency] private PrivateOrderSystem _orders = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
@@ -39,7 +41,34 @@ public sealed partial class NanoBankCartridgeSystem : EntitySystem
         SubscribeLocalEvent<CartridgeLoaderComponent, BoundUIClosedEvent>(OnLoaderUiClosed);
         SubscribeLocalEvent<PersonalBankAccountsChangedEvent>(OnAccountsChanged);
         SubscribeLocalEvent<PersonalBankPinResetEvent>(OnPinReset);
+        SubscribeLocalEvent<PersonalBankTransactionAddedEvent>(OnTransactionAdded);
         SubscribeLocalEvent<ContractBoardChangedEvent>(OnContractsChanged);
+    }
+
+    /// <summary>
+    /// Rings the PDA that holds the account's ID card when money comes in, like a message does.
+    /// </summary>
+    private void OnTransactionAdded(ref PersonalBankTransactionAddedEvent args)
+    {
+        var transaction = args.Transaction;
+        if (transaction.Amount <= 0
+            || args.Account.Card is not { } card
+            || !_container.TryGetContainingContainer((card, null, null), out var container)
+            || !TryComp<PdaComponent>(container.Owner, out var pda)
+            || pda.ContainedId != card)
+            return;
+
+        var loader = container.Owner;
+        if (_cartridgeLoader.TryGetProgram<NanoBankCartridgeComponent>(loader) is not { } program
+            || !program.Comp.IncomeNotifications.TryGetValue(transaction.Kind, out var message))
+            return;
+
+        _cartridgeLoader.SendNotification(loader,
+            Loc.GetString(Comp<CartridgeComponent>(program).ProgramName),
+            Loc.GetString(message,
+                ("amount", transaction.Amount),
+                ("counterparty", transaction.Counterparty ?? string.Empty),
+                ("percent", transaction.Percent)));
     }
 
     private void OnUiReady(Entity<NanoBankCartridgeComponent> ent, ref CartridgeUiReadyEvent args)

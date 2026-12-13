@@ -100,3 +100,12 @@ nanobank-error-fixed-salary = Tę pensję ustala Centralne Dowództwo.
 nanobank-error-advance-outstanding = Poprzednia zaliczka nie jest jeszcze spłacona.
 nanobank-error-department-short = Dział ma na to za mało pieniędzy.
 nanobank-error-unknown = Operacja się nie powiodła.
+
+nanobank-notification-transfer-in = Przelew przychodzący: +{ $amount } spesos od { $counterparty }.
+nanobank-notification-salary = { $percent ->
+    [100] Wypłata: +{ $amount } spesos ({ $counterparty }).
+    *[other] Wypłata: +{ $amount } spesos ({ $counterparty }, { $percent }% pensji).
+}
+nanobank-notification-bonus = Premia: +{ $amount } spesos od { $counterparty }.
+nanobank-notification-contract-reward = Nagroda za zlecenie „{ $counterparty }”: +{ $amount } spesos.
+nanobank-notification-card-sale = Płatność kartą: +{ $amount } spesos od { $counterparty }.

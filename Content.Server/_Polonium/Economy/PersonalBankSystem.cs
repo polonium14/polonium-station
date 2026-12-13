@@ -570,11 +570,15 @@ public sealed partial class PersonalBankSystem : EntitySystem
         string? counterparty = null,
         int percent = 100)
     {
-        account.History.Add(new PersonalBankTransaction(_gameTicker.RoundDuration(), kind, amount, counterparty, percent));
+        var transaction = new PersonalBankTransaction(_gameTicker.RoundDuration(), kind, amount, counterparty, percent);
+        account.History.Add(transaction);
         if (account.History.Count > station.Comp.HistoryLength)
             account.History.RemoveRange(0, account.History.Count - station.Comp.HistoryLength);
 
         _changedAccounts.Add(account.Number);
+
+        var ev = new PersonalBankTransactionAddedEvent(account, transaction);
+        RaiseLocalEvent(ref ev);
     }
 
     /// <summary>
@@ -781,3 +785,9 @@ public readonly record struct PersonalBankAccountsChangedEvent(IReadOnlySet<int>
 /// </summary>
 [ByRefEvent]
 public readonly record struct PersonalBankPinResetEvent(int AccountNumber);
+
+/// <summary>
+/// Raised broadcast right after an entry is added to an account's history, so the owner can be told about it.
+/// </summary>
+[ByRefEvent]
+public readonly record struct PersonalBankTransactionAddedEvent(PersonalBankAccount Account, PersonalBankTransaction Transaction);
