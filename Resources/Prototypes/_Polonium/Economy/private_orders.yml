@@ -1,0 +1,102 @@
+# Cargo products the crew can order with personal money from NanoBank: personal, hobby and leisure goods.
+# Department work gear and anything that helps make a threat stays department-only.
+# Every product on the listed markets is available unless excluded here, so new products show up on their own.
+# PrivateOrderTest checks that no weapon or security gear can be ordered.
+
+- type: privateOrderCatalog
+  id: PrivateOrders
+  markets:
+  - market
+  excludedCategories:
+  - cargoproduct-category-name-armory
+  - cargoproduct-category-name-security
+  # Department work gear: cables, power, RCD, salvage gear and shuttle parts.
+  - cargoproduct-category-name-engineering
+  - cargoproduct-category-name-cargo
+  - cargoproduct-category-name-space
+  excludedProducts:
+  # Restocks: paid vending machines earn Service its money, the crew shouldn't stock them.
+  - CrateVendingMachineRestockAutoDrobe
+  - CrateVendingMachineRestockBooze
+  - CrateVendingMachineRestockChang
+  - CrateVendingMachineRestockChefvend
+  - CrateVendingMachineRestockChemVend
+  - CrateVendingMachineRestockClothes
+  - CrateVendingMachineRestockCondimentStation
+  - CrateVendingMachineRestockDinnerware
+  - CrateVendingMachineRestockDiscountDans
+  - CrateVendingMachineRestockDonut
+  - CrateVendingMachineRestockEngineering
+  - CrateVendingMachineRestockGames
+  - CrateVendingMachineRestockGetmoreChocolateCorp
+  - CrateVendingMachineRestockHappyHonk
+  - CrateVendingMachineRestockHotDrinks
+  - CrateVendingMachineRestockMedical
+  - CrateVendingMachineRestockNutriMax
+  - CrateVendingMachineRestockPTech
+  - CrateVendingMachineRestockRobotics
+  - CrateVendingMachineRestockRobustSoftdrinks
+  - CrateVendingMachineRestockSalvageEquipment
+  - CrateVendingMachineRestockSeeds
+  - CrateVendingMachineRestockSmokes
+  - CrateVendingMachineRestockTankDispenser
+  - CrateVendingMachineRestockVendomat
+  # Department lockboxes open only for the department.
+  - CrateLockBoxEngineering
+  - CrateLockBoxMedical
+  - CrateLockBoxScience
+  - CrateLockBoxService
+  # Engines and the station AI: one person shouldn't be able to set up or replace them.
+  - EngineAmeJar
+  - EngineParticleAccelerator
+  - EngineSingularityCollector
+  - EngineSingularityContainment
+  - EngineSingularityEmitter
+  - EngineSingularityGenerator
+  - EngineTeslaCoil
+  - EngineTeslaGenerator
+  - EngineTeslaGroundingRod
+  - EngineeringParticleDecelerators
+  - BohrumControlRodPurchase
+  - CerenkiteFuelRodPurchase
+  - GasTurbineFlatpackPurchase
+  - NuclearReactorFlatpackPurchase
+  - StationAiCore
+  # Locked with Security or Command access.
+  - EmergencyExplosive
+  - EvaKit
+  - ServicePersonnel
+  # Bombs, poison gas and chemicals.
+  - AtmosphericsPlasma
+  - AtmosphericsBZ
+  - AtmosphericsCarbonDioxide
+  - AirGrenade
+  - JanitorialCleanerGrenades
+  - MaterialFuelTank
+  - MaterialPlasma
+  - ChemistryP
+  - ChemistryS
+  - CrateChemistryD
+  - MedicalChemistrySupplies
+  # Security and tracking tools.
+  - MedicalMindShieldImplants
+  - CrewMonitoring
+  - RandomArtifact
+  # Building materials in bulk are department work gear.
+  - MaterialBasic
+  - MaterialGlass
+  - MaterialGlassBulk
+  - MaterialGold
+  - MaterialPlasteel
+  - MaterialPlastic
+  - MaterialPlasticBulk
+  - MaterialSilo
+  - MaterialSilver
+  - MaterialSteel
+  - MaterialSteelBulk
+  # Department hardsuit plating; the civilian one stays.
+  - RIGPlatingAtmospheric
+  - RIGPlatingEngineering
+  - RIGPlatingMedical
+  - RIGPlatingSalvage
+  - RIGPlatingSecurity

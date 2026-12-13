@@ -1,0 +1,187 @@
+uniform sampler2D map1;
+uniform sampler2D map2;
+uniform sampler2D gas;
+uniform sampler2D palette;
+uniform sampler2D extents;
+uniform highp float time;
+uniform highp vec2 viewSize;
+uniform highp float pixelScale;
+
+const highp float TAU = 6.2831853;
+const highp float BANDS = 12.0;
+const highp float PALETTE_COLS = 16.0;
+const highp float DESIGN_WIDTH = 640.0;
+const highp float ROCK_TILE = 480.0;
+const highp float ROCK_SEAM_A = 142.0;
+const highp float ROCK_SEAM_B = 345.0;
+
+const highp vec4 D_MAP_RECT = vec4(0.0, -0.1666667, 1.0, 1.1666667);
+const highp vec2 D_CENTER = vec2(0.5, 0.47);
+const highp float D_HALF_WIDTH = 11.0;
+const highp float D_R_IN = 2.6;
+const highp float D_R_OUT = 17.0;
+const highp float D_R_MIN = 1.0;
+const highp float D_R_CLAMP = 19.0;
+const highp float D_R_FINE_PERIODS = 8.0;
+const highp float D_SPIRAL = 2.2;
+const highp float D_ARM_SPIRAL = 3.1;
+const highp float D_ARM_OMEGA = 0.015;
+const highp float D_BOOST_SCALE = 3.0;
+const highp float D_TEX_SCALE = 2.0;
+const highp float D_TEX_MEAN = 0.82;
+const highp float D_OMEGA_IN = 0.108;
+const highp float D_OMEGA_REF = 0.02445;
+const highp float D_CYCLE = 66.6667;
+const highp float D_EINSTEIN = 4.0;
+const highp float D_EXPOSURE = 4.6;
+const highp float D_RING_RADIUS = 2.598;
+const highp float D_LANE = 3.45;
+
+highp vec3 pal(highp float column) {
+    return zFromSrgb(texture2D(palette, vec2((column + 0.5) / PALETTE_COLS, 0.5))).rgb;
+}
+
+highp float decodeRadius(highp float coarse, highp float fine) {
+    highp float s0 = coarse * D_R_FINE_PERIODS;
+    highp float base = floor(s0);
+    highp float x = s0 - base;
+    highp float a = fine * 0.5;
+    highp float best = a;
+    if (abs(-a - x) < abs(best - x)) best = -a;
+    if (abs(1.0 - a - x) < abs(best - x)) best = 1.0 - a;
+    if (abs(1.0 + a - x) < abs(best - x)) best = 1.0 + a;
+    return D_R_MIN + (base + best) / D_R_FINE_PERIODS * (D_R_CLAMP - D_R_MIN);
+}
+
+highp float flowPhase(highp float r, highp float wind, highp float v, highp float shift, out highp float weight) {
+    highp float c = time / D_CYCLE + shift;
+    highp float ph = fract(c);
+    weight = 1.0 - abs(2.0 * ph - 1.0);
+    highp float omega = D_OMEGA_IN * pow(max(r, D_R_IN) / D_R_IN, -1.5);
+    highp float theta = D_OMEGA_REF * time + (omega - D_OMEGA_REF) * D_CYCLE * (ph - 0.5) + floor(c) * 2.399 + shift * 4.1;
+    return texture2D(gas, vec2((wind + theta) / TAU, 1.0 - v)).r * D_TEX_SCALE - D_TEX_MEAN;
+}
+
+highp float flowTex(highp float r, highp float wind, highp float v) {
+    highp float w1;
+    highp float w2;
+    highp float t1 = flowPhase(r, wind, v, 0.0, w1);
+    highp float t2 = flowPhase(r, wind, v, 0.5, w2);
+    return max(D_TEX_MEAN + (t1 * w1 + t2 * w2) / sqrt(w1 * w1 + w2 * w2), 0.05);
+}
+
+highp vec2 emission(highp float r, highp float tex, highp float arm) {
+    highp float inner = pow(clamp((r - D_R_IN) / 0.4, 0.0, 1.0), 1.2);
+    highp float outer = clamp((D_R_OUT - r) / (D_R_OUT - D_R_IN), 0.0, 1.0);
+    highp float base = pow(D_R_IN / max(r, D_R_IN), 2.3);
+    highp float armf = 0.22 + 1.75 * pow(arm, 1.8);
+    return vec2(base * inner * outer * tex * armf, clamp(inner * pow(outer, 0.6) * (0.55 + 0.6 * tex) * 1.3, 0.0, 1.0));
+}
+
+void diskAt(highp vec2 vp, highp vec2 vsize, out highp vec2 cv, out highp vec2 sky, out highp float band,
+            out highp vec2 drift, out highp float lane) {
+    highp vec2 uv = (vp + 0.5) / vsize;
+    highp float frameScale = viewSize.y / viewSize.x * 16.0 / 9.0;
+    highp vec2 f = vec2(uv.x, 0.5 + (uv.y - 0.5) * frameScale);
+
+    highp vec2 muv = (f - D_MAP_RECT.xy) / (D_MAP_RECT.zw - D_MAP_RECT.xy);
+    muv.y = 1.0 - muv.y;
+    highp vec4 m1 = texture2D(map1, muv);
+    highp vec4 m2 = texture2D(map2, muv);
+    highp float r = decodeRadius(m1.r, m1.g);
+    highp float phi = atan(m1.a - 0.5, m1.b - 0.5);
+    highp float lr = log(r);
+    highp float v = clamp((r - D_R_IN) / (D_R_OUT - D_R_IN), 0.002, 0.998);
+    highp float streak = flowTex(r, phi + D_SPIRAL * lr, v);
+    highp float arm = texture2D(gas, vec2((phi + D_ARM_SPIRAL * lr + D_ARM_OMEGA * time) / TAU, 1.0 - v)).g;
+    highp vec2 e = emission(r, streak, arm);
+    highp float inten = e.y * e.x * m2.g * D_BOOST_SCALE;
+    highp float trans = 1.0 - e.y;
+    highp float shadow = step(0.5, 1.0 - trans * (1.0 - m2.r));
+
+    highp float perRs = vsize.x / (2.0 * D_HALF_WIDTH);
+    cv = vec2(D_CENTER.x * vsize.x, (0.5 + (D_CENTER.y - 0.5) / frameScale) * vsize.y);
+    highp vec2 p = (vp + 0.5 - cv) / perRs;
+    highp float pd = length(p);
+    highp float ring = step(abs(pd - D_RING_RADIUS) * perRs, 0.62) * (0.55 - 0.3 * p.x / max(pd, 0.001));
+    inten += trans * ring;
+    highp float b = clamp(floor((1.0 - exp(-inten * D_EXPOSURE)) * BANDS), 0.0, BANDS - 1.0);
+
+    sky = cv + p * (1.0 - D_EINSTEIN * D_EINSTEIN / max(dot(p, p), 0.05)) * perRs;
+    highp float inside = r > D_R_IN + 0.12 ? 0.0 : 1.0;
+    band = (shadow > 0.5 || b > 0.5 || inside > 0.5) ? b : -1.0;
+    drift = vec2(0.0, 1.0);
+    lane = D_LANE * perRs;
+}
+
+highp vec2 rockUv(highp vec2 p, highp float texels, highp vec2 offset, highp vec2 flip) {
+    highp vec2 t = floor(p * texels + offset);
+    highp float rel = t.x - ROCK_SEAM_A;
+    highp float n = floor(rel / ROCK_TILE);
+    highp float strip = n * 2.0 + step(ROCK_SEAM_B - ROCK_SEAM_A, rel - n * ROCK_TILE);
+    t.y += mod(strip * 173.0, ROCK_TILE);
+    t = mod(t, ROCK_TILE);
+    t = mix(t, ROCK_TILE - 1.0 - t, flip);
+    return vec2(t.x + 0.5, ROCK_TILE - 0.5 - t.y) / ROCK_TILE;
+}
+
+highp vec4 rockAt(highp vec2 p, highp float texels, highp vec2 offset, highp vec2 flip) {
+    return zTexture(rockUv(p, texels, offset, flip));
+}
+
+void rockLayer(inout highp vec3 col, highp vec2 vp, highp vec2 cv, highp vec2 drift, highp float lane,
+               highp vec2 toHole, highp float power, highp float overGas, highp float texels, highp float speed,
+               highp vec2 offset, highp vec2 flip, highp float dim) {
+    highp vec2 p = vp + floor(drift * speed * time);
+    highp vec2 uv = rockUv(p, texels, offset, flip);
+    highp vec4 rock = zTexture(uv);
+    if (rock.a < 0.5)
+        return;
+
+    highp vec3 extent = floor(texture2D(extents, uv).rgb * 255.0 + 0.5);
+    highp vec2 centre = p + (extent.rg - 128.0) * (1.0 - 2.0 * flip) / texels + 0.5 - cv;
+    if (abs(centre.x * drift.y - centre.y * drift.x) < lane + extent.b / texels)
+        return;
+
+    highp float ahead = rockAt(p + floor(toHole * 3.2 + 0.5), texels, offset, flip).a;
+    highp vec3 base = mix(pal(1.0), rock.rgb, dim);
+    if (rockAt(p - floor(toHole * 3.5 + 0.5), texels, offset, flip).a < 0.5)
+    {
+        if (ahead > 0.5 || overGas < 0.5)
+            col = base;
+    }
+    else if (rockAt(p + floor(toHole * 1.5 + 0.5), texels, offset, flip).a < 0.5)
+        col = pal(power * dim > 0.7 ? 9.0 : 7.0);
+    else if (ahead < 0.5)
+        col = base + (pal(5.0) - base) * 0.6 * min(power * dim, 1.0);
+    else
+        col = base;
+}
+
+void fragment() {
+    highp vec2 vsize = viewSize / pixelScale;
+    highp vec2 vp = floor(vec2(UV2.x, 1.0 - UV2.y) * vsize);
+
+    highp vec2 cv;
+    highp vec2 sky;
+    highp float band;
+    highp vec2 drift;
+    highp float lane;
+    diskAt(vp, vsize, cv, sky, band, drift, lane);
+
+    highp float cloud = texture2D(gas, vec2(sky.x / 700.0, 1.0 - sky.y / 700.0)).b;
+    highp float cloud2 = texture2D(gas, vec2(sky.y / 900.0 + 0.37, 1.0 - (sky.x / 900.0 + 0.11))).b;
+    highp vec3 col = pal(cloud2 < 0.5 ? 12.0 : 13.0) * clamp(floor((cloud - 0.5) * 9.0), 0.0, 3.0) / 3.0 * 0.85;
+    if (band > -0.5)
+        col = pal(band);
+
+    highp vec2 toHole = cv - (vp + 0.5);
+    highp float dist = max(length(toHole), 0.001);
+    highp float power = clamp(1.45 - 1.9 * dist / DESIGN_WIDTH, 0.45, 1.15);
+    toHole /= dist;
+    highp float overGas = step(-0.5, band);
+    rockLayer(col, vp, cv, drift, lane, toHole, power, overGas, 2.0, 1.36, vec2(61.0, 37.0), vec2(0.0, 1.0), 0.4);
+    rockLayer(col, vp, cv, drift, lane, toHole, power, overGas, 1.0, 4.71, vec2(0.0, 250.0), vec2(0.0, 0.0), 1.0);
+
+    COLOR = vec4(col, 1.0);
+}

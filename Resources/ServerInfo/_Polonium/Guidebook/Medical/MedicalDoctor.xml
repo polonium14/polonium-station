@@ -41,7 +41,7 @@ Ważna uwaga: większość leków ma próg przedawkowania, którego przekroczeni
   - Zatrucie: Dylowen
   - Promieniowanie: Hyronalina
   - Niedotlenienie: Deksalina lub Epinefryna
-  - Utrata krwi: Deksalina lub Sól fizjologiczna
+  - Utrata krwi: zgodna krew z kroplówki, doraźnie sól fizjologiczna (działa kilka razy wolniej)
   - Krwawienie: Rolki gazy lub kauteryzacja (przyżeganie ran)
 
 Wiele stacji posiada zapasy apteczek w magazynach, a wszyscy medycy mają pewien sprzęt w swoim pasie startowym.
@@ -106,6 +106,133 @@ Płuca i nerki są parą: lewe i prawe płuco oraz lewa i prawa nerka to osobne 
 <GuideEntityEmbed Entity="OrganSpleen" Caption="śledziona"/>
 </Box>
 
+## Grupy krwi
+
+Każdy pacjent ma grupę krwi, którą analizator pokazuje obok poziomu krwi. Ludzie, krasnoludy, felinidy, harpie, reptilianie i gryzonie mają grupy A, B, AB i 0 z Rh+ albo Rh−. Pozostałe gatunki mają tylko Rh+ albo Rh−, a szlam i diona nie mają grup. Grupa losuje się na nowo w każdej rundzie.
+
+Krew dawcy pasuje, gdy biorca ma wszystkie jej antygeny: 0 Rh− pasuje każdemu, a AB Rh+ przyjmie każdą krew. Zgodna krew zostaje w krwiobiegu i uzupełnia jej poziom. Niezgodna krew truje i uszkadza nerki: przerwij wlew, a dializa ją usunie.
+
+Ludzka krew pasuje też gatunkom z inną krwią, na przykład ćmie albo Voxowi, i zamienia się w ich krew: ze 100 jednostek ludzkiej krwi powstaje 75 jednostek ich własnej. Liczy się wtedy tylko Rh: biorca Rh+ przyjmie każdą ludzką krew, a biorca Rh− tylko ludzką krew Rh−. Krew innych gatunków nie pasuje nikomu spoza ich rodzaju. Worek krwi uniwersalnej z automatu medycznego pasuje każdemu z krwią, ale szlamowi i dionie szkodzi jak każda obca krew. Sól fizjologiczna uzupełnia krew kilka razy wolniej niż kroplówka z krwią, więc wystarczy na czas szukania dawcy, ale nie zastąpi transfuzji.
+
+Kto od kogo może przyjąć krew (krew uniwersalna i krew bez dawcy pasuje wszystkim z krwią):
+<Table Columns="2">
+  <ColorBox>
+    <Box>
+      Biorca
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      Może przyjąć krew
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      0 Rh−
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      0 Rh−
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      0 Rh+
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      0 Rh−, 0 Rh+
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      A Rh−
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      0 Rh−, A Rh−
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      A Rh+
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      0 Rh−, 0 Rh+, A Rh−, A Rh+
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      B Rh−
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      0 Rh−, B Rh−
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      B Rh+
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      0 Rh−, 0 Rh+, B Rh−, B Rh+
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      AB Rh−
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      0 Rh−, A Rh−, B Rh−, AB Rh−
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      AB Rh+
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      każdą ludzką
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      Rh− innego gatunku
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      jego Rh− i każdą ludzką Rh− (75%)
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      Rh+ innego gatunku
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box>
+      jego Rh− i Rh+ oraz każdą ludzką (75%)
+    </Box>
+  </ColorBox>
+</Table>
+
+<Box>
+<GuideEntityEmbed Entity="IVBagBloodUniversal"/>
+<GuideEntityEmbed Entity="IVBagSaline"/>
+</Box>
+
 ## Co niszczy narządy
 
 Narządy zużywają się nie tylko od ran. Uszkodzenia zbierają się powoli i same nie znikają, więc pacjent może przyjść z chorym narządem bez żadnego urazu:
@@ -115,6 +242,7 @@ Narządy zużywają się nie tylko od ran. Uszkodzenia zbierają się powoli i s
 - [color=#e8c878]Płuca[/color]: papierosy i cygara (cygaro szkodzi dwa razy bardziej niż papieros), wdychanie plazmy albo trytium i gorące powietrze, na przykład przy pożarze. Maska z butlą chroni przed gazem i żarem.
 - [color=#e8c878]Serce[/color]: porażenie prądem oraz przedawkowanie efedryny, dezoksyefedryny albo hiperzyny. Epinefryna w zwykłej dawce leczy serce.
 - [color=#e8c878]Śledziona[/color]: promieniowanie.
+- [color=#e8c878]Mózg[/color]: dużo alkoholu naraz, od 15 jednostek etanolu we krwi (krasnoludów alkohol nie rusza). Mózg słabnie najwyżej do 20% sprawności i nigdy nie obumiera.
 
 Pancerz zmniejsza szansę, że cios uszkodzi narząd, złamie kość albo odetnie kończynę, ale tylko przy tych obrażeniach, przed którymi sam chroni. Nawet ciężki pancerz nie daje pełnej ochrony.
 
@@ -122,13 +250,17 @@ Pancerz zmniejsza szansę, że cios uszkodzi narząd, złamie kość albo odetni
 
 Uszkodzone oczy, język i uszy słabną stopniowo, a uszkodzony mózg osłabia je wszystkie naraz. Po lobotomii mózg działa najwyżej w 20%, nawet zdrowy: pacjent widzi mocno rozmyty obraz, słabo słyszy i silnie sepleni. Cofa to operacja „Napraw tkankę mózgową”.
 
-- [color=#e8c878]Oczy[/color]: poniżej 35% sprawności obraz coraz bardziej się rozmywa. Martwe albo wycięte oczy nie widzą.
+Mózg poniżej 70% sprawności daje też własne objawy, tym częściej, im gorzej działa: ból i zawroty głowy, bełkot albo jąkanie i niezdarne ręce. Poniżej 30% dochodzą drgawki i krótkie omdlenia. Śpiący, uśpiony i nieprzytomny pacjent nie ma objawów, a ból głowy znoszą leki przeciwbólowe. Mózg leczy mannitol.
+
+- [color=#e8c878]Oczy[/color]: obraz rozmywa się od pierwszego uszkodzenia, tym mocniej, im bardziej oczy są zniszczone. Uszkodzony mózg rozmywa obraz poniżej 70% sprawności, nawet przy zdrowych oczach. Oczy niszczy spawanie bez maski spawalniczej (okulary przeciwsłoneczne chronią tylko w połowie) i błysk granatu błyskowego. Martwe albo wycięte oczy nie widzą.
 - [color=#e8c878]Język[/color]: od pierwszego uszkodzenia pacjent sepleni („cy słysys?” zamiast „czy słyszysz?”), tym częściej, im gorzej z językiem. Martwy albo wycięty język nie mówi.
-- [color=#e8c878]Uszy[/color]: poniżej 35% sprawności pacjent gubi litery tego, co słyszy. Z martwymi albo wyciętymi uszami jest głuchy: z bliska rozumie tylko część słów, a z zestawu słuchawkowego połowę.
+- [color=#e8c878]Uszy[/color]: poniżej 35% sprawności pacjent gubi litery tego, co słyszy. Z martwymi albo wyciętymi uszami jest głuchy: z bliska rozumie tylko część słów, a z zestawu słuchawkowego połowę. Huk granatu błyskowego uszkadza uszy i ogłusza na 5–20 sekund, tym dłużej, im bliżej wybuchu; przed hukiem chronią nauszne zestawy słuchawkowe.
 
 ## Niewydolność narządów
 
 Uszkodzone serce, płuca, wątroba albo nerki mogą popaść w niewydolność. Choroba narasta w trzech stadiach, co kilka minut, i sama dalej niszczy narząd. Analizator pokazuje ją przy narządzie razem ze stadium. Im dalej zaszła, tym trudniej ją cofnąć: stadium 1 mija, gdy narząd wróci do co najmniej 35% integralności, stadium 2 dopiero od 60%, a stadium 3 leki już nie cofną. Wtedy pomaga tylko operacja naprawy narządu (raz na narząd) albo przeszczep. Wejście w stadium 3 zostawia też bliznę: narząd na stałe traci ćwierć integralności, aż do wymiany. Dopóki leki trzymają chory narząd w dobrym stanie, nie szkodzi on reszcie organizmu, ale dalej sam się niszczy, więc leczenie tylko kupuje czas.
+
+Niewydolność widać też bez analizatora, gdy sprawdzasz kogoś pod kątem obrażeń: wątroba daje zażółcone oczy i skórę, nerki opuchniętą twarz i kostki, płuca kaszel z krwią, a serce sine usta. Sprawdzając siebie, czujesz objawy, na przykład ból pod żebrami albo kołatanie serca; ból znika pod narkozą i po środkach przeciwbólowych.
 
 - [color=#e8c878]Stadium 1[/color]: pacjent blednie, drży, skarży się na ból brzucha albo żeber.
 - [color=#e8c878]Stadium 2[/color]: jęki, silny ból, krótkie omdlenia.
@@ -136,7 +268,7 @@ Uszkodzone serce, płuca, wątroba albo nerki mogą popaść w niewydolność. C
 
 Chore serce pompuje mniej krwi, więc do ciała dociera mniej tlenu, a w stadium 3 pacjent traci przytomność. Analizator pokazuje SpO2, czyli nasycenie krwi tlenem. U zdrowej osoby wynosi 95–99%.
 
-Odczyt poniżej 94% daje się usłyszeć: pacjent co jakiś czas kaszle, a poniżej 92% łapie powietrze. Brak jednego płuca albo papieros (palenie na pół minuty obniża odczyt o 3 punkty) same nie wystarczą, ale razem z innym kłopotem z oddychaniem szybko zejdą poniżej tej granicy.
+Odczyt poniżej 94% daje się usłyszeć: pacjent co jakiś czas kaszle, a poniżej 92% łapie powietrze. Poniżej 92% świat zaczyna mu też cichnąć, a przy 80% słyszy już tylko stłumione dźwięki. Brak jednego płuca albo papieros (palenie na pół minuty obniża odczyt o 3 punkty) same nie wystarczą, ale razem z innym kłopotem z oddychaniem szybko zejdą poniżej tej granicy.
 Deksalina i deksalina plus przenoszą tlen we krwi: dopóki działają, saturacja nie spada nawet u pacjenta, który nie oddycha.
 
 <Box>
@@ -147,7 +279,7 @@ Deksalina i deksalina plus przenoszą tlen we krwi: dopóki działają, saturacj
 
 Nerki ustalają tempo działania leków, trucizn, jedzenia i picia. Gdy choć jedna nerka jest chora, martwa albo usunięta, wszystko to działa o jedną czwartą wolniej, a bez żadnej działającej nerki o połowę wolniej, ale w sumie tak samo mocno. Martwa albo usunięta wątroba truje pacjenta, nerki dopiero wtedy, gdy nie działa żadna z nich. Każde zatrucie uszkadza też nerki i wątrobę.
 
-Uszkodzone narządy leczą leki: omnizyna (wszystkie narządy), krioksadon (wszystkie poza mózgiem, tylko w wychłodzonym ciele), kwas pentetowy (nerki, wątroba, żołądek), perfluorodekalina i salbutamol (płuca), okulina (oczy), mannitol (mózg), a powoli także jodek potasu, sól fizjologiczna i zwykła woda (nerki). Narządu, którego żaden lek nie leczy, albo martwego trzeba wymienić przeszczepem. Przedawkowanie kwasu pentetowego, salbutamolu albo perfluorodekaliny samo uszkadza narządy. Kwas pentetowy usuwa też promieniowanie, ale wypłukuje z krwi wszystkie inne leki i lekko rani tkanki, więc nie podawaj go razem z innymi lekami. Salbutamol i perfluorodekalina leczą też śledzionę. Od 4 jednostek perfluorodekaliny pacjent oddycha płynem: nie bierze powietrza z otoczenia, a tlen dostarcza sam lek, więc przeżyje w próżni albo w trującym powietrzu, dopóki lek działa.
+Uszkodzone narządy leczą leki: omnizyna (wszystkie narządy), krioksadon (wszystkie poza mózgiem, tylko w wychłodzonym ciele), kwas pentetowy (nerki, wątroba, żołądek), perfluorodekalina i salbutamol (płuca), okulina (oczy), mannitol (mózg), a powoli także jodek potasu (nerki i wątroba) oraz sól fizjologiczna i zwykła woda (nerki). Narządu, którego żaden lek nie leczy, albo martwego trzeba wymienić przeszczepem. Przedawkowanie kwasu pentetowego, salbutamolu albo perfluorodekaliny samo uszkadza narządy. Kwas pentetowy usuwa też promieniowanie, ale wypłukuje z krwi wszystkie inne leki i lekko rani tkanki, więc nie podawaj go razem z innymi lekami. Salbutamol i perfluorodekalina leczą też śledzionę. Od 4 jednostek perfluorodekaliny pacjent oddycha płynem: nie bierze powietrza z otoczenia, a tlen dostarcza sam lek, więc przeżyje w próżni albo w trującym powietrzu, dopóki lek działa.
 
 Bez działającego serca krążenie staje. Tlen przestaje docierać do ciała, więc pacjent po kilkunastu sekundach traci przytomność i dusi się, nawet w masce oddechowej. Ratunkiem jest wszczepienie działającego serca. Defibrylator nie ożywi ciała bez działającego serca. Bez mózgu ciało umiera od razu, także po odcięciu głowy albo wycięciu mózgu w czasie operacji. Po przywróceniu głowy albo mózgu pacjent dalej jest martwy i trzeba go ożywić defibrylatorem.
 
@@ -156,7 +288,7 @@ Nie da się uratować wszystkich – czasami śmierć jest nieunikniona. W zale�
 
 1. Czy dusza nadal jest z nim związana? Można to sprawdzić, obserwując, czy podczas badania pojawi się komunikat: „Ich dusza odeszła”. Jeśli komunikat ten się nie pojawi, oznacza to, że gracz nadal może zostać przywrócony do życia.
 
-2. Czy ciało ulega rozkładowi? Jeśli tak, niestety konieczne będzie sklonowanie zmarłego. Rozkładającego się ciała nie da się przywrócić do życia za pomocą defibrylatora. [textlink="Klonowanie" link="Cloning"]
+2. Czy ciało ulega rozkładowi? Rozkładającego się ciała nie da się przywrócić do życia za pomocą defibrylatora. Ratunkiem jest tylko klonowanie, ale kapsuły klonowania nie ma na stacji: płytki do niej trafiają się jedynie w łupach z wypraw. Zwykle więc takiego pacjenta nie da się już uratować. [textlink="Klonowanie" link="Cloning"]
 
 3. Jeśli ciało ma duszę i nie jest w stanie rozkładu, można je ożywić. Jeśli nie masz wystarczająco dużo czasu na ożywienie kogoś, rozważ umieszczenie ciała w tacy kostnicy, ponieważ zbyt długie zwlekanie spowoduje jego rozkład.
 

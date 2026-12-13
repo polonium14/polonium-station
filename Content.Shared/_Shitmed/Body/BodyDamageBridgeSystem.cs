@@ -170,6 +170,67 @@ public sealed partial class BodyDamageBridgeSystem : EntitySystem
         if (body.Organs is null)
             return;
 
+        var harm = new DamageSpecifier();
+        var heal = new DamageSpecifier();
+        foreach (var (type, amount) in damage.DamageDict)
+        {
+            if (amount > FixedPoint2.Zero)
+                harm.DamageDict[type] = amount;
+            else if (amount < FixedPoint2.Zero)
+                heal.DamageDict[type] = amount;
+        }
+
+        if (!harm.Empty)
+            DamageAllLimbs(body, harm, origin);
+
+        if (!heal.Empty)
+            HealDamagedLimbs(body, heal, origin);
+    }
+
+    /// <summary>
+    /// Untargeted healing, as /tg/ heal_overall_damage does it: damaged limbs in random order, each healed by as
+    /// much as it has of each type, the rest moving on to the next one. Healthy limbs take none of it, so a burn on
+    /// one arm gets the whole dose instead of the arm's weighted share.
+    /// </summary>
+    private void HealDamagedLimbs(BodyComponent body, DamageSpecifier heal, EntityUid? origin)
+    {
+        var limbs = new List<EntityUid>();
+        foreach (var contained in body.Organs!.ContainedEntities)
+        {
+            if (TryComp<OrganComponent>(contained, out var organComp)
+                && organComp.Category is { } category
+                && LimbTargetMap.TryGetTarget(category, out _)
+                && HasComp<DamageableComponent>(contained))
+                limbs.Add(contained);
+        }
+
+        _random.Shuffle(limbs);
+
+        var remaining = new DamageSpecifier(heal);
+        foreach (var limb in limbs)
+        {
+            if (TerminatingOrDeleted(limb))
+                continue;
+
+            var has = _damageable.GetPositiveDamage((limb, Comp<DamageableComponent>(limb))).DamageDict;
+            var part = new DamageSpecifier();
+            foreach (var (type, amount) in remaining.DamageDict)
+            {
+                if (amount < FixedPoint2.Zero && has.TryGetValue(type, out var damage) && damage > FixedPoint2.Zero)
+                    part.DamageDict[type] = -FixedPoint2.Min(-amount, damage);
+            }
+
+            if (part.Empty)
+                continue;
+
+            ApplyBridgedDamage(body, limb, part, origin);
+            remaining -= part;
+        }
+    }
+
+    private void DamageAllLimbs(BodyComponent body, DamageSpecifier damage, EntityUid? origin)
+    {
+
         // The shares sum to 1 over the limbs that are present, so the limbs together take exactly what the mob took.
         // The heaviest limb (the torso) soaks the rounding remainder.
         var limbs = new List<(EntityUid Organ, float Weight)>();
@@ -177,7 +238,7 @@ public sealed partial class BodyDamageBridgeSystem : EntitySystem
         EntityUid anchor = default;
         var anchorWeight = -1f;
 
-        foreach (var contained in body.Organs.ContainedEntities)
+        foreach (var contained in body.Organs!.ContainedEntities)
         {
             if (!TryComp<OrganComponent>(contained, out var organComp)
                 || organComp.Category is not { } category

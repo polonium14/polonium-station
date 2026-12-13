@@ -29,6 +29,7 @@
 - type: latheRecipePack
   id: ServiceBoardsStatic
   recipes:
+  - AccountingComputerCircuitboard # Polonium: a spare accounting console, its board starts in the HoP's locker
   - BiogeneratorMachineCircuitboard
   - UniformPrinterMachineCircuitboard
   - MicrowaveMachineCircuitboard

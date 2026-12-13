@@ -1,0 +1,78 @@
+# Salaries paid every payday (economy.payday_interval), before economy.salary_multiplier.
+# Jobs under `jobs` are paid from the department account it lists; Civilian jobs from Service.
+# Jobs under `centralCommandJobs` belong to no station department, so Central Command pays them directly.
+# Jobs missing here get an account without a salary. EconomyTest checks that every job on the map pool is listed.
+
+- type: salaryTier
+  id: Captain
+  amount: 500
+  centralCommandJobs:
+  - Captain
+
+- type: salaryTier
+  id: Heads
+  amount: 400
+  jobs:
+    HeadOfPersonnel: Service
+    ChiefEngineer: Engineering
+    ChiefMedicalOfficer: Medical
+    HeadOfSecurity: Security
+    ResearchDirector: Science
+    Quartermaster: Cargo
+  centralCommandJobs:
+  - NanotrasenRepresentative
+
+- type: salaryTier
+  id: Specialists
+  amount: 250
+  jobs:
+    Chemist: Medical
+    AtmosphericTechnician: Engineering
+    Roboticist: Science
+    Detective: Security
+    Warden: Security
+    Brigmedic: Security
+    Lawyer: Service
+  centralCommandJobs:
+  - NanotrasenCareerTrainer
+
+- type: salaryTier
+  id: Crew
+  amount: 200
+  jobs:
+    StationEngineer: Engineering
+    MedicalDoctor: Medical
+    Paramedic: Medical
+    Psychologist: Medical
+    Scientist: Science
+    SecurityOfficer: Security
+    CargoTechnician: Cargo
+    SalvageSpecialist: Cargo
+    Bartender: Service
+    Chef: Service
+    Botanist: Service
+    Janitor: Service
+    Chaplain: Service
+    Librarian: Service
+    Reporter: Service
+    ServiceWorker: Service
+    TramDriver: Service
+
+- type: salaryTier
+  id: Assistants
+  amount: 100
+  jobs:
+    TechnicalAssistant: Engineering
+    MedicalIntern: Medical
+    ResearchAssistant: Science
+    SecurityCadet: Security
+    Clown: Service
+    Mime: Service
+    Musician: Service
+
+# Passengers have no duties, so they earn less than the assistants who learn a job.
+- type: salaryTier
+  id: Passengers
+  amount: 50
+  jobs:
+    Passenger: Service

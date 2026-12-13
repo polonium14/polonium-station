@@ -1,0 +1,20 @@
+- type: entity
+  parent: BasePaper
+  id: PaymentReceipt
+  name: payment receipt
+  description: Printed by a payment terminal. Shows who paid whom, how much and when.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: paper_receipt_words
+  - type: PaymentReceipt
+  - type: ActivatableUI
+    key: enum.PaymentReceiptUiKey.Key
+    requiresComplex: false
+  - type: UserInterface
+    interfaces:
+      enum.PaymentReceiptUiKey.Key:
+        type: PaymentReceiptBoundUserInterface
+  - type: GuideHelp
+    guides:
+    - Economy

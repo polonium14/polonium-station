@@ -662,7 +662,7 @@
   abstract: true
   id: OrganBaseChildExternal
   components:
-  - type: OrganPrice # Polonium: upstream's old limb price, only for limbs that came off a body
+  - type: OrganPrice # Polonium: upstream's old limb price, only for limbs that came off a player's body
     price: 100
   - type: ChildOrgan
   - type: DetachableOrgan
@@ -674,6 +674,6 @@
   components:
   - type: ChildOrgan
   - type: InternalChildOrgan
-  - type: OrganPrice # Polonium: random price scaled by integrity, only for organs that came out of a body
+  - type: OrganPrice # Polonium: random price scaled by integrity, only for organs that came out of a player's body
     price: 1200
     maxPrice: 3000

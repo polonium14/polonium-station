@@ -67,7 +67,6 @@
     - id: ClothingOuterWinterWarden
     - id: RubberStampWarden
     - id: DoorRemoteArmory
-    - id: HoloprojectorSecurity
     - id: BookSpaceLaw
     - id: ClothingBackpackElectropack
       amount: 2
@@ -143,8 +142,6 @@
     - id: ClothingShoesBootsJack
     - id: WeaponMeleeNeedle
       prob: 0.1
-    - id: HoloprojectorSecurity
-      prob: 0.6
     - id: BookSpaceLaw
       prob: 0.5
     - id: PlushieLizardJobSecuritycadet
@@ -224,11 +221,11 @@
     - id: DrinkDetFlask
     - id: ClothingHandsGlovesForensic
     - id: RubberStampDetective
-    - id: HoloprojectorSecurity
     - id: BoxEvidenceMarkers
     - id: HandLabeler
     - id: PlushieLizardJobDetective
       prob: 0.02
+    - id: WarningTapeRollSecurity # Polonium: warning tape from forky-station
 
 - type: entity
   id: ClosetBombFilled

@@ -1,0 +1,100 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:polonium="clr-namespace:Content.Client._Polonium.UserInterface.Controls"
+                      xmlns:economy="clr-namespace:Content.Client._Polonium.Economy.UI"
+                      Title="{Loc 'atm-window-title'}"
+                      MinSize="400 500">
+    <!-- One screen at a time, like a real ATM: card, PIN, menu, then one action. -->
+    <PanelContainer StyleClasses="BlankietDesk" HorizontalExpand="True" VerticalExpand="True">
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="16" SeparationOverride="8">
+            <Label Name="ErrorLabel" StyleClasses="BlankietNegative" HorizontalAlignment="Center"/>
+
+            <!-- No card -->
+            <BoxContainer Name="InsertPanel" Orientation="Vertical" VerticalExpand="True" VerticalAlignment="Center" SeparationOverride="8">
+                <Label Text="{Loc 'atm-insert-header'}" StyleClasses="BlankietHeading" HorizontalAlignment="Center"/>
+                <PanelContainer StyleClasses="BlankietBankRule"/>
+                <Label Text="{Loc 'atm-insert-hint'}" StyleClasses="BlankietMuted" HorizontalAlignment="Center"/>
+                <Button Name="InsertButton" Text="{Loc 'atm-insert-card'}" StyleClasses="BlankietButtonBank" Margin="0 8 0 0"/>
+            </BoxContainer>
+
+            <!-- A card without an account: link one to it -->
+            <BoxContainer Name="LinkPanel" Orientation="Vertical" VerticalExpand="True" VerticalAlignment="Center" SeparationOverride="8">
+                <Label Text="{Loc 'atm-link-header'}" StyleClasses="BlankietHeading"/>
+                <PanelContainer StyleClasses="BlankietBankRule"/>
+                <RichTextLabel Name="LinkHint" StyleClasses="BlankietMuted"/>
+                <polonium:BlankietLineEdit Name="LinkNumberEdit" PlaceHolder="{Loc 'atm-account-number-placeholder'}"
+                                           StyleClasses="BlankietField BlankietBankField"/>
+                <polonium:BlankietLineEdit Name="LinkPinEdit" PlaceHolder="{Loc 'atm-pin-placeholder'}"
+                                           StyleClasses="BlankietField BlankietBankField"/>
+                <Button Name="LinkButton" Text="{Loc 'atm-link-button'}" StyleClasses="BlankietButtonBank"/>
+                <Button Name="LinkCancelButton" Text="{Loc 'atm-cancel-button'}" StyleClasses="BlankietButtonSecondary"/>
+            </BoxContainer>
+
+            <!-- The PIN -->
+            <BoxContainer Name="PinPanel" Orientation="Vertical" VerticalExpand="True" VerticalAlignment="Center" SeparationOverride="8">
+                <Label Text="{Loc 'atm-pin-header'}" StyleClasses="BlankietHeading"/>
+                <PanelContainer StyleClasses="BlankietBankRule"/>
+                <BoxContainer Orientation="Vertical">
+                    <Label Name="PinOwnerLabel" StyleClasses="BlankietHeading" ClipText="True"/>
+                    <Label Name="PinNumberLabel" StyleClasses="BlankietMuted"/>
+                </BoxContainer>
+                <polonium:BlankietLineEdit Name="PinEdit" PlaceHolder="{Loc 'atm-pin-placeholder'}"
+                                           StyleClasses="BlankietField BlankietBankField" Margin="0 4 0 0"/>
+                <Button Name="UnlockButton" Text="{Loc 'atm-unlock-button'}" StyleClasses="BlankietButtonBank"/>
+                <Button Name="PinCancelButton" Text="{Loc 'atm-cancel-button'}" StyleClasses="BlankietButtonSecondary"/>
+                <Label Name="AttemptsLabel" StyleClasses="BlankietMuted" HorizontalAlignment="Center"/>
+                <Label Name="RetainedLabel" StyleClasses="BlankietNegative" HorizontalAlignment="Center"/>
+            </BoxContainer>
+
+            <!-- After the PIN -->
+            <BoxContainer Name="AccountPanel" Orientation="Vertical" VerticalExpand="True" SeparationOverride="8">
+                <BoxContainer Orientation="Vertical">
+                    <Label Name="OwnerLabel" StyleClasses="BlankietHeading" ClipText="True"/>
+                    <Label Name="NumberLabel" StyleClasses="BlankietMuted"/>
+                </BoxContainer>
+                <economy:BankBalanceCard Name="Balance"/>
+                <Label Name="FrozenLabel" Text="{Loc 'atm-frozen'}" StyleClasses="BlankietNegative"/>
+
+                <BoxContainer Name="MenuPanel" Orientation="Vertical" VerticalExpand="True" SeparationOverride="8" Margin="0 4 0 0">
+                    <Button Name="WithdrawMenuButton" Text="{Loc 'atm-menu-withdraw'}" StyleClasses="BlankietButtonBank" MinHeight="40"/>
+                    <Button Name="FinesMenuButton" StyleClasses="BlankietButtonBank" MinHeight="40"/>
+                    <Button Name="HistoryMenuButton" Text="{Loc 'atm-menu-history'}" StyleClasses="BlankietButtonBank" MinHeight="40"/>
+                    <Label Text="{Loc 'atm-deposit-hint'}" StyleClasses="BlankietMuted" HorizontalAlignment="Center"/>
+                    <Control VerticalExpand="True"/>
+                    <Button Name="EndButton" Text="{Loc 'atm-end-button'}" StyleClasses="BlankietButtonSecondary" MinHeight="40"/>
+                </BoxContainer>
+
+                <BoxContainer Name="WithdrawPanel" Orientation="Vertical" VerticalExpand="True" SeparationOverride="8" Margin="0 4 0 0">
+                    <Label Text="{Loc 'atm-withdraw-header'}" StyleClasses="BlankietHeading"/>
+                    <PanelContainer StyleClasses="BlankietBankRule"/>
+                    <GridContainer Name="PresetsContainer" Columns="3" HSeparationOverride="8" VSeparationOverride="8"/>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                        <polonium:BlankietLineEdit Name="AmountEdit" PlaceHolder="{Loc 'atm-amount-placeholder'}"
+                                                   StyleClasses="BlankietField BlankietBankField" HorizontalExpand="True"/>
+                        <Button Name="WithdrawButton" Text="{Loc 'atm-withdraw-button'}" StyleClasses="BlankietButtonBank"/>
+                    </BoxContainer>
+                    <Control VerticalExpand="True"/>
+                    <Button Name="WithdrawBackButton" Text="{Loc 'atm-back-button'}" StyleClasses="BlankietButtonSecondary"/>
+                </BoxContainer>
+
+                <BoxContainer Name="FinesPanel" Orientation="Vertical" VerticalExpand="True" SeparationOverride="8" Margin="0 4 0 0">
+                    <Label Text="{Loc 'atm-fines-header'}" StyleClasses="BlankietHeading"/>
+                    <PanelContainer StyleClasses="BlankietBankRule"/>
+                    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                        <BoxContainer Name="FinesContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" Margin="0 0 4 0"/>
+                    </ScrollContainer>
+                    <Button Name="FinesBackButton" Text="{Loc 'atm-back-button'}" StyleClasses="BlankietButtonSecondary"/>
+                </BoxContainer>
+
+                <BoxContainer Name="HistoryPanel" Orientation="Vertical" VerticalExpand="True" SeparationOverride="8" Margin="0 4 0 0">
+                    <Label Text="{Loc 'atm-history-header'}" StyleClasses="BlankietHeading"/>
+                    <PanelContainer StyleClasses="BlankietBankRule"/>
+                    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                        <BoxContainer Name="HistoryContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2" Margin="0 0 4 0"/>
+                    </ScrollContainer>
+                    <Button Name="HistoryBackButton" Text="{Loc 'atm-back-button'}" StyleClasses="BlankietButtonSecondary"/>
+                </BoxContainer>
+            </BoxContainer>
+        </BoxContainer>
+    </PanelContainer>
+</controls:FancyWindow>

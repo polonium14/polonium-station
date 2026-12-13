@@ -50,6 +50,7 @@
       - TRayScanner
       - GasAnalyzer
       - HandLabeler
+      - TapeRoll # Polonium: warning tape from forky-station
   - type: ItemMapper
     sprite: &BeltOverlay Clothing/Belt/belt_overlay.rsi
     mapLayers:
@@ -468,6 +469,7 @@
       - DoorRemote
       - Whistle
       - BalloonPopper
+      - TapeRoll # Polonium: warning tape from forky-station
   - type: ItemMapper
     sprite: *BeltOverlay
     mapLayers:

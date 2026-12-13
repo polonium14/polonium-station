@@ -7,3 +7,34 @@
   - type: StorageFill
     contents:
     - id: SlotMachineFlatpack
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateSlotMachineSmall
+  name: little one-armed bandit crate
+  description: A crate with a little one-armed bandit inside, for gambling small change.
+  components:
+  - type: StorageFill
+    contents:
+    - id: SlotMachineSmallFlatpack
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CratePaymentTerminal
+  name: payment terminal crate
+  description: Two payment terminals for selling food, drinks or services to the crew.
+  components:
+  - type: StorageFill
+    contents:
+    - id: PaymentTerminal
+      amount: 2
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateAtm
+  name: ATM crate
+  description: A crate with an ATM inside, so the crew can get cash.
+  components:
+  - type: StorageFill
+    contents:
+    - id: AtmFlatpack

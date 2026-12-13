@@ -1,0 +1,4 @@
+- type: guideEntry
+  id: PatientIntake
+  name: guide-entry-patient-intake
+  text: "/ServerInfo/_Polonium/Guidebook/Medical/PatientIntake.xml"

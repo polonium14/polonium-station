@@ -32,6 +32,7 @@
   components:
     - type: StationBankAccount
     - type: CargoPriceMultiplier # Polonium: per-round cargo price multipliers
+    - type: PersonalBank # Polonium: personal bank accounts and salaries paid from the department accounts
     - type: StationCargoOrderDatabase
       orders:
         Cargo: [ ]

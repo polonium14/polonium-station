@@ -529,7 +529,7 @@
           tags:
           - Write
   - type: CargoOrderConsole
-    removeLimitAccess: [ "Quartermaster" ]
+    accountActionAccess: [ "Quartermaster" ] # Polonium: only the head withdraws or transfers funds, and nobody can lift the transfer limit
   - type: DeviceLinkSource
     range: 200
     ports:

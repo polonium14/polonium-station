@@ -58,6 +58,26 @@ public sealed class CargoPriceMultiplierTest : GameTest
         });
     }
 
+    /// <summary>
+    /// Selling can't pay more than base prices or than orders cost, or buying to sell would make money.
+    /// </summary>
+    [Test]
+    [TestCase(1f, 2f, 1f)]
+    [TestCase(0.5f, 1f, 0.5f)]
+    [TestCase(2f, 0.5f, 0.5f)]
+    public async Task SellMultiplierCapped(float buy, float sell, float expected)
+    {
+        await OverrideCVar(Side.Server, CCVars.CargoBuyPriceMultiplier, buy);
+        await OverrideCVar(Side.Server, CCVars.CargoSellPriceMultiplier, sell);
+
+        var station = await Spawn("CargoPriceMultiplierTestStation");
+
+        await Pair.Server.WaitAssertion(() =>
+        {
+            Assert.That(SComp<CargoPriceMultiplierComponent>(station).SellMultiplier, Is.EqualTo(expected));
+        });
+    }
+
     [Test]
     public async Task NegativeMultipliersClamped()
     {

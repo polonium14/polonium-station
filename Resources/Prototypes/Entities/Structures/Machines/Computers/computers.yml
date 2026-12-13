@@ -912,7 +912,7 @@
   - type: ComputerVisuals
     stateScreen: request
   - type: CargoOrderConsole
-    removeLimitAccess: [ "Quartermaster" ]
+    accountActionAccess: [ "Quartermaster" ] # Polonium: only the head withdraws or transfers funds, and nobody can lift the transfer limit
   - type: ActiveRadio
     channels:
     - Supply
@@ -957,7 +957,7 @@
   - type: CargoOrderConsole
     account: Engineering
     announcementChannel: Engineering
-    removeLimitAccess: [ "ChiefEngineer" ]
+    accountActionAccess: [ "ChiefEngineer" ] # Polonium: only the head withdraws or transfers funds, and nobody can lift the transfer limit
     mode: SendToPrimary
   - type: ActiveRadio
     channels:
@@ -981,7 +981,7 @@
   - type: CargoOrderConsole
     account: Medical
     announcementChannel: Medical
-    removeLimitAccess: [ "ChiefMedicalOfficer" ]
+    accountActionAccess: [ "ChiefMedicalOfficer" ] # Polonium: only the head withdraws or transfers funds, and nobody can lift the transfer limit
     mode: SendToPrimary
   - type: ActiveRadio
     channels:
@@ -1005,7 +1005,7 @@
   - type: CargoOrderConsole
     account: Science
     announcementChannel: Science
-    removeLimitAccess: [ "ResearchDirector" ]
+    accountActionAccess: [ "ResearchDirector" ] # Polonium: only the head withdraws or transfers funds, and nobody can lift the transfer limit
     mode: SendToPrimary
   - type: ActiveRadio
     channels:
@@ -1028,7 +1028,7 @@
   - type: CargoOrderConsole
     account: Security
     announcementChannel: Security
-    removeLimitAccess: [ "HeadOfSecurity" ]
+    accountActionAccess: [ "HeadOfSecurity" ] # Polonium: only the head withdraws or transfers funds, and nobody can lift the transfer limit
     mode: SendToPrimary
   - type: ActiveRadio
     channels:
@@ -1051,7 +1051,7 @@
   - type: CargoOrderConsole
     account: Service
     announcementChannel: Service
-    removeLimitAccess: [ "HeadOfPersonnel" ]
+    accountActionAccess: [ "HeadOfPersonnel" ] # Polonium: only the head withdraws or transfers funds, and nobody can lift the transfer limit
     mode: SendToPrimary
   - type: ActiveRadio
     channels:

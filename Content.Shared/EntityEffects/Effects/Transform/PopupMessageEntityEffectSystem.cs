@@ -15,12 +15,18 @@ public sealed partial class PopupMessageEntityEffectSystem : EntityEffectSystem<
     [Dependency] private INetManager _net = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private Content.Shared._Polonium.Body.AwarenessSystem _awareness = default!; // Polonium: see below
 
     protected override void Effect(Entity<TransformComponent> entity, ref EntityEffectEvent<PopupMessage> args)
     {
         // TODO: When we get proper random prediction remove this check.
         if (_net.IsClient)
             return;
+
+        // Polonium: a message only the target sees is something it feels; asleep, sedated, out cold or in crit it feels nothing
+        if (args.Effect.Type == PopupRecipients.Local && _awareness.IsOblivious(entity))
+            return;
+        // Polonium end
 
         var msg = Loc.GetString(_random.Pick(args.Effect.Messages), ("entity", entity));
 

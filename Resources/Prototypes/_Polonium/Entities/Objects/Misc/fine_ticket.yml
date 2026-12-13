@@ -1,0 +1,20 @@
+- type: entity
+  parent: BasePaper
+  id: FineTicket
+  name: fine ticket
+  description: A fine printed by a Security PDA. Shows who was fined, for what and how much they owe.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: paper_receipt_words
+  - type: FineTicket
+  - type: ActivatableUI
+    key: enum.FineTicketUiKey.Key
+    requiresComplex: false
+  - type: UserInterface
+    interfaces:
+      enum.FineTicketUiKey.Key:
+        type: FineTicketBoundUserInterface
+  - type: GuideHelp
+    guides:
+    - Economy
