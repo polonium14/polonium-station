@@ -52,6 +52,7 @@ public sealed partial class PersonalBankSystem : EntitySystem
     private readonly Dictionary<ProtoId<JobPrototype>, (int Amount, ProtoId<CargoAccountPrototype>? Account)> _salaries = new();
 
     private float _salaryMultiplier;
+    private int _minStartingBalance;
     private TimeSpan _pinLockout;
 
     /// <summary>
@@ -70,6 +71,7 @@ public sealed partial class PersonalBankSystem : EntitySystem
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
 
         Subs.CVar(_cfg, CCVars.EconomySalaryMultiplier, value => _salaryMultiplier = value, true);
+        Subs.CVar(_cfg, CCVars.EconomyMinStartingBalance, value => _minStartingBalance = value, true);
         Subs.CVar(_cfg, CCVars.EconomyPinLockout, value => _pinLockout = TimeSpan.FromMinutes(value), true);
 
         InitializeDepartments();
@@ -137,7 +139,8 @@ public sealed partial class PersonalBankSystem : EntitySystem
     }
 
     /// <summary>
-    /// Opens a new account with one salary as the starting balance and links it to the card.
+    /// Opens a new account with one salary as the starting balance, but no less than
+    /// <c>economy.min_starting_balance</c>, and links it to the card.
     /// </summary>
     /// <param name="station">Station whose bank keeps the account.</param>
     /// <param name="ownerName">Character name shown to people sending transfers.</param>
@@ -165,7 +168,7 @@ public sealed partial class PersonalBankSystem : EntitySystem
         };
 
         station.Comp.Accounts[account.Number] = account;
-        account.Balance = GetSalary(account).Amount;
+        account.Balance = Math.Max(GetSalary(account).Amount, (int) Math.Round(_minStartingBalance * _salaryMultiplier));
         AddHistory(station, account, PersonalBankTransactionKind.Opened, account.Balance);
 
         if (card is { } cardUid)

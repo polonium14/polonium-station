@@ -23,6 +23,13 @@ public sealed partial class CCVars
         CVarDef.Create("economy.salary_multiplier", 1f, CVar.SERVERONLY);
 
     /// <summary>
+    /// Smallest balance a new account opens with, before economy.salary_multiplier. An account opens with one
+    /// salary, so this lifts the low-paid jobs, whose single salary doesn't buy even basic tools.
+    /// </summary>
+    public static readonly CVarDef<int> EconomyMinStartingBalance =
+        CVarDef.Create("economy.min_starting_balance", 300, CVar.SERVERONLY);
+
+    /// <summary>
     /// Central Command subsidy paid to each department at the start of a pay cycle, as a multiple of the
     /// salaries its people will be owed. Above 1 the department has a buffer, below 1 it pays part of the salaries itself.
     /// </summary>
