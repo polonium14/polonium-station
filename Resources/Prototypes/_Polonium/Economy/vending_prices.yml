@@ -2,7 +2,8 @@
 # An item costs the same in every paid machine. Items missing here are free, also in paid machines.
 # Food and drinks are paid but very cheap: drinks 5, snacks 10, meals 15. Hot drinks cost 15 because the cup
 # alone sells for 10. Basic clothes are cheap too, so a passenger can dress from the starting balance: hats,
-# shoes, gloves and scarves 15, jumpsuits and bags 25. Luxury and strong items (insulated gloves, cigars,
+# shoes, gloves and scarves 15, jumpsuits and bags 25. Basic tools (crowbar, wrench, screwdriver, wirecutter) cost 20,
+# because their cargo sell value was lowered for this. Luxury and strong items (insulated gloves, cigars,
 # the smuggler's satchel) cost a lot, so they are a spend for well-paid roles. Other prices follow the item type and are never lower
 # than 1.25 x the cargo sell value, so buying here and selling on a pallet always loses money.
 # PaidVendingTest checks that every item in a paid machine has a price here.
@@ -92,6 +93,7 @@
   - PaperCNCSheet
   - PokerChip10000
   - ReagentContainerMayo
+  - SprayPainterAmmo
   - d6Dice
 
 - type: vendingPriceTier
@@ -227,6 +229,16 @@
   - HappyHonkNukie
 
 - type: vendingPriceTier
+  id: VendingPrice20
+  price: 20
+  items:
+  - Crowbar
+  - NetworkConfigurator
+  - Screwdriver
+  - Wirecutter
+  - Wrench
+
+- type: vendingPriceTier
   id: VendingPrice25
   price: 25
   items:
@@ -332,6 +344,7 @@
   - ShipBattlemap
   - SnowBattlemap
   - SoybeanSeeds
+  - SprayPainter
   - SugarcaneSeeds
   - TeaPlantSeeds
   - TobaccoSeeds
@@ -341,13 +354,6 @@
   - ToyHammer
   - WatermelonSeeds
   - WheatSeeds
-
-- type: vendingPriceTier
-  id: VendingPrice30
-  price: 30
-  items:
-  - Crowbar
-  - Wrench
 
 - type: vendingPriceTier
   id: VendingPrice35
@@ -369,9 +375,7 @@
   - CigPackBlue
   - CigPackGreen
   - CigPackRed
-  - Screwdriver
-  - SprayPainterAmmo
-  - Wirecutter
+  - Welder
 
 - type: vendingPriceTier
   id: VendingPrice50
@@ -383,21 +387,13 @@
   - FlashlightLantern
   - FlippoLighter
   - Magic9Ball
+  - Multitool
   - PlushieSharkBlue
   - PlushieSharkGrey
   - PlushieSharkPink
   - ProximitySensor
   - RemoteSignaller
   - SmokingPipeFilledTobacco
-  - SprayPainter
-  - Welder
-
-- type: vendingPriceTier
-  id: VendingPrice70
-  price: 70
-  items:
-  - Multitool
-  - NetworkConfigurator
 
 - type: vendingPriceTier
   id: VendingPrice75
