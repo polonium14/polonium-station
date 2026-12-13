@@ -72,7 +72,7 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 300
+  cost: 150 # Polonium: below what the paid machine earns from the stock, but above what the stock sells for on a pallet
   category: cargoproduct-category-name-service
   group: market
 
@@ -108,7 +108,7 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 600
+  cost: 340 # Polonium: below what the paid machine earns from the stock, but above what the stock sells for on a pallet
   category: cargoproduct-category-name-service
   group: market
 
@@ -164,7 +164,7 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 600
+  cost: 290 # Polonium: cheaper, but not below what the contraband stock (Starkist carp burgers) sells for on a pallet
   category: cargoproduct-category-name-service
   group: market
 
@@ -272,7 +272,7 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 600
+  cost: 120 # Polonium: below what the paid machine earns from the stock, but above what the stock sells for on a pallet
   category: cargoproduct-category-name-service
   group: market
 
@@ -285,7 +285,7 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 600
+  cost: 220 # Polonium: below what the paid machine earns from the stock, but above what the stock sells for on a pallet
   category: cargoproduct-category-name-service
   group: market
 
@@ -298,7 +298,7 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 600
+  cost: 150 # Polonium: below what the paid machine earns from the stock, but above what the stock sells for on a pallet
   category: cargoproduct-category-name-service
   group: market
 
@@ -311,6 +311,6 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 600
+  cost: 100 # Polonium: below what the paid machine earns from the stock, but above what the stock sells for on a pallet
   category: cargoproduct-category-name-service
   group: market
