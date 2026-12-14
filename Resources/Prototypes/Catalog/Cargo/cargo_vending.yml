@@ -82,7 +82,7 @@
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
   product: CrateVendingMachineRestockEngineeringFilled
-  cost: 4450 # Polonium: at least 1.25 x what the stock sells for on a pallet, because a wire throws it out of the machine for free
+  cost: 3600 # Polonium: just above what the stock sells for on a pallet, because a wire throws it out of the machine for free
   category: cargoproduct-category-name-engineering
   group: market
 
@@ -118,7 +118,7 @@
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
   product: CrateVendingMachineRestockMedicalFilled
-  cost: 4750 # Polonium: at least 1.25 x what the stock sells for on a pallet, because a wire throws it out of the machine for free
+  cost: 3800 # Polonium: just above what the stock sells for on a pallet, because a wire throws it out of the machine for free
   category: cargoproduct-category-name-medical
   group: market
 
@@ -259,7 +259,7 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 1850 # Polonium: at least 1.25 x what the stock sells for on a pallet, because a wire throws it out of the machine for free
+  cost: 1500 # Polonium: just above what the stock sells for on a pallet, because a wire throws it out of the machine for free
   category: cargoproduct-category-name-service
   group: market
 
