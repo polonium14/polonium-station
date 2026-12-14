@@ -1,4 +1,3 @@
-using Content.Server._Polonium.Economy; // Polonium
 using System.Linq;
 using System.Numerics;
 using Content.Server.Cargo.Systems;
@@ -55,11 +54,6 @@ public sealed partial class VendingMachineSystem : SharedVendingMachineSystem
         }
 
         var ent = Spawn(item, spawnCoordinates);
-
-        // Polonium: lets paid machines mark what they hand out, so cargo doesn't buy it back
-        var vendedEv = new VendingMachineItemSpawnedEvent(ent);
-        RaiseLocalEvent(uid, ref vendedEv);
-        // Polonium end
 
         if (ejectComponent.ThrowNextItem)
         {
