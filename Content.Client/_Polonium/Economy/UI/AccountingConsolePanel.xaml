@@ -13,16 +13,6 @@
     </BoxContainer>
 
     <BoxContainer Name="MainPanel" Orientation="Vertical" VerticalExpand="True" SeparationOverride="8">
-        <!-- The card the user carries -->
-        <PanelContainer StyleClasses="PanelDark">
-            <BoxContainer Orientation="Horizontal" Margin="8 4" SeparationOverride="10">
-                <SpriteView Name="CardIcon" SetSize="32 32" OverrideDirection="South" VerticalAlignment="Center"/>
-                <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center">
-                    <Label Name="CardLabel" StyleClasses="LabelHeading" ClipText="True"/>
-                    <Label Name="ScopeLabel" StyleClasses="LabelSubText" HorizontalExpand="True" ClipText="True"/>
-                </BoxContainer>
-            </BoxContainer>
-        </PanelContainer>
         <Label Name="ErrorLabel" StyleClasses="negative"/>
 
         <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="10">

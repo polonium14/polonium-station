@@ -459,7 +459,6 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
             MinMultiplier = ent.Comp.MinMultiplier,
             MaxMultiplier = ent.Comp.MaxMultiplier,
             MultiplierStep = ent.Comp.MultiplierStep,
-            FullAccess = scope == null,
             CanFreeze = canFreeze,
             Departments = scope == null ? string.Empty : string.Join(", ", scope.Select(_bank.DepartmentName)),
         };

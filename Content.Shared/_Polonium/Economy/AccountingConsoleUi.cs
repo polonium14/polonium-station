@@ -102,11 +102,6 @@ public sealed class AccountingConsoleUiState(bool authorized, string? cardName) 
     public float MultiplierStep;
 
     /// <summary>
-    /// The card manages every account, not only one department, so it can also freeze accounts.
-    /// </summary>
-    public bool FullAccess;
-
-    /// <summary>
     /// The card or the user has full access, so accounts can be frozen, even if the console lists one department.
     /// </summary>
     public bool CanFreeze;

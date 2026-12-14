@@ -131,13 +131,6 @@ public sealed partial class AccountingConsolePanel : BoxContainer
             return;
         }
 
-        CardIcon.SetEntity(card);
-        CardIcon.Visible = card != null;
-        CardLabel.Text = CardText(state);
-        ScopeLabel.Text = state.FullAccess
-            ? Loc.GetString("accounting-console-scope-all")
-            : Loc.GetString("accounting-console-scope-departments", ("departments", state.Departments));
-
         ErrorLabel.Visible = state.Error != null;
         if (state.Error is { } error)
             ErrorLabel.Text = Loc.GetString(error);
