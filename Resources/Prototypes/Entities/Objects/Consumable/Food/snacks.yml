@@ -3,7 +3,7 @@
   id: FoodSnackBase
   abstract: true
   components:
-  - type: NoCargoValue # Polonium: paid vending machines sell packaged snacks for less than their nutriment is worth on the pallet
+  - type: FixedCargoPrice # Polonium: paid vending machines sell packaged snacks for less than their nutriment is worth on the pallet
   - type: Tag
     tags:
       - FoodSnack

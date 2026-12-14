@@ -125,7 +125,7 @@
   name: pink donut
   description: Goes great with a soy latte.
   components:
-  - type: NoCargoValue # Polonium: sold in the paid donut machine for less than its nutriment is worth on the pallet
+  - type: FixedCargoPrice # Polonium: sold in the paid donut machine for less than its nutriment is worth on the pallet
   - type: FlavorProfile
     flavors:
       - pink
@@ -150,7 +150,7 @@
   name: apple donut
   description: Goes great with a shot of cinnamon schnapps.
   components:
-  - type: NoCargoValue # Polonium: sold in the paid donut machine for less than its nutriment is worth on the pallet
+  - type: FixedCargoPrice # Polonium: sold in the paid donut machine for less than its nutriment is worth on the pallet
   - type: FlavorProfile
     flavors:
       - sweet
@@ -175,7 +175,7 @@
   name: chocolate donut
   description: Goes great with a glass of warm milk.
   components:
-  - type: NoCargoValue # Polonium: sold in the paid donut machine for less than its nutriment is worth on the pallet
+  - type: FixedCargoPrice # Polonium: sold in the paid donut machine for less than its nutriment is worth on the pallet
   - type: FlavorProfile
     flavors:
       - chocolate
@@ -212,7 +212,7 @@
   name: bungo donut
   description: Goes great with a mason jar of hippie's delight.
   components:
-  - type: NoCargoValue # Polonium: sold in the paid donut machine for less than its nutriment is worth on the pallet
+  - type: FixedCargoPrice # Polonium: sold in the paid donut machine for less than its nutriment is worth on the pallet
   - type: FlavorProfile
     flavors:
       - sweet

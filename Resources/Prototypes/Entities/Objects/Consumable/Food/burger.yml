@@ -650,6 +650,8 @@
   name: fillet-o-carp burger
   description: Almost like a carp is yelling somewhere...
   components:
+  - type: FixedCargoPrice # Polonium: contraband in the paid Starkist machine for 15, cargo would pay 115 for its reagents
+    price: 12
   - type: Item
     storedOffset: 0,1
     inhandVisuals:

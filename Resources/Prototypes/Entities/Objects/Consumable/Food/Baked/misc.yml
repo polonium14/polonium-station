@@ -144,6 +144,8 @@
   id: FoodBakedBunHoney
   description: A sticky pastry bun glazed with honey.
   components:
+  - type: FixedCargoPrice # Polonium: contraband in the paid Discount Dan machine for 10, cargo would pay 20 for its nutriment
+    price: 8
   - type: Sprite
     state: bun-honey
   - type: Tag
@@ -502,6 +504,8 @@
   id: FoodBakedDumplings
   description: Average recipe for meat in doughs.
   components:
+  - type: FixedCargoPrice # Polonium: contraband in the paid Mr. Chang machine for 15, cargo would pay 26 for its reagents
+    price: 12
   - type: Sprite
     state: dumplings
   - type: Solution
