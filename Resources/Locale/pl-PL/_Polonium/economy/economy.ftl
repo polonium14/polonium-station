@@ -80,13 +80,10 @@ economy-round-end-unknown-job = nieznana praca
 
 accounting-console-window-title = Konsola księgowa
 accounting-console-tab-title = Księgowość
-accounting-console-id-slot = karta ID
-accounting-console-insert-card = Włóż kartę ID
 accounting-console-welcome-title = Konta załogi
-accounting-console-welcome-hint = Włóż kartę ID szefa działu albo Kierownika Personelu.
+accounting-console-welcome-hint = Weź do ręki kartę ID szefa działu albo Kierownika Personelu albo trzymaj ją w PDA.
 accounting-console-no-access = Brak dostępu
 accounting-console-access-granted = Dostęp przyznany
-accounting-console-eject-button = Wyjmij kartę
 accounting-console-card = {$name} · {$job}
 accounting-console-admin-signature = Centralne Dowództwo
 accounting-console-full-access = pełny dostęp

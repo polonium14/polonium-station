@@ -15,14 +15,17 @@ public sealed partial class AccountingConsoleBoundUserInterface(EntityUid owner,
         base.Open();
 
         _window = this.CreateWindow<AccountingConsoleWindow>();
+        _window.SetOwner(Owner);
         _window.Panel.SendMessagesWith(SendMessage);
+        _window.OnAccessChanged += () => SendMessage(new AccountingConsoleRefreshMessage());
     }
 
-    protected override void UpdateState(BoundUserInterfaceState state)
+    // Each user gets their own accounts, so they come as a message instead of the state.
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
     {
-        base.UpdateState(state);
+        base.ReceiveMessage(message);
 
-        if (state is AccountingConsoleUiState consoleState)
-            _window?.Panel.UpdateState(consoleState);
+        if (message is AccountingConsoleStateMessage accounts)
+            _window?.Panel.UpdateState(accounts.State);
     }
 }

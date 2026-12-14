@@ -80,13 +80,10 @@ economy-round-end-unknown-job = unknown job
 
 accounting-console-window-title = Accounting console
 accounting-console-tab-title = Accounting
-accounting-console-id-slot = ID card
-accounting-console-insert-card = Insert ID card
 accounting-console-welcome-title = Crew accounts
-accounting-console-welcome-hint = Insert the ID card of a department head or the Head of Personnel.
+accounting-console-welcome-hint = Hold the ID card of a department head or the Head of Personnel, or keep it in your PDA.
 accounting-console-no-access = No access
 accounting-console-access-granted = Access granted
-accounting-console-eject-button = Take out card
 accounting-console-card = {$name} · {$job}
 accounting-console-admin-signature = Central Command
 accounting-console-full-access = full access
