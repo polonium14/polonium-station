@@ -19,10 +19,7 @@
                 <SpriteView Name="CardIcon" SetSize="32 32" OverrideDirection="South" VerticalAlignment="Center"/>
                 <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center">
                     <Label Name="CardLabel" StyleClasses="LabelHeading" ClipText="True"/>
-                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-                        <Label Text="{Loc 'accounting-console-access-granted'}" StyleClasses="positive"/>
-                        <Label Name="ScopeLabel" StyleClasses="LabelSubText" HorizontalExpand="True" ClipText="True"/>
-                    </BoxContainer>
+                    <Label Name="ScopeLabel" StyleClasses="LabelSubText" HorizontalExpand="True" ClipText="True"/>
                 </BoxContainer>
             </BoxContainer>
         </PanelContainer>

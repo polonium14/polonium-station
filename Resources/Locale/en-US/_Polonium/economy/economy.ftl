@@ -83,7 +83,6 @@ accounting-console-tab-title = Accounting
 accounting-console-welcome-title = Crew accounts
 accounting-console-welcome-hint = Hold the ID card of a department head or the Head of Personnel, or keep it in your PDA.
 accounting-console-no-access = No access
-accounting-console-access-granted = Access granted
 accounting-console-card = {$name} · {$job}
 accounting-console-admin-signature = Central Command
 accounting-console-full-access = full access

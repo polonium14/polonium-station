@@ -1,5 +1,5 @@
-accounting-console-scope-all = · wszystkie działy
-accounting-console-scope-departments = · dział: {$departments}
+accounting-console-scope-all = wszystkie działy
+accounting-console-scope-departments = dział: {$departments}
 accounting-console-section-bonus = Premia
 accounting-console-bonus-placeholder = Kwota premii
 accounting-console-bonus-button = Wypłać premię

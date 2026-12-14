@@ -83,7 +83,6 @@ accounting-console-tab-title = Księgowość
 accounting-console-welcome-title = Konta załogi
 accounting-console-welcome-hint = Weź do ręki kartę ID szefa działu albo Kierownika Personelu albo trzymaj ją w PDA.
 accounting-console-no-access = Brak dostępu
-accounting-console-access-granted = Dostęp przyznany
 accounting-console-card = {$name} · {$job}
 accounting-console-admin-signature = Centralne Dowództwo
 accounting-console-full-access = pełny dostęp

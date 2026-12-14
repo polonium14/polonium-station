@@ -1,5 +1,5 @@
-accounting-console-scope-all = · every department
-accounting-console-scope-departments = · department: {$departments}
+accounting-console-scope-all = every department
+accounting-console-scope-departments = department: {$departments}
 accounting-console-section-bonus = Bonus
 accounting-console-bonus-placeholder = Bonus amount
 accounting-console-bonus-button = Pay bonus
