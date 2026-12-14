@@ -32,12 +32,12 @@ Pensję dostaje tylko ktoś, kto żyje, nie leży w kriosnie i jest w rundzie co
 5 minut przed każdą wypłatą Centralne Dowództwo wpłaca na konto działu dotację o 10% większą niż suma pensji jego ludzi. Zamrożone konta nie dostają dotacji. Jeśli w tych 5 minutach szef wyda pieniądze, na przykład na zamówienia w logistyce, przy wypłacie może zabraknąć środków. Wtedy każdy w dziale dostaje taki sam procent pensji, a radio działu ogłasza brak środków.
 
 ## Konsola księgowa
-Kierownik Personelu ma w szafce płytkę konsoli księgowej i buduje ją sam. Zapasową płytkę wydrukuje drukarka płytek, więc szef działu może postawić konsolę także u siebie. Konsola działa z kartą ID włożoną do slotu:
+Kierownik Personelu ma w szafce płytkę konsoli księgowej i buduje ją sam. Zapasową płytkę wydrukuje drukarka płytek, więc szef działu może postawić konsolę także u siebie. Nie wkłada się do niej karty: jak inne komputery, sprawdza kartę ID, którą masz przy sobie, w ręce albo w PDA:
 
 - karta z dostępem Kierownika Personelu (Kierownik Personelu i Kapitan) widzi wszystkie konta i może wszystko, także zamrażać konta,
 - karta szefa działu (Główny Inżynier, Ordynator, Komendant, Kierownik Badań, Kwatermistrz) widzi tylko ludzi swojego działu. Nie zamraża kont.
 
-Nie każdy dział ma miejsce na osobną konsolę, dlatego konsole zamówień działów (także główna konsola logistyki) mają zakładkę „Księgowość”. Nie wkłada się do nich karty: zakładki zależą od karty ID, którą masz przy sobie, w ręce albo w PDA.
+Nie każdy dział ma miejsce na osobną konsolę, dlatego konsole zamówień działów (także główna konsola logistyki) mają zakładkę „Księgowość”. Tak samo jak w konsoli księgowej zakładki zależą od karty ID, którą masz przy sobie.
 
 - Każdy z dostępem działu widzi zamówienia.
 - Szef tego działu, Kierownik Personelu i Kapitan widzą też zakładki „Fundusze” (wypłaty i przelewy z konta działu), „Księgowość” i „Zlecenia” (zlecenia działu, opisane w „Tablicy zleceń”).

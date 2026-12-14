@@ -65,29 +65,24 @@ public sealed class AccountingConsoleAccount
 public sealed class AccountingConsoleUiState(bool authorized, string? cardName) : BoundUserInterfaceState
 {
     /// <summary>
-    /// Whether the ID card in the slot passes the console's access reader.
+    /// Whether the user manages anyone on the console.
     /// </summary>
     public readonly bool Authorized = authorized;
 
     /// <summary>
-    /// Name of the ID card in the slot, or null if the slot is empty.
+    /// Name on the ID card the user carries, the user's own name without one, or null on the screen without access.
     /// </summary>
     public readonly string? CardName = cardName;
 
     /// <summary>
-    /// The ID card in the slot, shown as an icon.
+    /// The ID card the user carries, shown as an icon.
     /// </summary>
     public NetEntity? Card;
 
     /// <summary>
-    /// Job title on the ID card in the slot.
+    /// Job title on the ID card the user carries.
     /// </summary>
     public string CardJob = string.Empty;
-
-    /// <summary>
-    /// An admin console that works without a card: the header shows its signature instead of a card.
-    /// </summary>
-    public bool NoCard;
 
     /// <summary>
     /// Why the last action failed, or null if it succeeded.
@@ -105,11 +100,6 @@ public sealed class AccountingConsoleUiState(bool authorized, string? cardName) 
     public float MinMultiplier;
     public float MaxMultiplier;
     public float MultiplierStep;
-
-    /// <summary>
-    /// The card manages every account, not only one department, so it can also freeze accounts.
-    /// </summary>
-    public bool FullAccess;
 
     /// <summary>
     /// The card or the user has full access, so accounts can be frozen, even if the console lists one department.
@@ -197,8 +187,8 @@ public sealed class AccountingConsoleContractActionMessage(int contract, int rev
 }
 
 /// <summary>
-/// The accounts tab of a request console for one user. Each user sees their own accounts there, because their own
-/// ID decides, so it goes to each of them separately instead of as the interface's state.
+/// The accounts screen for one user. Each user sees their own accounts, because the ID cards they carry decide,
+/// so it goes to each of them separately instead of as the interface's state.
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class AccountingConsoleStateMessage(AccountingConsoleUiState state) : BoundUserInterfaceMessage
@@ -207,7 +197,7 @@ public sealed class AccountingConsoleStateMessage(AccountingConsoleUiState state
 }
 
 /// <summary>
-/// Asks again for the accounts tab of a request console, when the user's access changed while it was open.
+/// Asks again for the accounts screen, when the user's access changed while it was open.
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class AccountingConsoleRefreshMessage : BoundUserInterfaceMessage;

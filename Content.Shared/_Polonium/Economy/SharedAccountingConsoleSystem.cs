@@ -1,44 +1,15 @@
 using Content.Shared.Access.Systems;
 using Content.Shared.Cargo.Prototypes;
-using Content.Shared.Containers.ItemSlots;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Polonium.Economy;
 
 /// <summary>
-/// Registers the ID card slot of the accounting console on both sides, so inserting a card is predicted,
-/// and decides who manages which accounts, so the client knows when to show the accounts tab of a request console.
-/// Admin consoles and request consoles get no slot.
+/// Decides who manages which accounts, so the client knows when to show the accounts tab of a request console.
 /// </summary>
 public abstract partial class SharedAccountingConsoleSystem : EntitySystem
 {
     [Dependency] private AccessReaderSystem _accessReader = default!;
-    [Dependency] private ItemSlotsSystem _itemSlots = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<AccountingConsoleComponent, ComponentInit>(OnComponentInit);
-        SubscribeLocalEvent<AccountingConsoleComponent, ComponentRemove>(OnComponentRemove);
-    }
-
-    private void OnComponentInit(Entity<AccountingConsoleComponent> ent, ref ComponentInit args)
-    {
-        // admin consoles and request consoles take no card
-        if (!HasSlot(ent.Comp))
-            return;
-
-        _itemSlots.AddItemSlot(ent.Owner, AccountingConsoleComponent.IdSlotId, ent.Comp.IdSlot);
-    }
-
-    private void OnComponentRemove(Entity<AccountingConsoleComponent> ent, ref ComponentRemove args)
-    {
-        if (!HasSlot(ent.Comp))
-            return;
-
-        _itemSlots.RemoveItemSlot(ent.Owner, ent.Comp.IdSlot);
-    }
 
     /// <summary>
     /// Rounds a requested salary multiplier to the console's step and clamps it to its range.
@@ -49,27 +20,19 @@ public abstract partial class SharedAccountingConsoleSystem : EntitySystem
         return Math.Clamp(steps * console.MultiplierStep, console.MinMultiplier, console.MaxMultiplier);
     }
 
-    private static bool HasSlot(AccountingConsoleComponent console)
-    {
-        return console.AdminSignature == null && console.Department == null;
-    }
-
     /// <summary>
-    /// What decides access on the console: the user on a request console, otherwise the ID card in the slot.
-    /// Null on an admin console, which needs nothing, or when the slot is empty.
+    /// What decides access on the console: the user with everything they carry.
+    /// Null on an admin console, which needs nothing.
     /// </summary>
     public EntityUid? GetAccessHolder(Entity<AccountingConsoleComponent> ent, EntityUid? user)
     {
-        if (ent.Comp.AdminSignature != null)
-            return null;
-
-        return ent.Comp.Department != null ? user : ent.Comp.IdSlot.Item;
+        return ent.Comp.AdminSignature != null ? null : user;
     }
 
     /// <summary>
     /// Departments whose accounts the user manages on the console.
     /// </summary>
-    /// <param name="user">Who uses the console. Only request consoles look at it, the others at the card in the slot.</param>
+    /// <param name="user">Who uses the console.</param>
     /// <param name="scope">The departments, or null for every account.</param>
     /// <param name="canFreeze">Whether accounts can be frozen: only with full access.</param>
     /// <returns>Whether the user manages anyone at all.</returns>
@@ -89,10 +52,7 @@ public abstract partial class SharedAccountingConsoleSystem : EntitySystem
 
         // The access lists below decide, not the console's access reader: on a department request console
         // that reader guards the orders, so it lets in every engineer but would keep out the Head of Personnel.
-        // A card in the slot counts alone, a user with everything they carry.
-        var tags = ent.Comp.Department == null
-            ? _accessReader.FindAccessTags(holder, new HashSet<EntityUid> { holder })
-            : _accessReader.FindAccessTags(holder);
+        var tags = _accessReader.FindAccessTags(holder);
 
         var full = false;
         foreach (var access in ent.Comp.FullAccess)

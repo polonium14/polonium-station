@@ -10,24 +10,9 @@
         <Label Name="WelcomeHintLabel" Text="{Loc 'accounting-console-welcome-hint'}" StyleClasses="LabelSubText" HorizontalAlignment="Center"/>
         <Label Name="WelcomeCardLabel" StyleClasses="LabelHeading" HorizontalAlignment="Center"/>
         <Label Name="WelcomeNoAccessLabel" Text="{Loc 'accounting-console-no-access'}" StyleClasses="negative" HorizontalAlignment="Center"/>
-        <Button Name="WelcomeButton" MinWidth="200" HorizontalAlignment="Center" Margin="0 8 0 0"/>
     </BoxContainer>
 
     <BoxContainer Name="MainPanel" Orientation="Vertical" VerticalExpand="True" SeparationOverride="8">
-        <!-- The card in the console -->
-        <PanelContainer StyleClasses="PanelDark">
-            <BoxContainer Orientation="Horizontal" Margin="8 4" SeparationOverride="10">
-                <SpriteView Name="CardIcon" SetSize="32 32" OverrideDirection="South" VerticalAlignment="Center"/>
-                <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center">
-                    <Label Name="CardLabel" StyleClasses="LabelHeading" ClipText="True"/>
-                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-                        <Label Text="{Loc 'accounting-console-access-granted'}" StyleClasses="positive"/>
-                        <Label Name="ScopeLabel" StyleClasses="LabelSubText" HorizontalExpand="True" ClipText="True"/>
-                    </BoxContainer>
-                </BoxContainer>
-                <Button Name="EjectButton" Text="{Loc 'accounting-console-eject-button'}" VerticalAlignment="Center"/>
-            </BoxContainer>
-        </PanelContainer>
         <Label Name="ErrorLabel" StyleClasses="negative"/>
 
         <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="10">
