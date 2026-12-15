@@ -51,6 +51,7 @@
             Warden: [ 1, 1 ]
             SecurityOfficer: [ 2, 3 ]
             SecurityCadet: [ 0, 2 ]
+            Brigmedic: [ 1, 1 ] # Polonium     # Polonium forky
             Lawyer: [ 1, 2 ]
             #supply 6
             Quartermaster: [ 1, 1 ]
