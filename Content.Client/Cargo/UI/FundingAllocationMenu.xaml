@@ -1,6 +1,9 @@
 ﻿<controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:economy="clr-namespace:Content.Client._Polonium.Economy.UI"
                       Title="{Loc 'cargo-funding-alloc-console-menu-title'}">
+    <!-- Polonium: the allocation and the crew's accounts as tabs -->
+    <TabContainer Name="TabContainer" VerticalExpand="True" HorizontalExpand="True">
     <BoxContainer Orientation="Vertical"
                   VerticalExpand="True"
                   HorizontalExpand="True"
@@ -25,4 +28,7 @@
             <RichTextLabel Name="SaveAlertLabel" HorizontalExpand="True" HorizontalAlignment="Right" Visible="False"/>
         </BoxContainer>
     </BoxContainer>
+    <economy:AccountingConsolePanel Name="AccountsPanel" Access="Public"/>
+    </TabContainer>
+    <!-- Polonium end -->
 </controls:FancyWindow>

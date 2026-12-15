@@ -1108,7 +1108,7 @@
     - Cargo
 
 - type: entity
-  parent: BaseComputerAiAccess
+  parent: [ BaseComputerAiAccess, BaseAccountingConsole ] # Polonium: the accounts tab for the Head of Personnel
   id: ComputerFundingAllocation
   name: funding allocation computer
   description: Terminal for controlling the distribution of funds and pay to departments.

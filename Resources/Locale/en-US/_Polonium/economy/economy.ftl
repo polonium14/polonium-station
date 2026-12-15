@@ -80,6 +80,7 @@ economy-round-end-unknown-job = unknown job
 
 accounting-console-window-title = Accounting console
 accounting-console-tab-title = Accounting
+funding-allocation-tab-title = Allocation
 accounting-console-welcome-title = Crew accounts
 accounting-console-welcome-hint = Hold the ID card of a department head or the Head of Personnel, or keep it in your PDA.
 accounting-console-no-access = No access
