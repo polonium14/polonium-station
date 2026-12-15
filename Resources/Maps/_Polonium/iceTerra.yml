@@ -136,7 +136,7 @@ entities:
     - type: MapAtmosphere
       space: False
       mixture:
-        temperature: 213.15
+        temperature: 243.15
         volume: 2500
         moles:
           Oxygen: 21.824879
