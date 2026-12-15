@@ -36,8 +36,10 @@
             Janitor: [ 0, 1 ]
             Chaplain: [ 0, 1 ]
             Librarian: [ 0, 1 ]
+            Lawyer: [ 0, 1 ]
             ServiceWorker: [ 0, 2 ]
             #engineering
+            AtmosphericTechnician: [ 1, 2 ]
             StationEngineer: [ 2, 6 ]
             TechnicalAssistant: [ 0, 4 ] #intern, not counted
             #medical
