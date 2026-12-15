@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Damian Zieliński <zientasek.pl@gmail.com>
 # SPDX-FileCopyrightText: 2026 Nikita (Nick) <174215049+nikitosych@users.noreply.github.com>
-# 
+# SPDX-FileCopyrightText: 2026 Oxtailime 
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -22,7 +22,7 @@
           !type:NanotrasenNameGenerator
           prefixCreator: 'MT'
       - type: StationBiome
-        biome: TerraPlanet
+        biome: Snow
         mapLightColor: "#FBF6DAFF"
       - type: GridSpawn
         groups:
