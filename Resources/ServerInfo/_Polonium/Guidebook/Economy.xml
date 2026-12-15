@@ -44,6 +44,8 @@ Nie każdy dział ma miejsce na osobną konsolę, dlatego konsole zamówień dzi
 
 Zakładka „Księgowość” pokazuje tylko ludzi działu tej konsoli. Kierownik Personelu i Kapitan mogą w niej wszystko, co w konsoli księgowej, także zamrażać konta.
 
+Konsola rozdziału funduszy, w której Kierownik Personelu ustala, jaki procent wpływów trafia do budżetu każdego działu, też ma zakładkę „Księgowość”. Pokazuje ona wszystkie konta załogi, tak jak konsola księgowa.
+
 <Box>
   <GuideEntityEmbed Entity="ComputerAccounting"/>
   <GuideEntityEmbed Entity="ComputerCargoOrdersEngineering"/>

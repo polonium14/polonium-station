@@ -80,6 +80,7 @@ economy-round-end-unknown-job = nieznana praca
 
 accounting-console-window-title = Konsola księgowa
 accounting-console-tab-title = Księgowość
+funding-allocation-tab-title = Przydział funduszy
 accounting-console-welcome-title = Konta załogi
 accounting-console-welcome-hint = Weź do ręki kartę ID szefa działu albo Kierownika Personelu albo trzymaj ją w PDA.
 accounting-console-no-access = Brak dostępu
