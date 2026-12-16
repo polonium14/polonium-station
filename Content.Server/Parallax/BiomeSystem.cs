@@ -1106,7 +1106,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
     /// <summary>
     /// Sets the specified tiles as relevant and marks them as modified.
     /// </summary>
-    public void ReserveTiles(EntityUid mapUid, Box2 bounds, List<(Vector2i Index, Tile Tile)> tiles, BiomeComponent? biome = null, MapGridComponent? mapGrid = null, GasMixture? atmosphere = null)
+    public void ReserveTiles(EntityUid mapUid, Box2 bounds, List<(Vector2i Index, Tile Tile)> tiles, BiomeComponent? biome = null, MapGridComponent? mapGrid = null)
     {
         if (!Resolve(mapUid, ref biome, ref mapGrid, false))
             return;
