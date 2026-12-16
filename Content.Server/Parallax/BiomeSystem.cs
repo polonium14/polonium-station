@@ -1087,20 +1087,15 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
 
 
         //Polonium fix
-        GasMixture mixture;
         if (atmosphere == null)
         {
             var moles = new float[Atmospherics.AdjustedNumberOfGases];
             moles[(int)Gas.Oxygen] = 21.824779f;
             moles[(int)Gas.Nitrogen] = 82.10312f;
-            mixture = new GasMixture(moles, Atmospherics.T20C);
-        }
-        else
-        {
-            mixture = atmosphere.Clone();
+            atmosphere = new GasMixture(moles, Atmospherics.T20C);
         }
 
-        _atmos.SetMapAtmosphere(mapUid, false, mixture);
+        _atmos.SetMapAtmosphere(mapUid, false, atmosphere);
     }
 
     /// <summary>
