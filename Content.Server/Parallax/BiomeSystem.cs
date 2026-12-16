@@ -58,8 +58,6 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
     private float _loadRange = DefaultLoadRange;
     private static readonly ProtoId<TagPrototype> AllowBiomeLoadingTag = "AllowBiomeLoading";
 
-    GasMixture? atmosphere = null;
-
     private List<(Vector2i, Tile)> _tiles = new();
 
     private ObjectPool<HashSet<Vector2i>> _tilePool =
@@ -1093,6 +1091,10 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
             moles[(int)Gas.Oxygen] = 21.824779f;
             moles[(int)Gas.Nitrogen] = 82.10312f;
             atmosphere = new GasMixture(moles, Atmospherics.T20C);
+        }
+        else
+        {
+            atmosphere = atmosphere.Clone();
         }
 
         _atmos.SetMapAtmosphere(mapUid, false, atmosphere);
