@@ -136,11 +136,11 @@ entities:
     - type: MapAtmosphere
       space: False
       mixture:
-        temperature: 223.15
+        temperature: 233.15
         volume: 2500
         moles:
-          Oxygen: 21.824879
-          Nitrogen: 82.10312
+          Oxygen: 28.671132
+          Nitrogen: 107.858068
         immutable: True
     - type: Broadphase
     - type: OccluderTree
@@ -346,8 +346,8 @@ entities:
         - temperature: 243.15
           volume: 2500
           moles:
-            Oxygen: 21.824879
-            Nitrogen: 82.10312
+            Oxygen: 28.671132
+            Nitrogen: 107.858068
         - temperature: 235
           volume: 2500
           moles:
@@ -1279,11 +1279,11 @@ entities:
       version: 2
       data:
         uniqueMixes:
-        - temperature: 243.15
+        - temperature: 223.15
           volume: 2500
           moles:
-            Oxygen: 21.824879
-            Nitrogen: 82.10312
+            Oxygen: 28.671132
+            Nitrogen: 107.858068
         tiles:
           0,0:
             0: 65535
@@ -1574,11 +1574,11 @@ entities:
       version: 2
       data:
         uniqueMixes:
-        - temperature: 243.15
+        - temperature: 223.15
           volume: 2500
           moles:
-            Oxygen: 21.824879
-            Nitrogen: 82.10312
+            Oxygen: 28.671132
+            Nitrogen: 107.858068
         tiles:
           0,0:
             0: 64775
@@ -1772,11 +1772,11 @@ entities:
       version: 2
       data:
         uniqueMixes:
-        - temperature: 243.15
+        - temperature: 223.15
           volume: 2500
           moles:
-            Oxygen: 21.824879
-            Nitrogen: 82.10312
+            Oxygen: 28.671132
+            Nitrogen: 107.858068
         - volume: 2500
           moles: {}
           immutable: True

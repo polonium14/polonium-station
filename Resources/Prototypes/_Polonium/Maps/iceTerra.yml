@@ -1,13 +1,13 @@
 # SPDX-FileCopyrightText: 2026 Damian Zieliński <zientasek.pl@gmail.com>
 # SPDX-FileCopyrightText: 2026 Nikita (Nick) <174215049+nikitosych@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2026 Oxtailime 
+# SPDX-FileCopyrightText: 2026 Oxtailime <104200316+oxtailime@users.noreply.github.com>
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: gameMap
   id: iceTerra
   mapName: 'Świąteczna Kolonia Terra'
-  mapPath: /Maps/_Polonium/iceTerra.yml
+  mapPath: /Maps/_Polonium/iceTerra_.yml
   maxRandomOffset: 0
   randomRotation: false
   minPlayers: 0
@@ -24,6 +24,17 @@
       - type: StationBiome
         biome: Winter
         mapLightColor: "#FBF6DAFF"
+      - type: Parallax
+        parallax: Sky
+      - type: MapAtmosphere
+        space: False
+        mixture:
+          temperature: 223.15
+          volume: 2500
+          moles:
+            Oxygen: 21.824879
+            Nitrogen: 82.10312
+        immutable: True
       - type: GridSpawn
         groups:
           trade: !type:GridSpawnGroup
