@@ -58,6 +58,8 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
     private float _loadRange = DefaultLoadRange;
     private static readonly ProtoId<TagPrototype> AllowBiomeLoadingTag = "AllowBiomeLoading";
 
+    GasMixture? atmosphere = null;
+
     private List<(Vector2i, Tile)> _tiles = new();
 
     private ObjectPool<HashSet<Vector2i>> _tilePool =
@@ -1049,7 +1051,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
     /// <summary>
     /// Creates a simple planet setup for a map.
     /// </summary>
-    public void EnsurePlanet(EntityUid mapUid, BiomeTemplatePrototype biomeTemplate, int? seed = null, MetaDataComponent? metadata = null, Color? mapLight = null)
+    public void EnsurePlanet(EntityUid mapUid, BiomeTemplatePrototype biomeTemplate, int? seed = null, MetaDataComponent? metadata = null, Color? mapLight = null, GasMixture? atmosphere = null)
     {
         if (!Resolve(mapUid, ref metadata))
             return;
@@ -1083,11 +1085,20 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
         EnsureComp<SunShadowComponent>(mapUid);
         EnsureComp<SunShadowCycleComponent>(mapUid);
 
-        var moles = new float[Atmospherics.AdjustedNumberOfGases];
-        moles[(int)Gas.Oxygen] = 21.824779f;
-        moles[(int)Gas.Nitrogen] = 82.10312f;
 
-        var mixture = new GasMixture(moles, Atmospherics.T20C);
+        //Polonium fix
+        GasMixture mixture;
+        if (atmosphere != null)
+        {
+            mixture = atmosphere.Clone();
+        }
+        else
+        {
+            var moles = new float[Atmospherics.AdjustedNumberOfGases];
+            moles[(int)Gas.Oxygen] = 21.824779f;
+            moles[(int)Gas.Nitrogen] = 82.10312f;
+            mixture = new GasMixture(moles, Atmospherics.T20C);
+        }
 
         _atmos.SetMapAtmosphere(mapUid, false, mixture);
     }
@@ -1095,7 +1106,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
     /// <summary>
     /// Sets the specified tiles as relevant and marks them as modified.
     /// </summary>
-    public void ReserveTiles(EntityUid mapUid, Box2 bounds, List<(Vector2i Index, Tile Tile)> tiles, BiomeComponent? biome = null, MapGridComponent? mapGrid = null)
+    public void ReserveTiles(EntityUid mapUid, Box2 bounds, List<(Vector2i Index, Tile Tile)> tiles, BiomeComponent? biome = null, MapGridComponent? mapGrid = null, GasMixture? atmosphere = null)
     {
         if (!Resolve(mapUid, ref biome, ref mapGrid, false))
             return;
@@ -1124,6 +1135,8 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
             modified.Add(tileSet.GridIndices);
             tiles.Add((tileSet.GridIndices, tile.Value));
         }
+
+        
 
         _mapSystem.SetTiles(mapUid, mapGrid, tiles);
     }
