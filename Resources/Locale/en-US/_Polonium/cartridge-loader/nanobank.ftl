@@ -69,6 +69,7 @@ nanobank-history-card-linked = Linked to a new ID card
 nanobank-history-pin-lockout = [color=red]Locked after wrong PINs[/color]
 nanobank-history-admin = Correction by Central Command
 nanobank-history-admin-unlock = Unlocked by Central Command
+nanobank-history-intake-bonus = Bluespace NFZ bonus: {$counterparty}
 nanobank-history-purchase = Purchase: { $counterparty }
 nanobank-history-private-order = Order: { $counterparty }
 nanobank-history-salary-changed = Salary set to {$percent}% by {$counterparty}

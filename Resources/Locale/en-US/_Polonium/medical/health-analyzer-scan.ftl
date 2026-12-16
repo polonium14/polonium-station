@@ -35,6 +35,7 @@ health-analyzer-scan-alert-dead-organ = {$organ}: dead
 health-analyzer-scan-alert-limb = {$limb}: {$severity}
 health-analyzer-scan-alert-fracture = {$limb}: fracture
 health-analyzer-scan-alert-lobotomy = Brain: lobotomized
+health-analyzer-scan-alert-eye-damage = Eyes: damaged ({$value})
 health-analyzer-scan-alert-xeno-embryo = Chest: alien embryo
 health-analyzer-scan-alert-blood = Low blood level: {$value}%
 health-analyzer-scan-alert-unrevivable = Cannot be revived: {$reason}

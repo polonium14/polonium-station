@@ -3,6 +3,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._Polonium.Body;
 using System.Linq;
 using Content.Shared._Shitmed.CCVar;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Systems;
@@ -31,6 +32,7 @@ namespace Content.Shared._Shitmed.Medical.Surgery.Pain.Systems;
 
 public sealed partial class PainSystem : EntitySystem
 {
+    [Dependency] private AwarenessSystem _awareness = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
@@ -157,7 +159,8 @@ public sealed partial class PainSystem : EntitySystem
                 if (TryComp<HumanoidProfileComponent>(args.Target, out var humanoid))
                     sex = humanoid.Sex;
 
-                PlayPainSoundWithCleanup(args.Target, nerveSys, nerveSys.CritWhimpers[sex], AudioParams.Default.WithVolume(-12f));
+                if (!_awareness.IsUnresponsive(args.Target) && !_awareness.IsPainless(args.Target))
+                    PlayPainSoundWithCleanup(args.Target, nerveSys, nerveSys.CritWhimpers[sex], AudioParams.Default.WithVolume(-12f));
                 nerveSys.NextCritScream = _timing.CurTime + _random.Next(nerveSys.CritScreamsIntervalMin, nerveSys.CritScreamsIntervalMax);
                 break;
 

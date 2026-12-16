@@ -302,6 +302,8 @@ public sealed partial class PatientScanWindow : FancyWindow
                 : ("health-analyzer-scan-normal", Healthy);
             SetState(BloodState, word, color);
             BloodState.Text = $"{scan.BloodLevel * 100:0}% · {BloodState.Text}";
+            if (scan.BloodGroup is { } group)
+                BloodState.Text = $"{BloodState.Text} · {Loc.GetString(group)}";
             BloodBar.Mode = BarMode.Fill;
             BloodBar.Color = color;
             BloodBar.Target = scan.BloodLevel;
@@ -456,6 +458,9 @@ public sealed partial class PatientScanWindow : FancyWindow
 
         if (scan.Lobotomized)
             alerts.Add((Loc.GetString("health-analyzer-scan-alert-lobotomy"), false));
+
+        if (scan.EyeDamage > 0)
+            alerts.Add((Loc.GetString("health-analyzer-scan-alert-eye-damage", ("value", scan.EyeDamage)), false));
 
         if (!float.IsNaN(scan.BloodLevel) && scan.BloodLevel < scan.BloodlossThreshold)
             alerts.Add((Loc.GetString("health-analyzer-scan-alert-blood", ("value", $"{scan.BloodLevel * 100:0}")), true));
@@ -855,7 +860,7 @@ public sealed partial class PatientScanWindow : FancyWindow
         return _proto.TryIndex<DamageTypePrototype>(type, out var proto) ? proto.LocalizedName : type;
     }
 
-    private static Color GroupColor(string group)
+    internal static Color GroupColor(string group)
     {
         // Darker than the threshold lines (orange for critical, red for death), so the lines stay readable on top,
         // and dark enough for the white labels.

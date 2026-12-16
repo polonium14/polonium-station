@@ -329,7 +329,6 @@
     - id: ClothingShoesBootsJack
     - id: FlashlightSeclite
     - id: DoorRemoteSecurity
-    - id: HoloprojectorSecurity
     - id: RubberStampHos
     - id: BoxHoSCircuitboards
     - id: WeaponTaser

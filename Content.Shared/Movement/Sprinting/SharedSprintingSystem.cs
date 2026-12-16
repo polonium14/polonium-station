@@ -15,6 +15,7 @@ using Content.Shared.Buckle.Components;
 using Content.Shared.CCVar;
 using Content.Shared.Cuffs.Components;
 using Content.Shared._Shitmed.Body;
+using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Gravity;
 using Content.Shared.Humanoid;
@@ -57,6 +58,7 @@ public abstract partial class SharedSprintingSystem : EntitySystem
     [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private SharedJitteringSystem _jittering = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedStaminaSystem _stamina = default!; // Polonium: sprinting spends stamina
 
     public TimeSpan SprintsDelay { get; private set; }
 
@@ -118,6 +120,17 @@ public abstract partial class SharedSprintingSystem : EntitySystem
                 continue;
 
             comp.NextUpdate = curTime + comp.UpdateRate;
+
+            // Polonium: a body with stamina sprints on its stamina, which recovers on its own
+            if (TryComp<StaminaComponent>(uid, out var stamina))
+            {
+                if (comp.StaminaExhausted)
+                    UpdateExhaustion((uid, comp), stamina);
+
+                if (comp.IsSprinting && SpendStamina((uid, comp), stamina))
+                    continue;
+            }
+            // Polonium end
 
             float delta;
             if (comp.IsSprinting)
@@ -233,7 +246,17 @@ public abstract partial class SharedSprintingSystem : EntitySystem
         {
             _damageable.TryChangeDamage(uid, component.SprintDamageSpecifier);
             var randomDamage = _random.NextFloat(component.SprintDamageMin, component.SprintDamageMax);
-            ModifySprintCapacity(uid, component, randomDamage);
+            // Polonium: an abrupt stop costs stamina, still never past the first slowdown
+            if (TryComp<StaminaComponent>(uid, out var stamina))
+            {
+                var limit = SprintStaminaLimit(stamina);
+                var cost = MathF.Min(randomDamage * limit, limit - stamina.StaminaDamage);
+                if (cost > 0f)
+                    _stamina.TakeStaminaDamage(uid, cost, stamina, visual: false, ignoreResist: true, log: false);
+            }
+            else
+                ModifySprintCapacity(uid, component, randomDamage);
+            // Polonium end
         }
 
         _movementSpeed.RefreshMovementSpeedModifiers(uid);
@@ -255,7 +278,15 @@ public abstract partial class SharedSprintingSystem : EntitySystem
             var audioParams = AudioParams.Default.WithVariation(0.1f).AddVolume(-3f);
             var playback = _audio.PlayPredicted(sprintComp.ExhaustedSounds[sex], uid, uid, audioParams);
 
-            ApplySlowdown(uid);
+            // Polonium: stamina at its first threshold already slows the runner down; the sprint's own
+            // slowdown takes over once the stamina drops below it, see UpdateExhaustion
+            if (HasComp<StaminaComponent>(uid))
+            {
+                sprintComp.StaminaExhausted = true;
+                Dirty(uid, sprintComp);
+            }
+            else
+                ApplySlowdown(uid);
             RaiseLocalEvent(uid, new SprintCapacityDepletedEvent());
 
             _jittering.DoJitter(uid, TimeSpan.FromSeconds(4f), false, 3f, 6f);
@@ -293,7 +324,8 @@ public abstract partial class SharedSprintingSystem : EntitySystem
 
         // Don't show the sprint alert if the entity currently cannot sprint. This avoids
         // presenting a useless sprint bar for entities that are restrained, lying down, etc.
-        if (!CanSprint(uid, comp) || !comp.CanSprint)
+        // Polonium: a body with stamina has one bar, the stamina one
+        if (!CanSprint(uid, comp) || !comp.CanSprint || HasComp<StaminaComponent>(uid))
         {
             _alerts.ClearAlert(uid, comp.SprintAlert);
             return;
@@ -307,6 +339,66 @@ public abstract partial class SharedSprintingSystem : EntitySystem
         _alerts.ShowAlert(uid, comp.SprintAlert, (short)level);
     }
 
+    // Polonium: sprinting spends stamina
+    /// <summary>
+    /// Pays for a tick of sprinting with stamina. False when the stamina refused the damage (godmode, protection),
+    /// so the sprint capacity pays instead and the sprint still ends.
+    /// </summary>
+    private bool SpendStamina(Entity<SprinterComponent> ent, StaminaComponent stamina)
+    {
+        var limit = SprintStaminaLimit(stamina);
+        var cost = MathF.Min(ent.Comp.SprintStaminaPerSecond * (float) ent.Comp.UpdateRate.TotalSeconds, limit - stamina.StaminaDamage);
+        if (cost > 0f)
+        {
+            var before = stamina.StaminaDamage;
+            _stamina.TakeStaminaDamage(ent, cost, stamina, visual: false, ignoreResist: true, log: false);
+            if (stamina.StaminaDamage <= before)
+                return false;
+        }
+
+        if (stamina.StaminaDamage >= limit)
+            StopSprinting(ent, ent.Comp, depleted: true);
+        return true;
+    }
+
+    /// <summary>
+    /// Keeps a runner who ran out of stamina slowed until it may sprint again, like the old sprint
+    /// capacity did. The slowdown starts only once the stamina's own first slowdown has passed,
+    /// so the two never stack.
+    /// </summary>
+    private void UpdateExhaustion(Entity<SprinterComponent> ent, StaminaComponent stamina)
+    {
+        var limit = SprintStaminaLimit(stamina);
+        if (stamina.StaminaDamage <= limit * (1f - ent.Comp.SprintThreshold))
+        {
+            ent.Comp.StaminaExhausted = false;
+            Dirty(ent);
+            if (HasComp<SlowedDownComponent>(ent))
+                ApplySlowdown(ent.Owner, recover: true);
+        }
+        else if (stamina.StaminaDamage < limit - 0.01f && !HasComp<SlowedDownComponent>(ent))
+        {
+            ApplySlowdown(ent.Owner);
+        }
+    }
+
+    /// <summary>
+    /// Stamina damage just past the first slowdown threshold: as far as sprinting can tire a body.
+    /// A hair over, so float rounding never leaves the runner short of the slowdown.
+    /// </summary>
+    private static float SprintStaminaLimit(StaminaComponent stamina)
+    {
+        var first = 1f;
+        foreach (var (threshold, _) in stamina.StunModifierThresholds)
+        {
+            if (threshold > 0 && threshold.Float() < first)
+                first = threshold.Float();
+        }
+
+        return stamina.CritThreshold * first + 0.01f;
+    }
+    // Polonium end
+
     #endregion
 
     #region Conditionals
@@ -315,6 +407,16 @@ public abstract partial class SharedSprintingSystem : EntitySystem
     {
         if (MathF.Max(0f, component.CurrentSprintCapacity) <= 0f)
             return false;
+
+        // Polonium: a sprint needs some stamina left below the first slowdown
+        if (TryComp<StaminaComponent>(uid, out var stamina)
+            && stamina.StaminaDamage > SprintStaminaLimit(stamina) * (1f - component.SprintThreshold))
+        {
+            if (showPopup)
+                _popupSystem.PopupEntity(Loc.GetString("sprint-too-tired"), uid, uid, PopupType.Medium);
+            return false;
+        }
+        // Polonium end
 
         // Awaiting on a wizden PR that refactors gravity from whatever the fuck this is.
         if (_gravity.IsWeightless(uid))

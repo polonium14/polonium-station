@@ -24,6 +24,7 @@ using Content.Shared.Body;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Temperature.Components;
@@ -39,6 +40,7 @@ namespace Content.Server._Polonium.Medical.HealthAnalyzer;
 public sealed partial class PatientScanSystem : EntitySystem
 {
     [Dependency] private BloodstreamSystem _bloodstreamSystem = default!;
+    [Dependency] private BloodGroupSystem _bloodGroups = default!;
     [Dependency] private CirculationSystem _circulation = default!;
     [Dependency] private OrganHealingSystem _organHealing = default!;
     [Dependency] private OrganRepairSurgerySystem _organRepair = default!;
@@ -99,6 +101,7 @@ public sealed partial class PatientScanSystem : EntitySystem
             scan.NormalBloodVolume = bloodstream.BloodReferenceSolution.Volume;
             scan.BloodVolume = scan.NormalBloodVolume * scan.BloodLevel;
             scan.BloodlossThreshold = bloodstream.BloodlossThreshold;
+            scan.BloodGroup = _bloodGroups.GetGroup((patient, bloodstream, null))?.Name;
             // An open surgical incision bleeds through the same pool; the scan already reports the surgery.
             var surgical = CompOrNull<UnfinishedSurgeryPenaltyComponent>(patient)?.PenaltyBleed ?? 0f;
             scan.SystemicBleeding = bloodstream.BleedAmountNotFromWounds - surgical > 0.01f;
@@ -123,6 +126,9 @@ public sealed partial class PatientScanSystem : EntitySystem
         scan.CirculationStopped = _circulation.IsStopped(patient);
         scan.Lobotomized = body.Organs?.ContainedEntities.Any(HasComp<LobotomizedComponent>) ?? false;
         scan.XenoEmbryo = HasComp<XenoInfectedComponent>(patient);
+        // The floor follows the eye organ, which the organ rows already show; only the damage above it is treatable on its own.
+        if (TryComp<BlindableComponent>(patient, out var blindable))
+            scan.EyeDamage = Math.Max(0, blindable.EyeDamage - blindable.MinDamage);
         // The reasons the circulation sets (no heart, no brain) are hidden from the old analyzer's trait line, not from this.
         if (TryComp<UnrevivableComponent>(patient, out var unrevivable)
             && (unrevivable.Analyzable || HasComp<MissingVitalOrganComponent>(patient)))

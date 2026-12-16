@@ -11,7 +11,11 @@
     PowerCellMedium: 5
     ClothingHandsGlovesColorYellow: 6
     BoxInflatable: 2
-    ClothingHeadHatCone: 4
+    # Polonium: warning tape, cone stacks and floodlights from forky-station
+    WarningTapeRollEngineering: 6
+    ClothingHeadHatConeFull: 6
+    Floodlight: 8
+    # Polonium end
   contrabandInventory:
     CowToolboxFilled: 1
     DrinkBeerCan: 3

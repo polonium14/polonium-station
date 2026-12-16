@@ -45,4 +45,5 @@ public enum PersonalBankTransactionKind : byte
     CardSale,
     FineExpired,
     AdminUnlock,
+    IntakeBonus,
 }

@@ -1,0 +1,51 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:scan="clr-namespace:Content.Client._Polonium.Medical.HealthAnalyzer"
+                      xmlns:polonium="clr-namespace:Content.Client._Polonium.UserInterface.Controls"
+                      Title="{Loc 'autodoc-window-title'}"
+                      MinSize="860 600">
+    <PanelContainer Name="Screen" HorizontalExpand="True" VerticalExpand="True">
+        <BoxContainer Orientation="Vertical" Margin="24 20 24 24" SeparationOverride="20">
+            <!-- Patient -->
+            <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+                <Label Name="NameLabel" StyleClasses="FontLarge"/>
+                <Label Name="StateLabel" VerticalAlignment="Bottom"/>
+                <Label Name="DamageLabel" VerticalAlignment="Bottom"/>
+            </BoxContainer>
+
+            <BoxContainer Orientation="Horizontal" SeparationOverride="24" VerticalExpand="True">
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="16">
+                    <!-- The plan in time, with the balance as a line -->
+                    <BoxContainer Name="PlanBox" Orientation="Vertical" SeparationOverride="6">
+                        <Control MinHeight="12" MaxHeight="12">
+                            <polonium:SegmentedBarChart Name="PlanChart" MinHeight="12" MaxHeight="12"
+                                                        Gap="3" MinEntryWidth="0" HideClippedLabels="True"/>
+                            <scan:ThresholdMarks Name="BalanceMarks"/>
+                        </Control>
+                        <BoxContainer Orientation="Horizontal">
+                            <Label Name="PlanLeft" StyleClasses="monospace" HorizontalExpand="True"/>
+                            <Label Name="PlanRight"/>
+                        </BoxContainer>
+                    </BoxContainer>
+
+                    <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+                        <BoxContainer Name="Rows" Access="Internal" Orientation="Vertical"/>
+                    </ScrollContainer>
+                    <Label Name="SurgeonLabel"/>
+                </BoxContainer>
+            </BoxContainer>
+
+            <!-- Payment and the buttons -->
+            <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+                <BoxContainer Name="CardBox" Orientation="Horizontal" SeparationOverride="12" HorizontalExpand="True">
+                    <Label Name="CardLabel" VerticalAlignment="Center"/>
+                    <LineEdit Name="PinEdit" MinWidth="80" PlaceHolder="{Loc 'autodoc-window-pin'}"/>
+                    <Button Name="PinButton" Text="{Loc 'autodoc-window-pin-confirm'}"/>
+                    <Button Name="EjectButton" Text="{Loc 'autodoc-window-eject'}"/>
+                </BoxContainer>
+                <Button Name="StopButton" Text="{Loc 'autodoc-window-stop'}" MinHeight="40"/>
+                <Button Name="StartButton" Access="Internal" MinHeight="40" StyleClasses="positive"/>
+            </BoxContainer>
+        </BoxContainer>
+    </PanelContainer>
+</controls:FancyWindow>

@@ -46,3 +46,9 @@
     state: icon
   name: alerts-magnet-object-moored-name
   description: alerts-magnet-object-moored-desc
+
+- type: alert
+  id: DeafenedAlert
+  icons: [ Interface/Actions/ghostHearingToggled.png ]
+  name: alerts-deafened-name
+  description: alerts-deafened-desc
