@@ -1136,8 +1136,6 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
             tiles.Add((tileSet.GridIndices, tile.Value));
         }
 
-        
-
         _mapSystem.SetTiles(mapUid, mapGrid, tiles);
     }
 }
