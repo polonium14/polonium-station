@@ -1,9 +1,9 @@
 - type: gameMap
   id: Tram2
   mapName: 'Tram2'
-  mapPath: /Maps/tram2.yml
+  mapPath: /Maps/_Polonium/tram2.yml
   maxRandomOffset: 0
-  minPlayers: 45
+  minPlayers: 0
   stations:
     Tram2:
       stationProto: StandardNanotrasenStation
@@ -51,6 +51,7 @@
             Warden: [ 1, 1 ]
             SecurityOfficer: [ 2, 3 ]
             SecurityCadet: [ 0, 2 ]
+            Brigmedic: [ 1, 1 ] # Polonium     # Polonium forky
             Lawyer: [ 1, 2 ]
             #supply 6
             Quartermaster: [ 1, 1 ]
