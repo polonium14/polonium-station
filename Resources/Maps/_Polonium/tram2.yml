@@ -4,8 +4,8 @@ meta:
   engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 12/15/2026 07:43:05
-  entityCount: 26370
+  time: 12/17/2026 03:27:53
+  entityCount: 26443
 maps:
 - 1
 grids:
@@ -13,70 +13,70 @@ grids:
 - 17588
 orphans: []
 nullspace:
-- 26307
-- 26308
-- 26309
-- 26310
-- 26311
-- 26312
-- 26313
-- 26314
-- 26315
-- 26316
-- 26317
-- 26318
-- 26319
-- 26320
-- 26321
-- 26322
-- 26323
-- 26324
-- 26325
-- 26326
-- 26327
-- 26328
-- 26329
-- 26330
-- 26331
-- 26332
-- 26333
-- 26334
-- 26335
-- 26336
-- 26337
-- 26338
-- 26339
-- 26340
-- 26341
-- 26342
-- 26343
-- 26344
-- 26345
-- 26346
-- 26347
-- 26348
-- 26349
-- 26350
-- 26351
-- 26352
-- 26353
-- 26354
-- 26355
-- 26356
-- 26357
-- 26358
-- 26359
-- 26360
-- 26361
-- 26362
-- 26363
-- 26364
-- 26365
-- 26366
-- 26367
-- 26368
-- 26369
-- 26370
+- 26380
+- 26381
+- 26382
+- 26383
+- 26384
+- 26385
+- 26386
+- 26387
+- 26388
+- 26389
+- 26390
+- 26391
+- 26392
+- 26393
+- 26394
+- 26395
+- 26396
+- 26397
+- 26398
+- 26399
+- 26400
+- 26401
+- 26402
+- 26403
+- 26404
+- 26405
+- 26406
+- 26407
+- 26408
+- 26409
+- 26410
+- 26411
+- 26412
+- 26413
+- 26414
+- 26415
+- 26416
+- 26417
+- 26418
+- 26419
+- 26420
+- 26421
+- 26422
+- 26423
+- 26424
+- 26425
+- 26426
+- 26427
+- 26428
+- 26429
+- 26430
+- 26431
+- 26432
+- 26433
+- 26434
+- 26435
+- 26436
+- 26437
+- 26438
+- 26439
+- 26440
+- 26441
+- 26442
+- 26443
 tilemap:
   0: Space
   44: FloorArcadeBlue
@@ -584,6 +584,11 @@ entities:
         - temperature: 293.15
           volume: 2500
           moles: {}
+        - temperature: 293.14975
+          volume: 2500
+          moles:
+            Oxygen: 21.824879
+            Nitrogen: 82.10312
         - temperature: 293.15
           volume: 2500
           moles:
@@ -833,7 +838,8 @@ entities:
           3,-2:
             0: 65535
           3,-4:
-            0: 3822
+            0: 3310
+            4: 512
           3,-5:
             0: 20464
           4,-4:
@@ -1541,7 +1547,7 @@ entities:
           -6,-16:
             0: 4369
             1: 57344
-            4: 204
+            5: 204
           -6,-15:
             0: 65281
             1: 14
@@ -1549,13 +1555,13 @@ entities:
             0: 65535
           -6,-17:
             0: 4369
-            4: 49152
+            5: 49152
             1: 224
           -5,-16:
-            4: 17
+            5: 17
             1: 29764
           -5,-17:
-            4: 4096
+            5: 4096
             1: 17520
           -19,-17:
             1: 13294
@@ -2868,20 +2874,20 @@ entities:
           -9,-19:
             1: 15
             3: 13056
-            5: 34816
+            6: 34816
           -9,-18:
             3: 3
             0: 3840
-            5: 8
+            6: 8
           -9,-21:
             1: 61440
           -8,-20:
             1: 19535
           -8,-19:
             1: 17487
-            5: 4352
+            6: 4352
           -8,-18:
-            5: 1
+            6: 1
             0: 3840
             1: 68
           -8,-21:
@@ -2890,9 +2896,9 @@ entities:
             1: 53184
           -7,-19:
             1: 15
-            6: 30464
+            7: 30464
           -7,-18:
-            6: 7
+            7: 7
             0: 3840
           -6,-20:
             1: 24404
@@ -3272,69 +3278,69 @@ entities:
     - type: ExplosionAirtightGrid
     - type: ChunkContainer
       chunkEntities:
-      - 26307
-      - 26308
-      - 26309
-      - 26310
-      - 26311
-      - 26312
-      - 26313
-      - 26314
-      - 26315
-      - 26316
-      - 26317
-      - 26318
-      - 26319
-      - 26320
-      - 26321
-      - 26322
-      - 26323
-      - 26324
-      - 26325
-      - 26326
-      - 26327
-      - 26328
-      - 26329
-      - 26330
-      - 26331
-      - 26332
-      - 26333
-      - 26334
-      - 26335
-      - 26336
-      - 26337
-      - 26338
-      - 26339
-      - 26340
-      - 26341
-      - 26342
-      - 26343
-      - 26344
-      - 26345
-      - 26346
-      - 26347
-      - 26348
-      - 26349
-      - 26350
-      - 26351
-      - 26352
-      - 26353
-      - 26354
-      - 26355
-      - 26356
-      - 26357
-      - 26358
-      - 26359
-      - 26360
-      - 26361
-      - 26362
-      - 26363
-      - 26364
-      - 26365
-      - 26366
-      - 26367
-      - 26368
-      - 26369
+      - 26380
+      - 26381
+      - 26382
+      - 26383
+      - 26384
+      - 26385
+      - 26386
+      - 26387
+      - 26388
+      - 26389
+      - 26390
+      - 26391
+      - 26392
+      - 26393
+      - 26394
+      - 26395
+      - 26396
+      - 26397
+      - 26398
+      - 26399
+      - 26400
+      - 26401
+      - 26402
+      - 26403
+      - 26404
+      - 26405
+      - 26406
+      - 26407
+      - 26408
+      - 26409
+      - 26410
+      - 26411
+      - 26412
+      - 26413
+      - 26414
+      - 26415
+      - 26416
+      - 26417
+      - 26418
+      - 26419
+      - 26420
+      - 26421
+      - 26422
+      - 26423
+      - 26424
+      - 26425
+      - 26426
+      - 26427
+      - 26428
+      - 26429
+      - 26430
+      - 26431
+      - 26432
+      - 26433
+      - 26434
+      - 26435
+      - 26436
+      - 26437
+      - 26438
+      - 26439
+      - 26440
+      - 26441
+      - 26442
     - type: GridSplitNode
   - uid: 17588
     components:
@@ -3418,7 +3424,7 @@ entities:
     - type: ExplosionAirtightGrid
     - type: ChunkContainer
       chunkEntities:
-      - 26370
+      - 26443
     - type: GridSplitNode
 - proto: AcousticGuitarInstrument
   entities:
@@ -6824,11 +6830,11 @@ entities:
       pos: -72.5,10.5
 - proto: AirlockMaintHOPLocked
   entities:
-  - uid: 11018
+  - uid: 1935
     components:
     - type: Transform
       parent: 15
-      pos: -57.5,-11.5
+      pos: -56.5,-11.5
 - proto: AirlockMaintHydroLocked
   entities:
   - uid: 867
@@ -8754,6 +8760,36 @@ entities:
     - type: Transform
       parent: 15
       pos: -31.669796,-14.109636
+  - uid: 26362
+    components:
+    - type: Transform
+      parent: 15
+      pos: -67.48309,-22.355652
+  - uid: 26363
+    components:
+    - type: Transform
+      parent: 15
+      pos: -70.501236,-24.452465
+  - uid: 26364
+    components:
+    - type: Transform
+      parent: 15
+      pos: -54.529625,-34.309822
+  - uid: 26365
+    components:
+    - type: Transform
+      parent: 15
+      pos: -57.09023,-46.41339
+  - uid: 26366
+    components:
+    - type: Transform
+      parent: 15
+      pos: 13.500814,-54.381306
+  - uid: 26370
+    components:
+    - type: Transform
+      parent: 15
+      pos: -70.47795,7.134162
 - proto: Atm
   entities:
   - uid: 1931
@@ -11620,6 +11656,9 @@ entities:
     - type: Transform
       parent: 15
       pos: -26.5,-61.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
 - proto: BeachBall
   entities:
   - uid: 5671
@@ -12781,6 +12820,13 @@ entities:
     - type: Transform
       parent: 15
       pos: -32.727104,13.721619
+- proto: BoxPerformer
+  entities:
+  - uid: 26336
+    components:
+    - type: Transform
+      parent: 15
+      pos: -67.7041,-30.319138
 - proto: BoxShotgunPractice
   entities:
   - uid: 4994
@@ -52676,11 +52722,6 @@ entities:
       parent: 15
       rot: -1.5707963267948966 rad
       pos: 50.5,-41.5
-  - uid: 5482
-    components:
-    - type: Transform
-      parent: 15
-      pos: 16.5,0.5
   - uid: 5628
     components:
     - type: Transform
@@ -52895,12 +52936,6 @@ entities:
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -18.5,-4.5
-  - uid: 21957
-    components:
-    - type: Transform
-      parent: 15
-      rot: 3.141592653589793 rad
-      pos: 12.5,-2.5
   - uid: 22619
     components:
     - type: Transform
@@ -53229,6 +53264,11 @@ entities:
     - type: Transform
       parent: 15
       pos: -56.5,-18.5
+  - uid: 26369
+    components:
+    - type: Transform
+      parent: 15
+      pos: -42.454494,-9.386395
 - proto: ChairPilotSeat
   entities:
   - uid: 2187
@@ -53542,7 +53582,7 @@ entities:
       pos: 38.601997,5.28884
 - proto: ChunkEntity
   entities:
-  - uid: 26307
+  - uid: 26380
     components:
     - type: ChunkEntity
       root: 15
@@ -53574,7 +53614,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             2858: -1,14
-  - uid: 26308
+  - uid: 26381
     components:
     - type: ChunkEntity
       root: 15
@@ -53643,7 +53683,7 @@ entities:
             1752: -49,22
             1799: -50,23
             1800: -50,22
-  - uid: 26309
+  - uid: 26382
     components:
     - type: ChunkEntity
       root: 15
@@ -53731,7 +53771,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             2774: -49,0
-  - uid: 26310
+  - uid: 26383
     components:
     - type: ChunkEntity
       root: 15
@@ -53829,7 +53869,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             1575: -54,-30
-  - uid: 26311
+  - uid: 26384
     components:
     - type: ChunkEntity
       root: 15
@@ -53896,7 +53936,7 @@ entities:
             cleanable: True
           decals:
             2182: 50.945747,3.0388398
-  - uid: 26312
+  - uid: 26385
     components:
     - type: ChunkEntity
       root: 15
@@ -53947,7 +53987,7 @@ entities:
             color: '#A4610696'
           decals:
             1470: 70,2
-  - uid: 26313
+  - uid: 26386
     components:
     - type: ChunkEntity
       root: 15
@@ -54073,7 +54113,7 @@ entities:
             color: '#765428CC'
           decals:
             2196: 76,-4
-  - uid: 26314
+  - uid: 26387
     components:
     - type: ChunkEntity
       root: 15
@@ -54213,7 +54253,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             3040: 52.340275,-13.14076
-  - uid: 26315
+  - uid: 26388
     components:
     - type: ChunkEntity
       root: 15
@@ -54230,7 +54270,7 @@ entities:
             3253: -65,-55
             3254: -65,-56
             3255: -65,-57
-  - uid: 26316
+  - uid: 26389
     components:
     - type: ChunkEntity
       root: 15
@@ -54421,7 +54461,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             3037: -55,-53
-  - uid: 26317
+  - uid: 26390
     components:
     - type: ChunkEntity
       root: 15
@@ -54442,7 +54482,7 @@ entities:
             color: '#FFA500FF'
           decals:
             3100: -28,-47
-  - uid: 26318
+  - uid: 26391
     components:
     - type: ChunkEntity
       root: 15
@@ -54576,7 +54616,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             2766: -49,-1
-  - uid: 26319
+  - uid: 26392
     components:
     - type: ChunkEntity
       root: 15
@@ -54760,7 +54800,7 @@ entities:
           decals:
             2776: -44,1
             2777: -43,0
-  - uid: 26320
+  - uid: 26393
     components:
     - type: ChunkEntity
       root: 15
@@ -54898,7 +54938,7 @@ entities:
             1612: 14,-8
             1613: 14,-9
             1614: 14,-10
-  - uid: 26321
+  - uid: 26394
     components:
     - type: ChunkEntity
       root: 15
@@ -54987,7 +55027,7 @@ entities:
             2531: -75,-12
             2532: -75,-14
             2533: -75,-16
-  - uid: 26322
+  - uid: 26395
     components:
     - type: ChunkEntity
       root: 15
@@ -55092,7 +55132,7 @@ entities:
             2124: -47,-26
             2125: -46,-26
             2126: -42,-26
-  - uid: 26323
+  - uid: 26396
     components:
     - type: ChunkEntity
       root: 15
@@ -55279,7 +55319,7 @@ entities:
             1664: 57.004997,-29.166441
             1665: 56.973747,-31.978941
             1666: 61.801872,-30.010191
-  - uid: 26324
+  - uid: 26397
     components:
     - type: ChunkEntity
       root: 15
@@ -55415,7 +55455,7 @@ entities:
             2115: 9,-26
             2116: 5,-26
             2117: 4,-26
-  - uid: 26325
+  - uid: 26398
     components:
     - type: ChunkEntity
       root: 15
@@ -55713,7 +55753,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             2765: -43,-1
-  - uid: 26326
+  - uid: 26399
     components:
     - type: ChunkEntity
       root: 15
@@ -55770,7 +55810,7 @@ entities:
             color: '#52B4E996'
           decals:
             600: 17,-36
-  - uid: 26327
+  - uid: 26400
     components:
     - type: ChunkEntity
       root: 15
@@ -56054,7 +56094,7 @@ entities:
           decals:
             331: 13,-44
             332: 3,-44
-  - uid: 26328
+  - uid: 26401
     components:
     - type: ChunkEntity
       root: 15
@@ -56202,7 +56242,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             2083: 14.168513,-63.990208
-  - uid: 26329
+  - uid: 26402
     components:
     - type: ChunkEntity
       root: 15
@@ -56353,7 +56393,7 @@ entities:
             604: -1,-43
             605: -1,-47
             2882: -10,-39
-  - uid: 26330
+  - uid: 26403
     components:
     - type: ChunkEntity
       root: 15
@@ -56426,7 +56466,7 @@ entities:
             color: '#DE3A3A96'
           decals:
             1141: -31,22
-  - uid: 26331
+  - uid: 26404
     components:
     - type: ChunkEntity
       root: 15
@@ -56626,7 +56666,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             1580: -42,-38
-  - uid: 26332
+  - uid: 26405
     components:
     - type: ChunkEntity
       root: 15
@@ -56710,7 +56750,7 @@ entities:
             color: '#EFB34196'
           decals:
             1289: -27,-53
-  - uid: 26333
+  - uid: 26406
     components:
     - type: ChunkEntity
       root: 15
@@ -56923,7 +56963,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             2927: -45.017906,-62.950806
-  - uid: 26334
+  - uid: 26407
     components:
     - type: ChunkEntity
       root: 15
@@ -57140,7 +57180,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             1579: -50,-38
-  - uid: 26335
+  - uid: 26408
     components:
     - type: ChunkEntity
       root: 15
@@ -57213,7 +57253,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             2566: -7,-27
-  - uid: 26336
+  - uid: 26409
     components:
     - type: ChunkEntity
       root: 15
@@ -57390,7 +57430,7 @@ entities:
             1755: -47,21
             1756: -46,21
             1757: -45,21
-  - uid: 26337
+  - uid: 26410
     components:
     - type: ChunkEntity
       root: 15
@@ -57449,7 +57489,7 @@ entities:
           decals:
             1927: -65,-37
             1928: -65,-39
-  - uid: 26338
+  - uid: 26411
     components:
     - type: ChunkEntity
       root: 15
@@ -57476,7 +57516,7 @@ entities:
             cleanable: True
           decals:
             2032: -7.02964,-56.865158
-  - uid: 26339
+  - uid: 26412
     components:
     - type: ChunkEntity
       root: 15
@@ -57562,7 +57602,7 @@ entities:
             cleanable: True
           decals:
             2181: 39.039497,3.3669648
-  - uid: 26340
+  - uid: 26413
     components:
     - type: ChunkEntity
       root: 15
@@ -57724,7 +57764,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             1663: 65.89562,-31.682066
-  - uid: 26341
+  - uid: 26414
     components:
     - type: ChunkEntity
       root: 15
@@ -57768,7 +57808,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             2565: -32,-27
-  - uid: 26342
+  - uid: 26415
     components:
     - type: ChunkEntity
       root: 15
@@ -57794,7 +57834,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             2570: 21,-27
-  - uid: 26343
+  - uid: 26416
     components:
     - type: ChunkEntity
       root: 15
@@ -57825,7 +57865,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             2571: 46,-27
-  - uid: 26344
+  - uid: 26417
     components:
     - type: ChunkEntity
       root: 15
@@ -57938,7 +57978,7 @@ entities:
             91: 52,-40
             196: 51,-36
             211: 63,-36
-  - uid: 26345
+  - uid: 26418
     components:
     - type: ChunkEntity
       root: 15
@@ -58024,7 +58064,7 @@ entities:
             color: '#DE3A3A96'
           decals:
             2372: 85,-18
-  - uid: 26346
+  - uid: 26419
     components:
     - type: ChunkEntity
       root: 15
@@ -58052,7 +58092,7 @@ entities:
             2522: -86,-9
             2523: -88,-9
             2524: -90,-9
-  - uid: 26347
+  - uid: 26420
     components:
     - type: ChunkEntity
       root: 15
@@ -58089,7 +58129,7 @@ entities:
             color: '#D4D4D496'
           decals:
             2564: -75,-18
-  - uid: 26348
+  - uid: 26421
     components:
     - type: ChunkEntity
       root: 15
@@ -58117,7 +58157,7 @@ entities:
             2547: -85,-27
             2548: -87,-27
             2549: -89,-27
-  - uid: 26349
+  - uid: 26422
     components:
     - type: ChunkEntity
       root: 15
@@ -58139,7 +58179,7 @@ entities:
             angle: 3.141592653589793 rad
           decals:
             3248: 35,-6
-  - uid: 26350
+  - uid: 26423
     components:
     - type: ChunkEntity
       root: 15
@@ -58187,7 +58227,7 @@ entities:
             color: '#334E6DC8'
           decals:
             2282: 33,28
-  - uid: 26351
+  - uid: 26424
     components:
     - type: ChunkEntity
       root: 15
@@ -58218,7 +58258,7 @@ entities:
             color: '#334E6DC8'
           decals:
             2296: 31,26
-  - uid: 26352
+  - uid: 26425
     components:
     - type: ChunkEntity
       root: 15
@@ -58288,7 +58328,7 @@ entities:
             cleanable: True
           decals:
             2338: 5,15
-  - uid: 26353
+  - uid: 26426
     components:
     - type: ChunkEntity
       root: 15
@@ -58339,7 +58379,7 @@ entities:
           decals:
             2853: 44,-58
             2854: 47,-60
-  - uid: 26354
+  - uid: 26427
     components:
     - type: ChunkEntity
       root: 15
@@ -58406,7 +58446,7 @@ entities:
             3154: 20,-50
             3155: 20,-51
             3156: 20,-52
-  - uid: 26355
+  - uid: 26428
     components:
     - type: ChunkEntity
       root: 15
@@ -58478,7 +58518,7 @@ entities:
           decals:
             1816: 67,-52
             1817: 68,-56
-  - uid: 26356
+  - uid: 26429
     components:
     - type: ChunkEntity
       root: 15
@@ -58564,7 +58604,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             1: 57,-57
-  - uid: 26357
+  - uid: 26430
     components:
     - type: ChunkEntity
       root: 15
@@ -58590,7 +58630,7 @@ entities:
             color: '#DE3A3A96'
           decals:
             2374: 88,-16
-  - uid: 26358
+  - uid: 26431
     components:
     - type: ChunkEntity
       root: 15
@@ -58670,7 +58710,7 @@ entities:
             cleanable: True
           decals:
             2358: 38.163574,-46.221375
-  - uid: 26359
+  - uid: 26432
     components:
     - type: ChunkEntity
       root: 15
@@ -58745,7 +58785,7 @@ entities:
           decals:
             1947: 76,-40
             1948: 76,-41
-  - uid: 26360
+  - uid: 26433
     components:
     - type: ChunkEntity
       root: 15
@@ -58767,7 +58807,7 @@ entities:
             color: '#334E6DC8'
           decals:
             2285: 31,33
-  - uid: 26361
+  - uid: 26434
     components:
     - type: ChunkEntity
       root: 15
@@ -58789,7 +58829,7 @@ entities:
             color: '#334E6DC8'
           decals:
             2284: 35,33
-  - uid: 26362
+  - uid: 26435
     components:
     - type: ChunkEntity
       root: 15
@@ -58895,7 +58935,7 @@ entities:
             2335: -25,13
             2336: -25,12
             2337: -25,11
-  - uid: 26363
+  - uid: 26436
     components:
     - type: ChunkEntity
       root: 15
@@ -58920,7 +58960,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             723: -65,3
-  - uid: 26364
+  - uid: 26437
     components:
     - type: ChunkEntity
       root: 15
@@ -58940,7 +58980,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             2848: -66,20
-  - uid: 26365
+  - uid: 26438
     components:
     - type: ChunkEntity
       root: 15
@@ -58960,7 +59000,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             3250: 25,1
-  - uid: 26366
+  - uid: 26439
     components:
     - type: ChunkEntity
       root: 15
@@ -58989,7 +59029,7 @@ entities:
             1606: 16,-8
             1607: 16,-7
             1608: 16,-6
-  - uid: 26367
+  - uid: 26440
     components:
     - type: ChunkEntity
       root: 15
@@ -59007,7 +59047,7 @@ entities:
             2339: 7,16
             2341: 5,17
             2342: 7,17
-  - uid: 26368
+  - uid: 26441
     components:
     - type: ChunkEntity
       root: 15
@@ -59043,7 +59083,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             2081: 14.231013,-64.95896
-  - uid: 26369
+  - uid: 26442
     components:
     - type: ChunkEntity
       root: 15
@@ -59154,7 +59194,7 @@ entities:
             34: -2,-3
             38: -2,-10
             47: -3,-5
-  - uid: 26370
+  - uid: 26443
     components:
     - type: ChunkEntity
       root: 17588
@@ -59748,6 +59788,16 @@ entities:
     - type: Transform
       parent: 15
       pos: -57.5,-68.5
+  - uid: 26374
+    components:
+    - type: Transform
+      parent: 15
+      pos: 3.5,-58.5
+  - uid: 26375
+    components:
+    - type: Transform
+      parent: 15
+      pos: 27.5,-30.5
 - proto: ClosetL3SecurityFilled
   entities:
   - uid: 2400
@@ -60108,6 +60158,18 @@ entities:
     - type: Transform
       parent: 17588
       pos: -48.5,-20.5
+  - uid: 26340
+    components:
+    - type: Transform
+      parent: 15
+      pos: 18.5,-28.5
+- proto: ClosetWallEmergencyN2FilledRandom
+  entities:
+  - uid: 26341
+    components:
+    - type: Transform
+      parent: 15
+      pos: 19.5,-28.5
 - proto: ClosetWallFireFilledRandom
   entities:
   - uid: 21556
@@ -60445,7 +60507,7 @@ entities:
     components:
     - type: Transform
       parent: 15
-      pos: -21.602074,13.620792
+      pos: -20.832073,13.682295
   - uid: 22588
     components:
     - type: Transform
@@ -60482,6 +60544,13 @@ entities:
     - type: Transform
       parent: 15
       pos: -40.539482,22.538689
+- proto: ClothingHeadHelmetKapitanBomba
+  entities:
+  - uid: 26316
+    components:
+    - type: Transform
+      parent: 15
+      pos: -25.026167,-19.49413
 - proto: ClothingHeadHelmetRiot
   entities:
   - uid: 2511
@@ -60506,6 +60575,13 @@ entities:
     - type: Transform
       parent: 15
       pos: 47.44744,-10.450834
+- proto: ClothingHeadsetGrey
+  entities:
+  - uid: 26337
+    components:
+    - type: Transform
+      parent: 15
+      pos: -68.38536,-30.471996
 - proto: ClothingMaskBandRed
   entities:
   - uid: 21035
@@ -60688,6 +60764,13 @@ entities:
     - type: Transform
       parent: 15
       pos: -5.5282917,-55.44802
+- proto: ClothingOuterSuitKapitanBomba
+  entities:
+  - uid: 26324
+    components:
+    - type: Transform
+      parent: 15
+      pos: -0.38887167,9.606491
 - proto: ClothingOuterWinterColorPurple
   entities:
   - uid: 21911
@@ -60716,6 +60799,13 @@ entities:
       parent: 21539
     - type: Physics
       canCollide: False
+- proto: ClothingShoesKapitanBomba
+  entities:
+  - uid: 11205
+    components:
+    - type: Transform
+      parent: 15
+      pos: 36.579845,-19.536247
 - proto: ClothingShoeSlippersDuck
   entities:
   - uid: 21124
@@ -61447,11 +61537,12 @@ entities:
       pos: -70.5,15.5
 - proto: ComputerFundingAllocation
   entities:
-  - uid: 4390
+  - uid: 21957
     components:
     - type: Transform
       parent: 15
-      pos: -56.5,-12.5
+      rot: 1.5707963267948966 rad
+      pos: -57.5,-13.5
 - proto: ComputerId
   entities:
   - uid: 4397
@@ -62280,6 +62371,17 @@ entities:
     - type: Transform
       parent: 15
       pos: 13.5,-13.5
+    - type: ContainerContainer
+      containers:
+        entity_storage: !type:Container
+          ents:
+          - 7508
+          showEnts: False
+          occludes: True
+        paper_label: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: True
 - proto: CrateLockBoxEngineering
   entities:
   - uid: 17884
@@ -62556,6 +62658,8 @@ entities:
     - type: Transform
       parent: 15
       pos: -28.5,-61.5
+    - type: ApcPowerReceiver
+      powerDisabled: True
 - proto: CurtainsBlackOpen
   entities:
   - uid: 1007
@@ -62654,7 +62758,7 @@ entities:
       pos: -78.5,-6.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -540422.06
+      secondsUntilStateChange: -544470.75
 - proto: CurtainsPurpleOpen
   entities:
   - uid: 2426
@@ -70526,12 +70630,6 @@ entities:
       parent: 15
       rot: -1.5707963267948966 rad
       pos: -39.5,12.5
-  - uid: 13634
-    components:
-    - type: Transform
-      parent: 15
-      rot: -1.5707963267948966 rad
-      pos: -40.5,12.5
   - uid: 13635
     components:
     - type: Transform
@@ -72444,6 +72542,11 @@ entities:
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -69.5,-18.5
+  - uid: 26308
+    components:
+    - type: Transform
+      parent: 15
+      pos: -40.5,13.5
 - proto: DisposalRouter
   entities:
   - uid: 709
@@ -72454,7 +72557,7 @@ entities:
       pos: 1.5,-26.5
     - type: DisposalRouter
       tags:
-      - Chemistry
+      - Chemia
   - uid: 1962
     components:
     - type: Transform
@@ -72463,8 +72566,8 @@ entities:
       pos: 11.5,-18.5
     - type: DisposalRouter
       tags:
-      - Botany
-      - Kitchen
+      - Hydroponika
+      - Kuchnia
   - uid: 2893
     components:
     - type: Transform
@@ -72482,7 +72585,7 @@ entities:
       pos: -44.5,-37.5
     - type: DisposalRouter
       tags:
-      - Engineering
+      - Inzynieria
   - uid: 4509
     components:
     - type: Transform
@@ -72491,7 +72594,7 @@ entities:
       pos: 53.5,-18.5
     - type: DisposalRouter
       tags:
-      - Mail Room
+      - Poczta
   - uid: 8294
     components:
     - type: Transform
@@ -72500,7 +72603,7 @@ entities:
       pos: 6.5,-3.5
     - type: DisposalRouter
       tags:
-      - Kitchen
+      - Kuchnia
   - uid: 8895
     components:
     - type: Transform
@@ -72508,7 +72611,7 @@ entities:
       pos: -52.5,-14.5
     - type: DisposalRouter
       tags:
-      - HoP
+      - Kierownik personelu
   - uid: 13556
     components:
     - type: Transform
@@ -72517,7 +72620,16 @@ entities:
       pos: -37.5,4.5
     - type: DisposalRouter
       tags:
-      - Courtroom
+      - Sala sadowa
+  - uid: 13634
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: -40.5,12.5
+    - type: DisposalRouter
+      tags:
+      - Ochrona
   - uid: 19257
     components:
     - type: Transform
@@ -72525,7 +72637,7 @@ entities:
       pos: 3.5,-7.5
     - type: DisposalRouter
       tags:
-      - Botany
+      - Hydroponika
 - proto: DisposalRouterFlipped
   entities:
   - uid: 8602
@@ -72536,7 +72648,7 @@ entities:
       pos: 61.5,-26.5
     - type: DisposalRouter
       tags:
-      - Science
+      - Nauka
   - uid: 9535
     components:
     - type: Transform
@@ -72544,7 +72656,7 @@ entities:
       pos: -52.5,-7.5
     - type: DisposalRouter
       tags:
-      - Bridge
+      - Mostek
 - proto: DisposalTrunk
   entities:
   - uid: 460
@@ -72974,6 +73086,11 @@ entities:
     - type: Transform
       parent: 15
       pos: -83.5,-23.5
+  - uid: 26307
+    components:
+    - type: Transform
+      parent: 15
+      pos: -40.5,14.5
 - proto: DisposalUnit
   entities:
   - uid: 764
@@ -73326,11 +73443,6 @@ entities:
     - type: Transform
       parent: 15
       pos: 1.5,-32.5
-  - uid: 11205
-    components:
-    - type: Transform
-      parent: 15
-      pos: -55.5,-13.5
   - uid: 13031
     components:
     - type: Transform
@@ -73341,6 +73453,11 @@ entities:
     - type: Transform
       parent: 15
       pos: 27.5,-35.5
+  - uid: 26376
+    components:
+    - type: Transform
+      parent: 15
+      pos: -55.5,-13.5
 - proto: DonkpocketBoxSpawner
   entities:
   - uid: 11556
@@ -73796,6 +73913,9 @@ entities:
     - type: Transform
       parent: 15
       pos: -25.5,-61.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
 - proto: EmergencyLight
   entities:
   - uid: 389
@@ -74506,6 +74626,23 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: 16.5,-40.5
+  - uid: 26371
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: -62.5,-37.5
+  - uid: 26372
+    components:
+    - type: Transform
+      parent: 15
+      rot: 3.141592653589793 rad
+      pos: -72.5,-28.5
+  - uid: 26373
+    components:
+    - type: Transform
+      parent: 15
+      pos: -72.5,-16.5
 - proto: FancyTableSpawner
   entities:
   - uid: 22528
@@ -76925,6 +77062,16 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: -33.51197,22.495882
+- proto: FlatpackWashingMachine
+  entities:
+  - uid: 7508
+    components:
+    - type: Transform
+      parent: 12908
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 12908
 - proto: FlippoEngravedLighter
   entities:
   - uid: 23895
@@ -106154,6 +106301,13 @@ entities:
       pos: -53.5,-71.5
     - type: AtmosPipeColor
       color: '#03FCD3FF'
+- proto: Gavel
+  entities:
+  - uid: 26379
+    components:
+    - type: Transform
+      parent: 15
+      pos: -20.072584,13.60417
 - proto: GeneratorWallmountAPU
   entities:
   - uid: 17598
@@ -114550,6 +114704,13 @@ entities:
     - type: Transform
       parent: 15
       pos: 16.5,-7.5
+- proto: Kaucjomat
+  entities:
+  - uid: 18844
+    components:
+    - type: Transform
+      parent: 15
+      pos: 12.5,-1.5
 - proto: KitchenElectricGrill
   entities:
   - uid: 2495
@@ -115647,6 +115808,30 @@ entities:
     - type: Transform
       parent: 15
       pos: -53.5,-57.5
+- proto: LootSpawnerMaterials
+  entities:
+  - uid: 26345
+    components:
+    - type: Transform
+      parent: 15
+      pos: -0.5,-58.5
+  - uid: 26346
+    components:
+    - type: Transform
+      parent: 15
+      pos: -4.5,-58.5
+  - uid: 26348
+    components:
+    - type: Transform
+      parent: 15
+      pos: -69.5,14.5
+- proto: LootSpawnerMaterialsSupplementary
+  entities:
+  - uid: 26347
+    components:
+    - type: Transform
+      parent: 15
+      pos: 24.5,-59.5
 - proto: LootSpawnerMaterialsSurplus
   entities:
   - uid: 1001
@@ -115873,33 +116058,43 @@ entities:
     - type: Transform
       parent: 15
       pos: -40.5,14.5
+    - type: MailingUnit
+      tag: Ochrona
+    - type: Configuration
+      config:
+        tag: Ochrona
   - uid: 1085
     components:
     - type: Transform
       parent: 15
       pos: -57.5,-16.5
+    - type: UserInterface
+      actors:
+        enum.MailingUnitUiKey.Key:
+        - invalid
     - type: MailingUnit
-      tag: HoP
+      tag: Kierownik personelu
     - type: Configuration
       config:
         tag: HoP
+    - type: ActiveUserInterface
   - uid: 1698
     components:
     - type: Transform
       parent: 15
       pos: 63.5,-35.5
     - type: MailingUnit
-      tag: Science
+      tag: Nauka
     - type: Configuration
       config:
-        tag: Science
+        tag: Nauka
   - uid: 3964
     components:
     - type: Transform
       parent: 15
       pos: 7.5,-42.5
     - type: MailingUnit
-      tag: Medical
+      tag: Medyczny
     - type: Configuration
       config:
         tag: Medical
@@ -115909,70 +116104,70 @@ entities:
       parent: 15
       pos: -8.5,-7.5
     - type: MailingUnit
-      tag: Botany
+      tag: Hydroponika
     - type: Configuration
       config:
-        tag: Botany
+        tag: Hydroponika
   - uid: 7354
     components:
     - type: Transform
       parent: 15
       pos: 1.5,-29.5
     - type: MailingUnit
-      tag: Chemistry
+      tag: Chemia
     - type: Configuration
       config:
-        tag: Chemistry
+        tag: Chemia
   - uid: 9470
     components:
     - type: Transform
       parent: 15
       pos: -49.5,-14.5
     - type: MailingUnit
-      tag: Bridge
+      tag: Mostek
     - type: Configuration
       config:
-        tag: Bridge
+        tag: Mostek
   - uid: 10338
     components:
     - type: Transform
       parent: 15
       pos: -19.5,14.5
     - type: MailingUnit
-      tag: Courtroom
+      tag: Sala sadowa
     - type: Configuration
       config:
-        tag: Courtroom
+        tag: Sala sadowa
   - uid: 10726
     components:
     - type: Transform
       parent: 15
       pos: -42.5,-46.5
     - type: MailingUnit
-      tag: Engineering
+      tag: Inzynieria
     - type: Configuration
       config:
-        tag: Engineering
+        tag: Inzynieria
   - uid: 14182
     components:
     - type: Transform
       parent: 15
       pos: 50.5,-13.5
     - type: MailingUnit
-      tag: Mail Room
+      tag: Poczta
     - type: Configuration
       config:
-        tag: Mail Room
+        tag: Poczta
   - uid: 20570
     components:
     - type: Transform
       parent: 15
       pos: 3.5,1.5
     - type: MailingUnit
-      tag: Kitchen
+      tag: Kuchnia
     - type: Configuration
       config:
-        tag: Kitchen
+        tag: Kuchnia
 - proto: MailingUnitElectronics
   entities:
   - uid: 9201
@@ -116164,6 +116359,11 @@ entities:
     - type: Transform
       parent: 15
       pos: -12.5,-31.5
+  - uid: 26317
+    components:
+    - type: Transform
+      parent: 15
+      pos: -13.5,-19.5
 - proto: MaintenancePlantSpawner
   entities:
   - uid: 7428
@@ -116465,6 +116665,23 @@ entities:
     - type: Transform
       parent: 15
       pos: -65.5,-1.5
+- proto: MaintLockerSpawner50
+  entities:
+  - uid: 26338
+    components:
+    - type: Transform
+      parent: 15
+      pos: -68.5,-47.5
+  - uid: 26339
+    components:
+    - type: Transform
+      parent: 15
+      pos: -64.5,15.5
+  - uid: 26342
+    components:
+    - type: Transform
+      parent: 15
+      pos: 24.5,-29.5
 - proto: MaintsRoomMarker
   entities:
   - uid: 6815
@@ -117478,9 +117695,9 @@ entities:
     components:
     - type: Transform
       parent: 15
-      pos: -0.52655697,9.51132
+      pos: -0.76387167,9.450241
     - type: Paper
-      content: the game
+      content: Przegrałeś gre tępy chuju
   - uid: 25092
     components:
     - type: Transform
@@ -117692,6 +117909,36 @@ entities:
         16417:
         - source: PatientIntakeFax
           sink: PatientIntakeFaxReceiver
+- proto: PaymentTerminal
+  entities:
+  - uid: 4390
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: 79.527466,-34.157986
+  - uid: 26311
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: 6.494493,-7.4858665
+  - uid: 26312
+    components:
+    - type: Transform
+      parent: 15
+      pos: 8.926128,3.5360465
+  - uid: 26313
+    components:
+    - type: Transform
+      parent: 15
+      pos: 44.131523,-5.4505606
+  - uid: 26367
+    components:
+    - type: Transform
+      parent: 15
+      rot: 3.141592653589793 rad
+      pos: 37.853798,-45.247448
 - proto: Pen
   entities:
   - uid: 4925
@@ -117754,6 +118001,18 @@ entities:
     - type: Transform
       parent: 15
       pos: 0.88186693,-14.286678
+  - uid: 26377
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: -48.987694,-15.331691
+  - uid: 26378
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: -48.81582,-15.534816
 - proto: PersonalAI
   entities:
   - uid: 3302
@@ -118015,6 +118274,11 @@ entities:
     - type: Transform
       parent: 15
       pos: 21.368603,-43.275383
+  - uid: 26325
+    components:
+    - type: Transform
+      parent: 15
+      pos: 25.075611,11.085813
 - proto: PlushieSlime
   entities:
   - uid: 1987
@@ -118076,6 +118340,11 @@ entities:
     - type: Transform
       parent: 15
       pos: -45.5,-33.5
+  - uid: 26310
+    components:
+    - type: Transform
+      parent: 15
+      pos: 28.5,-25.5
 - proto: PlushieVox
   entities:
   - uid: 10903
@@ -122387,6 +122656,18 @@ entities:
       - Arsenal
       - Experimental
       - CivilianServices
+  - uid: 11018
+    components:
+    - type: Transform
+      parent: 15
+      rot: 1.5707963267948966 rad
+      pos: -57.5,-12.5
+    - type: TechnologyDatabase
+      supportedDisciplines:
+      - Industrial
+      - Arsenal
+      - Experimental
+      - CivilianServices
   - uid: 21596
     components:
     - type: Transform
@@ -122440,7 +122721,7 @@ entities:
         reagents:
         - ReagentId: Blood
           data: []
-          Quantity: 29
+          Quantity: 27
         canReact: True
     - type: Slippery
       slipData:
@@ -122476,7 +122757,7 @@ entities:
         reagents:
         - ReagentId: Blood
           data: []
-          Quantity: 29
+          Quantity: 28
         canReact: True
     - type: Slippery
       slipData:
@@ -122506,7 +122787,7 @@ entities:
         reagents:
         - ReagentId: Blood
           data: []
-          Quantity: 29
+          Quantity: 27
         canReact: True
     - type: Slippery
       slipData:
@@ -122557,6 +122838,28 @@ entities:
     - type: Transform
       parent: 15
       pos: 24.5,-46.5
+    - type: Solution
+      solution:
+        temperature: 293.15
+        maxVol: 7680
+        reagents:
+        - ReagentId: Blood
+          data: []
+          Quantity: 3
+        canReact: True
+    - type: Slippery
+      slipData:
+        superSlippery: False
+        stunTime: 0.5
+        slipFriction: 1
+        requiredSlipSpeed: 3.5
+        launchForwardsMultiplier: 1.5
+        knockdownTime: 1.5
+        autoStand: True
+    - type: StepTrigger
+      active: False
+    - type: TileFrictionModifier
+      modifier: 1
   - uid: 25285
     components:
     - type: Transform
@@ -122576,7 +122879,7 @@ entities:
         reagents:
         - ReagentId: Vomit
           data: []
-          Quantity: 8
+          Quantity: 7
         canReact: True
     - type: Slippery
       slipData:
@@ -122596,6 +122899,28 @@ entities:
     - type: Transform
       parent: 15
       pos: 15.5,-1.5
+    - type: Solution
+      solution:
+        temperature: 293.15
+        maxVol: 7680
+        reagents:
+        - ReagentId: Vomit
+          data: []
+          Quantity: 7
+        canReact: True
+    - type: Slippery
+      slipData:
+        superSlippery: False
+        stunTime: 0.5
+        slipFriction: 1
+        requiredSlipSpeed: 3.5
+        launchForwardsMultiplier: 1.5
+        knockdownTime: 1.5
+        autoStand: True
+    - type: StepTrigger
+      active: False
+    - type: TileFrictionModifier
+      modifier: 1
 - proto: Rack
   entities:
   - uid: 153
@@ -122938,6 +123263,61 @@ entities:
     - type: Transform
       parent: 15
       pos: 42.5,-34.5
+  - uid: 26326
+    components:
+    - type: Transform
+      parent: 15
+      pos: 20.5,5.5
+  - uid: 26327
+    components:
+    - type: Transform
+      parent: 15
+      pos: 21.5,5.5
+  - uid: 26343
+    components:
+    - type: Transform
+      parent: 15
+      pos: -0.5,-58.5
+  - uid: 26344
+    components:
+    - type: Transform
+      parent: 15
+      pos: -4.5,-58.5
+  - uid: 26349
+    components:
+    - type: Transform
+      parent: 15
+      pos: 22.5,-59.5
+  - uid: 26350
+    components:
+    - type: Transform
+      parent: 15
+      pos: 10.5,-59.5
+  - uid: 26351
+    components:
+    - type: Transform
+      parent: 15
+      pos: 13.5,-59.5
+  - uid: 26352
+    components:
+    - type: Transform
+      parent: 15
+      pos: -10.5,-30.5
+  - uid: 26353
+    components:
+    - type: Transform
+      parent: 15
+      pos: -68.5,-46.5
+  - uid: 26354
+    components:
+    - type: Transform
+      parent: 15
+      pos: -64.5,13.5
+  - uid: 26355
+    components:
+    - type: Transform
+      parent: 15
+      pos: -60.5,0.5
 - proto: RadiationCollector
   entities:
   - uid: 939
@@ -125004,11 +125384,6 @@ entities:
     - type: Transform
       parent: 15
       pos: 71.5,-19.5
-  - uid: 21874
-    components:
-    - type: Transform
-      parent: 15
-      pos: -34.5,-31.5
   - uid: 21875
     components:
     - type: Transform
@@ -125354,6 +125729,41 @@ entities:
     - type: Transform
       parent: 15
       pos: 11.5,6.5
+  - uid: 26318
+    components:
+    - type: Transform
+      parent: 15
+      pos: -27.5,-25.5
+  - uid: 26319
+    components:
+    - type: Transform
+      parent: 15
+      pos: -18.5,-25.5
+  - uid: 26320
+    components:
+    - type: Transform
+      parent: 15
+      pos: -10.5,-25.5
+  - uid: 26321
+    components:
+    - type: Transform
+      parent: 15
+      pos: 27.5,-19.5
+  - uid: 26322
+    components:
+    - type: Transform
+      parent: 15
+      pos: 43.5,-19.5
+  - uid: 26323
+    components:
+    - type: Transform
+      parent: 15
+      pos: 37.5,-25.5
+  - uid: 26333
+    components:
+    - type: Transform
+      parent: 15
+      pos: -64.5,-20.5
 - proto: RandomSpawner100
   entities:
   - uid: 4124
@@ -125501,6 +125911,38 @@ entities:
     - type: Transform
       parent: 15
       pos: 26.5,-36.5
+- proto: RandomToolboxSpawner
+  entities:
+  - uid: 26356
+    components:
+    - type: Transform
+      parent: 15
+      pos: -60.5,0.5
+  - uid: 26357
+    components:
+    - type: Transform
+      parent: 15
+      pos: -68.5,-46.5
+  - uid: 26358
+    components:
+    - type: Transform
+      parent: 15
+      pos: 10.5,-59.5
+  - uid: 26359
+    components:
+    - type: Transform
+      parent: 15
+      pos: 20.5,-30.5
+  - uid: 26360
+    components:
+    - type: Transform
+      parent: 15
+      pos: 42.5,-12.5
+  - uid: 26361
+    components:
+    - type: Transform
+      parent: 15
+      pos: -26.5,-13.5
 - proto: RandomVendingDrinks
   entities:
   - uid: 2730
@@ -130489,6 +130931,13 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: 2.5,-64.5
+- proto: SignBath
+  entities:
+  - uid: 26332
+    components:
+    - type: Transform
+      parent: 15
+      pos: 23.5,4.5
 - proto: SignBridge
   entities:
   - uid: 9924
@@ -133088,7 +133537,7 @@ entities:
       pos: -2.5,-55.5
 - proto: SpawnMobCorgi
   entities:
-  - uid: 18844
+  - uid: 18030
     components:
     - type: Transform
       parent: 15
@@ -134631,7 +135080,7 @@ entities:
       pos: -60.5,-14.5
     - type: SurveillanceCamera
       nameSet: True
-      id: HoP Bedroom
+      id: Sypialnia Kierownika personelu
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 1332
@@ -134641,7 +135090,7 @@ entities:
       pos: 34.5,23.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI Sat Inside South
+      id: Wewnętrzny satelita SI – południe
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 1832
@@ -134652,7 +135101,7 @@ entities:
       pos: 29.5,21.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI Sat Rechargers
+      id: Ładowarki satelity SI
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 2454
@@ -134663,7 +135112,7 @@ entities:
       pos: -45.5,1.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Conference Room
+      id: Sala konferencyjna
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 4553
@@ -134674,7 +135123,7 @@ entities:
       pos: -43.5,-32.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Vault
+      id: Skarbiec
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 8179
@@ -134685,7 +135134,7 @@ entities:
       pos: -57.5,-15.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Head of Personnel's Office
+      id: Biuro Kierownika personelu
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 10345
@@ -134696,7 +135145,7 @@ entities:
       pos: 23.5,30.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI External West
+      id: Zewnętrzny satelita SI – zachód
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 10394
@@ -134706,7 +135155,7 @@ entities:
       pos: 33.5,39.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI External North
+      id: Zewnętrzny satelita SI – północ
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 13415
@@ -134717,7 +135166,7 @@ entities:
       pos: 32.5,21.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI Sat Lobby
+      id: Hol satelity SI
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 14116
@@ -134728,7 +135177,7 @@ entities:
       pos: 43.5,30.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI External East
+      id: Zewnętrzny satelita SI – wschód
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 20704
@@ -134739,7 +135188,7 @@ entities:
       pos: 36.5,5.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI Walkway
+      id: Korytarz SI
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 20705
@@ -134750,7 +135199,7 @@ entities:
       pos: 33.5,33.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI Core
+      id: Rdzeń SI
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 20728
@@ -134761,7 +135210,7 @@ entities:
       pos: 37.5,19.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI Sat Consoles
+      id: Konsole satelity SI
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 20729
@@ -134772,7 +135221,7 @@ entities:
       pos: 33.5,36.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI Sat Inside North
+      id: Wewnętrzny satelita SI – północ
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 20730
@@ -134783,7 +135232,7 @@ entities:
       pos: 39.5,30.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI Sat Inside East
+      id: Wewnętrzny satelita SI – wschód
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 20731
@@ -134794,7 +135243,7 @@ entities:
       pos: 27.5,30.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI Sat Inside West
+      id: Wewnętrzny satelita SI – zachód
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 20732
@@ -134805,7 +135254,7 @@ entities:
       pos: 35.5,-5.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI Airlock
+      id: Śluza SI
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 20733
@@ -134816,7 +135265,7 @@ entities:
       pos: 30.5,-9.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI Upload
+      id: Stanowisko przesyłania SI
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 20734
@@ -134827,7 +135276,7 @@ entities:
       pos: 34.5,-11.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI Entryway
+      id: Wejście SI
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 20804
@@ -134837,7 +135286,7 @@ entities:
       pos: -32.5,-3.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Captain's Bedroom
+      id: Sypialnia kapitana
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 20806
@@ -134848,7 +135297,7 @@ entities:
       pos: -34.5,-8.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Captain's Office
+      id: Biuro kapitana
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 20828
@@ -134859,7 +135308,7 @@ entities:
       pos: -42.5,-8.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Bridge
+      id: Mostek
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 20831
@@ -134870,7 +135319,7 @@ entities:
       pos: -59.5,-3.5
     - type: SurveillanceCamera
       nameSet: True
-      id: EVA
+      id: Wyjście w przestrzeń kosmiczną (EVA)
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 20840
@@ -134881,7 +135330,7 @@ entities:
       pos: -54.5,-41.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Communication Servers
+      id: Serwery komunikacyjne
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 24446
@@ -134892,7 +135341,7 @@ entities:
       pos: 33.5,-14.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI Vestibule
+      id: Przedsionek SI
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 24448
@@ -134903,7 +135352,7 @@ entities:
       pos: 35.5,-17.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI Entrance
+      id: Wejście do SI
       setupAvailableNetworks:
       - SurveillanceCameraCommand
 - proto: SurveillanceCameraEngineering
@@ -134915,7 +135364,7 @@ entities:
       pos: -56.5,-36.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Tool Room
+      id: Magazyn narzędzi
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 10634
@@ -134926,7 +135375,7 @@ entities:
       pos: -51.5,-79.5
     - type: SurveillanceCamera
       nameSet: True
-      id: TEG Exterior
+      id: Zewnętrzna część TEG
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 11128
@@ -134937,7 +135386,7 @@ entities:
       pos: -5.5,35.5
     - type: SurveillanceCamera
       nameSet: True
-      id: North Solars
+      id: Panele słoneczne – północ
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 17909
@@ -134948,7 +135397,7 @@ entities:
       pos: -32.5,-48.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Airlock
+      id: Śluza
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 19913
@@ -134965,7 +135414,7 @@ entities:
       pos: -52.5,-44.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Engineering Reception
+      id: Recepcja inżynierii
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20839
@@ -134975,7 +135424,7 @@ entities:
       pos: -46.5,-47.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Engineering Main
+      id: Główna część inżynierii
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20841
@@ -134986,7 +135435,7 @@ entities:
       pos: -49.5,-53.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Engineering West
+      id: Inżynieria – zachód
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20844
@@ -134997,7 +135446,7 @@ entities:
       pos: -57.5,-45.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Engi Breakroom
+      id: Pokój wypoczynkowy inżynierii
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20846
@@ -135008,7 +135457,7 @@ entities:
       pos: -59.5,-59.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Engineering Locker Room
+      id: Szatnia inżynierii
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20847
@@ -135019,7 +135468,7 @@ entities:
       pos: -45.5,-53.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Chief Engineer's Office
+      id: Biuro Głównego inżyniera
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20848
@@ -135030,7 +135479,7 @@ entities:
       pos: -39.5,-53.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Atmos Locker Room
+      id: Szatnia techników atmosferycznych
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20849
@@ -135041,7 +135490,7 @@ entities:
       pos: -44.5,-59.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Chief Engineer's Bedroom
+      id: Sypialnia Głównego inżyniera
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20850
@@ -135052,7 +135501,7 @@ entities:
       pos: -41.5,-48.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Engineering Storage
+      id: Magazyn inżynierii
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20851
@@ -135063,7 +135512,7 @@ entities:
       pos: -32.5,-44.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Engineering Northeast
+      id: Inżynieria – północny wschód
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20852
@@ -135074,7 +135523,7 @@ entities:
       pos: -26.5,-51.5
     - type: SurveillanceCamera
       nameSet: True
-      id: PA Room
+      id: Pomieszczenie PA
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20853
@@ -135084,7 +135533,7 @@ entities:
       pos: -33.5,-53.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Engineering Southeast
+      id: Inżynieria – południowy wschód
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20854
@@ -135095,7 +135544,7 @@ entities:
       pos: -30.5,-40.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Containment West
+      id: Pole siłowe – zachód
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20855
@@ -135106,7 +135555,7 @@ entities:
       pos: -23.5,-35.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Containment North
+      id: Pole siłowe – północ
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20856
@@ -135116,7 +135565,7 @@ entities:
       pos: -20.5,-49.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Containment South
+      id: Pole siłowe – południe
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20857
@@ -135127,7 +135576,7 @@ entities:
       pos: -36.5,-36.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Canister Storage
+      id: Magazyn kanistrów
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20858
@@ -135138,7 +135587,7 @@ entities:
       pos: -16.5,-39.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Containment East
+      id: Pole siłowe – wschód
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20862
@@ -135149,7 +135598,7 @@ entities:
       pos: -36.5,-75.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Atmos Tanks Exterior South
+      id: Zewnętrzne zbiorniki atmosferyczne – południe
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20864
@@ -135159,7 +135608,7 @@ entities:
       pos: -39.5,-69.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Atmos Tanks 1
+      id: Zbiorniki atmosferyczne 1
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20865
@@ -135169,7 +135618,7 @@ entities:
       pos: -33.5,-69.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Atmos Tanks 2
+      id: Zbiorniki atmosferyczne 2
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20868
@@ -135180,7 +135629,7 @@ entities:
       pos: -53.5,-63.5
     - type: SurveillanceCamera
       nameSet: True
-      id: TEG North
+      id: TEG – północ
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20871
@@ -135191,7 +135640,7 @@ entities:
       pos: -61.5,-57.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Antimatter Engine
+      id: Silnik antymaterii
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20873
@@ -135201,7 +135650,7 @@ entities:
       pos: -53.5,-71.5
     - type: SurveillanceCamera
       nameSet: True
-      id: TEG West
+      id: TEG – zachód
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20875
@@ -135212,7 +135661,7 @@ entities:
       pos: -58.5,5.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Gravity Generator
+      id: Generator grawitacyjny
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20888
@@ -135223,7 +135672,7 @@ entities:
       pos: 61.5,-63.5
     - type: SurveillanceCamera
       nameSet: True
-      id: South Solar Room
+      id: Pomieszczenie paneli słonecznych – południe
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 20889
@@ -135234,7 +135683,7 @@ entities:
       pos: 58.5,-67.5
     - type: SurveillanceCamera
       nameSet: True
-      id: South Solars
+      id: Panele słoneczne – południe
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 24436
@@ -135245,7 +135694,7 @@ entities:
       pos: -73.5,-41.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Shuttle Building Room
+      id: Pomieszczenie budowy promu
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 24437
@@ -135256,7 +135705,7 @@ entities:
       pos: -78.5,-41.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Shuttle Build Ext
+      id: Zewnętrzna część budowy promu
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 24440
@@ -135267,7 +135716,7 @@ entities:
       pos: -25.5,-65.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Atmos East
+      id: Atmosferyka – wschód
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 24441
@@ -135278,7 +135727,7 @@ entities:
       pos: -28.5,-56.5
     - type: SurveillanceCamera
       nameSet: True
-      id: SMES Storage
+      id: Magazyn SMES
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 24451
@@ -135289,7 +135738,7 @@ entities:
       pos: -8.5,-17.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Tram Spare Parts
+      id: Części zamienne tramwaju
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
 - proto: SurveillanceCameraGeneral
@@ -135302,7 +135751,7 @@ entities:
       pos: -22.5,-8.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Escape Pods
+      id: Kapsuły ratunkowe
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 9080
@@ -135313,7 +135762,7 @@ entities:
       pos: -21.5,3.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Courtroom Entrance
+      id: Wejście do sali sądowej
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 17807
@@ -135324,7 +135773,7 @@ entities:
       pos: -76.5,-17.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Arrivals Bay
+      id: Zatoka przylotów
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 18099
@@ -135340,7 +135789,7 @@ entities:
       pos: 69.5,-14.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cargo Hallway East
+      id: Korytarz zaopatrzenia – wschód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20754
@@ -135350,7 +135799,7 @@ entities:
       pos: 79.5,-11.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Disposals
+      id: Utylizacja odpadów
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20755
@@ -135361,7 +135810,7 @@ entities:
       pos: 57.5,-17.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cargo Hallway West
+      id: Korytarz zaopatrzenia – zachód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20762
@@ -135372,7 +135821,7 @@ entities:
       pos: 12.5,-17.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Service Hallway East
+      id: Korytarz usługowy – wschód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20766
@@ -135383,7 +135832,7 @@ entities:
       pos: 52.5,-29.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Science Hallway West
+      id: Korytarz naukowy – zachód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20767
@@ -135394,7 +135843,7 @@ entities:
       pos: 2.5,-17.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Service Hallway West
+      id: Korytarz usługowy – zachód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20768
@@ -135405,7 +135854,7 @@ entities:
       pos: 68.5,-30.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Science Hallway East
+      id: Korytarz naukowy – wschód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20778
@@ -135416,7 +135865,7 @@ entities:
       pos: 88.5,-22.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Evac East
+      id: Ewakuacja – wschód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20780
@@ -135427,7 +135876,7 @@ entities:
       pos: 76.5,-35.5
     - type: SurveillanceCamera
       nameSet: True
-      id: East Airlock
+      id: Śluza wschodnia
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20782
@@ -135438,7 +135887,7 @@ entities:
       pos: 83.5,-18.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Evac North
+      id: Ewakuacja – północ
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20783
@@ -135449,7 +135898,7 @@ entities:
       pos: 85.5,-16.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Evac Security
+      id: Ewakuacja – ochrona
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20784
@@ -135460,7 +135909,7 @@ entities:
       pos: 74.5,-23.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Evac West
+      id: Ewakuacja – zachód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20809
@@ -135471,7 +135920,7 @@ entities:
       pos: -36.5,2.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Command Hallway Northeast
+      id: Korytarz dowodzenia – północny wschód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20823
@@ -135482,7 +135931,7 @@ entities:
       pos: -37.5,-10.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Command Hallway Southeast
+      id: Korytarz dowodzenia – południowy wschód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20829
@@ -135493,7 +135942,7 @@ entities:
       pos: -53.5,-9.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Command Hallway Southwest
+      id: Korytarz dowodzenia – południowy zachód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20830
@@ -135504,7 +135953,7 @@ entities:
       pos: -55.5,2.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Command Hallway Northwest
+      id: Korytarz dowodzenia – północny zachód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20833
@@ -135515,7 +135964,7 @@ entities:
       pos: -57.5,-25.5
     - type: SurveillanceCamera
       nameSet: True
-      id: HoP Line
+      id: Kolejka do Kierownika personelu
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20835
@@ -135526,7 +135975,7 @@ entities:
       pos: -44.5,-37.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Engineering Hallway South
+      id: Korytarz inżynierii – południe
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20836
@@ -135536,7 +135985,7 @@ entities:
       pos: -39.5,-27.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Engineering Hallway East
+      id: Korytarz inżynierii – wschód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20837
@@ -135547,7 +135996,7 @@ entities:
       pos: -51.5,-29.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Engineering Hallway West
+      id: Korytarz inżynierii – zachód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20845
@@ -135558,7 +136007,7 @@ entities:
       pos: -62.5,-45.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Arcade
+      id: Salon gier
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20870
@@ -135569,7 +136018,7 @@ entities:
       pos: -59.5,-19.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Arrivals Lobby East
+      id: Hol przylotów – wschód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20876
@@ -135580,7 +136029,7 @@ entities:
       pos: -68.5,-15.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Chapel Entrance
+      id: Wejście do kaplicy
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20878
@@ -135591,7 +136040,7 @@ entities:
       pos: -72.5,-20.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Arrivals Lobby West
+      id: Hol przylotów – zachód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20880
@@ -135602,7 +136051,7 @@ entities:
       pos: -73.5,-32.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Arrivals-Docking Arm Hallway
+      id: Korytarz przylotów – ramię dokujące
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20881
@@ -135613,7 +136062,7 @@ entities:
       pos: -73.5,-11.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Arrivals
+      id: Przyloty
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20882
@@ -135623,7 +136072,7 @@ entities:
       pos: -83.5,-27.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Arrivals South
+      id: Przyloty – południe
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 22526
@@ -135634,7 +136083,7 @@ entities:
       pos: -67.5,-29.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Dressing Room
+      id: Garderoba
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 22835
@@ -135645,7 +136094,7 @@ entities:
       pos: 80.5,-45.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Dorms
+      id: Akademik
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 22836
@@ -135656,7 +136105,7 @@ entities:
       pos: 73.5,-47.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cryosleep
+      id: Komora kriogeniczna
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 22837
@@ -135667,7 +136116,7 @@ entities:
       pos: 82.5,-36.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cafe
+      id: Kawiarnia
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 22838
@@ -135678,7 +136127,7 @@ entities:
       pos: 78.5,-40.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Clown and Mime
+      id: Pokój klauna i mima
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 22840
@@ -135689,7 +136138,7 @@ entities:
       pos: -84.5,-7.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Arrivals North
+      id: Przyloty – północ
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 22916
@@ -135700,7 +136149,7 @@ entities:
       pos: -45.5,-17.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Bridge Front
+      id: Przed mostkiem
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 24438
@@ -135711,7 +136160,7 @@ entities:
       pos: 44.5,-19.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Tramway AI East
+      id: Tramwaj SI – wschód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 24439
@@ -135722,7 +136171,7 @@ entities:
       pos: -83.5,-37.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Docking Arm
+      id: Ramię dokujące
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 24443
@@ -135739,7 +136188,7 @@ entities:
       pos: -0.5,-26.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Med Entrance West
+      id: Wejście do medbayu – zachód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 24445
@@ -135750,7 +136199,7 @@ entities:
       pos: 15.5,-26.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Med Entrance East
+      id: Wejście do medbayu – wschód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 24449
@@ -135761,7 +136210,7 @@ entities:
       pos: 23.5,-19.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Tramway AI West
+      id: Tramwaj SI – zachód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 24452
@@ -135772,7 +136221,7 @@ entities:
       pos: -61.5,-33.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Outside Tools
+      id: Zewnętrzna część magazynu narzędzi
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 24453
@@ -135783,7 +136232,7 @@ entities:
       pos: 78.5,-58.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Docking Arm East
+      id: Ramię dokujące – wschód
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 25260
@@ -135793,7 +136242,7 @@ entities:
       pos: 71.5,-29.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Materials Room
+      id: Magazyn materiałów
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
 - proto: SurveillanceCameraMedical
@@ -135806,7 +136255,7 @@ entities:
       pos: 20.5,-48.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Virology
+      id: Wirusologia
       setupAvailableNetworks:
       - SurveillanceCameraMedical
   - uid: 6848
@@ -135817,7 +136266,7 @@ entities:
       pos: -4.5,-31.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Chemistry
+      id: Chemia
       setupAvailableNetworks:
       - SurveillanceCameraMedical
   - uid: 7968
@@ -135828,7 +136277,7 @@ entities:
       pos: 21.5,-43.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Psychologist
+      id: Psycholog
       setupAvailableNetworks:
       - SurveillanceCameraMedical
   - uid: 14728
@@ -135838,7 +136287,7 @@ entities:
       pos: 8.5,-52.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Medical Hallway South
+      id: Korytarz medyczny – południe
       setupAvailableNetworks:
       - SurveillanceCameraMedical
   - uid: 20788
@@ -135849,7 +136298,7 @@ entities:
       pos: 15.5,-42.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Medical Hallway East
+      id: Korytarz medyczny – wschód
       setupAvailableNetworks:
       - SurveillanceCameraMedical
   - uid: 20791
@@ -135860,7 +136309,7 @@ entities:
       pos: -0.5,-41.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Medical Hallway West
+      id: Korytarz medyczny – zachód
       setupAvailableNetworks:
       - SurveillanceCameraMedical
   - uid: 20792
@@ -135871,7 +136320,7 @@ entities:
       pos: -5.5,-37.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Medical Supply Room
+      id: Magazyn zaopatrzenia medycznego
       setupAvailableNetworks:
       - SurveillanceCameraMedical
   - uid: 20793
@@ -135882,7 +136331,7 @@ entities:
       pos: 23.5,-35.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Morgue
+      id: Kostnica
       setupAvailableNetworks:
       - SurveillanceCameraMedical
   - uid: 20797
@@ -135892,7 +136341,7 @@ entities:
       pos: 21.5,-56.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Virology Main
+      id: Główna część wirusologii
       setupAvailableNetworks:
       - SurveillanceCameraMedical
   - uid: 20798
@@ -135903,7 +136352,7 @@ entities:
       pos: -4.5,-41.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Surgery
+      id: Sala operacyjna
       setupAvailableNetworks:
       - SurveillanceCameraMedical
   - uid: 20799
@@ -135914,7 +136363,7 @@ entities:
       pos: 12.5,-54.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Medical Break Room
+      id: Pokój wypoczynkowy medyków
       setupAvailableNetworks:
       - SurveillanceCameraMedical
   - uid: 20803
@@ -135925,7 +136374,7 @@ entities:
       pos: -3.5,-54.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Chief Medical Officer's Room
+      id: Gabinet Ordynatora
       setupAvailableNetworks:
       - SurveillanceCameraMedical
   - uid: 24883
@@ -135936,7 +136385,7 @@ entities:
       pos: 8.5,-39.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Medbay
+      id: Oddział medyczny
       setupAvailableNetworks:
       - SurveillanceCameraMedical
 - proto: SurveillanceCameraRouterCommand
@@ -136005,7 +136454,7 @@ entities:
       pos: 68.5,-53.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Artifact Room East
+      id: Sala artefaktów – wschód
       setupAvailableNetworks:
       - SurveillanceCameraScience
   - uid: 52
@@ -136016,7 +136465,7 @@ entities:
       pos: 74.5,-39.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Robotics
+      id: Robotyka
       setupAvailableNetworks:
       - SurveillanceCameraScience
   - uid: 20770
@@ -136027,7 +136476,7 @@ entities:
       pos: 44.5,-34.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Anomaly Room
+      id: Sala anomalii
       setupAvailableNetworks:
       - SurveillanceCameraScience
   - uid: 20771
@@ -136037,7 +136486,7 @@ entities:
       pos: 60.5,-39.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Research and Development
+      id: Dział badań i rozwoju
       setupAvailableNetworks:
       - SurveillanceCameraScience
   - uid: 20772
@@ -136047,7 +136496,7 @@ entities:
       pos: 52.5,-46.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Science Break Room
+      id: Pokój wypoczynkowy naukowców
       setupAvailableNetworks:
       - SurveillanceCameraScience
   - uid: 20773
@@ -136057,7 +136506,7 @@ entities:
       pos: 61.5,-47.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Research Diector's Office
+      id: Biuro Kierownika badań
       setupAvailableNetworks:
       - SurveillanceCameraScience
   - uid: 20774
@@ -136068,7 +136517,7 @@ entities:
       pos: 67.5,-45.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Science Hallway East
+      id: Korytarz naukowy – wschód
       setupAvailableNetworks:
       - SurveillanceCameraScience
   - uid: 20775
@@ -136078,7 +136527,7 @@ entities:
       pos: 70.5,-48.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Science Server Room
+      id: Serwerownia naukowa
       setupAvailableNetworks:
       - SurveillanceCameraScience
   - uid: 20781
@@ -136089,7 +136538,7 @@ entities:
       pos: 48.5,-55.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Artifact Room West
+      id: Sala artefaktów – zachód
       setupAvailableNetworks:
       - SurveillanceCameraScience
 - proto: SurveillanceCameraSecurity
@@ -136108,7 +136557,7 @@ entities:
       pos: -29.5,8.5
     - type: SurveillanceCamera
       nameSet: True
-      id: SecMed
+      id: Ochrona i medycyna
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 9214
@@ -136119,7 +136568,7 @@ entities:
       pos: -39.5,21.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Ready Room
+      id: Pokój odpraw
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 9215
@@ -136129,7 +136578,7 @@ entities:
       pos: -31.5,10.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Firing Range
+      id: Strzelnica
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 10256
@@ -136140,7 +136589,7 @@ entities:
       pos: -59.5,21.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Perma2
+      id: Więzienie – cela 2
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 11176
@@ -136151,7 +136600,7 @@ entities:
       pos: -48.5,17.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Armory Atrium
+      id: Atrium zbrojowni
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 11222
@@ -136162,7 +136611,7 @@ entities:
       pos: -47.5,10.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Warden
+      id: Dozorca
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 20805
@@ -136173,7 +136622,7 @@ entities:
       pos: -20.5,14.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Courtroom
+      id: Sala sądowa
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 20810
@@ -136183,7 +136632,7 @@ entities:
       pos: -45.5,24.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Armory
+      id: Zbrojownia
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 20813
@@ -136194,7 +136643,7 @@ entities:
       pos: -26.5,21.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Seciruty Locker Room
+      id: Szatnia ochrony
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 20819
@@ -136204,7 +136653,7 @@ entities:
       pos: -36.5,26.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Head of Security's Office
+      id: Biuro Szefa ochrony
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 20821
@@ -136215,7 +136664,7 @@ entities:
       pos: -32.5,27.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Security Biohazard Room
+      id: Pomieszczenie biologicznego zagrożenia ochrony
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 20822
@@ -136225,7 +136674,7 @@ entities:
       pos: -33.5,29.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Head of Security's Bedroom
+      id: Sypialnia Szefa ochrony
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 20826
@@ -136236,7 +136685,7 @@ entities:
       pos: -30.5,-14.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Detective's Office
+      id: Biuro detektywa
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 24079
@@ -136253,7 +136702,7 @@ entities:
       pos: -16.5,-2.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Lawyer
+      id: Prawnik
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 24442
@@ -136264,7 +136713,7 @@ entities:
       pos: 16.5,-31.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Sec Med Checkpoint
+      id: Punkt kontrolny ochrony medycznej
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 24450
@@ -136275,7 +136724,7 @@ entities:
       pos: -21.5,-16.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Genpop Visitation
+      id: Widzenia dla więźniów
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 24455
@@ -136286,7 +136735,7 @@ entities:
       pos: -44.5,33.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Warden's Room
+      id: Pokój Dozorcy
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
 - proto: SurveillanceCameraService
@@ -136298,7 +136747,7 @@ entities:
       pos: 0.5,-15.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Library
+      id: Biblioteka
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 18912
@@ -136320,7 +136769,7 @@ entities:
       pos: 14.5,-3.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Stage
+      id: Scena
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 20111
@@ -136331,7 +136780,7 @@ entities:
       pos: 11.5,3.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Service Backroom
+      id: Zaplecze obsługi
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 20750
@@ -136342,7 +136791,7 @@ entities:
       pos: 83.5,-13.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Reporter
+      id: Pokój reportera
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 20759
@@ -136353,7 +136802,7 @@ entities:
       pos: 6.5,7.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Kitchen
+      id: Kuchnia
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 20761
@@ -136364,7 +136813,7 @@ entities:
       pos: 13.5,-13.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Janitorial Closet
+      id: Schowek porządkowy
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 20763
@@ -136375,7 +136824,7 @@ entities:
       pos: 21.5,-8.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Stage
+      id: Scena
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 20869
@@ -136386,7 +136835,7 @@ entities:
       pos: -66.5,-3.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Chapel
+      id: Kaplica
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 24884
@@ -136397,7 +136846,7 @@ entities:
       pos: 3.5,9.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Animal Pen
+      id: Zagroda dla zwierząt
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 24885
@@ -136408,7 +136857,7 @@ entities:
       pos: -4.5,-4.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Botany North
+      id: Botanika – północ
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 24886
@@ -136418,7 +136867,7 @@ entities:
       pos: -2.5,-9.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Botany South
+      id: Botanika – południe
       setupAvailableNetworks:
       - SurveillanceCameraService
 - proto: SurveillanceCameraSupply
@@ -136431,7 +136880,7 @@ entities:
       pos: 63.5,-9.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cargo Central
+      id: Centrum zaopatrzenia
       setupAvailableNetworks:
       - SurveillanceCameraSupply
   - uid: 1266
@@ -136442,7 +136891,7 @@ entities:
       pos: 70.5,-0.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cargo Storage
+      id: Magazyn zaopatrzenia
       setupAvailableNetworks:
       - SurveillanceCameraSupply
   - uid: 12398
@@ -136453,7 +136902,7 @@ entities:
       pos: 60.5,6.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cargo Bay
+      id: Ładownia
       setupAvailableNetworks:
       - SurveillanceCameraSupply
   - uid: 12400
@@ -136464,7 +136913,7 @@ entities:
       pos: 63.5,-13.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cargo Reception
+      id: Recepcja zaopatrzenia
       setupAvailableNetworks:
       - SurveillanceCameraSupply
   - uid: 20727
@@ -136475,7 +136924,7 @@ entities:
       pos: 52.5,-7.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Quartermaster's Room
+      id: Pokój Kwatermistrza
       setupAvailableNetworks:
       - SurveillanceCameraSupply
   - uid: 20743
@@ -136485,7 +136934,7 @@ entities:
       pos: 75.5,-1.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cargo Break Room
+      id: Pokój wypoczynkowy zaopatrzenia
       setupAvailableNetworks:
       - SurveillanceCameraSupply
   - uid: 20744
@@ -136495,7 +136944,7 @@ entities:
       pos: 52.5,-3.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Quartermaster's Bedroom
+      id: Sypialnia Kwatermistrza
       setupAvailableNetworks:
       - SurveillanceCameraSupply
   - uid: 20746
@@ -136506,7 +136955,7 @@ entities:
       pos: 66.5,-6.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cargo Mailroom
+      id: Sortownia poczty zaopatrzenia
       setupAvailableNetworks:
       - SurveillanceCameraSupply
   - uid: 20747
@@ -136517,7 +136966,7 @@ entities:
       pos: 75.5,-3.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cargo Salvage
+      id: Złomowisko zaopatrzenia
       setupAvailableNetworks:
       - SurveillanceCameraSupply
   - uid: 20748
@@ -136528,7 +136977,7 @@ entities:
       pos: 61.5,8.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cargo Bay Exterior
+      id: Zewnętrzna część ładowni
       setupAvailableNetworks:
       - SurveillanceCameraSupply
   - uid: 20752
@@ -136539,7 +136988,7 @@ entities:
       pos: 92.5,-3.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cargo Salvage Exterior
+      id: Zewnętrzna część złomowiska zaopatrzenia
       setupAvailableNetworks:
       - SurveillanceCameraSupply
   - uid: 24728
@@ -136550,7 +136999,7 @@ entities:
       pos: 52.5,-12.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Mail Room
+      id: Sortownia poczty
       setupAvailableNetworks:
       - SurveillanceCameraSupply
 - proto: SurveillanceCameraWirelessRouterEntertainment
@@ -136807,11 +137256,6 @@ entities:
     - type: Transform
       parent: 15
       pos: 50.5,-37.5
-  - uid: 1935
-    components:
-    - type: Transform
-      parent: 15
-      pos: 12.5,-1.5
   - uid: 2163
     components:
     - type: Transform
@@ -137477,11 +137921,6 @@ entities:
     - type: Transform
       parent: 15
       pos: 6.5,6.5
-  - uid: 7508
-    components:
-    - type: Transform
-      parent: 15
-      pos: -34.5,-31.5
   - uid: 7556
     components:
     - type: Transform
@@ -139801,6 +140240,11 @@ entities:
     - type: Transform
       parent: 15
       pos: -64.6883,-41.126656
+  - uid: 26334
+    components:
+    - type: Transform
+      parent: 15
+      pos: -69.431274,-30.417362
 - proto: ToolboxElectrical
   entities:
   - uid: 25256
@@ -139852,6 +140296,11 @@ entities:
     - type: Transform
       parent: 15
       pos: -41.544334,-15.313177
+  - uid: 26335
+    components:
+    - type: Transform
+      parent: 15
+      pos: -69.457,-31.084763
 - proto: ToolboxGoldFilled
   entities:
   - uid: 16609
@@ -139908,6 +140357,30 @@ entities:
     - type: Transform
       parent: 15
       pos: -69.396385,-5.3920383
+  - uid: 26330
+    components:
+    - type: Transform
+      parent: 15
+      pos: 20.546549,5.4434505
+- proto: TowelColorSyndicate
+  entities:
+  - uid: 26331
+    components:
+    - type: Transform
+      parent: 15
+      pos: 20.515299,5.5372005
+- proto: TowelColorWhite
+  entities:
+  - uid: 26328
+    components:
+    - type: Transform
+      parent: 15
+      pos: 21.577799,5.719971
+  - uid: 26329
+    components:
+    - type: Transform
+      parent: 15
+      pos: 21.530924,5.501221
 - proto: ToyAi
   entities:
   - uid: 21568
@@ -140349,7 +140822,7 @@ entities:
       pos: 76.5,-1.5
 - proto: VendingMachineCart
   entities:
-  - uid: 18030
+  - uid: 5482
     components:
     - type: Transform
       parent: 15
@@ -142162,11 +142635,6 @@ entities:
     - type: Transform
       parent: 15
       pos: -58.5,-11.5
-  - uid: 2067
-    components:
-    - type: Transform
-      parent: 15
-      pos: -56.5,-11.5
   - uid: 2069
     components:
     - type: Transform
@@ -152027,6 +152495,11 @@ entities:
     - type: Transform
       parent: 15
       pos: -14.5,-11.5
+  - uid: 26309
+    components:
+    - type: Transform
+      parent: 15
+      pos: -57.5,-11.5
 - proto: WallShuttle
   entities:
   - uid: 26183
@@ -158543,6 +159016,33 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: -39.5,-68.5
+- proto: WashingMachine
+  entities:
+  - uid: 2067
+    components:
+    - type: Transform
+      parent: 15
+      pos: 16.5,0.5
+  - uid: 21874
+    components:
+    - type: Transform
+      parent: 15
+      pos: -34.5,-31.5
+  - uid: 26314
+    components:
+    - type: Transform
+      parent: 15
+      pos: -14.5,-14.5
+  - uid: 26315
+    components:
+    - type: Transform
+      parent: 15
+      pos: -68.5,-33.5
+  - uid: 26368
+    components:
+    - type: Transform
+      parent: 15
+      pos: 72.5,-19.5
 - proto: WaterCooler
   entities:
   - uid: 135
