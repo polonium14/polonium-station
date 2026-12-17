@@ -1049,7 +1049,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
     /// <summary>
     /// Creates a simple planet setup for a map.
     /// </summary>
-    public void EnsurePlanet(EntityUid mapUid, BiomeTemplatePrototype biomeTemplate, int? seed = null, MetaDataComponent? metadata = null, Color? mapLight = null)
+    public void EnsurePlanet(EntityUid mapUid, BiomeTemplatePrototype biomeTemplate, int? seed = null, MetaDataComponent? metadata = null, Color? mapLight = null, GasMixture? atmosphere = null)
     {
         if (!Resolve(mapUid, ref metadata))
             return;
@@ -1083,13 +1083,21 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
         EnsureComp<SunShadowComponent>(mapUid);
         EnsureComp<SunShadowCycleComponent>(mapUid);
 
-        var moles = new float[Atmospherics.AdjustedNumberOfGases];
-        moles[(int)Gas.Oxygen] = 21.824779f;
-        moles[(int)Gas.Nitrogen] = 82.10312f;
 
-        var mixture = new GasMixture(moles, Atmospherics.T20C);
+        //Polonium fix
+        if (atmosphere == null)
+        {
+            var moles = new float[Atmospherics.AdjustedNumberOfGases];
+            moles[(int)Gas.Oxygen] = 21.824779f;
+            moles[(int)Gas.Nitrogen] = 82.10312f;
+            atmosphere = new GasMixture(moles, Atmospherics.T20C);
+        }
+        else
+        {
+            atmosphere = atmosphere.Clone();
+        }
 
-        _atmos.SetMapAtmosphere(mapUid, false, mixture);
+        _atmos.SetMapAtmosphere(mapUid, false, atmosphere);
     }
 
     /// <summary>
