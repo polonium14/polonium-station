@@ -116068,16 +116068,11 @@ entities:
     - type: Transform
       parent: 15
       pos: -57.5,-16.5
-    - type: UserInterface
-      actors:
-        enum.MailingUnitUiKey.Key:
-        - invalid
     - type: MailingUnit
       tag: Kierownik personelu
     - type: Configuration
       config:
         tag: HoP
-    - type: ActiveUserInterface
   - uid: 1698
     components:
     - type: Transform
