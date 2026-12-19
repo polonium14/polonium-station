@@ -56,6 +56,11 @@ namespace Content.Client.Cargo.UI
 
         private bool _canUseAccounts;
         private readonly HashSet<EntityUid> _carriedAccess = new();
+
+        /// <summary>
+        /// Seconds since the last access check, starting full so the first frame checks.
+        /// </summary>
+        private float _sinceAccessCheck = SharedAccountingConsoleSystem.AccessCheckInterval;
         // Polonium end
 
         private readonly List<string> _categoryStrings = new();
@@ -350,12 +355,18 @@ namespace Content.Client.Cargo.UI
             RightPart.Visible = orderConsole.Mode != CargoOrderConsoleMode.PrintSlip;
 
             // Polonium: the funds tab only for whoever may withdraw or transfer, the limit toggle only if someone may use it
+            AccountLimitToggleButton.Visible = orderConsole.RemoveLimitAccess.Count > 0;
+
+            _sinceAccessCheck += args.DeltaSeconds;
+            if (_sinceAccessCheck < SharedAccountingConsoleSystem.AccessCheckInterval)
+                return;
+
+            _sinceAccessCheck = 0;
+
             var canUseAccountActions = _player.LocalEntity is { } user
                                        && _accessReader.IsAllowed(user, _owner)
                                        && _accountAction.CanUseAccountActions(user, (_owner, orderConsole));
             SetTabShown(1, canUseAccountActions);
-
-            AccountLimitToggleButton.Visible = orderConsole.RemoveLimitAccess.Count > 0;
 
             // The accounts and contracts tabs for whoever manages the department's people: its head, the Head
             // of Personnel and the Captain. The server sends the state only to them and checks every change.

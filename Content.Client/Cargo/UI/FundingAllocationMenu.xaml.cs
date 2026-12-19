@@ -218,7 +218,7 @@ public sealed partial class FundingAllocationMenu : FancyWindow
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
-        UpdateAccountsTab(); // Polonium
+        UpdateAccountsTab(args.DeltaSeconds); // Polonium
 
         if (!_bankQuery.TryComp(_station, out var bank))
             return;

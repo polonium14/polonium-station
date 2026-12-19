@@ -12,6 +12,12 @@ public abstract partial class SharedAccountingConsoleSystem : EntitySystem
     [Dependency] private AccessReaderSystem _accessReader = default!;
 
     /// <summary>
+    /// Seconds between two checks of the user's access by an open console window. Nobody swaps cards every frame,
+    /// so the windows check this often instead.
+    /// </summary>
+    public const float AccessCheckInterval = 1f;
+
+    /// <summary>
     /// Rounds a requested salary multiplier to the console's step and clamps it to its range.
     /// </summary>
     public static float ClampMultiplier(AccountingConsoleComponent console, float multiplier)

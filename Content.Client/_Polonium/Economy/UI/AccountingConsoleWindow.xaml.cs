@@ -22,6 +22,11 @@ public sealed partial class AccountingConsoleWindow : FancyWindow
     private readonly HashSet<EntityUid> _carriedAccess = new();
 
     /// <summary>
+    /// Seconds since the last access check, starting full so the first frame checks.
+    /// </summary>
+    private float _sinceAccessCheck = SharedAccountingConsoleSystem.AccessCheckInterval;
+
+    /// <summary>
     /// The user picked up or put away an ID card that changes what they manage, so the accounts need refreshing.
     /// </summary>
     public event Action? OnAccessChanged;
@@ -42,7 +47,13 @@ public sealed partial class AccountingConsoleWindow : FancyWindow
     {
         base.FrameUpdate(args);
 
-        // The ID cards the user carries decide, so taking one in hand with the window open lets them in at once.
+        _sinceAccessCheck += args.DeltaSeconds;
+        if (_sinceAccessCheck < SharedAccountingConsoleSystem.AccessCheckInterval)
+            return;
+
+        _sinceAccessCheck = 0;
+
+        // The ID cards the user carries decide, so taking one in hand with the window open lets them in.
         var canManage = _player.LocalEntity is { } user
                         && _entMan.TryGetComponent<AccountingConsoleComponent>(_owner, out var console)
                         && _accounting.TryGetScope((_owner, console), user, out _, out _);

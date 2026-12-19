@@ -28,6 +28,11 @@ public sealed partial class FundingAllocationMenu
     private readonly HashSet<EntityUid> _carriedAccess = new();
 
     /// <summary>
+    /// Seconds since the last access check, starting full so the first frame checks.
+    /// </summary>
+    private float _sinceAccessCheck = SharedAccountingConsoleSystem.AccessCheckInterval;
+
+    /// <summary>
     /// The user may now see the accounts tab, so they need its current state.
     /// </summary>
     public event Action? OnAccountsRefresh;
@@ -48,8 +53,14 @@ public sealed partial class FundingAllocationMenu
         _owner = owner;
     }
 
-    private void UpdateAccountsTab()
+    private void UpdateAccountsTab(float frameTime)
     {
+        _sinceAccessCheck += frameTime;
+        if (_sinceAccessCheck < SharedAccountingConsoleSystem.AccessCheckInterval)
+            return;
+
+        _sinceAccessCheck = 0;
+
         // The server sends the accounts only to whoever may manage them and checks every change.
         var canUseAccounts = _player.LocalEntity is { } user
                              && _entityManager.TryGetComponent<AccountingConsoleComponent>(_owner, out var accounting)
