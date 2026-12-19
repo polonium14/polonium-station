@@ -42,7 +42,7 @@ public sealed partial class PaidVendingMachineComponent : Component
 
     /// <summary>
     /// Who put the cash inside. Only they pay with it and take it back, and it comes back to them when they close
-    /// the machine's window. Cash whose owner no longer has the window open is anyone's, like coins left behind.
+    /// the machine's window. Cash that failed to come back is anyone's, like coins left behind.
     /// </summary>
     [AutoNetworkedField]
     public EntityUid? CashOwner;

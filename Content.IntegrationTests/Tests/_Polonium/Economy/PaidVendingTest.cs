@@ -419,6 +419,9 @@ public sealed class PaidVendingTest : GameTest
 
             var cash = entMan.SpawnEntity(Cash, entMan.GetComponent<TransformComponent>(alice).Coordinates);
             Assert.That(hands.TryPickupAnyHand(alice, cash));
+            Assert.That(itemSlots.TryGetSlot(machine, SharedPaidVendingSystem.CashSlot, out var slot));
+            Assert.That(itemSlots.TryInsert(machine, slot!, cash, alice), Is.False,
+                "The slot's insert verbs would leave the cash without an owner.");
             interaction.InteractUsing(alice, cash, machine, entMan.GetComponent<TransformComponent>(machine).Coordinates, false, false);
             Assert.That(paid.GetCredit(machine), Is.EqualTo(100));
 
@@ -427,7 +430,6 @@ public sealed class PaidVendingTest : GameTest
 
             entMan.EventBus.RaiseLocalEvent(machine,
                 new PaidVendEjectCashMessage { Actor = bob, UiKey = VendingMachineUiKey.Key });
-            Assert.That(itemSlots.TryGetSlot(machine, SharedPaidVendingSystem.CashSlot, out var slot));
             Assert.That(itemSlots.TryEjectToHands(machine, slot!, bob), Is.False, "Nor with the slot's eject verb.");
             Assert.That(paid.GetCredit(machine), Is.EqualTo(100), "Nobody takes someone else's cash out.");
 

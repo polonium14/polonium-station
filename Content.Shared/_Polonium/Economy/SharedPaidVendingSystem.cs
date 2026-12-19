@@ -3,6 +3,7 @@ using Content.Shared.Access.Systems;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Examine;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Stacks;
@@ -25,6 +26,7 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedStackSystem _stack = default!;
@@ -37,6 +39,11 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
 
     private readonly Dictionary<EntProtoId, int> _prices = new();
 
+    /// <summary>
+    /// Set while <see cref="OnInteractUsing"/> puts cash in, the only way a user may, so the cash always gets its owner.
+    /// </summary>
+    private bool _insertingCash;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -47,6 +54,7 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
         SubscribeLocalEvent<PaidVendingMachineComponent, VendingMachineDamageEjectAttemptEvent>(OnDamageEjectAttempt);
         SubscribeLocalEvent<PaidVendingMachineComponent, InteractUsingEvent>(OnInteractUsing, before: [typeof(ItemSlotsSystem)]);
         SubscribeLocalEvent<PaidVendingMachineComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<PaidVendingMachineComponent, ItemSlotInsertAttemptEvent>(OnCashInsertAttempt);
         SubscribeLocalEvent<PaidVendingMachineComponent, ItemSlotEjectAttemptEvent>(OnCashEjectAttempt);
         Subs.BuiEvents<PaidVendingMachineComponent>(VendingMachineUiKey.Key, subs =>
         {
@@ -89,14 +97,15 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
     }
 
     /// <summary>
-    /// Whether the user may pay with the cash inside and take it back: it is theirs, or its owner no longer has the
-    /// machine's window open.
+    /// Whether the user may pay with the cash inside and take it back: it is theirs, or nobody's.
     /// </summary>
+    /// <remarks>
+    /// Clients don't know who else has the window open, so this mustn't depend on it or the screen and the prediction
+    /// would show someone else's cash as free.
+    /// </remarks>
     public bool CanUseCash(Entity<PaidVendingMachineComponent> machine, EntityUid user)
     {
-        return machine.Comp.CashOwner is not { } owner
-               || owner == user
-               || !_ui.IsUiOpen(machine.Owner, VendingMachineUiKey.Key, owner);
+        return machine.Comp.CashOwner is not { } owner || owner == user || !Exists(owner);
     }
 
     /// <summary>
@@ -141,13 +150,18 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
             // Only cash the machine takes switches the user away from their card.
             if (slot.Item is not { } cash)
             {
-                // An empty slot takes the cash itself, right after this handler.
-                if (_itemSlots.CanInsert(ent.Owner, slot, args.Used, args.User))
-                {
-                    ForgetCard(ent, args.User);
-                    SetCashOwner(ent, args.User);
-                }
+                // Like ItemSlots itself, it drops the cash first, as the hand won't let it go straight into the slot.
+                _insertingCash = true;
+                var inserted = _itemSlots.CanInsert(ent.Owner, slot, args.Used, args.User)
+                               && _hands.TryDrop(args.User, args.Used)
+                               && _itemSlots.TryInsert(ent.Owner, slot, args.Used, args.User, excludeUserAudio: true);
+                _insertingCash = false;
+                if (!inserted)
+                    return;
 
+                args.Handled = true;
+                ForgetCard(ent, args.User);
+                SetCashOwner(ent, args.User);
                 return;
             }
 
@@ -224,6 +238,16 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
             _itemSlots.TryEjectToHands(ent.Owner, slot, args.Actor);
 
         SetCashOwner(ent, null);
+    }
+
+    /// <summary>
+    /// Users put cash in only by using it on the machine, so the slot's insert verbs, which skip
+    /// <see cref="OnInteractUsing"/>, can't leave cash without an owner.
+    /// </summary>
+    private void OnCashInsertAttempt(Entity<PaidVendingMachineComponent> ent, ref ItemSlotInsertAttemptEvent args)
+    {
+        if (args.Slot.ID == CashSlot && args.User != null && !_insertingCash)
+            args.Cancelled = true;
     }
 
     /// <summary>
