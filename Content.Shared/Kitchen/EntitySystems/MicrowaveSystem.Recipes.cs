@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared._Polonium.Kitchen; // Polonium
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
@@ -204,6 +205,10 @@ public abstract partial class MicrowaveSystem
         [NotNullWhen(true)] out EntProtoId? solidId)
     {
         solidId = MetaData(item).EntityPrototype?.ID;
+        // Polonium: copies of food from paid vending machines cook like the original
+        if (TryComp<CountsAsIngredientComponent>(item, out var countsAs))
+            solidId = countsAs.Ingredient;
+        // Polonium end
         return solidId != null;
     }
 

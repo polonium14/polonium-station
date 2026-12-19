@@ -1,11 +1,14 @@
 # Copies of food that paid vending machines sell for less than cargo pays for its reagents. Only the copy
 # from the machine has a fixed cargo price, so the same dish cooked by the chef still sells for its reagents.
+# CountsAsIngredient lets microwave recipes take the copy like the original.
 
 - type: entity
   parent: FoodBurgerCarp
   id: FoodBurgerCarpVended
   suffix: Vending machine
   components:
+  - type: CountsAsIngredient
+    ingredient: FoodBurgerCarp
   - type: FixedCargoPrice # contraband in the paid Starkist machine for 15, cargo would pay 115 for its reagents
     price: 12
 
@@ -14,6 +17,8 @@
   id: FoodSoupMisoVended
   suffix: Vending machine
   components:
+  - type: CountsAsIngredient
+    ingredient: FoodSoupMiso
   - type: FixedCargoPrice # contraband in the paid Mr. Chang machine for 15, cargo would pay 60 for its reagents
     price: 12
 
@@ -22,6 +27,8 @@
   id: FoodBakedDumplingsVended
   suffix: Vending machine
   components:
+  - type: CountsAsIngredient
+    ingredient: FoodBakedDumplings
   - type: FixedCargoPrice # contraband in the paid Mr. Chang machine for 15, cargo would pay 26 for its reagents
     price: 12
 
@@ -30,6 +37,8 @@
   id: FoodBagelVended
   suffix: Vending machine
   components:
+  - type: CountsAsIngredient
+    ingredient: FoodBagel
   - type: FixedCargoPrice # contraband in the paid donut machine for 10, cargo would pay 20 for its nutriment
     price: 8
 
@@ -38,5 +47,7 @@
   id: FoodBagelPoppyVended
   suffix: Vending machine
   components:
+  - type: CountsAsIngredient
+    ingredient: FoodBagelPoppy
   - type: FixedCargoPrice # contraband in the paid donut machine for 10, cargo would pay 20 for its reagents
     price: 8
