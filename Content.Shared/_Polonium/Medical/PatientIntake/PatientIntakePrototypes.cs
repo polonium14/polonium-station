@@ -133,7 +133,8 @@ public sealed partial class PatientIntakeIssuePrototype : IPrototype
     public DamageSpecifier? Damage;
 
     /// <summary>
-    /// Trauma severity for bone/organ issues, blood volume lost for bleeds.
+    /// Trauma severity for bone issues, blood volume lost for bleeds. For organ issues the share of
+    /// the organ's integrity lost, so every organ lands below the intake check's passing level.
     /// </summary>
     [DataField]
     public FixedPoint2 Severity;

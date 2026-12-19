@@ -65,16 +65,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   ## Sterylność
 
-  Podczas użytkowania na narzędziach gromadzi się brud oraz zanieczyszczenia, co wymaga ich wyczyszczenia.
-  brudne narzędzia spowodują, że pacjent otrzyma obrażenia od trucizny.
-
-  <Box>
-    <GuideEntityEmbed Entity="SoapNT" />
-    <GuideEntityEmbed Entity="Scalpel" />
-  </Box>
-
-  Narzędzia można wyczyścić, używając do tego mydła. Należy również pamiętać o regularnym czyszczeniu lub wymianie maski i rękawiczek.
-  Używanie tych samych brudnych narzędzi u dwóch lub więcej pacjentów spowoduje ich silne zabrudzenie, dlatego należy je regularnie czyścić.
+  Chirurg bez rękawiczek medycznych albo bez osłony ust i nosa zakaża pacjenta. Każdy krok operacji wykonany bez nich zadaje pacjentowi obrażenia od trucizny.
+  Rękawiczki muszą być lateksowe albo nitrylowe. Usta i nos zakrywa maska chirurgiczna, maska gazowa albo hełm skafandra. Zsunięta maska i papieros w ustach się nie liczą. Narzędzi nie trzeba czyścić. Cyborgi operują sterylnie bez ubrań ochronnych.
 
   ## Chirurgia w prowizorycznych warunkach
 
