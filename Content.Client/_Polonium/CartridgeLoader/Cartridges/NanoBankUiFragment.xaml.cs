@@ -332,6 +332,9 @@ public sealed partial class NanoBankUiFragment : BoxContainer
                 _lastIdBeforePost = null;
         }
 
+        // From this state only: numbers are per station, so a higher one kept from another station's board
+        // would hide the player's new contract there.
+        _lastContractId = 0;
         foreach (var contract in state.Contracts)
         {
             _lastContractId = Math.Max(_lastContractId, contract.Id);

@@ -55,6 +55,12 @@ public sealed class BankContract
     [ViewVariables]
     public ProtoId<CargoAccountPrototype>? PosterDepartment;
 
+    /// <summary>
+    /// Pay cycle a department's contract was posted in. A refund in the same cycle keeps the limit used.
+    /// </summary>
+    [ViewVariables]
+    public int PayCycle;
+
     [ViewVariables]
     public string PosterName = string.Empty;
 

@@ -110,7 +110,13 @@ public sealed partial class PaydaySystem : EntitySystem
         station.Comp.CycleStarted = true;
         station.Comp.SubsidyPaid = false;
         station.Comp.BonusesPaid.Clear();
+        station.Comp.BonusesRefunded.Clear();
+        station.Comp.PayCycle++;
         station.Comp.NextPayday = _timing.CurTime + _interval;
+
+        // The limits of bonuses and contracts start over, also when nobody was paid.
+        var ev = new PayCycleStartedEvent(station);
+        RaiseLocalEvent(ref ev);
     }
 
     /// <summary>
@@ -279,3 +285,9 @@ public sealed partial class PaydaySystem : EntitySystem
         _radio.SendRadioMessage(station, message, department.RadioChannel, grid);
     }
 }
+
+/// <summary>
+/// Raised broadcast when a station starts a new pay cycle.
+/// </summary>
+[ByRefEvent]
+public readonly record struct PayCycleStartedEvent(EntityUid Station);

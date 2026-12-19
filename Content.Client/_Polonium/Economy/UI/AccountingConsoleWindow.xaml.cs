@@ -19,6 +19,7 @@ public sealed partial class AccountingConsoleWindow : FancyWindow
     private readonly AccountingConsoleSystem _accounting;
     private EntityUid _owner;
     private bool? _canManage;
+    private readonly HashSet<EntityUid> _carriedAccess = new();
 
     /// <summary>
     /// The user picked up or put away an ID card that changes what they manage, so the accounts need refreshing.
@@ -45,7 +46,9 @@ public sealed partial class AccountingConsoleWindow : FancyWindow
         var canManage = _player.LocalEntity is { } user
                         && _entMan.TryGetComponent<AccountingConsoleComponent>(_owner, out var console)
                         && _accounting.TryGetScope((_owner, console), user, out _, out _);
-        if (_canManage is { } previous && previous != canManage)
+        // Another card can change what they manage without taking their access away.
+        var cardsChanged = _accounting.UpdateCarriedAccess(_player.LocalEntity, _carriedAccess);
+        if (_canManage is { } previous && (previous != canManage || cardsChanged))
             OnAccessChanged?.Invoke();
 
         _canManage = canManage;

@@ -31,6 +31,7 @@ namespace Content.Server._Polonium.Economy;
 /// </summary>
 public sealed partial class PersonalBankSystem : EntitySystem
 {
+    [Dependency] private AccessReaderSystem _accessReader = default!;
     [Dependency] private BankCardSystem _bankCard = default!;
     [Dependency] private CargoSystem _cargo = default!;
     [Dependency] private GameTicker _gameTicker = default!;
@@ -245,6 +246,22 @@ public sealed partial class PersonalBankSystem : EntitySystem
         return TryComp<BankCardComponent>(card, out var bankCard)
                && TryGetAccount(bankCard.AccountNumber, out station, out account)
                && account.Card == card;
+    }
+
+    /// <summary>
+    /// Accounts of every ID card the user carries. Any of them counts as their own, so nobody pays themselves
+    /// with a second card in their pocket.
+    /// </summary>
+    public HashSet<int> GetCarriedAccounts(EntityUid holder)
+    {
+        var own = new HashSet<int>();
+        foreach (var item in _accessReader.FindPotentialAccessItems(holder))
+        {
+            if (_idCard.TryGetIdCard(item, out var card) && TryGetCardAccount(card, out _, out var account))
+                own.Add(account.Number);
+        }
+
+        return own;
     }
 
     /// <summary>

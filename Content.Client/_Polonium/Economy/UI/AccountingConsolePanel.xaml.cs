@@ -264,6 +264,8 @@ public sealed partial class AccountingConsolePanel : BoxContainer
         {
             AdvanceEdit.Text = string.Empty;
             BonusEdit.Text = string.Empty;
+            // A freeze confirmed for one account would otherwise freeze the next one picked.
+            FreezeButton.IsConfirming = false;
             _pickedMultiplier = _multipliers.FindIndex(m => MathF.Abs(m - account.Multiplier) < 0.001f);
         }
 

@@ -7,7 +7,7 @@ using Content.Server.Station.Systems;
 using Content.Shared._Polonium.Economy;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
-using Content.Shared.Containers.ItemSlots;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Mind;
 using Content.Shared.Roles;
 using Content.Shared.Station.Components;
@@ -36,7 +36,7 @@ public sealed class AccountingConsoleTest : GameTest
     private static readonly ProtoId<CargoAccountPrototype> Medical = "Medical";
 
     /// <summary>
-    /// Only an ID card with access in the slot changes accounts, full access its own one too; Central Command
+    /// Only a carried ID card with access changes accounts, full access its own one too; Central Command
     /// salaries stay fixed; a frozen account can't pay; an advance is at most one salary and only one at a time.
     /// </summary>
     [Test]
@@ -48,7 +48,7 @@ public sealed class AccountingConsoleTest : GameTest
 
         var bank = entMan.System<PersonalBankSystem>();
         var cargo = entMan.System<CargoSystem>();
-        var slots = entMan.System<ItemSlotsSystem>();
+        var hands = entMan.System<SharedHandsSystem>();
 
         await server.WaitAssertion(() =>
         {
@@ -59,10 +59,11 @@ public sealed class AccountingConsoleTest : GameTest
             entMan.System<ServerStationSystem>().AddGridToStation(stationUid, map.Grid);
             cargo.TrySetBankAccount(stationUid, Engineering, 1000);
 
-            var user = entMan.Spawn(Mob, new MapCoordinates(new Vector2(10, 10), map.MapId));
+            var userCoords = new MapCoordinates(new Vector2(10, 10), map.MapId);
+            var user = entMan.Spawn(Mob, userCoords);
             var console = entMan.SpawnAttachedTo(Console, map.GridCoords);
 
-            var hopCard = entMan.Spawn(HoPCard, MapCoordinates.Nullspace);
+            var hopCard = entMan.Spawn(HoPCard, userCoords);
             var hop = OpenAccount(entMan, bank, station, "Kierownik", HoP, hopCard);
             var captain = OpenAccount(entMan, bank, station, "Kapitan", Captain, entMan.Spawn(PassengerCard, MapCoordinates.Nullspace));
             var engineer = OpenAccount(entMan, bank, station, "Inżynier", Engineer, entMan.Spawn(PassengerCard, MapCoordinates.Nullspace));
@@ -77,15 +78,15 @@ public sealed class AccountingConsoleTest : GameTest
             Assert.Multiple(() =>
             {
                 Send(new AccountingConsoleSetMultiplierMessage(engineer.Number, 1.5f));
-                Assert.That(engineer.SalaryMultiplier, Is.EqualTo(1f), "Nothing changes without a card in the slot.");
+                Assert.That(engineer.SalaryMultiplier, Is.EqualTo(1f), "Nothing changes without a card.");
 
-                var passengerCard = entMan.Spawn(PassengerCard, MapCoordinates.Nullspace);
-                Assert.That(slots.TryInsert(console, AccountingConsoleComponent.IdSlotId, passengerCard, null));
+                var passengerCard = entMan.Spawn(PassengerCard, userCoords);
+                Assert.That(hands.TryPickupAnyHand(user, passengerCard));
                 Send(new AccountingConsoleSetMultiplierMessage(engineer.Number, 1.5f));
                 Assert.That(engineer.SalaryMultiplier, Is.EqualTo(1f), "A card without access changes nothing.");
-                Assert.That(slots.TryEject(console, AccountingConsoleComponent.IdSlotId, null, out _));
+                Assert.That(hands.TryDrop(user, passengerCard));
 
-                Assert.That(slots.TryInsert(console, AccountingConsoleComponent.IdSlotId, hopCard, null));
+                Assert.That(hands.TryPickupAnyHand(user, hopCard));
 
                 Send(new AccountingConsoleSetMultiplierMessage(engineer.Number, 1.27f));
                 Assert.That(engineer.SalaryMultiplier, Is.EqualTo(1.3f).Within(0.001f), "The multiplier is rounded to the step.");
@@ -152,7 +153,7 @@ public sealed class AccountingConsoleTest : GameTest
 
         var bank = entMan.System<PersonalBankSystem>();
         var cargo = entMan.System<CargoSystem>();
-        var slots = entMan.System<ItemSlotsSystem>();
+        var hands = entMan.System<SharedHandsSystem>();
         var payday = entMan.System<PaydaySystem>();
 
         await server.WaitAssertion(() =>
@@ -165,7 +166,8 @@ public sealed class AccountingConsoleTest : GameTest
             cargo.TrySetBankAccount(stationUid, Engineering, 1000);
             cargo.TrySetBankAccount(stationUid, Medical, 1000);
 
-            var user = entMan.Spawn(Mob, new MapCoordinates(new Vector2(10, 10), map.MapId));
+            var userCoords = new MapCoordinates(new Vector2(10, 10), map.MapId);
+            var user = entMan.Spawn(Mob, userCoords);
             var console = entMan.SpawnAttachedTo(Console, map.GridCoords);
 
             var engineer = OpenAccount(entMan, bank, station, "Inżynier", Engineer, entMan.Spawn(PassengerCard, MapCoordinates.Nullspace));
@@ -180,7 +182,7 @@ public sealed class AccountingConsoleTest : GameTest
 
             Assert.Multiple(() =>
             {
-                Assert.That(slots.TryInsert(console, AccountingConsoleComponent.IdSlotId, entMan.Spawn(ChiefEngineerCard, MapCoordinates.Nullspace), null));
+                Assert.That(hands.TryPickupAnyHand(user, entMan.Spawn(ChiefEngineerCard, userCoords)));
 
                 Send(new AccountingConsoleSetMultiplierMessage(engineer.Number, 1.2f));
                 Assert.That(engineer.SalaryMultiplier, Is.EqualTo(1.2f).Within(0.001f), "The head changes salaries in their department.");

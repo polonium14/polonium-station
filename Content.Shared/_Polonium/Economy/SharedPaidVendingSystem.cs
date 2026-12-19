@@ -103,15 +103,24 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
 
         if (HasComp<CashComponent>(args.Used))
         {
-            ForgetCard(ent, args.User);
+            if (!_itemSlots.TryGetSlot(ent.Owner, CashSlot, out var slot))
+                return;
 
-            // An empty slot takes the cash itself, after this handler.
-            if (!_itemSlots.TryGetSlot(ent.Owner, CashSlot, out var slot)
-                || slot.Item is not { } cash
-                || !_stack.TryMergeStacks(args.Used, cash, out _))
+            // Only cash the machine takes switches the user away from their card.
+            if (slot.Item is not { } cash)
+            {
+                // An empty slot takes the cash itself, right after this handler.
+                if (_itemSlots.CanInsert(ent.Owner, slot, args.Used, args.User))
+                    ForgetCard(ent, args.User);
+
+                return;
+            }
+
+            if (!_stack.TryMergeStacks(args.Used, cash, out _))
                 return;
 
             args.Handled = true;
+            ForgetCard(ent, args.User);
             _audio.PlayPredicted(slot.InsertSound, ent.Owner, args.User);
             return;
         }

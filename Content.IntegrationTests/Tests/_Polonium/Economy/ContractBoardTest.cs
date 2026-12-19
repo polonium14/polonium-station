@@ -147,10 +147,13 @@ public sealed class ContractBoardTest : GameTest
 
                 Assert.That(contracts.TryPostForDepartment(station, Engineering, "Wolne", "", 20, "Szef", user), Is.Null);
                 var before = Balance();
+                var limitAfterPost = bank.GetBonusLimit(station, Engineering);
                 contract = contracts.GetContracts(stationUid)[0];
                 Assert.That(contracts.TryActForDepartment(station, Engineering, contract.Id, contract.Revision, BankContractAction.Cancel,
                     new HashSet<int>(), user), Is.Null);
                 Assert.That(Balance(), Is.EqualTo(before + 20), "A withdrawn reward goes back to the department.");
+                Assert.That(bank.GetBonusLimit(station, Engineering), Is.EqualTo(limitAfterPost),
+                    "A reward withdrawn in the same pay cycle neither frees nor raises the limit.");
 
                 Assert.That(contracts.TryPostForDepartment(station, Engineering, "Sporne", "", 20, "Szef", user), Is.Null);
                 before = Balance();

@@ -128,6 +128,7 @@ public sealed partial class ContractBoardSystem : EntitySystem
             Reward = reward,
             PosterDepartment = department,
             PosterName = _bank.DepartmentName(department),
+            PayCycle = _bank.GetPayCycle(station),
         };
         board.Contracts.Add(added);
 
@@ -190,6 +191,15 @@ public sealed partial class ContractBoardSystem : EntitySystem
 
         var mine = contract.PosterAccount == account.Number;
         var takenByMe = contract.TakerAccount == account.Number;
+
+        // An arbiter can't settle a contract they posted or took with another card they carry either.
+        if (arbiter && (action == BankContractAction.PayTaker || action == BankContractAction.RefundPoster))
+        {
+            var carried = _bank.GetCarriedAccounts(user);
+            if (contract.PosterAccount is { } poster && carried.Contains(poster)
+                || contract.TakerAccount is { } taker && carried.Contains(taker))
+                return "contract-board-error-not-allowed";
+        }
 
         switch (action)
         {
@@ -335,7 +345,7 @@ public sealed partial class ContractBoardSystem : EntitySystem
         }
         else if (contract.PosterDepartment is { } department)
         {
-            _bank.RefundDepartment(station, department, contract.Reward);
+            _bank.RefundDepartment(station, department, contract.Reward, contract.PayCycle);
         }
         else if (contract.PosterAccount is { } poster && _bank.TryGetAccount(poster, out var posterStation, out var posterAccount))
         {

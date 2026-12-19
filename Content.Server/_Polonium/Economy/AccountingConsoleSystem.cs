@@ -23,7 +23,6 @@ namespace Content.Server._Polonium.Economy;
 /// </summary>
 public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSystem
 {
-    [Dependency] private AccessReaderSystem _accessReader = default!;
     [Dependency] private ContractBoardSystem _contracts = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private PersonalBankSystem _bank = default!;
@@ -48,6 +47,7 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
         SubscribeLocalEvent<AccountingConsoleComponent, AccountingConsoleContractActionMessage>(OnContractAction);
         SubscribeLocalEvent<PersonalBankAccountsChangedEvent>(OnAccountsChanged);
         SubscribeLocalEvent<BankBalanceUpdatedEvent>(OnDepartmentBalanceChanged);
+        SubscribeLocalEvent<PayCycleStartedEvent>(OnPayCycleStarted);
         SubscribeLocalEvent<ContractBoardChangedEvent>(OnContractsChanged);
     }
 
@@ -99,11 +99,24 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
     /// </summary>
     private void OnDepartmentBalanceChanged(ref BankBalanceUpdatedEvent args)
     {
+        UpdateStationConsoles(args.Station);
+    }
+
+    /// <summary>
+    /// A new pay cycle resets the bonus limits.
+    /// </summary>
+    private void OnPayCycleStarted(ref PayCycleStartedEvent args)
+    {
+        UpdateStationConsoles(args.Station);
+    }
+
+    private void UpdateStationConsoles(EntityUid station)
+    {
         var query = EntityQueryEnumerator<AccountingConsoleComponent>();
         while (query.MoveNext(out var uid, out var console))
         {
             if (IsOpen((uid, console))
-                && (console.AdminSignature != null || _station.GetOwningStation(uid) == args.Station))
+                && (console.AdminSignature != null || _station.GetOwningStation(uid) == station))
                 UpdateUi((uid, console), null);
         }
     }
@@ -235,7 +248,7 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
                 args.Contract,
                 args.Revision,
                 args.Action,
-                GetOwnAccounts(holder),
+                _bank.GetCarriedAccounts(holder),
                 args.Actor);
         }
 
@@ -353,7 +366,7 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
         // Any card the user carries counts as their own, so a head holding someone else's card with more access
         // still can't change their own account. Whoever manages the whole crew changes their own account too: the Head of Personnel is paid by Service.
         // The Captain's salary stays fixed anyway, because Central Command pays it.
-        if (!canFreeze && GetOwnAccounts(holder).Contains(number))
+        if (!canFreeze && _bank.GetCarriedAccounts(holder).Contains(number))
             return "accounting-console-error-own";
 
         changedBy = GetHolderName(holder);
@@ -366,22 +379,6 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
     private EntityUid? GetIdCard(EntityUid holder)
     {
         return _idCard.TryFindIdCard(holder, out var id) ? id.Owner : null;
-    }
-
-    /// <summary>
-    /// Accounts of every ID card the user carries, because any of them can give the access.
-    /// A department head can't change them.
-    /// </summary>
-    private HashSet<int> GetOwnAccounts(EntityUid holder)
-    {
-        var own = new HashSet<int>();
-        foreach (var item in _accessReader.FindPotentialAccessItems(holder))
-        {
-            if (_idCard.TryGetIdCard(item, out var card) && _bank.TryGetCardAccount(card, out _, out var account))
-                own.Add(account.Number);
-        }
-
-        return own;
     }
 
     private string GetHolderName(EntityUid holder)
@@ -469,7 +466,7 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
         if (!authorized || admin == null && station == null)
             return state;
 
-        var own = holder is { } ownHolder && !canFreeze ? GetOwnAccounts(ownHolder) : null;
+        var own = holder is { } ownHolder && !canFreeze ? _bank.GetCarriedAccounts(ownHolder) : null;
 
         state.Accounts = _bank.GetAllAccounts()
             .Where(a => (admin != null || a.Station.Owner == station) && IsVisible(scope, a.Account))
@@ -494,7 +491,7 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
             && TryComp<PersonalBankComponent>(station, out var stationBank))
         {
             // Every card counts here, even for full access: nobody confirms a payment to themselves.
-            FillContracts(state, (station.Value, stationBank), department, GetOwnAccounts(holder.Value));
+            FillContracts(state, (station.Value, stationBank), department, _bank.GetCarriedAccounts(holder.Value));
         }
 
         return state;

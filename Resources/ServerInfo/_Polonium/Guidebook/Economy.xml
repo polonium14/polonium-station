@@ -67,7 +67,7 @@ W zakładce „Zlecenia” w NanoBanku każdy może wystawić płatne zadanie dl
 
 Ktoś przyjmuje zlecenie przyciskiem „Przyjmuję”, a gdy się rozmyśli, „Rezygnuję” zwalnia je dla innych. Kiedy praca jest zrobiona, zleceniodawca naciska „Potwierdź i zapłać” i nagroda trafia do wykonawcy. Wolne zlecenie zleceniodawca może wycofać, a nagroda wraca na jego konto.
 
-Jeśli zleceniodawca nie chce zapłacić za zrobioną pracę, spór rozstrzyga Kierownik Personelu. Z kartą ID z dostępem Kierownika Personelu w PDA widzi przy cudzych zleceniach przyciski, którymi płaci wykonawcy albo zwraca nagrodę zleceniodawcy.
+Jeśli zleceniodawca nie chce zapłacić za zrobioną pracę, spór rozstrzyga Kierownik Personelu. Z kartą ID z dostępem Kierownika Personelu w PDA widzi przy cudzych zleceniach przyciski, którymi płaci wykonawcy albo zwraca nagrodę zleceniodawcy. Może też zdjąć z tablicy cudze wolne zlecenie, na przykład obraźliwe, a nagroda wraca do zleceniodawcy. Nie rozstrzyga zleceń, które sam wystawił albo przyjął, także na inną noszoną kartę.
 
 Szef działu może zlecić pracę komuś spoza działu, na przykład pasażerowi, i zapłacić z konta działu. Robi to w zakładce „Zlecenia” konsoli zamówień swojego działu, tak samo jak w NanoBanku. Nagroda schodzi z konta działu i liczy się do tego samego limitu co premie: w jednym cyklu wypłat dział wyda na premie i zlecenia razem najwyżej 20% swojego salda. Dział ma naraz najwyżej 3 niezakończone zlecenia. Na tablicy w NanoBanku zleceniodawcą jest dział.
 

@@ -30,6 +30,31 @@ public abstract partial class SharedAccountingConsoleSystem : EntitySystem
     }
 
     /// <summary>
+    /// Whether the items that can give the user access changed since the last call with <paramref name="carried"/>,
+    /// which then holds the current ones. The accounts screen follows the ID cards the user carries: what they
+    /// manage, which accounts are their own and which contracts they took, so it asks for a new state on a change.
+    /// </summary>
+    public bool UpdateCarriedAccess(EntityUid? user, HashSet<EntityUid> carried)
+    {
+        if (user is not { } holder)
+        {
+            if (carried.Count == 0)
+                return false;
+
+            carried.Clear();
+            return true;
+        }
+
+        var items = _accessReader.FindPotentialAccessItems(holder);
+        if (carried.SetEquals(items))
+            return false;
+
+        carried.Clear();
+        carried.UnionWith(items);
+        return true;
+    }
+
+    /// <summary>
     /// Departments whose accounts the user manages on the console.
     /// </summary>
     /// <param name="user">Who uses the console.</param>

@@ -55,6 +55,7 @@ namespace Content.Client.Cargo.UI
         public event Action? OnAccountsRefresh;
 
         private bool _canUseAccounts;
+        private readonly HashSet<EntityUid> _carriedAccess = new();
         // Polonium end
 
         private readonly List<string> _categoryStrings = new();
@@ -362,14 +363,19 @@ namespace Content.Client.Cargo.UI
                                  && _entityManager.TryGetComponent<AccountingConsoleComponent>(_owner, out var accounting)
                                  && accounting.Department != null
                                  && _accounting.TryGetScope((_owner, accounting), accountsUser, out _, out _);
+            // What they manage, which accounts are their own and which contracts they took follow the cards they
+            // carry, so another card needs a new state even when the tabs stay.
+            var refresh = _accounting.UpdateCarriedAccess(_player.LocalEntity, _carriedAccess);
             if (canUseAccounts != _canUseAccounts)
             {
                 _canUseAccounts = canUseAccounts;
                 SetTabShown(2, canUseAccounts);
                 SetTabShown(3, canUseAccounts);
-                if (canUseAccounts)
-                    OnAccountsRefresh?.Invoke();
+                refresh = true;
             }
+
+            if (canUseAccounts && refresh)
+                OnAccountsRefresh?.Invoke();
             // Polonium end
         }
 

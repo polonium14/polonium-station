@@ -25,6 +25,7 @@ public sealed partial class FundingAllocationMenu
     private AccountingConsoleSystem _accounting = default!;
     private EntityUid _owner;
     private bool _canUseAccounts;
+    private readonly HashSet<EntityUid> _carriedAccess = new();
 
     /// <summary>
     /// The user may now see the accounts tab, so they need its current state.
@@ -53,6 +54,10 @@ public sealed partial class FundingAllocationMenu
         var canUseAccounts = _player.LocalEntity is { } user
                              && _entityManager.TryGetComponent<AccountingConsoleComponent>(_owner, out var accounting)
                              && _accounting.TryGetScope((_owner, accounting), user, out _, out _);
+        // Another card can change what they manage and which account is their own while the tab stays.
+        if (_accounting.UpdateCarriedAccess(_player.LocalEntity, _carriedAccess) && canUseAccounts && _canUseAccounts)
+            OnAccountsRefresh?.Invoke();
+
         if (canUseAccounts == _canUseAccounts)
             return;
 

@@ -351,7 +351,9 @@ public sealed class PaidVendingTest : GameTest
             Assert.That(poorComp.Inventory[CigPack].Amount, Is.EqualTo(startStock), "Too little cash vends nothing.");
             Assert.That(paid.GetCredit(poorMachine), Is.EqualTo(price - 1), "A refused item takes no cash.");
 
-            hands.TryDrop(user, hands.GetActiveItem(user)!.Value);
+            // Free the hand for the change.
+            if (hands.GetActiveItem(user) is { } held)
+                hands.TryDrop(user, held);
             entMan.EventBus.RaiseLocalEvent(poorMachine,
                 new PaidVendEjectCashMessage { Actor = user, UiKey = VendingMachineUiKey.Key });
             Assert.That(paid.GetCredit(poorMachine), Is.Zero, "The change button empties the machine.");

@@ -70,8 +70,11 @@ public sealed partial class PersonalBankSystem
 
         // Counting what was paid keeps the limit the same however the bonuses are split.
         var paid = station.Comp.BonusesPaid.GetValueOrDefault(department);
+        // A refund in the same cycle is money that was there before, not new money, so it doesn't raise the base
+        // the limit comes from. It stays counted in what was paid, so the limit stays used.
+        var refunded = station.Comp.BonusesRefunded.GetValueOrDefault(department);
         // Decimal, because a float fraction such as 0.7 would floor one speso short.
-        var limit = (int) Math.Floor((decimal) _bonusLimit * (Math.Max(0, balance) + paid)) - paid;
+        var limit = (int) Math.Floor((decimal) _bonusLimit * (Math.Max(0, balance) + paid - refunded)) - paid;
         return Math.Clamp(limit, 0, Math.Max(0, balance));
     }
 
@@ -131,10 +134,25 @@ public sealed partial class PersonalBankSystem
     /// Gives money back to the department's account, e.g. the reward of a withdrawn contract. The limit of the pay
     /// cycle stays used, because the money may come back in a later cycle than the one it left in.
     /// </summary>
-    public void RefundDepartment(EntityUid station, ProtoId<CargoAccountPrototype> department, int amount)
+    /// <param name="spentInCycle">The pay cycle the money left in, see <see cref="GetPayCycle"/>.</param>
+    public void RefundDepartment(Entity<PersonalBankComponent> station, ProtoId<CargoAccountPrototype> department, int amount, int spentInCycle)
     {
-        if (amount > 0 && TryComp<StationBankAccountComponent>(station, out var departments))
-            _cargo.UpdateBankAccount((station, departments), amount, department);
+        if (amount <= 0 || !TryComp<StationBankAccountComponent>(station, out var departments))
+            return;
+
+        // Before the balance changes, because open consoles read the limit as soon as it does.
+        if (spentInCycle == station.Comp.PayCycle)
+            station.Comp.BonusesRefunded[department] = station.Comp.BonusesRefunded.GetValueOrDefault(department) + amount;
+
+        _cargo.UpdateBankAccount((station, departments), amount, department);
+    }
+
+    /// <summary>
+    /// Number of the station's current pay cycle.
+    /// </summary>
+    public int GetPayCycle(Entity<PersonalBankComponent> station)
+    {
+        return station.Comp.PayCycle;
     }
 
     /// <summary>
