@@ -504,8 +504,6 @@
   id: FoodBakedDumplings
   description: Average recipe for meat in doughs.
   components:
-  - type: FixedCargoPrice # Polonium: contraband in the paid Mr. Chang machine for 15, cargo would pay 26 for its reagents
-    price: 12
   - type: Sprite
     state: dumplings
   - type: Solution

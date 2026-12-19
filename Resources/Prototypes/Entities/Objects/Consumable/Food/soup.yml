@@ -979,8 +979,6 @@
   id: FoodSoupMiso
   description: Salty, fishy soup, best had with ramen.
   components:
-  - type: FixedCargoPrice # Polonium: contraband in the paid Mr. Chang machine for 15, cargo would pay 60 for its reagents
-    price: 12
   - type: FlavorProfile
     flavors:
       - miso

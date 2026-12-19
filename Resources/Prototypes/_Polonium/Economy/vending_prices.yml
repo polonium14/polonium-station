@@ -58,8 +58,8 @@
   items:
   - CheapLighter
   - DiscountDanLighter
-  - FoodBagel
-  - FoodBagelPoppy
+  - FoodBagelVended
+  - FoodBagelPoppyVended
   - FoodBakedBunHoney
   - FoodCondimentBottleKetchup
   - FoodDonutApple
@@ -217,12 +217,12 @@
   - DrinkNothing
   - DrinkRamen
   - DrinkTeacup
-  - FoodBakedDumplings
-  - FoodBurgerCarp
+  - FoodBakedDumplingsVended
+  - FoodBurgerCarpVended
   - FoodPoppy
   - FoodSnackChowMein
   - FoodSnackDanDanNoodles
-  - FoodSoupMiso
+  - FoodSoupMisoVended
   - HappyHonk
   - HappyHonkCluwne
   - HappyHonkMime

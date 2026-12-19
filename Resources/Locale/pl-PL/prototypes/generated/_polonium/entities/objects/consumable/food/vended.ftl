@@ -1,0 +1,15 @@
+ent-FoodBurgerCarpVended = { ent-FoodBurgerCarp }
+    .desc = { ent-FoodBurgerCarp.desc }
+    .suffix = z automatu
+ent-FoodSoupMisoVended = { ent-FoodSoupMiso }
+    .desc = { ent-FoodSoupMiso.desc }
+    .suffix = z automatu
+ent-FoodBakedDumplingsVended = { ent-FoodBakedDumplings }
+    .desc = { ent-FoodBakedDumplings.desc }
+    .suffix = z automatu
+ent-FoodBagelVended = { ent-FoodBagel }
+    .desc = { ent-FoodBagel.desc }
+    .suffix = z automatu
+ent-FoodBagelPoppyVended = { ent-FoodBagelPoppy }
+    .desc = { ent-FoodBagelPoppy.desc }
+    .suffix = z automatu

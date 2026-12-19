@@ -4,8 +4,6 @@
   id: FoodBagelBase
   description: A delicious bagel.
   components:
-  - type: FixedCargoPrice # Polonium: contraband in the paid donut machine for 10, cargo would pay 20 for its nutriment
-    price: 8
   - type: Item
     size: Tiny
   - type: FlavorProfile
