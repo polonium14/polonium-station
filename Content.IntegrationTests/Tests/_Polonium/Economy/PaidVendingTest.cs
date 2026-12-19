@@ -6,6 +6,11 @@ using Content.Server._Polonium.Economy;
 using Content.Server.Cargo.Systems;
 using Content.Shared.Power.EntitySystems;
 using Content.Server.Station.Systems;
+using Content.Server.VendingMachines.Components;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Prototypes;
+using Content.Shared.Damage.Systems;
+using Content.Shared.FixedPoint;
 using Content.Shared._Polonium.Economy;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
@@ -35,6 +40,7 @@ public sealed class PaidVendingTest : GameTest
     private static readonly EntProtoId Cigs = "VendingMachineCigs";
     private static readonly EntProtoId CigPack = "CigPackGreen";
     private static readonly EntProtoId Cash = "SpaceCash100";
+    private static readonly ProtoId<DamageTypePrototype> Blunt = "Blunt";
 
     /// <summary>
     /// The prisoner vendor inherits the paid component from the snack machine, so its items must stay unpriced.
@@ -368,5 +374,40 @@ public sealed class PaidVendingTest : GameTest
             Assert.That(hands.TryPickupAnyHand(user, cash));
             interaction.InteractUsing(user, cash, target, entMan.GetComponent<TransformComponent>(target).Coordinates, false, false);
         }
+    }
+
+    /// <summary>
+    /// Hitting a paid machine dispenses nothing, and neither does breaking it, so its items can't be beaten out for free.
+    /// </summary>
+    [Test]
+    public async Task BeatenMachineKeepsItems()
+    {
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+        var map = await Pair.CreateTestMap();
+        var damageable = entMan.System<DamageableSystem>();
+
+        EntityUid machine = default;
+        await server.WaitPost(() =>
+        {
+            machine = entMan.SpawnEntity(Cigs, new EntityCoordinates(map.Grid, Vector2.Zero));
+            // A free machine would surely dispense on this hit.
+            entMan.GetComponent<VendingMachineDispenseOnHitComponent>(machine).Chance = 1f;
+        });
+
+        await server.WaitAssertion(() =>
+        {
+            var vendComp = entMan.GetComponent<VendingMachineComponent>(machine);
+            int Stock() => vendComp.Inventory.Values.Sum(entry => (int) entry.Amount);
+            var start = Stock();
+            var blunt = server.ProtoMan.Index(Blunt);
+
+            damageable.TryChangeDamage(machine, new DamageSpecifier(blunt, FixedPoint2.New(10)), ignoreResistances: true);
+            Assert.That(Stock(), Is.EqualTo(start), "A hit dispenses nothing from a paid machine.");
+
+            damageable.TryChangeDamage(machine, new DamageSpecifier(blunt, FixedPoint2.New(90)), ignoreResistances: true);
+            Assert.That(vendComp.Broken, "The machine still breaks.");
+            Assert.That(Stock(), Is.EqualTo(start), "Breaking throws nothing out of a paid machine.");
+        });
     }
 }

@@ -1,4 +1,5 @@
 using Content.Server.VendingMachines;
+using Content.Shared._Polonium.VendingMachines; // Polonium
 using Content.Shared.VendingMachines.Components;
 
 namespace Content.Server.Destructible.Thresholds.Behaviors;
@@ -28,6 +29,13 @@ public sealed partial class EjectVendorItems : IThresholdBehavior
         if (!system.EntityManager.HasComponent<VendingMachineComponent>(owner) ||
             !system.EntityManager.HasComponent<TransformComponent>(owner))
             return;
+
+        // Polonium: paid machines keep their items when broken, so breaking them gives nothing for free
+        var ejectAttempt = new VendingMachineDamageEjectAttemptEvent();
+        system.EntityManager.EventBus.RaiseLocalEvent(owner, ref ejectAttempt);
+        if (ejectAttempt.Cancelled)
+            return;
+        // Polonium end
 
         var vendingMachineSystem = system.EntityManager.System<VendingMachineSystem>();
         var inventory = vendingMachineSystem.GetAvailableInventory(owner);

@@ -42,6 +42,7 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
         SubscribeLocalEvent<PaidVendingMachineComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<PaidVendingMachineComponent, ComponentRemove>(OnRemove);
         SubscribeLocalEvent<PaidVendingMachineComponent, VendingMachineVendAttemptEvent>(OnVendAttempt);
+        SubscribeLocalEvent<PaidVendingMachineComponent, VendingMachineDamageEjectAttemptEvent>(OnDamageEjectAttempt);
         SubscribeLocalEvent<PaidVendingMachineComponent, InteractUsingEvent>(OnInteractUsing, before: [typeof(ItemSlotsSystem)]);
         SubscribeLocalEvent<PaidVendingMachineComponent, ExaminedEvent>(OnExamined);
         Subs.BuiEvents<PaidVendingMachineComponent>(VendingMachineUiKey.Key, subs =>
@@ -234,6 +235,15 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
         // the client never predicts a paid vend, see TryPay
         args.Unpredicted = true;
         if (!TryPay(ent, user, args.Item, price))
+            args.Cancelled = true;
+    }
+
+    /// <summary>
+    /// Hitting or breaking a paid machine throws nothing out, otherwise its items could be beaten out for free.
+    /// </summary>
+    private void OnDamageEjectAttempt(Entity<PaidVendingMachineComponent> ent, ref VendingMachineDamageEjectAttemptEvent args)
+    {
+        if (!ent.Comp.AllItemsFree)
             args.Cancelled = true;
     }
 
