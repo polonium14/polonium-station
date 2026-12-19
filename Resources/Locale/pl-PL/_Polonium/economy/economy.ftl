@@ -10,6 +10,7 @@ paid-vending-no-account = Żeby tu zapłacić, potrzebujesz karty ID z kontem ba
 paid-vending-insufficient-funds = Za mało pieniędzy: to kosztuje { $price } spesos, a masz { $balance }.
 paid-vending-paid = Zapłacono { $price } spesos.
 paid-vending-frozen = Twoje konto jest zamrożone, więc nie można nim płacić.
+paid-vending-cash-busy = W automacie jest gotówka kogoś innego.
 paid-vending-pay-first = Najpierw wrzuć gotówkę do automatu albo przyłóż do niego kartę ID.
 paid-vending-not-enough-cash = Za mało gotówki: to kosztuje { $price } spesos, a w automacie jest { $credit }.
 paid-vending-paid-cash = Zapłacono { $price } spesos gotówką, w automacie zostało { $credit }.

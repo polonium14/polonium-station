@@ -14,6 +14,7 @@ using Content.Shared.FixedPoint;
 using Content.Shared._Polonium.Economy;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
+using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Stacks;
@@ -374,6 +375,67 @@ public sealed class PaidVendingTest : GameTest
             Assert.That(hands.TryPickupAnyHand(user, cash));
             interaction.InteractUsing(user, cash, target, entMan.GetComponent<TransformComponent>(target).Coordinates, false, false);
         }
+    }
+
+    /// <summary>
+    /// Cash belongs to whoever put it in while they have the machine open: nobody else spends it or takes it out,
+    /// and it comes back to them when they close the window.
+    /// </summary>
+    [Test]
+    public async Task CashStaysWithItsOwner()
+    {
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+        var map = await Pair.CreateTestMap();
+
+        var paid = entMan.System<PaidVendingSystem>();
+        var vending = entMan.System<SharedVendingMachineSystem>();
+        var power = entMan.System<SharedPowerReceiverSystem>();
+        var interaction = entMan.System<SharedInteractionSystem>();
+        var hands = entMan.System<SharedHandsSystem>();
+        var stacks = entMan.System<SharedStackSystem>();
+        var itemSlots = entMan.System<ItemSlotsSystem>();
+        var ui = entMan.System<SharedUserInterfaceSystem>();
+
+        EntityUid alice = default, bob = default, machine = default;
+
+        await server.WaitPost(() =>
+        {
+            var coords = new MapCoordinates(Vector2.Zero, map.MapId);
+            alice = entMan.SpawnEntity(Mob, coords);
+            bob = entMan.SpawnEntity(Mob, coords);
+            machine = entMan.SpawnEntity(Cigs, new EntityCoordinates(map.Grid, Vector2.Zero));
+            power.SetNeedsPower(machine, false);
+        });
+
+        await Pair.RunTicksSync(5);
+
+        await server.WaitAssertion(() =>
+        {
+            var vendComp = entMan.GetComponent<VendingMachineComponent>(machine);
+            var startStock = vendComp.Inventory[CigPack].Amount;
+            ui.OpenUi(machine, VendingMachineUiKey.Key, alice);
+            ui.OpenUi(machine, VendingMachineUiKey.Key, bob);
+
+            var cash = entMan.SpawnEntity(Cash, entMan.GetComponent<TransformComponent>(alice).Coordinates);
+            Assert.That(hands.TryPickupAnyHand(alice, cash));
+            interaction.InteractUsing(alice, cash, machine, entMan.GetComponent<TransformComponent>(machine).Coordinates, false, false);
+            Assert.That(paid.GetCredit(machine), Is.EqualTo(100));
+
+            vending.AuthorizedVend(machine, bob, InventoryType.Regular, CigPack, vendComp);
+            Assert.That(vendComp.Inventory[CigPack].Amount, Is.EqualTo(startStock), "Nobody buys with someone else's cash.");
+
+            entMan.EventBus.RaiseLocalEvent(machine,
+                new PaidVendEjectCashMessage { Actor = bob, UiKey = VendingMachineUiKey.Key });
+            Assert.That(itemSlots.TryGetSlot(machine, SharedPaidVendingSystem.CashSlot, out var slot));
+            Assert.That(itemSlots.TryEjectToHands(machine, slot!, bob), Is.False, "Nor with the slot's eject verb.");
+            Assert.That(paid.GetCredit(machine), Is.EqualTo(100), "Nobody takes someone else's cash out.");
+
+            ui.CloseUi(machine, VendingMachineUiKey.Key, alice);
+            Assert.That(paid.GetCredit(machine), Is.Zero, "Closing the window gives the cash back.");
+            Assert.That(hands.GetActiveItem(alice) is { } back && stacks.GetCount(back) == 100,
+                "The cash comes back to its owner's hand.");
+        });
     }
 
     /// <summary>

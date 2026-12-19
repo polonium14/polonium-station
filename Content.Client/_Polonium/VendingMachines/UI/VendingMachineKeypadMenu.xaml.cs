@@ -520,7 +520,7 @@ public sealed partial class VendingMachineKeypadMenu : FancyWindow
 
         var system = _entManager.System<PaidVendingSystem>();
         var byCard = User is { } user && system.PaysByCard(paid, user);
-        var credit = system.GetCredit(VendingMachineOwner);
+        var credit = User is { } owner ? system.GetCreditFor((VendingMachineOwner, paid), owner) : 0;
         if (byCard == _walletByCard && credit == _walletCredit)
             return;
 

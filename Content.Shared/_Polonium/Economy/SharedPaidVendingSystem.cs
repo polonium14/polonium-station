@@ -4,6 +4,7 @@ using Content.Shared.Cargo.Components;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
+using Content.Shared.Popups;
 using Content.Shared.Stacks;
 using Content.Shared.VendingMachines;
 using Content.Shared.Whitelist;
@@ -25,6 +26,7 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedStackSystem _stack = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
@@ -45,6 +47,7 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
         SubscribeLocalEvent<PaidVendingMachineComponent, VendingMachineDamageEjectAttemptEvent>(OnDamageEjectAttempt);
         SubscribeLocalEvent<PaidVendingMachineComponent, InteractUsingEvent>(OnInteractUsing, before: [typeof(ItemSlotsSystem)]);
         SubscribeLocalEvent<PaidVendingMachineComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<PaidVendingMachineComponent, ItemSlotEjectAttemptEvent>(OnCashEjectAttempt);
         Subs.BuiEvents<PaidVendingMachineComponent>(VendingMachineUiKey.Key, subs =>
         {
             subs.Event<BoundUIClosedEvent>(OnUiClosed);
@@ -86,6 +89,34 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
     }
 
     /// <summary>
+    /// Whether the user may pay with the cash inside and take it back: it is theirs, or its owner no longer has the
+    /// machine's window open.
+    /// </summary>
+    public bool CanUseCash(Entity<PaidVendingMachineComponent> machine, EntityUid user)
+    {
+        return machine.Comp.CashOwner is not { } owner
+               || owner == user
+               || !_ui.IsUiOpen(machine.Owner, VendingMachineUiKey.Key, owner);
+    }
+
+    /// <summary>
+    /// How much of the cash inside the user can spend: all of it if <see cref="CanUseCash"/>, otherwise none.
+    /// </summary>
+    public int GetCreditFor(Entity<PaidVendingMachineComponent> machine, EntityUid user)
+    {
+        return CanUseCash(machine, user) ? GetCredit(machine) : 0;
+    }
+
+    protected void SetCashOwner(Entity<PaidVendingMachineComponent> machine, EntityUid? owner)
+    {
+        if (machine.Comp.CashOwner == owner)
+            return;
+
+        machine.Comp.CashOwner = owner;
+        Dirty(machine);
+    }
+
+    /// <summary>
     /// Whether the user tapped a card on the machine and pays with it.
     /// </summary>
     public bool PaysByCard(PaidVendingMachineComponent machine, EntityUid user)
@@ -112,8 +143,19 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
             {
                 // An empty slot takes the cash itself, right after this handler.
                 if (_itemSlots.CanInsert(ent.Owner, slot, args.Used, args.User))
+                {
                     ForgetCard(ent, args.User);
+                    SetCashOwner(ent, args.User);
+                }
 
+                return;
+            }
+
+            // Someone else's cash stays theirs, so nobody pays with it by adding a few spesos.
+            if (!CanUseCash(ent, args.User))
+            {
+                args.Handled = true;
+                _popup.PopupClient(Loc.GetString("paid-vending-cash-busy"), ent.Owner, args.User);
                 return;
             }
 
@@ -122,6 +164,7 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
 
             args.Handled = true;
             ForgetCard(ent, args.User);
+            SetCashOwner(ent, args.User);
             _audio.PlayPredicted(slot.InsertSound, ent.Owner, args.User);
             return;
         }
@@ -147,11 +190,20 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
     }
 
     /// <summary>
-    /// The card payment lasts while the user has the machine open.
+    /// The card payment lasts while the user has the machine open, and the change comes back when they close it.
     /// </summary>
     private void OnUiClosed(Entity<PaidVendingMachineComponent> ent, ref BoundUIClosedEvent args)
     {
         ForgetCard(ent, args.Actor);
+
+        if (ent.Comp.CashOwner != args.Actor)
+            return;
+
+        // The server gives the cash back: a closed window isn't predicted.
+        if (_net.IsServer && _itemSlots.TryGetSlot(ent.Owner, CashSlot, out var slot) && slot.HasItem)
+            _itemSlots.TryEjectToHands(ent.Owner, slot, args.Actor);
+
+        SetCashOwner(ent, null);
     }
 
     protected void ForgetCard(Entity<PaidVendingMachineComponent> ent, EntityUid user)
@@ -162,8 +214,25 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
 
     private void OnEjectCash(Entity<PaidVendingMachineComponent> ent, ref PaidVendEjectCashMessage args)
     {
+        if (!CanUseCash(ent, args.Actor))
+        {
+            _popup.PopupClient(Loc.GetString("paid-vending-cash-busy"), ent.Owner, args.Actor);
+            return;
+        }
+
         if (_itemSlots.TryGetSlot(ent.Owner, CashSlot, out var slot) && slot.HasItem)
             _itemSlots.TryEjectToHands(ent.Owner, slot, args.Actor);
+
+        SetCashOwner(ent, null);
+    }
+
+    /// <summary>
+    /// Nobody takes someone else's cash out with the slot's eject verb either.
+    /// </summary>
+    private void OnCashEjectAttempt(Entity<PaidVendingMachineComponent> ent, ref ItemSlotEjectAttemptEvent args)
+    {
+        if (args.Slot.ID == CashSlot && args.User is { } user && !CanUseCash(ent, user))
+            args.Cancelled = true;
     }
 
     private void OnExamined(Entity<PaidVendingMachineComponent> ent, ref ExaminedEvent args)

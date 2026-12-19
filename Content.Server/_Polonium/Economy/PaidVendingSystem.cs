@@ -38,10 +38,10 @@ public sealed partial class PaidVendingSystem : SharedPaidVendingSystem
         if (machine.Comp.Cards.TryGetValue(user, out var card))
             return TryPayByCard(machine, user, card, item, itemName, price);
 
-        var credit = GetCredit(machine);
+        var credit = GetCreditFor(machine, user);
         if (credit == 0)
         {
-            Refuse(machine, user, Loc.GetString("paid-vending-pay-first"));
+            Refuse(machine, user, Loc.GetString(GetCredit(machine) > 0 ? "paid-vending-cash-busy" : "paid-vending-pay-first"));
             return false;
         }
 
@@ -53,6 +53,8 @@ public sealed partial class PaidVendingSystem : SharedPaidVendingSystem
 
         _itemSlots.TryGetSlot(machine.Owner, CashSlot, out var slot);
         _stack.ReduceCount(slot!.Item!.Value, price);
+        // Left behind cash becomes the buyer's, and spent cash belongs to nobody.
+        SetCashOwner(machine, credit > price ? user : null);
 
         _adminLog.Add(LogType.Economy, LogImpact.Low,
             $"{ToPrettyString(user):user} paid {price} spesos in cash for {item} at {ToPrettyString(machine):machine}, {credit - price} left in it");
