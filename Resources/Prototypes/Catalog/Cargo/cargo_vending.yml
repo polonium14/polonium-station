@@ -72,7 +72,7 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 300
+  cost: 50 # Polonium: just above what the stock sells for on a pallet, and below what the paid machine earns from it
   category: cargoproduct-category-name-service
   group: market
 
@@ -82,7 +82,7 @@
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
   product: CrateVendingMachineRestockEngineeringFilled
-  cost: 3200
+  cost: 3600 # Polonium: just above what the stock sells for on a pallet, because a wire throws it out of the machine for free
   category: cargoproduct-category-name-engineering
   group: market
 
@@ -108,7 +108,7 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 600
+  cost: 275 # Polonium: just above what the stock sells for on a pallet, and below what the paid machine earns from it
   category: cargoproduct-category-name-service
   group: market
 
@@ -118,7 +118,7 @@
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
   product: CrateVendingMachineRestockMedicalFilled
-  cost: 2800
+  cost: 3800 # Polonium: just above what the stock sells for on a pallet, because a wire throws it out of the machine for free
   category: cargoproduct-category-name-medical
   group: market
 
@@ -164,7 +164,7 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 600
+  cost: 65 # Polonium: just above what the stock sells for on a pallet, and below what the paid machine earns from it
   category: cargoproduct-category-name-service
   group: market
 
@@ -259,7 +259,7 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 1050
+  cost: 1500 # Polonium: just above what the stock sells for on a pallet, because a wire throws it out of the machine for free
   category: cargoproduct-category-name-service
   group: market
 
@@ -272,7 +272,7 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 600
+  cost: 50 # Polonium: just above what the stock sells for on a pallet, and below what the paid machine earns from it
   category: cargoproduct-category-name-service
   group: market
 
@@ -285,7 +285,7 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 600
+  cost: 50 # Polonium: just above what the stock sells for on a pallet, and below what the paid machine earns from it
   category: cargoproduct-category-name-service
   group: market
 
@@ -298,7 +298,7 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 600
+  cost: 65 # Polonium: just above what the stock sells for on a pallet, and below what the paid machine earns from it
   category: cargoproduct-category-name-service
   group: market
 
@@ -311,6 +311,6 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 600
+  cost: 35 # Polonium: just above what the stock sells for on a pallet, and below what the paid machine earns from it
   category: cargoproduct-category-name-service
   group: market

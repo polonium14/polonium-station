@@ -46,6 +46,9 @@ public static class BlankietStyleClass
     /// <summary>Numbers and amounts.</summary>
     public const string Mono = "BlankietMono";
 
+    /// <summary>Running text, such as a history entry, in the interface font.</summary>
+    public const string Body = "BlankietBody";
+
     // Labels on paper
     public const string PaperTitle = "BlankietPaperTitle";
     public const string PaperCaption = "BlankietPaperCaption";
@@ -57,11 +60,25 @@ public static class BlankietStyleClass
     public const string PaperFigure = "BlankietPaperFigure";
 
     // Bank accents (NanoBank)
-    /// <summary>A card with a deep blue outline, such as the balance.</summary>
+    /// <summary>The Nanotrasen bank card with the balance, see <see cref="Economy.UI.BankBalanceCard"/>.</summary>
     public const string BankCard = "BlankietBankCard";
 
-    /// <summary>2 px deep blue rule under a section heading.</summary>
+    /// <summary>Captions on the bank card.</summary>
+    public const string BankCardCaption = "BlankietBankCardCaption";
+
+    /// <summary>The account number on the bank card.</summary>
+    public const string BankCardNumber = "BlankietBankCardNumber";
+
+    /// <summary>The owner's name on the bank card.</summary>
+    public const string BankCardName = "BlankietBankCardName";
+
+    /// <summary>A quiet rule under a section heading or the tabs of the bank, 2 px so it survives a UI scale below 1.</summary>
     public const string BankRule = "BlankietBankRule";
+
+    /// <summary>A tab of the bank: plain text, underlined in deep blue when open. Add <see cref="BankTabOpen"/> to the open one.</summary>
+    public const string BankTab = "BlankietBankTab";
+
+    public const string BankTabOpen = "BlankietBankTabOpen";
 
     /// <summary>The main action of the bank: a deep blue button.</summary>
     public const string ButtonBank = "BlankietButtonBank";
@@ -72,8 +89,11 @@ public static class BlankietStyleClass
     /// <summary>Add to <see cref="Field"/> to get a deep blue outline while typing.</summary>
     public const string BankField = "BlankietBankField";
 
-    /// <summary>The large green balance.</summary>
+    /// <summary>The large balance on the bank card.</summary>
     public const string Balance = "BlankietBalance";
+
+    /// <summary>An amount or account number of the bank, in figures of equal width.</summary>
+    public const string BankFigure = "BlankietBankFigure";
 
     /// <summary>Money coming in, green.</summary>
     public const string MoneyIn = "BlankietMoneyIn";

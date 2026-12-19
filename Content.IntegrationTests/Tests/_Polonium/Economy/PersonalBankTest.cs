@@ -26,6 +26,8 @@ namespace Content.IntegrationTests.Tests._Polonium.Economy;
 [TestFixture]
 [TestOf(typeof(PersonalBankSystem))]
 [TestOf(typeof(PaydaySystem))]
+// Polonium: the balances below count from one salary; StartingBalanceTest covers the minimum.
+[EnsureCVar(Side.Server, typeof(CCVars), nameof(CCVars.EconomyMinStartingBalance), 0)]
 public sealed class PersonalBankTest : GameTest
 {
     private const string DefaultPool = "DefaultMapPool";

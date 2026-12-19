@@ -77,6 +77,7 @@ public sealed partial class FundingAllocationMenu : FancyWindow
         _cfg.OnValueChanged(CCVars.LockboxCutEnabled, enabled => { _lockboxCutEnabled = enabled; }, true);
 
         BuildEntries();
+        InitAccountsTab(); // Polonium
     }
 
     private IEnumerable<KeyValuePair<ProtoId<CargoAccountPrototype>, int>> EditableAccounts(StationBankAccountComponent bank)
@@ -217,6 +218,7 @@ public sealed partial class FundingAllocationMenu : FancyWindow
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
+        UpdateAccountsTab(); // Polonium
 
         if (!_bankQuery.TryComp(_station, out var bank))
             return;

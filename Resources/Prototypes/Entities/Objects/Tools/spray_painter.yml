@@ -32,7 +32,7 @@
       air: '#03fcd3'
       mix: '#947507'
   - type: StaticPrice
-    price: 40
+    price: 20 # Polonium: was 40, cheaper so the paid YouTool can sell tools cheap without arbitrage
   - type: PhysicalComposition
     materialComposition:
       Steel: 100
@@ -84,4 +84,4 @@
       Steel: 10
       Plastic: 10
   - type: StaticPrice
-    price: 30
+    price: 8 # Polonium: was 30, cheaper so the paid YouTool can sell tools cheap without arbitrage

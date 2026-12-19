@@ -1,4 +1,5 @@
 using Content.Shared._Polonium.Economy;
+using Content.Shared.Cargo.Prototypes;
 using Content.Shared.Roles;
 using Content.Shared.Stacks;
 using Content.Shared.StationRecords;
@@ -61,6 +62,12 @@ public sealed partial class PersonalBankComponent : Component
     /// </summary>
     [DataField]
     public ProtoId<StackPrototype> Currency = "Credit";
+
+    /// <summary>
+    /// Bonuses and department contracts each department paid in the current pay cycle, for the limit on them.
+    /// </summary>
+    [ViewVariables]
+    public Dictionary<ProtoId<CargoAccountPrototype>, int> BonusesPaid = new();
 }
 
 /// <summary>

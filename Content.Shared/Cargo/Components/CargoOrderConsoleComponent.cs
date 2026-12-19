@@ -95,7 +95,7 @@ public sealed partial class CargoOrderConsoleComponent : Component
     // Polonium: only the head of the department withdraws or transfers its funds
     /// <summary>
     /// Access needed, on top of the console's own, to withdraw or transfer funds. Empty lets anyone who may use
-    /// the console do it. An emagged console ignores it.
+    /// the console do it. An access breaker erases it, together with the console's own access.
     /// </summary>
     [DataField, AutoNetworkedField]
     public HashSet<ProtoId<AccessLevelPrototype>> AccountActionAccess = new();

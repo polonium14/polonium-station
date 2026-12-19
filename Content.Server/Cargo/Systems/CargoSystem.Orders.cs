@@ -51,6 +51,16 @@ public sealed partial class CargoSystem
     [SubscribeLocalEvent]
     private void OnEmagged(Entity<CargoOrderConsoleComponent> ent, ref GotEmaggedEvent args)
     {
+        // Polonium: an access breaker erases the head's access for withdrawing and transfers too
+        if (_emag.CompareFlag(args.Type, EmagType.Access) && ent.Comp.AccountActionAccess.Count > 0)
+        {
+            ent.Comp.AccountActionAccess.Clear();
+            Dirty(ent);
+            args.Handled = true;
+            args.Repeatable = true;
+        }
+        // Polonium end
+
         if (!_emag.CompareFlag(args.Type, EmagType.Interaction))
             return;
 

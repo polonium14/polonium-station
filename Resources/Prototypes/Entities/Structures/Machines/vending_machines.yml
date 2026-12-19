@@ -112,6 +112,13 @@
   - type: Input
     context: "human"
   - type: Examiner
+  # Polonium: PaidVendingMachine adds its cash slot on init, so the slot's components are declared here,
+  # otherwise a paid machine gains them on spawn and PrototypeSaveTest fails
+  - type: ItemSlots
+  - type: ContainerContainer
+    containers:
+      paid_vending_cash: !type:ContainerSlot
+  # Polonium end
 
 - type: entity
   id: VendingMachine

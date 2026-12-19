@@ -4,6 +4,8 @@
   name: cigarette
   description: A roll of tobacco and nicotine.
   components:
+  - type: FixedCargoPrice # Polonium: a pack of 10 costs 40 in the paid cigarette machine, cargo would pay 5 a cigarette for the nicotine
+    price: 3
   - type: Sprite
     sprite: Objects/Consumable/Smokeables/Cigarettes/cigarette.rsi
     state: unlit-icon
@@ -31,6 +33,8 @@
   suffix: Soaked
   description: A roll of tobacco and nicotine soaked in some chemical.
   components:
+  - type: FixedCargoPrice # Polonium: Dan's soaked smokes (2-9 cigarettes) cost 25 in paid machines, the chemicals would sell for more
+    price: 2
   - type: Sprite
     sprite: Objects/Consumable/Smokeables/Cigarettes/cigarette.rsi
     state: unlit-icon

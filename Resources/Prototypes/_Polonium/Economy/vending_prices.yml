@@ -1,7 +1,10 @@
 # Prices in machines with PaidVendingMachine, paid from the personal account of the ID card the user carries.
 # An item costs the same in every paid machine. Items missing here are free, also in paid machines.
 # Food and drinks are paid but very cheap: drinks 5, snacks 10, meals 15. Hot drinks cost 15 because the cup
-# alone sells for 10. Other prices follow the item type and are never lower
+# alone sells for 10. Basic clothes are cheap too, so a passenger can dress from the starting balance: hats,
+# shoes, gloves and scarves 15, jumpsuits and bags 25. Basic tools (crowbar, wrench, screwdriver, wirecutter) cost 20,
+# because their cargo sell value was lowered for this. Luxury and strong items (insulated gloves, cigars,
+# the smuggler's satchel) cost a lot, so they are a spend for well-paid roles. Other prices follow the item type and are never lower
 # than 1.25 x the cargo sell value, so buying here and selling on a pallet always loses money.
 # PaidVendingTest checks that every item in a paid machine has a price here.
 
@@ -55,8 +58,8 @@
   items:
   - CheapLighter
   - DiscountDanLighter
-  - FoodBagel
-  - FoodBagelPoppy
+  - FoodBagelVended
+  - FoodBagelPoppyVended
   - FoodBakedBunHoney
   - FoodCondimentBottleKetchup
   - FoodDonutApple
@@ -90,66 +93,13 @@
   - PaperCNCSheet
   - PokerChip10000
   - ReagentContainerMayo
+  - SprayPainterAmmo
   - d6Dice
 
 - type: vendingPriceTier
   id: VendingPrice15
   price: 15
   items:
-  - ClothingHandsGlovesColorYellowBudget
-  - ClothingNeckAllyPin
-  - ClothingNeckAroacePin
-  - ClothingNeckAromanticPin
-  - ClothingNeckAsexualPin
-  - ClothingNeckAutismPin
-  - ClothingNeckBisexualPin
-  - ClothingNeckGayPin
-  - ClothingNeckGenderfluidPin
-  - ClothingNeckGenderqueerPin
-  - ClothingNeckGoldAutismPin
-  - ClothingNeckIntersexPin
-  - ClothingNeckLGBTPin
-  - ClothingNeckLesbianPin
-  - ClothingNeckNonBinaryPin
-  - ClothingNeckOmnisexualPin
-  - ClothingNeckPansexualPin
-  - ClothingNeckPluralPin
-  - ClothingNeckTransPin
-  - DrinkCafeLatte
-  - DrinkGreenTea
-  - DrinkHellRamen
-  - DrinkHotCoco
-  - DrinkHotCoffee
-  - DrinkNothing
-  - DrinkRamen
-  - DrinkTeacup
-  - FoodBakedDumplings
-  - FoodBurgerCarp
-  - FoodPoppy
-  - FoodSnackChowMein
-  - FoodSnackDanDanNoodles
-  - FoodSoupMiso
-  - HappyHonk
-  - HappyHonkCluwne
-  - HappyHonkMime
-  - HappyHonkNukie
-
-- type: vendingPriceTier
-  id: VendingPrice25
-  price: 25
-  items:
-  - AloeSeeds
-  - AmbrosiaVulgarisSeeds
-  - AppleSeeds
-  - BananaSeeds
-  - BerrySeeds
-  - BooksBag
-  - CabbageSeeds
-  - CardBoxBlack
-  - CarrotSeeds
-  - ChanterelleSeeds
-  - CherrySeeds
-  - ChiliSeeds
   - ClothingEyesBlindfold
   - ClothingEyesGlasses
   - ClothingEyesGlassesCheapSunglasses
@@ -163,6 +113,11 @@
   - ClothingHandsGlovesColorRed
   - ClothingHandsGlovesColorTeal
   - ClothingHandsGlovesColorWhite
+  - ClothingHeadBandBlack
+  - ClothingHeadBandBlue
+  - ClothingHeadBandGreen
+  - ClothingHeadBandRed
+  - ClothingHeadBandSkull
   - ClothingHeadFishCap
   - ClothingHeadHatBeret
   - ClothingHeadHatBeretFrench
@@ -200,6 +155,23 @@
   - ClothingHeadPropellerHat
   - ClothingHeadRastaHat
   - ClothingMultipleHeadphones
+  - ClothingNeckAllyPin
+  - ClothingNeckAroacePin
+  - ClothingNeckAromanticPin
+  - ClothingNeckAsexualPin
+  - ClothingNeckAutismPin
+  - ClothingNeckBisexualPin
+  - ClothingNeckGayPin
+  - ClothingNeckGenderfluidPin
+  - ClothingNeckGenderqueerPin
+  - ClothingNeckGoldAutismPin
+  - ClothingNeckIntersexPin
+  - ClothingNeckLGBTPin
+  - ClothingNeckLesbianPin
+  - ClothingNeckNonBinaryPin
+  - ClothingNeckOmnisexualPin
+  - ClothingNeckPansexualPin
+  - ClothingNeckPluralPin
   - ClothingNeckScarfStripedAce
   - ClothingNeckScarfStripedAro
   - ClothingNeckScarfStripedAroace
@@ -220,7 +192,7 @@
   - ClothingNeckScarfStripedRainbow
   - ClothingNeckScarfStripedRed
   - ClothingNeckScarfStripedTrans
-  - ClothingNeckStethoscope
+  - ClothingNeckTransPin
   - ClothingShoesBootsCowboyBlack
   - ClothingShoesBootsCowboyBrown
   - ClothingShoesBootsCowboyWhite
@@ -237,97 +209,63 @@
   - ClothingShoesSandalsWhiteSocks
   - ClothingUnderSocksBee
   - ClothingUnderSocksCoder
-  - CocoaSeeds
-  - CornSeeds
-  - CottonSeeds
-  - DiceBag
-  - EggplantSeeds
-  - FlyAmanitaSeeds
-  - GalaxythistleSeeds
-  - GarlicSeeds
-  - GrapeSeeds
-  - GrassBattlemap
-  - GroundTobacco
-  - Igniter
-  - LemonSeeds
-  - Lighter
-  - LimeSeeds
-  - LingzhiSeeds
-  - MoonBattlemap
-  - OatSeeds
-  - OnionRedSeeds
-  - OnionSeeds
-  - OrangeSeeds
-  - PeaSeeds
-  - PineappleSeeds
-  - PoppySeeds
-  - PotatoSeeds
-  - PumpkinSeeds
-  - RiceSeeds
-  - SandBattlemap
-  - Saw
-  - ShipBattlemap
-  - SnowBattlemap
-  - SoybeanSeeds
-  - SugarcaneSeeds
-  - TeaPlantSeeds
-  - TobaccoSeeds
-  - TomatoSeeds
-  - Tourniquet
-  - TowercapSeeds
-  - ToyHammer
-  - WatermelonSeeds
-  - WheatSeeds
+  - DrinkCafeLatte
+  - DrinkGreenTea
+  - DrinkHellRamen
+  - DrinkHotCoco
+  - DrinkHotCoffee
+  - DrinkNothing
+  - DrinkRamen
+  - DrinkTeacup
+  - FoodBakedDumplingsVended
+  - FoodBurgerCarpVended
+  - FoodPoppy
+  - FoodSnackChowMein
+  - FoodSnackDanDanNoodles
+  - FoodSoupMisoVended
+  - HappyHonk
+  - HappyHonkCluwne
+  - HappyHonkMime
+  - HappyHonkNukie
 
 - type: vendingPriceTier
-  id: VendingPrice30
-  price: 30
+  id: VendingPrice20
+  price: 20
   items:
   - Crowbar
+  - NetworkConfigurator
+  - Screwdriver
+  - Wirecutter
   - Wrench
 
 - type: vendingPriceTier
-  id: VendingPrice35
-  price: 35
+  id: VendingPrice25
+  price: 25
   items:
-  - ClothingHeadBandBlack
-  - ClothingHeadBandBlue
-  - ClothingHeadBandGreen
-  - ClothingHeadBandRed
-  - ClothingHeadBandSkull
-  - ClothingMaskBlushingClown
-  - ClothingMaskBlushingMime
-  - ClothingMaskJoy
-  - ClothingMaskNeckGaiter
-  - ClothingMaskSadMime
-  - ClothingMaskScaredMime
-  - MaskaWielkiegoPolaka
-
-- type: vendingPriceTier
-  id: VendingPrice40
-  price: 40
-  items:
-  - CigPackMixed
-  - ClothingBeltStorageWaistbag
-  - Screwdriver
-  - SprayPainterAmmo
-  - Wirecutter
-
-- type: vendingPriceTier
-  id: VendingPrice50
-  price: 50
-  items:
+  - AloeSeeds
+  - AmbrosiaVulgarisSeeds
+  - AppleSeeds
   - BackgammonBoard
+  - BananaSeeds
   - Basketball
-  - BedsheetRainbow
+  - BerrySeeds
+  - BooksBag
+  - CabbageSeeds
+  - CardBoxBlack
+  - CarrotSeeds
+  - ChanterelleSeeds
   - CheckerBoard
+  - CherrySeeds
   - ChessBoard
+  - ChiliSeeds
+  - CigPackMixed
   - ClothingBackpack
   - ClothingBackpackDuffel
   - ClothingBackpackSatchel
   - ClothingBackpackSatchelLeather
+  - ClothingBeltStorageWaistbag
+  - ClothingNeckStethoscope
   - ClothingRandomSpawner
-  - ClothingShoesBootsCowboyFancy
   - ClothingUniformColorRainbow
   - ClothingUniformJumpskirtCasualBlue
   - ClothingUniformJumpskirtCasualGreen
@@ -373,42 +311,94 @@
   - ClothingUniformJumpsuitKimono
   - ClothingUniformJumpsuitTacticool
   - ClothingUniformRandomShorts
+  - CocoaSeeds
+  - CornSeeds
+  - CottonSeeds
+  - DiceBag
+  - EggplantSeeds
+  - FlyAmanitaSeeds
+  - GalaxythistleSeeds
+  - GarlicSeeds
+  - GrapeSeeds
+  - GrassBattlemap
+  - GroundTobacco
+  - Igniter
+  - LemonSeeds
+  - Lighter
+  - LimeSeeds
+  - LingzhiSeeds
+  - MoonBattlemap
+  - OatSeeds
+  - OnionRedSeeds
+  - OnionSeeds
+  - OrangeSeeds
+  - ParchisBoard
+  - PeaSeeds
+  - PineappleSeeds
+  - PoppySeeds
+  - PotatoSeeds
+  - PumpkinSeeds
+  - RiceSeeds
+  - SandBattlemap
+  - Saw
+  - ShipBattlemap
+  - SnowBattlemap
+  - SoybeanSeeds
+  - SprayPainter
+  - SugarcaneSeeds
+  - TeaPlantSeeds
+  - TobaccoSeeds
+  - TomatoSeeds
+  - Tourniquet
+  - TowercapSeeds
+  - ToyHammer
+  - WatermelonSeeds
+  - WheatSeeds
+
+- type: vendingPriceTier
+  id: VendingPrice35
+  price: 35
+  items:
+  - ClothingMaskBlushingClown
+  - ClothingMaskBlushingMime
+  - ClothingMaskJoy
+  - ClothingMaskNeckGaiter
+  - ClothingMaskSadMime
+  - ClothingMaskScaredMime
+  - MaskaWielkiegoPolaka
+
+- type: vendingPriceTier
+  id: VendingPrice40
+  price: 40
+  items:
+  - CigPackBlack
+  - CigPackBlue
+  - CigPackGreen
+  - CigPackRed
+  - Welder
+
+- type: vendingPriceTier
+  id: VendingPrice50
+  price: 50
+  items:
+  - BedsheetRainbow
+  - ClothingHandsGlovesColorYellowBudget
+  - ClothingShoesBootsCowboyFancy
   - FlashlightLantern
   - FlippoLighter
   - Magic9Ball
-  - ParchisBoard
+  - Multitool
   - PlushieSharkBlue
   - PlushieSharkGrey
   - PlushieSharkPink
   - ProximitySensor
   - RemoteSignaller
   - SmokingPipeFilledTobacco
-  - SprayPainter
-  - Welder
-
-- type: vendingPriceTier
-  id: VendingPrice65
-  price: 65
-  items:
-  - CigPackBlack
-  - CigPackBlue
-  - CigPackGreen
-  - CigPackRed
-
-- type: vendingPriceTier
-  id: VendingPrice70
-  price: 70
-  items:
-  - Multitool
-  - NetworkConfigurator
 
 - type: vendingPriceTier
   id: VendingPrice75
   price: 75
   items:
-  - CigarGold
-  - ClothingBackpackSatchelSmugglerUnanchored
-  - ClothingShoesBling
   - NanotrasenFlippo
   - Vape
 
@@ -434,7 +424,6 @@
   id: VendingPrice100
   price: 100
   items:
-  - CigarCase
   - ClothingOuterClownPriest
   - ClothingOuterCoatBomber
   - ClothingOuterCoatTrench
@@ -462,7 +451,6 @@
   - CostumeBundleSkub
   - CostumeBundleWitch
   - GasAnalyzer
-  - LuxuryPen
   - MysteryFigureBox
 
 - type: vendingPriceTier
@@ -475,8 +463,28 @@
   id: VendingPrice150
   price: 150
   items:
-  - ClothingHandsGlovesColorYellow
+  - CigarGold
+  - ClothingShoesBling
   - CostumeBundleYakuza
+
+- type: vendingPriceTier
+  id: VendingPrice200
+  price: 200
+  items:
+  - CigarCase
+  - LuxuryPen
+
+- type: vendingPriceTier
+  id: VendingPrice250
+  price: 250
+  items:
+  - ClothingBackpackSatchelSmugglerUnanchored
+
+- type: vendingPriceTier
+  id: VendingPrice300
+  price: 300
+  items:
+  - ClothingHandsGlovesColorYellow
 
 - type: vendingPriceTier
   id: VendingPrice625

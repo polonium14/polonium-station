@@ -109,6 +109,7 @@ public sealed partial class PaydaySystem : EntitySystem
     {
         station.Comp.CycleStarted = true;
         station.Comp.SubsidyPaid = false;
+        station.Comp.BonusesPaid.Clear();
         station.Comp.NextPayday = _timing.CurTime + _interval;
     }
 

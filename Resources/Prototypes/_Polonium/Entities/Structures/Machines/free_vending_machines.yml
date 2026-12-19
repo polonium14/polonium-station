@@ -1,0 +1,19 @@
+# Free versions of vending machines that are paid on this fork, for places where nobody can pay or the items are work equipment.
+
+- type: entity
+  parent: VendingMachineSeedsUnlocked
+  id: VendingMachineSeedsFree
+  suffix: Free, Prison
+  components:
+  - type: PaidVendingMachine # prisoners can't pay, so the seeds for the prison garden are free and the machine stays unlocked
+    allItemsFree: true
+
+- type: entity
+  parent: VendingMachineYouTool
+  id: VendingMachineYouToolFree
+  suffix: Free, Engineering
+  components:
+  - type: PaidVendingMachine # tools are work equipment for Engineering, so they don't pay for them
+    allItemsFree: true
+  - type: AccessReader
+    access: [["Engineering"]]
