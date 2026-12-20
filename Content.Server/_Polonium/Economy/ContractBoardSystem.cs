@@ -131,6 +131,7 @@ public sealed partial class ContractBoardSystem : EntitySystem
             Reward = reward,
             PosterDepartment = department,
             PosterName = _bank.DepartmentName(department),
+            PosterMind = GetMind(user),
             PayCycle = _bank.GetPayCycle(station),
         };
         board.Contracts.Add(added);

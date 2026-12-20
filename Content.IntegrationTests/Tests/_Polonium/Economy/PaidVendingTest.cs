@@ -21,6 +21,7 @@ using Content.Shared.Stacks;
 using Content.Shared.Mind;
 using Content.Shared.Roles;
 using Content.Shared.Station.Components;
+using Content.Shared.Stunnable;
 using Content.Shared.VendingMachines;
 using Content.Shared.VendingMachines.Components;
 using NUnit.Framework;
@@ -432,6 +433,17 @@ public sealed class PaidVendingTest : GameTest
                 new PaidVendEjectCashMessage { Actor = bob, UiKey = VendingMachineUiKey.Key });
             Assert.That(itemSlots.TryEjectToHands(machine, slot!, bob), Is.False, "Nor with the slot's eject verb.");
             Assert.That(paid.GetCredit(machine), Is.EqualTo(100), "Nobody takes someone else's cash out.");
+
+            // If the owner can't pick the cash up, ejecting or closing keeps it theirs instead of freeing it for others.
+            var paidComp = entMan.GetComponent<PaidVendingMachineComponent>(machine);
+            entMan.AddComponent<StunnedComponent>(alice);
+            entMan.EventBus.RaiseLocalEvent(machine,
+                new PaidVendEjectCashMessage { Actor = alice, UiKey = VendingMachineUiKey.Key });
+            ui.CloseUi(machine, VendingMachineUiKey.Key, alice);
+            Assert.That(paid.GetCredit(machine), Is.EqualTo(100), "Failed eject leaves the cash in the machine.");
+            Assert.That(paid.CanUseCash((machine, paidComp), bob), Is.False, "Failed eject keeps the cash owned by the customer.");
+            entMan.RemoveComponent<StunnedComponent>(alice);
+            ui.OpenUi(machine, VendingMachineUiKey.Key, alice);
 
             ui.CloseUi(machine, VendingMachineUiKey.Key, alice);
             Assert.That(paid.GetCredit(machine), Is.Zero, "Closing the window gives the cash back.");

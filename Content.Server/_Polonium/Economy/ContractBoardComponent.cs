@@ -65,7 +65,8 @@ public sealed class BankContract
     public string PosterName = string.Empty;
 
     /// <summary>
-    /// Mind of whoever posted a personal contract. An arbiter who posted it can't settle it even without the card.
+    /// Mind of whoever posted the contract. An arbiter who posted it can't settle it even without the card
+    /// or when they posted it for a department.
     /// </summary>
     [ViewVariables]
     public EntityUid? PosterMind;

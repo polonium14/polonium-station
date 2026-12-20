@@ -210,14 +210,11 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
     {
         ForgetCard(ent, args.Actor);
 
-        if (ent.Comp.CashOwner != args.Actor)
+        if (!_net.IsServer || ent.Comp.CashOwner != args.Actor)
             return;
 
         // The server gives the cash back: a closed window isn't predicted.
-        if (_net.IsServer && _itemSlots.TryGetSlot(ent.Owner, CashSlot, out var slot) && slot.HasItem)
-            _itemSlots.TryEjectToHands(ent.Owner, slot, args.Actor);
-
-        SetCashOwner(ent, null);
+        TryReturnCash(ent, args.Actor);
     }
 
     protected void ForgetCard(Entity<PaidVendingMachineComponent> ent, EntityUid user)
@@ -234,8 +231,20 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
             return;
         }
 
-        if (_itemSlots.TryGetSlot(ent.Owner, CashSlot, out var slot) && slot.HasItem)
-            _itemSlots.TryEjectToHands(ent.Owner, slot, args.Actor);
+        TryReturnCash(ent, args.Actor);
+    }
+
+    /// <summary>
+    /// Gives the cash in the slot back to the user and clears ownership only if the slot is now empty.
+    /// </summary>
+    private void TryReturnCash(Entity<PaidVendingMachineComponent> ent, EntityUid user)
+    {
+        if (_itemSlots.TryGetSlot(ent.Owner, CashSlot, out var slot)
+            && slot.HasItem
+            && !_itemSlots.TryEjectToHands(ent.Owner, slot, user))
+        {
+            return;
+        }
 
         SetCashOwner(ent, null);
     }

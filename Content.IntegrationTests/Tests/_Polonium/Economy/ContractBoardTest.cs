@@ -204,6 +204,7 @@ public sealed class ContractBoardTest : GameTest
             var posterBody = Body("Zleceniodawca");
             var takerBody = Body("Wykonawca");
             var arbiterBody = Body("Kierownik");
+            var otherArbiterBody = Body("Inny kierownik");
 
             Assert.Multiple(() =>
             {
@@ -220,10 +221,14 @@ public sealed class ContractBoardTest : GameTest
                 Assert.That(contracts.TryPostForDepartment(station, Engineering, "Napraw silnik", "", 50, "Szef", arbiterBody), Is.Null);
                 contract = contracts.GetContracts(stationUid)[0];
                 Assert.That(contracts.TryAct(station, taker, contract.Id, contract.Revision, BankContractAction.Take, false, takerBody), Is.Null);
+                Assert.That(contracts.TryAct(station, arbiter, contract.Id, contract.Revision, BankContractAction.PayTaker, true, arbiterBody), Is.Not.Null,
+                    "An arbiter who posted a department's contract can't settle it for the taker.");
+                Assert.That(contracts.TryAct(station, arbiter, contract.Id, contract.Revision, BankContractAction.RefundPoster, true, arbiterBody), Is.Not.Null,
+                    "An arbiter who posted a department's contract can't refund it to the department as an arbiter.");
                 Assert.That(contracts.TryActForDepartment(station, Engineering, contract.Id, contract.Revision, BankContractAction.Confirm,
                     new HashSet<int>(), takerBody), Is.Not.Null, "Whoever took it can't confirm it for the department without its card.");
-                Assert.That(contracts.TryActForDepartment(station, Engineering, contract.Id, contract.Revision, BankContractAction.Confirm,
-                    new HashSet<int>(), arbiterBody), Is.Null);
+                Assert.That(contracts.TryAct(station, arbiter, contract.Id, contract.Revision, BankContractAction.PayTaker, true, otherArbiterBody), Is.Null,
+                    "Another arbiter settles a department's contract.");
             });
         });
     }
