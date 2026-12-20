@@ -55,7 +55,11 @@ namespace Content.Client.Cargo.UI
         public event Action? OnAccountsRefresh;
 
         private bool _canUseAccounts;
-        private readonly HashSet<EntityUid> _carriedAccess = new();
+
+        /// <summary>
+        /// The cards the user carried when the last accounts state came.
+        /// </summary>
+        private readonly HashSet<EntityUid> _stateAccess = new();
 
         /// <summary>
         /// Seconds since the last access check, starting full so the first frame checks.
@@ -376,7 +380,7 @@ namespace Content.Client.Cargo.UI
                                  && _accounting.TryGetScope((_owner, accounting), accountsUser, out _, out _);
             // What they manage, which accounts are their own and which contracts they took follow the cards they
             // carry, so another card needs a new state even when the tabs stay.
-            var refresh = _accounting.UpdateCarriedAccess(_player.LocalEntity, _carriedAccess);
+            var refresh = _accounting.CarriedAccessDiffers(_player.LocalEntity, _stateAccess);
             if (canUseAccounts != _canUseAccounts)
             {
                 _canUseAccounts = canUseAccounts;
@@ -388,6 +392,17 @@ namespace Content.Client.Cargo.UI
             if (canUseAccounts && refresh)
                 OnAccountsRefresh?.Invoke();
             // Polonium end
+        }
+
+        // Polonium
+        /// <summary>
+        /// Shows a new state of the accounts and contracts tabs and remembers the cards it came with.
+        /// </summary>
+        public void UpdateAccountsState(AccountingConsoleUiState state)
+        {
+            _accounting.GetCarriedAccess(_player.LocalEntity, _stateAccess);
+            AccountsPanel.UpdateState(state);
+            ContractsPanel.UpdateState(state);
         }
 
         // Polonium

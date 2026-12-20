@@ -158,10 +158,7 @@ namespace Content.Client.Cargo.BUI
             base.ReceiveMessage(message);
 
             if (message is AccountingConsoleStateMessage accounts)
-            {
-                _menu?.AccountsPanel.UpdateState(accounts.State);
-                _menu?.ContractsPanel.UpdateState(accounts.State);
-            }
+                _menu?.UpdateAccountsState(accounts.State);
         }
         // Polonium end
 

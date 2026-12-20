@@ -25,7 +25,11 @@ public sealed partial class FundingAllocationMenu
     private AccountingConsoleSystem _accounting = default!;
     private EntityUid _owner;
     private bool _canUseAccounts;
-    private readonly HashSet<EntityUid> _carriedAccess = new();
+
+    /// <summary>
+    /// The cards the user carried when the last accounts state came.
+    /// </summary>
+    private readonly HashSet<EntityUid> _stateAccess = new();
 
     /// <summary>
     /// Seconds since the last access check, starting full so the first frame checks.
@@ -53,6 +57,15 @@ public sealed partial class FundingAllocationMenu
         _owner = owner;
     }
 
+    /// <summary>
+    /// Shows a new state of the accounts tab and remembers the cards it came with.
+    /// </summary>
+    public void UpdateAccountsState(AccountingConsoleUiState state)
+    {
+        _accounting.GetCarriedAccess(_player.LocalEntity, _stateAccess);
+        AccountsPanel.UpdateState(state);
+    }
+
     private void UpdateAccountsTab(float frameTime)
     {
         _sinceAccessCheck += frameTime;
@@ -66,7 +79,7 @@ public sealed partial class FundingAllocationMenu
                              && _entityManager.TryGetComponent<AccountingConsoleComponent>(_owner, out var accounting)
                              && _accounting.TryGetScope((_owner, accounting), user, out _, out _);
         // Another card can change what they manage and which account is their own while the tab stays.
-        if (_accounting.UpdateCarriedAccess(_player.LocalEntity, _carriedAccess) && canUseAccounts && _canUseAccounts)
+        if (_accounting.CarriedAccessDiffers(_player.LocalEntity, _stateAccess) && canUseAccounts && _canUseAccounts)
             OnAccountsRefresh?.Invoke();
 
         if (canUseAccounts == _canUseAccounts)

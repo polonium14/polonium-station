@@ -4,6 +4,7 @@ using Content.Shared.Administration.Logs;
 using Content.Shared.Cargo.Prototypes;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
+using Content.Shared.Mind;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 
@@ -21,6 +22,7 @@ public sealed partial class ContractBoardSystem : EntitySystem
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private ISharedAdminLogManager _adminLog = default!;
     [Dependency] private PersonalBankSystem _bank = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
 
     private int _minReward;
     private int _maxOpen;
@@ -80,6 +82,7 @@ public sealed partial class ContractBoardSystem : EntitySystem
             Reward = reward,
             PosterAccount = account.Number,
             PosterName = account.OwnerName,
+            PosterMind = GetMind(user),
         };
         board.Contracts.Add(added);
 
@@ -192,12 +195,13 @@ public sealed partial class ContractBoardSystem : EntitySystem
         var mine = contract.PosterAccount == account.Number;
         var takenByMe = contract.TakerAccount == account.Number;
 
-        // An arbiter can't settle a contract they posted or took with another card they carry either.
+        // An arbiter can't settle a contract they posted or took, with another card they carry or none at all.
         if (arbiter && (action == BankContractAction.PayTaker || action == BankContractAction.RefundPoster))
         {
             var carried = _bank.GetCarriedAccounts(user);
             if (contract.PosterAccount is { } poster && carried.Contains(poster)
-                || contract.TakerAccount is { } taker && carried.Contains(taker))
+                || contract.TakerAccount is { } taker && carried.Contains(taker)
+                || IsParty(contract, user))
                 return "contract-board-error-not-allowed";
         }
 
@@ -212,6 +216,7 @@ public sealed partial class ContractBoardSystem : EntitySystem
                 contract.Status = BankContractStatus.Taken;
                 contract.TakerAccount = account.Number;
                 contract.TakerName = account.OwnerName;
+                contract.TakerMind = GetMind(user);
                 contract.Revision++;
                 Log(user, contract, $"took it with account {account.Number} ({account.OwnerName})");
                 Changed(station);
@@ -221,6 +226,7 @@ public sealed partial class ContractBoardSystem : EntitySystem
                 contract.Status = BankContractStatus.Open;
                 contract.TakerAccount = null;
                 contract.TakerName = null;
+                contract.TakerMind = null;
                 contract.Revision++;
                 Log(user, contract, "gave it up");
                 Changed(station);
@@ -274,16 +280,39 @@ public sealed partial class ContractBoardSystem : EntitySystem
                 Log(user, contract, "withdrew");
                 return null;
 
-            // A head who took the department's contract can't pay themselves from the department's money.
+            // A head who took the department's contract can't pay themselves from the department's money,
+            // also after putting away the card they took it with.
             case BankContractAction.Confirm when contract.Status == BankContractStatus.Taken
                                                  && contract.TakerAccount is { } taker
-                                                 && !ownAccounts.Contains(taker):
+                                                 && !ownAccounts.Contains(taker)
+                                                 && !IsTaker(contract, user):
                 Finish(station, board, contract, payTaker: true);
                 Log(user, contract, "confirmed it", LogImpact.Medium);
                 return null;
         }
 
         return "contract-board-error-not-allowed";
+    }
+
+    /// <summary>
+    /// Whether <paramref name="user"/> took the contract, whichever cards they carry now.
+    /// </summary>
+    public bool IsTaker(BankContract contract, EntityUid user)
+    {
+        return contract.TakerMind is { } taker && GetMind(user) == taker;
+    }
+
+    /// <summary>
+    /// Whether <paramref name="user"/> posted or took the contract, whichever cards they carry now.
+    /// </summary>
+    private bool IsParty(BankContract contract, EntityUid user)
+    {
+        return IsTaker(contract, user) || contract.PosterMind is { } poster && GetMind(user) == poster;
+    }
+
+    private EntityUid? GetMind(EntityUid user)
+    {
+        return _mind.TryGetMind(user, out var mind, out _) ? mind : null;
     }
 
     /// <summary>

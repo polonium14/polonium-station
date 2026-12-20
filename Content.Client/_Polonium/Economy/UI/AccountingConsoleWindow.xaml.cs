@@ -19,7 +19,11 @@ public sealed partial class AccountingConsoleWindow : FancyWindow
     private readonly AccountingConsoleSystem _accounting;
     private EntityUid _owner;
     private bool? _canManage;
-    private readonly HashSet<EntityUid> _carriedAccess = new();
+
+    /// <summary>
+    /// The cards the user carried when the last state came.
+    /// </summary>
+    private readonly HashSet<EntityUid> _stateAccess = new();
 
     /// <summary>
     /// Seconds since the last access check, starting full so the first frame checks.
@@ -43,6 +47,15 @@ public sealed partial class AccountingConsoleWindow : FancyWindow
         _owner = owner;
     }
 
+    /// <summary>
+    /// Shows a new state from the server and remembers the cards it came with.
+    /// </summary>
+    public void UpdateState(AccountingConsoleUiState state)
+    {
+        _accounting.GetCarriedAccess(_player.LocalEntity, _stateAccess);
+        Panel.UpdateState(state);
+    }
+
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
@@ -58,7 +71,7 @@ public sealed partial class AccountingConsoleWindow : FancyWindow
                         && _entMan.TryGetComponent<AccountingConsoleComponent>(_owner, out var console)
                         && _accounting.TryGetScope((_owner, console), user, out _, out _);
         // Another card can change what they manage without taking their access away.
-        var cardsChanged = _accounting.UpdateCarriedAccess(_player.LocalEntity, _carriedAccess);
+        var cardsChanged = _accounting.CarriedAccessDiffers(_player.LocalEntity, _stateAccess);
         if (_canManage is { } previous && (previous != canManage || cardsChanged))
             OnAccessChanged?.Invoke();
 

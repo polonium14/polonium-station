@@ -26,6 +26,6 @@ public sealed partial class AccountingConsoleBoundUserInterface(EntityUid owner,
         base.ReceiveMessage(message);
 
         if (message is AccountingConsoleStateMessage accounts)
-            _window?.Panel.UpdateState(accounts.State);
+            _window?.UpdateState(accounts.State);
     }
 }

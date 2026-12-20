@@ -36,7 +36,7 @@ public sealed class FundingAllocationConsoleBoundUserInterface(EntityUid owner, 
         base.ReceiveMessage(message);
 
         if (message is AccountingConsoleStateMessage accounts)
-            _menu?.AccountsPanel.UpdateState(accounts.State);
+            _menu?.UpdateAccountsState(accounts.State);
     }
     // Polonium end
 

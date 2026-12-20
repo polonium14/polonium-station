@@ -166,6 +166,68 @@ public sealed class ContractBoardTest : GameTest
         });
     }
 
+    /// <summary>
+    /// Whoever took or posted a contract can't settle it as an arbiter, nor confirm a department's contract they took,
+    /// even without carrying the card of the account in the contract.
+    /// </summary>
+    [Test]
+    public async Task PartiesCantSettleWithoutTheirCard()
+    {
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+
+        var bank = entMan.System<PersonalBankSystem>();
+        var cargo = entMan.System<CargoSystem>();
+        var contracts = entMan.System<ContractBoardSystem>();
+        var minds = entMan.System<SharedMindSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var stationUid = entMan.Spawn();
+            entMan.AddComponent<StationBankAccountComponent>(stationUid);
+            Entity<PersonalBankComponent> station = (stationUid, entMan.AddComponent<PersonalBankComponent>(stationUid));
+            cargo.TrySetBankAccount(stationUid, Engineering, 1000);
+
+            var poster = OpenAccount(entMan, bank, station, "Zleceniodawca");
+            var taker = OpenAccount(entMan, bank, station, "Wykonawca");
+            var arbiter = OpenAccount(entMan, bank, station, "Kierownik");
+            bank.AdjustBalance(station, poster, 1000 - poster.Balance, PersonalBankTransactionKind.AdminAdjustment);
+
+            // Bodies with their own minds, carrying no cards, so only the mind ties them to the contract.
+            EntityUid Body(string name)
+            {
+                var body = entMan.Spawn(null, MapCoordinates.Nullspace);
+                minds.TransferTo(minds.CreateMind(null, name), body);
+                return body;
+            }
+
+            var posterBody = Body("Zleceniodawca");
+            var takerBody = Body("Wykonawca");
+            var arbiterBody = Body("Kierownik");
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(contracts.TryPost(station, poster, "Sporne", "", 50, posterBody), Is.Null);
+                var contract = contracts.GetContracts(stationUid)[0];
+                Assert.That(contracts.TryAct(station, taker, contract.Id, contract.Revision, BankContractAction.Take, false, takerBody), Is.Null);
+                Assert.That(contracts.TryAct(station, arbiter, contract.Id, contract.Revision, BankContractAction.PayTaker, true, takerBody), Is.Not.Null,
+                    "An arbiter who took the contract can't pay themselves without its card.");
+                Assert.That(contracts.TryAct(station, arbiter, contract.Id, contract.Revision, BankContractAction.RefundPoster, true, posterBody), Is.Not.Null,
+                    "An arbiter who posted the contract can't refund it to themselves without its card.");
+                Assert.That(contracts.TryAct(station, arbiter, contract.Id, contract.Revision, BankContractAction.RefundPoster, true, arbiterBody), Is.Null,
+                    "Someone else settles it.");
+
+                Assert.That(contracts.TryPostForDepartment(station, Engineering, "Napraw silnik", "", 50, "Szef", arbiterBody), Is.Null);
+                contract = contracts.GetContracts(stationUid)[0];
+                Assert.That(contracts.TryAct(station, taker, contract.Id, contract.Revision, BankContractAction.Take, false, takerBody), Is.Null);
+                Assert.That(contracts.TryActForDepartment(station, Engineering, contract.Id, contract.Revision, BankContractAction.Confirm,
+                    new HashSet<int>(), takerBody), Is.Not.Null, "Whoever took it can't confirm it for the department without its card.");
+                Assert.That(contracts.TryActForDepartment(station, Engineering, contract.Id, contract.Revision, BankContractAction.Confirm,
+                    new HashSet<int>(), arbiterBody), Is.Null);
+            });
+        });
+    }
+
     private static PersonalBankAccount OpenAccount(IEntityManager entMan,
         PersonalBankSystem bank,
         Entity<PersonalBankComponent> station,

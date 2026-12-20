@@ -491,7 +491,7 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
             && TryComp<PersonalBankComponent>(station, out var stationBank))
         {
             // Every card counts here, even for full access: nobody confirms a payment to themselves.
-            FillContracts(state, (station.Value, stationBank), department, _bank.GetCarriedAccounts(holder.Value));
+            FillContracts(state, (station.Value, stationBank), department, _bank.GetCarriedAccounts(holder.Value), holder.Value);
         }
 
         return state;
@@ -500,7 +500,8 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
     private void FillContracts(AccountingConsoleUiState state,
         Entity<PersonalBankComponent> station,
         ProtoId<CargoAccountPrototype> department,
-        HashSet<int> own)
+        HashSet<int> own,
+        EntityUid holder)
     {
         state.DepartmentLimit = _bank.GetBonusLimit(station, department);
         state.ContractMinReward = _contracts.MinReward;
@@ -512,7 +513,8 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
                 continue;
 
             var entry = _contracts.ToEntry(contracts[i], null);
-            entry.TakenByMe = contracts[i].TakerAccount is { } taker && own.Contains(taker);
+            entry.TakenByMe = contracts[i].TakerAccount is { } taker && own.Contains(taker)
+                              || _contracts.IsTaker(contracts[i], holder);
             state.Contracts.Add(entry);
         }
     }

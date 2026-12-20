@@ -64,6 +64,12 @@ public sealed class BankContract
     [ViewVariables]
     public string PosterName = string.Empty;
 
+    /// <summary>
+    /// Mind of whoever posted a personal contract. An arbiter who posted it can't settle it even without the card.
+    /// </summary>
+    [ViewVariables]
+    public EntityUid? PosterMind;
+
     [ViewVariables]
     public BankContractStatus Status;
 
@@ -75,6 +81,13 @@ public sealed class BankContract
 
     [ViewVariables]
     public string? TakerName;
+
+    /// <summary>
+    /// Mind of whoever took the contract, while it is taken. They can't confirm or settle it even after putting
+    /// away the card of <see cref="TakerAccount"/>.
+    /// </summary>
+    [ViewVariables]
+    public EntityUid? TakerMind;
 
     /// <summary>
     /// Goes up whenever someone takes or gives up the contract. A PDA sends the revision it showed, so
