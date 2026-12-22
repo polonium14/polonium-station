@@ -12,8 +12,8 @@ perishable-3-nonmob = [color=red]{ CAPITALIZE(SUBJECT($target)) } nie jest zbytn
 ## Rotting
 
 rotting-rotting = [color=orange]{ CAPITALIZE(POSS-ADJ($target)) } zwłoki gniją![/color]
-rotting-bloated = [color=orangered]{ CAPITALIZE(POSS-ADJ($target)) } zwłoki są wzdetę![/color]
-rotting-extremely-bloated = [color=red]{ CAPITALIZE(POSS-ADJ($target)) } zwłoki są bardzo wzdetę![/color]
+rotting-bloated = [color=orangered]{ CAPITALIZE(POSS-ADJ($target)) } zwłoki są wzdęte![/color]
+rotting-extremely-bloated = [color=red]{ CAPITALIZE(POSS-ADJ($target)) } zwłoki są bardzo wzdęte![/color]
 rotting-rotting-nonmob = [color=orange]{ CAPITALIZE(SUBJECT($target)) } gnije![/color]
-rotting-bloated-nonmob = [color=orangered]{ CAPITALIZE(SUBJECT($target)) } jest wzdetę![/color]
-rotting-extremely-bloated-nonmob = [color=red]{ CAPITALIZE(SUBJECT($target)) } jest bardzo wzdetę![/color]
+rotting-bloated-nonmob = [color=orangered]{ CAPITALIZE(SUBJECT($target)) } jest wzdęte![/color]
+rotting-extremely-bloated-nonmob = [color=red]{ CAPITALIZE(SUBJECT($target)) } jest bardzo wzdęte![/color]
