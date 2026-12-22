@@ -1,0 +1,183 @@
+using System.Linq;
+using Content.Server.Research.Systems;
+using Content.Shared._Polonium.Research;
+using Content.Shared.CCVar;
+using Content.Shared.GameTicking;
+using Content.Shared.Research.Components;
+using Content.Shared.Research.Prototypes;
+using Robust.Shared.Configuration;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
+
+namespace Content.Server._Polonium.Research;
+
+/// <summary>
+/// Keeps the round's random research tree and decides what R&amp;D consoles show of it.
+/// </summary>
+public sealed partial class ResearchTreeSystem : EntitySystem
+{
+    private const string VisibilityVisible = "visible";
+    private const string VisibilityHidden = "hidden";
+
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ResearchSystem _research = default!;
+
+    private ResearchTree? _tree;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
+    }
+
+    private void OnRoundRestart(RoundRestartCleanupEvent args)
+    {
+        _tree = null;
+    }
+
+    private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
+    {
+        if (args.WasModified<TechnologyPrototype>())
+            _tree = null;
+    }
+
+    /// <summary>
+    /// The tree of this round, shared by all research servers.
+    /// </summary>
+    public ResearchTree GetTree()
+    {
+        if (_tree != null)
+            return _tree;
+
+        var seed = _random.Next();
+        var random = new RobustRandom();
+        random.SetSeed(seed);
+
+        var maxRequired = _cfg.GetCVar(CCVars.ResearchTreeMaxRequired);
+        var generator = new ResearchTreeGenerator(random, _cfg.GetCVar(CCVars.ResearchTreeStarters), maxRequired);
+        _tree = generator.Generate(ProtoMan.EnumeratePrototypes<TechnologyPrototype>(), out var withinLimit);
+
+        Log.Info($"Generated a research tree with seed {seed}.");
+        if (!withinLimit)
+            Log.Error($"{CCVars.ResearchTreeMaxRequired.Name} is {maxRequired}, which is too low for the current technologies. Some require more.");
+
+        return _tree;
+    }
+
+    /// <summary>
+    /// Whether everything that this round's tree puts before a technology was researched.
+    /// </summary>
+    public bool ArePrerequisitesMet(TechnologyDatabaseComponent database, ProtoId<TechnologyPrototype> technology)
+    {
+        return GetTree().TryGetEntry(technology, out var entry)
+               && entry.Prerequisites.All(database.UnlockedTechnologies.Contains);
+    }
+
+    /// <summary>
+    /// What a console shows for a research server. Technologies that the console hides are not identified in any way.
+    /// </summary>
+    /// <param name="database">Null if the console has no server.</param>
+    public ResearchTreeBoundInterfaceState GetConsoleState(EntityUid console, TechnologyDatabaseComponent? database, int points)
+    {
+        if (database == null)
+            return new ResearchTreeBoundInterfaceState(points, null, [], []);
+
+        var tree = GetTree();
+        var hidden = IsTreeHidden(console);
+        var unlocked = database.UnlockedTechnologies.ToHashSet();
+        var openTiers = _research.GetDisciplineTiers(database);
+
+        var nodes = new ResearchTreeNode[tree.Entries.Count];
+        for (var i = 0; i < nodes.Length; i++)
+        {
+            var entry = tree.Entries[i];
+            var technology = ProtoMan.Index(entry.Technology);
+            var revealed = !hidden
+                           || unlocked.Contains(entry.Technology)
+                           || entry.Prerequisites.Count == 0
+                           || entry.Prerequisites.Any(unlocked.Contains);
+
+            nodes[i] = new ResearchTreeNode(
+                revealed ? (ProtoId<TechnologyPrototype>?) entry.Technology : null,
+                technology.Discipline,
+                technology.Tier,
+                entry.Position,
+                revealed ? GetStatus(entry, technology, database, unlocked, openTiers, points) : ResearchTreeStatus.Unknown,
+                entry.Prerequisites.Select(tree.IndexOf).ToArray());
+        }
+
+        var tiers = database.SupportedDisciplines
+            .Select(d => GetTierProgress(ProtoMan.Index(d), database, unlocked, openTiers[d]))
+            .ToArray();
+
+        return new ResearchTreeBoundInterfaceState(points, database.MainDiscipline, nodes, tiers);
+    }
+
+    private bool IsTreeHidden(EntityUid console)
+    {
+        return _cfg.GetCVar(CCVars.ResearchTreeVisibility) switch
+        {
+            VisibilityVisible => false,
+            VisibilityHidden => true,
+            _ => HasComp<HiddenResearchTreeComponent>(console),
+        };
+    }
+
+    private ResearchTreeStatus GetStatus(
+        ResearchTreeEntry entry,
+        TechnologyPrototype technology,
+        TechnologyDatabaseComponent database,
+        HashSet<ProtoId<TechnologyPrototype>> unlocked,
+        Dictionary<string, int> openTiers,
+        int points)
+    {
+        if (unlocked.Contains(entry.Technology))
+            return ResearchTreeStatus.Researched;
+
+        if (!openTiers.TryGetValue(technology.Discipline, out var openTier)
+            || IsLockedByMainDiscipline(ProtoMan.Index(technology.Discipline), technology.Tier, database))
+            return ResearchTreeStatus.DisciplineLocked;
+
+        if (!entry.Prerequisites.All(unlocked.Contains))
+            return ResearchTreeStatus.MissingPrerequisites;
+
+        if (technology.Tier > openTier)
+            return ResearchTreeStatus.TierClosed;
+
+        return technology.Cost > points ? ResearchTreeStatus.TooExpensive : ResearchTreeStatus.Available;
+    }
+
+    private static bool IsLockedByMainDiscipline(TechDisciplinePrototype discipline, int tier, TechnologyDatabaseComponent database)
+    {
+        return database.MainDiscipline is { } main && main != discipline.ID && tier >= discipline.LockoutTier;
+    }
+
+    private ResearchTierProgress GetTierProgress(
+        TechDisciplinePrototype discipline,
+        TechnologyDatabaseComponent database,
+        HashSet<ProtoId<TechnologyPrototype>> unlocked,
+        int openTier)
+    {
+        var researched = 0;
+        var total = 0;
+        foreach (var technology in ProtoMan.EnumeratePrototypes<TechnologyPrototype>())
+        {
+            if (technology.Hidden || technology.Discipline != discipline.ID || technology.Tier != openTier)
+                continue;
+
+            total++;
+            if (unlocked.Contains(technology.ID))
+                researched++;
+        }
+
+        int? needed = null;
+        if (discipline.TierPrerequisites.TryGetValue(openTier + 1, out var share)
+            && !IsLockedByMainDiscipline(discipline, openTier + 1, database))
+            needed = (int) MathF.Ceiling(total * share);
+
+        return new ResearchTierProgress(discipline.ID, openTier, researched, needed);
+    }
+}

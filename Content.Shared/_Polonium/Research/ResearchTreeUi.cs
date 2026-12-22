@@ -1,0 +1,71 @@
+using Content.Shared.Research.Prototypes;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+
+namespace Content.Shared._Polonium.Research;
+
+/// <summary>
+/// Whether a technology in the research tree can be bought, and if not, what is in the way.
+/// </summary>
+[Serializable, NetSerializable]
+public enum ResearchTreeStatus : byte
+{
+    Researched,
+    Available,
+    TooExpensive,
+    MissingPrerequisites,
+    TierClosed,
+
+    /// <summary>
+    /// Another discipline was made the main one, which locks the highest tiers of this one.
+    /// </summary>
+    DisciplineLocked,
+
+    /// <summary>
+    /// The console does not reveal this technology yet.
+    /// </summary>
+    Unknown,
+}
+
+/// <summary>
+/// One technology as an R&amp;D console sees it.
+/// </summary>
+/// <param name="Technology">Null if the console does not reveal the technology yet.</param>
+/// <param name="Prerequisites">Indices of the required nodes in <see cref="ResearchTreeBoundInterfaceState.Nodes"/>.</param>
+[Serializable, NetSerializable]
+public sealed record ResearchTreeNode(
+    ProtoId<TechnologyPrototype>? Technology,
+    ProtoId<TechDisciplinePrototype> Discipline,
+    int Tier,
+    Vector2i Position,
+    ResearchTreeStatus Status,
+    int[] Prerequisites);
+
+/// <summary>
+/// How far a discipline is from opening its next tier.
+/// </summary>
+/// <param name="Needed">Technologies of the open tier needed for the next one. Null if no further tier can be opened.</param>
+[Serializable, NetSerializable]
+public sealed record ResearchTierProgress(
+    ProtoId<TechDisciplinePrototype> Discipline,
+    int Tier,
+    int Researched,
+    int? Needed);
+
+[Serializable, NetSerializable]
+public sealed class ResearchTreeBoundInterfaceState(
+    int points,
+    ProtoId<TechDisciplinePrototype>? mainDiscipline,
+    ResearchTreeNode[] nodes,
+    ResearchTierProgress[] tiers) : BoundUserInterfaceState
+{
+    public readonly int Points = points;
+    public readonly ProtoId<TechDisciplinePrototype>? MainDiscipline = mainDiscipline;
+
+    /// <summary>
+    /// The whole tree. Empty if the console has no research server.
+    /// </summary>
+    public readonly ResearchTreeNode[] Nodes = nodes;
+
+    public readonly ResearchTierProgress[] Tiers = tiers;
+}

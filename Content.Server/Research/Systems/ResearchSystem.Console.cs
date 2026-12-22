@@ -1,3 +1,4 @@
+using Content.Server._Polonium.Research; // Polonium: research tree
 using Content.Server.Power.EntitySystems;
 using Content.Server.Research.Components;
 using Content.Shared.UserInterface;
@@ -13,6 +14,7 @@ public sealed partial class ResearchSystem
 {
     [Dependency] private EmagSystem _emag = default!;
     [Dependency] private IdentitySystem _identity = default!;
+    [Dependency] private ResearchTreeSystem _researchTree = default!; // Polonium: research tree
 
     private void InitializeConsole()
     {
@@ -70,17 +72,14 @@ public sealed partial class ResearchSystem
         if (!Resolve(uid, ref component, ref clientComponent, false))
             return;
 
-        ResearchConsoleBoundInterfaceState state;
+        // Polonium: the console shows the research tree instead of random cards
+        TechnologyDatabaseComponent? database = null;
+        var points = 0;
+        if (TryGetClientServer(uid, out var server, out var serverComponent, clientComponent) && TryComp(server, out database))
+            points = serverComponent.Points;
 
-        if (TryGetClientServer(uid, out _, out var serverComponent, clientComponent))
-        {
-            var points = clientComponent.ConnectedToServer ? serverComponent.Points : 0;
-            state = new ResearchConsoleBoundInterfaceState(points);
-        }
-        else
-        {
-            state = new ResearchConsoleBoundInterfaceState(default);
-        }
+        var state = _researchTree.GetConsoleState(uid, database, points);
+        // Polonium end
 
         _uiSystem.SetUiState(uid, ResearchConsoleUiKey.Key, state);
     }

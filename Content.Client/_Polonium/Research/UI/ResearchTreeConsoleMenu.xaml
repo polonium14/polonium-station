@@ -1,0 +1,70 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:ui="clr-namespace:Content.Client._Polonium.Research.UI"
+                      Title="{Loc 'research-console-menu-title'}"
+                      MinSize="800 500"
+                      SetSize="1200 780">
+    <BoxContainer Orientation="Vertical">
+        <BoxContainer Orientation="Horizontal" Margin="10">
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                <RichTextLabel Name="PointsLabel" HorizontalAlignment="Left"/>
+                <RichTextLabel Name="MainDisciplineLabel" HorizontalAlignment="Left"/>
+                <BoxContainer Name="TierContainer" Orientation="Horizontal" Margin="0 5 0 0"/>
+            </BoxContainer>
+            <Button Name="ServerButton"
+                    Text="{Loc 'research-console-menu-server-selection-button'}"
+                    VerticalAlignment="Center"
+                    MinHeight="40"/>
+        </BoxContainer>
+        <BoxContainer Orientation="Horizontal" VerticalExpand="True">
+            <PanelContainer HorizontalExpand="True" VerticalExpand="True">
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BackgroundColor="#0f0f12"/>
+                </PanelContainer.PanelOverride>
+                <ui:NodeTreeView Name="Tree" HorizontalExpand="True" VerticalExpand="True"/>
+                <Label Name="NoServerLabel"
+                       Text="{Loc 'research-tree-no-server'}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+                <Button Name="RecenterButton"
+                        Text="{Loc 'research-tree-recenter'}"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Bottom"
+                        Margin="5"/>
+            </PanelContainer>
+            <PanelContainer SetWidth="360" VerticalExpand="True">
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BackgroundColor="#1B1B1E"/>
+                </PanelContainer.PanelOverride>
+                <Label Name="NoSelectionLabel"
+                       Text="{Loc 'research-tree-select-technology'}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+                <BoxContainer Name="Details" Orientation="Vertical" Margin="10" Visible="False">
+                    <BoxContainer Orientation="Horizontal">
+                        <TextureRect Name="TechnologyIcon"
+                                     TextureScale="2 2"
+                                     VerticalAlignment="Center"
+                                     Margin="0 0 8 0"/>
+                        <RichTextLabel Name="NameLabel" HorizontalExpand="True" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    </BoxContainer>
+                    <RichTextLabel Name="TierLabel" HorizontalAlignment="Left" Margin="0 6 0 0"/>
+                    <RichTextLabel Name="CostLabel" HorizontalAlignment="Left"/>
+                    <RichTextLabel Name="StatusLabel" HorizontalAlignment="Left"/>
+                    <Button Name="ResearchButton"
+                            Text="{Loc 'research-console-menu-server-research-button'}"
+                            Margin="0 8"/>
+                    <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+                        <BoxContainer Orientation="Vertical">
+                            <Label Name="PrerequisitesLabel" Text="{Loc 'research-console-prereqs-list-start'}"/>
+                            <BoxContainer Name="PrerequisitesContainer" Orientation="Vertical"/>
+                            <Label Name="UnlocksLabel" Text="{Loc 'research-console-unlocks-list-start'}" Margin="0 8 0 0"/>
+                            <BoxContainer Name="UnlocksContainer" Orientation="Vertical"/>
+                        </BoxContainer>
+                    </ScrollContainer>
+                </BoxContainer>
+            </PanelContainer>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

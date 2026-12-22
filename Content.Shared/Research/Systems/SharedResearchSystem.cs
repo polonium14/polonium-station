@@ -23,7 +23,7 @@ public abstract partial class SharedResearchSystem : EntitySystem
 
     private void OnMapInit(EntityUid uid, TechnologyDatabaseComponent component, MapInitEvent args)
     {
-        UpdateTechnologyCards(uid, component);
+        // UpdateTechnologyCards(uid, component); // Polonium: consoles show a tree, and the networked cards would reveal hidden technologies
     }
 
     public void UpdateTechnologyCards(EntityUid uid, TechnologyDatabaseComponent? component = null)
@@ -268,7 +268,7 @@ public abstract partial class SharedResearchSystem : EntitySystem
                 entity.Comp.UnlockedRecipes.Remove(recipe);
         }
         Dirty(entity, entity.Comp);
-        UpdateTechnologyCards(entity, entity);
+        // UpdateTechnologyCards(entity, entity); // Polonium: consoles show a tree, and the networked cards would reveal hidden technologies
         return true;
     }
 
