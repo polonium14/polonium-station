@@ -55,7 +55,6 @@ injector-component-spray-injecting-target = { CAPITALIZE(THE($user)) } próbuje 
 injector-component-feel-prick-message = Czujesz drobne ukłucie!
 injector-draw-text = Pobierz
 injector-inject-text = Wstrzyknij
-injector-invalid-injector-toggle-mode = Nieprawidłowy
 injector-component-drawing-text = Pobieranie
 injector-component-injecting-text = Wstrzykiwanie
 injector-component-drawing-user = Zaczynasz pobierać igłą.

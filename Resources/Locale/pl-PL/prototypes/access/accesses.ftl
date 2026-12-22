@@ -1,3 +1,14 @@
+id-card-access-group-command = Dowództwo
+id-card-access-group-cargo = Logistyka
+id-card-access-group-engineering = Dział inżynieryjny
+id-card-access-group-medical = Dział medyczny
+id-card-access-group-research = Rozwój
+id-card-access-group-security = Ochrona
+id-card-access-group-armory = Zbrojownia
+id-card-access-group-service = Serwis
+id-card-access-group-silicon = Silikonowy
+id-card-access-group-all-access = Pełny Dostęp
+id-card-access-group-general = Ogólne
 id-card-access-level-command = Dowództwo
 id-card-access-level-captain = Kapitan
 id-card-access-level-head-of-personnel = Kierownik personelu

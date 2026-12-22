@@ -4,6 +4,8 @@ changeling-catalog-flesh-clothing-name = Odzież z Ciała
 changeling-catalog-flesh-clothing-desc = Powierzchnia twojego ciała dostosuje się, naśladując ubranie osoby, w którą się przekształcasz. Te ubrania są jednak niefunkcjonalne i łatwo cię zdemaskują, jeśli ktoś spróbuje je zdjąć. Można przełączać.
 changeling-catalog-voice-mimic-name = Naśladowanie Głosu
 changeling-catalog-voice-mimic-desc = Zmieniaj wokalne współrzędne według woli, naśladując istniejących (i wymyślonych) członków załogi. Idealne do zwabiania ofiar.
+changeling-catalog-voice-mimic-tier-2-name = Naśladowanie Głosu+
+changeling-catalog-voice-mimic-tier-2-desc = Subtelnie zmienia twoją twarz, aby inni rozpoznawali w tobie osobę, której głos naśladujesz.
 changeling-catalog-biodegrade-name = Biodegradacja
 changeling-catalog-biodegrade-desc = Uczysz się wykorzystywać gruczoły kwasowe w swoim ciele, by wymiotować kwasem na kajdany i uwolnić się.
 changeling-catalog-sting-dna-name = Ekstrakcja DNA
@@ -33,3 +35,21 @@ changeling-catalog-horror-form-name = Postać grozy
 changeling-catalog-horror-form-desc = Zamienia cię w niemal niepowstrzymanego kolosa. Użycie tej zdolności jest wyczerpujące, bo spala punkty DNA. Gdy skończy ci się DNA, zostaniesz wyrzucony z tej postaci i ogłuszony. Zakup wymaga 3 pożarć.
 changeling-catalog-fleshtomb-name = Cielesny grobowiec
 changeling-catalog-fleshtomb-desc = Zachowaj zwłoki w mięsistym więzieniu, powoli pozyskując ich kod genetyczny na własny użytek. Powoli generuje DNA, ale jest bardzo kruchy i musi być przechowywany w odpowiedniej atmosferze, aby się nie rozpadł.
+changeling-catalog-health-sense-name = Zmysł Zdrowia [EKSPERYMENTALNY]
+changeling-catalog-health-sense-desc = Pozwala dostrzegać stan zdrowia wszystkich wokół ciebie, zupełnie jak przez medyczny HUD.
+changeling-catalog-rapid-recovery-name = Szybka Regeneracja
+changeling-catalog-rapid-recovery-desc =
+    Gwałtownie zużywa chemikalia, by leczyć rany i usuwać odczynniki z krwiobiegu. Znakomicie leczy obrażenia fizyczne, a fatalnie oparzenia.
+    Powoduje drżenie i tymczasowo zwiększa otrzymywane obrażenia. Można używać bez przytomności lub w kajdankach.
+changeling-catalog-rapid-recovery-tier-2-name = Szybka Regeneracja+
+changeling-catalog-rapid-recovery-tier-2-desc = Zwiększa ilość leczonych obrażeń.
+changeling-catalog-rapid-recovery-tier-3-name = Szybka Regeneracja++
+changeling-catalog-rapid-recovery-tier-3-desc = Staje się bezgłośna i niewidoczna przy oględzinach.
+changeling-catalog-adaptive-camouflage-name = Kamuflaż Adaptacyjny
+changeling-catalog-adaptive-camouflage-desc =
+    Zapewnia pełną niewidzialność w bezruchu i częściową podczas ruchu. Stale zużywa chemikalia.
+    Można używać bez przytomności lub w kajdankach.
+changeling-catalog-adaptive-camouflage-tier-2-name = Kamuflaż Adaptacyjny+
+changeling-catalog-adaptive-camouflage-tier-2-desc = Znacznie zmniejsza ilość chemikaliów potrzebną do utrzymania niewidzialności.
+changeling-catalog-adaptive-camouflage-tier-3-name = Kamuflaż Adaptacyjny++
+changeling-catalog-adaptive-camouflage-tier-3-desc = Pozwala poruszać się nieco dłużej, zanim niewidzialność zniknie.
