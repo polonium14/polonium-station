@@ -1,6 +1,6 @@
 ent-AdminObserver = admin observer
     .desc = { ent-MobObserverBase.desc }
-  .gender = male
+    .gender = male
 ent-BaseAGhostAction = { ent-BaseAction }
     .desc = { ent-BaseAction.desc }
 ent-ActionAGhostShowSolar = Solar Control Interface

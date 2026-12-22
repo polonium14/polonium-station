@@ -75,3 +75,6 @@ ent-RandomHumanoidSpawnerCluwne = kluwn
     .suffix = przyzywa kluwna
     .desc = { "" }
     .gender = female
+ent-RandomHumanoidSpawnerGreytider = spawner greytidera
+    .suffix = Rola ducha
+    .desc = { "" }

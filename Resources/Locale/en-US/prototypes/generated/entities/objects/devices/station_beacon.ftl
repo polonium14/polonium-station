@@ -163,7 +163,7 @@ ent-DefaultStationBeaconSolarsNW = { ent-DefaultStationBeaconSolars }
     .suffix = Solars, Northwest
     .desc = { ent-DefaultStationBeaconSolars.desc }
 ent-DefaultStationBeaconGravGen = { ent-DefaultStationBeaconEngineering }
-    .suffix = Grav Gen
+    .suffix = Gravity Generator
     .desc = { ent-DefaultStationBeaconEngineering.desc }
 ent-DefaultStationBeaconAnchor = { ent-DefaultStationBeaconEngineering }
     .suffix = Anchor
@@ -294,3 +294,15 @@ ent-DefaultStationBeaconCentCommThunderdome = { ent-DefaultStationBeaconCentComm
 ent-DefaultStationBeaconCentCommERT = { ent-DefaultStationBeaconCentComm }
     .suffix = Not teleport point, CentComm ERT
     .desc = { ent-DefaultStationBeaconCentComm.desc }
+
+ent-DefaultStationBeaconCloning = { ent-DefaultStationBeaconMedical }
+    .suffix = Cloning
+    .desc = { ent-DefaultStationBeaconMedical.desc }
+
+ent-DefaultStationBeaconGenpop = { ent-DefaultStationBeaconSecurity }
+    .suffix = Genpop
+    .desc = { ent-DefaultStationBeaconSecurity.desc }
+
+ent-DefaultStationBeaconVirology = { ent-DefaultStationBeaconMedical }
+    .suffix = Virology
+    .desc = { ent-DefaultStationBeaconMedical.desc }

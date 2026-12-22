@@ -42,3 +42,5 @@ ent-StatusEffectForcedItemMaid = forced maid outfit
     .desc = { ent-MobStatusEffectDebuff.desc }
 ent-StatusEffectHorrorFormArmblades = forced armblade
     .desc = { ent-MobStatusEffectDebuff.desc }
+ent-StatusEffectGlowing = świecenie
+    .desc = { ent-StatusEffectBase.desc }

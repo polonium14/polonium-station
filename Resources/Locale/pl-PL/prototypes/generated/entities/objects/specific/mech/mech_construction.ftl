@@ -48,3 +48,5 @@ ent-BaseVimPartItem = { ent-BaseVimPart }
     .desc = { ent-BaseVimPart.desc }
 ent-VimHarness = zestaw narzędzi Vim
     .desc = Mały uchwyt montażowy do części do Vima.
+ent-HonkerHead = H.O.N.K. – głowa
+    .desc = Głowa H.O.N.K. Mieści zaawansowane czujniki przewidujące poślizgnięcia i nos, który można ścisnąć.
