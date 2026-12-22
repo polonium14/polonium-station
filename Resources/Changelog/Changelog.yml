@@ -1,24 +1,4 @@
 ﻿Entries:
-- author: Princess-Cheeseballs
-  changes:
-  - message: Spray effects work again.
-    type: Fix
-  - message: Items that purge solutions now work again.
-    type: Fix
-  - message: Items that regenerate solutions now work again.
-    type: Fix
-  - message: Welders now properly drain fuel.
-    type: Fix
-  id: 9681
-  time: '2026-05-01T21:35:57.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43789
-- author: jessicamaybe
-  changes:
-  - message: Half pipes now only hold 100 L
-    type: Tweak
-  id: 9682
-  time: '2026-05-04T02:30:33.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43809
 - author: Centronias
   changes:
   - message: PKA mods now apply their effects immediately upon inserting, instead
@@ -5333,3 +5313,19 @@
   id: 10175
   time: '2026-12-11T08:54:00.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1359
+- author: Oxtailime
+  changes:
+  - message: "Naprawi\u0142 atmosfere planetarn\u0105. Maperzy ju\u017C mog\u0105\
+      \ spowodowa\u0107 globalne ocieplenie/zamro\u017Cenie"
+    type: Fix
+  id: 10176
+  time: '2026-12-22T07:39:30.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1371
+- author: Oxtailime
+  changes:
+  - message: "Doda\u0142 \u015Awi\u0105teczn\u0105 Terre, gdzie  jest mro\u017Anie\
+      \ przez tego Pustelnika z bagien."
+    type: Add
+  id: 10177
+  time: '2026-12-22T15:19:09.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1364

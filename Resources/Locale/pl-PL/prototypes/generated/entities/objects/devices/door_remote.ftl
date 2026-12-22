@@ -1,5 +1,5 @@
 ent-DoorRemoteDefault = pilot do śluz
-    .desc = Gadżet, który może zdalnie otwierać i blokować drzwi.
+    .desc = Gadżet, który pozwala zdalnie otwierać i ryglować drzwi.
 ent-DoorRemoteCanEletrifyDoors = { ent-DoorRemoteDefault }
     .desc = { ent-DoorRemoteDefault.desc }
 ent-DoorRemoteCommand = pilot do śluz dowództwa
