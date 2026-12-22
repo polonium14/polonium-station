@@ -11,6 +11,7 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Server._Polonium.Forensics;
 
@@ -37,11 +38,17 @@ public sealed partial class LatentBloodSystem : EntitySystem
     /// </summary>
     private readonly Dictionary<EntityUid, TimeSpan> _spilledAt = [];
 
+    /// <summary>
+    /// When the blood of each person was last spilled into a puddle, which may be much later than the puddle itself.
+    /// </summary>
+    private readonly Dictionary<EntityUid, Dictionary<string, TimeSpan>> _bledAt = [];
+
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<PuddleComponent, PuddleWashedEvent>(OnPuddleWashed);
+        SubscribeLocalEvent<PuddleComponent, PuddleFilledEvent>(OnPuddleFilled);
         SubscribeLocalEvent<PuddleComponent, ComponentStartup>(OnPuddleStartup);
         SubscribeLocalEvent<PuddleComponent, ComponentShutdown>(OnPuddleShutdown);
     }
@@ -54,14 +61,24 @@ public sealed partial class LatentBloodSystem : EntitySystem
     private void OnPuddleShutdown(Entity<PuddleComponent> ent, ref ComponentShutdown args)
     {
         _spilledAt.Remove(ent);
+        _bledAt.Remove(ent);
+    }
+
+    private void OnPuddleFilled(Entity<PuddleComponent> ent, ref PuddleFilledEvent args)
+    {
+        foreach (var dna in _forensics.GetSolutionsDNA(args.Added))
+        {
+            _bledAt.GetOrNew(ent)[dna] = _timing.CurTime;
+        }
     }
 
     /// <summary>
-    /// When a puddle was spilled, or false if it is not a puddle.
+    /// When someone's blood was last spilled into a puddle, or false if it is not a puddle.
     /// </summary>
-    public bool TryGetSpillTime(EntityUid puddle, out TimeSpan time)
+    public bool TryGetSpillTime(EntityUid puddle, string dna, out TimeSpan time)
     {
-        return _spilledAt.TryGetValue(puddle, out time);
+        return _bledAt.TryGetValue(puddle, out var blood) && blood.TryGetValue(dna, out time)
+               || _spilledAt.TryGetValue(puddle, out time);
     }
 
     /// <summary>
@@ -143,15 +160,18 @@ public sealed partial class LatentBloodSystem : EntitySystem
         if (!TryComp<LatentBloodGridComponent>(grid, out var latent) || !latent.Stains.TryGetValue(tile, out var stain))
             return;
 
-        if (TryExtendGlow(stain.Glow, seconds))
+        if (stain.Glow is not { } glow || !TryExtendGlow(glow, seconds))
+        {
+            glow = Spawn(FloorGlow, _map.GridTileToLocal(grid, Comp<MapGridComponent>(grid), tile));
+            stain.Glow = glow;
+            EnsureComp<TimedDespawnComponent>(glow).Lifetime = seconds;
+        }
+
+        // The scanner reads the glow like any other stain. More blood may have been washed off since it lit up.
+        var forensics = EnsureComp<ForensicsComponent>(glow);
+        if (forensics.DNAs.IsSupersetOf(stain.Dnas))
             return;
 
-        var glow = Spawn(FloorGlow, _map.GridTileToLocal(grid, Comp<MapGridComponent>(grid), tile));
-        stain.Glow = glow;
-        EnsureComp<TimedDespawnComponent>(glow).Lifetime = seconds;
-
-        // The scanner reads the glow like any other stain.
-        var forensics = EnsureComp<ForensicsComponent>(glow);
         forensics.DNAs.UnionWith(stain.Dnas);
         forensics.CanDnaBeCleaned = false;
         Dirty(glow, forensics);

@@ -25,6 +25,12 @@ public readonly record struct ForensicsCleanedEvent(HashSet<string> Dnas);
 public readonly record struct PuddleWashedEvent(Solution Removed);
 
 /// <summary>
+/// Raised on a puddle, new or old, right before something is poured into it.
+/// </summary>
+[ByRefEvent]
+public readonly record struct PuddleFilledEvent(Solution Added);
+
+/// <summary>
 /// Raised on the scanned entity and broadcast, to collect the findings the plain trace lists do not cover.
 /// </summary>
 /// <param name="Ages">How old a trace is, keyed by the trace.</param>

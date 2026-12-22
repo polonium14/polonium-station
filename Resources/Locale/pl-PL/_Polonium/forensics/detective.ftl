@@ -93,6 +93,7 @@ autopsy-report-blood-volume = Objętość: { $volume } j. ({ $percent }%)
 # Noir, glasses and bugs
 noir-vision-on = Świat traci kolory. Zostają tylko dowody.
 noir-vision-off = Kolory wracają.
+noir-vision-not-detective = Dla ciebie to zwykły kapelusz. Tylko detektyw widzi świat w ten sposób.
 detective-hat-candy-verb = Weź cukierkową kukurydzę
 detective-hat-candy-cooldown = Dopiero co był cukierek. Zostaw coś na później.
 detective-hat-candy-taken = Wyjmujesz z kapelusza garść cukierkowej kukurydzy.
@@ -105,6 +106,7 @@ spy-bug-frequency-verb = Ustaw częstotliwość
 spy-bug-frequency-title = Częstotliwość
 spy-bug-frequency-prompt = Częstotliwość ({ $min }-{ $max })
 spy-bug-frequency-set = Częstotliwość ustawiona.
+spy-bug-frequency-out-of-reach = Urządzenie jest poza zasięgiem.
 spy-receiver-tuned = Dostrojono do częstotliwości { $frequency }.
 spy-receiver-no-signal = Na tej częstotliwości nie ma pluskwy z kamerą.
 
@@ -129,6 +131,7 @@ tape-recorder-transcript-line = \[{ $time }\] { $speaker }: { $text }
 # Crime scene
 evidence-bag-full = Woreczek jest już pełny.
 evidence-bag-too-big = To nie zmieści się w woreczku: { $item }.
+evidence-bag-creature = Woreczek jest na przedmioty, nie na stworzenia.
 evidence-bag-packed = Dowód zapakowany: { $item }.
 evidence-bag-empty = Opróżniasz woreczek.
 evidence-bag-examine = W środku: [color=yellow]{ $item }[/color].

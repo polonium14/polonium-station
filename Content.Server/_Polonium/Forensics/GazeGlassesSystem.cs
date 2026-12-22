@@ -9,6 +9,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Mobs.Components;
 using Robust.Shared.Containers;
 using Robust.Shared.Player;
+using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
 namespace Content.Server._Polonium.Forensics;
@@ -20,6 +21,7 @@ public sealed partial class GazeGlassesSystem : EntitySystem
 {
     [Dependency] private ExamineSystemShared _examine = default!;
     [Dependency] private IChatManager _chat = default!;
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -42,6 +44,7 @@ public sealed partial class GazeGlassesSystem : EntitySystem
         {
             var wearer = xform.ParentUid;
             if (wearer == ent.Owner
+                || comp.NextReport.TryGetValue(ent, out var next) && next > _timing.CurTime
                 || !TryComp<ActorComponent>(wearer, out var actor)
                 || !_inventory.TryGetContainingSlot(uid, out var slot)
                 || (slot.SlotFlags & SlotFlags.EYES) == 0
@@ -53,6 +56,8 @@ public sealed partial class GazeGlassesSystem : EntitySystem
             if (message == null)
                 return;
 
+            // Every examine request of a client ends up here, and nothing else limits them.
+            comp.NextReport[ent] = _timing.CurTime + comp.Cooldown;
             _chat.ChatMessageToOne(ChatChannel.Emotes, message, message, ent, false, actor.PlayerSession.Channel);
         }
     }

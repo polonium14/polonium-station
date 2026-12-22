@@ -77,7 +77,9 @@ public sealed partial class TapeRecorderSystem : EntitySystem
             _chat.TrySendInGameICMessage(uid,
                 Loc.GetString("tape-recorder-playback", ("speaker", line.Speaker), ("text", line.Text)),
                 InGameICChatType.Speak,
-                ChatTransmitRange.GhostRangeLimit);
+                ChatTransmitRange.GhostRangeLimit,
+                checkRadioPrefix: false,
+                ignoreActionBlocker: true); // A recorder has no speech of its own.
         }
     }
 

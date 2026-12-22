@@ -4,6 +4,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Item;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Content.Shared.Storage;
 using Robust.Server.Containers;
@@ -54,6 +55,14 @@ public sealed partial class EvidenceBagSystem : EntitySystem
             return;
 
         args.Handled = true;
+
+        // Nothing would let a player's mouse out of the bag.
+        if (HasComp<MobStateComponent>(target))
+        {
+            _popup.PopupEntity(Loc.GetString("evidence-bag-creature"), ent, args.User);
+            return;
+        }
+
         if (ent.Comp.Contents.ContainedEntity != null)
         {
             _popup.PopupEntity(Loc.GetString("evidence-bag-full"), ent, args.User);

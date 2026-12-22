@@ -80,7 +80,8 @@ public sealed partial class DetectiveToolsSystem : EntitySystem
         if (_latent.GetPuddleBlood(target, out var volume) is not { Count: > 0 } dnas)
             return "bloodtrak-no-blood";
 
-        if (_latent.TryGetSpillTime(target, out var spilled) && _timing.CurTime - spilled > ent.Comp.MaxBloodAge)
+        dnas.RemoveAll(dna => _latent.TryGetSpillTime(target, dna, out var spilled) && _timing.CurTime - spilled > ent.Comp.MaxBloodAge);
+        if (dnas.Count == 0)
             return "bloodtrak-dried";
 
         if (FindOwner(dnas) is not { } owner)

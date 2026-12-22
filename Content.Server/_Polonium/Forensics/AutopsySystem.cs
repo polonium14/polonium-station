@@ -23,6 +23,7 @@ using Content.Shared.Paper;
 using Content.Shared.Popups;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Server._Polonium.Forensics;
 
@@ -143,12 +144,12 @@ public sealed partial class AutopsySystem : EntitySystem
         var species = TryComp<HumanoidProfileComponent>(body, out var humanoid)
             ? Loc.GetString(ProtoMan.Index<SpeciesPrototype>(humanoid.Species).Name)
             : Loc.GetString("autopsy-report-unknown");
-        text.AppendLine(Loc.GetString("autopsy-report-subject", ("target", body), ("species", species)));
+        text.AppendLine(Loc.GetString("autopsy-report-subject", ("target", FormattedMessage.EscapeText(Name(body))), ("species", species)));
         text.AppendLine(Loc.GetString("autopsy-report-death",
             ("time", _woundLog.GetTimeOfDeath(body)?.ToString(TimeFormat) ?? Loc.GetString("autopsy-report-unknown"))));
         text.AppendLine(Loc.GetString("autopsy-report-author",
             ("time", _ticker.RoundDuration().ToString(TimeFormat)),
-            ("author", Identity.Name(author, EntityManager))));
+            ("author", FormattedMessage.EscapeText(Identity.Name(author, EntityManager)))));
 
         AppendHeading(text, "autopsy-report-damage");
         AppendDamage(text, scan.Damage);
@@ -209,7 +210,7 @@ public sealed partial class AutopsySystem : EntitySystem
                 text.AppendLine(Loc.GetString("autopsy-report-wound",
                     ("time", entry.Time.ToString(TimeFormat)),
                     ("kind", Loc.GetString(entry.Kind)),
-                    ("source", entry.Source ?? Loc.GetString("wound-log-source-unknown")),
+                    ("source", FormattedMessage.EscapeText(entry.Source ?? Loc.GetString("wound-log-source-unknown"))),
                     ("damage", entry.Damage.Int())));
             }
         }

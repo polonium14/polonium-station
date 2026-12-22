@@ -73,7 +73,7 @@
   parent: [ PinpointerBase, BaseSecurityContraband ]
   id: BloodTrak
   name: blood tracker
-  description: Reads a fresh blood sample and points at the one who bled. Needs either a sample from the body or a sizeable puddle.
+  description: Reads a sample of fresh blood from a puddle and points at the one who bled. It tracks longer after a sizeable puddle.
   components:
   - type: BloodTrak
   - type: GuideHelp

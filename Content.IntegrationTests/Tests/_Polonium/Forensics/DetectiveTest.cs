@@ -13,14 +13,18 @@ using Content.Shared.Fluids;
 using Content.Shared.Forensics;
 using Content.Shared.Forensics.Components;
 using Content.Shared.Inventory;
+using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Roles;
+using Content.Shared.Verbs;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Utility;
 
 namespace Content.IntegrationTests.Tests._Polonium.Forensics;
 
@@ -210,6 +214,122 @@ public sealed class DetectiveTest : InteractionTest
 
         await UseInHand();
         Assert.That(comp.Mode, Is.EqualTo(TapeRecorderMode.Idle));
+
+        // The playback is heard by another recorder.
+        await Drop();
+        var second = ToServer(await PlaceInHands("DetectiveTapeRecorder"));
+        await UseInHand();
+        await Server.WaitPost(() =>
+        {
+            var verbs = SEntMan.System<SharedVerbSystem>().GetLocalVerbs(recorder, SPlayer, typeof(AlternativeVerb));
+            var play = Server.ResolveDependency<ILocalizationManager>().GetString("tape-recorder-verb-play");
+            verbs.First(verb => verb.Text == play).Act!.Invoke();
+        });
+        await RunSeconds(3);
+
+        var copy = SEntMan.GetComponent<CassetteTapeComponent>(SEntMan.GetComponent<TapeRecorderComponent>(second).TapeSlot.Item!.Value);
+        Assert.That(copy.Lines, Has.Count.EqualTo(1));
+        Assert.That(copy.Lines[0].Text, Does.Contain("Przyznaje"));
+    }
+
+    [Test]
+    [TestOf(typeof(SpyBugSystem))]
+    public async Task GlassesTuneToBug()
+    {
+        await SpawnTarget("SpyPenCase");
+        var bug = SEntMan.GetComponent<SpyBugComponent>(STarget!.Value);
+        var glasses = ToServer(await PlaceInHands("ClothingEyesGlassesSpy"));
+        var receiver = SEntMan.GetComponent<SpyReceiverComponent>(glasses);
+        Assert.That(receiver.Frequency, Is.Not.EqualTo(bug.Frequency));
+
+        await Interact();
+        Assert.That(receiver.Frequency, Is.EqualTo(bug.Frequency));
+        Assert.That(HandSys.IsHolding(SPlayer, glasses), "Put the glasses away instead");
+    }
+
+    [Test]
+    [TestOf(typeof(EvidenceBagSystem))]
+    public async Task BagRefusesCreatures()
+    {
+        await SpawnTarget("MobMouse");
+        var bag = ToServer(await PlaceInHands("EvidenceBag"));
+
+        await Interact();
+        Assert.That(SEntMan.GetComponent<EvidenceBagComponent>(bag).Contents.ContainedEntity, Is.Null);
+    }
+
+    [Test]
+    [TestOf(typeof(BallisticsSystem))]
+    public async Task RevolverLeavesEvidence()
+    {
+        var gun = ToServer(await PlaceInHands("WeaponRevolverDetective"));
+        await RunSeconds(2); // Guns have a cooldown when picked up.
+        await AttemptShoot(TargetCoords);
+        await RunTicks(2);
+
+        var signature = SEntMan.System<BallisticsSystem>().GetSignature(gun);
+        var marked = SEntMan.GetComponent<RevolverAmmoProviderComponent>(gun).AmmoSlots
+            .Where(slot => SEntMan.TryGetComponent(slot, out BallisticTraceComponent trace) && trace.Casing)
+            .Select(slot => SEntMan.GetComponent<BallisticTraceComponent>(slot!.Value).Signature)
+            .ToList();
+        Assert.That(marked, Is.EqualTo(new[] { signature }));
+        Assert.That(SEntMan.GetComponent<ForensicTracesComponent>(gun).GunshotResidue, Has.Count.EqualTo(1));
+        Assert.That(SEntMan.GetComponent<ForensicTracesComponent>(SPlayer).GunshotResidue, Has.Count.EqualTo(1));
+    }
+
+    [Test]
+    [TestOf(typeof(LatentBloodSystem))]
+    public async Task FreshBloodInOldPuddle()
+    {
+        EntityUid puddle = default;
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.System<SharedPuddleSystem>().TrySpillAt(MapData.GridCoords, new Solution("Milk", 10), out puddle, sound: false));
+        });
+        await RunSeconds(5);
+
+        await Server.WaitAssertion(() =>
+        {
+            var latent = SEntMan.System<LatentBloodSystem>();
+            Assert.That(latent.TryGetSpillTime(puddle, Dna, out var before));
+
+            var blood = new Solution();
+            blood.AddReagent(new ReagentId("Blood", [new DnaData { DNA = Dna }]), 5);
+            Assert.That(SEntMan.System<SharedPuddleSystem>().TrySpillAt(MapData.GridCoords, blood, out var same, sound: false));
+            Assert.That(same, Is.EqualTo(puddle));
+            Assert.That(latent.TryGetSpillTime(puddle, Dna, out var after));
+            Assert.That((after - before).TotalSeconds, Is.GreaterThan(4));
+        });
+    }
+
+    [Test]
+    [TestOf(typeof(ForensicTracesSystem))]
+    public async Task CleaningKeepsLatentBlood()
+    {
+        await SpawnTarget("Crowbar");
+        var item = STarget!.Value;
+        const string residue = "TESTRESIDUE";
+
+        await Server.WaitPost(() =>
+        {
+            // Without the event about leaving evidence, as wall stains and washing machines do.
+            var forensics = SEntMan.EnsureComponent<ForensicsComponent>(item);
+            forensics.DNAs.Add(Dna);
+            forensics.Fingerprints.Add("TESTPRINT");
+            forensics.Residues.Add(residue);
+            var left = new ForensicEvidenceLeftEvent(residue);
+            SEntMan.EventBus.RaiseLocalEvent(item, ref left);
+        });
+
+        // Clicking with a rag wipes, it has nothing to soak up here.
+        await InteractUsing("RagItem");
+
+        var after = SEntMan.GetComponent<ForensicsComponent>(item);
+        Assert.That(after.DNAs, Does.Not.Contain(Dna));
+        Assert.That(after.Fingerprints, Does.Not.Contain("TESTPRINT"));
+        var traces = SEntMan.GetComponent<ForensicTracesComponent>(item);
+        Assert.That(traces.LatentDnas, Does.Contain(Dna));
+        Assert.That(traces.LeftAt.Keys, Does.Contain(residue), "The earlier residue lost its age");
     }
 
     [Test]
@@ -222,6 +342,7 @@ public sealed class DetectiveTest : InteractionTest
         await Server.WaitAssertion(() =>
         {
             var weapon = SEntMan.SpawnEntity("Crowbar", SEntMan.GetCoordinates(TargetCoords));
+            SEntMan.System<MetaDataSystem>().SetEntityName(weapon, "crowbar [bold]");
             var attacked = new AttackedEvent(weapon, SPlayer, SEntMan.GetCoordinates(TargetCoords));
             SEntMan.EventBus.RaiseLocalEvent(body, attacked);
             var damage = new DamageSpecifier();
@@ -231,7 +352,7 @@ public sealed class DetectiveTest : InteractionTest
 
             Assert.That(SEntMan.System<WoundLogSystem>().GetTimeOfDeath(body), Is.Not.Null);
             var report = SEntMan.System<AutopsySystem>().BuildReport(body, SPlayer);
-            Assert.That(report, Does.Contain(SEntMan.GetComponent<MetaDataComponent>(weapon).EntityName));
+            Assert.That(report, Does.Contain(FormattedMessage.EscapeText("crowbar [bold]")), "A label brought its markup into the report");
             Assert.That(report, Does.Contain(Server.ResolveDependency<ILocalizationManager>().GetString("wound-log-kind-blunt")));
         });
     }
@@ -257,17 +378,30 @@ public sealed class DetectiveTest : InteractionTest
     [TestOf(typeof(NoirVisionSystem))]
     public async Task NoirEndsWithTheHat()
     {
+        EntityUid detective = default;
         await Server.WaitAssertion(() =>
         {
             var inventory = SEntMan.System<InventorySystem>();
-            var hat = SEntMan.SpawnEntity("ClothingHeadHatFedoraDetective", SEntMan.GetCoordinates(PlayerCoords));
-            Assert.That(inventory.TryEquip(SPlayer, hat, "head", force: true));
+            var coords = SEntMan.GetCoordinates(PlayerCoords);
+            var hat = SEntMan.SpawnEntity("ClothingHeadHatFedoraDetective", coords);
+            detective = SEntMan.SpawnEntity("MobHuman", coords);
 
-            SEntMan.EventBus.RaiseLocalEvent(hat, new ToggleNoirVisionEvent { Performer = SPlayer });
-            Assert.That(SEntMan.HasComponent<NoirVisionComponent>(SPlayer));
-            Assert.That(inventory.TryUnequip(SPlayer, "head", force: true));
+            // At round start the clothes come before the mind.
+            Assert.That(inventory.TryEquip(detective, hat, "head", force: true));
+            Assert.That(SEntMan.GetComponent<DetectiveHatComponent>(hat).ActionEntity, Is.Not.Null, "No action without a job yet");
+            SEntMan.EventBus.RaiseLocalEvent(hat, new ToggleNoirVisionEvent { Performer = detective });
+            Assert.That(SEntMan.HasComponent<NoirVisionComponent>(detective), Is.False, "Works for everyone");
+
+            var minds = SEntMan.System<SharedMindSystem>();
+            var mind = minds.CreateMind(null);
+            minds.TransferTo(mind, detective);
+            SEntMan.System<SharedRoleSystem>().MindAddJobRole(mind, silent: true, jobPrototype: "Detective");
+
+            SEntMan.EventBus.RaiseLocalEvent(hat, new ToggleNoirVisionEvent { Performer = detective });
+            Assert.That(SEntMan.HasComponent<NoirVisionComponent>(detective));
+            Assert.That(inventory.TryUnequip(detective, "head", force: true));
         });
         await RunTicks(2);
-        Assert.That(SEntMan.HasComponent<NoirVisionComponent>(SPlayer), Is.False);
+        Assert.That(SEntMan.HasComponent<NoirVisionComponent>(detective), Is.False);
     }
 }

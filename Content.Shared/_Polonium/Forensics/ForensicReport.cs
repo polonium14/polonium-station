@@ -1,5 +1,6 @@
 using System.Text;
 using Content.Shared.Forensics.Components;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Polonium.Forensics;
 
@@ -18,12 +19,13 @@ public static class ForensicReport
             : trace;
     }
 
-    public static void AppendExtraSections(ForensicScannerComponent scanner, StringBuilder text)
+    /// <param name="escape">For text with markup: the names of labelled items must not bring in their own.</param>
+    public static void AppendExtraSections(ForensicScannerComponent scanner, StringBuilder text, bool escape = false)
     {
         foreach (var section in scanner.ExtraSections)
         {
             text.AppendLine();
-            text.AppendLine(section);
+            text.AppendLine(escape ? FormattedMessage.EscapeText(section) : section);
         }
     }
 

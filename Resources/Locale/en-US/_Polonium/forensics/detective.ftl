@@ -93,6 +93,7 @@ autopsy-report-blood-volume = Volume: { $volume }u ({ $percent }%)
 # Noir, glasses and bugs
 noir-vision-on = The world loses its colours. Only the evidence remains.
 noir-vision-off = The colours come back.
+noir-vision-not-detective = It is just a hat to you. Only a detective sees the world this way.
 detective-hat-candy-verb = Take candy corn
 detective-hat-candy-cooldown = You just took some. Leave some for later.
 detective-hat-candy-taken = You take a handful of candy corn out of the hat.
@@ -105,6 +106,7 @@ spy-bug-frequency-verb = Set frequency
 spy-bug-frequency-title = Frequency
 spy-bug-frequency-prompt = Frequency ({ $min }-{ $max })
 spy-bug-frequency-set = Frequency set.
+spy-bug-frequency-out-of-reach = The device is out of reach.
 spy-receiver-tuned = Tuned to frequency { $frequency }.
 spy-receiver-no-signal = No bug with a camera on this frequency.
 
@@ -129,6 +131,7 @@ tape-recorder-transcript-line = \[{ $time }\] { $speaker }: { $text }
 # Crime scene
 evidence-bag-full = The bag is already full.
 evidence-bag-too-big = { CAPITALIZE(THE($item)) } does not fit in the bag.
+evidence-bag-creature = The bag is for items, not for creatures.
 evidence-bag-packed = You put { THE($item) } in the bag.
 evidence-bag-empty = You empty the bag.
 evidence-bag-examine = Inside: [color=yellow]{ $item }[/color].

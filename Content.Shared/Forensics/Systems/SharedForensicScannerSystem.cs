@@ -243,7 +243,7 @@ public sealed partial class SharedForensicScannerSystem : EntitySystem
         }
 
         // Polonium: extra findings and room for the detective's own notes
-        ForensicReport.AppendExtraSections(scanner.Comp, text);
+        ForensicReport.AppendExtraSections(scanner.Comp, text, escape: true);
         text.AppendLine();
         text.AppendLine(Loc.GetString("forensic-report-notes"));
         // Polonium end

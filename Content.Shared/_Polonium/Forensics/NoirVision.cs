@@ -20,7 +20,7 @@ public sealed partial class DetectiveHatComponent : Component
     public EntityUid? ActionEntity;
 
     /// <summary>
-    /// The only job that gets the action.
+    /// The only job that can use the action.
     /// </summary>
     [DataField]
     public ProtoId<JobPrototype> Job = "Detective";

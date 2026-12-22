@@ -1,6 +1,7 @@
 using Content.Server.Administration;
 using Content.Server.Chat.Managers;
 using Content.Shared._Polonium.Forensics;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Chat;
 using Content.Shared.Examine;
@@ -28,6 +29,7 @@ namespace Content.Server._Polonium.Forensics;
 /// </summary>
 public sealed partial class SpyBugSystem : EntitySystem
 {
+    [Dependency] private ActionBlockerSystem _blocker = default!;
     [Dependency] private EyeSystem _eye = default!;
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private InventorySystem _inventory = default!;
@@ -35,6 +37,7 @@ public sealed partial class SpyBugSystem : EntitySystem
     [Dependency] private QuickDialogSystem _dialog = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedMindSystem _minds = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedRoleSystem _roles = default!;
@@ -53,7 +56,8 @@ public sealed partial class SpyBugSystem : EntitySystem
         SubscribeLocalEvent<SpyBugComponent, EntityTerminatingEvent>(OnBugTerminating);
 
         SubscribeLocalEvent<SpyReceiverComponent, ExaminedEvent>(OnReceiverExamined);
-        SubscribeLocalEvent<SpyReceiverComponent, AfterInteractEvent>(OnReceiverInteract);
+        // Before the click reaches the bug, its storage would swallow the receiver.
+        SubscribeLocalEvent<SpyReceiverComponent, BeforeRangedInteractEvent>(OnReceiverInteract);
         SubscribeLocalEvent<SpyReceiverComponent, GetVerbsEvent<Verb>>(OnReceiverVerbs);
         SubscribeLocalEvent<SpyReceiverComponent, GetItemActionsEvent>(OnGetActions);
         SubscribeLocalEvent<SpyReceiverComponent, ToggleSpyBugViewEvent>(OnToggleView);
@@ -96,7 +100,24 @@ public sealed partial class SpyBugSystem : EntitySystem
 
     private bool KnowsAboutBug(Entity<SpyBugComponent> bug, EntityUid user)
     {
-        return !bug.Comp.Disguised || _minds.TryGetMind(user, out var mind, out _) && _roles.MindIsAntagonist(mind);
+        return !bug.Comp.Disguised
+               || _minds.TryGetMind(user, out var mind, out _) && _roles.MindIsAntagonist(mind)
+               || HasTunedReceiver(user, bug.Comp.Frequency);
+    }
+
+    /// <summary>
+    /// Whoever listens to a bug knows it is one.
+    /// </summary>
+    private bool HasTunedReceiver(EntityUid user, int frequency)
+    {
+        var receivers = EntityQueryEnumerator<SpyReceiverComponent, TransformComponent>();
+        while (receivers.MoveNext(out var uid, out var receiver, out var xform))
+        {
+            if (receiver.Frequency == frequency && xform.ParentUid == user && IsInUse(uid, user))
+                return true;
+        }
+
+        return false;
     }
 
     private void OnBugExamined(Entity<SpyBugComponent> ent, ref ExaminedEvent args)
@@ -138,8 +159,14 @@ public sealed partial class SpyBugSystem : EntitySystem
                 frequency =>
                 {
                     // The dialog may stay open long after the device changed hands.
-                    if (Deleted(device) || !_hands.IsHolding(user, device))
+                    if (Deleted(device) || Deleted(user))
                         return;
+
+                    if (!_blocker.CanInteract(user, device) || !_interaction.InRangeAndAccessible(user, device))
+                    {
+                        _popup.PopupEntity(Loc.GetString("spy-bug-frequency-out-of-reach"), user, user);
+                        return;
+                    }
 
                     setFrequency(Math.Clamp(frequency, MinFrequency, MaxFrequency));
                     _popup.PopupEntity(Loc.GetString("spy-bug-frequency-set"), device, user);
@@ -147,9 +174,13 @@ public sealed partial class SpyBugSystem : EntitySystem
         });
     }
 
-    private void OnReceiverInteract(Entity<SpyReceiverComponent> ent, ref AfterInteractEvent args)
+    private void OnReceiverInteract(Entity<SpyReceiverComponent> ent, ref BeforeRangedInteractEvent args)
     {
-        if (args.Handled || !args.CanReach || !TryComp<SpyBugComponent>(args.Target, out var bug))
+        // Once tuned, the receiver can be put away into the bug as usual.
+        if (args.Handled
+            || !args.CanReach
+            || !TryComp<SpyBugComponent>(args.Target, out var bug)
+            || bug.Frequency == ent.Comp.Frequency)
             return;
 
         args.Handled = true;

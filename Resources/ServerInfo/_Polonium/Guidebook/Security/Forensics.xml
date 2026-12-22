@@ -96,13 +96,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   # Tropiciel krwi
 
-  Dotknij nim zakrwawionej osoby albo sporej kałuży świeżej krwi. Przez kilka minut wskazuje tego, do kogo krew należy.
+  Dotknij nim kałuży świeżej krwi. Przez kilka minut wskazuje tego, do kogo krew należy, a po dotknięciu sporej kałuży namierza dłużej.
 
   <GuideEntityEmbed Entity="BloodTrak"/>
 
   # Sekcja zwłok
 
-  Otwórz zwłoki skalpelem i użyj na nich [color=#e8c878]skanera sekcyjnego[/color]. Drukuje raport z czasem zgonu, listą ran, użytą bronią, stanem organów i substancjami we krwi. Na żywych działa jak zwykły analizator zdrowia.
+  Otwórz zwłoki skalpelem i użyj na nich [color=#e8c878]skanera sekcyjnego[/color]. Drukuje raport z czasem zgonu, listą ran, użytą bronią, stanem organów i substancjami we krwi. Zwłoki, których nie otwarto, bada jak zwykły analizator zdrowia. Na żywych nie działa.
 
   <GuideEntityEmbed Entity="AutopsyScanner"/>
 

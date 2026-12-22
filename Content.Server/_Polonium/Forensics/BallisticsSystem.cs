@@ -84,6 +84,7 @@ public sealed partial class BallisticsSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<CartridgeAmmoComponent, AmmoShotEvent>(OnCartridgeShot);
+        SubscribeLocalEvent<RevolverAmmoProviderComponent, AmmoShotEvent>(OnRevolverShot);
         SubscribeLocalEvent<GunComponent, GunShotEvent>(OnGunShot);
         SubscribeLocalEvent<BallisticTraceComponent, ProjectileHitEvent>(OnBulletHit);
         SubscribeLocalEvent<BallisticTraceComponent, TimedDespawnEvent>(OnBulletSpent);
@@ -141,12 +142,40 @@ public sealed partial class BallisticsSystem : EntitySystem
 
     private void OnCartridgeShot(Entity<CartridgeAmmoComponent> ent, ref AmmoShotEvent args)
     {
-        if (!IsLiveRound(ent.Comp))
-            return;
+        if (IsLiveRound(ent.Comp))
+            MarkShot(ent, args.FiredProjectiles, out _);
+    }
 
-        var round = GetRoundName(ent);
+    /// <summary>
+    /// Revolvers hand out bare bullets and keep the casings, so the cartridge gets no event of its own.
+    /// </summary>
+    private void OnRevolverShot(Entity<RevolverAmmoProviderComponent> ent, ref AmmoShotEvent args)
+    {
+        foreach (var slot in ent.Comp.AmmoSlots)
+        {
+            // Casings from the earlier shots are marked already.
+            if (slot is not { } cartridge
+                || HasComp<BallisticTraceComponent>(cartridge)
+                || !TryComp<CartridgeAmmoComponent>(cartridge, out var ammo)
+                || !ammo.Spent
+                || !IsLiveRound(ammo)
+                || !MarkShot(cartridge, args.FiredProjectiles, out var shooter))
+                continue;
+
+            LeaveResidue(ent, shooter, GetRoundName(cartridge));
+        }
+    }
+
+    /// <summary>
+    /// Leaves the marks of the gun on a casing and the bullets fired from it.
+    /// </summary>
+    /// <returns>False if none of the bullets came from this casing.</returns>
+    private bool MarkShot(EntityUid cartridge, List<EntityUid> bullets, out EntityUid? shooter)
+    {
+        shooter = null;
+        var round = GetRoundName(cartridge);
         string? signature = null;
-        foreach (var bullet in args.FiredProjectiles)
+        foreach (var bullet in bullets)
         {
             // The list holds every bullet of the shot, also those from the previous cartridges.
             if (HasComp<BallisticTraceComponent>(bullet)
@@ -154,6 +183,7 @@ public sealed partial class BallisticsSystem : EntitySystem
                 || projectile.Weapon is not { } gun)
                 continue;
 
+            shooter ??= projectile.Shooter;
             signature ??= GetSignature(gun);
             var trace = AddComp<BallisticTraceComponent>(bullet);
             trace.Signature = signature;
@@ -162,12 +192,13 @@ public sealed partial class BallisticsSystem : EntitySystem
         }
 
         if (signature == null)
-            return;
+            return false;
 
-        var casing = EnsureComp<BallisticTraceComponent>(ent);
+        var casing = EnsureComp<BallisticTraceComponent>(cartridge);
         casing.Signature = signature;
         casing.Round = round;
         casing.Casing = true;
+        return true;
     }
 
     private void OnGunShot(Entity<GunComponent> ent, ref GunShotEvent args)
@@ -180,18 +211,22 @@ public sealed partial class BallisticsSystem : EntitySystem
                 || !IsLiveRound(ammo))
                 continue;
 
-            var round = GetRoundName(cartridge);
-            _traces.AddGunshotResidue(ent, round);
-
-            if (!Exists(args.User))
-                continue;
-
-            var hands = _inventory.TryGetSlotEntity(args.User, "gloves", out var gloves) ? gloves.Value : args.User;
-            _traces.AddGunshotResidue(hands, round);
-
-            if (_random.Prob(FloorResidueChance))
-                LeaveFloorResidue(args.User, round);
+            LeaveResidue(ent, args.User, GetRoundName(cartridge));
         }
+    }
+
+    private void LeaveResidue(EntityUid gun, EntityUid? shooter, string round)
+    {
+        _traces.AddGunshotResidue(gun, round);
+
+        if (shooter is not { } user || user == gun || !Exists(user))
+            return;
+
+        var hands = _inventory.TryGetSlotEntity(user, "gloves", out var gloves) ? gloves.Value : user;
+        _traces.AddGunshotResidue(hands, round);
+
+        if (_random.Prob(FloorResidueChance))
+            LeaveFloorResidue(user, round);
     }
 
     private void LeaveFloorResidue(EntityUid user, string round)

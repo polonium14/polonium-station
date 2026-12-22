@@ -198,9 +198,11 @@ public sealed partial class DetectiveBoardWindow : FancyWindow
 
         var dialog = new DialogWindow(Loc.GetString("detective-board-describe"),
         [
-            new QuickDialogEntry(NameField, QuickDialogEntryType.ShortText, Loc.GetString("detective-board-name"), evidence.Name),
-            new QuickDialogEntry(DescriptionField, QuickDialogEntryType.LongText, Loc.GetString("detective-board-description"), evidence.Description),
+            new QuickDialogEntry(NameField, QuickDialogEntryType.ShortText, Loc.GetString("detective-board-name")),
+            new QuickDialogEntry(DescriptionField, QuickDialogEntryType.LongText, Loc.GetString("detective-board-description")),
         ]);
+        dialog.SetFieldText(NameField, evidence.Name);
+        dialog.SetFieldText(DescriptionField, evidence.Description);
         dialog.OnConfirmed += fields => OnMessage?.Invoke(new DetectiveBoardDescribeMessage(id, fields[NameField], fields[DescriptionField]));
         ShowChild(dialog);
     }
@@ -209,8 +211,9 @@ public sealed partial class DetectiveBoardWindow : FancyWindow
     {
         var dialog = new DialogWindow(Loc.GetString(title),
         [
-            new QuickDialogEntry(NameField, QuickDialogEntryType.ShortText, Loc.GetString("detective-board-name"), current),
+            new QuickDialogEntry(NameField, QuickDialogEntryType.ShortText, Loc.GetString("detective-board-name")),
         ]);
+        dialog.SetFieldText(NameField, current);
         dialog.OnConfirmed += fields => confirmed(fields[NameField]);
         ShowChild(dialog);
     }

@@ -10,9 +10,11 @@ using Content.Shared.Item;
 using Content.Shared.Mind;
 using Content.Shared.Overlays;
 using Content.Shared.Popups;
+using Content.Shared.Roles;
 using Content.Shared.Roles.Jobs;
 using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Server._Polonium.Forensics;
@@ -99,13 +101,16 @@ public sealed partial class NoirVisionSystem : EntitySystem
 
     private void OnGetActions(Entity<DetectiveHatComponent> ent, ref GetItemActionsEvent args)
     {
-        if (args.SlotFlags != SlotFlags.HEAD
-            || !_minds.TryGetMind(args.User, out var mind, out _)
-            || !_jobs.MindTryGetJobId(mind, out var job)
-            || job != ent.Comp.Job)
-            return;
+        // The job is checked on use: at round start the hat is put on before the mind enters the body.
+        if (args.SlotFlags == SlotFlags.HEAD)
+            args.AddAction(ref ent.Comp.ActionEntity, ent.Comp.Action);
+    }
 
-        args.AddAction(ref ent.Comp.ActionEntity, ent.Comp.Action);
+    private bool HasJob(EntityUid user, ProtoId<JobPrototype> job)
+    {
+        return _minds.TryGetMind(user, out var mind, out _)
+               && _jobs.MindTryGetJobId(mind, out var current)
+               && current == job;
     }
 
     private void OnToggle(Entity<DetectiveHatComponent> ent, ref ToggleNoirVisionEvent args)
@@ -118,6 +123,12 @@ public sealed partial class NoirVisionSystem : EntitySystem
         {
             StopVision(args.Performer);
             _popup.PopupEntity(Loc.GetString("noir-vision-off"), args.Performer, args.Performer);
+            return;
+        }
+
+        if (!HasJob(args.Performer, ent.Comp.Job))
+        {
+            _popup.PopupEntity(Loc.GetString("noir-vision-not-detective"), args.Performer, args.Performer);
             return;
         }
 

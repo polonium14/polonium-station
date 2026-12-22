@@ -44,7 +44,7 @@ public sealed partial class ForensicTracesSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<ForensicsComponent, ForensicEvidenceLeftEvent>(OnEvidenceLeft);
-        SubscribeLocalEvent<ForensicTracesComponent, ForensicsCleanedEvent>(OnCleaned);
+        SubscribeLocalEvent<ForensicsComponent, ForensicsCleanedEvent>(OnCleaned);
         SubscribeLocalEvent<ForensicTracesComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<ForensicScanEvent>(OnScan);
     }
@@ -54,12 +54,20 @@ public sealed partial class ForensicTracesSystem : EntitySystem
         EnsureComp<ForensicTracesComponent>(ent).LeftAt[args.Evidence] = _timing.CurTime;
     }
 
-    private void OnCleaned(Entity<ForensicTracesComponent> ent, ref ForensicsCleanedEvent args)
+    private void OnCleaned(Entity<ForensicsComponent> ent, ref ForensicsCleanedEvent args)
     {
-        // Gunshot residue stays, wiping only takes off prints, fibers and blood.
-        ent.Comp.LeftAt.Clear();
-        ent.Comp.LatentDnas.UnionWith(args.Dnas);
-        ent.Comp.PrintsRevealedUntil = TimeSpan.Zero;
+        // Some blood gets here without the event about leaving evidence, so the component may still be missing.
+        var traces = EnsureComp<ForensicTracesComponent>(ent);
+
+        // Gunshot residue stays, wiping only takes off prints, fibers and blood. Neither do the residues of earlier
+        // cleaning go away, and without their time they would never wear off.
+        foreach (var trace in traces.LeftAt.Keys.Except(ent.Comp.Residues).ToArray())
+        {
+            traces.LeftAt.Remove(trace);
+        }
+
+        traces.LatentDnas.UnionWith(args.Dnas);
+        traces.PrintsRevealedUntil = TimeSpan.Zero;
     }
 
     private void OnExamined(Entity<ForensicTracesComponent> ent, ref ExaminedEvent args)
@@ -113,12 +121,10 @@ public sealed partial class ForensicTracesSystem : EntitySystem
         if (TryComp<ForensicTracesComponent>(args.Target, out var traces))
             AddAges(args.Scanner, traces, args.Ages);
 
-        if (_latent.TryGetSpillTime(args.Target, out var spilled))
+        foreach (var dna in args.Scanner.Comp.DNAs)
         {
-            foreach (var dna in args.Scanner.Comp.DNAs)
-            {
+            if (_latent.TryGetSpillTime(args.Target, dna, out var spilled))
                 args.Ages.TryAdd(dna, DescribeAge(_timing.CurTime - spilled));
-            }
         }
 
         AddLatentBlood(args.Target, args.Sections);

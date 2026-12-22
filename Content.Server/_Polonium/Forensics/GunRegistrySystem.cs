@@ -71,7 +71,6 @@ public sealed partial class GunRegistrySystem : EntitySystem
             return;
 
         ent.Comp.Serial = $"NT-{_random.Next(10_000_000):D7}";
-        Dirty(ent);
     }
 
     private void OnExamined(Entity<GunSerialComponent> ent, ref ExaminedEvent args)
@@ -110,7 +109,6 @@ public sealed partial class GunRegistrySystem : EntitySystem
 
         args.Handled = true;
         ent.Comp.Filed = true;
-        Dirty(ent);
         _popup.PopupEntity(Loc.GetString("gun-serial-file-done", ("gun", ent.Owner)), args.User, args.User);
         _adminLog.Add(LogType.Action, LogImpact.Medium, $"{ToPrettyString(args.User):user} filed the serial number {ent.Comp.Serial} off {ToPrettyString(ent.Owner):gun}");
     }
