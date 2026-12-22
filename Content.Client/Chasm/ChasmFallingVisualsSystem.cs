@@ -36,7 +36,7 @@ public sealed partial class ChasmFallingVisualsSystem : EntitySystem
 
         entity.Comp.OriginalScale = sprite.Scale;
 
-        var player = EnsureComp<AnimationPlayerComponent>(entity);
+        _animationPlayerQuery.EnsureComp(entity, out var player);
         if (_anim.HasRunningAnimation(player, ChasmFallAnimationKey))
             return;
 

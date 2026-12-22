@@ -45,11 +45,14 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
         {
             var path = SpriteSpecifierSerializer.TextureRoot / prototype.SpriteBodyRsi;
 
-            if (_rescache.TryGetResource(path, out RSIResource? rsi))
+            var layers = new Dictionary<Enum, string>
             {
-                _sprite.LayerSetRsi((entity, sprite), BorgVisualLayers.Body, rsi.RSI, prototype.SpriteBodyState);
-                _sprite.LayerSetRsi((entity, sprite), BorgVisualLayers.LightStatus, rsi.RSI, prototype.SpriteToggleLightState);
-            }
+                { BorgVisualLayers.Body, prototype.SpriteBodyState },
+                { BorgVisualLayers.LightStatus, prototype.SpriteToggleLightState }
+            };
+
+            if (_rescache.TryGetResource(path, out RSIResource? rsi))
+                _sprite.SetBaseRsiWithLayers((entity, sprite), rsi.RSI, layers);
         }
 
         if (TryComp(entity, out BorgChassisComponent? chassis))
