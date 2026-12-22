@@ -1,7 +1,7 @@
 - type: gameMap
   id: Hike
   mapName: 'Hike Habitat'
-  mapPath: /Maps/hike.yml
+  mapPath: /Maps/_Polonium/hike.yml # Polonium: captain fax for station goals and nuke codes
   minPlayers: 0
   maxPlayers: 20
   stations:
