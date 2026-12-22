@@ -102,50 +102,50 @@
   suffix: Maints
   parent: ToolboxMechanical
   components:
-  - type: StorageFill
-    contents:
-    - id: CrowbarOrange
-      prob: 0.8
-    - id: Wrench
-      prob: 0.7
-    - id: Welder
-      prob: 0.5
-    - id: Wirecutter
-      prob: 0.6
-    - id: Screwdriver
-      prob: 0.6
-    - id: FlashlightLantern
-      prob: 0.2
-    - id: ClothingHeadHatHardhatBlue
-      prob: 0.2
-      orGroup: mainttoolboxhats
-    - id: ClothingHeadHatCone
-      prob: 0.2
-      orGroup: mainttoolboxhats
-    - id: HandheldGPSBasic
-      prob: 0.2
-    - id: DrinkSpaceGlue
-      prob: 0.05
-    - id: RadioHandheld
-      prob: 0.2
-    - id: SheetSteel10
-      prob: 0.1
-      orGroup: mainttoolboxdrink
-    - id: DrinkBeerCan
-      prob: 0.02
-      orGroup: mainttoolboxdrink
-    - id: DrinkSpaceMountainWindCan
-      prob: 0.05
-      orGroup: mainttoolboxdrink
-    - id: FoodSnackRaisins
-      prob: 0.05
-      orGroup: mainttoolboxsnack
-    - id: FoodSnackSemki
-      prob: 0.05
-      orGroup: mainttoolboxsnack
-    - id: FoodSnackCnDs
-      prob: 0.05
-      orGroup: mainttoolboxsnack
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: CrowbarOrange
+          prob: 0.8
+        - id: Wrench
+          prob: 0.7
+        - id: Welder
+          prob: 0.5
+        - id: Wirecutter
+          prob: 0.6
+        - id: Screwdriver
+          prob: 0.6
+        - id: FlashlightLantern
+          prob: 0.2
+        - !type:GroupSelector
+          children:
+          - id: ClothingHeadHatHardhatBlue
+            weight: 0.2
+          - id: ClothingHeadHatCone
+            weight: 0.2
+        - id: HandheldGPSBasic
+          prob: 0.2
+        - id: DrinkSpaceGlue
+          prob: 0.05
+        - id: RadioHandheld
+          prob: 0.2
+        - !type:GroupSelector
+          children:
+          - id: SheetSteel10
+            weight: 0.1
+          - id: DrinkBeerCan
+            weight: 0.02
+          - id: DrinkSpaceMountainWindCan
+            weight: 0.05
+        - !type:GroupSelector
+          children:
+          - id: FoodSnackRaisins
+            weight: 0.05
+          - id: FoodSnackSemki
+            weight: 0.05
+          - id: FoodSnackCnDs
+            weight: 0.05
 
 - type: entity
   id: ToolboxElectricalMaints
@@ -153,53 +153,52 @@
   suffix: Maints
   parent: ToolboxElectrical
   components:
-  - type: StorageFill
-    contents:
-    - id: CrowbarOrange
-      prob: 0.8
-    - id: CableMVStack10
-      prob: 0.5
-    - id: CableApcStack10
-      prob: 0.5
-    - id: Wirecutter
-      prob: 0.6
-    - id: Screwdriver
-      prob: 0.6
-    - id: FlashlightLantern
-      prob: 0.2
-    - id: TRayScanner
-      prob: 0.2
-    - id: ClothingHandsGlovesColorYellowBudget
-      prob: 0.1
-      orGroup: mainttoolboxgloves
-    - id: ClothingHandsGlovesFingerlessInsulated
-      prob: 0.1
-      orGroup: mainttoolboxgloves
-    - id: ClothingHandsGlovesColorYellow
-      prob: 0.05
-      orGroup: mainttoolboxgloves
-    - id: DrinkSpaceGlue
-      prob: 0.05
-    - id: RadioHandheld
-      prob: 0.2
-    - id: SheetSteel10
-      prob: 0.1
-      orGroup: mainttoolboxdrink
-    - id: DrinkBeerCan
-      prob: 0.02
-      orGroup: mainttoolboxdrink
-    - id: DrinkSpaceMountainWindCan
-      prob: 0.05
-      orGroup: mainttoolboxdrink
-    - id: FoodSnackRaisins
-      prob: 0.05
-      orGroup: mainttoolboxsnack
-    - id: FoodSnackSemki
-      prob: 0.05
-      orGroup: mainttoolboxsnack
-    - id: FoodSnackCnDs
-      prob: 0.05
-      orGroup: mainttoolboxsnack
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: CrowbarOrange
+          prob: 0.8
+        - id: CableMVStack10
+          prob: 0.5
+        - id: CableApcStack10
+          prob: 0.5
+        - id: Wirecutter
+          prob: 0.6
+        - id: Screwdriver
+          prob: 0.6
+        - id: FlashlightLantern
+          prob: 0.2
+        - id: TRayScanner
+          prob: 0.2
+        - !type:GroupSelector
+          children:
+          - id: ClothingHandsGlovesColorYellowBudget
+            weight: 0.1
+          - id: ClothingHandsGlovesFingerlessInsulated
+            weight: 0.1
+          - id: ClothingHandsGlovesColorYellow
+            weight: 0.05
+        - id: DrinkSpaceGlue
+          prob: 0.05
+        - id: RadioHandheld
+          prob: 0.2
+        - !type:GroupSelector
+          children:
+          - id: SheetSteel10
+            weight: 0.1
+          - id: DrinkBeerCan
+            weight: 0.02
+          - id: DrinkSpaceMountainWindCan
+            weight: 0.05
+        - !type:GroupSelector
+          children:
+          - id: FoodSnackRaisins
+            weight: 0.05
+          - id: FoodSnackSemki
+            weight: 0.05
+          - id: FoodSnackCnDs
+            weight: 0.05
 
 - type: entity
   name: Random Toolbox Spawner

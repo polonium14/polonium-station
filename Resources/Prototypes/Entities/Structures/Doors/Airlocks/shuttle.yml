@@ -6,10 +6,6 @@
   components:
   - type: Docking
   - type: DockingSignalControl
-  - type: DeviceLinkSource
-    ports:
-      - DoorStatus
-      - DoorBoltStatus # Polonium: keep the bolt output from the base airlock
   - type: Fixtures
     fixtures:
       fix1:

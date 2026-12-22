@@ -212,38 +212,39 @@
     - 0,3,5,4
     - 0,6,5,7
     - 0,9,5,10
-  - type: StorageFill
-    contents:
-    - id: Brutepack
-      amount: 2
-    - id: Gauze
-      amount: 2
-    - id: Ointment
-      amount: 2
-    - id: PillCanisterTricordrazine
-      amount: 2
-    - id: PillCanisterKelotane
-      amount: 2
-    - id: PillCanisterBicaridine
-      amount: 2
-    - id: PillCanisterDylovene
-    - id: PillCanisterCharcoal
-    - id: PillCanisterDexalin
-    - id: PillCanisterPotassiumIodide
-    - id: PillCanisterHyronalin
-    - id: SyringeSaline
-      amount: 2
-    - id: SyringeIpecac
-    - id: SyringeEthylredoxrazine
-    - id: SyringePhalanximine
-    - id: AntiPoisonMedipen
-      amount: 2
-    - id: EmergencyMedipen
-      amount: 2
-    - id: RadAutoInjector
-      amount: 1
-    - id: ClothingMaskBreathMedical
-      amount: 3
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Brutepack
+          amount: 2
+        - id: Gauze
+          amount: 2
+        - id: Ointment
+          amount: 2
+        - id: PillCanisterTricordrazine
+          amount: 2
+        - id: PillCanisterKelotane
+          amount: 2
+        - id: PillCanisterBicaridine
+          amount: 2
+        - id: PillCanisterDylovene
+        - id: PillCanisterCharcoal
+        - id: PillCanisterDexalin
+        - id: PillCanisterPotassiumIodide
+        - id: PillCanisterHyronalin
+        - id: SyringeSaline
+          amount: 2
+        - id: SyringeIpecac
+        - id: SyringeEthylredoxrazine
+        - id: SyringePhalanximine
+        - id: AntiPoisonMedipen
+          amount: 2
+        - id: EmergencyMedipen
+          amount: 2
+        - id: RadAutoInjector
+        - id: ClothingMaskBreathMedical
+          amount: 3
   - type: Damageable
     damageModifierSet: Metallic
   - type: Injurable
