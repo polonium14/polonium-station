@@ -1,4 +1,4 @@
-ent-SmartFridge = Inteligentna lodówka
+ent-SmartFridge = inteligentna lodówka
     .desc = Jednostka chłodnicza do przechowywania przedmiotów w niskiej temperaturze i utrzymania ich świeżości.
 ent-SmartFridgeMedical = { ent-SmartFridge }
     .suffix = Medyczna

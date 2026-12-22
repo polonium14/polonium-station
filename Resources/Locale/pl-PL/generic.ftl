@@ -5,6 +5,7 @@ generic-article-a = to
 generic-article-an = to
 generic-and = i
 generic-or = lub
+generic-and-or = and/or
 generic-unknown = nieznany
 generic-unknown-title = Nieznany
 generic-error = błąd
