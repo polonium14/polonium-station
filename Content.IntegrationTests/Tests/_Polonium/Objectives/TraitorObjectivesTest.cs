@@ -4,7 +4,9 @@ using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._Polonium.Objectives.Traitor;
 using Content.Server._Polonium.Photography;
+using Content.Server.Atmos.EntitySystems;
 using Content.Server.Communications;
+using Content.Server.Defusable.Systems;
 using Content.Server.GameTicking;
 using Content.Server.Nuke;
 using Content.Server.Objectives.Components;
@@ -14,8 +16,14 @@ using Content.Server.Revolutionary.Components;
 using Content.Shared._Polonium.Objectives.Traitor;
 using Content.Shared.Body;
 using Content.Shared.CCVar;
+using Content.Shared.Construction;
+using Content.Shared.DoAfter;
+using Content.Shared.Forensics;
+using Content.Shared.Forensics.Components;
+using Content.Shared.Forensics.Systems;
 using Content.Shared.GameTicking;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Interaction;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
@@ -24,7 +32,10 @@ using Content.Shared.Objectives.Systems;
 using Content.Shared.Radio.Components;
 using Content.Shared.Random;
 using Content.Shared.Roles;
+using Content.Shared.Silicons.StationAi;
+using Content.Shared.StationRecords;
 using Content.Shared.StationRecords.Components;
+using Content.Shared.StationRecords.Systems;
 using Content.Shared.Station.Components;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
@@ -174,6 +185,36 @@ public sealed class TraitorObjectivesTest : GameTest
             Take(comp.Wanted!.Value);
             Assert.That(Progress(exchange), Is.EqualTo(1f));
             entMan.DeleteEntity(comp.Wanted.Value);
+
+            // who already trades with somebody can't be picked again
+            roles.MindAddRole(minds[1], "MindRoleTraitor", minds[1].Comp, silent: true);
+            for (var i = 0; i < 10; i++)
+            {
+                var other = entMan.Spawn("DocumentExchangeRedObjective");
+                var ev = new ObjectiveAssignedEvent(minds[1], minds[1].Comp);
+                entMan.EventBus.RaiseLocalEvent(other, ref ev);
+                Assert.That(ev.Cancelled, Is.False);
+                Assert.That(entMan.GetComponent<DocumentExchangeConditionComponent>(other).Partner, Is.EqualTo(mind.Owner));
+                entMan.DeleteEntity(other);
+            }
+        });
+
+        // the AI has to be alive on a carried intellicard
+        await server.WaitAssertion(() =>
+        {
+            var objective = entMan.Spawn("StationAiStealObjective");
+            var coords = entMan.GetComponent<TransformComponent>(traitor).Coordinates;
+            var card = entMan.SpawnAtPosition("Intellicard", coords);
+            var ai = entMan.SpawnAtPosition("StationAiBrain", coords);
+            var holder = entMan.GetComponent<StationAiHolderComponent>(card);
+            Assert.That(containers.Insert(ai, holder.Slot.ContainerSlot!));
+            Take(card);
+            Assert.That(Progress(objective), Is.Zero, "Nobody plays the AI");
+            var aiMind = mindSys.CreateMind(null, "AI");
+            mindSys.TransferTo(aiMind, ai, mind: aiMind.Comp);
+            Assert.That(Progress(objective), Is.EqualTo(1f));
+            entMan.DeleteEntity(card);
+            entMan.DeleteEntity(objective);
         });
 
         void Take(EntityUid item)
@@ -219,8 +260,7 @@ public sealed class TraitorObjectivesTest : GameTest
         await server.WaitAssertion(() =>
         {
             var cardObjective = Create("CallingCardObjective");
-            var body = GetTargetBody(cardObjective);
-            mobState.ChangeMobState(body, MobState.Dead);
+            var body = KillCloneAndGhost(cardObjective);
             Assert.That(Progress(cardObjective), Is.EqualTo(0.5f));
             var card = FindItem<CallingCardComponent>(cardObjective);
             var bag = entMan.GetComponent<TransformComponent>(card).ParentUid;
@@ -230,27 +270,47 @@ public sealed class TraitorObjectivesTest : GameTest
             Assert.That(Progress(cardObjective), Is.EqualTo(1f));
 
             var photoObjective = Create("CorpsePhotoObjective");
-            body = GetTargetBody(photoObjective);
-            transform.SetCoordinates(body, entMan.GetComponent<TransformComponent>(traitor).Coordinates);
-            var photo = entMan.SpawnAtPosition("PoloniumPhotograph", entMan.GetComponent<TransformComponent>(traitor).Coordinates);
-            TakePhoto();
+            var here = entMan.GetComponent<TransformComponent>(traitor).Coordinates;
+            var photo = entMan.SpawnAtPosition("PoloniumPhotograph", here);
             Take(photo);
-            Assert.That(Progress(photoObjective), Is.Zero, "The target is still alive");
-            mobState.ChangeMobState(body, MobState.Dead);
-            TakePhoto();
+            var target = entMan.GetComponent<TargetObjectiveComponent>(photoObjective).Target!.Value;
+            transform.SetCoordinates(entMan.GetComponent<MindComponent>(target).OwnedEntity!.Value, here);
+
+            // what matters is the moment of the shot, not when the picture arrives
+            var alive = PressShutter();
+            body = KillCloneAndGhost(photoObjective);
+            Develop(alive);
+            Assert.That(Progress(photoObjective), Is.EqualTo(0.5f), "The target was still alive");
+            var dead = PressShutter();
+            transform.SetCoordinates(body, here.Offset(new System.Numerics.Vector2(50f, 0f)));
+            Develop(dead);
             Assert.That(Progress(photoObjective), Is.EqualTo(1f));
 
-            void TakePhoto()
+            HashSet<EntityUid> PressShutter()
             {
-                var ev = new PhotographTakenEvent(photo, traitor, transform.GetMapCoordinates(traitor));
+                var ev = new PhotographShutterEvent(traitor, transform.GetMapCoordinates(traitor), []);
+                entMan.EventBus.RaiseEvent(EventSource.Local, ref ev);
+                return ev.DeadMinds;
+            }
+
+            void Develop(HashSet<EntityUid> deadMinds)
+            {
+                var ev = new PhotographTakenEvent(photo, deadMinds);
                 entMan.EventBus.RaiseEvent(EventSource.Local, ref ev);
             }
         });
 
-        EntityUid GetTargetBody(EntityUid objective)
+        // the target dies in a second body and leaves it as a ghost, the way it goes after cloning
+        EntityUid KillCloneAndGhost(EntityUid objective)
         {
             var target = entMan.GetComponent<TargetObjectiveComponent>(objective).Target!.Value;
-            return entMan.GetComponent<MindComponent>(target).OwnedEntity!.Value;
+            var targetMind = entMan.GetComponent<MindComponent>(target);
+            var coords = entMan.GetComponent<TransformComponent>(traitor).Coordinates;
+            var clone = entMan.SpawnAtPosition("MobHuman", coords);
+            mindSys.TransferTo(target, clone, mind: targetMind);
+            mobState.ChangeMobState(clone, MobState.Dead);
+            mindSys.TransferTo(target, entMan.SpawnAtPosition("MobObserver", coords), mind: targetMind);
+            return clone;
         }
 
         // one use tools
@@ -258,6 +318,16 @@ public sealed class TraitorObjectivesTest : GameTest
         {
             var record = Create("ForgedRecordObjective");
             var forger = FindItem<RecordForgerComponent>(record);
+            var recordComp = entMan.GetComponent<ForgedRecordConditionComponent>(record);
+            var profile = recordComp.Profile!;
+            var records = entMan.AllComponentsList<StationRecordsComponent>().First();
+            var existing = server.System<StationRecordsSystem>().GetRecordsOfType<GeneralStationRecord>((records.Uid, records.Component)).First().Item2;
+#pragma warning disable RA0002
+            recordComp.Profile = profile.WithName(existing.Name);
+            RaiseDoAfter(forger, FindMachine<GeneralStationRecordConsoleComponent>(), new RecordForgerDoAfterEvent());
+            Assert.That(Progress(record), Is.Zero, "Somebody else's record counted");
+            recordComp.Profile = profile;
+#pragma warning restore RA0002
             RaiseDoAfter(forger, FindMachine<GeneralStationRecordConsoleComponent>(), new RecordForgerDoAfterEvent());
             Assert.That(Progress(record), Is.EqualTo(1f));
 
@@ -351,6 +421,18 @@ public sealed class TraitorObjectivesTest : GameTest
             Assert.That(entMan.GetComponent<TransformComponent>(bug).Anchored, Is.False);
         });
 
+        // it doesn't matter what set the bomb off
+        await server.WaitAssertion(() =>
+        {
+            var objective = Create("BombDepartmentObjective");
+            var bomb = entMan.SpawnAtPosition("PoloniumObjectiveBomb", entMan.GetComponent<PlantDeviceConditionComponent>(objective).Places[0].Coordinates);
+            items.Link(bomb, objective);
+            Assert.That(Progress(objective), Is.Zero);
+            entMan.EventBus.RaiseLocalEvent(bomb, new BombDetonatedEvent(bomb));
+            Assert.That(Progress(objective), Is.EqualTo(1f));
+            entMan.DeleteEntity(bomb);
+        });
+
         // things around the marker count
         await server.WaitAssertion(() =>
         {
@@ -367,7 +449,25 @@ public sealed class TraitorObjectivesTest : GameTest
             Assert.That(Progress(objective), Is.EqualTo(1f));
         });
 
+        // only tiles that had air at the start count
+        await server.WaitAssertion(() =>
+        {
+            var objective = Create("AirSabotageObjective");
+            var comp = entMan.GetComponent<AirSabotageConditionComponent>(objective);
+            var atmosphere = server.System<AtmosphereSystem>();
+            foreach (var tile in comp.Tiles.Take(comp.Tiles.Count / 4 + 1))
+            {
+                atmosphere.GetTileMixture(comp.Grid!.Value, null, tile, true)!.Clear();
+            }
+
+#pragma warning disable RA0002
+            comp.NextCheck = TimeSpan.Zero;
+#pragma warning restore RA0002
+            Assert.That(Progress(objective), Is.EqualTo(1f));
+        });
+
         // the poison hits bare hands only, once
+        EntityUid washed = default;
         await server.WaitAssertion(() =>
         {
             var objective = Create("PoisonItemsObjective");
@@ -387,14 +487,50 @@ public sealed class TraitorObjectivesTest : GameTest
             Assert.That(comp.Poisoned, Has.Count.EqualTo(1));
             Assert.That(entMan.HasComponent<ContactPoisonComponent>(item));
             Assert.That(entMan.GetComponent<PoisonPaperComponent>(paper).Used);
+
+            // soap refuses items without evidence, so the paper has to leave some
+            var clean = entMan.SpawnAtPosition("FireAxe", entMan.GetComponent<TransformComponent>(traitor).Coordinates);
+            entMan.RemoveComponent<ForensicsComponent>(clean);
+            RaiseDoAfter(SpawnPaper(objective), clean, new PoisonPaperDoAfterEvent());
+            var soap = entMan.SpawnAtPosition("Soap", entMan.GetComponent<TransformComponent>(traitor).Coordinates);
+            var forensics = server.System<ForensicsSystem>();
+            Assert.That(forensics.TryStartCleaning((soap, entMan.GetComponent<CleansForensicsComponent>(soap)), traitor, clean));
+            entMan.EnsureComponent<ForensicsComponent>(soap);
+            RaiseDoAfter(soap, clean, new CleanForensicsDoAfterEvent());
+            washed = clean;
+
+            // the belt must not try to store the paper
+#pragma warning disable RA0002
+            comp.Targets = ["ChiefEngineerToolBelt"];
+#pragma warning restore RA0002
+            var coords = entMan.GetComponent<TransformComponent>(traitor).Coordinates;
+            var belt = entMan.SpawnAtPosition("ClothingBeltChiefEngineer", coords);
+            var beltPaper = SpawnPaper(objective);
+            Take(beltPaper);
+            server.System<SharedInteractionSystem>().InteractUsing(traitor, beltPaper, belt, coords);
+            Assert.That(entMan.GetComponent<DoAfterComponent>(traitor).DoAfters.Values.Any(d => d.Args.Event is PoisonPaperDoAfterEvent && d.Args.Target == belt));
         });
+
+        EntityUid SpawnPaper(EntityUid objective)
+        {
+            var paper = entMan.SpawnAtPosition("PoloniumPoisonPaper", entMan.GetComponent<TransformComponent>(traitor).Coordinates);
+            items.Link(paper, objective);
+            return paper;
+        }
+
+        await pair.RunTicksSync(2);
+        await server.WaitAssertion(() => Assert.That(entMan.HasComponent<ContactPoisonComponent>(washed), Is.False));
 
         // one black box per station, stealing the core disables the nuke
         await server.WaitAssertion(() =>
         {
             Assert.That(entMan.Count<TelecomServerComponent>(), Is.GreaterThan(0));
             var holder = entMan.AllComponentsList<BlackBoxHolderComponent>().Single();
-            Assert.That(holder.Component.Slot.ContainedEntity, Is.Not.Null);
+            var box = holder.Component.Slot.ContainedEntity;
+            Assert.That(box, Is.Not.Null);
+            entMan.EventBus.RaiseLocalEvent(holder.Uid, new MachineDeconstructedEvent());
+            Assert.That(holder.Component.Slot.ContainedEntity, Is.Null);
+            Assert.That(entMan.Deleted(box), Is.False);
 
             var (nukeUid, core) = entMan.AllComponentsList<NukeCoreComponent>().First();
             foreach (var tool in new[] { "Screwdriver", "Crowbar", "Welder", "Crowbar" })
@@ -427,6 +563,8 @@ public sealed class TraitorObjectivesTest : GameTest
             }
 
             Assert.That(toDelete, Is.Not.Empty);
+            toDelete.ForEach(uid => transform.Unanchor(uid));
+            Assert.That(Progress(objective), Is.Zero, "Unwrenching is not destroying");
             toDelete.ForEach(uid => entMan.DeleteEntity(uid));
             Assert.That(Progress(objective), Is.EqualTo(1f));
         });
