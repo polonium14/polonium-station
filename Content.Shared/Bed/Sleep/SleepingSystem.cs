@@ -181,6 +181,10 @@ public sealed partial class SleepingSystem : EntitySystem
 
         _actionsSystem.RemoveAction(ent.Owner, ent.Comp.WakeAction);
 
+        // Polonium: a mob deleted in its sleep must not wake up and start standing up
+        if (TerminatingOrDeleted(ent))
+            return;
+
         var ev = new SleepStateChangedEvent(false);
         RaiseLocalEvent(ent, ref ev);
 

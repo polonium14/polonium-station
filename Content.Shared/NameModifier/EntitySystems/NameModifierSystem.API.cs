@@ -28,6 +28,10 @@ public sealed partial class NameModifierSystem
     /// </remarks>
     public void RefreshNameModifiers(Entity<NameModifierComponent?> entity)
     {
+        // Polonium: shutdown handlers call this too, and an entity being deleted can't get a new component
+        if (TerminatingOrDeleted(entity))
+            return;
+
         var meta = MetaData(entity);
         var baseName = meta.EntityName;
         if (_nameModifierQuery.Resolve(entity, ref entity.Comp, logMissing: false))
