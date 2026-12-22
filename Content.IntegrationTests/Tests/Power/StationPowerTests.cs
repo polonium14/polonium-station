@@ -28,6 +28,7 @@ public sealed class StationPowerTests : GameTest
         "Box",
         "Elkridge",
         "Exo",
+        "Hike",
         "Marathon",
         "Packed",
         "Plasma",
