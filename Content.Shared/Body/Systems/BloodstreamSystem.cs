@@ -109,6 +109,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
     [Dependency] private DamageableSystem _damageableSystem = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private MetabolizerSystem _metabolizer = default!;
+    [Dependency] private HealthSeveritySystem _severity = default!;
 
     private float _bloodlossMultiplier = 4f;
 
@@ -681,7 +682,9 @@ public sealed partial class BloodstreamSystem : EntitySystem
             _alertsSystem.ClearAlert(uid, comp.BleedingAlert);
         else
         {
-            var severity = (short)Math.Clamp(Math.Round(comp.BleedAmount, MidpointRounding.ToZero), 0, 10);
+            var severity = (short)(_severity.GetBleedSeverity((uid, comp),
+                _alertsSystem.GetSeverityRange(comp.BleedingAlert))
+                + _alertsSystem.GetMinSeverity(comp.BleedingAlert));
             _alertsSystem.ShowAlert(uid, comp.BleedingAlert, severity);
         }
     }

@@ -1131,10 +1131,10 @@ public sealed class AbductorLoopTest : GameTest
         string[] whitelist = default;
         await server.WaitAssertion(() =>
         {
-            minVisibility = entMan.GetComponent<StealthComponent>(specimen).MinVisibility;
-            var onMove = entMan.GetComponent<StealthOnMoveComponent>(specimen);
-            passiveRate = onMove.PassiveVisibilityRate;
-            movementRate = onMove.MovementVisibilityRate;
+            var stealth = entMan.GetComponent<InStealthComponent>(specimen).Data;
+            minVisibility = stealth.MinVisibility;
+            passiveRate = stealth.PassiveVisibilityRate;
+            movementRate = stealth.MovementVisibilityRate;
             whitelist = entMan.GetComponent<StepTriggerImmuneComponent>(neighbour).Whitelist.Components;
         });
 
@@ -1142,10 +1142,10 @@ public sealed class AbductorLoopTest : GameTest
         var clientNeighbour = Pair.ToClientUid(neighbour);
         await client.WaitAssertion(() =>
         {
-            Assert.That(client.EntMan.GetComponent<StealthComponent>(clientSpecimen).MinVisibility, Is.EqualTo(minVisibility));
-            var onMove = client.EntMan.GetComponent<StealthOnMoveComponent>(clientSpecimen);
-            Assert.That(onMove.PassiveVisibilityRate, Is.EqualTo(passiveRate));
-            Assert.That(onMove.MovementVisibilityRate, Is.EqualTo(movementRate));
+            var stealth = client.EntMan.GetComponent<InStealthComponent>(clientSpecimen).Data;
+            Assert.That(stealth.MinVisibility, Is.EqualTo(minVisibility));
+            Assert.That(stealth.PassiveVisibilityRate, Is.EqualTo(passiveRate));
+            Assert.That(stealth.MovementVisibilityRate, Is.EqualTo(movementRate));
             Assert.That(client.EntMan.GetComponent<StepTriggerImmuneComponent>(clientNeighbour).Whitelist.Components, Is.EquivalentTo(whitelist));
         });
     }

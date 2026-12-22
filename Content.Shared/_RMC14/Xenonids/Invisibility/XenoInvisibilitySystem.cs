@@ -29,7 +29,7 @@ public sealed partial class XenoInvisibilitySystem : EntitySystem
     [Dependency] private INetManager _net = default!;
     [Dependency] private XenoPlasmaSystem _plasma = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
     [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
@@ -105,9 +105,7 @@ public sealed partial class XenoInvisibilitySystem : EntitySystem
         var stealth = EnsureComp<StealthComponent>(xeno);
         _stealth.SetEnabled(xeno, active, stealth);
         if (active)
-            _stealth.SetVisibility(xeno, xeno.Comp.CloakVisibility, stealth);
-        else
-            _stealth.SetVisibility(xeno, stealth.MaxVisibility, stealth);
+            _stealth.SetVisibility(xeno, xeno.Comp.CloakVisibility);
     }
 
     public void Deactivate(Entity<XenoInvisibilityComponent> xeno)
