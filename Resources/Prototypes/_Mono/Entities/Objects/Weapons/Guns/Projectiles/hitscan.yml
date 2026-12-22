@@ -18,3 +18,4 @@
     impactFlash:
       sprite: _Mono/Objects/Weapons/Guns/Projectiles/lasers.rsi
       state: uv_impact_laser
+    lightColor: blueviolet

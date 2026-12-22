@@ -1,19 +1,4 @@
 ﻿Entries:
-- author: jessicamaybe
-  changes:
-  - message: Half pipes now only hold 100 L
-    type: Tweak
-  id: 9682
-  time: '2026-05-04T02:30:33.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43809
-- author: Centronias
-  changes:
-  - message: PKA mods now apply their effects immediately upon inserting, instead
-      of requiring somebody to wield them to update with the mods' effects.
-    type: Fix
-  id: 9683
-  time: '2026-05-05T17:33:59.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43856
 - author: rumaks-xyz
   changes:
   - message: Chemical dispenser and ChemMaster transfer increments have been changed
@@ -5328,3 +5313,18 @@
   id: 10176
   time: '2026-12-22T07:39:30.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1371
+- author: Oxtailime
+  changes:
+  - message: "Doda\u0142 \u015Awi\u0105teczn\u0105 Terre, gdzie  jest mro\u017Anie\
+      \ przez tego Pustelnika z bagien."
+    type: Add
+  id: 10177
+  time: '2026-12-22T15:19:09.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1364
+- author: Saver310
+  changes:
+  - message: "Naprawiono podw\xF3jne Dr. Gibby w dozowniku napoj\xF3w"
+    type: Fix
+  id: 10178
+  time: '2026-12-22T19:49:05.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1362

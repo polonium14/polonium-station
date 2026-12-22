@@ -247,6 +247,15 @@
       board: [ DoorElectronicsSalvage ]
 
 - type: entity
+  parent: AirlockSalvage
+  id: AirlockCargoSalvageLocked
+  suffix: Cargo, Salvage, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsCargoSalvage ]
+
+- type: entity
   parent: AirlockMining
   id: AirlockMiningLocked
   suffix: Mining, Locked Salvage
@@ -632,6 +641,15 @@
       board: [ DoorElectronicsAtmospherics ]
 
 - type: entity
+  parent: AirlockAtmosphericsGlass
+  id: AirlockAtmosphericsEngineeringGlassLocked
+  suffix: Atmospherics, Engineering, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsAtmosphericsEngineering ]
+
+- type: entity
   parent: AirlockCargoGlass
   id: AirlockCargoGlassLocked
   suffix: Cargo, Locked
@@ -650,6 +668,15 @@
       board: [ DoorElectronicsSalvage ]
 
 - type: entity
+  parent: AirlockSalvageGlass
+  id: AirlockCargoSalvageGlassLocked
+  suffix: Cargo, Salvage, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsCargoSalvage ]
+
+- type: entity
   parent: AirlockMiningGlass
   id: AirlockMiningGlassLocked
   suffix: Mining, Locked Salvage
@@ -666,6 +693,15 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsChemistry ]
+
+- type: entity
+  parent: AirlockChemistryGlass
+  id: AirlockChemistryGlassMedicalLocked
+  suffix: Chemistry, Medical, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsMedicalChemistry ]
 
 - type: entity
   parent: AirlockMedicalGlass

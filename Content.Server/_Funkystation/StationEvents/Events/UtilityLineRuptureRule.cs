@@ -1,7 +1,7 @@
 ﻿using Content.Server.Chat.Systems;
 using Content.Server.Fluids.EntitySystems;
 using Content.Shared.Pinpointer;
-using Content.Server.StationEvents.Events;
+using Content.Shared.StationEvents.Events;
 using Content.Server._Funkystation.StationEvents.Components;
 using Content.Shared.Atmos;
 using Content.Shared.Chemistry.Components;

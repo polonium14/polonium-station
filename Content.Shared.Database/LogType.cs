@@ -532,6 +532,11 @@ public enum LogType
     /// </summary>
     SiliconLaw = 105,
 
+    /// <summary>
+    /// A player has withdrawn from a store
+    /// </summary>
+    StoreWithdrawal = 106,
+
     // Polonium: personal bank accounts, kept far from upstream numbers so they never collide
     /// <summary>
     /// Personal bank accounts: salaries, transfers, cash, PINs.

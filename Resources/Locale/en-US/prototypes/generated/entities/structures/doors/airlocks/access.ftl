@@ -449,3 +449,19 @@ ent-AirlockMaintEVALocked = { ent-AirlockEVALocked }
 
 ent-AirlockMaintSprite = { "" }
     .desc = { "" }
+
+ent-AirlockAtmosphericsEngineeringGlassLocked = { ent-AirlockAtmosphericsGlass }
+    .suffix = Atmospherics, Engineering, Locked
+    .desc = { ent-AirlockAtmosphericsGlass.desc }
+
+ent-AirlockCargoSalvageGlassLocked = { ent-AirlockSalvageGlass }
+    .suffix = Cargo, Salvage, Locked
+    .desc = { ent-AirlockSalvageGlass.desc }
+
+ent-AirlockCargoSalvageLocked = { ent-AirlockSalvage }
+    .suffix = Cargo, Salvage, Locked
+    .desc = { ent-AirlockSalvage.desc }
+
+ent-AirlockChemistryGlassMedicalLocked = { ent-AirlockChemistryGlass }
+    .suffix = Chemistry, Medical, Locked
+    .desc = { ent-AirlockChemistryGlass.desc }

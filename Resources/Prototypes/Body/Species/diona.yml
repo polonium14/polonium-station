@@ -394,7 +394,7 @@
   components:
   - type: Metabolizer
     maxReagents: 6
-    stages: [ Digestion, Bloodstream, Metabolites ]
+    stages: [ Metabolites, Bloodstream, Digestion ]
   - type: OrganIntegrity # Polonium: organ thresholds (healthy from 35% integrity, dead at 0), dead organ stays in the slot
     integrityCap: 70
     integrityThresholds:

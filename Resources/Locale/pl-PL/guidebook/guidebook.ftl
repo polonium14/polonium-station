@@ -9,3 +9,11 @@ guidebook-parser-error = Błąd przetwarzania
 guidebook-error-message = Komunikat błędu
 guidebook-monkey-unspin = Zatrzymaj małpę
 guidebook-monkey-disco = Dyskotekowa małpa
+guidebook-nested-effect-description =
+    { $chance ->
+        [1] { $effect }
+       *[other] Ma { NATURALPERCENT($chance, 2) } szans, by { $effect }
+    }{ $conditionCount ->
+        [0] .
+       *[other] { " " }gdy { $conditions }.
+    }

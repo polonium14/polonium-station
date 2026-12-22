@@ -1,3 +1,4 @@
+job-supervisors-nanotrasen = korporacji Nanotrasen
 job-supervisors-centcom = centralnemu dowództwu
 job-supervisors-captain = kapitanowi
 job-supervisors-hop = kierownikowi kadrowemu

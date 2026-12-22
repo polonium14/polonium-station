@@ -158,7 +158,7 @@ public sealed partial class ReplayViewerSystem
         if (hasEndInfo && endInfo.JobPrototypes is { Length: > 0 } jobs)
             job = _proto.TryIndex<JobPrototype>(jobs[0], out var jobProto) ? jobProto.LocalizedName : jobs[0];
         else if (body is { } bodyUid && _idCard.TryFindIdCard(bodyUid, out var idCard))
-            job = idCard.Comp.LocalizedJobTitle;
+            job = idCard.Value.Comp.LocalizedJobTitle;
 
         ReplayPlayerStatus status;
         if (sessionStatus == SessionStatus.Disconnected)

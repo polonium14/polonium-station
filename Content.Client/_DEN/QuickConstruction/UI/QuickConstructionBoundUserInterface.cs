@@ -16,7 +16,6 @@ namespace Content.Client._DEN.QuickConstruction.UI;
 public sealed partial class QuickConstructionBoundUserInterface : BoundUserInterface
 {
     [Dependency] private IPrototypeManager _prototypeManager = default!;
-    [Dependency] private IPlacementManager _placementMan = default!;
 
     private SimpleRadialMenu? _menu;
 
@@ -110,7 +109,7 @@ public sealed partial class QuickConstructionBoundUserInterface : BoundUserInter
             return;
         }
 
-        _placementMan.BeginPlacing(new PlacementInformation
+        EntMan.System<PlacementSystem>().BeginPlacing(new PlacementInformation
             {
                 IsTile = false,
                 PlacementOption = proto.PlacementMode,

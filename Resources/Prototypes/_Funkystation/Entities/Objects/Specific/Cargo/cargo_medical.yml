@@ -4,9 +4,11 @@
   name: emergency medipens box
   description: Box that contains six emergency medipens
   components:
-  - type: StorageFill
-    contents:
-    - id: EmergencyMedipen
-      amount: 6
-    - id: FoodPackingPeanut
-      amount: 39
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: EmergencyMedipen
+          amount: 6
+        - id: FoodPackingPeanut
+          amount: 39

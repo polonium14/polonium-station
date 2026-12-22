@@ -63,3 +63,5 @@ ent-ClothingBackpackDuffelVirtualIce = ice singer outfit bag
     .desc = Contains the ice singer's outfit. Have a great performance!
 ent-ClothingBackpackDuffelVirtualSinger = virtual singer outfit bag
     .desc = Contains the famous virtual singer's outfit. Have a great performance!
+ent-ClothingBackpackDuffelSyndicateFilledCHIMP = zestaw M.A.Ł.P.K.A.
+    .desc = Zawiera M.A.Ł.P.K.ę Syndykatu w zestawie z kilkoma innymi przydatnymi narzędziami.

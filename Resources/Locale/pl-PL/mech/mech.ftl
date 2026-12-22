@@ -1,7 +1,9 @@
 mech-equipment-begin-install = Installing the { $item }...
 mech-equipment-finish-install = Finished installing the { $item }
+mech-cannot-modify-closed-popup = Nie możesz nic zmieniać, gdy kabina jest zamknięta!
 mech-equipment-select-popup = { $item } wybrany
 mech-equipment-select-none-popup = Nic nie wybrano
+mech-radial-no-equipment = Brak Wyposażenia
 mech-ui-open-verb = Otwórz panel sterowania
 mech-menu-title = panel sterowania mecha
 mech-integrity-display = Spójność: { $amount }%

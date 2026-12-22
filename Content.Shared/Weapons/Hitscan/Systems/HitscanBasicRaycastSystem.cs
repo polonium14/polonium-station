@@ -154,6 +154,8 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
             TravelFlash = vizComp.TravelFlash,
             ImpactFlash = vizComp.ImpactFlash,
             HitEntity = GetNetEntity(hitEntity),
+            LightColor = vizComp.LightColor,
+            LightRadius = vizComp.LightRadius,
         };
         // Polonium end
 

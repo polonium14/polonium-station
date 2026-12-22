@@ -10,45 +10,53 @@
   name: Sejf na Vis MPS
   description: Bezpieczny sejf na pistolety Vis MPS.
   components:
-  - type: StorageFill
-    contents:
-    - id: WeaponVisMPSPistol
-      amount: 2
-    - id: WeaponVisMPSPistolMagazine
-      amount: 10
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponVisMPSPistol
+          amount: 2
+        - id: WeaponVisMPSPistolMagazine
+          amount: 10
 
 - type: entity
   parent: [GunSafeBaseSecure, BaseSecurityContraband]
   id: GunSafeSubMachineGunPMM
   name: Sejf na PMM Model-X
   components:
-  - type: StorageFill
-    contents:
-    - id: PMMMachineGun
-      amount: 2
-    - id: PMMMachineGunMagazine
-      amount: 10
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: PMMMachineGun
+          amount: 2
+        - id: PMMMachineGunMagazine
+          amount: 10
 
 - type: entity
   parent: [GunSafeBaseSecure, BaseSecurityContraband]
   id: GunSafeRifleBeryl
   name: Sejf na Wz.96 Beryl
   components:
-  - type: StorageFill
-    contents:
-    - id: WeaponRifleBeryl
-      amount: 2
-    - id: MagazineRifle
-      amount: 4
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponRifleBeryl
+          amount: 2
+        - id: MagazineRifle
+          amount: 4
 
 - type: entity
   parent: [GunSafeBaseSecure, BaseSecurityContraband]
   id: GunSafeSubMachineGunGlauberyt
   name: Sejf na Glauberyt
   components:
-  - type: StorageFill
-    contents:
-    - id: WeaponSubMachineGunGlauberyt
-      amount: 2
-    - id: MagazinePistolSubMachineGun
-      amount: 4
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponSubMachineGunGlauberyt
+          amount: 2
+        - id: MagazinePistolSubMachineGun
+          amount: 4

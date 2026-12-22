@@ -50,11 +50,17 @@ changeling-fake-mindshield-enabled = Emiutjemy fałszywą osłonę umysłu.
 changeling-fake-mindshield-disabled = Przestajemy emitować fałszywe fale osłony umysłu.
 # chemicals
 changeling-not-enough-chemicals = Nie mamy wystarczającej ilości chemikaliów.
+changeling-fleshtomb-not-dead = Możemy zamknąć w grobie tylko zwłoki.
+changeling-rapid-recovery-dead = Nie mamy na to dość sił.
+changeling-rapid-recovery-in-horror-form = Nasza postać już i tak szybko się regeneruje.
+changeling-adaptive-camouflage-in-horror-form = Nie musimy się ukrywać!
 # other
 changeling-action-fail-generic = Nie możemy tego teraz zrobić.
+changeling-action-fail-on-fire = Nie możemy tego zrobić, gdy płoniemy!
 changeling-paused-map-name = Mapa przechowywania tożsamości changelinga
 changeling-cocoon-success = Zamykamy { THE($target) } w mięsistym grobie.
 changeling-cocoon-doafter = [color=red]{ CAPITALIZE(SUBJECT($user)) } { CONJUGATE-BE($user) } covering { THE($target) } in a fleshy mass![/color]
+changeling-rapid-recovery-doafter = [color=red]{ CAPITALIZE(POSS-ADJ($user)) } ciało wije się i drga w konwulsjach![/color]
 # horror transformation
 changeling-horror-alert-time-name = Pozostały czas
 changeling-horror-alert-time-desc = Kiedy ten licznik osiągnie wartość 0, wyczerpią się nasze siły.

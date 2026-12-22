@@ -67,3 +67,9 @@ entity-condition-guidebook-bloodlevel =
                *[other] the target has between { NATURALFIXED($min, 2) }% and { NATURALFIXED($max, 2) }% total blood
             }
     }
+entity-condition-guidebook-is-sleeping-condition = mob śpi
+entity-condition-guidebook-on-fire-condition =
+    mob { $inverted ->
+        [true] nie płonie
+       *[false] płonie
+    }
