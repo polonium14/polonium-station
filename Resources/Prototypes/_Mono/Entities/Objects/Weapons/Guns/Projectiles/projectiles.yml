@@ -39,6 +39,7 @@
     impactFlash:
       sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
       state: impact_xray
+    lightColor: blue
 
 - type: entity
   parent: BasicHitscan
@@ -62,3 +63,4 @@
     impactFlash:
       sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
       state: impact_blue
+    lightColor: blue
