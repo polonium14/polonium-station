@@ -1,0 +1,181 @@
+- type: entity
+  parent: BaseItem
+  id: EvidenceBag
+  name: evidence bag
+  description: Keeps one item together with all of its traces, untouched by anyone who handles the bag.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Specific/Detective/evidence_bag.rsi
+    layers:
+    - state: empty
+      map: [ "base" ]
+  - type: Item
+    size: Tiny
+  - type: EvidenceBag
+  - type: ContainerContainer
+    containers:
+      evidence: !type:ContainerSlot
+        showEnts: true
+        occludes: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.EvidenceBagVisuals.Full:
+        base:
+          True: { state: full }
+          False: { state: empty }
+  - type: GuideHelp
+    guides:
+    - Forensics
+
+- type: entity
+  parent: BoxCardboard
+  id: BoxEvidenceBags
+  name: evidence bag box
+  description: A box of evidence bags.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: EvidenceBag
+        amount: 6
+  - type: Sprite
+    layers:
+    - state: box_security
+    - state: forensic
+
+- type: entity
+  parent: CrayonWhite
+  id: DetectiveChalk
+  name: detective's chalk
+  description: White chalk for drawing around bodies. Used on a corpse, it outlines it.
+  components:
+  - type: LimitedCharges
+    maxCharges: 40
+  - type: Chalk
+  - type: GuideHelp
+    guides:
+    - Forensics
+
+- type: entity
+  parent: [ BaseItem, BaseSecurityContraband ]
+  id: CrimeBarrierProjector
+  name: crime scene projector
+  description: Puts up holographic barriers that shock whoever touches them. Used in hand, it takes them all down.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Specific/Detective/crime_barrier.rsi
+    state: projector
+  - type: Item
+    size: Small
+  - type: CrimeBarrierProjector
+  - type: GuideHelp
+    guides:
+    - Forensics
+
+- type: entity
+  id: CrimeSceneBarrier
+  categories: [ HideSpawnMenu ]
+  name: crime scene barrier
+  description: Hard light with a warning on it. It hums quietly.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Polonium/Objects/Specific/Detective/crime_barrier.rsi
+    state: barrier
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+    canCollide: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+        - LowImpassable
+  - type: Electrified
+    requirePower: false
+  - type: PointLight
+    radius: 2
+    color: "#FFE93C"
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  abstract: true
+  id: BaseCrimeZoneSign
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Clickable
+
+- type: entity
+  parent: BaseCrimeZoneSign
+  id: CrimeZoneCorner
+  categories: [ HideSpawnMenu ]
+  name: crime scene
+  description: A holographic line on the floor. Behind it is a crime scene, do not enter.
+  components:
+  - type: Sprite
+    drawdepth: FloorObjects
+    sprite: _Polonium/Objects/Specific/Detective/crime_zone.rsi
+    layers:
+    - state: corner
+      shader: unshaded
+
+- type: entity
+  parent: BaseCrimeZoneSign
+  id: CrimeZoneSide
+  categories: [ HideSpawnMenu ]
+  name: crime scene
+  description: A holographic line on the floor. Behind it is a crime scene, do not enter.
+  components:
+  - type: Sprite
+    drawdepth: FloorObjects
+    sprite: _Polonium/Objects/Specific/Detective/crime_zone.rsi
+    layers:
+    - state: straight
+      shader: unshaded
+
+- type: entity
+  parent: BoxCardboard
+  id: BoxCrimeSceneKit
+  name: crime scene kit
+  description: Chalk, lamp, luminol, recorder and barriers. Everything that a fresh crime scene needs.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: DetectiveChalk
+        - id: UvLamp
+        - id: SprayBottleLuminol
+        - id: DetectiveTapeRecorder
+        - id: CrimeBarrierProjector
+  - type: Sprite
+    layers:
+    - state: box_security
+    - state: evidence_markers

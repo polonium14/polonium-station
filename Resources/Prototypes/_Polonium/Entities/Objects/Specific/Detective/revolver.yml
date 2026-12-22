@@ -1,0 +1,160 @@
+# The detective's .38 revolver together with its rounds
+- type: entity
+  parent: [ BaseWeaponRevolver, BaseSecurityContraband ]
+  id: WeaponRevolverDetective
+  name: detective special
+  description: A classic if outdated law enforcement weapon. Loads 6 rounds of .38 special. A screwdriver and some bravery are enough to make it take .45 magnum.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Specific/Detective/detective_revolver.rsi
+    layers:
+    - state: icon
+      map: [ "base" ]
+  - type: Clothing
+    sprite: Objects/Weapons/Guns/Revolvers/inspector.rsi
+  - type: Item
+    sprite: Objects/Weapons/Guns/Revolvers/inspector.rsi
+    storedOffset: 0,-2
+  - type: Gun
+    fireRate: 2
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/pistol.ogg
+  - type: RevolverAmmoProvider
+    whitelist:
+      tags:
+      - Cartridge38Special
+      - SpeedLoader38Special
+      - CartridgeMagnum
+      - SpeedLoaderMagnum
+    proto: Cartridge38SpecialRubber
+  - type: DetectiveRevolver
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.DetectiveRevolverVisuals.Skin:
+        base:
+          Standard: { state: icon }
+          Fitz: { state: fitz }
+          Police: { state: police }
+          Blued: { state: blued }
+          Stainless: { state: stainless }
+          Gold: { state: gold }
+          Leopard: { state: leopard }
+          Peacemaker: { state: peacemaker }
+          Panther: { state: panther }
+  - type: StealTarget
+    stealGroup:
+    - OfficerHandgun
+  - type: GuideHelp
+    guides:
+    - Forensics
+
+- type: entity
+  parent: BaseBullet
+  id: Bullet38Special
+  categories: [ HideSpawnMenu ]
+  name: bullet (.38 special)
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 25
+
+- type: entity
+  parent: BaseBulletPractice
+  id: Bullet38SpecialRubber
+  categories: [ HideSpawnMenu ]
+  name: bullet (.38 special rubber)
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 10
+  - type: StaminaDamageOnCollide
+    damage: 30 # 4 hits to stun
+
+- type: entity
+  abstract: true
+  parent: [ BaseCartridge, BaseSecurityContraband ]
+  id: BaseCartridge38Special
+  components:
+  - type: Tag
+    tags:
+    - Cartridge38Special
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Casings/ammo_casing.rsi
+    layers:
+    - state: base
+      map: [ "enum.AmmoVisualLayers.Base" ]
+  - type: Appearance
+  - type: SpentAmmoVisuals
+
+- type: entity
+  parent: BaseCartridge38Special
+  id: Cartridge38Special
+  name: cartridge (.38 special)
+  description: An old revolver cartridge, weaker than a magnum.
+  components:
+  - type: CartridgeAmmo
+    proto: Bullet38Special
+
+- type: entity
+  parent: BaseCartridge38Special
+  id: Cartridge38SpecialRubber
+  name: cartridge (.38 special rubber)
+  description: A revolver cartridge with a rubber bullet. It hurts and takes the breath away, but rarely kills.
+  components:
+  - type: CartridgeAmmo
+    proto: Bullet38SpecialRubber
+  - type: Sprite
+    layers:
+    - state: base
+      map: [ "enum.AmmoVisualLayers.Base" ]
+    - state: tip
+      map: [ "enum.AmmoVisualLayers.Tip" ]
+      color: "#43c4f7"
+
+- type: entity
+  parent: SpeedLoaderMagnum
+  id: SpeedLoader38Special
+  name: speed loader (.38 special)
+  description: Designed to quickly load up to six rounds of .38 special into an empty revolver.
+  components:
+  - type: Tag
+    tags:
+    - SpeedLoader38Special
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - Cartridge38Special
+    proto: Cartridge38Special
+
+- type: entity
+  parent: SpeedLoader38Special
+  id: SpeedLoader38SpecialRubber
+  name: speed loader (.38 special rubber)
+  description: Designed to quickly load up to six rounds of .38 special into an empty revolver. Intended to hold rubber ammunition.
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge38SpecialRubber
+
+- type: entity
+  parent: MagazineBoxMagnum
+  id: MagazineBox38Special
+  name: ammunition box (.38 special)
+  description: A cardboard box of .38 special rounds.
+  components:
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - Cartridge38Special
+    proto: Cartridge38Special
+
+- type: entity
+  parent: MagazineBox38Special
+  id: MagazineBox38SpecialRubber
+  name: ammunition box (.38 special rubber)
+  description: A cardboard box of .38 special rounds. Intended to hold rubber ammunition.
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge38SpecialRubber

@@ -20,8 +20,12 @@
         <Label
             Name="NameLabel"
             Align="Center" />
-        <Label
-            Name="Diagnostics"
-            Text="{Loc forensic-scanner-interface-no-data}"/>
+        <!-- Polonium: the report got longer, let it scroll -->
+        <ScrollContainer VerticalExpand="True">
+            <Label
+                Name="Diagnostics"
+                VerticalAlignment="Top"
+                Text="{Loc forensic-scanner-interface-no-data}"/>
+        </ScrollContainer>
     </BoxContainer>
 </DefaultWindow>

@@ -33,6 +33,27 @@ public sealed partial class ForensicScannerComponent : Component
     [DataField, AutoNetworkedField]
     public List<string> Residues = [];
 
+    // Polonium: detective work
+    /// <summary>
+    /// How old each found trace is, keyed by the trace, as text ready to show. Filled by the server only.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public Dictionary<string, string> TraceAges = [];
+
+    /// <summary>
+    /// Extra sections of the report (gunshot residue, ballistics, latent blood...), each with its own heading.
+    /// Filled by the server only.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public List<string> ExtraSections = [];
+
+    /// <summary>
+    /// How far away a target in plain sight can be scanned.
+    /// </summary>
+    [DataField]
+    public float ScanRange = 8f;
+    // Polonium end
+
     /// <summary>
     /// What is the name of the entity that was scanned last?
     /// </summary>

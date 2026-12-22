@@ -106,3 +106,9 @@
 # Polonium: medical gloves (latex, nitrile) that keep surgery sterile.
 - type: Tag
   id: SurgicalGloves
+
+- type: Tag
+  id: Cartridge38Special
+
+- type: Tag
+  id: SpeedLoader38Special

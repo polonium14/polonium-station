@@ -115,6 +115,10 @@
                     Name="CrewListFilter"
                     MinWidth="250"
                     Margin="10 0 10 0" />
+                <!-- Polonium: gun registry -->
+                <Button Name="GunRegistryButton"
+                        Access="Public"
+                        Text="{Loc 'gun-registry-button'}" />
             </BoxContainer>
         </BoxContainer>
         <!-- Footer -->

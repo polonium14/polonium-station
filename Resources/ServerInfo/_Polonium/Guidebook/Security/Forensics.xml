@@ -59,4 +59,96 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <Box>
     <GuideEntityEmbed Entity="ComputerStationRecords"/>
   </Box>
+
+  # Ślady, które zmyto
+
+  Zmyta krew nie znika bez śladu. Spryskaj podłogę lub przedmiot [color=#e8c878]luminolem[/color] albo zapal w pobliżu [color=#e8c878]lampę UV[/color], a plamy zaświecą. Świecącą plamę można zeskanować i odczytać z niej DNA. Ukryte ślady krwi usuwa dopiero wybielacz.
+
+  [color=#e8c878]Azotan srebra[/color] uwidacznia odciski palców na przedmiotach. Potem wystarczy obejrzeć przedmiot, skaner nie jest potrzebny.
+
+  <Box>
+    <GuideEntityEmbed Entity="SprayBottleLuminol"/>
+    <GuideEntityEmbed Entity="UvLamp"/>
+    <GuideEntityEmbed Entity="SprayBottleSilverNitrate"/>
+  </Box>
+
+  Oba odczynniki przygotujesz też w chemii:
+
+  <GuideReagentEmbed Reagent="Luminol"/>
+  <GuideReagentEmbed Reagent="SilverNitrate"/>
+
+  Uważaj na [color=#ff8a8a]nanity daktyloskopijne[/color]. Kto je wypije, dostaje nowe odciski palców.
+
+  <GuideReagentEmbed Reagent="FingerprintNanites"/>
+
+  # Balistyka
+
+  Każda broń palna zostawia na łuskach i pociskach własne ślady lufy. Zeskanuj łuskę, odłamek pocisku i podejrzaną broń, po czym porównaj ślady. Pocisk może też utknąć w ciele. Wyjmiesz go z menu kontekstowego rannego, szybciej z hemostatem w ręce.
+
+  Strzelanie zostawia osad prochowy na dłoniach, ubraniu i podłodze. Z czasem słabnie, a mycie go usuwa.
+
+  Broń ma [color=#e8c878]numer seryjny[/color]. Obejrzyj ją, a właściciela sprawdź w [color=#e8c878]rejestrze broni[/color] w konsoli rejestrów karnych. Numer można spiłować, ale śladów lufy to nie zmienia.
+
+  <Box>
+    <GuideEntityEmbed Entity="BulletFragment"/>
+    <GuideEntityEmbed Entity="ComputerCriminalRecords"/>
+  </Box>
+
+  # Tropiciel krwi
+
+  Dotknij nim zakrwawionej osoby albo sporej kałuży świeżej krwi. Przez kilka minut wskazuje tego, do kogo krew należy.
+
+  <GuideEntityEmbed Entity="BloodTrak"/>
+
+  # Sekcja zwłok
+
+  Otwórz zwłoki skalpelem i użyj na nich [color=#e8c878]skanera sekcyjnego[/color]. Drukuje raport z czasem zgonu, listą ran, użytą bronią, stanem organów i substancjami we krwi. Na żywych działa jak zwykły analizator zdrowia.
+
+  <GuideEntityEmbed Entity="AutopsyScanner"/>
+
+  # Miejsce zbrodni
+
+  - [color=#e8c878]Woreczek na dowody[/color] chroni przedmiot, żeby nikt nie zostawił na nim nowych śladów. Użyj go w ręce, żeby go opróżnić.
+  - [color=#e8c878]Kreda[/color] obrysowuje zwłoki.
+  - [color=#e8c878]Projektor miejsca zbrodni[/color] stawia bariery, które rażą prądem.
+  - Projektor holobarier ochrony ma akcję, która oznacza cały teren i powiadamia ochronę przez radio.
+  - Kto zerwie taśmę ochrony, zostawia strzęp ze swoimi śladami.
+
+  <Box>
+    <GuideEntityEmbed Entity="EvidenceBag"/>
+    <GuideEntityEmbed Entity="DetectiveChalk"/>
+    <GuideEntityEmbed Entity="CrimeBarrierProjector"/>
+    <GuideEntityEmbed Entity="HoloprojectorSecurity"/>
+    <GuideEntityEmbed Entity="WarningTapeRollSecurity"/>
+  </Box>
+
+  # Tablica detektywa
+
+  Kliknij nią ścianę, żeby ją powiesić. Po otwarciu dodaj sprawę, a potem użyj na tablicy zdjęć i kartek. Kartki można przeciągać i opisywać. Kliknij pinezki dwóch dowodów, żeby połączyć je czerwoną nitką. Klucz zdejmuje tablicę ze ściany.
+
+  <GuideEntityEmbed Entity="DetectiveBoardFrame"/>
+
+  # Podsłuch i nagrania
+
+  Pluskwa w etui na długopisy nadaje na swojej częstotliwości. Dotknij jej okularami szpiegowskimi, żeby się dostroić. Akcja okularów pokazuje obraz z kamery. Dyktafon nagrywa rozmowy na kasetę, odtwarza je i drukuje zapis.
+
+  <Box>
+    <GuideEntityEmbed Entity="SpyPenCase"/>
+    <GuideEntityEmbed Entity="ClothingEyesGlassesSpy"/>
+    <GuideEntityEmbed Entity="DetectiveTapeRecorder"/>
+    <GuideEntityEmbed Entity="CassetteTape"/>
+  </Box>
+
+  # Wyposażenie detektywa
+
+  W [color=#e8c878]fedorze[/color] detektyw widzi świat w stylu noir: wszystko szarzeje, a dowody w pobliżu czerwienieją. [color=#e8c878]Okulary śledcze[/color] podpowiadają, kto na kogo patrzy.
+
+  Rewolwer detektywa strzela nabojami .38 special, na początek gumowymi. Śrubokrętem przerobisz go na .45 magnum, ale przy każdym strzale może wybuchnąć w ręce. Rozładuj go przed przeróbką!
+
+  <Box>
+    <GuideEntityEmbed Entity="ClothingHeadHatFedoraDetective"/>
+    <GuideEntityEmbed Entity="ClothingEyesGlassesInvestigation"/>
+    <GuideEntityEmbed Entity="WeaponRevolverDetective"/>
+    <GuideEntityEmbed Entity="DetectiveImplanter"/>
+  </Box>
 </Document>

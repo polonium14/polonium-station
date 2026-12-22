@@ -1,0 +1,94 @@
+# Washed blood shown by luminol, silver nitrate or the UV lamp
+- type: entity
+  abstract: true
+  id: BaseLatentBloodGlow
+  components:
+  - type: Sprite
+    drawdepth: FloorObjects
+    sprite: Fluids/puddle.rsi
+    state: splat3
+    color: "#66FFFFAA"
+  - type: TimedDespawn
+    lifetime: 60
+
+- type: entity
+  parent: BaseLatentBloodGlow
+  id: LatentBloodGlow
+  categories: [ HideSpawnMenu ]
+  name: glowing stain
+  description: Blood that someone washed off. It could not be washed off well enough.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    layers:
+    - state: splat3
+      shader: unshaded
+  - type: Clickable
+  - type: InteractionOutline
+
+- type: entity
+  parent: BaseLatentBloodGlow
+  id: LatentBloodGlowItem
+  categories: [ HideSpawnMenu ]
+  name: glowing traces
+  description: Blood that someone washed off.
+  components:
+  - type: Sprite
+    drawdepth: Effects
+    scale: 0.5, 0.5
+    layers:
+    - state: splat0
+      shader: unshaded
+
+- type: entity
+  id: GunshotResidue
+  categories: [ HideSpawnMenu ]
+  name: gunshot residue
+  description: Fine grey dust. Someone fired a gun here.
+  components:
+  - type: Sprite
+    drawdepth: FloorObjects
+    sprite: Decals/dirty.rsi
+    layers:
+    - state: dirtlight
+      color: "#FFFFFF80"
+  - type: Clickable
+  - type: InteractionOutline
+  - type: TimedDespawn
+    lifetime: 1200
+
+- type: entity
+  parent: BaseItem
+  id: BulletFragment
+  name: bullet fragment
+  description: A deformed piece of a bullet. The marks of the barrel are still on it.
+  components:
+  - type: Sprite
+    sprite: _Funkystation/Effects/shrapnel.rsi
+    state: shrapnelshot_bit
+  - type: Item
+    size: Tiny
+  - type: GuideHelp
+    guides:
+    - Forensics
+
+- type: entity
+  parent: BaseItem
+  id: WarningTapeScrap
+  name: torn security tape
+  description: Whoever tore it down had to hold it with their hands.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Tools/Tape/security.rsi
+    state: tape
+    scale: 0.6, 0.6
+  - type: Item
+    size: Tiny
+  - type: SpaceGarbage
+  - type: Tag
+    tags:
+    - Trash
+  - type: GuideHelp
+    guides:
+    - Forensics

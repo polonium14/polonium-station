@@ -1,0 +1,26 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:forensics="clr-namespace:Content.Client._Polonium.Forensics"
+                      xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                      Title="{Loc 'detective-board-title'}"
+                      MinSize="720 480"
+                      SetSize="1240 760">
+    <BoxContainer Orientation="Vertical" Margin="8">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <BoxContainer Name="Tabs" Orientation="Horizontal" SeparationOverride="4" HorizontalExpand="True" />
+            <OptionButton Name="ColorSelect" />
+            <Button Name="AddCase" Text="{Loc 'detective-board-add-case'}" />
+            <Button Name="RenameCase" Text="{Loc 'detective-board-rename-case'}" />
+            <controls:ConfirmButton Name="RemoveCase" Text="{Loc 'detective-board-remove-case'}" ConfirmationText="{Loc 'detective-board-confirm'}" />
+        </BoxContainer>
+        <Label Name="Hint" StyleClasses="LabelSubText" Margin="0 4" />
+        <PanelContainer VerticalExpand="True" HorizontalExpand="True">
+            <PanelContainer.PanelOverride>
+                <gfx:StyleBoxFlat BackgroundColor="#7a5a3a" />
+            </PanelContainer.PanelOverride>
+            <ScrollContainer HorizontalExpand="True" VerticalExpand="True">
+                <forensics:DetectiveBoardCanvas Name="Canvas" />
+            </ScrollContainer>
+        </PanelContainer>
+    </BoxContainer>
+</controls:FancyWindow>

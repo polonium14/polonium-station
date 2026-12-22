@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._Polonium.Forensics;
 using Content.Shared._Funkystation.Footprints;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
@@ -350,6 +351,11 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
                 isRemoved = true;
             }
         }
+
+        // Polonium: washed blood stays latent
+        var washedEv = new PuddleWashedEvent(puddleSplit);
+        RaiseLocalEvent(target, ref washedEv);
+        // Polonium end
 
         SolutionContainer.AddSolution(absorberSoln, puddleSplit);
 
