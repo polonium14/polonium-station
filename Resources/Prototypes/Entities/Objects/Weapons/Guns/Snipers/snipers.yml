@@ -25,6 +25,9 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/sniper.ogg
+      params:
+        variation: 0.075
+        volume: 3
   # POLONIUM START
   - type: GunMovementSpread
     walk: 1
@@ -34,6 +37,10 @@
   - type: BallisticAmmoProvider
     capacity: 10
     proto: CartridgeLightRifle
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
+      params:
+        variation: 0.075
     whitelist:
       tags:
       - CartridgeLightRifle
@@ -67,6 +74,16 @@
     inHandsMaxFillLevels: 1
     equippedFillBaseName: -fill-
     equippedMaxFillLevels: 1
+  - type: Gun
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/mosin.ogg
+      params:
+        variation: 0.075
+  - type: BallisticAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/batrifle_cock.ogg
+      params:
+        variation: 0.075
   - type: MeleeWeapon
     wideAnimationRotation: -135
     damage:
@@ -118,6 +135,8 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/sniper.ogg
+      params:
+        variation: 0.075
   - type: CustomSpriteAmmoCounter
     loadedAmmoSprite: Interface/ItemStatus/Sniper_Cartriges/not_spent.png
     spentAmmoSprite: Interface/ItemStatus/Sniper_Cartriges/spent.png
@@ -125,6 +144,10 @@
     whitelist:
       tags:
       - CartridgeAntiMateriel
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/sf_rifle_cock.ogg
+      params:
+        variation: 0.075
     capacity: 5
     proto: CartridgeAntiMateriel
   - type: SpeedModifiedOnWield
@@ -161,6 +184,10 @@
   - type: UseDelay
     delay: 8 #it's a musket
   - type: BallisticAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/MagOut/revolver_magout.ogg
+      params:
+        variation: 0.075
     whitelist:
       tags:
       - CartridgeAntiMateriel
@@ -201,6 +228,10 @@
   - type: UseDelay
     delay: 8 #it's a flintlock
   - type: BallisticAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/MagOut/revolver_magout.ogg
+      params:
+        variation: 0.075
     whitelist:
       tags:
         - CartridgeMagnum # changed from Anti-material rifle rounds because it's a flintlock pistol not a Hristov

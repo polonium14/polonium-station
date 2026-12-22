@@ -9,9 +9,10 @@
   name: meowl crate
   description: A crate containing three of the deadliest beings known.
   components:
-  - type: StorageFill
-    contents:
-      - id: MobMeowl
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: MobMeowl
         amount: 3
 
 - type: entity
@@ -20,7 +21,7 @@
   name: domesticated mini dragon crate
   description: A crate containing an incredibly rare domesticated mini dragon.
   components:
-  - type: StorageFill
-    contents:
-      - id: MobMiniDragonFriendly
-        amount: 1
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: MobMiniDragonFriendly

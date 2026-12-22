@@ -5,8 +5,6 @@ ent-MobHeadSlug = głowoślimak
     .desc = Mały stwór przypominający ślimaka, z wielką, szeroko otwartą paszczą. Jest pokryty gęstym, śliskim śluzem.
 ent-ChangelingFleshClothingAbilityStoreDummy = { "" }
     .desc = { "" }
-ent-ChangelingVoiceMimicDummy = { "" }
-    .desc = { "" }
 ent-ChangelingNightVisionDummy = { "" }
     .desc = { "" }
 ent-ChangelingFakeMindshieldDummy = { "" }
@@ -15,3 +13,6 @@ ent-MobHeadSlugBase = { ent-SimpleSpaceMobBase }
     .desc = { ent-SimpleSpaceMobBase.desc }
 ent-MobHeadSlugElder = elder headslug
     .desc = After living a few years, headslugs develop into this state and gain space faring abilities as a part of the changeling's reproduction cycle.
+
+ent-ChangelingHealthSenseDummy = { ent-ShowMedicalIcons }
+    .desc = { ent-ShowMedicalIcons.desc }

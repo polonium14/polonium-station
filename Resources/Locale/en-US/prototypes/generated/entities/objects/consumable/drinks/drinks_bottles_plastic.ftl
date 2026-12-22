@@ -1,13 +1,11 @@
 ent-DrinkBottlePlasticBaseFull = { ent-DrinkBottlePlasticBase }
     .suffix = Full
     .desc = { ent-DrinkBottlePlasticBase.desc }
-ent-DrinkBottlePlasticSmallBaseFull = { ent-SolutionSmall }
-    .desc = { ent-SolutionSmall.desc }
-    .suffix = Full
 ent-CustomDrinkJug = beverage jug
     .desc = A jug for storing custom made drinks.
-ent-DrinkWaterBottleFull = water bottle
+ent-DrinkWaterBottleFull = { ent-DrinkBottlePlasticSmall }
     .desc = Simple clean water of unknown origin. You think that maybe you dont want to know it.
+    .suffix = Full
 ent-DrinkColaBottleFull = Space Cola bottle
     .desc = Cola. In spaaace!
 ent-DrinkSpaceMountainWindBottleFull = Space Solar Wind bottle
@@ -70,3 +68,7 @@ ent-DrinkMilkJug = milk jug
 ent-DrinkSolDryJug = sol dry jug
     .desc = Great for treating a hangover, no wonder the bar has a jug of it.
     .suffix = For Drinks, Full
+
+ent-DrinkBottlePlasticSmall = plastic bottle
+    .desc = A simple plastic bottle, microplastic included!
+    .suffix = Empty

@@ -10,3 +10,6 @@ ent-ActionTogglePhaseCloak = Phase cloak
     .desc = Toggles your suit's phase cloak. Beware that if you are hit, all abilities are disabled for 5 seconds, including your cloak!
 ent-ActionEnergyKatanaDash = Katana dash
     .desc = Teleport to anywhere you can see, if your Energy Katana is in your hand.
+
+ent-ActionCreateNanostraps = Create nanostraps
+    .desc = Channels suit power into creating a pair of nanostraps for quick, silencing restraints.

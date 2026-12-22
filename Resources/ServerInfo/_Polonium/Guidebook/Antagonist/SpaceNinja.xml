@@ -62,6 +62,19 @@
 
   Trzymając ją w dłoni możesz także [color=cyan]teleportować[/color] się w dowolne miejsce, które widzisz, [bold]również przez okna[/bold]. Ładunki potrzebne do tego regenerują się powoli, więc trzymaj jeden lub dwa zapasowe na wypadek szybkiej ucieczki.
 
+  ## Przywoływana broń
+
+  <Box>
+    <GuideEntityEmbed Entity="ThrowingStar"/>
+    <GuideEntityEmbed Entity="Nanostraps"/>
+  </Box>
+
+  Energia twojego kombinezonu potrafi zmaterializować tymczasową broń.
+
+  [color=cyan]Shurikenem[/color] rzucasz, żeby pewnie ranić z dystansu, a [bold]kilka trafień potrafi ogłuszyć cel[/bold]. Świetnie sprawdza się na odległość albo gdy rękawice jeszcze się ładują. Znika po 30 sekundach.
+
+  [color=cyan]Nanoopaskami[/color] szybko skrępujesz ofiarę, najlepiej [bold]ogłuszoną[/bold]. Są jednak bardzo kruche: jeśli skuta osoba dostanie dość obrażeń albo spróbujesz dobić ją mieczem, [bold]nanoopaski pękną[/bold]. Znikają po 60 sekundach.
+
   ## Ładunek Klanu Pająka
 
   <Box>

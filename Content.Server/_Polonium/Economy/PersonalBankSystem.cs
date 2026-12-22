@@ -123,9 +123,9 @@ public sealed partial class PersonalBankSystem : EntitySystem
             return;
 
         EntityUid? mind = _mind.TryGetMind(args.Mob, out var mindId, out _) ? mindId : null;
-        var recordKey = CompOrNull<StationRecordKeyStorageComponent>(card)?.Key;
+        var recordKey = CompOrNull<StationRecordKeyStorageComponent>(card.Value)?.Key;
 
-        var account = OpenAccount((args.Station, bank), Name(args.Mob), jobId, card, mind, recordKey);
+        var account = OpenAccount((args.Station, bank), Name(args.Mob), jobId, card.Value, mind, recordKey);
 
         if (mind != null && _roles.MindHasRole<JobRoleComponent>(mindId, out var jobRole))
         {

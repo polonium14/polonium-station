@@ -73,6 +73,11 @@
 
 - type: latheRecipe
   parent: BaseHonkerLimbRecipe
+  id: HonkerHead
+  result: HonkerHead
+
+- type: latheRecipe
+  parent: BaseHonkerLimbRecipe
   id: HonkerLArm
   result: HonkerLArm
 

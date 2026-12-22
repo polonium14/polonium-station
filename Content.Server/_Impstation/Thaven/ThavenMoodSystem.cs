@@ -70,7 +70,7 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
 
         NewSharedMoods();
 
-        SubscribeLocalEvent<ThavenMoodsBoundComponent, ComponentStartup>(OnThavenMoodInit);
+        SubscribeLocalEvent<ThavenMoodsBoundComponent, MapInitEvent>(OnThavenMoodInit); // Polonium: actions can only be added after map init
         SubscribeLocalEvent<ThavenMoodsBoundComponent, ComponentShutdown>(OnThavenMoodShutdown);
         SubscribeLocalEvent<ThavenMoodsBoundComponent, ToggleMoodsScreenEvent>(OnToggleMoodsScreen);
         SubscribeLocalEvent<ThavenMoodsBoundComponent, BoundUIOpenedEvent>(OnBoundUIOpened);
@@ -405,11 +405,8 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
         }
     }
 
-    private void OnThavenMoodInit(EntityUid uid, ThavenMoodsBoundComponent comp, ComponentStartup args)
+    private void OnThavenMoodInit(EntityUid uid, ThavenMoodsBoundComponent comp, MapInitEvent args)
     {
-        if (comp.LifeStage != ComponentLifeStage.Starting)
-            return;
-
         /* funky: roll moods after jobs roll
         // "Yes, and" moods
         if (TryPick(YesAndDataset, out var mood, GetActiveMoods(uid, comp), null, GetMindDepartment(uid))) // funky - check for job conflicts

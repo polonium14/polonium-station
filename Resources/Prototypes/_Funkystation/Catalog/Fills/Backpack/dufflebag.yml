@@ -8,9 +8,11 @@
   name: Diving Hardsuit Bundle
   description: "For Nanotrasen!"
   components:
-  - type: StorageFill
-    contents:
-      - id: ClothingOuterArmorHelldiver
-      - id: HelldiverIDCard
-      - id: ClothingNeckCloakHelldiver
-      - id: NTHandyFlag
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingOuterArmorHelldiver
+        - id: HelldiverIDCard
+        - id: ClothingNeckCloakHelldiver
+        - id: NTHandyFlag

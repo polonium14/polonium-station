@@ -2,6 +2,7 @@ cmd-mapping-desc = Tworzy lub ładuje nową mapę i teleportuje cię do niej.
 cmd-mapping-help = Użycie: mapping [ID mapy] [Ścieżka] [Siatka]
 cmd-mapping-server = Tylko gracze mogą używać tej komendy.
 cmd-mapping-error = Wystąpił błąd podczas tworzenia mapy.
+cmd-mapping-tools = Wpisz `mappingclientsidesetup`, aby włączyć podstawowe narzędzia do mapowania.
 cmd-mapping-try-grid = Wystąpił błąd podczas próby ładowania pliku jako mapy. Próbuję załadować plik jako siatkę...
 cmd-mapping-success-load = Stworzono niezainicjalizowaną mapę z pliku { $path } o identyfikatorze { $mapId }.
 cmd-mapping-success-load-grid = Stworzono niezainicjalizowaną siatkę z pliku { $path } na nowej mapie o identyfikatorze { $mapId }.

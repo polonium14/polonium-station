@@ -26,4 +26,16 @@ public sealed partial class HitscanBasicVisualsComponent : Component
     /// </summary>
     [DataField]
     public SpriteSpecifier? ImpactFlash;
+
+    /// <summary>
+    /// Color of the light the beam emits, null for no light.
+    /// </summary>
+    [DataField]
+    public Color? LightColor;
+
+    /// <summary>
+    /// Radius of the light the beam emits.
+    /// </summary>
+    [DataField]
+    public float LightRadius = 5f;
 }

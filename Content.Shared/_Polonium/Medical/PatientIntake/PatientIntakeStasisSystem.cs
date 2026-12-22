@@ -35,7 +35,7 @@ public sealed partial class PatientIntakeStasisSystem : EntitySystem
     private void OnGetMultiplier(Entity<PatientIntakeStasisComponent> ent, ref GetMetabolicMultiplierEvent args)
     {
         if (_timing.CurTime < ent.Comp.End)
-            args.Multiplier *= ent.Comp.Multiplier;
+            args.Multiply(ent.Comp.Multiplier);
     }
 
     private void OnExamined(Entity<PatientIntakeStasisComponent> ent, ref ExaminedEvent args)

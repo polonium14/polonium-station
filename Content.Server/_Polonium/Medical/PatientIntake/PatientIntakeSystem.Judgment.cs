@@ -130,7 +130,7 @@ public sealed partial class PatientIntakeSystem
 
         if (amount > 0 && user is { } returner)
         {
-            int? account = _idCard.TryFindIdCard(returner, out var card) && _bank.TryGetCardAccount(card, out _, out var personal)
+            int? account = _idCard.TryFindIdCard(returner, out var card) && _bank.TryGetCardAccount(card.Value, out _, out var personal)
                 ? personal.Number
                 : null;
             activeCase.Bonuses.Add(new PatientIntakeBonus(account, Name(returner), amount));

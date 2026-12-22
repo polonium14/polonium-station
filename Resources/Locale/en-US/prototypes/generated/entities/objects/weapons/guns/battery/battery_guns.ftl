@@ -84,3 +84,11 @@ ent-WeaponMakeshiftLaserFrame = makeshift laser pistol frame
 ent-WeaponMakeshiftLaserNoCell = makeshift laser pistol
     .desc = Better pray it won't burn your hands off.
     .suffix = No Cell
+
+ent-WeaponPistolCHIMPSyndicate = Syndicate C.H.I.M.P. handcannon
+    .desc = For all your illegal anomaly manipulation needs. Comes with a recharging battery.
+    .suffix = Syndicate
+
+ent-WeaponPistolCHIMPSyndicateUpgraded = { ent-WeaponPistolCHIMPSyndicate }
+    .suffix = Syndicate
+    .desc = { ent-WeaponPistolCHIMPSyndicate.desc }

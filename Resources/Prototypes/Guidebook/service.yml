@@ -40,6 +40,14 @@
   name: guide-entry-botany
   # TEMP: entity embeds broken
   text: "/ServerInfo/_Polonium/Guidebook/_Stub.xml"
+  children:
+  - Plants
+
+- type: guideEntry
+  id: Plants
+  name: guide-entry-plants
+  text: "/ServerInfo/_Polonium/Guidebook/Service/Plants.xml"
+  filterEnabled: True
 
 - type: guideEntry
   id: Chef

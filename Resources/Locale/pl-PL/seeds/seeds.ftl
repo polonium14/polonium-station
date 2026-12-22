@@ -75,3 +75,6 @@ seeds-capfruit-name = kapiszowoc
 seeds-cherry-name = wiśnia
 seeds-anomaly-berry-name = dziwojagoda
 seeds-bloonion-name = cebula balonowa
+seeds-sunflower-name = słonecznik
+seeds-solarflower-name = kwiat solarny
+seeds-shadowflower-name = kwiat cienia

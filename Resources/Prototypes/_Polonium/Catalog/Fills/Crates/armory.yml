@@ -8,12 +8,14 @@
   name: Skrzynia z ekskluzywnymi pistoletami NT
   description: Zawiera pistolety specjalnego wydania NT. Wymaga dostępu do zbrojowni, aby otworzyć.
   components:
-  - type: StorageFill
-    contents:
-    - id: WeaponVisMPSPistol
-      amount: 2
-    - id: WeaponVisMPSPistolMagazine
-      amount: 6
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponVisMPSPistol
+          amount: 2
+        - id: WeaponVisMPSPistolMagazine
+          amount: 6
 
 - type: entity
   id: CrateArmoryExclusiveSMGs
@@ -21,9 +23,11 @@
   name: Skrzynia z ekskluzywnymi pistoletami NT
   description: Zawiera pistolety maszynowe specjalnego wydania NT. Wymaga dostępu do zbrojowni, aby otworzyć.
   components:
-  - type: StorageFill
-    contents:
-    - id: PMMMachineGun
-      amount: 2
-    - id: PMMMachineGunMagazine
-      amount: 6
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: PMMMachineGun
+          amount: 2
+        - id: PMMMachineGunMagazine
+          amount: 6

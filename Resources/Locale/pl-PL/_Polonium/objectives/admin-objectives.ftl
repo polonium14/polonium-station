@@ -56,6 +56,7 @@ admin-objectives-name-KillRandomPersonObjective = Zabij lub porzuć losową osob
 admin-objectives-name-KillStationAiObjective = Zniszcz SI stacji
 admin-objectives-name-MailFraudObjective = Rozetnij cudze listy i paczki
 admin-objectives-name-MorphDevourObjective = Pożryj załogantów
+admin-objectives-name-NinjaKillLimitObjective = Nie zabij trwale zbyt wielu osób
 admin-objectives-name-RandomTraitorAliveObjective = Utrzymaj przy życiu innego zdrajcę
 admin-objectives-name-RandomTraitorProgressObjective = Pomóż innemu zdrajcy
 admin-objectives-name-SpiderChargeObjective = Wysadź ładunek klanu pająka

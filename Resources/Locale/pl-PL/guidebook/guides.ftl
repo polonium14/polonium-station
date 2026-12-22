@@ -41,6 +41,7 @@ guide-entry-spacing = Rozszczelnienie kadłuba statku
 guide-entry-atmostools = Narzędzia atmosferyczne
 guide-entry-gasses = Gazy
 guide-entry-botany = Botanika
+guide-entry-plants = Rośliny
 guide-entry-shuttle-craft = Wahadłowce
 guide-entry-networking = Łączenie urządzeń
 guide-entry-access-configurator = Konfigurator dostępu

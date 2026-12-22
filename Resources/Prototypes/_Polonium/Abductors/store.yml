@@ -84,18 +84,20 @@
   id: ClothingBackpackDuffelAbductorChemKit
   suffix: Chem dispenser kit
   components:
-  - type: StorageFill
-    contents:
-    - id: ChemDispenserMachineCircuitboard
-    - id: SheetSteel10
-    - id: CableApcStack10
-    - id: MicroManipulatorStockPart
-    - id: SheetGlass1
-    - id: SheetPlastic10
-    - id: Beaker
-      amount: 2
-    - id: Screwdriver
-    - id: Wrench
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ChemDispenserMachineCircuitboard
+        - id: SheetSteel10
+        - id: CableApcStack10
+        - id: MicroManipulatorStockPart
+        - id: SheetGlass1
+        - id: SheetPlastic10
+        - id: Beaker
+          amount: 2
+        - id: Screwdriver
+        - id: Wrench
 
 - type: entity
   parent: [ BaseWeaponBatterySmall, BaseMajorContraband ]

@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Power.Components;
-using Content.Server.Power.EntitySystems;
+using Content.Shared.APC;
 using Content.Server.StationEvents.Components;
-using Content.Server.StationEvents.Events;
+using Content.Shared.StationEvents.Events;
 using Content.Shared.GameTicking.Components;
 using JetBrains.Annotations;
 using Content.Server.Station.Systems;
@@ -28,12 +28,12 @@ public sealed partial class BreakerDownRule : StationEventSystem<BreakerDownRule
     {
         base.Started(uid, component, gameRule, args);
 
-        foreach (var (apcUid, apc) in Station.GetEntitiesWithComponentOnStation<ApcComponent>(true))
+        foreach (var apc in Station.GetEntitiesWithComponentOnStation<ApcComponent>(true))
         {
-            if (!apc.MainBreakerEnabled)
+            if (!apc.Comp.MainBreakerEnabled)
                 continue;
 
-            _apcSystem.ApcToggleBreaker(apcUid, apc);
+            _apcSystem.ApcToggleBreaker(apc.AsNullable());
         }
     }
 }

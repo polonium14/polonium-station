@@ -10,3 +10,5 @@ ent-ActionTogglePhaseCloak = Płaszcz fazowy
     .desc = Przełącza płaszcz fazowy kombinezonu. Uważaj — jeśli zostaniesz trafiony, wszystkie umiejętności zostaną wyłączone na 5 sekund, w tym maskowanie!
 ent-ActionEnergyKatanaDash = Doskok katany
     .desc = Teleportuj się w dowolne miejsce w zasięgu wzroku, o ile trzymasz katanę energetyczną w dłoni.
+ent-ActionCreateNanostraps = Stwórz nanoopaski
+    .desc = Przekierowuje energię kombinezonu na stworzenie pary nanoopasek do szybkiego i cichego krępowania.

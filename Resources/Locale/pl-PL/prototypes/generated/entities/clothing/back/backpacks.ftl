@@ -76,3 +76,5 @@ ent-ClothingBackpackDebug4 = szalony plecak z przesunięciem
     .suffix = Debug
 ent-ClothingBackpackHoldingBase = { ent-ClothingBackpack }
     .desc = { ent-ClothingBackpack.desc }
+ent-ClothingBackpackCentComm = plecak CentComu
+    .desc = Najwyższej klasy plecak zarezerwowany dla pracowników Centralnego Dowództwa. Nie jest większy od zwykłego plecaka, ale BARDZO wygodnie leży na ramionach.
