@@ -25,6 +25,9 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/sniper.ogg
+      params:
+        variation: 0.075
+        volume: 3
   # POLONIUM START
   - type: GunMovementSpread
     walk: 1
@@ -67,6 +70,11 @@
     inHandsMaxFillLevels: 1
     equippedFillBaseName: -fill-
     equippedMaxFillLevels: 1
+  - type: Gun
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/mosin.ogg
+      params:
+        variation: 0.075
   - type: MeleeWeapon
     wideAnimationRotation: -135
     damage:
@@ -118,6 +126,8 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/sniper.ogg
+      params:
+        variation: 0.075
   - type: CustomSpriteAmmoCounter
     loadedAmmoSprite: Interface/ItemStatus/Sniper_Cartriges/not_spent.png
     spentAmmoSprite: Interface/ItemStatus/Sniper_Cartriges/spent.png

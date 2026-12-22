@@ -30,6 +30,8 @@
     - FullAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/smg.ogg
+      params:
+        variation: 0.075
     defaultDirection: 1, 0
   # POLONIUM START
   - type: GunMovementSpread
@@ -82,6 +84,8 @@
     fireRate: 10
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/atreides.ogg
+      params:
+        variation: 0.075
   - type: MagazineVisuals
     magState: mag
     steps: 1
@@ -120,6 +124,8 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/c-20r.ogg
+      params:
+        variation: 0.075
   - type: ChamberMagazineAmmoProvider
     autoEject: true
   - type: MagazineVisuals
@@ -148,6 +154,8 @@
     - Burst
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/c-20r.ogg
+      params:
+        variation: 0.075
   - type: Sprite
     sprite: Objects/Weapons/Guns/SMGs/c20r.rsi
     layers:
@@ -201,6 +209,8 @@
       burstFireRate: 18
       soundGunshot:
         path: /Audio/Weapons/Guns/Gunshots/atreides.ogg
+        params:
+          variation: 0.075
       selectedMode: Burst
       availableModes:
       - Burst
@@ -328,6 +338,8 @@
     - FullAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/atreides.ogg
+      params:
+        variation: 0.075
   - type: ChamberMagazineAmmoProvider
     autoEject: false
   - type: Appearance

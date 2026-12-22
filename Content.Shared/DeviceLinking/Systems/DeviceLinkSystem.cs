@@ -163,8 +163,7 @@ public sealed partial class DeviceLinkSystem : EntitySystem
         {
             if (_deviceLinkSourceQuery.TryComp(sourceUid, out var source))
                 RemoveSinkFromSourceInternal((sourceUid, source), sink);
-            // Polonium: clients also list sources they never received
-            else if (!EntityManager.ShuttingDown && _net.IsServer)
+            else if (!EntityManager.ShuttingDown && !_net.IsClient)
                 Log.Error($"Device sink {ToPrettyString(sink)} source list contains invalid entity: {ToPrettyString(sourceUid)}");
         }
     }

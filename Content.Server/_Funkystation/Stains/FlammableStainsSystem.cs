@@ -4,6 +4,7 @@ using Content.Server.Atmos.EntitySystems;
 using Content.Shared._Funkystation.Stains.Components;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
+using Content.Shared.Atmos.EntitySystems;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Database;
@@ -33,7 +34,7 @@ namespace Content.Server._Funkystation.Stains
         {
             base.Initialize();
             Subs.CVar(_cfg, ReagentFireCVars.StainFireStackMultiplier, value => _stainStackMultiplier = value, true);
-            SubscribeLocalEvent<InventoryComponent, TileFireEvent>(OnTileFire, before: [typeof(FlammableSystem)]);
+            SubscribeLocalEvent<InventoryComponent, TileFireEvent>(OnTileFire, before: [typeof(ServerFlammableSystem)]);
             SubscribeLocalEvent<GridAtmosphereComponent, TileExposedEvent>(OnTileExposed);
         }
 
@@ -48,7 +49,7 @@ namespace Content.Server._Funkystation.Stains
             {
                 // Non-linear scaling. lower flammability values are mild, high values ramp up BADLY
                 var extraStacks = (args.Volume / 100f) * (0.5f * MathF.Pow(totalStainFlammability, 1.5f)) * _stainStackMultiplier;
-                _flammable.AdjustFireStacks(uid, extraStacks, flammable);
+                _flammable.AdjustFireStacks((uid, flammable), extraStacks);
             }
         }
 
@@ -75,10 +76,10 @@ namespace Content.Server._Funkystation.Stains
                 if (args.Temperature >= ignitionTemp)
                 {
                     var fireStacks = (1f + (0.5f * MathF.Pow(totalStainFlammability, 1.5f))) * _stainStackMultiplier;
-                    _flammable.AdjustFireStacks(ent, fireStacks, flammable);
+                    _flammable.AdjustFireStacks((ent, flammable), fireStacks);
 
                     var igniter = args.SparkSource ?? gridUid;
-                    _flammable.Ignite(ent, igniter, flammable);
+                    _flammable.Ignite((ent, flammable), igniter);
 
                     var reagents = GetFlammableStainsString(ent, inv);
                     _adminLogger.Add(LogType.Flammable, LogImpact.High,

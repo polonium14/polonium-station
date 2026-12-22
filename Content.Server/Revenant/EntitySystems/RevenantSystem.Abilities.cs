@@ -21,7 +21,6 @@ using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Content.Shared.Revenant;
 using Content.Shared.Revenant.Components;
-using Content.Shared.Storage.Components;
 using Content.Shared.Tag;
 using Content.Shared.Throwing;
 using Content.Shared.Whitelist;
@@ -264,7 +263,7 @@ public sealed partial class RevenantSystem
             _tile.PryTile(value);
         }
 
-        var lookup = _lookup.GetEntitiesInRange(uid, component.DefileRadius, LookupFlags.Approximate | LookupFlags.Static);
+        var lookup = _lookup.GetEntitiesInRange(uid, component.DefileRadius, LookupFlags.Approximate | LookupFlags.Static | LookupFlags.Dynamic);
         foreach (var ent in lookup)
         {
             //break windows
@@ -280,8 +279,7 @@ public sealed partial class RevenantSystem
                 continue;
 
             //randomly opens some lockers and such.
-            if (TryComp<EntityStorageComponent>(ent, out var storage)) // Polonium: OpenStorage logs an error for every entity without storage
-                _entityStorage.OpenStorage((ent, storage), args.Performer);
+            _entityStorage.TryOpenStorage(args.Performer, ent, requireHandsOverride: true);
 
             //chucks shit
             if (_itemQuery.HasComp(ent) &&

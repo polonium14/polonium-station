@@ -64,7 +64,7 @@ public sealed partial class RCDConstructionGhostSystem : EntitySystem
             var placerEntity = _placementManager.CurrentPermission?.MobUid;
 
             if(!TryComp<RCDComponent>(placerEntity, out var rcd) ||
-                string.IsNullOrEmpty(rcd.CachedPrototype.MirrorPrototype))
+                string.IsNullOrEmpty(rcd.CachedPrototype?.MirrorPrototype))
                 return false;
 
             _useMirrorPrototype = !rcd.UseMirrorPrototype;
@@ -122,6 +122,9 @@ public sealed partial class RCDConstructionGhostSystem : EntitySystem
             return;
         }
 
+        if (!_rcdSystem.UpdateCachedPrototype(heldEntity.Value, rcd))
+            return;
+
         // Update the direction the RCD prototype based on the placer direction
         if (_placementDirection != _placementManager.Direction)
         {
@@ -130,7 +133,6 @@ public sealed partial class RCDConstructionGhostSystem : EntitySystem
         }
 
         // If the placer has not changed build it.
-        _rcdSystem.UpdateCachedPrototype(heldEntity.Value, rcd);
         var useProto = (_useMirrorPrototype && !string.IsNullOrEmpty(rcd.CachedPrototype.MirrorPrototype)) ? rcd.CachedPrototype.MirrorPrototype : rcd.CachedPrototype.Prototype;
 
         // Polonium - an RPD with a layered recipe gets the layer-aware placement mode instead.

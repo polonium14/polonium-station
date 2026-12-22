@@ -19,20 +19,26 @@ using static Robust.Client.UserInterface.Controls.BaseButton;
 
 namespace Content.Client.Cargo.UI
 {
+    /// <summary>
+    /// A window for placing cargo orders. Shows the console account's balance and the current list of orders.
+    /// </summary>
+    /// <seealso cref="CargoOrderConsoleComponent"/>
+    /// <seealso cref="StationBankAccountComponent"/>
+    /// <seealso cref="CargoProductPrototype"/>
     [GenerateTypedNameReferences]
     public sealed partial class CargoConsoleMenu : FancyWindow
     {
+        [Dependency] private IEntityManager _entityManager = default!;
         [Dependency] private IGameTiming _timing = default!;
         [Dependency] private IPlayerManager _player = default!; // Polonium
+        [Dependency] private IPrototypeManager _protoManager = default!;
 
-        private readonly IEntityManager _entityManager;
-        private readonly IPrototypeManager _protoManager;
         private readonly CargoSystem _cargoSystem;
         private readonly SpriteSystem _spriteSystem;
         private readonly CargoPriceMultiplierSystem _priceMultiplier; // Polonium: per-round cargo price multipliers
         private readonly AccessReaderSystem _accessReader; // Polonium
         private readonly CargoAccountActionSystem _accountAction; // Polonium
-        private EntityUid _owner;
+        private EntityUid _console;
         private EntityUid? _station;
 
         private readonly EntityQuery<CargoOrderConsoleComponent> _orderConsoleQuery;
@@ -51,35 +57,22 @@ namespace Content.Client.Cargo.UI
 
         public List<ProtoId<CargoProductPrototype>> ProductCatalogue = new();
 
-        public CargoConsoleMenu(EntityUid owner, IEntityManager entMan, IPrototypeManager protoManager, SpriteSystem spriteSystem)
+        /// <inheritdoc cref="CargoConsoleMenu" />
+        public CargoConsoleMenu()
         {
             RobustXamlLoader.Load(this);
             IoCManager.InjectDependencies(this);
-            _entityManager = entMan;
-            _protoManager = protoManager;
-            _cargoSystem = entMan.System<CargoSystem>();
-            _spriteSystem = spriteSystem;
-            _priceMultiplier = entMan.System<CargoPriceMultiplierSystem>(); // Polonium
-            _accessReader = entMan.System<AccessReaderSystem>(); // Polonium
-            _accountAction = entMan.System<CargoAccountActionSystem>(); // Polonium
-            _owner = owner;
+            _cargoSystem = _entityManager.System<CargoSystem>();
+            _spriteSystem = _entityManager.System<SpriteSystem>();
+            _priceMultiplier = _entityManager.System<CargoPriceMultiplierSystem>(); // Polonium
+            _accessReader = _entityManager.System<AccessReaderSystem>(); // Polonium
+            _accountAction = _entityManager.System<CargoAccountActionSystem>(); // Polonium
 
             _orderConsoleQuery = _entityManager.GetEntityQuery<CargoOrderConsoleComponent>();
             _bankQuery = _entityManager.GetEntityQuery<StationBankAccountComponent>();
 
-            Title = entMan.GetComponent<MetaDataComponent>(owner).EntityName;
-
             SearchBar.OnTextChanged += OnSearchBarTextChanged;
             Categories.OnItemSelected += OnCategoryItemSelected;
-
-            if (entMan.TryGetComponent<CargoOrderConsoleComponent>(owner, out var orderConsole))
-            {
-                var accountProto = _protoManager.Index(orderConsole.Account);
-                AccountNameLabel.Text = Loc.GetString("cargo-console-menu-account-name-format",
-                    ("color", accountProto.Color),
-                    ("name", Loc.GetString(accountProto.Name)),
-                    ("code", Loc.GetString(accountProto.Code)));
-            }
 
             TabContainer.SetTabTitle(0, Loc.GetString("cargo-console-menu-tab-title-orders"));
             TabContainer.SetTabTitle(1, Loc.GetString("cargo-console-menu-tab-title-funds"));
@@ -91,7 +84,7 @@ namespace Content.Client.Cargo.UI
 
             TransferSpinBox.IsValid = val =>
             {
-                if (!_entityManager.TryGetComponent<CargoOrderConsoleComponent>(owner, out var console) ||
+                if (!_entityManager.TryGetComponent<CargoOrderConsoleComponent>(_console, out var console) ||
                     !_entityManager.TryGetComponent<StationBankAccountComponent>(_station, out var bank))
                     return true;
 
@@ -100,7 +93,7 @@ namespace Content.Client.Cargo.UI
 
             AccountActionButton.OnPressed += _ =>
             {
-                var account = (ProtoId<CargoAccountPrototype>?) ActionOptions.SelectedMetadata;
+                var account = (ProtoId<CargoAccountPrototype>?)ActionOptions.SelectedMetadata;
                 OnAccountAction?.Invoke(account, TransferSpinBox.Value);
             };
 
@@ -108,6 +101,23 @@ namespace Content.Client.Cargo.UI
             {
                 OnToggleUnboundedLimit?.Invoke(a);
             };
+        }
+
+        /// <summary>
+        /// Sets the console this window represents.
+        /// </summary>
+        public void SetConsole(EntityUid console)
+        {
+            _console = console;
+
+            if (_orderConsoleQuery.TryGetComponent(_console, out var orderConsole))
+            {
+                var accountProto = _protoManager.Index(orderConsole.Account);
+                AccountNameLabel.Text = Loc.GetString("cargo-console-menu-account-name-format",
+                    ("color", accountProto.Color),
+                    ("name", Loc.GetString(accountProto.Name)),
+                    ("code", Loc.GetString(accountProto.Code)));
+            }
         }
 
         private void OnCategoryItemSelected(OptionButton.ItemSelectedEventArgs args)
@@ -131,7 +141,7 @@ namespace Content.Client.Cargo.UI
         {
             get
             {
-                var allowedGroups = _entityManager.GetComponentOrNull<CargoOrderConsoleComponent>(_owner)?.AllowedGroups;
+                var allowedGroups = _entityManager.GetComponentOrNull<CargoOrderConsoleComponent>(_console)?.AllowedGroups;
 
                 foreach (var cargoPrototypeId in ProductCatalogue)
                 {
@@ -211,11 +221,11 @@ namespace Content.Client.Cargo.UI
         }
 
         /// <summary>
-        ///     Populates the list of orders and requests.
+        /// Populates the list of orders and requests.
         /// </summary>
         public void PopulateOrders(IEnumerable<CargoOrderData> orders)
         {
-            if (!_orderConsoleQuery.TryComp(_owner, out var orderConsole))
+            if (!_orderConsoleQuery.TryComp(_console, out var orderConsole))
                 return;
 
             Requests.RemoveAllChildren();
@@ -285,7 +295,7 @@ namespace Content.Client.Cargo.UI
         public void PopulateAccountActions()
         {
             if (!_entityManager.TryGetComponent<StationBankAccountComponent>(_station, out var bank) ||
-                !_entityManager.TryGetComponent<CargoOrderConsoleComponent>(_owner, out var console))
+                !_entityManager.TryGetComponent<CargoOrderConsoleComponent>(_console, out var console))
                 return;
 
             var i = 0;
@@ -315,7 +325,7 @@ namespace Content.Client.Cargo.UI
             base.FrameUpdate(args);
 
             if (!_bankQuery.TryComp(_station, out var bankAccount) ||
-                !_orderConsoleQuery.TryComp(_owner, out var orderConsole))
+                !_orderConsoleQuery.TryComp(_console, out var orderConsole))
             {
                 return;
             }
@@ -323,7 +333,7 @@ namespace Content.Client.Cargo.UI
             var balance = _cargoSystem.GetBalanceFromAccount((_station.Value, bankAccount), orderConsole.Account);
             PointsLabel.Text = Loc.GetString("cargo-console-menu-points-amount", ("amount", balance));
             TransferLimitLabel.Text = Loc.GetString("cargo-console-menu-account-action-transfer-limit",
-                ("limit", (int) (balance * orderConsole.TransferLimit)));
+                ("limit", (int)(balance * orderConsole.TransferLimit)));
 
             UnlimitedNotifier.Visible = orderConsole.TransferUnbounded;
             AccountActionButton.Disabled = TransferSpinBox.Value <= 0 ||
@@ -334,8 +344,8 @@ namespace Content.Client.Cargo.UI
 
             // Polonium: the funds tab only for whoever may withdraw or transfer, the limit toggle only if someone may use it
             var canUseAccountActions = _player.LocalEntity is { } user
-                                       && _accessReader.IsAllowed(user, _owner)
-                                       && _accountAction.CanUseAccountActions(user, (_owner, orderConsole));
+                                       && _accessReader.IsAllowed(user, _console)
+                                       && _accountAction.CanUseAccountActions(user, (_console, orderConsole));
             TabContainer.SetTabVisible(1, canUseAccountActions);
             if (!canUseAccountActions && TabContainer.CurrentTab == 1)
                 TabContainer.CurrentTab = 0;

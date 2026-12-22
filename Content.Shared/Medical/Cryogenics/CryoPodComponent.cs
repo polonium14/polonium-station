@@ -1,3 +1,4 @@
+using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
@@ -91,6 +92,13 @@ public sealed partial class CryoPodComponent : Component
     /// </summary>
     [ViewVariables]
     public ContainerSlot BodyContainer = default!;
+
+    /// <summary>
+    /// Snapshot of the pod's air from just after the pipenet mix, shown in the UI.
+    /// A patient inside heats the real mixture back up between ticks, so reading it live makes the readout jump around.
+    /// </summary>
+    [ViewVariables]
+    public GasMixture? UiSample;
 
     /// <summary>
     /// If true, the eject verb will not work on the pod and the user must use a crowbar to pry the pod open.
