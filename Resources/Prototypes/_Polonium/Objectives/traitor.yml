@@ -1,0 +1,1078 @@
+# steal
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: BartenderShotgunStealObjective
+  components:
+  - type: Objective
+    difficulty: 2.25
+  - type: NotJobRequirement
+    jobs: [ Bartender ]
+  - type: StealCondition
+    stealGroup: WeaponShotgunDoubleBarreled
+    verifyMapExistence: true
+    owner: job-name-bartender
+    objectiveText: traitor-objective-steal-title
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: FireAxeTraitorStealObjective
+  components:
+  - type: Objective
+    difficulty: 2.75
+  - type: NotJobRequirement
+    jobs: [ StationEngineer, AtmosphericTechnician, ChiefEngineer, Captain, HeadOfPersonnel ]
+  - type: StealCondition
+    stealGroup: FireAxe
+    verifyMapExistence: true
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: ClownShoesStealObjective
+  components:
+  - type: Objective
+    difficulty: 1.5
+  - type: NotJobRequirement
+    jobs: [ Clown, CargoTechnician, Quartermaster ]
+  - type: JobPresentRequirement
+    jobs: [ Clown ]
+  - type: StealCondition
+    stealGroup: ClothingShoesClown
+    owner: job-name-clown
+    objectiveText: traitor-objective-steal-title
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: MimeMaskStealObjective
+  components:
+  - type: Objective
+    difficulty: 1.5
+  - type: NotJobRequirement
+    jobs: [ Mime, CargoTechnician, Quartermaster ]
+  - type: JobPresentRequirement
+    jobs: [ Mime ]
+  - type: StealCondition
+    stealGroup: ClothingMaskMime
+    owner: job-name-mime
+    objectiveText: traitor-objective-steal-title
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: KineticAcceleratorStealObjective
+  components:
+  - type: Objective
+    difficulty: 1.5
+  - type: NotJobRequirement
+    jobs: [ SalvageSpecialist, CargoTechnician, Quartermaster ]
+  - type: JobPresentRequirement
+    jobs: [ SalvageSpecialist ]
+  - type: StealCondition
+    stealGroup: WeaponProtoKineticAccelerator
+    owner: job-name-salvagespec
+    objectiveText: traitor-objective-steal-title
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: ChefMoustacheStealObjective
+  components:
+  - type: Objective
+    difficulty: 1.5
+  - type: NotJobRequirement
+    jobs: [ Chef, HeadOfPersonnel, CargoTechnician, Quartermaster ]
+  - type: JobPresentRequirement
+    jobs: [ Chef ]
+  - type: StealCondition
+    stealGroup: ClothingMaskItalianMoustache
+    owner: job-name-chef
+    objectiveText: traitor-objective-steal-title
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: DetectiveRevolverStealObjective
+  components:
+  - type: Objective
+    difficulty: 2.75
+  - type: NotJobRequirement
+    jobs: [ Detective ]
+  - type: JobPresentRequirement
+    jobs: [ Detective ]
+  - type: StealCondition
+    stealGroup: WeaponRevolverInspector
+    owner: job-name-detective
+    objectiveText: traitor-objective-steal-title
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: LawyerBadgeStealObjective
+  components:
+  - type: Objective
+    difficulty: 1.5
+  - type: NotJobRequirement
+    jobs: [ Lawyer ]
+  - type: JobPresentRequirement
+    jobs: [ Lawyer ]
+  - type: StealCondition
+    stealGroup: ClothingNeckLawyerbadge
+    owner: job-name-lawyer
+    objectiveText: traitor-objective-steal-title
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: ChiefEngineerBeltStealObjective
+  components:
+  - type: Objective
+    difficulty: 2.25
+  - type: NotJobRequirement
+    jobs: [ ChiefEngineer ]
+  - type: JobPresentRequirement
+    jobs: [ ChiefEngineer ]
+  - type: StealCondition
+    stealGroup: ChiefEngineerToolBelt
+    owner: job-name-ce
+    objectiveText: traitor-objective-steal-title
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: WardenHatStealObjective
+  components:
+  - type: Objective
+    difficulty: 2.25
+  - type: NotJobRequirement
+    jobs: [ Warden ]
+  - type: JobPresentRequirement
+    jobs: [ Warden ]
+  - type: StealCondition
+    stealGroup: ClothingHeadHatWarden
+    owner: job-name-warden
+    objectiveText: traitor-objective-steal-title
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: GoldMedalStealObjective
+  components:
+  - type: Objective
+    difficulty: 2.75
+  - type: NotJobRequirement
+    jobs: [ Captain ]
+  - type: StealCondition
+    stealGroup: ClothingNeckGoldmedal
+    verifyMapExistence: true
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: RiotSuitStealObjective
+  components:
+  - type: Objective
+    difficulty: 2.75
+  - type: NotJobRequirement
+    jobs: [ HeadOfSecurity, Warden ]
+  - type: StealCondition
+    stealGroup: ClothingOuterArmorRiot
+    verifyMapExistence: true
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: SecretDocumentsStealObjective
+  components:
+  - type: Objective
+    difficulty: 2.75
+  - type: NotJobRequirement
+    jobs: [ Captain ]
+  - type: StealCondition
+    stealGroup: PoloniumSecretDocuments
+    verifyMapExistence: true
+    owner: job-name-captain
+    objectiveText: traitor-objective-steal-title
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: StationBlueprintsStealObjective
+  components:
+  - type: Objective
+    difficulty: 3.5
+  - type: NotJobRequirement
+    jobs: [ ChiefEngineer ]
+  - type: StealCondition
+    stealGroup: PoloniumStationBlueprints
+    verifyMapExistence: true
+    owner: job-name-ce
+    objectiveText: traitor-objective-steal-title
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: BlackBoxStealObjective
+  components:
+  - type: Objective
+    difficulty: 3.5
+  - type: NotJobRequirement
+    jobs: [ ChiefEngineer, StationEngineer, AtmosphericTechnician ]
+  - type: StealCondition
+    stealGroup: PoloniumBlackBox
+    verifyMapExistence: true
+    descriptionText: traitor-objective-steal-desc-black-box
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: NukeCoreStealObjective
+  components:
+  - type: Objective
+    difficulty: 4
+  - type: StationHasRequirement
+    component: NukeCore
+  - type: GiveObjectiveItems
+    items:
+    - ClothingOuterSuitRad
+    - ClothingHeadHatHoodRad
+  - type: StealCondition
+    stealGroup: PoloniumNukeCore
+    descriptionText: traitor-objective-steal-desc-nuke-core
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: SupermatterSliverStealObjective
+  components:
+  - type: Objective
+    difficulty: 4
+  - type: StationHasRequirement
+    component: Supermatter
+  - type: GiveObjectiveItems
+    items:
+    - ClothingOuterSuitRad
+    - ClothingHeadHatHoodRad
+  - type: StealCondition
+    stealGroup: SupermatterSliver
+    descriptionText: traitor-objective-steal-desc-supermatter-sliver
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: ResearchDataStealObjective
+  components:
+  - type: Objective
+    difficulty: 3.5
+  - type: NotJobRequirement
+    jobs: [ Scientist, ResearchDirector, ResearchAssistant, Borg ]
+  - type: StationHasRequirement
+    component: ResearchServer
+  - type: GiveObjectiveItems
+    items:
+    - PoloniumResearchDataExtractor
+  - type: StealCondition
+    stealGroup: PoloniumResearchData
+    descriptionText: traitor-objective-steal-desc-research-data
+
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: TelecomDataStealObjective
+  components:
+  - type: Objective
+    difficulty: 2.75
+  - type: StationHasRequirement
+    component: TelecomServer
+  - type: GiveObjectiveItems
+    items:
+    - PoloniumTelecomDataExtractor
+  - type: StealCondition
+    stealGroup: PoloniumTelecomData
+    descriptionText: traitor-objective-steal-desc-telecom-data
+
+- type: entity
+  parent: [BaseTraitorObjective, BaseLivingObjective]
+  id: PlasmaTankStealObjective
+  description: Plasma tanks from storage are only half full, top one up from a canister. Have it on you at the end of the shift.
+  components:
+  - type: Objective
+    difficulty: 2.25
+    icon:
+      sprite: Objects/Tanks/plasma.rsi
+      state: icon
+  - type: NotJobRequirement
+    jobs: [ ChiefEngineer, ResearchDirector, StationEngineer, Scientist, AtmosphericTechnician ]
+  - type: HoldItemsCondition
+    tankGas: Plasma
+    minMoles: 4
+  - type: NumberObjective
+    min: 1
+    max: 1
+    title: traitor-objective-plasma-title
+
+- type: entity
+  parent: [BaseTraitorObjective, BaseLivingObjective]
+  id: StationAiStealObjective
+  name: Steal a working station AI.
+  description: Put it on an intellicard and bring it to us alive. Have it on you at the end of the shift.
+  components:
+  - type: Objective
+    difficulty: 4
+    icon:
+      sprite: Objects/Devices/ai_card.rsi
+      state: full
+  - type: StationHasRequirement
+    component: StationAiHeld
+    requireMind: true
+  - type: HoldStationAiCondition
+  - type: ObjectiveLimit
+    limit: 1
+
+- type: entity
+  parent: [BaseTraitorObjective, BaseLivingObjective]
+  id: InsulatedGlovesHoardObjective
+  description: Plant the marker we gave you in a hidden place and pile the things up within two tiles of it. Items in bags and lockers count too.
+  components:
+  - type: Objective
+    difficulty: 2.75
+    icon:
+      sprite: Clothing/Hands/Gloves/Color/yellow.rsi
+      state: icon
+  - type: GiveObjectiveItems
+    items:
+    - PoloniumHoardMarker
+  - type: HoldItemsCondition
+    inStealArea: true
+    whitelist:
+      components:
+      - Insulated
+  - type: NumberObjective
+    min: 5
+    max: 9
+    title: traitor-objective-hoard-gloves-title
+
+- type: entity
+  parent: [BaseTraitorObjective, BaseLivingObjective]
+  id: HardsuitHoardObjective
+  description: Plant the marker we gave you in a hidden place and pile the things up within two tiles of it. Items in bags and lockers count too.
+  components:
+  - type: Objective
+    difficulty: 2.75
+    icon:
+      sprite: Clothing/OuterClothing/Hardsuits/engineering.rsi
+      state: icon
+  - type: GiveObjectiveItems
+    items:
+    - PoloniumHoardMarker
+  - type: HoldItemsCondition
+    inStealArea: true
+    whitelist:
+      tags:
+      - Hardsuit
+  - type: NumberObjective
+    min: 5
+    max: 9
+    title: traitor-objective-hoard-hardsuits-title
+
+- type: entity
+  parent: [BaseTraitorObjective, BaseLivingObjective]
+  id: StunbatonHoardObjective
+  description: Plant the marker we gave you in a hidden place and pile the things up within two tiles of it. Items in bags and lockers count too.
+  components:
+  - type: Objective
+    difficulty: 2.75
+    icon:
+      sprite: Objects/Weapons/Melee/stunbaton.rsi
+      state: stunbaton_off
+  - type: GiveObjectiveItems
+    items:
+    - PoloniumHoardMarker
+  - type: HoldItemsCondition
+    inStealArea: true
+    whitelist:
+      tags:
+      - Stunbaton
+    blacklist:
+      components:
+      - Construction
+  - type: NumberObjective
+    min: 5
+    max: 9
+    title: traitor-objective-hoard-batons-title
+
+- type: entity
+  parent: [BaseTraitorObjective, BaseLivingObjective]
+  id: BodyHoardObjective
+  description: Plant the marker we gave you in a hidden place and pile the things up within two tiles of it. Items in bags and lockers count too.
+  components:
+  - type: Objective
+    difficulty: 3.5
+    icon:
+      sprite: Objects/Specific/Medical/Morgue/bodybags.rsi
+      state: bag_folded
+  - type: MinPlayersRequirement
+    players: 10
+  - type: GiveObjectiveItems
+    items:
+    - PoloniumHoardMarker
+  - type: HoldItemsCondition
+    inStealArea: true
+    requireDead: true
+    whitelist:
+      components:
+      - HumanoidProfile
+  - type: NumberObjective
+    min: 3
+    max: 7
+    title: traitor-objective-hoard-bodies-title
+
+- type: entity
+  parent: [BaseTraitorObjective, BaseLivingObjective]
+  id: GunCollectionObjective
+  description: Any kind will do, also in your bag. Our quartermasters are not picky.
+  components:
+  - type: Objective
+    difficulty: 2.75
+    icon:
+      sprite: Objects/Weapons/Guns/Pistols/mk58.rsi
+      state: icon
+  - type: NotJobRequirement
+    jobs: [ SecurityOfficer, Warden, HeadOfSecurity, Detective, SecurityCadet ]
+  - type: HoldItemsCondition
+    whitelist:
+      components:
+      - Gun
+  - type: NumberObjective
+    min: 3
+    max: 3
+    title: traitor-objective-guns-title
+
+- type: entity
+  parent: [BaseTraitorObjective, BaseLivingObjective]
+  id: OrganCollectionObjective
+  description: Your own don't count. The clinic will not ask where they come from.
+  components:
+  - type: Objective
+    difficulty: 2.75
+    icon:
+      sprite: Mobs/Species/Human/organs.rsi
+      state: heart-on
+  - type: HoldItemsCondition
+    organCategories: [ Brain, Heart, Lungs, Liver, Stomach, Kidneys, Eyes, Tongue, Appendix, Ears ]
+  - type: NumberObjective
+    min: 5
+    max: 5
+    title: traitor-objective-organs-title
+
+# kill
+
+- type: entity
+  parent: [BaseTraitorObjective, BaseKillRandomObjective]
+  id: KillOnceObjective
+  description: It still counts if the doctors bring them back.
+  components:
+  - type: Objective
+    difficulty: 2.25
+  - type: MinPlayersRequirement
+    players: 10
+  - type: TargetObjective
+    title: traitor-objective-kill-once-title
+  - type: KillPersonCondition
+    requireDead: true
+  - type: PickRandomPerson
+    conditions:
+    - !type:BodyWhitelistCondition
+      whitelist:
+        components:
+        - CommandStaff
+  - type: KillOnceCondition
+
+- type: entity
+  parent: [BaseTraitorObjective, BaseKillRandomObjective]
+  id: BeheadObjective
+  description: Have the head on you at the end of the shift. Surgery is the cleanest way to get it.
+  components:
+  - type: Objective
+    difficulty: 2.75
+  - type: MinPlayersRequirement
+    players: 10
+  - type: TargetObjective
+    title: traitor-objective-behead-title
+  - type: KillPersonCondition
+    requireDead: true
+  - type: BeheadCondition
+
+- type: entity
+  parent: [BaseTraitorObjective, BaseKillRandomObjective]
+  id: CallingCardObjective
+  description: Put the card in the victim's pocket or bag. It has to stay there until the end of the shift.
+  components:
+  - type: Objective
+    difficulty: 2.25
+    icon:
+      sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+      state: calling-card
+  - type: MinPlayersRequirement
+    players: 10
+  - type: TargetObjective
+    title: traitor-objective-calling-card-title
+  - type: KillPersonCondition
+    requireDead: true
+  - type: CallingCardCondition
+  - type: GiveObjectiveItems
+    items:
+    - PoloniumCallingCard
+
+- type: entity
+  parent: [BaseTraitorObjective, BaseKillRandomObjective]
+  id: CorpsePhotoObjective
+  description: The body has to be dead and visible in the frame. Have the photo on you at the end of the shift.
+  components:
+  - type: Objective
+    difficulty: 2.25
+    icon:
+      sprite: Objects/Devices/travel_camera.rsi
+      state: icon
+  - type: MinPlayersRequirement
+    players: 10
+  - type: TargetObjective
+    title: traitor-objective-corpse-photo-title
+  - type: KillPersonCondition
+    requireDead: true
+  - type: CorpsePhotoCondition
+  - type: GiveObjectiveItems
+    items:
+    - PoloniumCamera
+
+- type: entity
+  parent: [BaseTraitorObjective, BaseKillRandomObjective]
+  id: KillTraitorObjective
+  description: They are no longer useful to us. They may have been warned, and they have the same tools as you.
+  components:
+  - type: Objective
+    difficulty: 2.75
+  - type: MinPlayersRequirement
+    players: 10
+  - type: TargetObjective
+    title: traitor-objective-kill-traitor-title
+  - type: KillPersonCondition
+    requireDead: true
+  - type: PickRandomPerson
+    conditions:
+    - !type:RoleCondition
+      whitelist:
+        components:
+        - TraitorRole
+  - type: WarnTarget
+    objective: PotentiallyBackstabbedObjective
+    message: traitor-objective-backstab-briefing
+
+- type: entity
+  parent: BaseTraitorObjective
+  id: PotentiallyBackstabbedObjective
+  name: Watch your back.
+  description: A rival Syndicate agent may be after you. They know who you are and what you can do. Finish the rest of your objectives anyway.
+  components:
+  - type: Objective
+    difficulty: 0
+    icon:
+      sprite: Objects/Weapons/Guns/Pistols/viper.rsi
+      state: icon
+  - type: OtherObjectivesCondition
+
+- type: entity
+  parent: [BaseTraitorObjective, BaseKillRandomObjective]
+  id: ReplaceCaptainObjective
+  description: Have the captain's card on you at the end of the shift.
+  components:
+  - type: Objective
+    difficulty: 3.5
+  - type: MinPlayersRequirement
+    players: 10
+  - type: TargetObjective
+    title: traitor-objective-replace-captain-title
+  - type: KillPersonCondition
+    requireDead: true
+  - type: JobRequirement
+    jobs: [ HeadOfPersonnel ]
+  - type: PickRandomPerson
+    conditions:
+    - !type:JobCondition
+      jobs:
+      - Captain
+  - type: KillAndTakeCondition
+    stealGroup: CaptainIDCard
+
+# state
+
+- type: entity
+  parent: [BaseTraitorObjective, BaseLivingObjective]
+  id: PoloniumHijackShuttleObjective
+  name: Hijack the emergency shuttle.
+  description: Leave on the shuttle with no loyal crew on board. Syndicate agents, enemies of Nanotrasen and handcuffed hostages may stay alive.
+  components:
+  - type: Objective
+    difficulty: 5
+    icon:
+      sprite: Objects/Tools/emag.rsi
+      state: icon
+  - type: HijackShuttleCondition
+  - type: MinPlayersRequirement
+    players: 30
+  - type: ObjectiveLimit
+    limit: 1
+
+# social
+
+- type: entity
+  parent: [BaseTraitorObjective, BaseSocialObjective]
+  id: TargetEscapeObjective
+  description: They don't have to know that you are helping. A shuttle or an escape pod is fine, handcuffs are not.
+  components:
+  - type: Objective
+    difficulty: 2.25
+    icon:
+      sprite: Structures/Furniture/chairs.rsi
+      state: shuttle
+  - type: TargetObjective
+    title: traitor-objective-target-escape-title
+  - type: TargetEscapeCondition
+  - type: PickRandomPerson
+    conditions:
+    - !type:AntagonistTagCondition
+      tags:
+      - OnStation
+
+- type: entity
+  abstract: true
+  parent: BaseTraitorObjective
+  id: BaseDocumentExchangeObjective
+  description: They want your documents too. Trade, steal or kill for them, but have theirs on you at the end of the shift.
+  components:
+  - type: Objective
+    difficulty: 2.25
+  - type: DocumentExchangeCondition
+    title: traitor-objective-exchange-title
+
+- type: entity
+  parent: BaseDocumentExchangeObjective
+  id: DocumentExchangeRedObjective
+  components:
+  - type: Objective
+    icon:
+      sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+      state: documents-blue
+  - type: ObjectiveLimit
+    limit: 1
+  - type: DocumentExchangeCondition
+    document: PoloniumDocumentsRed
+    partnerObjective: DocumentExchangeBlueObjective
+    partnerRole:
+      components:
+      - TraitorRole
+
+- type: entity
+  parent: BaseDocumentExchangeObjective
+  id: DocumentExchangeBlueObjective
+  components:
+  - type: Objective
+    icon:
+      sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+      state: documents-red
+  - type: DocumentExchangeCondition
+    document: PoloniumDocumentsBlue
+
+# sabotage
+
+- type: entity
+  abstract: true
+  parent: BaseTraitorObjective
+  id: BaseDepartmentDeviceObjective
+  components:
+  - type: PlantDeviceCondition
+    groups:
+    - name: department-Science
+      beacons:
+      - DefaultStationBeaconScience
+      - DefaultStationBeaconRND
+      - DefaultStationBeaconServerRoom
+      - DefaultStationBeaconRDRoom
+      - DefaultStationBeaconRobotics
+      - DefaultStationBeaconArtifactLab
+      - DefaultStationBeaconAnomalyGenerator
+      - DefaultStationBeaconXenobio
+    - name: department-Engineering
+      beacons:
+      - DefaultStationBeaconEngineering
+      - DefaultStationBeaconCERoom
+      - DefaultStationBeaconAME
+      - DefaultStationBeaconAtmospherics
+      - DefaultStationBeaconTEG
+      - DefaultStationBeaconGravGen
+      - DefaultStationBeaconSingularity
+      - DefaultStationBeaconPowerBank
+      - DefaultStationBeaconTelecoms
+      - DefaultStationBeaconTechVault
+      - DefaultStationBeaconSupermatter
+    - name: department-Security
+      beacons:
+      - DefaultStationBeaconSecurity
+      - DefaultStationBeaconBrig
+      - DefaultStationBeaconWardensOffice
+      - DefaultStationBeaconHOSRoom
+      - DefaultStationBeaconArmory
+      - DefaultStationBeaconPermaBrig
+      - DefaultStationBeaconDetectiveRoom
+      - DefaultStationBeaconSecurityBriefing
+      - DefaultStationBeaconFiringRange
+    - name: department-Medical
+      beacons:
+      - DefaultStationBeaconMedical
+      - DefaultStationBeaconMedbay
+      - DefaultStationBeaconChemistry
+      - DefaultStationBeaconCryonics
+      - DefaultStationBeaconCMORoom
+      - DefaultStationBeaconMorgue
+      - DefaultStationBeaconSurgery
+      - DefaultStationBeaconPsychology
+      - DefaultStationBeaconClinic
+      - DefaultStationBeaconTriage
+      - DefaultStationBeaconER
+      - DefaultStationBeaconICU
+      - DefaultStationBeaconInfirmary
+    - name: department-Civilian
+      beacons:
+      - DefaultStationBeaconService
+      - DefaultStationBeaconKitchen
+      - DefaultStationBeaconBar
+      - DefaultStationBeaconBotany
+      - DefaultStationBeaconJanitorsCloset
+      - DefaultStationBeaconChapel
+      - DefaultStationBeaconLibrary
+      - DefaultStationBeaconTheater
+      - DefaultStationBeaconLawOffice
+    - name: department-Cargo
+      beacons:
+      - DefaultStationBeaconSupply
+      - DefaultStationBeaconCargoReception
+      - DefaultStationBeaconCargoBay
+      - DefaultStationBeaconQMRoom
+      - DefaultStationBeaconSalvage
+      - DefaultStationBeaconCargoDocks
+      - DefaultStationBeaconSalvDocks
+    - name: department-Command
+      beacons:
+      - DefaultStationBeaconCommand
+      - DefaultStationBeaconBridge
+      - DefaultStationBeaconVault
+      - DefaultStationBeaconCaptainsQuarters
+      - DefaultStationBeaconHOPOffice
+      - DefaultStationBeaconEVAStorage
+
+- type: entity
+  parent: BaseDepartmentDeviceObjective
+  id: MapStationObjective
+  components:
+  - type: Objective
+    difficulty: 2.25
+    icon:
+      sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+      state: scanner
+  - type: PlantDeviceCondition
+    title: traitor-objective-mapping-title
+    description: traitor-objective-mapping-desc
+    minPlaces: 1
+    maxPlaces: 3
+  - type: GiveObjectiveItems
+    items:
+    - PoloniumMappingScanner
+
+- type: entity
+  parent: BaseDepartmentDeviceObjective
+  id: PlantBugObjective
+  components:
+  - type: Objective
+    difficulty: 1.5
+    icon:
+      sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+      state: bug
+  - type: PlantDeviceCondition
+    title: traitor-objective-bug-title
+    description: traitor-objective-bug-desc
+    minPlaces: 3
+    maxPlaces: 3
+    keepPlanted: true
+  - type: GiveObjectiveItems
+    items:
+    - PoloniumBug
+
+- type: entity
+  parent: BaseDepartmentDeviceObjective
+  id: DoorVirusObjective
+  components:
+  - type: Objective
+    difficulty: 2.25
+    icon:
+      sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+      state: virus
+  - type: PlantDeviceCondition
+    title: traitor-objective-virus-title
+    description: traitor-objective-virus-desc
+    minPlaces: 3
+    maxPlaces: 3
+  - type: GiveObjectiveItems
+    items:
+    - PoloniumDoorVirus
+
+- type: entity
+  parent: BaseDepartmentDeviceObjective
+  id: BombDepartmentObjective
+  components:
+  - type: Objective
+    difficulty: 3.5
+    icon:
+      sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+      state: beacon-bomb
+  - type: PlantDeviceCondition
+    title: traitor-objective-bomb-title
+    description: traitor-objective-bomb-desc
+    minPlaces: 3
+    maxPlaces: 3
+  - type: MinPlayersRequirement
+    players: 10
+  - type: GiveObjectiveItems
+    items:
+    - PoloniumBombBeacon
+
+- type: entity
+  parent: BaseTraitorObjective
+  id: PowerSinkObjective
+  description: Use the beacon in your hand to call the sink in, put it on a cable and anchor it. A sink that fills up completely explodes.
+  components:
+  - type: Objective
+    difficulty: 2.75
+    icon:
+      sprite: Objects/Power/powersink.rsi
+      state: powersink
+  - type: PowerDrainCondition
+  - type: NumberObjective
+    min: 60
+    max: 145
+    title: traitor-objective-power-sink-title
+  - type: ObjectiveLimit
+    limit: 1
+  - type: GiveObjectiveItems
+    items:
+    - PoloniumPowerSinkBeacon
+
+- type: entity
+  parent: BaseTraitorObjective
+  id: SupermatterSabotageObjective
+  name: Bring the supermatter below 50% integrity.
+  description: The crystal has to survive. If it delaminates, you fail.
+  components:
+  - type: Objective
+    difficulty: 3.5
+    icon:
+      sprite: _EE/Structures/Power/Generation/Supermatter/supermatter.rsi
+      state: supermatter
+  - type: NotJobRequirement
+    jobs: [ StationEngineer, AtmosphericTechnician, ChiefEngineer, TechnicalAssistant ]
+  - type: SupermatterDamageCondition
+  - type: ObjectiveLimit
+    limit: 1
+  - type: GiveObjectiveItems
+    items:
+    - PoloniumSupermatterGuide
+
+- type: entity
+  parent: BaseTraitorObjective
+  id: DestroyMachinesObjective
+  description: None may be left at these places at the end of the shift. Rebuilding them somewhere else does not matter.
+  components:
+  - type: Objective
+    difficulty: 2.75
+    icon:
+      sprite: Objects/Weapons/Bombs/c4.rsi
+      state: icon
+  - type: DestroyMachinesCondition
+    title: traitor-objective-machines-title
+    machines:
+    - name: traitor-objective-machine-rnd
+      component: ResearchServer
+    - name: traitor-objective-machine-smes
+      component: Smes
+    - name: traitor-objective-machine-supermatter
+      component: Supermatter
+    - name: traitor-objective-machine-telecoms
+      component: TelecomServer
+    - name: traitor-objective-machine-stasis
+      component: StasisBed
+    - name: traitor-objective-machine-cryo
+      component: CryoPod
+    - name: traitor-objective-machine-cloning
+      component: CloningPod
+    - name: traitor-objective-machine-silo
+      component: OreSilo
+    - name: traitor-objective-machine-autolathe
+      component: Lathe
+      prototypes:
+      - Autolathe
+      - AutolatheHyperConvection
+    - name: traitor-objective-machine-protolathe
+      component: Lathe
+      prototypes:
+      - Protolathe
+      - ProtolatheHyperConvection
+
+- type: entity
+  parent: BaseTraitorObjective
+  id: StationIntegrityObjective
+  name: Bring the station below 80% integrity.
+  description: Walls, windows, floors, doors and machines all count. It has to stay that way until the end of the shift.
+  components:
+  - type: Objective
+    difficulty: 3.5
+    icon:
+      sprite: Objects/Weapons/Bombs/c4.rsi
+      state: icon
+  - type: MinPlayersRequirement
+    players: 10
+  - type: StationIntegrityCondition
+  - type: ObjectiveLimit
+    limit: 1
+
+- type: entity
+  parent: BaseTraitorObjective
+  id: AirSabotageObjective
+  description: Vacuum, plasma, no oxygen, extreme temperature, anything works. It has to stay that way until the end of the shift.
+  components:
+  - type: Objective
+    difficulty: 2.75
+    icon:
+      sprite: Objects/Tanks/plasma.rsi
+      state: icon
+  - type: MinPlayersRequirement
+    players: 10
+  - type: AirSabotageCondition
+    title: traitor-objective-air-title
+    percents: [ 10, 15, 20 ]
+  - type: ObjectiveLimit
+    limit: 1
+
+- type: entity
+  parent: BaseTraitorObjective
+  id: HackedLawObjective
+  name: Upload the Syndicate laws to the station AI.
+  description: Use the law board we gave you in the upload console. The laws have to be active at the end of the shift.
+  components:
+  - type: Objective
+    difficulty: 2.75
+    icon:
+      sprite: Objects/Devices/ai_card.rsi
+      state: full
+  - type: NotCommandRequirement
+  - type: StationHasRequirement
+    component: StationAiHeld
+    requireMind: true
+  - type: HackedLawCondition
+    lawBoard: SyndimovCircuitBoard
+  - type: ObjectiveLimit
+    limit: 1
+  - type: GiveObjectiveItems
+    items:
+    - SyndimovCircuitBoard
+
+- type: entity
+  parent: BaseTraitorObjective
+  id: CommsHackObjective
+  name: Call a threat in from a communications console.
+  description: Use the interceptor we gave you on a powered communications console. It takes 30 seconds and alerts the station AI right away.
+  components:
+  - type: Objective
+    difficulty: 3.5
+    icon:
+      sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+      state: interceptor
+  - type: MinPlayersRequirement
+    players: 10
+  - type: CommsHackCondition
+  - type: ObjectiveLimit
+    limit: 1
+  - type: GiveObjectiveItems
+    items:
+    - PoloniumCommsInterceptor
+
+- type: entity
+  parent: BaseTraitorObjective
+  id: ForgedRecordObjective
+  description: Use the record forger we gave you on a station records console. The record has to be there at the end of the shift.
+  components:
+  - type: Objective
+    difficulty: 1.5
+    icon:
+      sprite: Objects/Misc/folders.rsi
+      state: folder-colormap
+  - type: ForgedRecordCondition
+    title: traitor-objective-forged-record-title
+    jobs:
+    - Passenger
+    - Bartender
+    - Botanist
+    - Chef
+    - Janitor
+    - Librarian
+    - CargoTechnician
+    - StationEngineer
+    - MedicalDoctor
+    - Chemist
+    - Scientist
+    - SecurityOfficer
+  - type: GiveObjectiveItems
+    items:
+    - PoloniumRecordForger
+
+- type: entity
+  parent: BaseTraitorObjective
+  id: PoisonItemsObjective
+  description: You got one poison paper for each item. Whoever touches the item without gloves gets poisoned. Wear gloves yourself.
+  components:
+  - type: Objective
+    difficulty: 2.75
+    icon:
+      sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+      state: poison-paper
+  - type: PoisonItemsCondition
+    paper: PoloniumPoisonPaper
+    title: traitor-objective-poison-title
+    candidates:
+    - group: Hypospray
+      owner: ChiefMedicalOfficer
+    - group: HandTeleporter
+      owner: ResearchDirector
+    - group: CaptainIDCard
+      owner: Captain
+    - group: WeaponAntiqueLaser
+      owner: Captain
+    - group: NukeDisk
+      owner: Captain
+    - group: WeaponEnergyMagnum
+      owner: HeadOfSecurity
+    - group: ClothingHeadHatWarden
+      owner: Warden
+    - group: ChiefEngineerToolBelt
+      owner: ChiefEngineer
+    - group: FireAxe
+
+# gimmick
+
+- type: entity
+  parent: BaseTraitorObjective
+  id: GimmickObjective
+  description: This is an idea for your story. It counts as done whatever happens.
+  components:
+  - type: Objective
+    difficulty: 0
+    icon:
+      sprite: Objects/Misc/folders.rsi
+      state: folder-colormap
+  - type: FreeObjective
+  - type: GimmickObjective
+    datasets:
+    - TraitorGimmicks
+    - TraitorDepartmentGimmicks
+    targetDatasets:
+    - TraitorTargetGimmicks
+    departments:
+    - Science
+    - Engineering
+    - Security
+    - Medical
+    - Civilian
+    - Cargo
+    - Command

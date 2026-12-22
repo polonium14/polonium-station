@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from aq33/AquilaStation at commit 8d02b087afab9cb863a7b6aa2f89f86580b308eb (https://github.com/aq33/AquilaStation), based on BeeStation/BeeStation-Hornet and tgstation/tgstation",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "beacon-bomb"
+    },
+    {
+      "name": "black-box",
+      "delays": [
+        [
+          0.4,
+          0.4,
+          0.4,
+          0.4
+        ]
+      ]
+    },
+    {
+      "name": "blueprints"
+    },
+    {
+      "name": "bug",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "calling-card"
+    },
+    {
+      "name": "disk",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "documents-blue"
+    },
+    {
+      "name": "documents-red"
+    },
+    {
+      "name": "documents-secret"
+    },
+    {
+      "name": "hoard-marker",
+      "delays": [
+        [
+          1.8,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "interceptor",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "nuke-core"
+    },
+    {
+      "name": "poison-paper"
+    },
+    {
+      "name": "poison-paper-used"
+    },
+    {
+      "name": "scanner"
+    },
+    {
+      "name": "virus"
+    }
+  ]
+}

@@ -178,8 +178,13 @@ public sealed partial class PoloniumPhotographySystem : SharedPoloniumPhotograph
 
         UpdatePhotoUi((spawned, photoComp));
 
-        if (!TerminatingOrDeleted(pending.User))
-            _hands.PickupOrDrop(pending.User, spawned, dropNear: true);
+        if (TerminatingOrDeleted(pending.User))
+            return;
+
+        var taken = new PhotographTakenEvent(spawned, pending.User, _transform.ToMapCoordinates(pending.Coords));
+        RaiseLocalEvent(ref taken);
+
+        _hands.PickupOrDrop(pending.User, spawned, dropNear: true);
     }
 
     private void OnPhotoTerminating(Entity<PoloniumPhotographComponent> ent, ref EntityTerminatingEvent args)
@@ -447,3 +452,12 @@ public sealed partial class PoloniumPhotographySystem : SharedPoloniumPhotograph
         _nextPhotoId = 1;
     }
 }
+
+/// <summary>
+/// Raised when a photograph gets developed.
+/// </summary>
+/// <param name="Photograph">The new photograph.</param>
+/// <param name="User">Who took it.</param>
+/// <param name="Coordinates">Middle of the frame.</param>
+[ByRefEvent]
+public readonly record struct PhotographTakenEvent(EntityUid Photograph, EntityUid User, MapCoordinates Coordinates);

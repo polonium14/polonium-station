@@ -44,6 +44,7 @@
     - id: PinpointerNuclear
     - id: PlushieNuke
       prob: 0.1
+    - id: PoloniumSecretDocuments # Polonium: traitor steal target
     - id: RubberStampCaptain
     - id: SpaceCash1000
     - id: ClothingEyesGlassesCommand
@@ -162,6 +163,7 @@
     - id: ClothingHeadsetAltEngineering
     - id: DoorRemoteEngineering
     - id: BoxCECircuitboards
+    - id: PoloniumStationBlueprints # Polonium: traitor steal target
     - id: RCDRecharging
     - id: RPDRecharging
     - id: RubberStampCE

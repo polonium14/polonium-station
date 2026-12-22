@@ -1,0 +1,17 @@
+- type: localizedDataset
+  id: TraitorGimmicks
+  values:
+    prefix: traitor-gimmick-
+    count: 34
+
+- type: localizedDataset
+  id: TraitorDepartmentGimmicks
+  values:
+    prefix: traitor-gimmick-department-
+    count: 10
+
+- type: localizedDataset
+  id: TraitorTargetGimmicks
+  values:
+    prefix: traitor-gimmick-target-
+    count: 10

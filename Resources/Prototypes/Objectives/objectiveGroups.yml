@@ -24,6 +24,34 @@
     CaptainJetpackStealObjective: 0.5
     HandTeleporterStealObjective: 0.5
     EnergyMagnumStealObjective: 0.5
+    # Polonium: objectives ported from AquilaStation
+    BartenderShotgunStealObjective: 1
+    FireAxeTraitorStealObjective: 1
+    ClownShoesStealObjective: 1
+    MimeMaskStealObjective: 1
+    KineticAcceleratorStealObjective: 1
+    ChefMoustacheStealObjective: 1
+    DetectiveRevolverStealObjective: 1
+    LawyerBadgeStealObjective: 1
+    ChiefEngineerBeltStealObjective: 1
+    WardenHatStealObjective: 1
+    GoldMedalStealObjective: 1
+    RiotSuitStealObjective: 1
+    SecretDocumentsStealObjective: 1
+    StationBlueprintsStealObjective: 1
+    BlackBoxStealObjective: 1
+    NukeCoreStealObjective: 1
+    SupermatterSliverStealObjective: 1
+    ResearchDataStealObjective: 1
+    TelecomDataStealObjective: 1
+    PlasmaTankStealObjective: 1
+    StationAiStealObjective: 0.5
+    InsulatedGlovesHoardObjective: 0.34
+    HardsuitHoardObjective: 0.34
+    StunbatonHoardObjective: 0.34
+    BodyHoardObjective: 0.5
+    GunCollectionObjective: 1
+    OrganCollectionObjective: 1
 
 - type: weightedRandom
   id: TraitorObjectiveGroupKill
@@ -31,6 +59,13 @@
     KillRandomPersonObjective: 1
     KillStationAiObjective: 0.25
     KillRandomHeadObjective: 0.25
+    # Polonium: objectives ported from AquilaStation
+    KillOnceObjective: 1
+    BeheadObjective: 1
+    CallingCardObjective: 1
+    CorpsePhotoObjective: 1
+    KillTraitorObjective: 0.5
+    ReplaceCaptainObjective: 1
 
 - type: weightedRandom
   id: TraitorObjectiveGroupState
@@ -38,17 +73,33 @@
     EscapeShuttleObjective: 1
     DieObjective: 0.2
     #HijackShuttleObjective: 0.02
+    # Polonium: objectives ported from AquilaStation
+    PoloniumHijackShuttleObjective: 0.1
 
 - type: weightedRandom
   id: TraitorObjectiveGroupSocial
   weights:
 #    RandomTraitorAliveObjective: 1 - Removed because the objective was boring and didn't progress the round.
     RandomTraitorProgressObjective: 1
+    # Polonium: objectives ported from AquilaStation
+    TargetEscapeObjective: 1
+    DocumentExchangeRedObjective: 1
 
 - type: weightedRandom
   id: TraitorObjectiveGroupSabotage
   weights:
     SupercritAnomaliesObjective: 1
+    # Polonium: objectives ported from AquilaStation
+    DoorVirusObjective: 1
+    BombDepartmentObjective: 0.5
+    PowerSinkObjective: 1
+    SupermatterSabotageObjective: 1
+    DestroyMachinesObjective: 1
+    StationIntegrityObjective: 0.5
+    AirSabotageObjective: 1
+    HackedLawObjective: 1
+    CommsHackObjective: 1
+    PoisonItemsObjective: 1
 
 #misc objectives that don't fall other another category
 - type: weightedRandom
@@ -56,6 +107,10 @@
   weights:
     HijackTradeStationObjective: 1
     MailFraudObjective: 1
+    # Polonium: objectives ported from AquilaStation
+    MapStationObjective: 1
+    PlantBugObjective: 1
+    ForgedRecordObjective: 1
 
 
 #Thief groups

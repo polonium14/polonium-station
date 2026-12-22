@@ -1,0 +1,96 @@
+traitor-objective-steal-title = Ukradnij { $itemName }. Właściciel: { $owner }.
+traitor-objective-steal-desc-black-box = Siedzi w jednym z serwerów telekomunikacji. Obejrzyj serwery, żeby znaleźć właściwy, i wyciągnij skrzynkę.
+traitor-objective-steal-desc-nuke-core = Rdzeń jest w środku stacyjnej bomby atomowej. Potrzebny ci śrubokręt, łom i zapalona spawarka. Jest silnie radioaktywny, więc załóż dostarczony kombinezon.
+traitor-objective-steal-desc-supermatter-sliver = Odetnij go od kryształu skalpelem. Dotknięcie kryształu obróci cię w pył, a cięcie go uszkodzi, więc bądź gotowy do ucieczki.
+traitor-objective-steal-desc-research-data = Przyłóż dostarczony dysk do zasilanego serwera badawczego. Trwa to 20 sekund i alarmuje SI stacji.
+traitor-objective-steal-desc-telecom-data = Przyłóż dostarczony dysk do zasilanego serwera telekomunikacji. Trwa to 20 sekund i alarmuje SI stacji.
+traitor-objective-plasma-title = Ukradnij zbiornik z co najmniej 4 molami plazmy.
+traitor-objective-hoard-gloves-title = Zgromadź przy swoim znaczniku rękawice izolowane. Potrzebne pary: { $count }.
+traitor-objective-hoard-hardsuits-title = Zgromadź przy swoim znaczniku skafandry próżniowe. Potrzebna liczba: { $count }.
+traitor-objective-hoard-batons-title = Zgromadź przy swoim znaczniku pałki elektryczne. Potrzebna liczba: { $count }.
+traitor-objective-hoard-bodies-title = Zgromadź przy swoim znaczniku zwłoki. Potrzebna liczba: { $count }.
+traitor-objective-guns-title = Miej przy sobie na koniec zmiany broń palną lub energetyczną. Potrzebne sztuki: { $count }.
+traitor-objective-organs-title = Miej przy sobie na koniec zmiany narządy wewnętrzne. Potrzebne sztuki: { $count }.
+traitor-objective-kill-once-title = Daj nauczkę: { $targetName }, { $job }. Wystarczy zabić tę osobę raz.
+traitor-objective-behead-title = Zabij i zetnij głowę: { $targetName }, { $job }.
+traitor-objective-calling-card-title = Zabij i zostaw przy zwłokach wizytówkę: { $targetName }, { $job }.
+traitor-objective-corpse-photo-title = Zabij i zrób zdjęcie zwłok: { $targetName }, { $job }.
+traitor-objective-backstab-briefing = Nasz wywiad sugeruje, że możesz być celem rywalizującego agenta Syndykatu. Bądź czujny.
+traitor-objective-kill-traitor-title = Zabij agenta działającego pod przykrywką: { $targetName }, { $job }.
+traitor-objective-replace-captain-title = Zabij i zabierz kartę identyfikacyjną, a potem przejmij dowodzenie: { $targetName }, { $job }.
+traitor-objective-target-escape-title = Dopilnuj ucieczki na wolności: { $targetName }, { $job }.
+traitor-objective-exchange-title = Zdobądź tajne dokumenty innego agenta: { $name }.
+traitor-objective-exchange-briefing = Masz nowy cel. Inny agent ma dokumenty, których chcemy, i poluje na twoje.
+traitor-objective-mapping-title = Zeskanuj skanerem kartograficznym: { $places }
+traitor-objective-mapping-desc = Podłóż skaner na podłodze, używając go w dłoni. Każde miejsce zajmuje 3 minuty. Skaner w tym czasie piszczy i każdy może go zdjąć.
+traitor-objective-bug-title = Podłóż podsłuch w jednym z miejsc: { $places }
+traitor-objective-bug-desc = Użyj pluskwy w dłoni, żeby przymocować ją do podłogi. Musi tam przetrwać do końca zmiany.
+traitor-objective-virus-title = Podłóż wirusa T1de w dziale: { $department }. Pasuje każde z miejsc: { $places }
+traitor-objective-virus-desc = Minutę po podłożeniu losowo otworzy, zarygluje albo naelektryzuje każdą śluzę działu. Nie daj go zdjąć przed czasem.
+traitor-objective-bomb-title = Zdetonuj bombę w jednym z miejsc: { $places }
+traitor-objective-bomb-desc = Użyj beacona w dłoni, żeby sprowadzić bombę. Licznik ma co najmniej 3 minuty, więc pilnuj jej albo dobrze ukryj.
+traitor-objective-power-sink-title = Wyssij z sieci stacji pochłaniaczem mocy co najmniej { $count } MJ.
+traitor-objective-machine-rnd = serwery badawcze
+traitor-objective-machine-smes = magazyny energii SMES
+traitor-objective-machine-supermatter = kryształ supermaterii
+traitor-objective-machine-telecoms = serwery telekomunikacji
+traitor-objective-machine-stasis = łóżka stazowe
+traitor-objective-machine-cryo = kapsuły kriogeniczne
+traitor-objective-machine-cloning = kapsuły klonujące
+traitor-objective-machine-silo = silosy na rudę
+traitor-objective-machine-autolathe = autotokarki
+traitor-objective-machine-protolathe = prototokarki
+traitor-objective-machines-title = Zniszcz wszystkie maszyny tego rodzaju: { $machine }. Miejsca: { $places }
+traitor-objective-air-title = Spraw, by co najmniej { $percent }% miejsc z powietrzem na stacji przestało nadawać się do oddychania.
+traitor-objective-forged-record-title = Wpisz do rejestru stacji nieistniejącą osobę: { $name }, { $job }.
+traitor-objective-poison-title = Nałóż truciznę kontaktową na: { $items }.
+traitor-objective-supermatter-guide = [head=2]Jak zepsuć supermaterię[/head]
+    1. Integralność spada, gdy kryształ jest za gorący, pod zbyt dużym ciśnieniem albo w próżni.
+    2. Wyłącz obieg chłodzenia albo podmień chłodziwo na dwutlenek węgla lub plazmę.
+    3. Radio podaje integralność. Przestań, gdy spadnie poniżej 50%.
+    4. Przywróć chłodzenie. Jeśli dojdzie do delaminacji, nikt ci nie zapłaci.
+    5. Nigdy nie dotykaj kryształu.
+traitor-objective-deployer-used = Pod twoimi nogami pojawia się { $item }.
+traitor-objective-device-wrong-place = To nie jest żadne z miejsc z twojego celu.
+traitor-objective-device-no-floor = Nie ma tu do czego go przymocować.
+traitor-objective-device-planted = Mocujesz { $device } do podłogi.
+traitor-objective-device-removing = Zaczynasz odczepiać { $device }.
+traitor-objective-device-examine-working = Urządzenie pracuje. Pozostało sekund: [color=yellow]{ $seconds }[/color].
+traitor-objective-device-examine-places = Pozostałe miejsca: [color=red]{ $places }[/color].
+traitor-objective-device-burned-out = Urządzenie ({ $device }) się przepala.
+traitor-objective-scanner-next = Skan zakończony. Przejdź do następnego miejsca.
+traitor-objective-tool-no-power = Nie ma zasilania.
+traitor-objective-tool-hacking = Rozpoczynasz włamanie: { $target }.
+traitor-objective-ai-alert = Ktoś włamuje się do maszyny: { $machine }!
+traitor-objective-extractor-done = Dane są na dysku.
+traitor-objective-forger-start = Zaczynasz dopisywać akta.
+traitor-objective-forger-failed = Fałszerz nie ma tu czego dopisać.
+traitor-objective-forger-done = { $name } widnieje teraz w rejestrze stacji.
+traitor-objective-poison-paper-empty = Nie ma na nim już trucizny.
+traitor-objective-poison-paper-start = Zaczynasz pocierać papierem: { $target }.
+traitor-objective-poison-paper-done = Pokrywasz trucizną: { $target }.
+traitor-objective-poison-paper-counted = Jeden z przedmiotów z twojego celu jest zatruty.
+traitor-objective-contact-poison-touched = Dłoń pali cię żywym ogniem!
+traitor-objective-black-box-present = W środku nadal jest czarna skrzynka.
+traitor-objective-black-box-missing = Gniazdo na czarną skrzynkę jest puste.
+traitor-objective-black-box-verb = Wyciągnij czarną skrzynkę
+traitor-objective-black-box-removed = Wyciągasz czarną skrzynkę.
+traitor-objective-nuke-core-armed = Nie, gdy bomba jest uzbrojona!
+traitor-objective-nuke-core-step = Dostajesz się bliżej rdzenia.
+traitor-objective-nuke-core-removed = Wyjmujesz rdzeń.
+traitor-objective-nuke-core-examine-removed = Brakuje rdzenia. Nie da się jej uzbroić.
+traitor-objective-nuke-core-examine-step = Aby dostać się do rdzenia, użyj narzędzia: { $tool }.
+steal-target-groups-polonium-weapon-shotgun-double-barreled = dwururkę
+steal-target-groups-polonium-clothing-shoes-clown = buty klauna
+steal-target-groups-polonium-clothing-mask-mime = maskę mima
+steal-target-groups-polonium-weapon-proto-kinetic-accelerator = akcelerator protokinetyczny
+steal-target-groups-polonium-clothing-mask-italian-moustache = włoskie wąsy
+steal-target-groups-polonium-weapon-revolver-inspector = rewolwer Inspector
+steal-target-groups-polonium-clothing-neck-lawyerbadge = odznakę prawnika
+steal-target-groups-polonium-clothing-outer-armor-riot = strój do zamieszek
+steal-target-groups-polonium-secret-documents = tajne dokumenty
+steal-target-groups-polonium-station-blueprints = plany stacji
+steal-target-groups-polonium-black-box = czarną skrzynkę
+steal-target-groups-polonium-nuke-core = rdzeń plutonowy
+steal-target-groups-polonium-research-data = dane z serwera badawczego
+steal-target-groups-polonium-telecom-data = dane z serwera telekomunikacji

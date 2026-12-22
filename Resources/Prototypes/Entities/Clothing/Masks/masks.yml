@@ -289,6 +289,10 @@
     sprite: Clothing/Mask/mime.rsi
   - type: Clothing
     sprite: Clothing/Mask/mime.rsi
+  # Polonium: traitor steal target
+  - type: StealTarget
+    stealGroup:
+    - ClothingMaskMime
   - type: BreathMask
   - type: IdentityBlocker
   - type: Tag
@@ -694,6 +698,10 @@
     sprite: Clothing/Mask/italian_moustache.rsi
   - type: Clothing
     sprite: Clothing/Mask/italian_moustache.rsi
+  # Polonium: traitor steal target
+  - type: StealTarget
+    stealGroup:
+    - ClothingMaskItalianMoustache
   - type: Item
     storedRotation: -90
 

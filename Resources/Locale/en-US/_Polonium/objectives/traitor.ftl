@@ -1,0 +1,96 @@
+traitor-objective-steal-title = Steal the { $itemName }. Owner: { $owner }.
+traitor-objective-steal-desc-black-box = It sits in one of the telecommunication servers. Examine the servers to find the right one, then pull the box out.
+traitor-objective-steal-desc-nuke-core = The core is inside the station's nuclear bomb. You need a screwdriver, a crowbar and a lit welder. It is highly radioactive, so wear the suit we gave you.
+traitor-objective-steal-desc-supermatter-sliver = Cut it off the crystal with a scalpel. Touching the crystal turns you to dust and the cut hurts it, so be ready to run.
+traitor-objective-steal-desc-research-data = Use the data disk we gave you on a powered research server. It takes 20 seconds and alerts the station AI.
+traitor-objective-steal-desc-telecom-data = Use the data disk we gave you on a powered telecommunication server. It takes 20 seconds and alerts the station AI.
+traitor-objective-plasma-title = Steal a gas tank with at least 4 moles of plasma.
+traitor-objective-hoard-gloves-title = Hoard { $count } pairs of insulated gloves around your marker.
+traitor-objective-hoard-hardsuits-title = Hoard { $count } hardsuits around your marker.
+traitor-objective-hoard-batons-title = Hoard { $count } stun batons around your marker.
+traitor-objective-hoard-bodies-title = Hoard { $count } corpses around your marker.
+traitor-objective-guns-title = Have { $count } guns on you at the end of the shift.
+traitor-objective-organs-title = Have { $count } internal organs on you at the end of the shift.
+traitor-objective-kill-once-title = Teach { $targetName }, { $job }, a lesson. Kill them at least once.
+traitor-objective-behead-title = Kill { $targetName }, { $job }, and take their head.
+traitor-objective-calling-card-title = Kill { $targetName }, { $job }, and leave our calling card on the body.
+traitor-objective-corpse-photo-title = Kill { $targetName }, { $job }, and take a photo of the body.
+traitor-objective-backstab-briefing = Our intelligence suggests that a rival Syndicate agent may be after you. Stay sharp.
+traitor-objective-kill-traitor-title = Kill { $targetName }, an agent working undercover as { $job }.
+traitor-objective-replace-captain-title = Kill { $targetName }, { $job }, take their ID card and assume command.
+traitor-objective-target-escape-title = Make sure { $targetName }, { $job }, escapes alive and free.
+traitor-objective-exchange-title = Get the secret documents of { $name }, another agent.
+traitor-objective-exchange-briefing = You have a new objective. Another agent has documents that we want, and they are after yours.
+traitor-objective-mapping-title = Scan with the mapping scanner: { $places }
+traitor-objective-mapping-desc = Plant the scanner on the floor by using it in your hand. Every place takes 3 minutes, during which the scanner beeps and anybody can take it off.
+traitor-objective-bug-title = Plant a bug in one of these places: { $places }
+traitor-objective-bug-desc = Use the bug in your hand to stick it to the floor. It has to stay there until the end of the shift.
+traitor-objective-virus-title = Plant the T1de virus in this department: { $department }. Any of these places will do: { $places }
+traitor-objective-virus-desc = One minute after planting it will open, bolt or electrify every airlock of the department. Do not let anybody take it off before that.
+traitor-objective-bomb-title = Detonate the bomb in one of these places: { $places }
+traitor-objective-bomb-desc = Use the beacon in your hand to call the bomb in. The timer cannot be shorter than 3 minutes, so guard the bomb or hide it well.
+traitor-objective-power-sink-title = Drain at least { $count } MJ from the station with the power sink.
+traitor-objective-machine-rnd = research servers
+traitor-objective-machine-smes = SMES units
+traitor-objective-machine-supermatter = supermatter crystals
+traitor-objective-machine-telecoms = telecommunication servers
+traitor-objective-machine-stasis = stasis beds
+traitor-objective-machine-cryo = cryo pods
+traitor-objective-machine-cloning = cloning pods
+traitor-objective-machine-silo = ore silos
+traitor-objective-machine-autolathe = autolathes
+traitor-objective-machine-protolathe = protolathes
+traitor-objective-machines-title = Destroy all { $machine } here: { $places }
+traitor-objective-air-title = Make at least { $percent }% of the breathable station impossible to breathe in.
+traitor-objective-forged-record-title = Add a person that does not exist to the station records: { $name }, { $job }.
+traitor-objective-poison-title = Put contact poison on: { $items }.
+traitor-objective-supermatter-guide = [head=2]How to break the supermatter[/head]
+    1. Integrity drops when the crystal is too hot, under too high pressure or in vacuum.
+    2. Turn off the cooling loop, or swap the coolant for carbon dioxide or plasma.
+    3. The radio announces the integrity. Stop when it falls below 50%.
+    4. Bring the cooling back. If the crystal delaminates, nobody will pay you.
+    5. Never touch the crystal.
+traitor-objective-deployer-used = { CAPITALIZE(THE($item)) } appears at your feet.
+traitor-objective-device-wrong-place = This is not one of the places from your objective.
+traitor-objective-device-no-floor = There is nothing to attach it to here.
+traitor-objective-device-planted = You attach { THE($device) } to the floor.
+traitor-objective-device-removing = You start taking { THE($device) } off.
+traitor-objective-device-examine-working = It is working. Seconds left: [color=yellow]{ $seconds }[/color].
+traitor-objective-device-examine-places = Places left: [color=red]{ $places }[/color].
+traitor-objective-device-burned-out = { CAPITALIZE(THE($device)) } burns out.
+traitor-objective-scanner-next = Scan complete. Move to the next place.
+traitor-objective-tool-no-power = There is no power.
+traitor-objective-tool-hacking = You start hacking { THE($target) }.
+traitor-objective-ai-alert = Somebody is breaking into a machine: { $machine }!
+traitor-objective-extractor-done = The data is on the disk.
+traitor-objective-forger-start = You start adding the record.
+traitor-objective-forger-failed = The forger has no identity to add here.
+traitor-objective-forger-done = { $name } is now in the station records.
+traitor-objective-poison-paper-empty = There is no poison left on it.
+traitor-objective-poison-paper-start = You start rubbing the paper on { THE($target) }.
+traitor-objective-poison-paper-done = You cover { THE($target) } in poison.
+traitor-objective-poison-paper-counted = One of the items from your objective is poisoned.
+traitor-objective-contact-poison-touched = Your hand burns!
+traitor-objective-black-box-present = The black box is still inside.
+traitor-objective-black-box-missing = The black box slot is empty.
+traitor-objective-black-box-verb = Pull the black box out
+traitor-objective-black-box-removed = You pull the black box out.
+traitor-objective-nuke-core-armed = Not while it is armed!
+traitor-objective-nuke-core-step = You get closer to the core.
+traitor-objective-nuke-core-removed = You take the core out.
+traitor-objective-nuke-core-examine-removed = The core is missing. It cannot be armed.
+traitor-objective-nuke-core-examine-step = To get to the core, use: { $tool }.
+steal-target-groups-polonium-weapon-shotgun-double-barreled = bartender's shotgun
+steal-target-groups-polonium-clothing-shoes-clown = clown shoes
+steal-target-groups-polonium-clothing-mask-mime = mime mask
+steal-target-groups-polonium-weapon-proto-kinetic-accelerator = proto-kinetic accelerator
+steal-target-groups-polonium-clothing-mask-italian-moustache = italian moustache
+steal-target-groups-polonium-weapon-revolver-inspector = Inspector revolver
+steal-target-groups-polonium-clothing-neck-lawyerbadge = lawyer badge
+steal-target-groups-polonium-clothing-outer-armor-riot = riot suit
+steal-target-groups-polonium-secret-documents = secret documents
+steal-target-groups-polonium-station-blueprints = station blueprints
+steal-target-groups-polonium-black-box = black box
+steal-target-groups-polonium-nuke-core = plutonium core
+steal-target-groups-polonium-research-data = research server data
+steal-target-groups-polonium-telecom-data = telecommunication server data

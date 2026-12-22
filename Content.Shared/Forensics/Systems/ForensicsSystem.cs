@@ -1,3 +1,4 @@
+using Content.Shared._Polonium.Objectives.Traitor; // Polonium
 using Content.Shared.BloodCult.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
@@ -304,6 +305,10 @@ public sealed partial class ForensicsSystem : EntitySystem
             targetComp.Residues.Add(string.IsNullOrEmpty(residue.ResidueColor) ? Loc.GetString("forensic-residue", ("adjective", residue.ResidueAdjective)) : Loc.GetString("forensic-residue-colored", ("color", residue.ResidueColor), ("adjective", residue.ResidueAdjective)));
 
         Dirty(args.Target.Value, targetComp);
+
+        // Polonium: soap also washes off contact poison
+        var cleaned = new ItemCleanedEvent(args.User);
+        RaiseLocalEvent(args.Target.Value, ref cleaned);
     }
 
     [SubscribeLocalEvent]
