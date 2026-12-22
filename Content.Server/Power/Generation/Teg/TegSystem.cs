@@ -211,7 +211,9 @@ public sealed partial class TegSystem : EntitySystem
     [SubscribeLocalEvent(before: [typeof(SharedMultipartMachineSystem)])]
     private void OnTegStartup(Entity<TegGeneratorComponent> ent, ref ComponentStartup args)
     {
-        _receiver.SetPowerDisabled(ent.Owner, !_multipart.IsAssembled(ent.Owner)); // Polonium: the machine may already be assembled here
+        // Polonium: the machine may already be assembled here
+        var assembled = _multipartQuery.TryComp(ent.Owner, out var multipart) && _multipart.IsAssembled((ent.Owner, multipart));
+        _receiver.SetPowerDisabled(ent.Owner, !assembled);
     }
 
     [SubscribeLocalEvent]
