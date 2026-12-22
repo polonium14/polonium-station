@@ -119,3 +119,6 @@
     thresholds: [5, 10, 20]
     damageOverlay:
       sprite: Structures/Windows/cracks-diagonal.rsi
+  - type: Construction
+    graph: WindowDiagonal
+    node: shuttleWindowDiagonal

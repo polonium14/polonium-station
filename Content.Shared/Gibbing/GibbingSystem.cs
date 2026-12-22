@@ -1,21 +1,19 @@
+using System.Numerics;
 using Content.Shared.Destructible;
-using Robust.Shared.Audio.Systems;
+using Content.Shared.Throwing;
 using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
-using Robust.Shared.Physics.Components;
-using Robust.Shared.Physics.Systems;
-using Robust.Shared.Random;
 
 namespace Content.Shared.Gibbing;
 
 public sealed partial class GibbingSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
-    [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedDestructibleSystem _destructible = default!;
-    [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
 
     private static readonly SoundSpecifier? GibSound = new SoundCollectionSpecifier("gib", AudioParams.Default.WithVariation(0.025f));
 
@@ -28,9 +26,12 @@ public sealed partial class GibbingSystem : EntitySystem
     /// </remarks>
     /// <param name="ent">The entity to gib.</param>
     /// <param name="dropGiblets">Whether or not to drop giblets.</param>
+    /// <param name="gibletLaunchImpulse">The force applied to launched giblets.</param>
+    /// <param name="gibletLaunchDirection">Direction in which the giblets will launch, in a cone.</param>
+    /// <param name="scatterGiblets">Whether to instantly scatter giblets around the entity.</param>
     /// <param name="user">The user gibbing the entity, if any.</param>
     /// <returns>The set of giblets for this entity, if any.</returns>
-    public HashSet<EntityUid> Gib(EntityUid ent, bool dropGiblets = true, EntityUid? user = null)
+    public HashSet<EntityUid> Gib(EntityUid ent, bool dropGiblets = true, float gibletLaunchImpulse = 3f, Vector2? gibletLaunchDirection = null, Angle throwCone = default, bool scatterGiblets = false, EntityUid? user = null)
     {
         // user is unused because of prediction woes, eventually it'll be used for audio
 
@@ -42,7 +43,7 @@ public sealed partial class GibbingSystem : EntitySystem
         if (!_destructible.DestroyEntity(ent))
             return new();
 
-        _audio.PlayPvs(GibSound, ent);
+        _audio.PlayPvs(GibSound, Transform(ent).Coordinates);
 
         var gibbed = new HashSet<EntityUid>();
         var beingGibbed = new BeingGibbedEvent(gibbed);
@@ -53,28 +54,15 @@ public sealed partial class GibbingSystem : EntitySystem
             foreach (var giblet in gibbed)
             {
                 _transform.DropNextTo(giblet, ent);
-                FlingDroppedEntity(giblet);
             }
+
+            _throwing.TryThrowManyRandom(gibbed, gibletLaunchDirection, throwCone, gibletLaunchImpulse, scatterGiblets);
         }
 
         var beforeDeletion = new GibbedBeforeDeletionEvent(gibbed);
         RaiseLocalEvent(ent, ref beforeDeletion);
 
         return gibbed;
-    }
-
-    private const float GibletLaunchImpulse = 8;
-    private const float GibletLaunchImpulseVariance = 3;
-
-    private void FlingDroppedEntity(EntityUid target)
-    {
-        if (!TryComp<PhysicsComponent>(target, out var body))
-            // Polonium: if the entity has no body, it's not a giblet (i hope so)
-            return;
-
-        var impulse = GibletLaunchImpulse + _random.NextFloat(GibletLaunchImpulseVariance);
-        var scatterVec = _random.NextAngle().ToVec() * impulse;
-        _physics.ApplyLinearImpulse(target, scatterVec, body: body);
     }
 }
 
