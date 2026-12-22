@@ -78,7 +78,7 @@ public sealed partial class ResearchSystem
         if (TryGetClientServer(uid, out var server, out var serverComponent, clientComponent) && TryComp(server, out database))
             points = serverComponent.Points;
 
-        var state = _researchTree.GetConsoleState(uid, database, points);
+        var state = _researchTree.GetConsoleState(database, points);
         // Polonium end
 
         _uiSystem.SetUiState(uid, ResearchConsoleUiKey.Key, state);

@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server.Research.Components;
 using Content.Server.Research.Systems;
 using Content.Shared._Polonium.Research;
 using Content.Shared.CCVar;
@@ -16,9 +17,6 @@ namespace Content.Server._Polonium.Research;
 /// </summary>
 public sealed partial class ResearchTreeSystem : EntitySystem
 {
-    private const string VisibilityVisible = "visible";
-    private const string VisibilityHidden = "hidden";
-
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ResearchSystem _research = default!;
@@ -31,6 +29,17 @@ public sealed partial class ResearchTreeSystem : EntitySystem
 
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
+        Subs.CVar(_cfg, CCVars.ResearchTreeHidden, OnTreeHiddenChanged);
+    }
+
+    private void OnTreeHiddenChanged(bool hidden)
+    {
+        // Closed consoles too, because clients nearby keep the last state they were sent.
+        var query = EntityQueryEnumerator<ResearchConsoleComponent>();
+        while (query.MoveNext(out var uid, out _))
+        {
+            _research.SyncClientWithServer(uid);
+        }
     }
 
     private void OnRoundRestart(RoundRestartCleanupEvent args)
@@ -77,16 +86,16 @@ public sealed partial class ResearchTreeSystem : EntitySystem
     }
 
     /// <summary>
-    /// What a console shows for a research server. Technologies that the console hides are not identified in any way.
+    /// What a console shows for a research server. Hidden technologies are not identified in any way.
     /// </summary>
     /// <param name="database">Null if the console has no server.</param>
-    public ResearchTreeBoundInterfaceState GetConsoleState(EntityUid console, TechnologyDatabaseComponent? database, int points)
+    public ResearchTreeBoundInterfaceState GetConsoleState(TechnologyDatabaseComponent? database, int points)
     {
         if (database == null)
             return new ResearchTreeBoundInterfaceState(points, null, [], []);
 
         var tree = GetTree();
-        var hidden = IsTreeHidden(console);
+        var hidden = _cfg.GetCVar(CCVars.ResearchTreeHidden);
         var unlocked = database.UnlockedTechnologies.ToHashSet();
         var openTiers = _research.GetDisciplineTiers(database);
 
@@ -114,16 +123,6 @@ public sealed partial class ResearchTreeSystem : EntitySystem
             .ToArray();
 
         return new ResearchTreeBoundInterfaceState(points, database.MainDiscipline, nodes, tiers);
-    }
-
-    private bool IsTreeHidden(EntityUid console)
-    {
-        return _cfg.GetCVar(CCVars.ResearchTreeVisibility) switch
-        {
-            VisibilityVisible => false,
-            VisibilityHidden => true,
-            _ => HasComp<HiddenResearchTreeComponent>(console),
-        };
     }
 
     private ResearchTreeStatus GetStatus(

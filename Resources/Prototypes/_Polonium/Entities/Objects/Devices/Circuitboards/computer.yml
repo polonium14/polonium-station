@@ -8,12 +8,3 @@
     state: cpu_command
   - type: ComputerBoard
     prototype: ComputerAccounting
-
-- type: entity
-  parent: ResearchComputerCircuitboard
-  id: ResearchComputerHiddenCircuitboard
-  name: experimental R&D computer board
-  description: A computer printed circuit board for an experimental R&D console.
-  components:
-  - type: ComputerBoard
-    prototype: ComputerResearchAndDevelopmentHidden

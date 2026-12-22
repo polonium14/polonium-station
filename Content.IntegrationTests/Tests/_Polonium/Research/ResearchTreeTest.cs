@@ -22,8 +22,7 @@ namespace Content.IntegrationTests.Tests._Polonium.Research;
 public sealed class ResearchTreeTest : GameTest
 {
     private static readonly EntProtoId ServerProto = "ResearchAndDevelopmentServer";
-    private static readonly EntProtoId VisibleConsole = "ComputerResearchAndDevelopment";
-    private static readonly EntProtoId HiddenConsole = "ComputerResearchAndDevelopmentHidden";
+    private static readonly EntProtoId ConsoleProto = "ComputerResearchAndDevelopment";
 
     private const int SeedsToTest = 500;
     private const int PlentyOfPoints = 10_000_000;
@@ -129,7 +128,7 @@ public sealed class ResearchTreeTest : GameTest
         {
             var research = SEntMan.System<ResearchSystem>();
             var server = SEntMan.SpawnAtPosition(ServerProto, map.GridCoords);
-            var console = SEntMan.SpawnAtPosition(VisibleConsole, map.GridCoords);
+            var console = SEntMan.SpawnAtPosition(ConsoleProto, map.GridCoords);
 
             var state = GetState(console);
             Assert.That(state.Nodes.Select(n => n.Status), Does.Not.Contain(ResearchTreeStatus.Available), "Technologies are free.");
@@ -166,36 +165,34 @@ public sealed class ResearchTreeTest : GameTest
     }
 
     /// <summary>
-    /// The hidden console never sends technologies that research does not lead to yet, and reveals them once it does.
+    /// A hidden tree never sends technologies that research does not lead to yet, and reveals them once it does.
     /// </summary>
     [Test]
-    public async Task HiddenConsoleRevealsStepByStep()
+    public async Task HiddenTreeRevealsStepByStep()
     {
         var map = await Pair.CreateTestMap();
+        await OverrideCVar(Side.Server, CCVars.ResearchTreeHidden, true);
 
         await Server.WaitAssertion(() =>
         {
             var research = SEntMan.System<ResearchSystem>();
             var tree = SEntMan.System<ResearchTreeSystem>().GetTree();
             var server = SEntMan.SpawnAtPosition(ServerProto, map.GridCoords);
-            var visible = SEntMan.SpawnAtPosition(VisibleConsole, map.GridCoords);
-            var hidden = SEntMan.SpawnAtPosition(HiddenConsole, map.GridCoords);
+            var console = SEntMan.SpawnAtPosition(ConsoleProto, map.GridCoords);
             research.ModifyServerPoints(server, PlentyOfPoints);
 
             CheckRevealed();
 
             var bought = tree.Entries.First(e => e.Prerequisites.Count == 0
                                                  && tree.Entries.Any(o => o.Prerequisites.Contains(e.Technology))).Technology;
-            Assert.That(research.UnlockTechnology(hidden, bought, hidden));
+            Assert.That(research.UnlockTechnology(console, bought, console));
             CheckRevealed();
 
             void CheckRevealed()
             {
                 var unlocked = SEntMan.GetComponent<TechnologyDatabaseComponent>(server).UnlockedTechnologies;
-                var visibleState = GetState(visible);
-                var hiddenState = GetState(hidden);
-                Assert.That(visibleState.Nodes, Has.Length.EqualTo(tree.Entries.Count));
-                Assert.That(hiddenState.Nodes, Has.Length.EqualTo(tree.Entries.Count));
+                var state = GetState(console);
+                Assert.That(state.Nodes, Has.Length.EqualTo(tree.Entries.Count));
 
                 Assert.Multiple(() =>
                 {
@@ -204,27 +201,40 @@ public sealed class ResearchTreeTest : GameTest
                         var entry = tree.Entries[i];
                         var revealed = entry.Prerequisites.Count == 0 || entry.Prerequisites.Any(unlocked.Contains);
 
-                        Assert.That(visibleState.Nodes[i].Technology, Is.EqualTo(entry.Technology));
-                        Assert.That(hiddenState.Nodes[i].Technology.HasValue, Is.EqualTo(revealed), $"{entry.Technology}");
-                        Assert.That(hiddenState.Nodes[i].Status == ResearchTreeStatus.Unknown, Is.EqualTo(!revealed));
+                        Assert.That(state.Nodes[i].Technology, Is.EqualTo(revealed ? (ProtoId<TechnologyPrototype>?) entry.Technology : null));
+                        Assert.That(state.Nodes[i].Status == ResearchTreeStatus.Unknown, Is.EqualTo(!revealed));
                     }
 
                     // This list is networked to everyone near the console.
-                    Assert.That(SEntMan.GetComponent<TechnologyDatabaseComponent>(hidden).CurrentTechnologyCards, Is.Empty);
+                    Assert.That(SEntMan.GetComponent<TechnologyDatabaseComponent>(console).CurrentTechnologyCards, Is.Empty);
                 });
             }
         });
     }
 
+    /// <summary>
+    /// Changing the setting updates consoles that already exist, without anyone opening them.
+    /// </summary>
     [Test]
-    public async Task VisibilitySettingOverridesConsoles()
+    public async Task HidingCanBeSwitchedDuringRound()
     {
         var map = await Pair.CreateTestMap();
-        await OverrideCVar(Side.Server, CCVars.ResearchTreeVisibility, "hidden");
-        await Server.WaitAssertion(() => Assert.That(HidesAnything(VisibleConsole, map.GridCoords)));
+        EntityUid console = default;
 
-        await OverrideCVar(Side.Server, CCVars.ResearchTreeVisibility, "visible");
-        await Server.WaitAssertion(() => Assert.That(HidesAnything(HiddenConsole, map.GridCoords), Is.False));
+        await Server.WaitAssertion(() =>
+        {
+            SEntMan.SpawnAtPosition(ServerProto, map.GridCoords);
+            console = SEntMan.SpawnAtPosition(ConsoleProto, map.GridCoords);
+            Assert.That(HidesAnything(GetState(console)), Is.False, "The whole tree is not visible by default.");
+        });
+
+        foreach (var hidden in new[] { true, false })
+        {
+            await OverrideCVar(Side.Server, CCVars.ResearchTreeHidden, hidden);
+            await Server.WaitAssertion(() => Assert.That(HidesAnything(GetSentState(console)), Is.EqualTo(hidden)));
+        }
+
+        static bool HidesAnything(ResearchTreeBoundInterfaceState state) => state.Nodes.Any(n => n.Technology == null);
     }
 
     [Test]
@@ -241,23 +251,18 @@ public sealed class ResearchTreeTest : GameTest
         });
     }
 
-    private bool HidesAnything(EntProtoId consoleId, EntityCoordinates coordinates)
-    {
-        var server = SEntMan.SpawnAtPosition(ServerProto, coordinates);
-        var console = SEntMan.SpawnAtPosition(consoleId, coordinates);
-        var result = GetState(console).Nodes.Any(n => n.Technology == null);
-        SEntMan.DeleteEntity(console);
-        SEntMan.DeleteEntity(server);
-        return result;
-    }
-
-    /// <summary>
-    /// The state that is really sent to clients.
-    /// </summary>
     private ResearchTreeBoundInterfaceState GetState(EntityUid console)
     {
         // Points only refresh open consoles, so do what opening one does.
         SEntMan.System<ResearchSystem>().SyncClientWithServer(console);
+        return GetSentState(console);
+    }
+
+    /// <summary>
+    /// The state that was really sent to clients.
+    /// </summary>
+    private ResearchTreeBoundInterfaceState GetSentState(EntityUid console)
+    {
         Assert.That(SEntMan.System<UserInterfaceSystem>()
             .TryGetUiState<ResearchTreeBoundInterfaceState>(console, ResearchConsoleUiKey.Key, out var state));
         return state!;

@@ -1,9 +1,0 @@
-- type: entity
-  parent: ComputerResearchAndDevelopment
-  id: ComputerResearchAndDevelopmentHidden
-  name: experimental R&D computer
-  description: A computer used to interface with R&D tools. This one only shows technologies that current research leads to.
-  components:
-  - type: HiddenResearchTree
-  - type: Computer
-    board: ResearchComputerHiddenCircuitboard

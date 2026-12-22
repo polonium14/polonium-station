@@ -18,9 +18,8 @@ public sealed partial class CCVars
         CVarDef.Create("research.tree_max_required", 6, CVar.SERVERONLY);
 
     /// <summary>
-    /// Which version of the research tree the R&amp;D consoles show: "visible", "hidden",
-    /// or "console" to let every console use its own version.
+    /// Whether R&amp;D consoles hide technologies until something leading to them was researched. Can be changed during a round.
     /// </summary>
-    public static readonly CVarDef<string> ResearchTreeVisibility =
-        CVarDef.Create("research.tree_visibility", "console", CVar.SERVERONLY);
+    public static readonly CVarDef<bool> ResearchTreeHidden =
+        CVarDef.Create("research.tree_hidden", false, CVar.SERVERONLY);
 }
