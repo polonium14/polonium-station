@@ -1,6 +1,7 @@
 using Content.Server.Station.Systems;
 using Content.Shared.Parallax.Biomes;
 using Robust.Shared.Prototypes;
+using Content.Shared.Atmos;
 
 namespace Content.Server.Station.Components;
 
@@ -19,4 +20,7 @@ public sealed partial class StationBiomeComponent : Component
 
     [DataField]
     public Color MapLightColor = Color.Black;
+
+    [DataField]
+    public GasMixture? Atmosphere; /// polonium fix
 }

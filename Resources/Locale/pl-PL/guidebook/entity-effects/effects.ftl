@@ -6,6 +6,11 @@ entity-effect-guidebook-spawn-entity =
         [1] { $entname }
        *[other] { $amount }× { $entname }
     }
+entity-effect-guidebook-spawn-entity-table =
+    { $chance ->
+        [1] Creates
+       *[other] create
+    } some amount of { $names }
 entity-effect-guidebook-destroy =
     { $chance ->
         [1] Niszczy

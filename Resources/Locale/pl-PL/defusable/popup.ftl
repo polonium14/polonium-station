@@ -1,9 +1,9 @@
-defusable-popup-begun = { CAPITALIZE($name) } beeps to life; its light is on!
-defusable-popup-defuse = { CAPITALIZE($name) } beeps one last time, as the light shuts off forever.
-defusable-popup-boom = { CAPITALIZE($name) } roars as the internal bomb explodes!
-defusable-popup-fried = { CAPITALIZE($name) } sparks, but fails to begin the countdown.
-defusable-popup-cant-anchor = { CAPITALIZE($name) } appears to be bolted to the ground!
+defusable-popup-begun = { CAPITALIZE($name) } wydaje sygnał dźwiękowy, kontrolka się świeci!
+defusable-popup-defuse = { CAPITALIZE($name) } wydaje ostatni sygnał i kontrolka gaśnie na zawsze.
+defusable-popup-boom = { CAPITALIZE($name) } ryczy, gdy wybucha ładunek w środku!
+defusable-popup-fried = { CAPITALIZE($name) } iskrzy, ale nie zaczyna odliczania.
+defusable-popup-cant-anchor = { CAPITALIZE($name) } jest chyba przykręcona śrubami do podłogi!
 defusable-popup-wire-bolt-pulse = Śruby na chwilę się kręcą.
-defusable-popup-wire-proceed-pulse = { CAPITALIZE($name) } buzzes ominously!
-defusable-popup-wire-proceed-cut = The digital display on { $name } deactivates.
-defusable-popup-wire-chirp = { CAPITALIZE($name) } chirps.
+defusable-popup-wire-proceed-pulse = { CAPITALIZE($name) } złowieszczo piszczy!
+defusable-popup-wire-proceed-cut = { CAPITALIZE($name) }: cyfrowy wyświetlacz gaśnie.
+defusable-popup-wire-chirp = { CAPITALIZE($name) } trzeszczy.
