@@ -49,7 +49,7 @@ public sealed partial class PoloniumPhotographySystem : SharedPoloniumPhotograph
     private static readonly SoundSpecifier ShutterSound = new SoundPathSpecifier("/Audio/Misc/camera_snap.ogg");
     private static readonly SoundSpecifier SignSound = new SoundCollectionSpecifier("PaperScribbles", AudioParams.Default.WithVariation(0.1f));
 
-    private sealed record PendingCapture(ICommonSession Session, EntityUid User, EntityCoordinates Coords, EntProtoId Photograph, string? SubjectName);
+    private sealed record PendingCapture(ICommonSession Session, EntityUid User, EntityCoordinates Coords, EntProtoId Photograph, string? SubjectName, HashSet<EntityUid> DeadMinds);
 
     // Per-round state, pruned incrementally: blobs freed when their photograph terminates,
     // pending tokens when the shooter answers, fires again, or disconnects.
@@ -116,8 +116,12 @@ public sealed partial class PoloniumPhotographySystem : SharedPoloniumPhotograph
         // _pending can't accumulate.
         RemovePendingForSession(actor.PlayerSession);
 
+        // The client answers later, by then a body in the frame could have been moved or a living target killed.
+        var shutter = new PhotographShutterEvent(user, _transform.ToMapCoordinates(coords), new HashSet<EntityUid>());
+        RaiseLocalEvent(ref shutter);
+
         var captureId = _nextCaptureId++;
-        _pending[captureId] = new PendingCapture(actor.PlayerSession, user, coords, camera.Comp.Photograph, subjectName);
+        _pending[captureId] = new PendingCapture(actor.PlayerSession, user, coords, camera.Comp.Photograph, subjectName, shutter.DeadMinds);
 
         _audio.PlayPvs(ShutterSound, camera.Owner);
 
@@ -178,13 +182,11 @@ public sealed partial class PoloniumPhotographySystem : SharedPoloniumPhotograph
 
         UpdatePhotoUi((spawned, photoComp));
 
-        if (TerminatingOrDeleted(pending.User))
-            return;
-
-        var taken = new PhotographTakenEvent(spawned, pending.User, _transform.ToMapCoordinates(pending.Coords));
+        var taken = new PhotographTakenEvent(spawned, pending.DeadMinds);
         RaiseLocalEvent(ref taken);
 
-        _hands.PickupOrDrop(pending.User, spawned, dropNear: true);
+        if (!TerminatingOrDeleted(pending.User))
+            _hands.PickupOrDrop(pending.User, spawned, dropNear: true);
     }
 
     private void OnPhotoTerminating(Entity<PoloniumPhotographComponent> ent, ref EntityTerminatingEvent args)
@@ -454,10 +456,18 @@ public sealed partial class PoloniumPhotographySystem : SharedPoloniumPhotograph
 }
 
 /// <summary>
+/// Raised when the shutter is pressed, before the client renders the picture.
+/// </summary>
+/// <param name="User">Who takes the photo.</param>
+/// <param name="Coordinates">Middle of the frame.</param>
+/// <param name="DeadMinds">Minds of the dead people in the frame, filled in by subscribers.</param>
+[ByRefEvent]
+public readonly record struct PhotographShutterEvent(EntityUid User, MapCoordinates Coordinates, HashSet<EntityUid> DeadMinds);
+
+/// <summary>
 /// Raised when a photograph gets developed.
 /// </summary>
 /// <param name="Photograph">The new photograph.</param>
-/// <param name="User">Who took it.</param>
-/// <param name="Coordinates">Middle of the frame.</param>
+/// <param name="DeadMinds">What <see cref="PhotographShutterEvent"/> collected for this photo.</param>
 [ByRefEvent]
-public readonly record struct PhotographTakenEvent(EntityUid Photograph, EntityUid User, MapCoordinates Coordinates);
+public readonly record struct PhotographTakenEvent(EntityUid Photograph, HashSet<EntityUid> DeadMinds);

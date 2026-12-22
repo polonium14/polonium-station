@@ -8,7 +8,6 @@ using Content.Shared.Body;
 using Content.Shared.Cuffs;
 using Content.Shared.Examine;
 using Content.Shared.Mind;
-using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
@@ -66,6 +65,7 @@ public sealed partial class KillObjectivesSystem : EntitySystem
         SubscribeLocalEvent<WarnTargetComponent, ObjectiveAfterAssignEvent>(OnWarnTarget);
 
         SubscribeLocalEvent<MobStateChangedEvent>(OnMobStateChanged);
+        SubscribeLocalEvent<PhotographShutterEvent>(OnPhotographShutter);
         SubscribeLocalEvent<PhotographTakenEvent>(OnPhotographTaken);
     }
 
@@ -140,20 +140,29 @@ public sealed partial class KillObjectivesSystem : EntitySystem
 
     private void OnCallingCardProgress(Entity<CallingCardConditionComponent> ent, ref ObjectiveGetProgressEvent args)
     {
-        var hasCard = false;
-        if (args.Progress > 0f
-            && _target.GetTarget(ent, out var target)
-            && TryComp<MindComponent>(target, out var mind)
-            && (mind.OwnedEntity ?? GetEntity(mind.OriginalOwnedEntity)) is { } body)
-        {
-            // OwnedEntity is the ghost once the target leaves their body
-            if (!HasComp<BodyComponent>(body) && GetEntity(mind.OriginalOwnedEntity) is { } original)
-                body = original;
+        var hasCard = args.Progress > 0f && _target.GetTarget(ent, out var target) && HasCallingCard(target.Value);
+        args.Progress = Combine(args.Progress, hasCard);
+    }
 
-            hasCard = Carries<CallingCardComponent>(body);
+    /// <summary>
+    /// Whether any calling card is on a body that this mind was the last one to control.
+    /// The mind itself can't tell which body that was once the player is a ghost or got cloned.
+    /// </summary>
+    private bool HasCallingCard(EntityUid mind)
+    {
+        var query = EntityQueryEnumerator<CallingCardComponent>();
+        while (query.MoveNext(out var uid, out _))
+        {
+            var current = uid;
+            while (_container.TryGetContainingContainer(current, out var container))
+            {
+                current = container.Owner;
+                if (_mind.TryGetLastMind(current, out var lastMind) && lastMind.Value.Owner == mind)
+                    return true;
+            }
         }
 
-        args.Progress = Combine(args.Progress, hasCard);
+        return false;
     }
 
     private void OnCorpsePhotoProgress(Entity<CorpsePhotoConditionComponent> ent, ref ObjectiveGetProgressEvent args)
@@ -176,39 +185,25 @@ public sealed partial class KillObjectivesSystem : EntitySystem
         args.Progress = Combine(args.Progress, hasPhoto);
     }
 
-    private void OnPhotographTaken(ref PhotographTakenEvent args)
+    private void OnPhotographShutter(ref PhotographShutterEvent args)
     {
         _photographed.Clear();
         _lookup.GetEntitiesIntersecting(args.Coordinates.MapId, Box2.CenteredAround(args.Coordinates.Position, PhotoSize), _photographed);
         foreach (var mob in _photographed)
         {
             if (!_mobState.IsDead(mob, mob)
-                || !TryComp<MindContainerComponent>(mob, out var mindContainer)
-                || GetLastMind((mob, mindContainer)) is not { } mind
+                || !_mind.TryGetLastMind(mob.Owner, out var mind)
                 || !_examine.InRangeUnOccluded(args.User, mob, ExamineSystemShared.MaxRaycastRange))
                 continue;
 
-            EnsureComp<CorpsePhotoComponent>(args.Photograph).Minds.Add(mind);
+            args.DeadMinds.Add(mind.Value);
         }
     }
 
-    /// <summary>
-    /// Mind of a body, also when its player already left it as a ghost.
-    /// </summary>
-    private EntityUid? GetLastMind(Entity<MindContainerComponent> body)
+    private void OnPhotographTaken(ref PhotographTakenEvent args)
     {
-        if (body.Comp.Mind is { } current)
-            return current;
-
-        var netBody = GetNetEntity(body);
-        var query = EntityQueryEnumerator<MindComponent>();
-        while (query.MoveNext(out var uid, out var mind))
-        {
-            if (mind.OriginalOwnedEntity == netBody)
-                return uid;
-        }
-
-        return null;
+        if (args.DeadMinds.Count > 0)
+            EnsureComp<CorpsePhotoComponent>(args.Photograph).Minds.UnionWith(args.DeadMinds);
     }
 
     private void OnKillAndTakeProgress(Entity<KillAndTakeConditionComponent> ent, ref ObjectiveGetProgressEvent args)
@@ -273,19 +268,6 @@ public sealed partial class KillObjectivesSystem : EntitySystem
             return;
 
         args.Progress = _cuffable.IsCuffed(body) ? 0.5f : 1f;
-    }
-
-    private bool Carries<T>(EntityUid holder) where T : IComponent
-    {
-        _held.Clear();
-        _holdItems.GetHeldEntities(holder, _held);
-        foreach (var item in _held)
-        {
-            if (HasComp<T>(item))
-                return true;
-        }
-
-        return false;
     }
 
     /// <summary>
