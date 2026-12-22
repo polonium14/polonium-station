@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Managers;
 using Content.Server.Communications;
@@ -11,6 +12,7 @@ using Content.Shared.Communications;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
+using Content.Shared.Forensics.Components;
 using Content.Shared.Hands;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
@@ -78,6 +80,7 @@ public sealed partial class TraitorToolsSystem : EntitySystem
         SubscribeLocalEvent<PoisonItemsConditionComponent, ObjectiveAssignedEvent>(OnPoisonAssigned);
         SubscribeLocalEvent<PoisonItemsConditionComponent, ObjectiveAfterAssignEvent>(OnPoisonAfterAssign);
         SubscribeLocalEvent<PoisonItemsConditionComponent, ObjectiveGetProgressEvent>(OnPoisonProgress);
+        SubscribeLocalEvent<PoisonPaperComponent, BeforeRangedInteractEvent>(OnPaperBeforeInteract);
         SubscribeLocalEvent<PoisonPaperComponent, AfterInteractEvent>(OnPaperInteract);
         SubscribeLocalEvent<PoisonPaperComponent, PoisonPaperDoAfterEvent>(OnPaperApplied);
         SubscribeLocalEvent<PoisonPaperComponent, ExaminedEvent>(OnPaperExamined);
@@ -197,6 +200,14 @@ public sealed partial class TraitorToolsSystem : EntitySystem
     {
         ent.Comp.Profile = HumanoidCharacterProfile.Random();
         ent.Comp.Job = _random.Pick(ent.Comp.Jobs);
+
+        // the person must not exist
+        var query = EntityQueryEnumerator<StationRecordsComponent>();
+        while (query.MoveNext(out var uid, out var records))
+        {
+            if (_records.GetRecordByName((uid, records), ent.Comp.Profile.Name) != null)
+                args.Cancelled = true;
+        }
     }
 
     private void OnForgedRecordAfterAssign(Entity<ForgedRecordConditionComponent> ent, ref ObjectiveAfterAssignEvent args)
@@ -240,6 +251,13 @@ public sealed partial class TraitorToolsSystem : EntitySystem
             return;
         }
 
+        // no second record would be made for the same name
+        if (_records.GetRecordByName((station, records), profile.Name) != null)
+        {
+            _popup.PopupEntity(Loc.GetString("traitor-objective-forger-exists", ("name", profile.Name)), console, args.User);
+            return;
+        }
+
         _records.CreateGeneralRecord((station, records),
             null,
             profile.Name,
@@ -250,25 +268,16 @@ public sealed partial class TraitorToolsSystem : EntitySystem
             null,
             null,
             profile);
+        if (_records.GetRecordByName((station, records), profile.Name) is { } id)
+            objective.Value.Comp.Record = new StationRecordKey(id, station);
+
         _popup.PopupEntity(Loc.GetString("traitor-objective-forger-done", ("name", profile.Name)), console, args.User);
         _adminLog.Add(LogType.Action, LogImpact.Medium, $"{ToPrettyString(args.User):player} forged a station record of {profile.Name}");
     }
 
     private void OnForgedRecordProgress(Entity<ForgedRecordConditionComponent> ent, ref ObjectiveGetProgressEvent args)
     {
-        args.Progress = 0f;
-        if (ent.Comp.Profile is not { } profile)
-            return;
-
-        var query = EntityQueryEnumerator<StationRecordsComponent>();
-        while (query.MoveNext(out var uid, out var records))
-        {
-            if (_records.GetRecordByName((uid, records), profile.Name) == null)
-                continue;
-
-            args.Progress = 1f;
-            return;
-        }
+        args.Progress = ent.Comp.Record is { } record && _records.TryGetRecord<GeneralStationRecord>(record, out _) ? 1f : 0f;
     }
 
     #endregion
@@ -329,20 +338,43 @@ public sealed partial class TraitorToolsSystem : EntitySystem
         args.Progress = ent.Comp.Poisoned.Count / (float) Math.Max(1, ent.Comp.Targets.Count);
     }
 
+    /// <summary>
+    /// A belt or a bag would take the paper before <see cref="OnPaperInteract"/>, so items from the objective go first.
+    /// </summary>
+    private void OnPaperBeforeInteract(Entity<PoisonPaperComponent> ent, ref BeforeRangedInteractEvent args)
+    {
+        if (args.Handled
+            || !args.CanReach
+            || args.Target is not { } target
+            || !TryComp<StealTargetComponent>(target, out var steal)
+            || !_objectiveItem.TryGetObjective<PoisonItemsConditionComponent>(ent, out var objective)
+            || !steal.StealGroup.Any(objective.Value.Comp.Targets.Contains))
+            return;
+
+        args.Handled = TryUsePaper(ent, args.User, target);
+    }
+
     private void OnPaperInteract(Entity<PoisonPaperComponent> ent, ref AfterInteractEvent args)
     {
-        if (args.Handled || !args.CanReach || args.Target is not { } target || target == ent.Owner || !HasComp<ItemComponent>(target))
-            return;
+        if (!args.Handled && args.CanReach && args.Target is { } target)
+            args.Handled = TryUsePaper(ent, args.User, target);
+    }
 
-        args.Handled = true;
+    private bool TryUsePaper(Entity<PoisonPaperComponent> ent, EntityUid user, EntityUid target)
+    {
+        if (target == ent.Owner || !HasComp<ItemComponent>(target))
+            return false;
+
         if (ent.Comp.Used)
         {
-            _popup.PopupEntity(Loc.GetString("traitor-objective-poison-paper-empty"), ent, args.User);
-            return;
+            _popup.PopupEntity(Loc.GetString("traitor-objective-poison-paper-empty"), ent, user);
+            return true;
         }
 
-        if (TryStartToolDoAfter(ent, args.User, target, ent.Comp.Delay, new PoisonPaperDoAfterEvent()))
-            _popup.PopupEntity(Loc.GetString("traitor-objective-poison-paper-start", ("target", target)), target, args.User);
+        if (TryStartToolDoAfter(ent, user, target, ent.Comp.Delay, new PoisonPaperDoAfterEvent()))
+            _popup.PopupEntity(Loc.GetString("traitor-objective-poison-paper-start", ("target", target)), target, user);
+
+        return true;
     }
 
     private void OnPaperApplied(Entity<PoisonPaperComponent> ent, ref PoisonPaperDoAfterEvent args)
@@ -359,6 +391,11 @@ public sealed partial class TraitorToolsSystem : EntitySystem
         {
             poison.Reagents[reagent] = poison.Reagents.GetValueOrDefault(reagent) + amount;
         }
+
+        // soap only works on items with evidence, so the paper has to leave some
+        var forensics = EnsureComp<ForensicsComponent>(target);
+        forensics.Fibers.Add(Loc.GetString("forensic-fibers", ("material", ent.Comp.FiberMaterial.Id)));
+        Dirty(target, forensics);
 
         _popup.PopupEntity(Loc.GetString("traitor-objective-poison-paper-done", ("target", target)), target, args.User);
         _adminLog.Add(LogType.Action, LogImpact.High, $"{ToPrettyString(args.User):player} put contact poison on {ToPrettyString(target):target}");

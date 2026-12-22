@@ -4,6 +4,7 @@ using Content.Shared.Objectives;
 using Content.Shared.Preferences;
 using Content.Shared.Random;
 using Content.Shared.Roles;
+using Content.Shared.StationRecords;
 using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
 
@@ -84,6 +85,12 @@ public sealed partial class ForgedRecordConditionComponent : Component
 
     [ViewVariables]
     public ProtoId<JobPrototype> Job;
+
+    /// <summary>
+    /// The record made with <see cref="RecordForgerComponent"/>.
+    /// </summary>
+    [ViewVariables]
+    public StationRecordKey? Record;
 }
 
 /// <summary>
@@ -144,6 +151,12 @@ public sealed partial class PoisonPaperComponent : Component
 
     [DataField]
     public TimeSpan Delay = TimeSpan.FromSeconds(3);
+
+    /// <summary>
+    /// Material of the fibers it leaves on the item.
+    /// </summary>
+    [DataField]
+    public LocId FiberMaterial = "traitor-objective-poison-paper-fibers";
 
     [DataField]
     public bool Used;
