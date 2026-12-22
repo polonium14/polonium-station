@@ -180,7 +180,7 @@ tutorial-step-r13-plant = Kliknij [color=#FFC83D][bold]paczką nasion pomidora[/
 tutorial-hint-vend = { $click } w automat - okno z towarami. [color=#FFC83D][bold]Kod towaru[/bold][/color] jest w rogu okienka, np. A0: litera wiersza, cyfra kolumny i [color=#FFC83D][bold]ENT[/bold][/color] - wydanie. Przedmiot ląduje na podłodze, podnieś go { $click }
 tutorial-hint-slice = { $click } [color=#FFC83D][bold]nożem[/bold][/color] w przedmiot - krojenie. Nóż musi być w [color=#FFC83D][bold]aktywnej ręce[/bold][/color], { $swap } - zmiana ręki
 tutorial-hint-plant = { $click } [color=#FFC83D][bold]paczką nasion[/bold][/color] w hydroponiczną tacę - zasianie
-tutorial-hint-harvest = { $click } [color=#FFC83D][bold]pustą ręką[/bold][/color] w hydroponiczną tacę - zbiór. Hydroponiczna taca sama zapala [color=#FFC83D][bold]lampkę[/bold][/color], gdy plon jest gotowy
+tutorial-hint-harvest = { $click } [color=#FFC83D][bold]pustą ręką[/bold][/color] w hydroponiczną tacę albo nożem w samą roślinę - zbiór. Hydroponiczna taca sama zapala [color=#FFC83D][bold]lampkę[/bold][/color], gdy plon jest gotowy
 
 tutorial-step-r13-recipe = Na stole leży [color=#FFC83D][bold]kartka z przepisem[/bold][/color]. Podnieś ją.
 tutorial-step-r13-read = Trzymaj kartkę w [color=#FFC83D][bold]aktywnej ręce[/bold][/color] i wciśnij { $useHand }, żeby ją przeczytać.

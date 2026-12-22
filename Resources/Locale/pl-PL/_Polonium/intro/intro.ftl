@@ -47,7 +47,7 @@ intro-character-creation-message-5 = W tej zakładce możesz zdecydować, czy ch
 intro-character-creation-message-6 = Przejdźmy do zakładki [bold]"{$humanoid-profile-editor-traits-tab}"[/bold]. Wybierzesz tu [bold]dodatkowe cechy[/bold], które dają unikalne umiejętności lub ograniczenia. Każda cecha ma swój [bold]koszt punktowy[/bold] — wybieraj rozważnie!
 intro-character-creation-message-7 = Świetnie! Na koniec przejdźmy do zakładki [bold]"{$humanoid-profile-editor-markings-tab}"[/bold], aby dodać [bold]znaki szczególne[/bold] (tatuaże, blizny czy makijaż). To doskonały sposób na nadanie postaci unikalnego charakteru!
 intro-character-creation-message-8 = [italic]Doskonale![/italic] Otwórzmy zakładkę [bold]"{$humanoid-profile-editor-cd-records-tab}"[/bold], aby uzupełnić [bold]dane medyczne i osobiste[/bold] postaci.
-intro-character-creation-final-message = Twoja postać wygląda świetnie i jest gotowa do akcji! W każdej chwili możesz wrócić do edytora, aby dostosować swoje ustawienia przed rozpoczęciem rundy.
+intro-character-creation-final-message = Twoja postać wygląda świetnie i jest gotowa do akcji! W każdej chwili możesz wrócić do edytora, aby dostosować swoje ustawienia przed rozpoczęciem rundy. Do rundy zgłosisz się też prosto stąd: ten sam przycisk co w lobby znajdziesz [bold]na górnym pasku edytora[/bold].
 intro-character-creation-save-reminder-message = Pamiętaj o kliknięciu przycisku [bold]"{$humanoid-profile-editor-save-button}"[/bold], aby zapisać zmiany.
 intro-character-creation-click-to-continue-button = Gotowe
 
