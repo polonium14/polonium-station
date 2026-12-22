@@ -308,6 +308,28 @@ public sealed partial class PlantSystem : EntitySystem
     }
 
     /// <summary>
+    /// Gets the age at which the plant will next become ready for harvest.
+    /// </summary>
+    /// <returns>The plant age at the next harvest, or zero if the plant is unavailable.</returns>
+    [PublicAPI]
+    public int GetNextHarvestAge(Entity<PlantComponent?> ent)
+    {
+        if (!Resolve(ent.Owner, ref ent.Comp, false)
+            || !_holderQuery.TryComp(ent.Owner, out var holder))
+            return 0;
+
+        if (holder.ReadyForHarvest)
+            return holder.Age;
+
+        var productionTicks = (int)MathF.Floor(ent.Comp.Production);
+        var productionStartAge = holder.Age < ent.Comp.Maturation
+            ? (int)MathF.Ceiling(ent.Comp.Maturation)
+            : holder.LastHarvest + 1;
+
+        return Math.Max(holder.Age, productionStartAge + productionTicks);
+    }
+
+    /// <summary>
     /// Planting a plant.
     /// </summary>
     [PublicAPI]

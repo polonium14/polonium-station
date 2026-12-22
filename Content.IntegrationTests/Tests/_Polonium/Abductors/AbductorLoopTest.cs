@@ -7,7 +7,7 @@ using Content.Server._Shitmed.Medical.Surgery;
 using Content.Server.Cargo.Systems;
 using Content.Server.Chat.Systems;
 using Content.Server.StationEvents;
-using Content.Server.StationEvents.Components;
+using Content.Shared.StationEvents.Components;
 using Content.Shared._Polonium.Abductors;
 using Content.Server._Polonium.Objectives;
 using Content.Shared._EinsteinEngines.StepTrigger;

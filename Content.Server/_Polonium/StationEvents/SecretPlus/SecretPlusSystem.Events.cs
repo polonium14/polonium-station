@@ -1,4 +1,5 @@
 using Content.Server.StationEvents.Components;
+using Content.Shared.StationEvents.Components;
 using Content.Shared._Polonium.EntityTable;
 using Content.Shared.EntityTable;
 using Content.Shared.EntityTable.EntitySelectors;

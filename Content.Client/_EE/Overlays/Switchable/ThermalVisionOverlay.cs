@@ -4,7 +4,7 @@
 
 using System.Linq;
 using System.Numerics;
-using Content.Client.Stealth;
+using Content.Shared.Stealth;
 using Content.Shared.Body;
 using Content.Shared._EE.Overlays.Switchable;
 using Content.Shared.Stealth.Components;

@@ -48,7 +48,7 @@ public sealed partial class PlantMutationSystem : EntitySystem
                 var odds = mutation.BaseOdds * severity - triggers;
                 triggers++;
                 if (Random(Math.Min(odds, 1.0f)))
-                    TryAddMutation(ent, mutation, false);
+                    TryAddMutation(ent, mutation);
             }
         }
     }
@@ -58,7 +58,7 @@ public sealed partial class PlantMutationSystem : EntitySystem
     /// </summary>
     /// <returns>True if the mutation was applied.</returns>
     [PublicAPI]
-    public bool TryAddMutation(Entity<PlantComponent?> ent, RandomPlantMutation mutation, bool raiseMutationChangedEvent = true)
+    public bool TryAddMutation(Entity<PlantComponent?> ent, RandomPlantMutation mutation)
     {
         if (!Resolve(ent, ref ent.Comp, false))
             return false;
@@ -68,11 +68,6 @@ public sealed partial class PlantMutationSystem : EntitySystem
             return false;
 
         ApplyMutation((ent, ent.Comp), mutation);
-        if (raiseMutationChangedEvent)
-        {
-            var ev = new PlantMutationsChangedEvent(ent.Owner);
-            RaiseLocalEvent(ref ev);
-        }
         return true;
     }
 

@@ -21,7 +21,6 @@ using Content.Shared.Gravity;
 using Content.Shared.Humanoid;
 using Content.Shared.Input;
 using Content.Shared.Jittering;
-using Content.Shared.Mech.EntitySystems;
 using Content.Shared.Mobs;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;

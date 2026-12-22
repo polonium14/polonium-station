@@ -331,7 +331,7 @@ public sealed partial class FineSystem : EntitySystem
     /// </summary>
     public string GetCardName(EntityUid card)
     {
-        return _idCard.TryGetIdCard(card, out var id) && id.Comp.FullName is { } name
+        return _idCard.TryGetIdCard(card, out var id) && id.Value.Comp.FullName is { } name
             ? name
             : Name(card);
     }

@@ -173,7 +173,7 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
 
     private string GetCardName(EntityUid card)
     {
-        return _idCard.TryGetIdCard(card, out var id) && id.Comp.FullName is { } name
+        return _idCard.TryGetIdCard(card, out var id) && id.Value.Comp.FullName is { } name
             ? name
             : Name(card);
     }
@@ -189,7 +189,7 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
             Card = GetNetEntity(card),
             CardJob = admin != null
                 ? Loc.GetString("accounting-console-full-access")
-                : card != null && _idCard.TryGetIdCard(card.Value, out var id) ? id.Comp.LocalizedJobTitle ?? string.Empty : string.Empty,
+                : card != null && _idCard.TryGetIdCard(card.Value, out var id) ? id.Value.Comp.LocalizedJobTitle ?? string.Empty : string.Empty,
             NoCard = admin != null,
             Error = error,
             MinMultiplier = ent.Comp.MinMultiplier,
