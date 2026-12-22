@@ -156,7 +156,7 @@ public sealed partial class SabotageObjectivesSystem : EntitySystem
         _random.Shuffle(machines);
         foreach (var machine in machines)
         {
-            var found = GetMachines(machine);
+            var found = GetMachines(machine, anchoredOnly: true);
             if (found.Count == 0)
                 continue;
 
@@ -203,7 +203,8 @@ public sealed partial class SabotageObjectivesSystem : EntitySystem
         if (ent.Comp.Machine is not { } machine || ent.Comp.Places.Count == 0)
             return;
 
-        var remaining = GetMachines(machine);
+        // unwrenching a machine doesn't destroy it
+        var remaining = GetMachines(machine, anchoredOnly: false);
         var cleared = 0;
         foreach (var place in ent.Comp.Places)
         {
@@ -214,7 +215,7 @@ public sealed partial class SabotageObjectivesSystem : EntitySystem
         args.Progress = cleared / (float) ent.Comp.Places.Count;
     }
 
-    private List<EntityCoordinates> GetMachines(MachineTarget machine)
+    private List<EntityCoordinates> GetMachines(MachineTarget machine, bool anchoredOnly)
     {
         var found = new List<EntityCoordinates>();
         var type = Factory.GetRegistration(machine.Component).Type;
@@ -222,7 +223,7 @@ public sealed partial class SabotageObjectivesSystem : EntitySystem
         while (query.MoveNext(out var uid, out _))
         {
             var xform = Transform(uid);
-            if (!xform.Anchored || _station.GetOwningStation(uid, xform) == null)
+            if (anchoredOnly && !xform.Anchored || _station.GetOwningStation(uid, xform) == null)
                 continue;
 
             if (machine.Prototypes.Count == 0 || Prototype(uid) is { } proto && machine.Prototypes.Contains(proto.ID))
@@ -303,8 +304,8 @@ public sealed partial class SabotageObjectivesSystem : EntitySystem
     private void OnAirAssigned(Entity<AirSabotageConditionComponent> ent, ref ObjectiveAssignedEvent args)
     {
         ent.Comp.Grid = _device.GetStationGrid(args.Mind);
-        ent.Comp.Baseline = CountBreathableTiles(ent.Comp.Grid);
-        if (ent.Comp.Baseline == 0)
+        ent.Comp.Tiles = GetBreathableTiles(ent.Comp.Grid);
+        if (ent.Comp.Tiles.Count == 0)
         {
             args.Cancelled = true;
             return;
@@ -324,26 +325,50 @@ public sealed partial class SabotageObjectivesSystem : EntitySystem
         if (_timing.CurTime >= ent.Comp.NextCheck)
         {
             ent.Comp.NextCheck = _timing.CurTime + StationCheckInterval;
-            ent.Comp.Unbreathable = Math.Max(0f, 100f - 100f * CountBreathableTiles(ent.Comp.Grid) / Math.Max(1, ent.Comp.Baseline));
+            ent.Comp.Unbreathable = 100f * CountUnbreathableTiles(ent.Comp) / Math.Max(1, ent.Comp.Tiles.Count);
         }
 
         args.Progress = Math.Clamp(ent.Comp.Unbreathable / Math.Max(1, ent.Comp.Target), 0f, 1f);
     }
 
-    private int CountBreathableTiles(EntityUid? grid)
+    private HashSet<Vector2i> GetBreathableTiles(EntityUid? grid)
     {
+        var tiles = new HashSet<Vector2i>();
         if (!TryComp<MapGridComponent>(grid, out var gridComp))
-            return 0;
+            return tiles;
 
-        var count = 0;
         foreach (var tile in _map.GetAllTiles(grid.Value, gridComp))
         {
-            // walls have no air
-            if (_atmosphere.GetTileMixture(grid.Value, null, tile.GridIndices) is { } air && IsBreathable(air))
+            if (IsBreathable(grid.Value, tile.GridIndices))
+                tiles.Add(tile.GridIndices);
+        }
+
+        return tiles;
+    }
+
+    /// <summary>
+    /// Only looks at the tiles that were breathable at the start, so air in new or repaired rooms doesn't make up for them.
+    /// </summary>
+    private int CountUnbreathableTiles(AirSabotageConditionComponent comp)
+    {
+        // the whole station is gone
+        if (comp.Grid is not { } grid || TerminatingOrDeleted(grid))
+            return comp.Tiles.Count;
+
+        var count = 0;
+        foreach (var tile in comp.Tiles)
+        {
+            if (!IsBreathable(grid, tile))
                 count++;
         }
 
         return count;
+    }
+
+    private bool IsBreathable(EntityUid grid, Vector2i tile)
+    {
+        // walls have no air
+        return _atmosphere.GetTileMixture(grid, null, tile) is { } air && IsBreathable(air);
     }
 
     private bool IsBreathable(GasMixture air)

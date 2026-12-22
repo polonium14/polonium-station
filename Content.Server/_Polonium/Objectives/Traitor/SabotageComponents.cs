@@ -154,13 +154,13 @@ public sealed partial class AirSabotageConditionComponent : Component
     public int Target;
 
     /// <summary>
-    /// Number of breathable tiles when the objective was given.
+    /// Tiles that were breathable when the objective was given.
     /// </summary>
     [ViewVariables]
-    public int Baseline;
+    public HashSet<Vector2i> Tiles = new();
 
     /// <summary>
-    /// Last counted percent of the baseline that is gone.
+    /// Last counted percent of these tiles that can't be breathed on.
     /// </summary>
     [ViewVariables]
     public float Unbreathable;

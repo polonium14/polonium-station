@@ -66,8 +66,10 @@ public sealed partial class HoldItemsConditionSystem : EntitySystem
         GetHeldEntities(body, _found);
         foreach (var uid in _found)
         {
-            if (!HasComp<StationAiHeldComponent>(uid)
-                || !_mind.TryGetMind(uid, out _, out var mind)
+            // the AI itself only has StationAiHeldComponent while it is in its core
+            if (!TryComp<StationAiHolderComponent>(uid, out var holder)
+                || holder.Slot.Item is not { } ai
+                || !_mind.TryGetMind(ai, out _, out var mind)
                 || _mind.IsCharacterDeadIc(mind))
                 continue;
 

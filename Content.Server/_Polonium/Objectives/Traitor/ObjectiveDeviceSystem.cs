@@ -1,4 +1,5 @@
 using Content.Server.Administration.Logs;
+using Content.Server.Defusable.Systems;
 using Content.Server.Electrocution;
 using Content.Server.Popups;
 using Content.Shared._Polonium.Objectives.Traitor;
@@ -62,6 +63,7 @@ public sealed partial class ObjectiveDeviceSystem : EntitySystem
         SubscribeLocalEvent<ObjectiveDeviceComponent, ExaminedEvent>(OnExamined);
 
         SubscribeLocalEvent<ObjectiveBombComponent, TriggerEvent>(OnBombTrigger);
+        SubscribeLocalEvent<ObjectiveBombComponent, BombDetonatedEvent>(OnBombDetonated);
     }
 
     public override void Update(float frameTime)
@@ -425,9 +427,22 @@ public sealed partial class ObjectiveDeviceSystem : EntitySystem
 
     private void OnBombTrigger(Entity<ObjectiveBombComponent> ent, ref TriggerEvent args)
     {
-        if (args.Key == ent.Comp.Key
-            && _objectiveItem.TryGetObjective<PlantDeviceConditionComponent>(ent, out var objective)
-            && GetPlaceAt(ent, objective.Value.Comp) != null)
+        if (args.Key == ent.Comp.Key)
+            CompleteBombObjective(ent);
+    }
+
+    /// <summary>
+    /// A wrong wire blows the bomb up without triggering it.
+    /// </summary>
+    private void OnBombDetonated(Entity<ObjectiveBombComponent> ent, ref BombDetonatedEvent args)
+    {
+        CompleteBombObjective(ent);
+    }
+
+    private void CompleteBombObjective(EntityUid bomb)
+    {
+        if (_objectiveItem.TryGetObjective<PlantDeviceConditionComponent>(bomb, out var objective)
+            && GetPlaceAt(bomb, objective.Value.Comp) != null)
             objective.Value.Comp.Completed = true;
     }
 

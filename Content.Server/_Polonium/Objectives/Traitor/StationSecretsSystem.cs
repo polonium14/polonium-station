@@ -3,6 +3,7 @@ using Content.Server.Nuke;
 using Content.Server.Popups;
 using Content.Server.Station.Events;
 using Content.Shared._Polonium.Objectives.Traitor;
+using Content.Shared.Construction;
 using Content.Shared.Database;
 using Content.Shared.Destructible;
 using Content.Shared.DoAfter;
@@ -91,6 +92,7 @@ public sealed partial class StationSecretsSystem : EntitySystem
         SubscribeLocalEvent<BlackBoxHolderComponent, GetVerbsEvent<AlternativeVerb>>(OnHolderVerbs);
         SubscribeLocalEvent<BlackBoxHolderComponent, BlackBoxRemoveDoAfterEvent>(OnBlackBoxRemoved);
         SubscribeLocalEvent<BlackBoxHolderComponent, DestructionEventArgs>(OnHolderDestroyed);
+        SubscribeLocalEvent<BlackBoxHolderComponent, MachineDeconstructedEvent>(OnHolderDeconstructed);
 
         SubscribeLocalEvent<NukeCoreComponent, InteractUsingEvent>(OnNukeInteractUsing);
         SubscribeLocalEvent<NukeCoreComponent, NukeCoreStepDoAfterEvent>(OnNukeStep);
@@ -173,6 +175,11 @@ public sealed partial class StationSecretsSystem : EntitySystem
     private void OnHolderDestroyed(Entity<BlackBoxHolderComponent> ent, ref DestructionEventArgs args)
     {
         _container.EmptyContainer(ent.Comp.Slot);
+    }
+
+    private void OnHolderDeconstructed(Entity<BlackBoxHolderComponent> ent, ref MachineDeconstructedEvent args)
+    {
+        _container.EmptyContainer(ent.Comp.Slot, force: true, Transform(ent).Coordinates);
     }
 
     #endregion

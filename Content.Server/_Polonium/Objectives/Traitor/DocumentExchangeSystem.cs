@@ -83,7 +83,7 @@ public sealed partial class DocumentExchangeSystem : EntitySystem
         if (ent.Comp.PartnerObjective == null)
             return;
 
-        if (args.Mind.OwnedEntity == null || ent.Comp.PartnerRole is not { } role)
+        if (args.Mind.OwnedEntity == null || ent.Comp.PartnerRole is not { } role || ent.Comp.PartnerObjective is not { } partnerObjective)
         {
             args.Cancelled = true;
             return;
@@ -93,7 +93,12 @@ public sealed partial class DocumentExchangeSystem : EntitySystem
         var query = EntityQueryEnumerator<MindComponent>();
         while (query.MoveNext(out var uid, out var mind))
         {
-            if (uid != args.MindId && !_mind.IsCharacterDeadIc(mind) && _role.MindHasRole((uid, mind), role))
+            if (uid != args.MindId
+                && mind.OwnedEntity != null
+                && !_mind.IsCharacterDeadIc(mind)
+                && _role.MindHasRole((uid, mind), role)
+                // can only trade with one person
+                && !_mind.TryFindObjective((uid, mind), partnerObjective, out _))
                 partners.Add(uid);
         }
 
