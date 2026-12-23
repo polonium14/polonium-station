@@ -50,9 +50,12 @@ changeling-fake-mindshield-enabled = Emiutjemy fałszywą osłonę umysłu.
 changeling-fake-mindshield-disabled = Przestajemy emitować fałszywe fale osłony umysłu.
 # chemicals
 changeling-not-enough-chemicals = Nie mamy wystarczającej ilości chemikaliów.
+# fleshtomb
 changeling-fleshtomb-not-dead = Możemy zamknąć w grobie tylko zwłoki.
+# rapid recovery
 changeling-rapid-recovery-dead = Nie mamy na to dość sił.
 changeling-rapid-recovery-in-horror-form = Nasza postać już i tak szybko się regeneruje.
+# adaptive camouflage
 changeling-adaptive-camouflage-in-horror-form = Nie musimy się ukrywać!
 # other
 changeling-action-fail-generic = Nie możemy tego teraz zrobić.

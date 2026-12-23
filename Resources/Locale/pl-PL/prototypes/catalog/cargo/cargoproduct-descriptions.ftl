@@ -7,5 +7,6 @@ cargoproduct-name-material-plasteel = arkusze plastali
 cargoproduct-description-material-plasteel = 30 arkuszy plastali.
 cargoproduct-name-material-silver = sztabki srebra
 cargoproduct-description-material-silver = 30 sztabek srebra.
+# Science
 cargoproduct-name-random-artifact = losowy artefakt
 cargoproduct-description-random-artifact = Dziwny obiekt. Kto wie, co zrobi?

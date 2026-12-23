@@ -134,5 +134,5 @@ ent-WindoorSecurityLocked = { ent-Windoor }
     .suffix = Ochrona, Zablokowane
     .desc = { ent-Windoor.desc }
 ent-WindoorEVALocked = { ent-WindoorCommandLocked }
-    .suffix = EVA, Locked
+    .suffix = EVA, Locked External-Command
     .desc = { ent-WindoorCommandLocked.desc }

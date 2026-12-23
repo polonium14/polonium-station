@@ -25,9 +25,7 @@ ent-DoorRemoteAll = super pilot do śluz
     .suffix = Admeme
 ent-DoorRemoteXenoborg = pilot do drzwi ksenoborga
     .desc = { ent-DoorRemoteCanEletrifyDoors.desc }
-
 ent-DoorRemoteOptionsBase = { "" }
     .desc = { "" }
-
 ent-DoorRemoteOptionsCanElectrifyDoors = { "" }
     .desc = { "" }
