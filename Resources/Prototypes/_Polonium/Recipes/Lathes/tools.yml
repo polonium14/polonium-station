@@ -1,7 +1,7 @@
 - type: latheRecipe
   parent: BaseToolRecipe
   id: TrackerBeacon
-  result: TrackerBeacon
+  result: TrackerBeaconEmpty
   materials:
     Steel: 100
     Glass: 30

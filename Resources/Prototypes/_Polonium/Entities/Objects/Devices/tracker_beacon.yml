@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseItem
+  parent: [ BaseItem, PowerCellSlotSmallItem ]
   id: TrackerBeacon
   name: tracker beacon
   description: A small transmitter in a rubber casing. While its light blinks, nearby mass scanners can see it.
@@ -21,6 +21,18 @@
       path: /Audio/Items/flashlight_on.ogg
     soundDeactivate:
       path: /Audio/Items/flashlight_off.ogg
+  - type: ToggleCellDraw
+  - type: PowerCellDraw
+    enabled: false
+    drawRate: 0.2 # 30 minutes on a small cell
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellSmall
+        blacklist:
+          components:
+          - BatterySelfRecharger
   - type: Appearance
   - type: GenericVisualizer
     visuals:
@@ -36,3 +48,16 @@
   - type: GuideHelp
     guides:
     - Salvage
+
+- type: entity
+  parent: TrackerBeacon
+  id: TrackerBeaconEmpty
+  suffix: Empty
+  components:
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        blacklist:
+          components:
+          - BatterySelfRecharger

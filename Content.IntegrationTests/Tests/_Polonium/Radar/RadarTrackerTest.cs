@@ -4,11 +4,15 @@ using System.Numerics;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._Polonium.Radar;
 using Content.Shared._Polonium.Radar;
+using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Labels.EntitySystems;
+using Content.Shared.Power.EntitySystems;
+using Content.Shared.PowerCell;
+using Content.Shared.PowerCell.Components;
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Storage.EntitySystems;
@@ -22,6 +26,9 @@ namespace Content.IntegrationTests.Tests._Polonium.Radar;
 public sealed class RadarTrackerTest : GameTest
 {
     private const string Tracker = "TrackerBeacon";
+    private const string EmptyTracker = "TrackerBeaconEmpty";
+    private const string Cell = "PowerCellSmall";
+    private const string SelfChargingCell = "PowerCellMicroreactor";
     private const string Scanner = "HandHeldMassScanner";
     private const string Mob = "MobHuman";
     private const string Backpack = "ClothingBackpack";
@@ -234,6 +241,57 @@ public sealed class RadarTrackerTest : GameTest
         {
             AssertSeenAt(Listener.Last!.Trackers.Single(tracker => tracker.Label == label), carrier);
             AssertSeenAt(Listener.Last!.Trackers.Single(tracker => tracker.Label == null), closet);
+        });
+    }
+
+    /// <summary>
+    /// A tracker works only on a charged power cell, disappears once the cell runs dry or is taken out,
+    /// and does not take cells that charge themselves.
+    /// </summary>
+    [Test]
+    public async Task RunsOnPowerCell()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid draining = default;
+        EntityUid ejected = default;
+
+        await Server.WaitAssertion(() =>
+        {
+            var (user, scanner) = SpawnUserWithScanner(map.MapCoords);
+            Server.ResolveDependency<ISharedPlayerManager>().SetAttachedEntity(ServerSession!, user);
+
+            var toggle = SEntMan.System<ItemToggleSystem>();
+            var slots = SEntMan.System<ItemSlotsSystem>();
+            var powerCell = SEntMan.System<PowerCellSystem>();
+
+            ejected = SEntMan.Spawn(EmptyTracker, map.MapCoords);
+            var cellSlot = SEntMan.GetComponent<PowerCellSlotComponent>(ejected).CellSlotId;
+            Assert.That(toggle.TryActivate(ejected), Is.False, "There is no cell in it yet.");
+            Assert.That(slots.TryInsert(ejected, cellSlot, SEntMan.Spawn(SelfChargingCell, map.MapCoords), null), Is.False);
+            Assert.That(slots.TryInsert(ejected, cellSlot, SEntMan.Spawn(Cell, map.MapCoords), null));
+            Assert.That(toggle.TryActivate(ejected));
+
+            // Enough charge to show up on the scanner first and run dry before the second check.
+            draining = SpawnTracker(map.MapCoords);
+            Assert.That(powerCell.TryGetBatteryFromSlot(draining, out var battery));
+            var drawRate = SEntMan.GetComponent<PowerCellDrawComponent>(draining).DrawRate;
+            SEntMan.System<SharedBatterySystem>().SetCharge(battery!.Value.AsNullable(), drawRate * UpdateWait * 1.5f);
+
+            UseInHand(user, scanner);
+        });
+        await Pair.RunSeconds(UpdateWait);
+
+        await Client.WaitPost(() => Assert.That(Listener.Last?.Trackers, Has.Count.EqualTo(2)));
+        await Server.WaitAssertion(() => Assert.That(SEntMan.System<PowerCellSystem>().TryEjectBatteryFromSlot(ejected, out _)));
+        await Pair.RunSeconds(UpdateWait * 1.5f);
+
+        await Client.WaitPost(() => Assert.That(Listener.Last?.Trackers, Is.Empty));
+        await Server.WaitAssertion(() =>
+        {
+            var toggle = SEntMan.System<ItemToggleSystem>();
+            Assert.That(toggle.IsActivated(draining), Is.False);
+            Assert.That(toggle.IsActivated(ejected), Is.False);
+            Assert.That(toggle.TryActivate(draining), Is.False, "A dead cell does not switch it on again.");
         });
     }
 }
