@@ -14,7 +14,9 @@
       visible: false
   - type: Item
     sprite: _Polonium/Objects/Devices/tracker_beacon.rsi
-    size: Tiny
+    size: Small
+    shape:
+    - 0,0,1,1
   - type: RadarTracker
   - type: ItemToggle
     soundActivate:
