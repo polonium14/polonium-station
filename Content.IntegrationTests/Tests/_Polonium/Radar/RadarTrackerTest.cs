@@ -28,11 +28,12 @@ public sealed class RadarTrackerTest : GameTest
     private const string Tracker = "TrackerBeacon";
     private const string EmptyTracker = "TrackerBeaconEmpty";
     private const string Cell = "PowerCellSmall";
-    private const string SelfChargingCell = "PowerCellMicroreactor";
     private const string Scanner = "HandHeldMassScanner";
     private const string Mob = "MobHuman";
     private const string Backpack = "ClothingBackpack";
     private const string Closet = "ClosetMaintenance";
+
+    private static readonly string[] RefusedCells = ["PowerCellMicroreactor", "PowerCageSmall", "CrystalCell"];
 
     // Longer than the time between two updates of the scanner.
     private const float UpdateWait = 2.5f;
@@ -246,7 +247,7 @@ public sealed class RadarTrackerTest : GameTest
 
     /// <summary>
     /// A tracker works only on a charged power cell, disappears once the cell runs dry or is taken out,
-    /// and does not take cells that charge themselves.
+    /// and does not take cells that would keep it running for hours.
     /// </summary>
     [Test]
     public async Task RunsOnPowerCell()
@@ -267,7 +268,11 @@ public sealed class RadarTrackerTest : GameTest
             ejected = SEntMan.Spawn(EmptyTracker, map.MapCoords);
             var cellSlot = SEntMan.GetComponent<PowerCellSlotComponent>(ejected).CellSlotId;
             Assert.That(toggle.TryActivate(ejected), Is.False, "There is no cell in it yet.");
-            Assert.That(slots.TryInsert(ejected, cellSlot, SEntMan.Spawn(SelfChargingCell, map.MapCoords), null), Is.False);
+            foreach (var refused in RefusedCells)
+            {
+                Assert.That(slots.TryInsert(ejected, cellSlot, SEntMan.Spawn(refused, map.MapCoords), null), Is.False, refused);
+            }
+
             Assert.That(slots.TryInsert(ejected, cellSlot, SEntMan.Spawn(Cell, map.MapCoords), null));
             Assert.That(toggle.TryActivate(ejected));
 

@@ -24,7 +24,7 @@
   - type: ToggleCellDraw
   - type: PowerCellDraw
     enabled: false
-    drawRate: 0.2 # 30 minutes on a small cell
+    drawRate: 0.6 # 10 minutes on a small cell
   - type: ItemSlots
     slots:
       cell_slot:
@@ -33,6 +33,9 @@
         blacklist:
           components:
           - BatterySelfRecharger
+          tags:
+          - NoRecharge
+          - PowerCage
   - type: Appearance
   - type: GenericVisualizer
     visuals:
@@ -61,3 +64,6 @@
         blacklist:
           components:
           - BatterySelfRecharger
+          tags:
+          - NoRecharge
+          - PowerCage
