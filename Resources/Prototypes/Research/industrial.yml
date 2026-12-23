@@ -28,6 +28,7 @@
   recipeUnlocks:
   - RadarConsoleCircuitboard
   - HandHeldMassScanner
+  - ModSuitModuleNavigation # Polonium: R.I.G.
 
 - type: technology
   id: AdvancedPowercells
