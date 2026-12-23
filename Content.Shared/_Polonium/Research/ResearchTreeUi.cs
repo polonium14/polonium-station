@@ -5,6 +5,24 @@ using Robust.Shared.Serialization;
 namespace Content.Shared._Polonium.Research;
 
 /// <summary>
+/// What R&amp;D consoles show of the research tree. Values of <see cref="CCVar.CCVars.ResearchTreeMode"/>.
+/// </summary>
+public enum ResearchTreeMode
+{
+    Visible = 1,
+
+    /// <summary>
+    /// Technologies are hidden until something leading to them was researched.
+    /// </summary>
+    Hidden = 2,
+
+    /// <summary>
+    /// Like <see cref="Hidden"/>, but the tiers that a main discipline locks in the others are always shown.
+    /// </summary>
+    HiddenExceptTopTier = 3,
+}
+
+/// <summary>
 /// Whether a technology in the research tree can be bought, and if not, what is in the way.
 /// </summary>
 [Serializable, NetSerializable]

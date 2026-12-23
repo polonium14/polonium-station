@@ -30,10 +30,10 @@ public sealed partial class ResearchTreeSystem : EntitySystem
 
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
-        Subs.CVar(_cfg, CCVars.ResearchTreeHidden, OnTreeHiddenChanged);
+        Subs.CVar(_cfg, CCVars.ResearchTreeMode, OnTreeModeChanged);
     }
 
-    private void OnTreeHiddenChanged(bool hidden)
+    private void OnTreeModeChanged(int mode)
     {
         UpdateConsoles();
     }
@@ -106,7 +106,7 @@ public sealed partial class ResearchTreeSystem : EntitySystem
             return new ResearchTreeBoundInterfaceState(points, null, [], []);
 
         var tree = GetTree();
-        var hidden = _cfg.GetCVar(CCVars.ResearchTreeHidden);
+        var mode = (ResearchTreeMode) _cfg.GetCVar(CCVars.ResearchTreeMode);
         var unlocked = database.UnlockedTechnologies.ToHashSet();
         var openTiers = _research.GetDisciplineTiers(database);
 
@@ -115,10 +115,12 @@ public sealed partial class ResearchTreeSystem : EntitySystem
         {
             var entry = tree.Entries[i];
             var technology = ProtoMan.Index(entry.Technology);
-            var revealed = !hidden
+            var revealed = mode is not (ResearchTreeMode.Hidden or ResearchTreeMode.HiddenExceptTopTier)
                            || unlocked.Contains(entry.Technology)
                            || entry.Prerequisites.Count == 0
-                           || entry.Prerequisites.Any(unlocked.Contains);
+                           || entry.Prerequisites.Any(unlocked.Contains)
+                           || mode == ResearchTreeMode.HiddenExceptTopTier
+                           && technology.Tier >= ProtoMan.Index(technology.Discipline).LockoutTier;
 
             nodes[i] = new ResearchTreeNode(
                 revealed ? (ProtoId<TechnologyPrototype>?) entry.Technology : null,

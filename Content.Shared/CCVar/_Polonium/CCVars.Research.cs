@@ -18,8 +18,10 @@ public sealed partial class CCVars
         CVarDef.Create("research.tree_max_required", 6, CVar.SERVERONLY);
 
     /// <summary>
-    /// Whether R&amp;D consoles hide technologies until something leading to them was researched. Can be changed during a round.
+    /// What R&amp;D consoles show of the research tree: 1 is everything, 2 hides technologies until something leading to them
+    /// was researched, 3 does too but always shows the top tier. Can be changed during a round.
     /// </summary>
-    public static readonly CVarDef<bool> ResearchTreeHidden =
-        CVarDef.Create("research.tree_hidden", false, CVar.SERVERONLY);
+    /// <seealso cref="_Polonium.Research.ResearchTreeMode"/>
+    public static readonly CVarDef<int> ResearchTreeMode =
+        CVarDef.Create("research.tree_mode", (int) _Polonium.Research.ResearchTreeMode.Visible, CVar.SERVERONLY);
 }

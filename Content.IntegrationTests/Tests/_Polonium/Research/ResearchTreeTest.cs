@@ -170,12 +170,14 @@ public sealed class ResearchTreeTest : GameTest
 
     /// <summary>
     /// A hidden tree never sends technologies that research does not lead to yet, and reveals them once it does.
+    /// The top tier is an exception if the mode says so.
     /// </summary>
     [Test]
-    public async Task HiddenTreeRevealsStepByStep()
+    public async Task HiddenTreeRevealsStepByStep(
+        [Values(ResearchTreeMode.Hidden, ResearchTreeMode.HiddenExceptTopTier)] ResearchTreeMode mode)
     {
         var map = await Pair.CreateTestMap();
-        await OverrideCVar(Side.Server, CCVars.ResearchTreeHidden, true);
+        await OverrideCVar(Side.Server, CCVars.ResearchTreeMode, (int) mode);
 
         await Server.WaitAssertion(() =>
         {
@@ -203,7 +205,10 @@ public sealed class ResearchTreeTest : GameTest
                     for (var i = 0; i < tree.Entries.Count; i++)
                     {
                         var entry = tree.Entries[i];
-                        var revealed = entry.Prerequisites.Count == 0 || entry.Prerequisites.Any(unlocked.Contains);
+                        var technology = SProtoMan.Index(entry.Technology);
+                        var alwaysShown = mode == ResearchTreeMode.HiddenExceptTopTier
+                                          && technology.Tier >= SProtoMan.Index(technology.Discipline).LockoutTier;
+                        var revealed = alwaysShown || entry.Prerequisites.Count == 0 || entry.Prerequisites.Any(unlocked.Contains);
 
                         Assert.That(state.Nodes[i].Technology, Is.EqualTo(revealed ? (ProtoId<TechnologyPrototype>?) entry.Technology : null));
                         Assert.That(state.Nodes[i].Status == ResearchTreeStatus.Unknown, Is.EqualTo(!revealed));
@@ -232,10 +237,10 @@ public sealed class ResearchTreeTest : GameTest
             Assert.That(HidesAnything(GetState(console)), Is.False, "The whole tree is not visible by default.");
         });
 
-        foreach (var hidden in new[] { true, false })
+        foreach (var mode in new[] { ResearchTreeMode.Hidden, ResearchTreeMode.HiddenExceptTopTier, ResearchTreeMode.Visible })
         {
-            await OverrideCVar(Side.Server, CCVars.ResearchTreeHidden, hidden);
-            await Server.WaitAssertion(() => Assert.That(HidesAnything(GetSentState(console)), Is.EqualTo(hidden)));
+            await OverrideCVar(Side.Server, CCVars.ResearchTreeMode, (int) mode);
+            await Server.WaitAssertion(() => Assert.That(HidesAnything(GetSentState(console)), Is.EqualTo(mode != ResearchTreeMode.Visible)));
         }
 
         static bool HidesAnything(ResearchTreeBoundInterfaceState state) => state.Nodes.Any(n => n.Technology == null);
