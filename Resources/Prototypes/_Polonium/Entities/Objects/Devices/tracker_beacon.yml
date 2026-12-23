@@ -1,0 +1,38 @@
+- type: entity
+  parent: BaseItem
+  id: TrackerBeacon
+  name: tracker beacon
+  description: A small transmitter in a rubber casing. While its light blinks, nearby mass scanners can see it.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Devices/tracker_beacon.rsi
+    layers:
+    - state: icon
+    - state: led
+      map: [ "enum.ToggleableVisuals.Layer" ]
+      shader: unshaded
+      visible: false
+  - type: Item
+    sprite: _Polonium/Objects/Devices/tracker_beacon.rsi
+    size: Tiny
+  - type: RadarTracker
+  - type: ItemToggle
+    soundActivate:
+      path: /Audio/Items/flashlight_on.ogg
+    soundDeactivate:
+      path: /Audio/Items/flashlight_off.ogg
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        enum.ToggleableVisuals.Layer:
+          True: { visible: true }
+          False: { visible: false }
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 50
+      Glass: 15
+      Silver: 10
+  - type: GuideHelp
+    guides:
+    - Salvage
