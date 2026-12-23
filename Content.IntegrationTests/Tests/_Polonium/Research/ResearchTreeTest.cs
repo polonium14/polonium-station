@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
@@ -14,6 +15,9 @@ using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Serialization.Manager;
+using Robust.Shared.Serialization.Markdown.Mapping;
+using Robust.Shared.Serialization.Markdown.Sequence;
 
 namespace Content.IntegrationTests.Tests._Polonium.Research;
 
@@ -235,6 +239,73 @@ public sealed class ResearchTreeTest : GameTest
         }
 
         static bool HidesAnything(ResearchTreeBoundInterfaceState state) => state.Nodes.Any(n => n.Technology == null);
+    }
+
+    /// <summary>
+    /// A technology can be linked to the tier below only through a fixed prerequisite in its own tier.
+    /// </summary>
+    [Test]
+    public async Task FixedPrerequisiteInOnlySmallTier()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var technologies = new[] { MakeTechnology("A", 1), MakeTechnology("B", 2), MakeTechnology("C", 2, "B") };
+            var tree = Generate(technologies, 1, 3, 6, out var withinLimit);
+
+            Assert.That(withinLimit);
+            Assert.That(tree.Entries.Single(e => e.Technology == "B").Prerequisites.Select(p => p.Id), Is.EqualTo(new[] { "A" }));
+            Assert.That(tree.Entries.Single(e => e.Technology == "C").Prerequisites.Select(p => p.Id), Is.EqualTo(new[] { "B" }));
+        });
+
+        TechnologyPrototype MakeTechnology(string id, int tier, params string[] prerequisites)
+        {
+            var node = new MappingDataNode
+            {
+                { "id", id },
+                { "name", "research-tree-unknown-technology" },
+                { "icon", "/Textures/error.rsi/error.png" },
+                { "discipline", "Industrial" },
+                { "tier", tier.ToString() },
+                { "technologyPrerequisites", new SequenceDataNode(prerequisites) },
+            };
+            return Server.ResolveDependency<ISerializationManager>().Read<TechnologyPrototype>(node, notNullableOverride: true);
+        }
+    }
+
+    /// <summary>
+    /// Reloading technologies keeps the round's tree if nothing that matters changed, and consoles show the new one if it did.
+    /// </summary>
+    [Test]
+    public async Task ReloadedTechnologiesReachConsoles()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid console = default;
+
+        await Server.WaitAssertion(() =>
+        {
+            SEntMan.SpawnAtPosition(ServerProto, map.GridCoords);
+            console = SEntMan.SpawnAtPosition(ConsoleProto, map.GridCoords);
+
+            var before = Describe(SEntMan.System<ResearchTreeSystem>().GetTree());
+            Reload();
+            Assert.That(Describe(SEntMan.System<ResearchTreeSystem>().GetTree()), Is.EqualTo(before));
+        });
+
+        // Stands in for changed technologies, because it also changes the tree.
+        await OverrideCVar(Side.Server, CCVars.ResearchTreeStarters, 1);
+        await Server.WaitAssertion(() =>
+        {
+            var before = GetSentState(console).Nodes.Count(n => n.Prerequisites.Length == 0);
+            Reload();
+            var after = GetSentState(console).Nodes.Count(n => n.Prerequisites.Length == 0);
+            Assert.That(after, Is.LessThan(before));
+        });
+
+        void Reload()
+        {
+            SEntMan.EventBus.RaiseEvent(EventSource.Local,
+                new PrototypesReloadedEventArgs([typeof(TechnologyPrototype)], new Dictionary<Type, PrototypesReloadedEventArgs.PrototypeChangeSet>()));
+        }
     }
 
     [Test]

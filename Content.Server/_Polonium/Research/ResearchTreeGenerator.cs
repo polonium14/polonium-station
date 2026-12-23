@@ -101,7 +101,7 @@ public sealed class ResearchTreeGenerator
                 if (!isStarter)
                 {
                     var candidates = tierBelow ?? sameTier;
-                    if (!node.Prerequisites.Any(candidates.Contains) && !TryRequireRandom(node, candidates, minimal))
+                    if (!candidates.Any(node.Required.Contains) && !TryRequireRandom(node, candidates, minimal))
                         return null;
 
                     if (!minimal && node.Prerequisites.Count < MaxPrerequisites && _random.Prob(SecondPrerequisiteChance))

@@ -22,6 +22,7 @@ public sealed partial class ResearchTreeSystem : EntitySystem
     [Dependency] private ResearchSystem _research = default!;
 
     private ResearchTree? _tree;
+    private int? _seed;
 
     public override void Initialize()
     {
@@ -34,6 +35,11 @@ public sealed partial class ResearchTreeSystem : EntitySystem
 
     private void OnTreeHiddenChanged(bool hidden)
     {
+        UpdateConsoles();
+    }
+
+    private void UpdateConsoles()
+    {
         // Closed consoles too, because clients nearby keep the last state they were sent.
         var query = EntityQueryEnumerator<ResearchConsoleComponent>();
         while (query.MoveNext(out var uid, out _))
@@ -45,12 +51,17 @@ public sealed partial class ResearchTreeSystem : EntitySystem
     private void OnRoundRestart(RoundRestartCleanupEvent args)
     {
         _tree = null;
+        _seed = null;
     }
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
     {
-        if (args.WasModified<TechnologyPrototype>())
-            _tree = null;
+        if (!args.WasModified<TechnologyPrototype>())
+            return;
+
+        // The seed stays, so links only change if the technologies did.
+        _tree = null;
+        UpdateConsoles();
     }
 
     /// <summary>
@@ -61,7 +72,7 @@ public sealed partial class ResearchTreeSystem : EntitySystem
         if (_tree != null)
             return _tree;
 
-        var seed = _random.Next();
+        var seed = _seed ??= _random.Next();
         var random = new RobustRandom();
         random.SetSeed(seed);
 

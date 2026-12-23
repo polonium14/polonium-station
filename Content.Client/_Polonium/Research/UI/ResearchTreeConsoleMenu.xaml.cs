@@ -99,6 +99,7 @@ public sealed partial class ResearchTreeConsoleMenu : FancyWindow
     public void UpdateState(ResearchTreeBoundInterfaceState state)
     {
         UpdateHeader(state);
+        UpdateAccess();
 
         // Points change every second. Rebuilding the tree then would interrupt dragging, scrolling and tooltips.
         var previous = _nodes;
@@ -243,13 +244,8 @@ public sealed partial class ResearchTreeConsoleMenu : FancyWindow
             ("color", discipline.Color),
             ("discipline", Loc.GetString(discipline.Name))));
 
-        var hasAccess = _player.LocalEntity is { } user && _accessReader.IsAllowed(user, _console);
-        StatusLabel.SetMarkup(Loc.GetString(node.Status == ResearchTreeStatus.Available && !hasAccess
-            ? "research-tree-status-no-access"
-            : GetStatusText(node.Status)));
-
         ResearchButton.Visible = technology != null && node.Status != ResearchTreeStatus.Researched;
-        ResearchButton.Disabled = !hasAccess || node.Status != ResearchTreeStatus.Available;
+        UpdateAccess();
 
         CostLabel.Visible = technology != null;
         if (technology != null)
@@ -257,6 +253,22 @@ public sealed partial class ResearchTreeConsoleMenu : FancyWindow
 
         UpdatePrerequisites(node);
         UpdateUnlocks(technology);
+    }
+
+    /// <summary>
+    /// The player can pick up or lose an ID while the window is open, without any technology changing.
+    /// </summary>
+    private void UpdateAccess()
+    {
+        if (_selected is not { } selected)
+            return;
+
+        var status = _nodes[selected].Status;
+        var hasAccess = _player.LocalEntity is { } user && _accessReader.IsAllowed(user, _console);
+        StatusLabel.SetMarkup(Loc.GetString(status == ResearchTreeStatus.Available && !hasAccess
+            ? "research-tree-status-no-access"
+            : GetStatusText(status)));
+        ResearchButton.Disabled = !hasAccess || status != ResearchTreeStatus.Available;
     }
 
     private void UpdatePrerequisites(ResearchTreeNode node)
