@@ -24,7 +24,7 @@ public sealed partial class MultiHandedItemSystem : EntitySystem
 
     private void OnEquipped(Entity<MultiHandedItemComponent> ent, ref GotEquippedHandEvent args)
     {
-        // Polonium fix: don't spawn virtual items when applying state, because the virtual items will be spawned by the state application itself
+        // The server's state already has its virtual items.
         if (_timing.ApplyingState)
             return;
 
@@ -36,6 +36,9 @@ public sealed partial class MultiHandedItemSystem : EntitySystem
 
     private void OnUnequipped(Entity<MultiHandedItemComponent> ent, ref GotUnequippedHandEvent args)
     {
+        if (_timing.ApplyingState)
+            return;
+
         _virtualItem.DeleteInHandsMatching(args.User, ent.Owner);
     }
 

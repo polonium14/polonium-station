@@ -1,7 +1,7 @@
 tiles-space = kosmos
 tiles-plating = pokrycie
 tiles-rcd-plating = pokrycie RCD
-tiles-lattice = krata
+tiles-lattice = kratownica
 tiles-lattice-train = krata pociągu
 tiles-steel-floor = stalowa podłoga
 tiles-steel-floor-mini = stalowe minipłyty

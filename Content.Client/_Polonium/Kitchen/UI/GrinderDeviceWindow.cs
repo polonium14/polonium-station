@@ -1,17 +1,12 @@
-using System.Numerics;
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Controls;
 using Content.Client.Resources;
-using Content.Shared.CCVar;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Kitchen;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
-using Robust.Client.UserInterface.Controls;
-using Robust.Client.UserInterface.CustomControls;
-using Robust.Shared.Audio;
-using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -20,10 +15,10 @@ namespace Content.Client._Polonium.Kitchen.UI;
 /// <summary>
 /// The reagent grinder drawn as a kitchen blender with a note of its contents pinned next to it.
 /// </summary>
-public sealed partial class GrinderDeviceWindow : BaseWindow
+// TODO: BarDispenserWindow writes the reagents of a vessel on its note the same way. Move the rows of a solution
+// into a helper next to PixelNote once a third device needs them.
+public sealed partial class GrinderDeviceWindow : PixelWindow
 {
-    [Dependency] private IClyde _clyde = default!;
-    [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPlayerManager _player = default!;
@@ -51,12 +46,17 @@ public sealed partial class GrinderDeviceWindow : BaseWindow
 
     private static readonly Vector2i BodyAt = new(5, 157);
     private static readonly Vector2i LampAt = new(104, 183);
-    private static readonly UIBox2i Canvas = UIBox2i.FromDimensions(0, 0, GrinderArt.CanvasWidth, GrinderArt.CanvasHeight);
+    private static readonly Vector2i CanvasSize = new(GrinderArt.CanvasWidth, GrinderArt.CanvasHeight);
     private static readonly UIBox2i NoteArea = UIBox2i.FromDimensions(224, 28, 112, 200);
     private static readonly UIBox2i NotePaper = UIBox2i.FromDimensions(224, 32, NoteWidth, 196);
     private static readonly UIBox2i LampArea = UIBox2i.FromDimensions(103, 182, 11, 11);
-    private static readonly UIBox2i Knob = Around(LeftAxis, 250, 13);
-    private static readonly UIBox2i[] Marks = [Around(LeftAxis, 229, 6), Around(LeftAxis - 18, 237, 6), Around(LeftAxis + 18, 237, 6)];
+    private static readonly UIBox2i Knob = PixelLayout.Around(LeftAxis, 250, 13);
+    private static readonly UIBox2i[] Marks =
+    [
+        PixelLayout.Around(LeftAxis, 229, 6),
+        PixelLayout.Around(LeftAxis - 18, 237, 6),
+        PixelLayout.Around(LeftAxis + 18, 237, 6),
+    ];
     private static readonly UIBox2[] KnobFaces = [GrinderArt.KnobOff, GrinderArt.KnobGrind, GrinderArt.KnobJuice];
     private static readonly UIBox2?[] MarkIcons = [null, GrinderArt.GrindMark, GrinderArt.JuiceMark];
     private static readonly LocId[] MarkTips = ["polonium-grinder-auto-off", "polonium-grinder-auto-grind", "polonium-grinder-auto-juice"];
@@ -67,19 +67,17 @@ public sealed partial class GrinderDeviceWindow : BaseWindow
 
     private static readonly LocId ReagentRow = "polonium-grinder-note-reagent";
     private static readonly LocId VolumeTally = "polonium-grinder-note-volume";
-    private static readonly ProtoId<SoundCollectionPrototype> KnobSounds = "PixelKeyDown";
 
     private readonly PixelFont _font;
     private readonly Texture _body;
     private readonly Texture _controls;
-    private readonly GrinderSpriteProbe _probe;
     private readonly GrinderJug _jug;
     private readonly GrinderNiche _niche;
-    private readonly GrinderKey _grind;
-    private readonly GrinderKey _juice;
-    private readonly GrinderKey _ejectChamber;
-    private readonly GrinderKey _ejectVessel;
-    private readonly GrinderKey _knob;
+    private readonly PixelRoundKey _grind;
+    private readonly PixelRoundKey _juice;
+    private readonly PixelRoundKey _ejectChamber;
+    private readonly PixelRoundKey _ejectVessel;
+    private readonly PixelRoundKey _knob;
     private readonly GrinderMark[] _marks = new GrinderMark[Marks.Length];
     private readonly Control _lampArea;
     private readonly PixelNote _note;
@@ -87,9 +85,6 @@ public sealed partial class GrinderDeviceWindow : BaseWindow
     private readonly PixelNoteSection _vesselList;
     private readonly List<PixelNoteRow> _chamberRows = new();
     private readonly List<PixelNoteRow> _vesselRows = new();
-    private readonly List<(Control Control, UIBox2i Art)> _layout = new();
-    private readonly PixelKeySoundUIController _keySounds;
-    private readonly SoundSpecifier _knobSound = new SoundCollectionSpecifier(KnobSounds);
     private readonly string _grindCaption;
     private readonly string _juiceCaption;
     private readonly string _autoCaption;
@@ -125,20 +120,16 @@ public sealed partial class GrinderDeviceWindow : BaseWindow
 
     public GrinderDeviceWindow()
     {
-        IoCManager.InjectDependencies(this);
-
         _font = PixelFont.Tiny5(_cache);
         _body = _cache.GetTexture(GrinderArt.TexturePath + "body.png");
         _controls = _cache.GetTexture(GrinderArt.TexturePath + "controls.png");
-        _keySounds = UserInterfaceManager.GetUIController<PixelKeySoundUIController>();
-        _probe = new GrinderSpriteProbe(_entMan, _clyde);
 
         _grindCaption = Loc.GetString("polonium-grinder-caption-grind");
         _juiceCaption = Loc.GetString("polonium-grinder-caption-juice");
         _autoCaption = Loc.GetString("polonium-grinder-caption-auto");
-        _grindCaptionWidth = _font.Measure(_grindCaption) - 1;
-        _juiceCaptionWidth = _font.Measure(_juiceCaption) - 1;
-        _autoCaptionWidth = _font.Measure(_autoCaption) - 1;
+        _grindCaptionWidth = _font.Width(_grindCaption);
+        _juiceCaptionWidth = _font.Width(_juiceCaption);
+        _autoCaptionWidth = _font.Width(_autoCaption);
         _grindTip = Loc.GetString("grinder-menu-grind-button");
         _juiceTip = Loc.GetString("grinder-menu-juice-button");
         _noPower = Loc.GetString("polonium-grinder-no-power");
@@ -150,46 +141,43 @@ public sealed partial class GrinderDeviceWindow : BaseWindow
         _noVesselHeading = Loc.GetString("polonium-grinder-note-no-vessel");
         _emptyText = Loc.GetString("polonium-grinder-note-empty");
 
-        MouseFilter = MouseFilterMode.Stop;
-        Resizable = false;
-
-        _jug = new GrinderJug(_probe);
+        _jug = new GrinderJug(Sprites);
         _jug.OnItemPressed += uid => OnEject?.Invoke(uid);
         _jug.OnHoverChanged += SetHovered;
 
-        _niche = new GrinderNiche(_probe, _jug.Painter);
+        _niche = new GrinderNiche(Sprites, Painter, _jug.MassPainter);
         _niche.OnPressed += insert => OnVesselPressed?.Invoke(insert);
-        Add(_niche, GrinderNiche.Area);
-        Add(_jug, GrinderJug.Area);
+        AddPart(_niche, GrinderNiche.Area);
+        AddPart(_jug, GrinderJug.Area);
 
-        _grind = AddKey(Around(GrindAxis, KeyRow, 12), GrinderArt.LargeKey, GrinderArt.LargeKeyDown, GrinderArt.GrindIcon);
+        _grind = AddRoundKey(PixelLayout.Around(GrindAxis, KeyRow, 12), GrinderArt.LargeKey, GrinderArt.LargeKeyDown, GrinderArt.GrindIcon);
         _grind.OnPressed += _ => OnStart?.Invoke(GrinderProgram.Grind);
 
-        _juice = AddKey(Around(JuiceAxis, KeyRow, 12), GrinderArt.LargeKey, GrinderArt.LargeKeyDown, GrinderArt.JuiceIcon);
+        _juice = AddRoundKey(PixelLayout.Around(JuiceAxis, KeyRow, 12), GrinderArt.LargeKey, GrinderArt.LargeKeyDown, GrinderArt.JuiceIcon);
         _juice.OnPressed += _ => OnStart?.Invoke(GrinderProgram.Juice);
 
-        _ejectChamber = AddKey(Around(LeftAxis, KeyRow, 10), GrinderArt.MediumKey, GrinderArt.MediumKeyDown, GrinderArt.ChamberIcon);
+        _ejectChamber = AddRoundKey(PixelLayout.Around(LeftAxis, KeyRow, 10), GrinderArt.MediumKey, GrinderArt.MediumKeyDown, GrinderArt.ChamberIcon);
         _ejectChamber.ToolTip = Loc.GetString("grinder-menu-chamber-content-box-button");
         _ejectChamber.OnPressed += _ => OnEjectAll?.Invoke();
 
-        var close = AddKey(Around(RightAxis, KeyRow, 8), GrinderArt.SmallKey, GrinderArt.SmallKeyDown, GrinderArt.CloseIcon);
+        var close = AddRoundKey(PixelLayout.Around(RightAxis, KeyRow, 8), GrinderArt.SmallKey, GrinderArt.SmallKeyDown, GrinderArt.CloseIcon);
         close.ToolTip = Loc.GetString("polonium-grinder-close");
         close.OnPressed += _ => Close();
 
-        _ejectVessel = AddKey(Around(RightAxis, 234, 10), GrinderArt.MediumKey, GrinderArt.MediumKeyDown, GrinderArt.EjectIcon);
+        _ejectVessel = AddRoundKey(PixelLayout.Around(RightAxis, 234, 10), GrinderArt.MediumKey, GrinderArt.MediumKeyDown, GrinderArt.EjectIcon);
         _ejectVessel.ToolTip = Loc.GetString("polonium-grinder-eject-vessel");
         _ejectVessel.OnPressed += _ => OnVesselPressed?.Invoke(false);
 
-        _knob = new GrinderKey
+        // The knob clicks once as it turns, so it is added without the two sounds of a key.
+        _knob = AddPart(new PixelRoundKey
         {
             Atlas = _controls,
             Face = GrinderArt.KnobOff,
             FaceDown = GrinderArt.KnobOff,
             MuteSounds = true,
             ToolTip = Loc.GetString("grinder-menu-auto-label"),
-        };
+        }, Knob);
         _knob.OnPressed += _ => TurnKnob((GrinderAutoMode) (((int) (_model?.AutoMode ?? GrinderAutoMode.Off) + 1) % Marks.Length));
-        Add(_knob, Knob);
 
         for (var i = 0; i < Marks.Length; i++)
         {
@@ -203,12 +191,10 @@ public sealed partial class GrinderDeviceWindow : BaseWindow
                 ToolTip = Loc.GetString(MarkTips[i]),
             };
             mark.OnPressed += _ => TurnKnob(mode);
-            Add(mark, Marks[i]);
-            _marks[i] = mark;
+            _marks[i] = AddPart(mark, Marks[i]);
         }
 
-        _lampArea = new Control { MouseFilter = MouseFilterMode.Pass };
-        Add(_lampArea, LampArea);
+        _lampArea = AddPart(new Control { MouseFilter = MouseFilterMode.Pass }, LampArea);
 
         _note = new PixelNote(_cache.GetTexture(GrinderArt.TexturePath + "note.png"), PixelFont.Plain(_cache), NoteWidth) { MouseFilter = MouseFilterMode.Pass };
         _chamberList = _note.AddSection(ChamberTop, ChamberRows);
@@ -219,8 +205,10 @@ public sealed partial class GrinderDeviceWindow : BaseWindow
         _vesselList.End = Loc.GetString("polonium-grinder-note-end");
         _note.OnItemPressed += uid => OnEject?.Invoke(uid);
         _note.OnHoverChanged += SetHovered;
-        Add(_note, NoteArea);
+        AddPart(_note, NoteArea);
     }
+
+    protected override Vector2i ArtSize => CanvasSize;
 
     /// <summary>
     /// Tells the window which grinder it shows.
@@ -230,34 +218,21 @@ public sealed partial class GrinderDeviceWindow : BaseWindow
         _model = new GrinderDeviceModel(grinder, _entMan, _proto, _timing, _player);
     }
 
-    private static UIBox2i Around(int centerX, int centerY, int radius)
+    private PixelRoundKey AddRoundKey(UIBox2i art, UIBox2 face, UIBox2 faceDown, UIBox2 icon)
     {
-        return UIBox2i.FromDimensions(centerX - radius, centerY - radius, radius * 2 + 1, radius * 2 + 1);
-    }
-
-    private void Add(Control control, UIBox2i art)
-    {
-        AddChild(control);
-        _layout.Add((control, art));
-    }
-
-    private GrinderKey AddKey(UIBox2i art, UIBox2 face, UIBox2 faceDown, UIBox2 icon)
-    {
-        var key = new GrinderKey
+        return AddKey(new PixelRoundKey
         {
             Atlas = _controls,
             Face = face,
             FaceDown = faceDown,
             Icon = icon,
-        };
-        _keySounds.Attach(key);
-        Add(key, art);
-        return key;
+            LitPrint = GrinderArt.LampGreen,
+        }, art);
     }
 
     private void TurnKnob(GrinderAutoMode mode)
     {
-        _keySounds.PlaySignal(_knobSound);
+        KeySounds.PlaySwitch();
         OnAutoSelected?.Invoke(mode);
     }
 
@@ -274,11 +249,10 @@ public sealed partial class GrinderDeviceWindow : BaseWindow
         if (_model is not { } model)
             return;
 
-        var reduced = _cfg.GetCVar(CCVars.ReducedMotion);
         model.Refresh();
-        _jug.Advance(model, args.DeltaSeconds, reduced);
-        _niche.Advance(model, _jug.Stream, args.DeltaSeconds, reduced);
-        _note.ReducedMotion = reduced;
+        _jug.Advance(model, args.DeltaSeconds, ReducedMotion);
+        _niche.Advance(model, _jug.Stream, args.DeltaSeconds, ReducedMotion);
+        _note.ReducedMotion = ReducedMotion;
         _note.Interactive = !model.Busy;
         UpdateControls(model);
         UpdateNote(model);
@@ -401,14 +375,8 @@ public sealed partial class GrinderDeviceWindow : BaseWindow
         _note.SetRows(_vesselList, _vesselRows);
     }
 
-    protected override DragMode GetDragModeFor(Vector2 relativeMousePos)
+    protected override bool IsOnDevice(Vector2i art)
     {
-        return DragMode.Move;
-    }
-
-    protected override bool HasPoint(Vector2 point)
-    {
-        var art = (Vector2i) (point * UIScale / PixelCanvas.GetScale(UIScale));
         if (NotePaper.Contains(art))
             return true;
 
@@ -421,44 +389,12 @@ public sealed partial class GrinderDeviceWindow : BaseWindow
         return art.X >= left && art.X < BaseEdges - left;
     }
 
-    protected override Vector2 MeasureOverride(Vector2 availableSize)
+    protected override void DrawDevice(PixelCanvas canvas)
     {
-        foreach (var child in Children)
-        {
-            child.Measure(availableSize);
-        }
-
-        return PixelLayout.Box(UIScale, Canvas).Size;
-    }
-
-    protected override Vector2 ArrangeOverride(Vector2 finalSize)
-    {
-        foreach (var (control, art) in _layout)
-        {
-            control.Arrange(PixelLayout.Box(UIScale, art));
-        }
-
-        return finalSize;
-    }
-
-    protected override void Draw(DrawingHandleScreen handle)
-    {
-        base.Draw(handle);
-
-        _probe.Render(handle);
-
-        var canvas = new PixelCanvas(handle, UIScale);
         canvas.Texture(_body, BodyAt.X, BodyAt.Y);
         canvas.Text(_font, GrindAxis - _grindCaptionWidth / 2, CaptionTop, _grindCaption, DarkPrint);
         canvas.Text(_font, JuiceAxis - _juiceCaptionWidth / 2, CaptionTop, _juiceCaption, DarkPrint);
         canvas.Text(_font, LeftAxis - _autoCaptionWidth / 2, AutoCaptionTop, _autoCaption, LightPrint);
         canvas.Region(_controls, _lamp, LampAt.X, LampAt.Y);
-    }
-
-    protected override void ExitedTree()
-    {
-        base.ExitedTree();
-
-        _probe.Release();
     }
 }

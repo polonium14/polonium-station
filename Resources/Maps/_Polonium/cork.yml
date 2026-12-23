@@ -31793,7 +31793,9 @@ entities:
     - type: Physics
       canCollide: False
     - type: Stealth
-      lastVisibility: -1
+      data:
+        changeOnMovement: False
+        visibility: -1
     - type: Godmode
     - type: Visibility
     missingComponents:
@@ -31809,7 +31811,9 @@ entities:
     - type: ApcPowerReceiver
       needsPower: False
     - type: Stealth
-      lastVisibility: 0
+      data:
+        changeOnMovement: False
+        visibility: 0
     missingComponents:
     - Destructible
     - Anchorable
@@ -41037,7 +41041,9 @@ entities:
     - type: Physics
       canCollide: False
     - type: Stealth
-      lastVisibility: -1
+      data:
+        changeOnMovement: False
+        visibility: -1
 - proto: StationMap
   entities:
   - uid: 4415
@@ -43106,7 +43112,9 @@ entities:
       parent: 5654
       pos: 13.513718,4.5490417
     - type: Stealth
-      lastVisibility: 0
+      data:
+        changeOnMovement: False
+        visibility: 0
 - proto: Truncheon
   entities:
   - uid: 3334

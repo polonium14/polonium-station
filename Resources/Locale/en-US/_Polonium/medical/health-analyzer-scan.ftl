@@ -35,6 +35,7 @@ health-analyzer-scan-alert-dead-organ = {$organ}: dead
 health-analyzer-scan-alert-limb = {$limb}: {$severity}
 health-analyzer-scan-alert-fracture = {$limb}: fracture
 health-analyzer-scan-alert-lobotomy = Brain: lobotomized
+health-analyzer-scan-alert-eye-damage = Eyes: damaged ({$value})
 health-analyzer-scan-alert-xeno-embryo = Chest: alien embryo
 health-analyzer-scan-alert-blood = Low blood level: {$value}%
 health-analyzer-scan-alert-unrevivable = Cannot be revived: {$reason}
@@ -101,4 +102,6 @@ health-analyzer-scan-organ-Appendix = Appendix
 
 health-analyzer-scan-damage = Damage
 health-analyzer-scan-damage-limb = Damage · {$limb}
+health-analyzer-scan-threshold-critical = Critical state from {$damage} damage
+health-analyzer-scan-threshold-dead = Death from {$damage} damage
 health-analyzer-scan-chemicals = In the blood

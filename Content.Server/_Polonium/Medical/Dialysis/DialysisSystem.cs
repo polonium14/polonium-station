@@ -1,5 +1,6 @@
 using Content.Server._Polonium.Body;
 using Content.Server.Administration.Logs;
+using Content.Shared._Polonium.Body;
 using Content.Shared._Polonium.Medical.Dialysis;
 using Content.Shared._Polonium.Medical.IV;
 using Content.Shared.Body.Components;
@@ -21,6 +22,7 @@ public sealed partial class DialysisSystem : EntitySystem
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private BloodGroupSystem _bloodGroups = default!;
     [Dependency] private CirculationSystem _circulation = default!;
     [Dependency] private EmagSystem _emag = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
@@ -132,13 +134,6 @@ public sealed partial class DialysisSystem : EntitySystem
         if (!_solutions.ResolveSolution(patient, bloodstream.BloodSolutionName, ref blood))
             return;
 
-        // The patient's own blood always goes back in. Read field by field, BloodstreamComponent only grants read access.
-        var ownBlood = new HashSet<string>();
-        foreach (var reagent in bloodstream.BloodReferenceSolution.Contents)
-        {
-            ownBlood.Add(reagent.Reagent.Prototype);
-        }
-
         var keepMedicine = !_emag.CheckFlag(ent, EmagType.Interaction);
         var budget = ent.Comp.RemovePerSecond * UpdateInterval.TotalSeconds;
         var removals = new List<(ReagentId Reagent, FixedPoint2 Amount)>();
@@ -148,7 +143,8 @@ public sealed partial class DialysisSystem : EntitySystem
             if (budget <= FixedPoint2.Zero)
                 break;
 
-            if (ownBlood.Contains(reagent.Prototype)
+            // The patient's own blood and donor blood that fits go back in; blood of the wrong group is filtered out.
+            if (_bloodGroups.Fits((patient, bloodstream, null), reagent)
                 || !_proto.TryIndex<ReagentPrototype>(reagent.Prototype, out var proto))
                 continue;
 

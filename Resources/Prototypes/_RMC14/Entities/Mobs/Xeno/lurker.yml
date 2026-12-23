@@ -25,6 +25,10 @@
   - type: XenoLight
   - type: XenoInvisibility
     cloakVisibility: 0.10
+  - type: Stealth
+    enabled: false
+    data:
+      changeOnMovement: false
     maxCloakDuration: 30
   - type: XenoLeap
     plasmaCost: 20

@@ -26,6 +26,9 @@
     id: ChefPDA
     ears: ClothingHeadsetService
     belt: ClothingBeltChefFilled
+  storage: # Polonium: the kitchen sells food with a payment terminal
+    back:
+    - PaymentTerminal
   #storage:
     #back:
     #- Stuff

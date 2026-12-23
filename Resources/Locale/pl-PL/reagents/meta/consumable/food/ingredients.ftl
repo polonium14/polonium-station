@@ -26,3 +26,5 @@ reagent-name-capsaicin-oil = Olejek kapsaicynowy
 reagent-desc-capsaicin-oil = Olejek kapsaicynowy to składnik występujący w różnych rodzajach ostrych papryczek.
 reagent-name-frost-oil = olej mroźny
 reagent-desc-frost-oil = Olej mroźny to składnik występujący w papryczkach chilly, rzadkiej mutacji papryki.
+reagent-name-solar-oil = Olej Solarny
+reagent-desc-solar-oil = Lepki, naturalny olej o właściwościach luminescencyjnych, występujący w kwiatach solarnych. Jego egzotermiczny produkt uboczny potrafi ogrzać ciało, a nawet siłą przystosować rośliny do gorętszego otoczenia.

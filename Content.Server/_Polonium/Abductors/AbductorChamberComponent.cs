@@ -35,6 +35,12 @@ public sealed partial class AbductorChamberComponent : Component
     [DataField]
     public int OrderBonus = 1;
 
+    /// <summary>
+    /// How long two specimens stay in each other's bodies after a mind swap.
+    /// </summary>
+    [DataField]
+    public TimeSpan SwapDuration = TimeSpan.FromMinutes(5);
+
     [DataField]
     public SoundSpecifier? StartSound;
 

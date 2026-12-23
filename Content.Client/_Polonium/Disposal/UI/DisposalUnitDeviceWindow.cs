@@ -85,8 +85,8 @@ public sealed class DisposalUnitDeviceWindow : DisposalDeviceWindow
 
         for (var i = 0; i < _lamps.Length; i++)
         {
-            _lamps[i] = new Control { MouseFilter = MouseFilterMode.Pass };
-            AddPart(_lamps[i], UIBox2i.FromDimensions(LampX - 2, LampYs[i] - 2, LampSize + 4, LampSize + 4));
+            var area = UIBox2i.FromDimensions(LampX - 2, LampYs[i] - 2, LampSize + 4, LampSize + 4);
+            _lamps[i] = AddBodyPart(new Control { MouseFilter = MouseFilterMode.Pass }, area);
         }
 
         AddStatusArea(UIBox2i.FromDimensions(4, GaugeY - 2, 92, 5));
@@ -127,53 +127,53 @@ public sealed class DisposalUnitDeviceWindow : DisposalDeviceWindow
             : null);
     }
 
-    protected override void DrawUnit(DisposalDeviceBrush brush, DisposalDeviceModel model)
+    protected override void DrawUnit(PixelCanvas canvas, DisposalDeviceModel model)
     {
-        DrawLever(brush);
-        DrawLamps(brush, model);
-        DrawGauge(brush, model);
-        DrawSlip(brush, model.RouteTag ?? string.Empty, model.RouteTag != null && !model.RouteAllowed);
+        DrawLever(canvas);
+        DrawLamps(canvas, model);
+        DrawGauge(canvas, model);
+        DrawSlip(canvas, model.RouteTag ?? string.Empty, model.RouteTag != null && !model.RouteAllowed);
     }
 
-    private void DrawLever(DisposalDeviceBrush brush)
+    private void DrawLever(PixelCanvas canvas)
     {
-        var travel = (int) MathF.Round(DisposalDeviceArt.Ease(LeverPosition) * (LeverHeight - HandleHeight));
+        var travel = (int) MathF.Round(PixelMath.Ease(LeverPosition) * (LeverHeight - HandleHeight));
         var y = LeverY + travel;
         if (travel > 0)
         {
-            brush.Rect(LeverX + 4, LeverY, 4, travel, DisposalDeviceArt.SteelEdge);
-            brush.Rect(LeverX + 4, LeverY, 1, travel, DisposalDeviceArt.Steel);
-            brush.Rect(LeverX + 7, LeverY, 1, travel, DisposalDeviceArt.Steel);
+            canvas.Rect(LeverX + 4, LeverY, 4, travel, DisposalDeviceArt.SteelEdge);
+            canvas.Rect(LeverX + 4, LeverY, 1, travel, DisposalDeviceArt.Steel);
+            canvas.Rect(LeverX + 7, LeverY, 1, travel, DisposalDeviceArt.Steel);
         }
 
-        brush.Rect(LeverX - 2, y, LeverWidth + 4, HandleHeight, DisposalDeviceArt.RedLow);
-        brush.Rect(LeverX - 2, y, LeverWidth + 4, 7, DisposalDeviceArt.RedMid);
-        brush.Rect(LeverX - 2, y, LeverWidth + 4, 5, DisposalDeviceArt.Red);
-        brush.Rect(LeverX - 1, y + 1, LeverWidth + 2, 1, DisposalDeviceArt.RedHigh);
+        canvas.Rect(LeverX - 2, y, LeverWidth + 4, HandleHeight, DisposalDeviceArt.RedLow);
+        canvas.Rect(LeverX - 2, y, LeverWidth + 4, 7, DisposalDeviceArt.RedMid);
+        canvas.Rect(LeverX - 2, y, LeverWidth + 4, 5, DisposalDeviceArt.Red);
+        canvas.Rect(LeverX - 1, y + 1, LeverWidth + 2, 1, DisposalDeviceArt.RedHigh);
     }
 
-    private void DrawLamps(DisposalDeviceBrush brush, DisposalDeviceModel model)
+    private void DrawLamps(PixelCanvas canvas, DisposalDeviceModel model)
     {
         var ready = model.State == DisposalsPressureState.Ready;
         var dim = BlinkDim;
-        DrawLamp(brush, 0, model.Powered && !ready, RedLit, RedShine, RedOff, LampHalo);
-        DrawLamp(brush, 1, model.Powered && ready, GreenLit, GreenShine, GreenOff, LampHalo);
-        DrawLamp(brush, 2, model.Powered && model.Contents.Count > 0 && model.SinceFlush >= 1f,
+        DrawLamp(canvas, 0, model.Powered && !ready, RedLit, RedShine, RedOff, LampHalo);
+        DrawLamp(canvas, 1, model.Powered && ready, GreenLit, GreenShine, GreenOff, LampHalo);
+        DrawLamp(canvas, 2, model.Powered && model.Contents.Count > 0 && model.SinceFlush >= 1f,
             dim ? BlueDim : BlueLit, dim ? BlueDimShine : BlueShine, BlueOff, dim ? BlueHaloDim : LampHalo);
     }
 
-    private static void DrawLamp(DisposalDeviceBrush brush, int index, bool lit, Color color, Color shine, Color off, float halo)
+    private static void DrawLamp(PixelCanvas canvas, int index, bool lit, Color color, Color shine, Color off, float halo)
     {
         var y = LampYs[index];
         if (lit)
-            brush.Glow(LampX, y, LampSize, color, halo);
+            canvas.Glow(LampX, y, LampSize, color, halo);
 
-        brush.Rect(LampX, y, LampSize, LampSize, lit ? color : off);
+        canvas.Rect(LampX, y, LampSize, LampSize, lit ? color : off);
         if (lit)
-            brush.Rect(LampX, y, LampSize / 2, LampSize / 2, shine);
+            canvas.Rect(LampX, y, LampSize / 2, LampSize / 2, shine);
     }
 
-    private static void DrawGauge(DisposalDeviceBrush brush, DisposalDeviceModel model)
+    private static void DrawGauge(PixelCanvas canvas, DisposalDeviceModel model)
     {
         var ready = model.State == DisposalsPressureState.Ready;
         var lit = !model.Powered ? 0 : ready ? GaugeMarks : (int) (model.Pressure * GaugeMarks + 0.001f);
@@ -181,16 +181,16 @@ public sealed class DisposalUnitDeviceWindow : DisposalDeviceWindow
         {
             var on = i < lit;
             var x = GaugeX + i * 3;
-            brush.Rect(x, GaugeY, 2, 2, !on ? GaugeOff : ready ? GreenLit : RedLit);
+            canvas.Rect(x, GaugeY, 2, 2, !on ? GaugeOff : ready ? GreenLit : RedLit);
             if (on)
-                brush.Rect(x, GaugeY, 2, 1, ready ? GreenShine : RedShine);
+                canvas.Rect(x, GaugeY, 2, 1, ready ? GreenShine : RedShine);
         }
     }
 
     /// <summary>
     /// Two plates meeting on a slanted seam, as in the sprite's flush frames. They stay a little in while pressure builds.
     /// </summary>
-    private void DrawHatch(DisposalDeviceBrush brush)
+    private void DrawHatch(PixelCanvas canvas)
     {
         if (Model is not { } model)
             return;
@@ -207,24 +207,24 @@ public sealed class DisposalUnitDeviceWindow : DisposalDeviceWindow
             var slant = (band - 2) * 5;
             var left = (int) MathF.Round(closed * (mouth.Width / 2f + slant));
             var right = (int) MathF.Round(closed * (mouth.Width / 2f - slant));
-            brush.Rect(mouth.Left, top, left, bandHeight, DisposalDeviceArt.Steel);
-            brush.Rect(mouth.Left + left - 1, top, 1, bandHeight, DisposalDeviceArt.SteelEdge);
-            brush.Rect(mouth.Right - right, top, right, bandHeight, DisposalDeviceArt.Steel);
-            brush.Rect(mouth.Right - right, top, 1, bandHeight, DisposalDeviceArt.SteelEdge);
+            canvas.Rect(mouth.Left, top, left, bandHeight, DisposalDeviceArt.Steel);
+            canvas.Rect(mouth.Left + left - 1, top, 1, bandHeight, DisposalDeviceArt.SteelEdge);
+            canvas.Rect(mouth.Right - right, top, right, bandHeight, DisposalDeviceArt.Steel);
+            canvas.Rect(mouth.Right - right, top, 1, bandHeight, DisposalDeviceArt.SteelEdge);
             if (band == 0)
             {
-                brush.Rect(mouth.Left, top, left - 1, 1, DisposalDeviceArt.SteelHigh);
-                brush.Rect(mouth.Right - right + 1, top, right - 1, 1, DisposalDeviceArt.SteelHigh);
+                canvas.Rect(mouth.Left, top, left - 1, 1, DisposalDeviceArt.SteelHigh);
+                canvas.Rect(mouth.Right - right + 1, top, right - 1, 1, DisposalDeviceArt.SteelHigh);
             }
 
             for (var seam = 9; seam < left - 2; seam += 10)
             {
-                brush.Rect(mouth.Left + seam, top, 1, bandHeight, DisposalDeviceArt.SteelEdge);
+                canvas.Rect(mouth.Left + seam, top, 1, bandHeight, DisposalDeviceArt.SteelEdge);
             }
 
             for (var seam = 9; seam < right - 2; seam += 10)
             {
-                brush.Rect(mouth.Right - seam, top, 1, bandHeight, DisposalDeviceArt.SteelEdge);
+                canvas.Rect(mouth.Right - seam, top, 1, bandHeight, DisposalDeviceArt.SteelEdge);
             }
         }
     }
@@ -237,11 +237,11 @@ public sealed class DisposalUnitDeviceWindow : DisposalDeviceWindow
             return charging ? HatchRest : 0f;
 
         if (age < HatchClose)
-            return DisposalDeviceArt.Steps(age / HatchClose, 4);
+            return PixelMath.Steps(age / HatchClose, 4);
 
         if (age < HatchHold)
             return 1f;
 
-        return 1f - (1f - HatchRest) * DisposalDeviceArt.Steps((age - HatchHold) / (HatchOpen - HatchHold), 4);
+        return 1f - (1f - HatchRest) * PixelMath.Steps((age - HatchHold) / (HatchOpen - HatchHold), 4);
     }
 }

@@ -302,6 +302,8 @@ public sealed partial class PatientScanWindow : FancyWindow
                 : ("health-analyzer-scan-normal", Healthy);
             SetState(BloodState, word, color);
             BloodState.Text = $"{scan.BloodLevel * 100:0}% · {BloodState.Text}";
+            if (scan.BloodGroup is { } group)
+                BloodState.Text = $"{BloodState.Text} · {Loc.GetString(group)}";
             BloodBar.Mode = BarMode.Fill;
             BloodBar.Color = color;
             BloodBar.Target = scan.BloodLevel;
@@ -457,6 +459,9 @@ public sealed partial class PatientScanWindow : FancyWindow
         if (scan.Lobotomized)
             alerts.Add((Loc.GetString("health-analyzer-scan-alert-lobotomy"), false));
 
+        if (scan.EyeDamage > 0)
+            alerts.Add((Loc.GetString("health-analyzer-scan-alert-eye-damage", ("value", scan.EyeDamage)), false));
+
         if (!float.IsNaN(scan.BloodLevel) && scan.BloodLevel < scan.BloodlossThreshold)
             alerts.Add((Loc.GetString("health-analyzer-scan-alert-blood", ("value", $"{scan.BloodLevel * 100:0}")), true));
 
@@ -595,19 +600,13 @@ public sealed partial class PatientScanWindow : FancyWindow
 
             if (tags.Count > 0)
             {
-                var line = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, RectClipContent = true };
-                for (var i = 0; i < tags.Count; i++)
-                {
-                    var tag = new Label { Text = i == 0 ? tags[i] : $" · {tags[i]}", StyleClasses = { "LabelSubText" } };
-                    if (i == 0 && bleeding)
-                    {
-                        tag.FontOverride = _resources.GetFont("/Fonts/NotoSans/NotoSans-Bold.ttf", 12);
-                        tag.FontColorOverride = Critical;
-                    }
+                // Rich text wraps inside the narrow callout column instead of running past the frame.
+                var escaped = tags.Select(FormattedMessage.EscapeText).ToList();
+                if (bleeding)
+                    escaped[0] = $"[color={Critical.ToHex()}][bold]{escaped[0]}[/bold][/color]";
 
-                    line.AddChild(tag);
-                }
-
+                var line = new RichTextLabel { StyleClasses = { "LabelSubText" } };
+                line.SetMessage(FormattedMessage.FromMarkupOrThrow(string.Join(" · ", escaped)));
                 row.AddChild(line);
             }
 
@@ -766,13 +765,15 @@ public sealed partial class PatientScanWindow : FancyWindow
             if (scan.CritThreshold is { } crit)
             {
                 DamageMarks.Marks.Add((crit.Float() / DamageChart.Capacity, Warning));
-                DamageIcons.Icons.Add((crit.Float() / DamageChart.Capacity, _entMan.System<SpriteSystem>().Frame0(CritIcon)));
+                DamageIcons.Icons.Add((crit.Float() / DamageChart.Capacity, _entMan.System<SpriteSystem>().Frame0(CritIcon),
+                    Loc.GetString("health-analyzer-scan-threshold-critical", ("damage", MathF.Round(crit.Float())))));
             }
 
             if (scan.DeadThreshold is { } deadAt)
             {
                 DamageMarks.Marks.Add((deadAt.Float() / DamageChart.Capacity, Critical));
-                DamageIcons.Icons.Add((deadAt.Float() / DamageChart.Capacity, _entMan.System<SpriteSystem>().Frame0(DeadIcon)));
+                DamageIcons.Icons.Add((deadAt.Float() / DamageChart.Capacity, _entMan.System<SpriteSystem>().Frame0(DeadIcon),
+                    Loc.GetString("health-analyzer-scan-threshold-dead", ("damage", MathF.Round(deadAt.Float())))));
             }
 
             DamageValue.Text = $"{MathF.Round(total.Float()):0}";
@@ -859,7 +860,7 @@ public sealed partial class PatientScanWindow : FancyWindow
         return _proto.TryIndex<DamageTypePrototype>(type, out var proto) ? proto.LocalizedName : type;
     }
 
-    private static Color GroupColor(string group)
+    internal static Color GroupColor(string group)
     {
         // Darker than the threshold lines (orange for critical, red for death), so the lines stay readable on top,
         // and dark enough for the white labels.

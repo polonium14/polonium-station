@@ -1,4 +1,4 @@
-atmos-alerts-window-title = Komputer Alarmów Atmosferycznych
+atmos-alerts-window-title = Konsola alarmów atmosferycznych
 atmos-alerts-window-station-name = [color=white][font size=14]{ $stationName }[/font][/color]
 atmos-alerts-window-unknown-location = Nieznana lokalizacja
 atmos-alerts-window-tab-no-alerts = Alarmy
@@ -22,11 +22,11 @@ atmos-alerts-window-silence-alerts = Wycisz alarmy z tego urządzenia
 atmos-alerts-window-label-alert-types = Poziomy alarmów:
 atmos-alerts-window-normal-state = Normalny
 atmos-alerts-window-warning-state = Ostrzeżenie
-atmos-alerts-window-danger-state = Niebezpieczeństwo!
+atmos-alerts-window-danger-state = Zagrożenie!
 atmos-alerts-window-invalid-state = Nieaktywne
 atmos-alerts-window-no-active-alerts = [font size=16][color=white]Brak aktywnych alarmów -[/color] [color={ $color }]Sytuacja normalna[/color][/font]
 atmos-alerts-window-no-data-available = Brak dostępnych danych
 atmos-alerts-window-alerts-being-silenced = Wyciszanie alarmów...
 atmos-alerts-window-toggle-overlays = Przełącz wyświetlanie alarmów
-atmos-alerts-window-flavor-left = Skontaktuj się z technikiem atmosferycznym po pomoc
+atmos-alerts-window-flavor-left = Zwróć się po pomoc do technika atmosferyki
 atmos-alerts-window-flavor-right = v1.8

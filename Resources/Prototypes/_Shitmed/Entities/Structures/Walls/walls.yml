@@ -12,6 +12,8 @@
   - type: Icon
     sprite: _Shitmed/Structures/Walls/abductor_diagonal.rsi
     state: state0
+  - type: Damageable
+    damageModifierSet: AbductorHullMod
 
 - type: entity
   parent: WallShuttle
@@ -25,6 +27,8 @@
   - type: Icon
     sprite: _Shitmed/Structures/Walls/abductor.rsi
     state: full
+  - type: Damageable
+    damageModifierSet: AbductorHullMod
   - type: IconSmooth
     key: walls
     states:

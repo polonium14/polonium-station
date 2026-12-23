@@ -31,7 +31,7 @@ public sealed class LatheTray : Control
         _icons = icons;
         _font = font;
         _label = Loc.GetString("polonium-lathe-tray-label").ToUpperInvariant();
-        _labelWidth = _font.Measure(_label) - 1;
+        _labelWidth = _font.Width(_label);
         MouseFilter = MouseFilterMode.Ignore;
         RectClipContent = true;
     }

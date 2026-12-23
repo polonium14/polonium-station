@@ -35,6 +35,7 @@ health-analyzer-scan-alert-dead-organ = {$organ}: martwy narząd
 health-analyzer-scan-alert-limb = {$limb}: {$severity}
 health-analyzer-scan-alert-fracture = {$limb}: złamanie
 health-analyzer-scan-alert-lobotomy = Mózg: po lobotomii
+health-analyzer-scan-alert-eye-damage = Oczy: uszkodzone ({$value})
 health-analyzer-scan-alert-xeno-embryo = Klatka piersiowa: embrion obcego
 health-analyzer-scan-alert-blood = Niski poziom krwi: {$value}%
 health-analyzer-scan-alert-unrevivable = Nie da się ożywić: {$reason}
@@ -101,4 +102,6 @@ health-analyzer-scan-organ-Appendix = Wyrostek
 
 health-analyzer-scan-damage = Obrażenia
 health-analyzer-scan-damage-limb = Obrażenia · {$limb}
+health-analyzer-scan-threshold-critical = Stan krytyczny od {$damage} obrażeń
+health-analyzer-scan-threshold-dead = Śmierć od {$damage} obrażeń
 health-analyzer-scan-chemicals = We krwi

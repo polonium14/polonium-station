@@ -1,0 +1,106 @@
+- type: entity
+  parent: [ BaseStructureDynamic, StructureWheeled ]
+  id: MooringBuoy
+  name: space buoy
+  description: A powder-actuated pile driver for objects pulled in by the salvage magnet. Wrench it to the object, put an unarmed explosive charge in its breech and set it off. The blast slams the ram down and drives the pile into space, which pins the object in place. A stronger blast holds it longer, one that is too strong tears the buoy apart.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Structures/Specific/Salvage/space_buoy.rsi
+    noRot: true
+    layers:
+    - state: cocked
+      map: [ "base" ]
+    - state: leds-red
+      map: [ "leds" ]
+      shader: unshaded
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.MooringBuoyVisuals.State:
+        base:
+          Idle: { state: cocked }
+          Driving: { state: driving }
+          Pinned: { state: driven }
+          Cocking: { state: cocking }
+        leds:
+          Idle: { state: leds-red }
+          Driving: { state: leds-green }
+          Pinned: { state: leds-green }
+          Cocking: { state: leds-red }
+  - type: InteractionOutline
+  - type: Transform
+    noRot: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+        - InteractImpassable
+  - type: Anchorable
+  - type: MooringBuoy
+    overloadDamage:
+      types:
+        Blunt: 500
+  - type: ItemSlots
+    slots:
+      charge:
+        whitelist:
+          components:
+          - ExplodeOnTrigger
+          - PayloadCase
+        blacklist:
+          components:
+          - ActiveTimerTrigger
+        whitelistFailPopup: mooring-buoy-not-a-charge
+        lockedFailPopup: mooring-buoy-chamber-locked
+  - type: ContainerContainer
+    containers:
+      charge: !type:ContainerSlot
+  - type: Damageable
+    damageModifierSet: SteelMod
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:EmptyContainersBehaviour
+        containers:
+        - charge
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+  - type: GuideHelp
+    guides:
+    - Salvage
+
+- type: entity
+  id: MooringBuoyExhaust
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.55
+  - type: Sprite
+    sprite: _Polonium/Effects/space_buoy_exhaust.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: exhaust
+  - type: Tag
+    tags:
+    - HideContextMenu

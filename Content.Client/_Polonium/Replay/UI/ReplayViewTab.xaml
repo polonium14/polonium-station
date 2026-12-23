@@ -1,0 +1,27 @@
+<ui:ReplayViewTab xmlns="https://spacestation14.io"
+                  xmlns:ui="clr-namespace:Content.Client._Polonium.Replay.UI"
+                  Orientation="Vertical">
+    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+        <BoxContainer Orientation="Vertical" Margin="6 4" SeparationOverride="2">
+            <Label Text="{Loc 'replay-viewer-view-ghosts'}" StyleClasses="LabelKeyText" />
+            <CheckBox Name="OtherGhostsCheck" Text="{Loc 'replay-viewer-view-other-ghosts'}" />
+            <CheckBox Name="OwnGhostCheck" Text="{Loc 'replay-viewer-view-own-ghost'}" />
+
+            <Label Text="{Loc 'replay-viewer-view-chat'}" StyleClasses="LabelKeyText" Margin="0 8 0 0" />
+            <CheckBox Name="BubblesCheck" Text="{Loc 'replay-viewer-view-bubbles-everywhere'}" />
+            <RichTextLabel Name="BubblesDescription" Margin="28 0 0 4" />
+            <CheckBox Name="NearbyChatCheck" Text="{Loc 'replay-viewer-view-nearby-chat'}" />
+            <RichTextLabel Name="NearbyChatDescription" Margin="28 0 0 4" />
+
+            <Label Text="{Loc 'replay-viewer-view-image'}" StyleClasses="LabelKeyText" Margin="0 8 0 0" />
+            <CheckBox Name="NamesCheck" Text="{Loc 'replay-viewer-view-names'}" />
+            <CheckBox Name="LightingCheck" Text="{Loc 'replay-viewer-view-lighting'}" />
+            <RichTextLabel Name="LightingDescription" Margin="28 0 0 4" />
+            <CheckBox Name="FovCheck" Text="{Loc 'replay-viewer-view-fov'}" />
+            <RichTextLabel Name="FovDescription" Margin="28 0 0 4" />
+
+            <Label Text="{Loc 'replay-viewer-view-keys'}" StyleClasses="LabelKeyText" Margin="0 8 0 0" />
+            <GridContainer Name="KeysGrid" Columns="2" HSeparationOverride="12" Margin="4 0 0 0" />
+        </BoxContainer>
+    </ScrollContainer>
+</ui:ReplayViewTab>

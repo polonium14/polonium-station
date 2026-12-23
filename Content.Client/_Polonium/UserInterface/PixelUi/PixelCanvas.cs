@@ -5,34 +5,42 @@ using Robust.Client.Graphics;
 namespace Content.Client._Polonium.UserInterface.PixelUi;
 
 /// <summary>
-/// Draws pixel art inside a control. Coordinates are art pixels: one texel of a texture,
-/// shown as a whole number of screen pixels so that nothing is ever blurred or uneven.
+/// Draws pixel art inside a control. Coordinates are art pixels, see <see cref="PixelLayout"/>.
 /// </summary>
-public readonly struct PixelCanvas
+public readonly partial struct PixelCanvas
 {
-    private const int DigitWidth = 8;
-    private const int DigitHeight = 14;
-    private const int DigitAdvance = 11;
-    private const int ColonAdvance = 5;
-    private const int GhostDigit = 10;
-    private const int ColonCell = 11;
+    private readonly int _originX;
+    private readonly int _originY;
 
-    private readonly DrawingHandleScreen _handle;
+    /// <summary>
+    /// The handle the canvas draws with, for the rare thing it has no method for.
+    /// </summary>
+    public readonly DrawingHandleScreen Handle;
 
+    /// <summary>
+    /// Screen pixels per art pixel.
+    /// </summary>
     public readonly int Scale;
 
-    public PixelCanvas(DrawingHandleScreen handle, float uiScale)
+    public PixelCanvas(DrawingHandleScreen handle, float uiScale) : this(handle, PixelLayout.GetScale(uiScale), 0, 0)
     {
-        _handle = handle;
-        Scale = GetScale(uiScale);
+    }
+
+    private PixelCanvas(DrawingHandleScreen handle, int scale, int originX, int originY)
+    {
+        Handle = handle;
+        Scale = scale;
+        _originX = originX;
+        _originY = originY;
     }
 
     /// <summary>
-    /// How many screen pixels one art pixel covers at the given interface scale.
+    /// A canvas whose coordinates start at the given point of this one, for a part that is drawn
+    /// in its own coordinates wherever it stands.
     /// </summary>
-    public static int GetScale(float uiScale)
+    public PixelCanvas Offset(int x, int y)
     {
-        return Math.Max(1, (int) MathF.Round(2f * uiScale));
+        return new PixelCanvas(Handle, Scale, _originX + x, _originY + y);
     }
 
     /// <summary>
@@ -41,7 +49,7 @@ public readonly struct PixelCanvas
     public void Rect(int x, int y, int width, int height, Color color)
     {
         if (width > 0 && height > 0)
-            _handle.DrawRect(Box(x, y, width, height), color);
+            Handle.DrawRect(Area(x, y, width, height), color);
     }
 
     /// <summary>
@@ -49,7 +57,7 @@ public readonly struct PixelCanvas
     /// </summary>
     public void Texture(Texture texture, int x, int y, Color? modulate = null)
     {
-        _handle.DrawTextureRect(texture, Box(x, y, texture.Width, texture.Height), modulate);
+        Handle.DrawTextureRect(texture, Area(x, y, texture.Width, texture.Height), modulate);
     }
 
     /// <summary>
@@ -66,7 +74,7 @@ public readonly struct PixelCanvas
     public void Stretch(Texture texture, UIBox2 source, int x, int y, int width, int height, Color? modulate = null)
     {
         if (width > 0 && height > 0)
-            _handle.DrawTextureRectRegion(texture, Box(x, y, width, height), source, modulate);
+            Handle.DrawTextureRectRegion(texture, Area(x, y, width, height), source, modulate);
     }
 
     /// <summary>
@@ -87,44 +95,29 @@ public readonly struct PixelCanvas
     }
 
     /// <summary>
-    /// Draws one line of text with its top left corner at the given point.
+    /// Draws one line of text with the top left corner of its line at the given point.
     /// </summary>
     public void Text(PixelFont font, int x, int y, ReadOnlySpan<char> text, Color color)
     {
-        var position = new Vector2(x * Scale, y * Scale);
-        _handle.DrawString(font.Font, position, text, font.Scale * Scale, color);
+        Handle.DrawString(font.Font, Point(x, y), text, font.Scale * Scale, color);
     }
 
     /// <summary>
-    /// Draws a seven-segment readout from a strip of white digit cells. Unlit segments stay visible in the ghost colour.
+    /// Draws one line of text with the tops of its capital letters on the given row.
     /// </summary>
-    public void Segments(Texture cells, int x, int y, ReadOnlySpan<char> text, Color lit, Color ghost)
+    public void TextAtCaps(PixelFont font, int x, int capTop, ReadOnlySpan<char> text, Color color)
     {
-        foreach (var character in text)
-        {
-            if (character == ':')
-            {
-                Region(cells, Cell(ColonCell), x - 2, y, lit);
-                x += ColonAdvance;
-                continue;
-            }
-
-            Region(cells, Cell(GhostDigit), x, y, ghost);
-            if (character is >= '0' and <= '9')
-                Region(cells, Cell(character - '0'), x, y, lit);
-
-            x += DigitAdvance;
-        }
+        Text(font, x, capTop - font.CapTop, text, color);
     }
 
     /// <summary>
     /// Draws an entity's sprite centred on the given point.
     /// </summary>
     /// <param name="spriteScale">Art pixels per pixel of the sprite, separately across and down.</param>
-    public void Entity(EntityUid uid, SpriteComponent sprite, int centerX, int centerY, Vector2 spriteScale, Direction direction = Direction.South)
+    /// <param name="turn">How far the sprite is turned clockwise.</param>
+    public void Entity(EntityUid uid, SpriteComponent sprite, int centerX, int centerY, Vector2 spriteScale, Direction direction = Direction.South, Angle turn = default)
     {
-        var position = new Vector2(centerX * Scale, centerY * Scale);
-        _handle.DrawEntity(uid, position, spriteScale * Scale, Angle.Zero, overrideDirection: direction, sprite: sprite);
+        Handle.DrawEntity(uid, Point(centerX, centerY), spriteScale * Scale, -turn, overrideDirection: direction, sprite: sprite);
     }
 
     /// <summary>
@@ -167,11 +160,6 @@ public readonly struct PixelCanvas
         }
     }
 
-    private static UIBox2 Cell(int index)
-    {
-        return UIBox2.FromDimensions(index * DigitWidth, 0f, DigitWidth, DigitHeight);
-    }
-
     private static (int SourceStart, int SourceSize, int Start, int Size) Slice(int index, int near, int far, int source, int size)
     {
         return index switch
@@ -182,8 +170,13 @@ public readonly struct PixelCanvas
         };
     }
 
-    private UIBox2 Box(int x, int y, int width, int height)
+    private Vector2 Point(int x, int y)
     {
-        return UIBox2.FromDimensions(x * Scale, y * Scale, width * Scale, height * Scale);
+        return new Vector2((x + _originX) * Scale, (y + _originY) * Scale);
+    }
+
+    private UIBox2 Area(int x, int y, int width, int height)
+    {
+        return UIBox2.FromDimensions((x + _originX) * Scale, (y + _originY) * Scale, width * Scale, height * Scale);
     }
 }

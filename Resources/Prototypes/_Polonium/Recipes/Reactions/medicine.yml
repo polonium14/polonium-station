@@ -40,3 +40,15 @@
       amount: 1
   products:
     Perfluorodecalin: 2
+
+# Poppy juice from botany refined into morphine, so morphine needs both departments.
+- type: reaction
+  id: Morphine
+  minTemp: 370
+  reactants:
+    Opium:
+      amount: 2
+    Ethanol:
+      amount: 1
+  products:
+    Morphine: 2

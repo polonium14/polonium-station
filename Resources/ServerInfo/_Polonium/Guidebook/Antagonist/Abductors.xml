@@ -17,7 +17,9 @@
   </Box>
   Każda abdukcja zaczyna się przy [bold]konsoli obserwacyjnej[/bold], która pokazuje stację oczami jej własnych kamer. Porywacz wybiera przez nią miejsce lądowania i schodzi tam albo wysyła każdego, kto stoi na telepadzie. Z tej samej konsoli wyznacza też punkt, w którym pojawią się odesłane okazy. Lądowania nie da się ukryć, ponieważ w wybranym miejscu chwilę wcześniej widać ładujący się teleport.
 
-  [bold]Pałka porywacza[/bold] ma cztery tryby, które przełącza się, używając jej w ręce. Ogłuszanie odbiera ofierze siły, aż ta upadnie. Obezwładnioną można uśpić i skuć kajdankami, żeby nie uciekła po przebudzeniu. Czwarty tryb zakłada jej znacznik, dzięki któremu porywacz ściąga ją na telepad prosto z konsoli.
+  Do jednej konsoli mogą podłączyć się obaj porywacze. Pierwszy steruje teleportem i gruczołami. Drugi ma własny podgląd, którym swobodnie się rozgląda, ale niczego nie uruchomi. Żeby przejąć sterowanie, musi wyjść z podglądu i usiąść do zwolnionej konsoli jeszcze raz. Obaj widzą, gdzie patrzy partner, bo znacznik sterującego i znacznik patrzącego mają inny kształt.
+
+  [bold]Pałka porywacza[/bold] ma cztery tryby, które przełącza się, używając jej w ręce. Ogłuszanie odbiera ofierze siły i dopiero trzecie trafienie zwala ją z nóg. Obezwładnioną można uśpić, do czego też trzeba trzech trafień, i skuć kajdankami, żeby nie uciekła po przebudzeniu. Czwarty tryb zakłada jej znacznik, dzięki któremu porywacz ściąga ją na telepad prosto z konsoli.
 
   <Box>
     <GuideEntityEmbed Entity="AbductorOperatingTable" Caption="stół operacyjny"/>
@@ -35,10 +37,42 @@
   </Box>
   Za każdy zbadany okaz Wydział płaci kredytami. Dopłaca za czystą robotę, czyli za okaz, który opuszcza komorę bez otwartych ran i krwawienia. Drugą premię przynosi [bold]zamówienie statku-matki[/bold], które przychodzi, gdy na pokładzie zjawia się nowy okaz. Statek-matka życzy sobie wtedy wymiany któregoś narządu na nowy z biofabrykatora medycznego albo przeszczepu kończyny od innego okazu, który akurat leży na statku. Kredyty wydaje się w katalogu [bold]konsoli statku[/bold], gdzie czeka sprzęt, o którego przeznaczenie nikt w Wydziale nie pyta.
 
+  ## Hipotezy Kuratora
+  Zapełniony rejestr to dopiero pierwszy etap. Potem Kurator przysyła porywaczom [bold]hipotezy[/bold] o załodze, po jednej naraz, i każda trafia na listę ich celów. Za potwierdzoną hipotezę Wydział płaci kredytami i od razu szykuje następną, więc badania trwają do końca zmiany. Kurator przysyła tylko takie hipotezy, które w danej chwili da się sprawdzić. Gdy nie ma żadnej, czeka. Jeśli hipoteza przestanie być możliwa już po otrzymaniu, można ją po pięciu minutach odrzucić z menu konsoli statku.
+
+  Większość hipotez sprawdza się [bold]impulsem[/bold] z konsoli obserwacyjnej. Porywacz naprowadza oko na okaz z rejestru i jego gruczoł działa od razu, zamiast czekać na własny rytm. Kurator chce wiedzieć, co się stanie, gdy gruczoł odezwie się w tłumie, na oczach ochrony albo u kogoś, kto jest zupełnie sam. Impuls zdradza się różowym błyskiem spod ubrania nosiciela, który widzą wszyscy w pobliżu. Po każdym impulsie gruczoł musi dwie minuty odpocząć.
+
+  Niektóre hipotezy pozwalają na [bold]zamianę umysłów[/bold]. Porywacz wkłada jeden okaz z rejestru do komory badawczej, drugi trzyma obok na pokładzie i uruchamia zamianę z menu komory. Oba okazy wracają na stację w cudzych ciałach. Po pięciu minutach umysły same wracają na miejsce. Każdy zamieniony dowiaduje się o wszystkim zaraz po przebudzeniu.
+
+  Na koniec rundy Kurator wystawia załodze stacji werdykt. Pisze go z tego, co faktycznie się wydarzyło: ile okazów trafiło do rejestru, ile hipotez potwierdzono i czy załoga dobrała się do statku albo do samych badaczy.
+
+  ## Napęd statku
+  <Box>
+    <GuideEntityEmbed Entity="AbductorDriveConsole" Caption="konsola napędu"/>
+  </Box>
+  Statek nie ma sterów. Zamiast nich ma [bold]konsolę napędu[/bold], która ukrywa statek przed radarami stacji i potrafi przenieść go skokiem w losowe miejsce wokół stacji. Jedno i drugie zużywa ładunek.
+
+  Ładunek pochodzi z gruczołów. Każdy żywy nosiciel czynnego gruczołu stale zasila napęd. Zbadany okaz i potwierdzona hipoteza dokładają większą porcję naraz. W potrzebie można też spalić na konsoli kredyty statku.
+
+  Maskowanie pobiera ładunek przez cały czas, gdy jest włączone. Im dalej od stacji stoi statek, tym więcej go zużywa. Kiedy ładunek spadnie do zera, maskowanie gaśnie samo i statek pojawia się na radarach. Jeśli pozostanie widoczny dłużej, stacja usłyszy komunikat o niezidentyfikowanym obiekcie. Skok kosztuje sporo ładunku i po każdym napęd musi ostygnąć. W czasie skoku nie działa konsola obserwacyjna ani powrót na statek.
+
+  ## Rezonans
+  Po kilku potwierdzonych hipotezach Kurator zleca porywaczom największe badanie całej wyprawy. [bold]Rezonans[/bold] uruchamia się z konsoli napędu. Wymaga prawie pełnego ładunku i zużywa cały, jaki jest. Przez kilka minut wszystkie czynne gruczoły na stacji odzywają się falami, jednocześnie i bez odpoczynku. Odpowiadają także te, które zdążyły się już wyczerpać. Pierwsza fala przychodzi dopiero po chwili.
+
+  Rezonansu nie da się ukryć. Maskowanie gaśnie na cały czas jego trwania, statek nie może skoczyć i stacja od razu słyszy komunikat o sygnale. Zniszczenie konsoli napędu urywa rezonans. Statek zostaje wtedy bez maskowania i bez skoków. Rezonans gaśnie też sam, gdy na stacji nie zostanie żaden żywy nosiciel czynnego gruczołu. Nieudaną próbę można powtórzyć po ponownym naładowaniu napędu. Po udanym rezonansie hipotezy przychodzą dalej jak wcześniej.
+
   ## Po powrocie na stację
   Ofiara abdukcji budzi się na stacji z bólem głowy i luką w pamięci. Nie pamięta statku ani tych, którzy ją zabrali, za to nie potrafi się pozbyć jednej natrętnej myśli, która od tej chwili jest jej celem. Najczęściej to niegroźna obsesja i ofiara pozostaje zwykłym członkiem załogi. Bywa, że myśl pozwala jej działać na własną rękę, w wyjątkowych przypadkach zwraca ją przeciwko stacji. Co dokładnie ją obowiązuje, zawsze widać w oknie postaci.
 
-  Gruczoł pracuje w ciele jak serce i zostaje w nim, dopóki ktoś go nie wyjmie. Chirurg może zastąpić go zwykłym sercem i wtedy ustaje wszystko, co gruczoł robił.
+  Gruczoł pracuje w ciele jak serce i zostaje w nim, dopóki ktoś go nie wyjmie. Chirurg może zastąpić go zwykłym sercem i wtedy ustaje wszystko, co gruczoł robił. Razem z gruczołem znika też możliwość wysyłania do niego impulsów ze statku.
+
+  Wyjęty gruczoł, który pracował w czyimś ciele, jest cenny dla stacji. Naukowiec może przyłożyć go do serwera badań i zamienić na punkty badań, dział zaopatrzenia sprzeda go drożej niż zwykły organ. Gruczoł, który nigdy nie pracował, serwerowi na nic się nie przyda.
+
+  Każdy wycięty gruczoł szkodzi też samym porywaczom. Ich statek żywi się sygnałem gruczołów i bez niego traci maskowanie. Odsłonięty statek widać na skanerze mas, więc można do niego dolecieć.
+
+  Komunikat o silnym sygnale z obiektu przy stacji oznacza rezonans. Dopóki trwa, gruczoły wszystkich nosicieli działają raz za razem. Każdy wycięty gruczoł osłabia kolejne fale. Rezonans urywa też zniszczenie konsoli napędu na statku porywaczy, który przez cały ten czas widać na skanerze mas.
+
+  Kto obudzi się w cudzym ciele, ten padł ofiarą zamiany umysłów. Stan mija sam po kilku minutach i każdy wraca wtedy do własnego ciała, w takim stanie, w jakim zostawił je tymczasowy lokator.
 
   [color=#ffa500]Uwaga.[/color] Statek porywaczy naprawdę stoi przy stacji i da się na niego dostać. Na radarze widać go do chwili, w której jego załoga postanowi się ukryć. Kto znajdzie drogę na pokład, może zakończyć badania na dobre.
 </Document>

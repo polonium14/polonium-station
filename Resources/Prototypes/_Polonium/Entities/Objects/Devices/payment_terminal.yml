@@ -1,0 +1,38 @@
+- type: entity
+  parent: BaseItem
+  id: PaymentTerminal
+  name: payment terminal
+  description: A handheld card reader. Type in the amount, then the customer taps their ID card and enters the PIN.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Devices/payment_terminal.rsi
+    layers:
+    - state: icon
+    - state: screen
+      shader: unshaded
+      color: "#5aaf6c"
+      map: [ "enum.PaymentTerminalVisualLayers.Screen" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PaymentTerminalVisuals.Screen:
+        enum.PaymentTerminalVisualLayers.Screen:
+          Idle: { color: "#5aaf6c" }
+          Waiting: { color: "#ffc844" }
+          Paid: { color: "#55ff66" }
+          Error: { color: "#ff4a4a" }
+  - type: Item
+    sprite: _Polonium/Objects/Devices/payment_terminal.rsi
+    size: Small
+  - type: PaymentTerminal
+  - type: ActivatableUI
+    key: enum.PaymentTerminalUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.PaymentTerminalUiKey.Key:
+        type: PaymentTerminalBoundUserInterface
+  - type: GuideHelp
+    guides:
+    - Economy
+  - type: StaticPrice
+    price: 75

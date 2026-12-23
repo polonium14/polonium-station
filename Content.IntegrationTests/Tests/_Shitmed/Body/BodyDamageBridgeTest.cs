@@ -486,7 +486,7 @@ public sealed class BodyDamageBridgeTest : GameTest
     }
 
     [Test]
-    public async Task UntargetedHealingDistributesToOrgansTheSameWayUntargetedDamageDoes()
+    public async Task UntargetedHealingGoesOnlyToDamagedLimbs()
     {
         var pair = Pair;
         var server = pair.Server;
@@ -516,13 +516,20 @@ public sealed class BodyDamageBridgeTest : GameTest
         var sDamageable = server.ResolveDependency<IEntitySystemManager>().GetEntitySystem<DamageableSystem>();
         var sProtoMan = server.ResolveDependency<IPrototypeManager>();
 
+        // Only the arm is hurt; the organ->mob sync puts the same damage on the mob.
         await server.WaitPost(() =>
         {
             var proto = sProtoMan.Index(BluntDamageType);
-            // Untargeted damage first, normalized onto both organs - Arm (weight 0.3) gets
-            // 20*0.3/1.3 = 4.61, Torso (anchor) soaks the remainder 15.39, matching
-            // UntargetedDamageAppliesWeightedByPartType.
-            sDamageable.TryChangeDamage(victim, new DamageSpecifier(proto, FixedPoint2.New(20)));
+            sDamageable.TryChangeDamage(arm, new DamageSpecifier(proto, FixedPoint2.New(8.7)), ignoreResistances: true);
+        });
+
+        await pair.RunTicksSync(5);
+
+        // Untargeted heal with no origin, the call shape HealthChangeEntityEffectSystem uses for chems.
+        await server.WaitPost(() =>
+        {
+            var proto = sProtoMan.Index(BluntDamageType);
+            sDamageable.TryChangeDamage(victim, new DamageSpecifier(proto, FixedPoint2.New(-5)), ignoreResistances: true);
         });
 
         await pair.RunTicksSync(5);
@@ -531,18 +538,18 @@ public sealed class BodyDamageBridgeTest : GameTest
         {
             Assert.Multiple(() =>
             {
-                Assert.That(sDamageable.GetTotalDamage(torso), Is.EqualTo(FixedPoint2.New(15.39)));
-                Assert.That(sDamageable.GetTotalDamage(arm), Is.EqualTo(FixedPoint2.New(4.61)));
-                Assert.That(sDamageable.GetTotalDamage(victim), Is.EqualTo(FixedPoint2.New(20)));
+                Assert.That(sDamageable.GetTotalDamage(arm), Is.EqualTo(FixedPoint2.New(3.7)),
+                    "The whole heal belongs to the only damaged limb; the healthy torso must not waste a share of it.");
+                Assert.That(sDamageable.GetTotalDamage(torso), Is.EqualTo(FixedPoint2.Zero));
+                Assert.That(sDamageable.GetTotalDamage(victim), Is.EqualTo(FixedPoint2.New(3.7)));
             });
         });
 
+        // Damage on both limbs, then a heal smaller than the total: the limbs must still add up to the mob.
         await server.WaitPost(() =>
         {
             var proto = sProtoMan.Index(BluntDamageType);
-            // Untargeted HEAL, no origin - the exact call shape HealthChangeEntityEffectSystem
-            // uses for a chem like Bicaridine (TryChangeDamage on the mob directly, no
-            // TargetingComponent-bearing origin).
+            sDamageable.TryChangeDamage(victim, new DamageSpecifier(proto, FixedPoint2.New(20)));
             sDamageable.TryChangeDamage(victim, new DamageSpecifier(proto, FixedPoint2.New(-10)), ignoreResistances: true);
         });
 
@@ -552,12 +559,7 @@ public sealed class BodyDamageBridgeTest : GameTest
         {
             Assert.Multiple(() =>
             {
-                Assert.That(sDamageable.GetTotalDamage(torso), Is.EqualTo(FixedPoint2.New(7.69)),
-                    "Torso (anchor) should have healed by the remainder 7.70 - it should NOT still show its pre-heal damage while the mob reads a lower total.");
-                Assert.That(sDamageable.GetTotalDamage(arm), Is.EqualTo(FixedPoint2.New(2.31)),
-                    "Arm (weight 0.3) should have healed by 2.30, same normalized weighting the deal side uses.");
-                Assert.That(sDamageable.GetTotalDamage(victim), Is.EqualTo(FixedPoint2.New(10)),
-                    "The mob's own pool should reflect the full nominal heal, same as before this fix - the bug was organs never seeing any of it, not the mob's own number being wrong.");
+                Assert.That(sDamageable.GetTotalDamage(victim), Is.EqualTo(FixedPoint2.New(13.7)));
                 Assert.That(sDamageable.GetTotalDamage(torso) + sDamageable.GetTotalDamage(arm),
                     Is.EqualTo(sDamageable.GetTotalDamage(victim)));
             });

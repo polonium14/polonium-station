@@ -32,7 +32,7 @@ public sealed partial class SharedSnailSprintSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<SnailSprintComponent, ComponentStartup>(OnComponentStartup);
+        SubscribeLocalEvent<SnailSprintComponent, MapInitEvent>(OnMapInit); // Polonium: actions can only be added after map init
         SubscribeLocalEvent<SnailSprintComponent, ComponentShutdown>(OnCompRemove);
         SubscribeLocalEvent<SnailSprintComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovespeed);
         SubscribeLocalEvent<SnailSprintComponent, SnailSprintActionEvent>(OnSnailSprintAction);
@@ -42,7 +42,7 @@ public sealed partial class SharedSnailSprintSystem : EntitySystem
     /// <summary>
     ///     Gives the action to the entity
     /// </summary>
-    private void OnComponentStartup(Entity<SnailSprintComponent> ent, ref ComponentStartup args)
+    private void OnMapInit(Entity<SnailSprintComponent> ent, ref MapInitEvent args)
     {
         _actionsSystem.AddAction(ent.Owner, ref ent.Comp.ActionEntity, ent.Comp.Action);
     }

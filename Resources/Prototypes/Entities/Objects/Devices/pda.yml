@@ -198,6 +198,7 @@
         - id: NanoTaskCartridge
         - id: NewsReaderCartridge
         - id: LogiAppCartridge # Polonium: parcel notifications
+        - id: NanoBankCartridge # Polonium: personal bank account
   - type: ActivatableUI
     key: enum.PdaUiKey.Key
     singleUser: true
@@ -267,6 +268,8 @@
         - id: NewsReaderCartridge
         - id: WantedListCartridge
         - id: LogiAppCartridge # Polonium: parcel notifications
+        - id: NanoBankCartridge # Polonium: personal bank account
+        - id: FinesCartridge # Polonium: Security issues fines
 
 - type: entity
   parent: BasePDA
@@ -283,6 +286,7 @@
         - id: NewsReaderCartridge
         - id: MedTekCartridge
         - id: LogiAppCartridge # Polonium: parcel notifications
+        - id: NanoBankCartridge # Polonium: personal bank account
 
 - type: entity
   parent: BasePDA
@@ -545,6 +549,7 @@
         - id: CrewManifestCartridge
         - id: NewsReaderCartridge
         - id: LogiAppCartridge # Polonium: parcel notifications
+        - id: NanoBankCartridge # Polonium: personal bank account
   - type: PermanentStatusEffects # for random sentience event
     statusEffects:
     - TraitStatusEffectMuted
@@ -612,6 +617,7 @@
         - id: NewsReaderCartridge
         - id: AstroNavCartridge
         - id: LogiAppCartridge # Polonium: parcel notifications
+        - id: NanoBankCartridge # Polonium: personal bank account
 
 - type: entity
   parent: BasePDA
@@ -659,6 +665,7 @@
         - id: NewsReaderCartridge
         - id: AstroNavCartridge
         - id: LogiAppCartridge # Polonium: parcel notifications
+        - id: NanoBankCartridge # Polonium: personal bank account
 
 - type: entity
   parent: BasePDA
@@ -1055,6 +1062,8 @@
         - id: WantedListCartridge
         - id: LogProbeCartridge
         - id: LogiAppCartridge # Polonium: parcel notifications
+        - id: NanoBankCartridge # Polonium: personal bank account
+        - id: FinesCartridge # Polonium: Security issues fines
 
 - type: entity
   parent: BaseSecurityPDA
@@ -1130,6 +1139,7 @@
         - id: AstroNavCartridge
         - id: PlantScanCartridge # Mira Sector
         - id: LogiAppCartridge # Polonium: parcel notifications
+        - id: NanoBankCartridge # Polonium: personal bank account
 
 - type: entity
   parent: CentcomPDA
@@ -1144,6 +1154,7 @@
     maxScanRange: null
     scanDelay: 0
     silent: true
+    cancelOnDrop: false
   - type: CartridgeLoader
     notificationsEnabled: false
   - type: EntityTableContainerFill
@@ -1160,6 +1171,7 @@
         - id: AstroNavCartridge
         - id: PlantScanCartridge # Mira Sector
         - id: LogiAppCartridge # Polonium: parcel notifications
+        - id: NanoBankCartridge # Polonium: personal bank account
   - type: Tag #  Ignore Chameleon tags
     tags:
     - DoorBumpOpener
@@ -1248,7 +1260,7 @@
 
 - type: entity
   parent: ClearPDA
-  id: PrisonerPDA # This mostly just exists for the sake of the chameleon UI giving a clear PDA with a prisoner ID
+  id: PrisonerPDA # "real" prisoners generally lack a PDA entirely, so this mostly just exists so that PrisonerChameleonOutfit doesn't just leave the PDA as-is
   suffix: Prisoner
   components:
   - type: Pda
@@ -1289,6 +1301,7 @@
         - id: NotekeeperCartridge
         - id: NanoTaskCartridge
         - id: LogiAppCartridge # Polonium: parcel notifications
+        - id: NanoBankCartridge # Polonium: personal bank account
 
 - type: entity
   parent: [ SyndiPDA, BaseSyndicateContraband ]
@@ -1329,6 +1342,7 @@
         - id: NanoTaskCartridge
         - id: MedTekCartridge
         - id: LogiAppCartridge # Polonium: parcel notifications
+        - id: NanoBankCartridge # Polonium: personal bank account
 
 - type: entity
   parent: [ SyndiOperativePDA, BaseSyndicateContraband ]
@@ -1380,6 +1394,7 @@
         - id: AstroNavCartridge
         - id: PlantScanCartridge # Mira Sector
         - id: LogiAppCartridge # Polonium: parcel notifications
+        - id: NanoBankCartridge # Polonium: personal bank account
 
 - type: entity
   parent: ERTLeaderPDA
@@ -1571,6 +1586,8 @@
         - id: WantedListCartridge
         - id: LogProbeCartridge
         - id: LogiAppCartridge # Polonium: parcel notifications
+        - id: NanoBankCartridge # Polonium: personal bank account
+        - id: FinesCartridge # Polonium: Security issues fines
 
 - type: entity
   parent: BaseMedicalPDA
@@ -1602,6 +1619,8 @@
         - id: WantedListCartridge
         - id: MedTekCartridge
         - id: LogiAppCartridge # Polonium: parcel notifications
+        - id: NanoBankCartridge # Polonium: personal bank account
+        - id: FinesCartridge # Polonium: Security issues fines
 
 - type: entity
   parent: ClownPDA

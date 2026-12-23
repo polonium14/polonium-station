@@ -1,6 +1,8 @@
 using System.Text;
 using Content.Shared._Polonium.Body;
 using Content.Shared.Chat;
+using Content.Shared.StatusEffectNew;
+using Content.Shared.StatusEffectNew.Components;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
 
@@ -31,6 +33,7 @@ public sealed partial class HearingLossComponent : Component
 public sealed partial class HearingSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private StatusEffectsSystem _status = default!;
 
     /// <summary>
     /// Share of letters a deaf listener still makes out right next to the speaker.
@@ -52,6 +55,7 @@ public sealed partial class HearingSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<HearingLossComponent, ListenerHearsMessageEvent>(OnHears);
+        SubscribeLocalEvent<StatusEffectContainerComponent, ListenerHearsMessageEvent>(OnDeafenedHears);
     }
 
     /// <summary>
@@ -83,10 +87,29 @@ public sealed partial class HearingSystem : EntitySystem
 
     private void OnHears(Entity<HearingLossComponent> ent, ref ListenerHearsMessageEvent args)
     {
+        ApplyHearing(ref args, ent.Comp.Deaf || IsDeafened(ent), ent.Comp.Garble);
+    }
+
+    /// <summary>
+    /// A deafening status effect on someone whose ears are fine. With damaged ears <see cref="OnHears"/> handles it.
+    /// </summary>
+    private void OnDeafenedHears(Entity<StatusEffectContainerComponent> ent, ref ListenerHearsMessageEvent args)
+    {
+        if (!HasComp<HearingLossComponent>(ent) && IsDeafened(ent))
+            ApplyHearing(ref args, true, 0f);
+    }
+
+    private bool IsDeafened(EntityUid listener)
+    {
+        return _status.HasEffectComp<DeafenedStatusEffectComponent>(listener);
+    }
+
+    private void ApplyHearing(ref ListenerHearsMessageEvent args, bool deaf, float garble)
+    {
         var chance = args.Channel switch
         {
-            ChatChannel.Radio => ent.Comp.Deaf ? DeafRadioGarble : ent.Comp.Garble / 2f,
-            ChatChannel.Local or ChatChannel.Whisper => ent.Comp.Deaf ? DeafGarble(args.Distance) : ent.Comp.Garble,
+            ChatChannel.Radio => deaf ? DeafRadioGarble : garble / 2f,
+            ChatChannel.Local or ChatChannel.Whisper => deaf ? DeafGarble(args.Distance) : garble,
             _ => 0f,
         };
 

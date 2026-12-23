@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Sprites;
 using Content.Shared._Polonium.Chemistry;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -37,8 +38,8 @@ public sealed class BarBottleShelf : Control
     private static readonly Color Bubble = Color.White.WithAlpha(0.75f);
     private static readonly Color SmallBubble = Color.White.WithAlpha(0.55f);
 
-    private readonly BarSpriteProbe _probe;
-    private readonly BarEntityPainter _painter;
+    private readonly PixelSpriteMeasurer _sprites;
+    private readonly PixelEntityPainter _painter;
     private IReadOnlyList<BarDrink> _drinks = Array.Empty<BarDrink>();
     private Vector2? _mouse;
     private bool _reduced;
@@ -57,9 +58,9 @@ public sealed class BarBottleShelf : Control
 
     public event Action<BarDrink>? OnPressed;
 
-    public BarBottleShelf(BarSpriteProbe probe, BarEntityPainter painter)
+    public BarBottleShelf(PixelSpriteMeasurer sprites, PixelEntityPainter painter)
     {
-        _probe = probe;
+        _sprites = sprites;
         _painter = painter;
 
         MouseFilter = MouseFilterMode.Pass;
@@ -74,7 +75,7 @@ public sealed class BarBottleShelf : Control
         var room = ArtWidth - SideRoom;
         var pitch = Math.Min(MaxPitch, room / Math.Max(1, count));
         var step = pitch >= MinPitch ? pitch : room / (float) count;
-        return BarDispenserArt.Round(ArtWidth / 2f + (index - (count - 1) / 2f) * step);
+        return PixelMath.Round(ArtWidth / 2f + (index - (count - 1) / 2f) * step);
     }
 
     /// <summary>
@@ -89,13 +90,11 @@ public sealed class BarBottleShelf : Control
         foreach (var drink in drinks)
         {
             if (drink.Container is { } container)
-                _probe.Get(container);
+                _sprites.Get(container);
         }
 
         Hovered = Find();
-        var shape = Hovered == null ? CursorShape.Arrow : CursorShape.Hand;
-        if (DefaultCursorShape != shape)
-            DefaultCursorShape = shape;
+        this.SetClickable(Hovered != null);
 
         this.SetLiveToolTip(Hovered?.Tip);
     }
@@ -109,7 +108,7 @@ public sealed class BarBottleShelf : Control
         var nearest = GrabHalf + 1f;
         for (var i = 0; i < _drinks.Count; i++)
         {
-            if (_drinks[i].Container is not { } container || _probe.Get(container) is not { Measured: true } info)
+            if (_drinks[i].Container is not { } container || _sprites.Get(container) is not { Measured: true } info)
                 continue;
 
             var distance = MathF.Abs(mouse.X - AxisOf(i, _drinks.Count));
@@ -141,7 +140,7 @@ public sealed class BarBottleShelf : Control
 
         for (var i = 0; i < _drinks.Count; i++)
         {
-            DrawBottle(handle, canvas, _drinks[i], AxisOf(i, _drinks.Count));
+            DrawBottle(canvas, _drinks[i], AxisOf(i, _drinks.Count));
         }
 
         canvas.Rect(0, Rail, ArtWidth, BarDispenserArt.RailHeight, ink);
@@ -154,23 +153,23 @@ public sealed class BarBottleShelf : Control
         }
     }
 
-    private void DrawBottle(DrawingHandleScreen handle, PixelCanvas canvas, BarDrink drink, int axis)
+    private void DrawBottle(PixelCanvas canvas, BarDrink drink, int axis)
     {
         if (drink.Container is not { } container)
             return;
 
         // A container that pours sinks into the felt by a pixel, one under the pointer rises by a pixel.
         var gurgles = !_reduced && drink.Gurgle > 0f;
-        var info = _probe.Get(container);
+        var info = _sprites.Get(container);
         if (!info.Measured)
             return;
 
         var tip = Tip + (gurgles ? 1 : drink == Highlighted ? -1 : 0);
-        _painter.Draw(handle, canvas, container, BarDispenserArt.Round(axis + info.Center), tip + info.Top, 1, UpsideDown);
+        _painter.Draw(canvas, container, PixelMath.Round(axis + info.Center), tip + info.Top, 1, UpsideDown);
         if (!gurgles)
             return;
 
-        var frame = BarDispenserArt.Frame(BarDispenserModel.GurgleTime - drink.Gurgle);
+        var frame = PixelMath.Frame(BarDispenserModel.GurgleTime - drink.Gurgle);
         var top = tip - info.Height + 3;
         var bubble = tip - BubbleStart - frame * BubbleRise;
         if (bubble > top)
@@ -184,7 +183,7 @@ public sealed class BarBottleShelf : Control
     {
         base.MouseMove(args);
 
-        _mouse = args.RelativePixelPosition / PixelCanvas.GetScale(UIScale);
+        _mouse = args.RelativePixelPosition / PixelLayout.GetScale(UIScale);
     }
 
     protected override void MouseExited()
@@ -201,7 +200,7 @@ public sealed class BarBottleShelf : Control
         if (args.Function != EngineKeyFunctions.UIClick)
             return;
 
-        _mouse = args.RelativePixelPosition / PixelCanvas.GetScale(UIScale);
+        _mouse = args.RelativePixelPosition / PixelLayout.GetScale(UIScale);
         if (Find() is not { } drink)
             return;
 

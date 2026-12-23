@@ -357,14 +357,19 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   W szczególności: PDA, identyfikator (karta ID), słuchawka, klucz szyfrujący, rzeczy osobiste, gotówka, kod genetyczny, sprzęt rehabilitacyjny.
 
-  [bold]Uwagi:[/bold] Identyfikator kapitana lub kierownika personelu oraz klucze szyfrujące zawierające dostęp do wszystkich kanałów łączności stacji kwalifikują się jako §502.
+  Kradzieżą są też pieniądze zabrane z cudzego konta:
+  - płacenie cudzą kartą ID w automatach,
+  - przelew albo wypłata gotówki z cudzego konta bez zgody właściciela,
+  - przypięcie cudzego konta do własnej karty w bankomacie.
+
+  [bold]Uwagi:[/bold] Identyfikator kapitana lub kierownika personelu oraz klucze szyfrujące zawierające dostęp do wszystkich kanałów łączności stacji kwalifikują się jako §502. Kradzież gotówki albo pieniędzy z konta na kwotę powyżej 1000 spesos kwalifikuje się jako §302. Zdobycie PIN-u podstępem dolicza się osobno jako §106.
 
   ## §302 Wielka kradzież
   [bold]Stopień:[/bold] III · [bold]Kara:[/bold] 5:00 – 11:00
 
   [bold]Opis:[/bold] Kradzież rzadkiego lub kluczowego mienia stacji, które nie figuruje w rejestrze mienia znacznej wartości.
 
-  W szczególności: płyty konsol spoza rejestru, mechy, klucze dostępu ochrony, piloty działowe, identyfikatory kierowników spoza rejestru, pieczęcie Kierowników Działów, kombinezony ciśnieniowe, plecaki odrzutowe.
+  W szczególności: płyty konsol spoza rejestru, mechy, klucze dostępu ochrony, piloty działowe, identyfikatory kierowników spoza rejestru, pieczęcie Kierowników Działów, kombinezony ciśnieniowe, plecaki odrzutowe, gotówka albo pieniądze z konta na kwotę powyżej 1000 spesos, pieniądze z budżetu działu niezależnie od kwoty.
 
   [bold]Uwagi:[/bold] Mienie z [textlink="rejestru mienia znacznej wartości" link="SpaceLawHighValue"] kwalifikuje się jako §502. Dotyczy to także pieczęci Kapitana i pieczęci Centralnego Dowództwa.
 
@@ -530,7 +535,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   - wyłudzenie cudzego podpisu lub pieczęci podstępem,
   - podawanie się za inną osobę albo za osobę na innym stanowisku,
   - uzyskanie dostępu, przedmiotu albo pieniędzy na podstawie fałszywych danych,
-  - przyjęcie albo wręczenie korzyści za decyzję służbową.
+  - przyjęcie albo wręczenie korzyści za decyzję służbową, w tym pieniędzy,
+  - wyłudzenie PIN-u albo numeru konta podstępem,
+  - wpisanie na terminalu płatniczym wyższej kwoty niż uzgodniona,
+  - przyjęcie zapłaty za towar albo usługę, których sprawca nie zamierza wydać.
 
   [bold]Uwagi:[/bold] Dokument uzyskany oszustwem jest nieważny. Czyny popełnione dzięki oszustwu, na przykład kradzież albo wtargnięcie, dolicza się osobno z właściwych artykułów. Kradzież samej pieczęci kwalifikuje się jako §302 albo §502.
 
@@ -548,7 +556,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   - przeszukanie albo zatrzymanie bez podstawy, a także przetrzymywanie po upływie wyroku,
   - użycie siły wyższej, niż dopuszcza [textlink="tabela stosowania siły" link="UseOfForceSOP"],
   - wyrok świadomie niezgodny z Prawem Kosmicznym,
-  - nadanie dostępu lub stanowiska albo wydanie sprzętu z pominięciem wymaganej procedury.
+  - nadanie dostępu lub stanowiska albo wydanie sprzętu z pominięciem wymaganej procedury,
+  - mandat bez podstawy albo wyższy, niż dopuszcza dział [textlink="Mandaty" link="SpaceLaw"],
+  - zamrożenie konta, zmiana pensji albo zaliczka bez podstawy w [textlink="SPO Kierownika Personelu" link="HoPSOP"],
+  - wydanie budżetu działu na cele prywatne.
 
   [bold]Uwagi:[/bold] Sama odmowa wykonania polecenia, bez stwarzania zagrożenia, kwalifikuje się jako §200. Okoliczności „brak zamiaru” nie stosuje się do tego artykułu. Jeżeli nadużycie skończyło się uszczerbkiem na zdrowiu albo śmiercią, dolicza się zarzut z kategorii x01. Zaniedbanie albo nadużycie ze skutkiem ciężkim kwalifikuje się jako §506.
 

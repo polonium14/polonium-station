@@ -63,6 +63,11 @@ public abstract partial class SharedSalvageSystem
 
                 var count = _asteroidOreCount.Next(rand);
                 var weightedProto = ProtoMan.Index(_asteroidOreWeights);
+                // POLONIUM START
+                var variant = PickAsteroidVariant(rand, configId);
+                count *= variant.OreLayerMultiplier;
+                AddAsteroidVariantOre(variant, rand, config, layers);
+                // POLONIUM END
                 for (var i = 0; i < count; i++)
                 {
                     var ore = weightedProto.Pick(rand);
@@ -78,6 +83,7 @@ public abstract partial class SharedSalvageSystem
                     Id = configId,
                     DungeonConfig = config,
                     MarkerLayers = layers,
+                    Variant = variant.ID, // Polonium
                 };
             case DebrisOffering:
                 var id = rand.Pick(_debrisConfigs);

@@ -1,0 +1,17 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:ui="clr-namespace:Content.Client._Polonium.Replay.UI"
+                      Title="{Loc 'replay-viewer-window-title'}"
+                      MinSize="460 300"
+                      SetSize="520 600">
+    <BoxContainer Orientation="Vertical" Margin="6 4 6 6">
+        <Label Name="RoundInfoLabel" StyleClasses="LabelSubText" Margin="2 0 2 4" ClipText="True" />
+        <TabContainer Name="Tabs" VerticalExpand="True">
+            <ui:ReplayPlayersTab Name="PlayersTab" />
+            <ui:ReplaySearchTab Name="SearchTab" />
+            <ui:ReplayGridsTab Name="GridsTab" />
+            <ui:ReplayBookmarksTab Name="BookmarksTab" />
+            <ui:ReplayViewTab Name="ViewTab" />
+        </TabContainer>
+    </BoxContainer>
+</controls:FancyWindow>

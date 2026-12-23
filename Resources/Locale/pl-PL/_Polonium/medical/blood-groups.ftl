@@ -1,0 +1,11 @@
+blood-group-a-pos = A Rh+
+blood-group-o-pos = 0 Rh+
+blood-group-b-pos = B Rh+
+blood-group-ab-pos = AB Rh+
+blood-group-o-neg = 0 Rh−
+blood-group-a-neg = A Rh−
+blood-group-b-neg = B Rh−
+blood-group-ab-neg = AB Rh−
+blood-group-pos = Rh+
+blood-group-neg = Rh−
+iv-bag-label-universal-blood = krew uniwersalna

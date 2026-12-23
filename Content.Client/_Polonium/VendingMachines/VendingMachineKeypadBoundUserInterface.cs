@@ -1,4 +1,6 @@
-﻿using Content.Client._Polonium.VendingMachines.UI;
+﻿using Content.Client._Polonium.Economy;
+using Content.Shared._Polonium.Economy;
+using Content.Client._Polonium.VendingMachines.UI;
 using Content.Client.VendingMachines;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
@@ -99,11 +101,26 @@ public sealed partial class VendingMachineKeypadBoundUserInterface(EntityUid own
             return VendingMachineKeypadFeedback.Denied;
         }
 
+        // only the server knows whether the user can pay, so a paid item waits for its answer
+        if (EntMan.System<PaidVendingSystem>().GetPrice(Owner, selectedItem.ID) != null)
+        {
+            SendPredictedMessage(new VendingMachineEjectMessage(selectedItem.Type, selectedItem.ID));
+            return VendingMachineKeypadFeedback.Paying;
+        }
+
         // optimistic
         _menu?.PlayVendAnimation(slotIndex);
 
         SendPredictedMessage(new VendingMachineEjectMessage(selectedItem.Type, selectedItem.ID));
         return VendingMachineKeypadFeedback.Success;
+    }
+
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
+    {
+        base.ReceiveMessage(message);
+
+        if (message is PaidVendResultMessage result)
+            _menu?.ShowPaymentResult(result.Paid);
     }
 
     protected override void Dispose(bool disposing)

@@ -26,10 +26,15 @@ food-sequence-content-mushroom = grzybami
 food-sequence-content-aloe = aloesem
 food-sequence-content-poppy = makiem
 food-sequence-content-lily = lilią
+food-sequence-content-sunflower = słonecznikiem
+food-sequence-content-solarflower = kwiatem solarnym
+food-sequence-content-shadowflower = kwiatem cienia
 food-sequence-content-soy = soją
 food-sequence-content-cheese = serem
 food-sequence-content-tofu = tofu
 food-sequence-content-brain = mózgiem
+food-sequence-content-meat = mięsem
+food-sequence-content-carp = mięsem karpia
 food-sequence-content-bear = mięsem niedźwiedzia
 food-sequence-content-penguin = mięsem pingwina
 food-sequence-content-goliath = mięsem goliata
@@ -56,6 +61,9 @@ food-sequence-content-cherry = wiśnią
 food-sequence-content-snail = ślimakiem
 food-sequence-content-anomaly-berry = jagodą anomalii
 food-sequence-content-aloe-ignis = ognistym aloesem
+food-sequence-content-meatball = klopsikiem
+food-sequence-content-patty = kotletem
+food-sequence-content-bacon = bekonem
 # added missing - Yaket
 food-sequence-content-mystery-meat = tajemniczym mięsem
 food-sequence-content-mysterycutlet-cooked = tajemniczym kotletem
@@ -63,6 +71,7 @@ food-sequence-content-mysterycutlet-cooked = tajemniczym kotletem
 # BURGERS
 
 food-sequence-burger-gen = { $content }burger
+food-sequence-burger-content-meat = mięso
 food-sequence-burger-content-bear = niedźwiedzio
 food-sequence-burger-content-crab = krabo
 food-sequence-burger-content-penguin = pingwino

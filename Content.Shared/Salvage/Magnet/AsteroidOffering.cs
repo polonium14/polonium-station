@@ -1,4 +1,6 @@
+using Content.Shared._Polonium.Salvage.Magnet;
 using Content.Shared.Procedural;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Salvage.Magnet;
 
@@ -15,4 +17,6 @@ public record struct AsteroidOffering : ISalvageMagnetOffering
     /// Calculated marker layers for the asteroid.
     /// </summary>
     public Dictionary<string, int> MarkerLayers;
+
+    public ProtoId<MagnetAsteroidVariantPrototype> Variant; // Polonium
 }

@@ -5,7 +5,7 @@ gas-analyzer-shutoff = Analizator gazów wyłącza się.
 
 ## UI
 
-gas-analyzer-window-name = Analizator Gazów
+gas-analyzer-window-name = Analizator gazów
 gas-analyzer-window-environment-tab-label = Środowisko
 gas-analyzer-window-tab-title-capitalized = { CAPITALIZE($title) }
 gas-analyzer-window-refresh-button = Odśwież

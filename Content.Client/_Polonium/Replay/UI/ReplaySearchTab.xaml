@@ -1,0 +1,15 @@
+<ui:ReplaySearchTab xmlns="https://spacestation14.io"
+                    xmlns:ui="clr-namespace:Content.Client._Polonium.Replay.UI"
+                    Orientation="Vertical"
+                    Margin="4"
+                    SeparationOverride="4">
+    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+        <LineEdit Name="SearchEdit" HorizontalExpand="True" PlaceHolder="{Loc 'replay-viewer-search-placeholder'}" />
+        <Button Name="RefreshButton" Text="{Loc 'replay-viewer-search-refresh'}" />
+    </BoxContainer>
+    <CheckBox Name="MobsOnlyCheck" Text="{Loc 'replay-viewer-search-mobs-only'}" />
+    <Label Name="StatusLabel" StyleClasses="LabelSubText" Margin="2 0" />
+    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+        <BoxContainer Name="ResultList" Orientation="Vertical" SeparationOverride="2" />
+    </ScrollContainer>
+</ui:ReplaySearchTab>

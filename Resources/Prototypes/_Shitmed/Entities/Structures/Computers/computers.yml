@@ -66,4 +66,5 @@
     - ActionAbductorSendSelf
     - ActionAbductorRetrieve
     - ActionAbductorSetRelease
+    - ActionAbductorPulseGland
     - ActionAbductorExitObservation

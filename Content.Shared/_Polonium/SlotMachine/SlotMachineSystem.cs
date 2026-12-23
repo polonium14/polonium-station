@@ -1,11 +1,13 @@
 // Ported from Goob-Station (https://github.com/Goob-Station/Goob-Station/pull/4929), AGPL-3.0-or-later.
 
 using Content.Shared.Administration.Logs;
+using Content.Shared.Cargo.Components;
 using Content.Shared.Chat;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.EntityTable;
+using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Power.EntitySystems;
@@ -39,6 +41,35 @@ public sealed partial class SlotMachineSystem : EntitySystem
 
         SubscribeLocalEvent<SlotMachineComponent, ActivateInWorldEvent>(OnActivate);
         SubscribeLocalEvent<SlotMachineComponent, SlotMachineDoAfterEvent>(OnSpinDoAfter);
+        SubscribeLocalEvent<SlotMachineComponent, InteractUsingEvent>(OnInteractUsing, before: [typeof(ItemSlotsSystem)]);
+        SubscribeLocalEvent<SlotMachineComponent, ExaminedEvent>(OnExamined);
+    }
+
+    /// <summary>
+    /// Cash used on a machine that already holds cash is added to it. Without this the item slot would swap the two stacks.
+    /// </summary>
+    private void OnInteractUsing(Entity<SlotMachineComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled
+            || !_itemSlots.TryGetSlot(ent.Owner, ent.Comp.MoneySlot, out var slot)
+            || slot.Item is not { } money)
+            return;
+
+        // A stack of another type or a full slot falls through to the item slot.
+        if (!_stack.TryMergeStacks(args.Used, money, out _))
+            return;
+
+        args.Handled = true;
+        _audio.PlayPredicted(slot.InsertSound, ent.Owner, args.User);
+    }
+
+    private void OnExamined(Entity<SlotMachineComponent> ent, ref ExaminedEvent args)
+    {
+        var amount = _itemSlots.TryGetSlot(ent.Owner, ent.Comp.MoneySlot, out var slot) && slot.Item is { } money
+            ? _stack.GetCount(money)
+            : 0;
+
+        args.PushMarkup(Loc.GetString("slotmachine-examine-money", ("amount", amount)));
     }
 
     private void OnActivate(Entity<SlotMachineComponent> ent, ref ActivateInWorldEvent args)
@@ -102,21 +133,35 @@ public sealed partial class SlotMachineSystem : EntitySystem
         Dirty(ent);
         _appearance.SetData(ent.Owner, SlotMachineVisuals.Spinning, false);
 
+        // The stake is gone even when the spin is cancelled.
+        var spun = new SlotMachineSpunEvent(ent.Comp.SpinCost, 0);
         if (args.Cancelled)
+        {
+            RaiseLocalEvent(ent, ref spun);
             return;
+        }
 
         var prize = PickPrize(ent.Comp.Prizes);
         if (prize == null)
+        {
+            RaiseLocalEvent(ent, ref spun);
             return;
+        }
 
+        var payout = 0;
         if (prize.PrizeTable != null)
         {
             var coords = Transform(ent.Owner).Coordinates;
             foreach (var item in _entityTable.GetSpawns(prize.PrizeTable))
             {
-                PredictedSpawnAtPosition(item, coords);
+                var spawned = PredictedSpawnAtPosition(item, coords);
+                if (HasComp<CashComponent>(spawned) && TryComp<StackComponent>(spawned, out var stack))
+                    payout += stack.Count;
             }
         }
+
+        spun = spun with { Payout = payout };
+        RaiseLocalEvent(ent, ref spun);
 
         _audio.PlayPvs(prize.WinSound, ent.Owner);
 

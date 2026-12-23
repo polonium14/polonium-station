@@ -16,6 +16,8 @@ public sealed partial class AbductorSetReleaseActionEvent : InstantActionEvent;
 
 public sealed partial class AbductorExitObservationActionEvent : InstantActionEvent;
 
+public sealed partial class AbductorPulseGlandActionEvent : InstantActionEvent;
+
 [Serializable, NetSerializable]
 public sealed partial class AbductorRecallDoAfterEvent : SimpleDoAfterEvent;
 
@@ -27,6 +29,9 @@ public sealed partial class AbductorMarkDoAfterEvent : SimpleDoAfterEvent;
 
 [Serializable, NetSerializable]
 public sealed partial class AbductorExperimentDoAfterEvent : SimpleDoAfterEvent;
+
+[Serializable, NetSerializable]
+public sealed partial class AbductorMindSwapDoAfterEvent : SimpleDoAfterEvent;
 
 /// <summary>
 /// Raised on an abductor who has just put a tracker on a specimen.

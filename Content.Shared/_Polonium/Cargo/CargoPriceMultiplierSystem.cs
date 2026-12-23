@@ -30,6 +30,15 @@ public sealed partial class CargoPriceMultiplierSystem : EntitySystem
         ent.Comp.BuyMultiplier = Math.Max(0f, _cfg.GetCVar(CCVars.CargoBuyPriceMultiplier));
         ent.Comp.SellMultiplier = Math.Max(0f, _cfg.GetCVar(CCVars.CargoSellPriceMultiplier));
 
+        // Every margin against reselling (cargo orders, private orders, paid vending machines) is checked on
+        // base prices. Selling above base prices, or above what orders cost, would make buying to sell pay.
+        var maxSell = Math.Min(1f, ent.Comp.BuyMultiplier);
+        if (ent.Comp.SellMultiplier > maxSell)
+        {
+            Log.Warning($"cargo.sell_price_multiplier {ent.Comp.SellMultiplier} would let buying to sell make money, using {maxSell} instead.");
+            ent.Comp.SellMultiplier = maxSell;
+        }
+
         Dirty(ent);
     }
 

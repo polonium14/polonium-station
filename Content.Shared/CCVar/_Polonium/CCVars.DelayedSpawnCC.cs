@@ -61,6 +61,21 @@ public sealed partial class CCVars
     public static readonly CVarDef<string> DscDetailK =
         CVarDef.Create("dsc.detail_k", string.Empty, CVar.SERVERONLY);
 
+    public static readonly CVarDef<string> DscDetailL =
+        CVarDef.Create("dsc.detail_l", string.Empty, CVar.SERVERONLY);
+
+    public static readonly CVarDef<string> DscDetailM =
+        CVarDef.Create("dsc.detail_m", string.Empty, CVar.SERVERONLY);
+
+    public static readonly CVarDef<string> DscDetailN =
+        CVarDef.Create("dsc.detail_n", string.Empty, CVar.SERVERONLY);
+
+    public static readonly CVarDef<string> DscDetailO =
+        CVarDef.Create("dsc.detail_o", string.Empty, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> DscMz =
+        CVarDef.Create("dsc.mz", 4f, CVar.SERVER | CVar.REPLICATED);
+
     public static readonly CVarDef<bool> DscS =
         CVarDef.Create("dsc.s", false, CVar.SERVERONLY);
 

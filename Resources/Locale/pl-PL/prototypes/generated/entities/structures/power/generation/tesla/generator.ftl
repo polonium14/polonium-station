@@ -1,2 +1,2 @@
-ent-TeslaGenerator = generator tesli
-    .desc = Dziwne urządzenie które tworzy potężną kule tesli. Posiada awaryjny system na tymczasowe wyłączenie pola siłowego.
+ent-TeslaGenerator = generator Tesli
+    .desc = Dziwne urządzenie, które po uruchomieniu tworzy potężną kulę Tesli. Ma awaryjny system, który na chwilę wyłącza pole siłowe.

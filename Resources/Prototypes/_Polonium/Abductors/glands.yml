@@ -122,10 +122,10 @@
     bodyComponents:
     - type: Stealth
       enabledOnDeath: false
-      minVisibility: 0.15
-    - type: StealthOnMove
-      passiveVisibilityRate: -0.2
-      movementVisibilityRate: 0.4
+      data:
+        minVisibility: 0.15
+        passiveVisibilityRate: -0.2
+        movementVisibilityRate: 0.4
 
 - type: entity
   parent: BaseOrganAbductorGland
@@ -344,7 +344,9 @@
     bodyComponents:
     - type: AbductorSpeechSwap
       lines: AbductorGlandOutbursts
-      chance: 0.5
+      minInterval: 90
+      maxInterval: 180
+      chance: 0.75
 
 - type: localizedDataset
   id: AbductorGlandOutbursts

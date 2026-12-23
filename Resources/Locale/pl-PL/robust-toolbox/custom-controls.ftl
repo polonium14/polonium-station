@@ -13,6 +13,7 @@ tile-spawn-window-mirror-button-text = Odbicie lustrzane
 ## Console
 
 console-line-edit-placeholder = Wpisz polecenie...
+console-hide = Ukryj
 
 ## OutputPanel
 

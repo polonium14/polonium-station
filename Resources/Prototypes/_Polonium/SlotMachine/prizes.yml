@@ -49,3 +49,53 @@
     children:
     - id: SpaceCash30000
   winMessage: slotmachine-win-jackpot
+
+# Little one-armed bandit: the same weights with every prize × 0.2, so it also pays back about 64% of its 50 spesos spin.
+# A spin that wins nothing uses SlotMachineLose above.
+- type: slotMachinePrize
+  id: SlotMachineSmallMinorWin
+  weight: 0.6
+  winSound: /Audio/Effects/Cargo/ping.ogg
+  prizeTable: !type:AllSelector
+    children:
+    - id: SpaceCash
+      amount: 2
+  winMessage: slotmachine-small-win-minor
+
+- type: slotMachinePrize
+  id: SlotMachineSmallSmallWin
+  weight: 0.2
+  winSound: /Audio/Effects/Cargo/ping.ogg
+  prizeTable: !type:AllSelector
+    children:
+    - id: SpaceCash10
+      amount: 2
+  winMessage: slotmachine-small-win-small
+
+- type: slotMachinePrize
+  id: SlotMachineSmallMediumWin
+  weight: 0.1
+  winSound: /Audio/Effects/Arcade/win.ogg
+  prizeTable: !type:AllSelector
+    children:
+    - id: SpaceCash100
+  winMessage: slotmachine-small-win-medium
+
+- type: slotMachinePrize
+  id: SlotMachineSmallLargeWin
+  weight: 0.01
+  winSound: /Audio/_Polonium/Machines/SlotMachine/slotmachine_bigwin.ogg
+  prizeTable: !type:AllSelector
+    children:
+    - id: SpaceCash1000
+  winMessage: slotmachine-small-win-large
+
+- type: slotMachinePrize
+  id: SlotMachineSmallJackpot
+  weight: 0.005
+  winSound: /Audio/_Polonium/Machines/SlotMachine/slotmachine_jackpotwin.ogg
+  prizeTable: !type:AllSelector
+    children:
+    - id: SpaceCash5000
+    - id: SpaceCash1000
+  winMessage: slotmachine-win-jackpot

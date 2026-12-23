@@ -1,7 +1,7 @@
+using Content.Client._Polonium.Replay.UI;
 using Content.Client.UserInterface.Systems.Chat;
 using Content.Shared.Chat;
 using Robust.Client.Replays.Commands;
-using Robust.Client.Replays.UI;
 using Robust.Client.UserInterface;
 using Robust.Shared.Console;
 
@@ -23,7 +23,7 @@ public sealed partial class ReplayToggleScreenshotModeCommand : BaseReplayComman
         _replayManager.IsScreenshotMode = !_replayManager.IsScreenshotMode;
 
         var showReplayWidget = _replayManager.IsScreenshotMode;
-        screen.ShowWidget<ReplayControlWidget>(showReplayWidget);
+        screen.ShowWidget<ReplayControlBar>(showReplayWidget); // Polonium: own replay controls
 
         foreach (var chatBox in _userInterfaceManager.GetUIController<ChatUIController>().Chats)
         {

@@ -1,3 +1,4 @@
+using Content.Shared._Polonium.VendingMachines; // Polonium
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Advertise.Components;
@@ -157,6 +158,13 @@ public abstract partial class SharedVendingMachineSystem
             return;
         }
 
+        // Polonium: paid vending machines charge the user before the vend starts
+        var attempt = new VendingMachineVendAttemptEvent(user, entry.ID, type);
+        RaiseLocalEvent(uid, ref attempt);
+        if (attempt.Cancelled)
+            return;
+        // Polonium end
+
         // Start Ejecting and prevent users from ordering while anim playing
         ejectComponent.EjectEnd = Timing.CurTime + ejectComponent.EjectDelay;
         ejectComponent.NextItemToEject = entry.ID;
@@ -170,7 +178,7 @@ public abstract partial class SharedVendingMachineSystem
         Dirty(uid, ejectComponent);
         UpdateUI((uid, vendComponent));
         OnEjectStateChanged((uid, vendComponent), ejectComponent);
-        Audio.PlayPredicted(ejectComponent.SoundVend, uid, user);
+        Audio.PlayPredicted(ejectComponent.SoundVend, uid, attempt.Unpredicted ? null : user); // Polonium: the user's client didn't predict a paid vend, so it must hear the server's sound
     }
 
     public void Deny(Entity<VendingMachineComponent?> entity, EntityUid? user = null, VendingMachineEjectComponent? ejectComponent = null)

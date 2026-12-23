@@ -40,6 +40,11 @@ public sealed class HealthAnalyzerScanMessage : BoundUserInterfaceMessage
     public FixedPoint2 NormalBloodVolume;
 
     /// <summary>
+    /// Name of the patient's blood group, null when their blood has no groups.
+    /// </summary>
+    public LocId? BloodGroup;
+
+    /// <summary>
     /// Pulse oximeter reading in percent; null when the patient does not breathe or is dead.
     /// </summary>
     public float? SpO2;
@@ -65,6 +70,11 @@ public sealed class HealthAnalyzerScanMessage : BoundUserInterfaceMessage
     /// The head carries a lobotomy, which holds the brain back until it is mended.
     /// </summary>
     public bool Lobotomized;
+
+    /// <summary>
+    /// Eye damage above the floor the eye organ and the blindness trait set, which blurs and then blinds sight.
+    /// </summary>
+    public int EyeDamage;
 
     /// <summary>
     /// A xeno embryo grows inside the patient.

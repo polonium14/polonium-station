@@ -1,0 +1,9 @@
+- files: ["disk_map1.png", "disk_map2.png", "gas.png", "palette.png"]
+  license: "CC-BY-NC-SA-4.0"
+  copyright: "Made for Polonium Station by nikitosych"
+  source: "https://github.com/polonium14/polonium-station"
+
+- files: ["extents.png"]
+  license: "CC-BY-NC-SA-3.0"
+  copyright: "Sizes and centres of the asteroids in /Textures/Parallaxes/Asteroids.png (taken from tgstation, parallax.dmi), measured for Polonium Station by nikitosych"
+  source: "https://github.com/tgstation/tgstation"

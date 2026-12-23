@@ -12,7 +12,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 [bold]2.[/bold] Logistycy podlegają tym samym zasadom co Kwatermistrz w zakresie skrzyń o ograniczonym dostępie (patrz wyżej);
 
-[bold]3.[/bold] Logistycy nie mają prawa zamawiać przedmiotów wyłącznie do użytku osobistego z konta działu zaopatrzenia bez wyraźnej zgody Kwatermistrza. Wyjątek stanowi sytuacja, gdy na koncie dostępnych jest ponad 2500 spesos i nie ma żadnych oczekujących zamówień. Logistycy nie mogą jednak wyczerpać całego salda konta działu na ten cel;
+[bold]3.[/bold] Logistycy nie mają prawa zamawiać przedmiotów do użytku osobistego z konta działu zaopatrzenia. Rzeczy dla siebie zamawia się za własne pieniądze jako zamówienie prywatne w NanoBanku ([textlink="Ekonomia" link="Economy"]). Wydatki na cały zespół opisuje [textlink="SPO Dowództwa" link="CommandSOP"];
 
 [bold]4.[/bold] Logistycy nie mają prawa zamawiać nieistotnych przedmiotów z konta zaopatrzenia (takich jak koty czy ubrania) bez wyraźnej zgody Kwatermistrza;
 
@@ -29,5 +29,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 [bold]10.[/bold] Logistykom nie wolno wymieniać przedmiotów ani przysług z innym personelem w zamian za inne przedmioty bez wyraźnej zgody Kwatermistrza;
 
 [bold]11.[/bold] Logistycy powinni dopilnować żeby przynajmniej jedna osoba zajmowała się dostarczaniem poczty, jeśli teleporter poczty jest włączony i działa;
+
+[bold]12.[/bold] Logistycy muszą dostarczyć skrzynię z zamówienia prywatnego ([textlink="Ekonomia" link="Economy"]) osobie z wydruku przy skrzyni albo wydać ją w okienku Logistyki przy najbliższym kursie promu. Za dostawę nie wolno pobierać dodatkowych opłat. Otwarcie albo zabranie cudzej skrzyni kwalifikuje się jako §202 ([textlink="Prawo Kosmiczne" link="SpaceLawCrimeList"]);
 
 </Document>

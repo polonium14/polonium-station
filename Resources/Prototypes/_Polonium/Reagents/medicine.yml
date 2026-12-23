@@ -163,6 +163,11 @@
         effectProto: StatusEffectAnalgesia
         time: 4
         type: Update
+      # The strongest painkiller also hides the pain overlay, like desoxyephedrine does.
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectPainNumbness
+        time: 4
+        type: Update
       - !type:ModifyStatusEffect
         conditions:
         - !type:ReagentCondition

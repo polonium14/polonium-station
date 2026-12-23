@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
+using Content.Server.Atmos.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
@@ -143,6 +144,8 @@ public sealed class SuicideCommandTests : GameTest
             mobThresholdsComp = entManager.GetComponent<MobThresholdsComponent>(player);
 
             var slashProto = protoMan.Index(DamageType);
+            // Don't want barotrauma ticking and causing damage.
+            entManager.RemoveComponent<BarotraumaComponent>(player);
             damageableSystem.TryChangeDamage(player, new DamageSpecifier(slashProto, FixedPoint2.New(46.5)));
         });
 

@@ -77,9 +77,6 @@ public sealed partial class RCDMenu : RadialMenu
             if (!_protoManager.TryIndex(protoId, out var proto))
                 continue;
 
-            if (proto.Mode == RcdMode.Invalid)
-                continue;
-
             var parent = FindControl<RadialContainer>(proto.Category);
             var tooltip = _rcd.GetPrototypeName(proto);
             tooltip = OopsConcat(char.ToUpper(tooltip[0]).ToString(), tooltip.Remove(0, 1));

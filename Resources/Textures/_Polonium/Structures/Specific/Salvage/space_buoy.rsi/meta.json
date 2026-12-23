@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Made for Polonium Station by nikitosych",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "cocked"
+    },
+    {
+      "name": "driven"
+    },
+    {
+      "name": "driving",
+      "delays": [
+        [
+          0.04,
+          0.04,
+          0.12,
+          2.0
+        ]
+      ]
+    },
+    {
+      "name": "cocking",
+      "delays": [
+        [
+          0.12,
+          0.12,
+          2.0
+        ]
+      ]
+    },
+    {
+      "name": "leds-red"
+    },
+    {
+      "name": "leds-green"
+    }
+  ]
+}

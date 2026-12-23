@@ -32,6 +32,7 @@ abductor-curator-first-experiment-1 = Dane dotarły, pierwszy wiersz rejestru wy
 abductor-curator-first-experiment-1-cont = Dopiero skan w komorze ujawnia działanie gruczołu. Zaraz prześlę odczyt.
 abductor-curator-first-experiment-2 = Za każdy zbadany okaz Wydział płaci kredytami. Więcej za czystą robotę, czyli bez otwartych ran i krwawienia.
 abductor-curator-first-experiment-3 = Kredyty wydaje się w katalogu, przy konsoli statku. Formularza z uzasadnieniem zakupu nikt nie wymaga.
+abductor-curator-first-experiment-4 = Zbadany gruczoł słucha też konsoli obserwacyjnej. Impuls każe mu zadziałać od razu, na oczach kamer.
 
 abductor-curator-clean-1 = Nacięcia zamknięte, krwi ani kropli. Okaz nie zauważy, że coś mu wymieniono, i właśnie za to jest premia.
 abductor-curator-clean-2 = Bez jednej otwartej rany. Taki protokół idzie do archiwum jako wzór dla młodszych roczników i dostaje premię.
@@ -89,3 +90,48 @@ abductor-curator-order-done-2 = Zamawiający potwierdził odbiór bez słowa kom
 abductor-curator-order-missed-1 = Do rejestru okaz wchodzi jak każdy inny.
 abductor-curator-order-missed-1-cont = Zamówienie nie zostało zrealizowane i dodatkowego kredytu nie będzie.
 abductor-curator-order-missed-2 = Zamawiający pyta, gdzie jego towar. Odpisałem wymijająco. Premia za zamówienie przepada, reszta bez zmian.
+abductor-curator-program-1 = Rejestr wypełniony, limit wykonany. Wydział przechodzi do drugiego etapu, czyli do hipotez.
+abductor-curator-program-2 = Będę przysyłać je pojedynczo. Każda trafi na listę celów, za potwierdzenie płacę kredytami.
+abductor-curator-program-3 = Przypominam o impulsie w konsoli obserwacyjnej. Gruczoł okazu, na który patrzysz, zadziała od razu.
+abductor-curator-program-4 = Hipotezę nie do sprawdzenia można odrzucić przy konsoli statku, pięć minut po jej otrzymaniu.
+
+abductor-curator-hypothesis-herd-1 = Hipoteza stadna. Ludzie podobno zbiegają się do każdego zakłócenia. Sprawdzimy, czy potrafią też się rozbiec.
+abductor-curator-hypothesis-herd-2 = Wyślij impuls do gruczołu okazu, przy którym stoi co najmniej trzech innych członków załogi.
+abductor-curator-hypothesis-solitude-1 = Hipoteza samotności. Dział teorii twierdzi, że gruczoł pracuje inaczej, gdy nikt na niego nie patrzy.
+abductor-curator-hypothesis-solitude-2 = Wyślij impuls do okazu, w pobliżu którego nie ma żywej duszy. Nas, rzecz jasna, nie licząc.
+abductor-curator-hypothesis-command-1 = Hipoteza przywództwa. Stado ma podobno osobniki dowodzące. Ciekawe, czy dowodzą także w kłopotach.
+abductor-curator-hypothesis-command-2 = Wyślij impuls do gruczołu okazu, przy którym stoi ktoś z dowództwa stacji.
+abductor-curator-hypothesis-security-1 = Hipoteza porządku. Ochrona stacji reaguje na każde odstępstwo od normy. Dostarczymy jej odstępstwo.
+abductor-curator-hypothesis-security-2 = Wyślij impuls do gruczołu okazu, przy którym stoi ktoś z ochrony.
+abductor-curator-hypothesis-medical-1 = Hipoteza troski. Medycy stacji leczą wszystko, co znają. Pokażemy im coś, czego jeszcze nie znają.
+abductor-curator-hypothesis-medical-2 = Wyślij impuls do gruczołu okazu, przy którym stoi ktoś z działu medycznego.
+abductor-curator-hypothesis-chorus-1 = Hipoteza synchronizacji. Jeden gruczoł to przypadek. Trzy naraz to już zjawisko godne publikacji.
+abductor-curator-hypothesis-chorus-2 = W ciągu trzech minut wyślij impulsy do gruczołów trzech różnych okazów.
+abductor-curator-hypothesis-identity-1 = Hipoteza tożsamości. Ustalimy, czy człowiek to ciało, czy raczej to, co w nim siedzi.
+abductor-curator-hypothesis-identity-2 = Jeden okaz z rejestru wkładasz do komory, drugi czeka obok na pokładzie. Zamianę umysłów wybierasz z menu komory.
+abductor-curator-hypothesis-identity-3 = Zamiana trwa pięć minut, potem umysły wracają same. Oba okazy odsyłam na stację od razu.
+abductor-curator-hypothesis-profession-1 = Hipoteza zawodu. Załoga dzieli się na działy. Zobaczymy, ile zostaje z fachu po zmianie ciała.
+abductor-curator-hypothesis-profession-2 = Zamień w komorze umysły dwóch okazów z rejestru, które pracują w różnych działach.
+abductor-curator-hypothesis-sample-1 = Hipoteza próby. Statystyk Wydziału obejrzał rejestr i orzekł, że tak mała próba to jeszcze anegdota.
+abductor-curator-hypothesis-sample-2 = Dopisz do rejestru dwa kolejne okazy. Procedura bez zmian.
+
+abductor-curator-hypothesis-confirmed-1 = Hipoteza potwierdzona. Kredyty zaksięgowane, wniosek trafił do archiwum z adnotacją "ciekawe".
+abductor-curator-hypothesis-confirmed-2 = Wynik przyjęty. Dział teorii jest zachwycony, dział etyki prosi, żeby mu nie mówić. Premia na koncie.
+abductor-curator-hypothesis-confirmed-3 = Potwierdzone. Wynik dopisuję do akt gatunku, kredyty do salda statku. Następna hipoteza w drodze.
+abductor-curator-hypothesis-dropped-1 = Hipoteza wycofana. W aktach zapiszę, że była źle sformułowana. Zaraz przyślę następną.
+abductor-curator-hypothesis-dropped-2 = Skreślam. Nauka zna takie przypadki i nikt nie będzie pytać, czyja to wina. Następna w drodze.
+
+abductor-curator-swap-intact = Umysły wróciły na miejsce i oba ciała żyją. Wniosek: człowiek znosi cudzą skórę lepiej, niż sądziliśmy.
+abductor-curator-swap-lost = Zamiana zakończyła się ze stratami. Wniosek do akt: o cudze ciało ludzie dbają gorzej niż o własne.
+
+abductor-curator-first-experiment-5 = Żywe okazy z czynnym gruczołem zasilają napęd statku. Ładunek, maskowanie i skok obsługuje konsola napędu.
+abductor-curator-drive-low = Ładunek napędu się kończy. Gdy spadnie do zera, maskowanie zgaśnie i statek zostanie bez skoku.
+abductor-curator-drive-starved-1 = Maskowanie zgasło. Radary stacji widzą statek i wkrótce ktoś to zauważy.
+abductor-curator-drive-starved-2 = Napęd żywi się sygnałem gruczołów. Potrzebuje żywych okazów, wyników albo kredytów.
+abductor-curator-resonance-opened-1 = Dość pojedynczych prób. Wydział chce zobaczyć, co zrobi stado, gdy wszystkie gruczoły odezwą się jednocześnie.
+abductor-curator-resonance-opened-2 = Naładuj napęd prawie do pełna i uruchom rezonans z konsoli napędu. Statek będzie przez ten czas widoczny, więc pilnuj konsoli.
+abductor-curator-resonance-started = Rezonans trwa. Gruczoły odpowiadają falami i maskowanie nie wróci przed końcem pomiaru.
+abductor-curator-resonance-faded = Rezonans zgasł. Na stacji nie został żaden czynny gruczoł, więc nie ma czego mierzyć.
+abductor-curator-resonance-broken = Konsola napędu przepadła i rezonans urwał się przed końcem. Wydział odnotowuje, że okazy potrafią oddać cios.
+abductor-curator-resonance-done-1 = Rezonans zakończony. Tak pełnego zapisu ten sektor jeszcze nie dostarczył.
+abductor-curator-resonance-done-2 = Badania trwają dalej. Hipotezy będą przychodzić jak dotąd.

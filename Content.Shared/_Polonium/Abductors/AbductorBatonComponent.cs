@@ -11,8 +11,23 @@ public sealed partial class AbductorBatonComponent : Component
     [DataField, AutoNetworkedField]
     public AbductorBatonMode Mode = AbductorBatonMode.Stun;
 
+    /// <summary>
+    /// How many hits in stun mode it takes to bring down a rested target. Each hit takes this share of its stamina.
+    /// </summary>
     [DataField]
-    public float StunStamina = 60f;
+    public int StunHits = 3;
+
+    /// <summary>
+    /// How many hits in sleep mode a subdued target takes before it falls asleep.
+    /// </summary>
+    [DataField]
+    public int SleepHits = 3;
+
+    /// <summary>
+    /// How long the target remembers the previous sleep hit. A longer pause starts the count again.
+    /// </summary>
+    [DataField]
+    public TimeSpan SleepHitWindow = TimeSpan.FromSeconds(10);
 
     [DataField]
     public TimeSpan SleepDuration = TimeSpan.FromSeconds(60);
@@ -28,6 +43,19 @@ public sealed partial class AbductorBatonComponent : Component
 
     [DataField]
     public SoundSpecifier? ModeSound;
+}
+
+/// <summary>
+/// Someone an abductor baton has started to put to sleep.
+/// </summary>
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause, Access(typeof(AbductorBatonSystem))]
+public sealed partial class AbductorSedationComponent : Component
+{
+    [DataField, AutoNetworkedField]
+    public int Hits;
+
+    [DataField, AutoNetworkedField, AutoPausedField]
+    public TimeSpan LastHit;
 }
 
 [Serializable, NetSerializable]

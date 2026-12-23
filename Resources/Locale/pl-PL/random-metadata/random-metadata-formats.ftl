@@ -22,6 +22,7 @@ name-format-ert-grenade = Grenadier { $part0 }
 name-format-ert-vanguard = Awangarda{ $part0 }
 name-format-ert-doctor = Doktor { $part0 }
 name-format-ert-corpsman = Sanitariusz polowy { $part0 }
+name-format-official = Admirał { $part0 }
 # "<appearance> <type>"
 name-format-book = { $part0 } { $part1 }
 name-format-nuclear-operation = { $part0 } { $part1 }

@@ -54,6 +54,9 @@
   - type: Fixtures
     fixtures:
       fix1:
+        shape: # Polonium: RT 298 has no default shape
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
         density: 200
         mask:
           - MachineMask
