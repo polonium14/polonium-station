@@ -16,10 +16,10 @@ implanter-set-draw-info = Wybierz typ implantu który ten implantator ma usuną�
 implanter-set-draw-type = Typ implantu
 implanter-draw-text = Pobranie
 implanter-inject-text = Wszczepienie
+injector-invalid-injector-toggle-mode = Nieprawidłowy
 implanter-empty-text = Pusty
 implanter-label-inject = [color=green]{ $implantName }[/color]
     Tryb: [color=white]{ $modeString }[/color]
 implanter-label-draw = [color=red]{ $implantName }[/color]
     Tryb: [color=white]{ $modeString }[/color]
 implanter-contained-implant-text = [color=green]{ $desc }[/color]
-injector-invalid-injector-toggle-mode = Nieprawidłowy
