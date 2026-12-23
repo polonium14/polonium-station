@@ -45,7 +45,7 @@ public sealed partial class HorrorChemicalPrototype : IPrototype
 /// A permanent upgrade bought with devoured souls in the mutations menu.
 /// The effect fields stack with the horror's base values.
 /// </summary>
-[Prototype("horrorUpgrade")]
+[Prototype]
 public sealed partial class HorrorUpgradePrototype : IPrototype
 {
     [IdDataField]
