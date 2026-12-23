@@ -64,4 +64,9 @@
   <Box>
     <GuideEntityEmbed Entity="ClothingShoesBootsMagAdv"/>
   </Box>
+
+  Moduł nawigacji przydaje się każdemu, kto wychodzi w próżnię i nie chce się w niej zgubić. Włączony pokazuje wśród ikon stanu tarczę z dwiema strzałkami. [color=#58b4f4]Niebieska[/color], przy krawędzi, prowadzi do stacji, a [color=#ffa630]pomarańczowa[/color], w środku, do wahadłowca odzysku. Gdy stoisz na stacji albo na pokładzie wahadłowca, zamiast strzałki świeci pierścień. Czerwone kropki oznaczają, że moduł nie odbiera sygnału, na przykład stacji podczas ekspedycji. Moduł działa tylko przy uszczelnionym hełmie, a R.I.G. górniczy ma go od nowości.
+  <Box>
+    <GuideEntityEmbed Entity="ModSuitModuleNavigation"/>
+  </Box>
 </Document>

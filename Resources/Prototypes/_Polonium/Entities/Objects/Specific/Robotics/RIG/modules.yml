@@ -404,3 +404,25 @@
       lightingColor: "#98FB9866"
       noiseAmount: 0.4
       noiseMultiplier: 1.25
+
+- type: entity
+  parent: BaseModSuitModuleVision
+  id: ModSuitModuleNavigation
+  name: R.I.G. navigation module
+  description: A receiver in the helmet that shows its wearer the way to the station and the salvage shuttle.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Specific/Robotics/ModSuits/Modules/navigation.rsi
+    state: navigation
+  - type: ToggleableComponentUserModule
+    components:
+    - type: NavigationAlert
+  - type: ModuleExclusivity
+    maximum: 1
+    blacklist:
+      tags:
+      - ModSuitModuleNavigation
+  - type: Tag
+    tags:
+    - ModSuitModule
+    - ModSuitModuleNavigation
