@@ -4,7 +4,7 @@
                       xmlns:ui="clr-namespace:Content.Client._Polonium.Research.UI"
                       Title="{Loc 'research-console-menu-title'}"
                       MinSize="800 500"
-                      SetSize="1200 780">
+                      SetSize="1100 620">
     <BoxContainer Orientation="Vertical">
         <BoxContainer Orientation="Horizontal" Margin="10">
             <BoxContainer Orientation="Vertical" HorizontalExpand="True">
@@ -22,6 +22,7 @@
                 <PanelContainer.PanelOverride>
                     <gfx:StyleBoxFlat BackgroundColor="#0f0f12"/>
                 </PanelContainer.PanelOverride>
+                <ui:CodeRainBackground/>
                 <ui:NodeTreeView Name="Tree" HorizontalExpand="True" VerticalExpand="True"/>
                 <Label Name="NoServerLabel"
                        Text="{Loc 'research-tree-no-server'}"
