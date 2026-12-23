@@ -7,7 +7,7 @@ namespace Content.Shared._Polonium.Horror;
 /// <summary>
 /// A chemical the horror can pump into its host's blood from the chemicals menu.
 /// </summary>
-[Prototype("horrorChemical")]
+[Prototype]
 public sealed partial class HorrorChemicalPrototype : IPrototype
 {
     [IdDataField]
