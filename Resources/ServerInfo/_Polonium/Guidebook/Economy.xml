@@ -40,7 +40,7 @@ Kierownik Personelu ma w szafce płytkę konsoli księgowej i buduje ją sam. Za
 Nie każdy dział ma miejsce na osobną konsolę, dlatego konsole zamówień działów (także główna konsola logistyki) mają zakładkę „Księgowość”. Tak samo jak w konsoli księgowej zakładki zależą od karty ID, którą masz przy sobie.
 
 - Każdy z dostępem działu widzi zamówienia.
-- Szef tego działu, Kierownik Personelu i Kapitan widzą też zakładki „Fundusze” (wypłaty i przelewy z konta działu), „Księgowość” i „Zlecenia” (zlecenia działu, opisane w „Tablicy zleceń”).
+- Szef tego działu, Kierownik Personelu i Kapitan widzą też zakładki „Transfery” (wypłaty i przelewy z konta działu), „Księgowość” i „Zlecenia” (zlecenia działu, opisane w „Tablicy zleceń”).
 
 Zakładka „Księgowość” pokazuje tylko ludzi działu tej konsoli. Kierownik Personelu i Kapitan mogą w niej wszystko, co w konsoli księgowej, także zamrażać konta.
 
