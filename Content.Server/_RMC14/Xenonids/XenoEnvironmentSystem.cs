@@ -1,6 +1,6 @@
 using Content.Server.Atmos.Components;
 using Content.Shared._RMC14.Xenonids;
-using Content.Shared.Atmos.Components;
+using Content.Shared.Atmos;
 using Content.Shared.Temperature.Components;
 
 namespace Content.Server._RMC14.Xenonids;
@@ -10,17 +10,16 @@ public sealed class XenoEnvironmentSystem : EntitySystem
     public override void Initialize()
     {
         SubscribeLocalEvent<XenoEnvironmentVulnerabilityComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<XenoEnvironmentVulnerabilityComponent, GetFireProtectionEvent>(OnGetFireProtection);
+    }
+
+    private void OnGetFireProtection(Entity<XenoEnvironmentVulnerabilityComponent> ent, ref GetFireProtectionEvent args)
+    {
+        args.Multiplier *= ent.Comp.Fire;
     }
 
     private void OnMapInit(Entity<XenoEnvironmentVulnerabilityComponent> ent, ref MapInitEvent args)
     {
-        if (TryComp<FlammableComponent>(ent, out var flammable)
-            && !MathHelper.CloseTo(ent.Comp.Fire, 1f))
-        {
-            flammable.Damage *= ent.Comp.Fire;
-            Dirty(ent, flammable);
-        }
-
         if (TryComp<TemperatureDamageComponent>(ent, out var temperature))
         {
             if (!MathHelper.CloseTo(ent.Comp.Fire, 1f))

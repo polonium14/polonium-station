@@ -1,0 +1,71 @@
+- type: entity
+  parent: [ BaseItem, PowerCellSlotSmallItem ]
+  id: TrackerBeacon
+  name: tracker beacon
+  description: A small transmitter in a rubber casing. While its light blinks, nearby mass scanners can see it.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Devices/tracker_beacon.rsi
+    layers:
+    - state: icon
+    - state: led
+      map: [ "enum.ToggleableVisuals.Layer" ]
+      shader: unshaded
+      visible: false
+  - type: Item
+    sprite: _Polonium/Objects/Devices/tracker_beacon.rsi
+    size: Small
+    shape:
+    - 0,0,1,1
+  - type: RadarTracker
+  - type: ItemToggle
+    soundActivate:
+      path: /Audio/Items/flashlight_on.ogg
+    soundDeactivate:
+      path: /Audio/Items/flashlight_off.ogg
+  - type: ToggleCellDraw
+  - type: PowerCellDraw
+    enabled: false
+    drawRate: 0.6 # 10 minutes on a small cell
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellSmall
+        blacklist:
+          components:
+          - BatterySelfRecharger
+          tags:
+          - NoRecharge
+          - PowerCage
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        enum.ToggleableVisuals.Layer:
+          True: { visible: true }
+          False: { visible: false }
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 50
+      Glass: 15
+      Silver: 10
+  - type: GuideHelp
+    guides:
+    - Salvage
+
+- type: entity
+  parent: TrackerBeacon
+  id: TrackerBeaconEmpty
+  suffix: Empty
+  components:
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        blacklist:
+          components:
+          - BatterySelfRecharger
+          tags:
+          - NoRecharge
+          - PowerCage

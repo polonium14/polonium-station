@@ -560,6 +560,8 @@ public abstract partial class SharedGunSystem : EntitySystem
         public SpriteSpecifier? TravelFlash;
         public SpriteSpecifier? ImpactFlash;
         public NetEntity? HitEntity;
+        public Color? LightColor;
+        public float LightRadius;
         // Polonium end
     }
 

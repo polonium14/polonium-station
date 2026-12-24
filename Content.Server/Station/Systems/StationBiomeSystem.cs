@@ -1,6 +1,6 @@
 using Content.Server.Parallax;
 using Content.Server.Station.Components;
-using Content.Server.Station.Events;
+using Content.Shared.Station.Events;
 
 namespace Content.Server.Station.Systems;
 
@@ -25,6 +25,6 @@ public sealed partial class StationBiomeSystem : EntitySystem
         var mapId = Transform(station.Value).MapID;
         var mapUid = _map.GetMapOrInvalid(mapId);
 
-        _biome.EnsurePlanet(mapUid, ProtoMan.Index(map.Comp.Biome), map.Comp.Seed, mapLight: map.Comp.MapLightColor);
+        _biome.EnsurePlanet(mapUid, ProtoMan.Index(map.Comp.Biome), map.Comp.Seed, mapLight: map.Comp.MapLightColor, atmosphere: map.Comp.Atmosphere);
     }
 }

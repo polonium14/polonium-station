@@ -13,11 +13,11 @@ public sealed partial class HarpySingerSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<HarpySingerComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<HarpySingerComponent, MapInitEvent>(OnMapInit); // Polonium: actions can only be added after map init
         SubscribeLocalEvent<HarpySingerComponent, ComponentShutdown>(OnShutdown);
     }
 
-    private void OnStartup(EntityUid uid, HarpySingerComponent component, ComponentStartup args)
+    private void OnMapInit(EntityUid uid, HarpySingerComponent component, MapInitEvent args)
     {
         _actionsSystem.AddAction(uid, ref component.MidiAction, component.MidiActionId);
     }

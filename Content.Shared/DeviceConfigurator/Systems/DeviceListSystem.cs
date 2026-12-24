@@ -24,6 +24,22 @@ public sealed partial class DeviceListSystem : EntitySystem
     private readonly HashSet<EntityUid> _newCache = new();
     private readonly HashSet<EntityUid> _oldCache = new();
 
+    // Polonium start: maps saved before the refactor only have the list, without it devices cannot answer back
+    [SubscribeLocalEvent]
+    private void OnMapInit(Entity<DeviceListComponent> ent, ref MapInitEvent args)
+    {
+        foreach (var device in ent.Comp.Devices)
+        {
+            if (TerminatingOrDeleted(device))
+                continue;
+
+            var linked = EnsureComp<LinkedDeviceNetworkComponent>(device);
+            if (linked.DeviceLists.Add(ent))
+                DirtyField(device, linked, nameof(LinkedDeviceNetworkComponent.DeviceLists));
+        }
+    }
+    // Polonium end
+
     [SubscribeLocalEvent]
     private void OnShutdown(Entity<DeviceListComponent> ent, ref ComponentShutdown args)
     {

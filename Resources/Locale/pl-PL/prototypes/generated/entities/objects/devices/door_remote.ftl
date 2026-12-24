@@ -1,5 +1,5 @@
 ent-DoorRemoteDefault = pilot do śluz
-    .desc = Gadżet, który może zdalnie otwierać i blokować drzwi.
+    .desc = Gadżet, który pozwala zdalnie otwierać i ryglować drzwi.
 ent-DoorRemoteCanEletrifyDoors = { ent-DoorRemoteDefault }
     .desc = { ent-DoorRemoteDefault.desc }
 ent-DoorRemoteCommand = pilot do śluz dowództwa
@@ -25,3 +25,7 @@ ent-DoorRemoteAll = super pilot do śluz
     .suffix = Admeme
 ent-DoorRemoteXenoborg = pilot do drzwi ksenoborga
     .desc = { ent-DoorRemoteCanEletrifyDoors.desc }
+ent-DoorRemoteOptionsBase = { "" }
+    .desc = { "" }
+ent-DoorRemoteOptionsCanElectrifyDoors = { "" }
+    .desc = { "" }

@@ -8,7 +8,7 @@ using RadarConsoleWindow = Content.Client.Shuttles.UI.RadarConsoleWindow;
 namespace Content.Client.Shuttles.BUI;
 
 [UsedImplicitly]
-public sealed class RadarConsoleBoundUserInterface : BoundUserInterface
+public sealed partial class RadarConsoleBoundUserInterface : BoundUserInterface // Polonium: partial for tracker beacons
 {
     [ViewVariables]
     private RadarConsoleWindow? _window;

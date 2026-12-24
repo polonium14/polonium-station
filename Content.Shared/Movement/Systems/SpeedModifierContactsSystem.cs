@@ -171,6 +171,10 @@ public sealed partial class SpeedModifierContactsSystem : EntitySystem
     /// <param name="uid">The entity to be added.</param>
     public void AddModifiedEntity(EntityUid uid)
     {
+        // Polonium: contacts also end when the entity is deleted, and it can't get a new component then
+        if (TerminatingOrDeleted(uid))
+            return;
+
         if (!HasComp<MovementSpeedModifierComponent>(uid))
             return;
 

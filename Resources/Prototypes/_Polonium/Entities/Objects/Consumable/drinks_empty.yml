@@ -229,7 +229,7 @@
 ## Plastic bottles
 
 - type: entity
-  parent: [ DrinkBaseOpenableOpen, DrinkVisualsAllFilled, DrinkBottlePlasticSmallBaseFull ]
+  parent: [ DrinkBaseOpenableOpen, DrinkVisualsAllFilled, DrinkBottlePlasticSmall ]
   id: DrinkWaterBottleEmpty
   name: water bottle
   description: Simple clean water of unknown origin. Was. Now it's simple clean litter of known origin.

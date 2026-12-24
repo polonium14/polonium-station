@@ -68,3 +68,6 @@ ent-ClothingBackpackDuffelVirtualIce = ice singer outfit bag
 
 ent-ClothingBackpackDuffelVirtualSinger = virtual singer outfit bag
     .desc = Contains the famous virtual singer's outfit. Have a great performance!
+
+ent-ClothingBackpackDuffelSyndicateFilledCHIMP = C.H.I.M.P bundle
+    .desc = Contains the Syndicate C.H.I.M.P., bundled with a few other useful tools.

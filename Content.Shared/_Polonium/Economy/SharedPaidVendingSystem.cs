@@ -187,13 +187,13 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
             return;
 
         args.Handled = true;
-        ent.Comp.Cards[args.User] = card;
+        ent.Comp.Cards[args.User] = card.Value;
         Dirty(ent);
         // The server opens the window: a predicted open would be raised again on the server.
         if (_net.IsServer)
             _ui.OpenUi(ent.Owner, VendingMachineUiKey.Key, args.User);
 
-        OnCardTapped(ent, args.User, card);
+        OnCardTapped(ent, args.User, card.Value);
     }
 
     /// <summary>

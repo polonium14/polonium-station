@@ -20,6 +20,8 @@ public sealed partial class GunSystem
     private const float TailMsPerTile = BeamMsPerTile / 2f;
     private const float FlashFadeMs = 100f;
     private const float BeamWidth = 1f;
+    private const float LightRiseMs = 20f;
+    private const float LightFadeMs = 250f;
 
     private void RenderHitscan(HitscanEvent ev)
     {
@@ -31,6 +33,9 @@ public sealed partial class GunSystem
         var length = ev.Distance * BeamMsPerTile;
         var travel = origin.Offset(direction * (ev.Distance + 0.5f) / 2);
         var travelDistance = ev.Distance - 1.5f;
+
+        if (ev.LightColor is { } lightColor)
+            RenderBeamLights(origin, direction, ev.Distance, lightColor, ev.LightRadius);
 
         if (ev.Distance >= 1f)
         {
@@ -57,6 +62,54 @@ public sealed partial class GunSystem
             if (TryGetEntity(ev.HitEntity, out var target) && Exists(target))
                 _impactVisuals.PlayImpact(impact, ev.Angle, target.Value);
         });
+    }
+
+    /// <summary>
+    /// Lights up the path of the beam, one light per tile. Each one turns on when the beam gets there and fades out after the flash.
+    /// </summary>
+    private void RenderBeamLights(EntityCoordinates origin, Vector2 direction, float distance, Color color, float radius)
+    {
+        var count = Math.Max(1, (int) MathF.Round(distance));
+        var spacing = distance / count;
+
+        for (var i = 0; i < count; i++)
+        {
+            var position = (i + 0.5f) * spacing;
+            var delay = position * BeamMsPerTile;
+            var hold = (distance - position) * BeamMsPerTile + FlashFadeMs;
+            var time = delay + LightRiseMs + hold + LightFadeMs;
+
+            var ent = Spawn(HitscanProto, origin.Offset(direction * position));
+            Comp<TimedDespawnComponent>(ent).Lifetime = time / 1000f;
+
+            var light = Lights.EnsureLight(ent);
+            var energy = light.Energy;
+            Lights.SetColor(ent, color, light);
+            Lights.SetRadius(ent, radius, light);
+            Lights.SetEnergy(ent, 0f, light);
+
+            _animPlayer.Play(ent, new Animation
+            {
+                Length = TimeSpan.FromMilliseconds(time),
+                AnimationTracks =
+                {
+                    new AnimationTrackComponentProperty
+                    {
+                        ComponentType = typeof(PointLightComponent),
+                        Property = nameof(PointLightComponent.Energy),
+                        InterpolationMode = AnimationInterpolationMode.Linear,
+                        KeyFrames =
+                        {
+                            new AnimationTrackProperty.KeyFrame(0f, 0f),
+                            new AnimationTrackProperty.KeyFrame(0f, delay / 1000f),
+                            new AnimationTrackProperty.KeyFrame(energy, LightRiseMs / 1000f),
+                            new AnimationTrackProperty.KeyFrame(energy, hold / 1000f),
+                            new AnimationTrackProperty.KeyFrame(0f, LightFadeMs / 1000f),
+                        },
+                    },
+                },
+            }, "hitscan-light");
+        }
     }
 
     private bool TrySpawnBeamEffect(EntityCoordinates coords, Angle angle, SpriteSpecifier.Rsi rsi, out Entity<SpriteComponent> effect)

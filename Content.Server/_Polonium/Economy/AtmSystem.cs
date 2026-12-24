@@ -384,7 +384,7 @@ public sealed partial class AtmSystem : SharedAtmSystem
         if (item == null)
             return null;
 
-        return _idCard.TryGetIdCard(item.Value, out var card) && card.Comp.FullName is { } name
+        return _idCard.TryGetIdCard(item.Value, out var card) && card.Value.Comp.FullName is { } name
             ? name
             : Name(item.Value);
     }

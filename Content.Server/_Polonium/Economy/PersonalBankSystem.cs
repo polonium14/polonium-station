@@ -127,9 +127,9 @@ public sealed partial class PersonalBankSystem : EntitySystem
             return;
 
         EntityUid? mind = _mind.TryGetMind(args.Mob, out var mindId, out _) ? mindId : null;
-        var recordKey = CompOrNull<StationRecordKeyStorageComponent>(card)?.Key;
+        var recordKey = CompOrNull<StationRecordKeyStorageComponent>(card.Value)?.Key;
 
-        var account = OpenAccount((args.Station, bank), Name(args.Mob), jobId, card, mind, recordKey);
+        var account = OpenAccount((args.Station, bank), Name(args.Mob), jobId, card.Value, mind, recordKey);
 
         if (mind != null && _roles.MindHasRole<JobRoleComponent>(mindId, out var jobRole))
         {
@@ -257,7 +257,7 @@ public sealed partial class PersonalBankSystem : EntitySystem
         var own = new HashSet<int>();
         foreach (var item in _accessReader.FindPotentialAccessItems(holder))
         {
-            if (_idCard.TryGetIdCard(item, out var card) && TryGetCardAccount(card, out _, out var account))
+            if (_idCard.TryGetIdCard(item, out var card) && TryGetCardAccount(card.Value, out _, out var account))
                 own.Add(account.Number);
         }
 

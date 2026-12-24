@@ -22,7 +22,7 @@ public sealed partial class ReplicatorModuleSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
     public override void Initialize()
@@ -213,7 +213,7 @@ public sealed partial class ReplicatorModuleSystem : EntitySystem
 
     public void Reveal(EntityUid uid)
     {
-        if (TryComp<StealthComponent>(uid, out var stealth))
+        if (TryComp<InStealthComponent>(uid, out var stealth))
             _stealth.SetVisibility(uid, 1f, stealth);
     }
 
@@ -244,7 +244,10 @@ public sealed partial class ReplicatorModuleSystem : EntitySystem
         if (!TryComp<InputMoverComponent>(ent, out var mover) || !mover.Sprinting || !mover.HasDirectionalMovement)
             return;
 
+        if (!TryComp<InStealthComponent>(ent, out var stealth))
+            return;
+
         var distance = (args.NewPosition.Position - args.OldPosition.Position).Length();
-        _stealth.ModifyVisibility(ent, ent.Comp.VisibilityRate * distance);
+        _stealth.ModifyVisibility(ent, ent.Comp.VisibilityRate * distance, stealth);
     }
 }

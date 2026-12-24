@@ -4,3 +4,6 @@ ent-LockerSalvageSpecialistFilledHardsuit = { ent-LockerSalvageSpecialist }
 ent-LockerSalvageSpecialistFilled = { ent-LockerSalvageSpecialist }
     .suffix = Uzupełniony
     .desc = { ent-LockerSalvageSpecialist.desc }
+ent-LockerSalvageSpecialistFilledHardsuitCargoAccess = { ent-LockerSalvageSpecialistFilledHardsuit }
+    .suffix = Uzupełniony, Dostęp Logistyki, Hardsuit
+    .desc = { ent-LockerSalvageSpecialistFilledHardsuit.desc }

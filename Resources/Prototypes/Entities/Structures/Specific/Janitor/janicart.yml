@@ -25,6 +25,8 @@
     solution: tank
   - type: ExaminableSolution
     solution: tank
+  - type: DrawableSolution
+    solution: tank
   - type: ItemMapper
     mapLayers:
       mopbucket_shark_blue:
@@ -142,9 +144,9 @@
   id: MopBucketCubeWrapped
   description: Unwrap this to get a mop bucket cube.
   components:
-  - type: SpawnItemsOnUse
-    items:
-    - id: MopBucketCube
+  - type: SpawnTableOnUse
+    table:
+      id: MopBucketCube
   - type: Sprite
     state: wrapper
 
@@ -273,6 +275,8 @@
   - type: RefillableSolution
     solution: tank
   - type: ExaminableSolution
+    solution: tank
+  - type: DrawableSolution
     solution: tank
   - type: Damageable
     damageModifierSet: PlasticMod

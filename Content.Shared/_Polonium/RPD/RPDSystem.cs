@@ -161,6 +161,6 @@ public sealed partial class RPDSystem : EntitySystem
     /// </summary>
     private bool UsesLayers(EntityUid uid)
     {
-        return TryComp<RCDComponent>(uid, out var rcd) && !rcd.CachedPrototype.NoLayers;
+        return TryComp<RCDComponent>(uid, out var rcd) && rcd.CachedPrototype is { NoLayers: false };
     }
 }

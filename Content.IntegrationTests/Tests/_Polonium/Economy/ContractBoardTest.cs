@@ -18,6 +18,9 @@ namespace Content.IntegrationTests.Tests._Polonium.Economy;
 [TestOf(typeof(ContractBoardSystem))]
 public sealed class ContractBoardTest : GameTest
 {
+    // The tests leave stations with accounts behind, which would show up in another test's round end summary.
+    public override PoolSettings PoolSettings => new() { Connected = true, Dirty = true };
+
     private static readonly ProtoId<JobPrototype> Passenger = "Passenger";
     private static readonly ProtoId<CargoAccountPrototype> Engineering = "Engineering";
 

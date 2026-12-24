@@ -210,7 +210,7 @@ public sealed partial class ContractBoardSystem : EntitySystem
         {
             case BankContractAction.Cancel when mine && contract.Status == BankContractStatus.Open:
                 Finish(station, board, contract, payTaker: false);
-                Log(user, contract, "withdrew");
+                LogContract(user, contract, "withdrew");
                 return null;
 
             case BankContractAction.Take when !mine && contract.Status == BankContractStatus.Open:
@@ -219,7 +219,7 @@ public sealed partial class ContractBoardSystem : EntitySystem
                 contract.TakerName = account.OwnerName;
                 contract.TakerMind = GetMind(user);
                 contract.Revision++;
-                Log(user, contract, $"took it with account {account.Number} ({account.OwnerName})");
+                LogContract(user, contract, $"took it with account {account.Number} ({account.OwnerName})");
                 Changed(station);
                 return null;
 
@@ -229,24 +229,24 @@ public sealed partial class ContractBoardSystem : EntitySystem
                 contract.TakerName = null;
                 contract.TakerMind = null;
                 contract.Revision++;
-                Log(user, contract, "gave it up");
+                LogContract(user, contract, "gave it up");
                 Changed(station);
                 return null;
 
             case BankContractAction.Confirm when mine && contract.Status == BankContractStatus.Taken:
                 Finish(station, board, contract, payTaker: true);
-                Log(user, contract, "confirmed it");
+                LogContract(user, contract, "confirmed it");
                 return null;
 
             // An arbiter can't settle a contract they posted or took themselves.
             case BankContractAction.PayTaker when arbiter && !mine && !takenByMe && contract.Status == BankContractStatus.Taken:
                 Finish(station, board, contract, payTaker: true);
-                Log(user, contract, "settled it for the taker", LogImpact.Medium);
+                LogContract(user, contract, "settled it for the taker", LogImpact.Medium);
                 return null;
 
             case BankContractAction.RefundPoster when arbiter && !mine && !takenByMe:
                 Finish(station, board, contract, payTaker: false);
-                Log(user, contract, "settled it for the poster", LogImpact.Medium);
+                LogContract(user, contract, "settled it for the poster", LogImpact.Medium);
                 return null;
         }
 
@@ -278,7 +278,7 @@ public sealed partial class ContractBoardSystem : EntitySystem
         {
             case BankContractAction.Cancel when contract.Status == BankContractStatus.Open:
                 Finish(station, board, contract, payTaker: false);
-                Log(user, contract, "withdrew");
+                LogContract(user, contract, "withdrew");
                 return null;
 
             // A head who took the department's contract can't pay themselves from the department's money,
@@ -288,7 +288,7 @@ public sealed partial class ContractBoardSystem : EntitySystem
                                                  && !ownAccounts.Contains(taker)
                                                  && !IsTaker(contract, user):
                 Finish(station, board, contract, payTaker: true);
-                Log(user, contract, "confirmed it", LogImpact.Medium);
+                LogContract(user, contract, "confirmed it", LogImpact.Medium);
                 return null;
         }
 
@@ -385,7 +385,7 @@ public sealed partial class ContractBoardSystem : EntitySystem
         Changed(station);
     }
 
-    private void Log(EntityUid user, BankContract contract, string what, LogImpact impact = LogImpact.Low)
+    private void LogContract(EntityUid user, BankContract contract, string what, LogImpact impact = LogImpact.Low)
     {
         _adminLog.Add(LogType.Economy, impact,
             $"{ToPrettyString(user):user} {what}: contract {contract.Id} \"{contract.Title}\" for {contract.Reward} spesos by {(contract.PosterDepartment is { } department ? $"department {department}" : $"account {contract.PosterAccount}")} ({contract.PosterName})");

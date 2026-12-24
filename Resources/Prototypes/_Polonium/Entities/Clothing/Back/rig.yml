@@ -361,6 +361,11 @@
       true:
         sprite: _Polonium/Clothing/Back/ModSuits/salvage.rsi
         state: equipped-BACKPACK-sealed-unpowered
+  - type: ContainerFill
+    containers:
+      modules:
+      - ModSuitModuleStorageNormal
+      - ModSuitModuleNavigation
   - type: ModSuitPartDeployable
     deployableParts:
       outerClothing: ClothingOuterModSuitSalvage

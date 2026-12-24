@@ -86,6 +86,9 @@
   id: ModSuitModuleMobility
 
 - type: Tag
+  id: ModSuitModuleNavigation
+
+- type: Tag
   id: ModSuitPlatingAtmospheric
 
 - type: Tag

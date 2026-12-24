@@ -76,3 +76,6 @@ ent-ClothingBackpackDebug4 = offset wackpack
     .suffix = DEBUG
 ent-ClothingBackpackHoldingBase = { ent-ClothingBackpack }
     .desc = { ent-ClothingBackpack.desc }
+
+ent-ClothingBackpackCentComm = CentComm backpack
+    .desc = A top-of-the-line backpack reserved for Central Command staff. It's not any bigger than a normal backpack, but it sits VERY comfortably on the shoulders.
