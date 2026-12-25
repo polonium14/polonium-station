@@ -260,6 +260,28 @@ public sealed class ResearchExperimentTest : GameTest
         });
     }
 
+    /// <summary>
+    /// The scanner explains a useless scan, but stays quiet when the scan itself already gave the reason.
+    /// </summary>
+    [Test]
+    public async Task UselessScanIsExplained()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var interaction = SEntMan.System<SharedInteractionSystem>();
+            var user = SEntMan.SpawnAtPosition(Samples["Species"][0], map.GridCoords);
+            var scanner = SEntMan.SpawnAtPosition(ScannerProto, map.GridCoords);
+            Assert.That(interaction.InteractDoAfter(user, scanner, scanner, map.GridCoords, true), "No message without a server.");
+
+            var (_, _, console) = Spawn(map.GridCoords);
+            Assert.That(interaction.InteractDoAfter(user, scanner, console, map.GridCoords, true), "No message for an object that does not fit.");
+
+            var fitting = SEntMan.SpawnAtPosition(Samples[GetArsenal(console)!.Experiment][0], map.GridCoords);
+            Assert.That(interaction.InteractDoAfter(user, scanner, fitting, map.GridCoords, true), Is.False, "Two messages for one scan.");
+        });
+    }
+
     [Test]
     public async Task SpeciesCountOnce()
     {

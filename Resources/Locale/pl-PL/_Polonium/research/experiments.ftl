@@ -21,6 +21,8 @@ research-experiment-console-entry-refund = [color={ $color }]{ $discipline }[/co
     { $technology } – już wynaleziono, zwrot wiedzy: [color=limegreen]{ $points }[/color]
 
 research-experiment-popup-progress = Zeskanowano: { $progress }/{ $amount }
+research-experiment-popup-no-server = Nie znaleziono tu serwera badań
+research-experiment-popup-not-needed = Żaden eksperyment tego nie wymaga
 research-experiment-popup-already-scanned = To już zostało zeskanowane
 research-experiment-popup-same-kind = Ten rodzaj już zeskanowano, znajdź inny
 research-experiment-popup-discount = Eksperyment ukończony! { $technology } – cena niższa o { $points }

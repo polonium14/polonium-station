@@ -36,6 +36,7 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
         SubscribeLocalEvent<ResearchExperimentsComponent, MapInitEvent>(OnMapInit, after: [typeof(ResearchSystem)]); // It picks the first cards
         SubscribeLocalEvent<ResearchExperimentsComponent, TechnologyDatabaseModifiedEvent>(OnDatabaseModified);
         SubscribeLocalEvent<ResearchExperimentScannerComponent, BeforeRangedInteractEvent>(OnScan);
+        SubscribeLocalEvent<ResearchExperimentScannerComponent, AfterInteractEvent>(OnNothingScanned);
         SubscribeLocalEvent<ResearchExperimentConsoleComponent, BeforeActivatableUIOpenEvent>(OnConsoleOpen);
         SubscribeLocalEvent<ResearchExperimentConsoleComponent, ResearchRegistrationChangedEvent>(OnConsoleRegistrationChanged);
     }
@@ -62,6 +63,23 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
         {
             args.Handled |= TryScan(server.Owner, target, args.User);
         }
+    }
+
+    // Runs only if the click did nothing else, so putting the scanner away shows no message.
+    private void OnNothingScanned(Entity<ResearchExperimentScannerComponent> ent, ref AfterInteractEvent args)
+    {
+        if (args.Handled || !args.CanReach || args.Target is not { } target)
+            return;
+
+        var servers = _research.GetServers(ent);
+        if (servers.Any(server => GetFitting(server.Owner, target).Count > 0))
+            return; // TryScan already gave the reason
+
+        _popup.PopupEntity(
+            Loc.GetString(servers.Count == 0 ? "research-experiment-popup-no-server" : "research-experiment-popup-not-needed"),
+            target,
+            args.User);
+        args.Handled = true;
     }
 
     private void OnConsoleOpen(Entity<ResearchExperimentConsoleComponent> ent, ref BeforeActivatableUIOpenEvent args)
@@ -177,7 +195,7 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
         if (!Resolve(server, ref server.Comp, false))
             return false;
 
-        var fitting = server.Comp.Active.Where(a => _whitelist.IsWhitelistPass(a.Experiment.Whitelist, target)).ToList();
+        var fitting = GetFitting(server, target);
         if (fitting.Count == 0)
             return false;
 
@@ -213,6 +231,13 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
 
         Refresh(server);
         return true;
+    }
+
+    private List<ActiveResearchExperiment> GetFitting(Entity<ResearchExperimentsComponent?> server, EntityUid target)
+    {
+        return Resolve(server, ref server.Comp, false)
+            ? server.Comp.Active.Where(a => _whitelist.IsWhitelistPass(a.Experiment.Whitelist, target)).ToList()
+            : [];
     }
 
     private void Finish(Entity<ResearchExperimentsComponent> server, ActiveResearchExperiment active, EntityUid target, EntityUid user)

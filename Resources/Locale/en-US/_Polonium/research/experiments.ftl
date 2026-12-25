@@ -21,6 +21,8 @@ research-experiment-console-entry-refund = [color={ $color }]{ $discipline }[/co
     { $technology } is already researched, pays back [color=limegreen]{ $points }[/color]
 
 research-experiment-popup-progress = Scanned: { $progress }/{ $amount }
+research-experiment-popup-no-server = No research server found here
+research-experiment-popup-not-needed = No experiment needs this
 research-experiment-popup-already-scanned = This was already scanned
 research-experiment-popup-same-kind = This kind was already scanned, find a different one
 research-experiment-popup-discount = Experiment finished! { $technology } is cheaper by { $points }
