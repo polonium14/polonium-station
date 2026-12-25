@@ -10,6 +10,7 @@
 #   Traitor                 150 za osobę   od 5 graczy
 #   ThiefSecretPlus          80 za osobę   od 12 graczy
 #   Changeling              200 za osobę   od 20 graczy
+#   Meme                    250            od 15 graczy
 #   WizardLowpop            900            10-20 graczy
 #   NukeopsLowpop           400            15-20 graczy
 #   Revolutionary          1000            od 15 graczy
@@ -26,37 +27,40 @@
 - type: weightedRandom
   id: SecretPlusHidden
   weights:
-    Traitor: 0.55               # 55%
-    ThiefSecretPlus: 0.30       # 30%
-    Changeling: 0.15            # 15%
+    Traitor: 0.55               # 44%
+    ThiefSecretPlus: 0.30       # 24%
+    Changeling: 0.15            # 12%
+    Meme: 0.25                  # 20%
 
 # Mid: głównie ukryci antagoniści, tryb głośny w mniej więcej jednej trzeciej rund.
 - type: weightedRandom
   id: SecretPlusPrimaryMid
   weights:
-    Traitor: 0.38                # 38%
-    Changeling: 0.14             # 14%
-    Revolutionary: 0.12          # 12%
-    Nukeops: 0.10                # 10%
-    NukeopsLowpop: 0.08          #  8%
-    Wizard: 0.05                 #  5%
-    WizardLowpop: 0.05           #  5%
-    Zombie: 0.04                 #  4%
-    Xenoborgs: 0.04              #  4%
+    Traitor: 0.38                # 30%
+    Changeling: 0.14             # 11%
+    Meme: 0.25                   # 20%
+    Revolutionary: 0.12          # 10%
+    Nukeops: 0.10                #  8%
+    NukeopsLowpop: 0.08          #  6%
+    Wizard: 0.05                 #  4%
+    WizardLowpop: 0.05           #  4%
+    Zombie: 0.04                 #  3%
+    Xenoborgs: 0.04              #  3%
 
 # MidHigh: ci sami antagoniści co w Mid. Tabela jest osobna, żeby dało się stroić oba presety niezależnie.
 - type: weightedRandom
   id: SecretPlusPrimaryMidHigh
   weights:
-    Traitor: 0.38                # 38%
-    Changeling: 0.14             # 14%
-    Revolutionary: 0.12          # 12%
-    Nukeops: 0.10                # 10%
-    NukeopsLowpop: 0.08          #  8%
-    Wizard: 0.05                 #  5%
-    WizardLowpop: 0.05           #  5%
-    Zombie: 0.04                 #  4%
-    Xenoborgs: 0.04              #  4%
+    Traitor: 0.38                # 30%
+    Changeling: 0.14             # 11%
+    Meme: 0.25                   # 20%
+    Revolutionary: 0.12          # 10%
+    Nukeops: 0.10                #  8%
+    NukeopsLowpop: 0.08          #  6%
+    Wizard: 0.05                 #  4%
+    WizardLowpop: 0.05           #  4%
+    Zombie: 0.04                 #  3%
+    Xenoborgs: 0.04              #  3%
 
 # High: zawsze tryb głośny.
 - type: weightedRandom
@@ -77,6 +81,7 @@
     ThiefSecretPlus: 0.10
     Traitor: 0.25
     Changeling: 0.10
+    Meme: 0.10
     Nukeops: 0.08
     Revolutionary: 0.08
     Wizard: 0.05

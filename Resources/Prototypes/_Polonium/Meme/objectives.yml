@@ -1,0 +1,122 @@
+- type: objectiveIssuer
+  id: Meme
+  name: objective-issuer-meme
+
+- type: entity
+  abstract: true
+  parent: BaseObjective
+  id: BaseMemeObjective
+  components:
+  - type: Objective
+    difficulty: 1
+    issuer: Meme
+  - type: RoleRequirement
+    roles:
+    - MemeRole
+  - type: MemeObjective
+
+- type: entity
+  parent: BaseMemeObjective
+  id: MemeEvacuateObjective
+  description: Leave the station in other people's heads. Every living person with your trace on the evacuation shuttle counts, your current host too. Handcuffs don't matter.
+  components:
+  - type: Objective
+    icon:
+      sprite: _Polonium/Interface/Actions/meme.rsi
+      state: people
+  - type: MemeEvacuateCondition
+    peopleByPlayers:
+      0: 3
+      25: 4
+      35: 5
+    title: objective-meme-evacuate-title
+
+- type: entity
+  parent: [ BaseMemeObjective, BaseTargetObjective ]
+  id: MemeInfectHeadObjective
+  description: This mind should be yours. At the end of the shift its owner has to be alive and carry your trace or you. A mindshield has to come out first, it can go back in later.
+  components:
+  - type: Objective
+    unique: false
+    icon:
+      sprite: _Polonium/Interface/Alerts/meme.rsi
+      state: trace2
+  - type: TargetObjective
+    title: objective-meme-infect-title
+  - type: PickRandomPerson
+    conditions:
+    - !type:AntagonistTagCondition
+      tags:
+      - OnStation
+    - !type:BodyWhitelistCondition
+      whitelist:
+        components:
+        - CommandStaff
+      blacklist:
+        components:
+        - MemeTrace
+    - !type:ObjectiveTargetCondition
+      inverted: true
+      whitelist:
+        components:
+        - KillPersonCondition
+  - type: MemeInfectCondition
+
+- type: entity
+  parent: [ BaseMemeObjective, BaseKillRandomObjective ]
+  id: MemeKillObjective
+  description: This mind is closed to you, so it has to go out. Find someone else's hands to do it. The target has to be dead at the end of the shift.
+  components:
+  - type: Objective
+    unique: false
+  - type: TargetObjective
+    title: objective-meme-kill-title
+  - type: PickRandomPerson
+    conditions:
+    - !type:AntagonistTagCondition
+      tags:
+      - OnStation
+    - !type:AntagonistTagCondition
+      inverted: true
+      tags:
+      - Unkillable
+    - !type:ObjectiveTargetCondition
+      inverted: true
+      whitelist:
+        components:
+        - KillPersonCondition
+        - MemeInfectCondition
+    - !type:BodyWhitelistCondition
+      blacklist:
+        components:
+        - MemeHost
+  - type: KillPersonCondition
+    requireDead: true
+
+- type: entity
+  parent: [ BaseMemeObjective, CMOHyposprayStealObjective ]
+  id: MemeHyposprayStealObjective
+
+- type: entity
+  parent: [ BaseMemeObjective, CMOCrewMonitorStealObjective ]
+  id: MemeCrewMonitorStealObjective
+
+- type: entity
+  parent: [ BaseMemeObjective, MagbootsStealObjective ]
+  id: MemeMagbootsStealObjective
+
+- type: entity
+  parent: [ BaseMemeObjective, ClipboardStealObjective ]
+  id: MemeClipboardStealObjective
+
+- type: entity
+  parent: [ BaseMemeObjective, HandTeleporterStealObjective ]
+  id: MemeHandTeleporterStealObjective
+
+- type: entity
+  parent: [ BaseMemeObjective, EnergyMagnumStealObjective ]
+  id: MemeEnergyMagnumStealObjective
+
+- type: entity
+  parent: [ BaseMemeObjective, CaptainIDStealObjective ]
+  id: MemeCaptainIDStealObjective

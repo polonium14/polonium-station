@@ -1,0 +1,102 @@
+- type: antag
+  id: Meme
+  name: roles-antag-meme-name
+  antagonist: true
+  objective: roles-antag-meme-objective
+  setPreference: true
+  guides: [ Meme ]
+  tags:
+  - OffStation
+  - Roundstart
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: Meme
+  prefRoles: [ Meme ]
+  allowNonHumans: true
+  mindRoles:
+  - MindRoleMeme
+
+- type: antagSpecifier
+  parent: Meme
+  id: MemeGhost
+  spawnerPrototype: SpawnPointGhostMeme
+  pickPlayer: false
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleMeme
+  name: Memetic Anomaly Role
+  components:
+  - type: MindRole
+    antagPrototype: Meme
+    subtype: role-subtype-meme
+    exclusiveAntag: true
+  - type: MemeRole
+  - type: RoleBriefing
+    briefing: meme-briefing
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleMemeAgent
+  name: Memetic Anomaly Agent Role
+  components:
+  - type: MindRole
+    antagPrototype: GenericFreeAgent
+    roleType: FreeAgent
+    subtype: role-subtype-meme-agent
+    sortWeight: 30
+  - type: RoleBriefing
+    briefing: meme-agent-briefing
+
+- type: entity
+  categories: [ HideSpawnMenu, Spawner ]
+  parent: BaseAntagSpawner
+  id: SpawnPointGhostMeme
+  components:
+  - type: GhostRole
+    name: ghost-role-information-meme-name
+    description: ghost-role-information-meme-description
+    rules: ghost-role-information-antagonist-rules
+    mindRoles:
+    - MindRoleMeme
+    raffle:
+      settings: default
+  - type: Sprite
+    layers:
+    - sprite: Markers/jobs.rsi
+      state: green
+    - sprite: _Polonium/Interface/Alerts/meme.rsi
+      state: attention
+
+- type: entity
+  abstract: true
+  parent: BaseGameRule
+  id: BaseMemeRule
+  components:
+  - type: MemeRule
+  - type: AntagSpawner
+    prototype: MobMemeticAnomaly
+  - type: AntagSelection
+    agentName: meme-round-end-agent-name
+    antags:
+    - !type:FixedAntagCount
+      proto: Meme
+
+- type: entity
+  parent: [ BaseMemeRule, BaseRoundstartAntagRule ]
+  id: Meme
+  components:
+  - type: GameRule
+    minPlayers: 15
+    chaosScore: 250
+    cancelPresetOnTooFewPlayers: false
+
+- type: entity
+  parent: [ BaseMemeRule, BaseAntagGhostRoleRule ]
+  id: MemeSpawn
+  components:
+  - type: AntagSelection
+    antags:
+    - !type:FixedAntagCount
+      proto: MemeGhost

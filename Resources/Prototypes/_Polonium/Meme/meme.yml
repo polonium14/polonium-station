@@ -1,0 +1,149 @@
+- type: entity
+  parent: Incorporeal
+  id: MobMemeticAnomaly
+  name: memetic anomaly
+  description: A thought that is not yours.
+  components:
+  - type: Sprite
+    visible: false
+    sprite: _Polonium/Mobs/meme.rsi
+    state: portrait
+  - type: Visibility
+    layer: 16
+  - type: WarpPoint
+    follow: true
+  - type: InputMover
+  - type: MindContainer
+  - type: GhostRole
+    name: ghost-role-information-meme-name
+    description: ghost-role-information-meme-description
+    rules: ghost-role-information-antagonist-rules
+    mindRoles:
+    - MindRoleMeme
+    raffle:
+      settings: default
+  - type: GhostTakeoverAvailable
+  - type: Eye
+    drawFov: false
+    visMask:
+    - Normal
+    - Memetic
+  - type: ContentEye
+  - type: Input
+    context: "human"
+  - type: Speech
+  - type: HiddenTyping
+  - type: Examiner
+  - type: Alerts
+  - type: UserInterface
+    interfaces:
+      enum.MemeUiKey.Phrases:
+        type: MemePhrasesBoundUserInterface
+        requireInputValidation: false
+      enum.MemeUiKey.People:
+        type: MemePeopleBoundUserInterface
+        requireInputValidation: false
+      enum.MemeUiKey.Choice:
+        type: MemeChoiceBoundUserInterface
+        requireInputValidation: false
+      enum.MemeUiKey.Mishear:
+        type: MemeMishearBoundUserInterface
+        requireInputValidation: false
+      enum.MemeUiKey.Held:
+        type: MemeHeldBoundUserInterface
+        requireInputValidation: false
+  - type: ActionGrant
+    actions:
+    - ActionMemePhrases
+    - ActionMemePeople
+    - ActionMemeTransfer
+    - ActionMemeRoot
+    - ActionMemeMishear
+    - ActionMemeBorrowMouth
+    - ActionMemeHeal
+    - ActionMemePainless
+    - ActionMemeSpasm
+    - ActionMemeStupor
+    - ActionMemeTakeControl
+  - type: GuideHelp
+    guides:
+    - Meme
+  - type: Meme
+    transferPhrases: MemeTransferPhrases
+    firstHostBlacklist:
+    - TechnicalAssistant
+    - MedicalIntern
+    - SecurityCadet
+    - ResearchAssistant
+    - Visitor
+    objectives:
+    - MemeInfectHeadObjective
+    - MemeEvacuateObjective
+    killObjective: MemeKillObjective
+    killsByPlayers:
+      0: 1
+      25: 2
+      35: 3
+    stealObjectives:
+    - MemeHyposprayStealObjective
+    - MemeCrewMonitorStealObjective
+    - MemeMagbootsStealObjective
+    - MemeClipboardStealObjective
+    - MemeHandTeleporterStealObjective
+    - MemeEnergyMagnumStealObjective
+    - MemeCaptainIDStealObjective
+    abandonedComponents:
+    - type: GhostRole
+      makeSentient: false
+      name: ghost-role-information-meme-name
+      description: ghost-role-information-meme-abandoned-description
+      rules: ghost-role-information-antagonist-rules
+      mindRoles:
+      - MindRoleMeme
+      raffle:
+        settings: short
+    - type: GhostTakeoverAvailable
+    deepSound:
+      path: /Audio/_Polonium/Effects/Meme/deep_trace.ogg
+      params:
+        volume: -6.5
+    voiceSound:
+      collection: MemeVoice
+      params:
+        volume: -2.5
+        variation: 0.08
+
+- type: soundCollection
+  id: MemeVoice
+  files:
+  - /Audio/_Polonium/Effects/Meme/voice_1.ogg
+  - /Audio/_Polonium/Effects/Meme/voice_2.ogg
+  - /Audio/_Polonium/Effects/Meme/voice_3.ogg
+  - /Audio/_Polonium/Effects/Meme/voice_4.ogg
+
+- type: localizedDataset
+  id: MemeTransferPhrases
+  values:
+    prefix: meme-transfer-phrase-
+    count: 1
+
+- type: entity
+  id: MemeCaptiveMind
+  name: trapped mind
+  description: The host's own mind, locked away while something else drives the body.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Visibility
+    layer: 16
+  - type: MindContainer
+  - type: Eye
+  - type: ContentEye
+  - type: Input
+    context: "human"
+  - type: Speech
+  - type: HiddenTyping
+  - type: Examiner
+  - type: MemeCaptive
+  - type: ActionGrant
+    actions:
+    - ActionMemeResist

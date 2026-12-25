@@ -1,0 +1,261 @@
+- type: entity
+  abstract: true
+  parent: BaseAction
+  id: BaseActionMeme
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    checkCanInteract: false
+
+- type: entity
+  parent: BaseActionMeme
+  id: ActionMemePhrases
+  name: Attack a Mind
+  description: Haunt your victim with hallucinations to weaken their reason and seize their mind later. Pick an overheard phrase and click on the person who should hear it. The third one opens their mind.
+  components:
+  - type: Action
+    priority: -20
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/meme.rsi
+    layers:
+    - state: attack
+      map: [ "enum.ActionVisuals.Icon" ]
+  - type: InstantAction
+    event: !type:OpenUiActionEvent
+      key: enum.MemeUiKey.Phrases
+  - type: MemeAction
+    worksSilenced: true
+
+- type: entity
+  parent: BaseActionMeme
+  id: ActionMemePeople
+  name: Your People
+  description: Count the minds you still smoulder in. One leap takes you back to those you have taken root in, from any distance.
+  components:
+  - type: Action
+    priority: -19
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/meme.rsi
+    layers:
+    - state: people
+      map: [ "enum.ActionVisuals.Icon" ]
+  - type: InstantAction
+    event: !type:OpenUiActionEvent
+      key: enum.MemeUiKey.People
+  - type: MemeAction
+    worksSilenced: true
+
+- type: entity
+  parent: BaseActionMeme
+  id: ActionMemeTransfer
+  name: Move On
+  description: Shed this shell and slip into the mind of someone standing next to it. Only a victim broken by hallucinations or someone who already carries your trace lets you in.
+  components:
+  - type: Action
+    priority: -18
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/meme.rsi
+    layers:
+    - state: transfer
+      map: [ "enum.ActionVisuals.Icon" ]
+  - type: TargetAction
+    checkCanAccess: false
+    checkCanSee: true
+    range: 2
+    interactOnMiss: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - HumanoidProfile
+    event: !type:MemeTransferActionEvent
+  - type: MemeAction
+    worksSilenced: true
+
+- type: entity
+  parent: BaseActionMeme
+  id: ActionMemeRoot
+  name: Take Root
+  description: Grow deeper into your host's mind while they suspect nothing. The trace grows without their consent. They won't feel you until you have taken root.
+  components:
+  - type: Action
+    useDelay: 60
+    priority: -18
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/meme.rsi
+    layers:
+    - state: root
+      map: [ "enum.ActionVisuals.Icon" ]
+  - type: InstantAction
+    event: !type:MemeRootActionEvent
+  - type: MemeAction
+    cost: 25
+
+- type: entity
+  parent: BaseActionMeme
+  id: ActionMemeMishear
+  name: Mishearing
+  description: Poison the words that reach your host. Click on someone near them and twist that person's words for a minute. Everyone else hears the truth.
+  components:
+  - type: Action
+    priority: -17
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/meme.rsi
+    layers:
+    - state: mishear
+      map: [ "enum.ActionVisuals.Icon" ]
+  - type: InstantAction
+    event: !type:MemeMishearActionEvent
+  - type: MemeAction
+    worksSilenced: true
+
+- type: entity
+  parent: BaseActionMeme
+  id: ActionMemeBorrowMouth
+  name: Borrow Mouth
+  description: Speak through someone else's mouth. Your next words come from your host, aloud, in a whisper or over the radio, though they never meant to say a thing. They will notice at once.
+  components:
+  - type: Action
+    useDelay: 30
+    priority: -17
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/meme.rsi
+    layers:
+    - state: mouth
+      map: [ "enum.ActionVisuals.Icon" ]
+  - type: InstantAction
+    event: !type:MemeBorrowMouthActionEvent
+  - type: MemeAction
+    cost: 25
+
+- type: entity
+  parent: BaseActionMeme
+  id: ActionMemeHeal
+  name: Close Wounds
+  description: Tempt your host with the promise of relief. If they give in, their light wounds close within half a minute and you grow deeper into them.
+  components:
+  - type: Action
+    priority: -17
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/meme.rsi
+    layers:
+    - state: heal
+      map: [ "enum.ActionVisuals.Icon" ]
+  - type: InstantAction
+    event: !type:MemeGiftActionEvent
+      gift: Heal
+  - type: MemeAction
+    cost: 15
+    paidOnConsent: true
+
+- type: entity
+  parent: BaseActionMeme
+  id: ActionMemePainless
+  name: Take the Pain Away
+  description: Offer your host a minute of blissful numbness. Whoever takes the gift stops feeling pain and lets you in deeper.
+  components:
+  - type: Action
+    priority: -17
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/meme.rsi
+    layers:
+    - state: painless
+      map: [ "enum.ActionVisuals.Icon" ]
+  - type: InstantAction
+    event: !type:MemeGiftActionEvent
+      gift: Painless
+  - type: MemeAction
+    cost: 10
+    paidOnConsent: true
+
+- type: entity
+  parent: BaseActionMeme
+  id: ActionMemeSpasm
+  name: Pain Spasm
+  description: Remind your host who is in charge. Pain runs through their whole body and tears out a scream that everyone around hears.
+  components:
+  - type: Action
+    useDelay: 45
+    priority: -16
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/meme.rsi
+    layers:
+    - state: spasm
+      map: [ "enum.ActionVisuals.Icon" ]
+  - type: InstantAction
+    event: !type:MemeSpasmActionEvent
+  - type: MemeAction
+    cost: 20
+
+- type: entity
+  parent: BaseActionMeme
+  id: ActionMemeStupor
+  name: Stupor
+  description: Lock your host in a waking nightmare. For 10 seconds they see and hear everything, but can't take a step or utter a word.
+  components:
+  - type: Action
+    useDelay: 120
+    priority: -15
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/meme.rsi
+    layers:
+    - state: stupor
+      map: [ "enum.ActionVisuals.Icon" ]
+  - type: InstantAction
+    event: !type:MemeStuporActionEvent
+  - type: MemeAction
+    cost: 45
+
+- type: entity
+  parent: BaseActionMeme
+  id: ActionMemeTakeControl
+  name: Take the Body
+  description: Push the owner to the bottom of their own head and move their body. You have 40 seconds at most before they break free. Only works on those you have taken root in.
+  components:
+  - type: Action
+    useDelay: 240
+    priority: -14
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/meme.rsi
+    layers:
+    - state: control
+      map: [ "enum.ActionVisuals.Icon" ]
+  - type: InstantAction
+    event: !type:MemeTakeControlActionEvent
+  - type: MemeAction
+    cost: 80
+    needsDeepTrace: true
+
+- type: entity
+  parent: BaseActionMeme
+  id: ActionMemeReleaseControl
+  name: Give the Body Back
+  description: Loosen your grip and give the body back to its owner.
+  components:
+  - type: Action
+    priority: -20
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/meme.rsi
+    layers:
+    - state: release
+      map: [ "enum.ActionVisuals.Icon" ]
+  - type: InstantAction
+    event: !type:MemeReleaseControlActionEvent
+
+- type: entity
+  parent: BaseActionMeme
+  id: ActionMemeResist
+  name: Resist
+  description: Thrash inside your own head until the intruder weakens. Every push brings you closer to freedom and shows on the outside.
+  components:
+  - type: Action
+    useDelay: 8
+    checkConsciousness: false
+    priority: -20
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/meme.rsi
+    layers:
+    - state: resist
+      map: [ "enum.ActionVisuals.Icon" ]
+  - type: InstantAction
+    event: !type:MemeResistActionEvent

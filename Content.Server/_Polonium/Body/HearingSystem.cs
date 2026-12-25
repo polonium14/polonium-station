@@ -4,7 +4,6 @@ using Content.Shared.Chat;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.StatusEffectNew.Components;
 using Robust.Shared.Random;
-using Robust.Shared.Utility;
 
 namespace Content.Server._Polonium.Body;
 
@@ -63,7 +62,7 @@ public sealed partial class HearingSystem : EntitySystem
     /// </summary>
     public static MsgChatMessage Hear(IEntityManager entMan, EntityUid listener, MsgChatMessage message)
     {
-        var heard = new ListenerHearsMessageEvent(ChatChannel.Radio, 0f, message.Message.Message, message.Message.WrappedMessage);
+        var heard = new ListenerHearsMessageEvent(entMan.GetEntity(message.Message.SenderEntity), ChatChannel.Radio, 0f, message.Message.Message, message.Message.WrappedMessage);
         entMan.EventBus.RaiseLocalEvent(listener, ref heard);
 
         if (heard.WrappedMessage == message.Message.WrappedMessage)
@@ -87,7 +86,7 @@ public sealed partial class HearingSystem : EntitySystem
 
     private void OnHears(Entity<HearingLossComponent> ent, ref ListenerHearsMessageEvent args)
     {
-        ApplyHearing(ref args, ent.Comp.Deaf || IsDeafened(ent), ent.Comp.Garble);
+        ApplyHearing(ref args, IsDeaf(ent), ent.Comp.Garble);
     }
 
     /// <summary>
@@ -97,6 +96,14 @@ public sealed partial class HearingSystem : EntitySystem
     {
         if (!HasComp<HearingLossComponent>(ent) && IsDeafened(ent))
             ApplyHearing(ref args, true, 0f);
+    }
+
+    /// <summary>
+    /// Whether the listener has no working ears right now.
+    /// </summary>
+    public bool IsDeaf(EntityUid listener)
+    {
+        return CompOrNull<HearingLossComponent>(listener) is { Deaf: true } || IsDeafened(listener);
     }
 
     private bool IsDeafened(EntityUid listener)
@@ -117,20 +124,8 @@ public sealed partial class HearingSystem : EntitySystem
             return;
 
         var garbled = Garble(args.Message, chance);
-        if (garbled == args.Message)
-            return;
-
-        // The wrapped text holds the message escaped for markup, swap that part only.
-        // Only its last occurrence: a short message can also appear inside the speaker's name or the markup.
-        var escaped = FormattedMessage.EscapeText(args.Message);
-        var (find, replacement) = args.WrappedMessage.Contains(escaped)
-            ? (escaped, FormattedMessage.EscapeText(garbled))
-            : (args.Message, garbled);
-        var at = args.WrappedMessage.LastIndexOf(find, StringComparison.Ordinal);
-        if (at >= 0)
-            args.WrappedMessage = args.WrappedMessage[..at] + replacement + args.WrappedMessage[(at + find.Length)..];
-
-        args.Message = garbled;
+        if (garbled != args.Message)
+            args.Replace(garbled);
     }
 
     /// <summary>
