@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared.Research.Prototypes;
 using Robust.Shared.Prototypes;
 
@@ -13,6 +14,11 @@ public sealed class ResearchTree
     /// </summary>
     public readonly IReadOnlyList<ResearchTreeEntry> Entries;
 
+    /// <summary>
+    /// For every entry, the indices of its prerequisites.
+    /// </summary>
+    public readonly int[][] PrerequisiteIndices;
+
     private readonly Dictionary<ProtoId<TechnologyPrototype>, int> _indices = new();
 
     public ResearchTree(IReadOnlyList<ResearchTreeEntry> entries)
@@ -22,6 +28,8 @@ public sealed class ResearchTree
         {
             _indices.Add(entries[i].Technology, i);
         }
+
+        PrerequisiteIndices = entries.Select(e => e.Prerequisites.Select(p => _indices[p]).ToArray()).ToArray();
     }
 
     public bool TryGetEntry(ProtoId<TechnologyPrototype> technology, out ResearchTreeEntry entry)
@@ -32,11 +40,6 @@ public sealed class ResearchTree
 
         entry = Entries[index];
         return true;
-    }
-
-    public int IndexOf(ProtoId<TechnologyPrototype> technology)
-    {
-        return _indices[technology];
     }
 }
 

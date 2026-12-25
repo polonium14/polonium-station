@@ -64,6 +64,13 @@ public sealed partial class CodeRainBackground : Control
     {
         var height = _font.GetLineHeight(UIScale);
         var width = _font.GetCharMetrics(new Rune('0'), UIScale)?.Advance ?? height;
+        if (width <= 0 || height <= 0 || PixelSize.X <= 0 || PixelSize.Y <= 0)
+        {
+            _columns.Clear();
+            _rows = 0;
+            return;
+        }
+
         _cell = new Vector2(width * 1.5f, height);
         _rows = (int) MathF.Ceiling(PixelSize.Y / _cell.Y);
 

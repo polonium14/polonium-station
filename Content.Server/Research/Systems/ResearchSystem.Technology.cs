@@ -83,7 +83,7 @@ public sealed partial class ResearchSystem
         AddTechnology(serverEnt.Value, prototype);
         TrySetMainDiscipline(prototype, serverEnt.Value);
         ModifyServerPoints(serverEnt.Value, -prototype.Cost);
-        // UpdateTechnologyCards(serverEnt.Value); // Polonium: consoles show a tree, and the networked cards would reveal hidden technologies
+        UpdateTechnologyCards(serverEnt.Value);
 
         _adminLog.Add(LogType.Action, LogImpact.Medium,
             $"{ToPrettyString(user):player} unlocked {prototype.ID} (discipline: {prototype.Discipline}, tier: {prototype.Tier}) at {ToPrettyString(client)}, for server {ToPrettyString(serverEnt.Value)}.");
@@ -164,6 +164,23 @@ public sealed partial class ResearchSystem
 
         return true;
     }
+
+    // Polonium: consoles do not use cards with the research tree, and they are networked, so they would reveal hidden technologies
+    public override void UpdateTechnologyCards(EntityUid uid, TechnologyDatabaseComponent? component = null)
+    {
+        if (!_researchTree.Enabled)
+        {
+            base.UpdateTechnologyCards(uid, component);
+            return;
+        }
+
+        if (!Resolve(uid, ref component) || component.CurrentTechnologyCards.Count == 0)
+            return;
+
+        component.CurrentTechnologyCards.Clear();
+        Dirty(uid, component);
+    }
+    // Polonium end
 
     private void OnDatabaseRegistrationChanged(EntityUid uid, TechnologyDatabaseComponent component, ref ResearchRegistrationChangedEvent args)
     {

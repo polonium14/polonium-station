@@ -2,7 +2,7 @@ using Content.Shared._Polonium.Research;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface.Controls;
 
-namespace Content.Client._Polonium.Research.UI;
+namespace Content.Client._Goobstation.Research.UI;
 
 /// <summary>
 /// A technology in the research tree, colored by its status.

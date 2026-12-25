@@ -1,18 +1,25 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Content.Client._Polonium.Research.UI;
+using Content.Client.Research.UI;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server._Polonium.Research;
 using Content.Server.Research.Systems;
 using Content.Shared._Polonium.Research;
+using Content.Shared.Access.Components;
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
+using Content.Shared.Power.EntitySystems;
 using Content.Shared.Research.Components;
 using Content.Shared.Research.Prototypes;
+using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.Controls;
 using Robust.Server.GameObjects;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Serialization.Manager;
@@ -27,6 +34,8 @@ public sealed class ResearchTreeTest : GameTest
 {
     private static readonly EntProtoId ServerProto = "ResearchAndDevelopmentServer";
     private static readonly EntProtoId ConsoleProto = "ComputerResearchAndDevelopment";
+
+    public override PoolSettings PoolSettings => new() { Connected = true, Dirty = true };
 
     private const int SeedsToTest = 500;
     private const int PlentyOfPoints = 10_000_000;
@@ -127,6 +136,7 @@ public sealed class ResearchTreeTest : GameTest
     public async Task ConsoleOffersExactlyWhatCanBeBought()
     {
         var map = await Pair.CreateTestMap();
+        await OverrideCVar(Side.Server, CCVars.ResearchTreeMode, (int) ResearchTreeMode.Visible);
 
         await Server.WaitAssertion(() =>
         {
@@ -135,8 +145,9 @@ public sealed class ResearchTreeTest : GameTest
             var console = SEntMan.SpawnAtPosition(ConsoleProto, map.GridCoords);
 
             var state = GetState(console);
-            Assert.That(state.Nodes.Select(n => n.Status), Does.Not.Contain(ResearchTreeStatus.Available), "Technologies are free.");
-            Assert.That(state.Nodes.Select(n => n.Status), Does.Contain(ResearchTreeStatus.TooExpensive));
+            Assert.That(state.Nodes.Select(n => n.Status), Does.Contain(ResearchTreeStatus.Available));
+            Assert.That(state.Nodes.Any(n => research.CanServerUnlockTechnology(console, SProtoMan.Index(n.Technology!.Value))), Is.False,
+                "Technologies are free.");
 
             research.ModifyServerPoints(server, PlentyOfPoints);
             var main = SProtoMan.EnumeratePrototypes<TechDisciplinePrototype>().First();
@@ -234,10 +245,9 @@ public sealed class ResearchTreeTest : GameTest
         {
             SEntMan.SpawnAtPosition(ServerProto, map.GridCoords);
             console = SEntMan.SpawnAtPosition(ConsoleProto, map.GridCoords);
-            Assert.That(HidesAnything(GetState(console)), Is.False, "The whole tree is not visible by default.");
         });
 
-        foreach (var mode in new[] { ResearchTreeMode.Hidden, ResearchTreeMode.HiddenExceptTopTier, ResearchTreeMode.Visible })
+        foreach (var mode in new[] { ResearchTreeMode.Visible, ResearchTreeMode.Hidden, ResearchTreeMode.HiddenExceptTopTier, ResearchTreeMode.Visible })
         {
             await OverrideCVar(Side.Server, CCVars.ResearchTreeMode, (int) mode);
             await Server.WaitAssertion(() => Assert.That(HidesAnything(GetSentState(console)), Is.EqualTo(mode != ResearchTreeMode.Visible)));
@@ -284,6 +294,7 @@ public sealed class ResearchTreeTest : GameTest
     public async Task ReloadedTechnologiesReachConsoles()
     {
         var map = await Pair.CreateTestMap();
+        await OverrideCVar(Side.Server, CCVars.ResearchTreeMode, (int) ResearchTreeMode.Visible);
         EntityUid console = default;
 
         await Server.WaitAssertion(() =>
@@ -311,6 +322,157 @@ public sealed class ResearchTreeTest : GameTest
             SEntMan.EventBus.RaiseEvent(EventSource.Local,
                 new PrototypesReloadedEventArgs([typeof(TechnologyPrototype)], new Dictionary<Type, PrototypesReloadedEventArgs.PrototypeChangeSet>()));
         }
+    }
+
+    /// <summary>
+    /// The tree is off by default. Then consoles offer random cards, which work without the links of the tree.
+    /// </summary>
+    [Test]
+    public async Task DisabledTreeBringsBackCards()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid server = default;
+        EntityUid console = default;
+
+        await Server.WaitAssertion(() =>
+        {
+            server = SEntMan.SpawnAtPosition(ServerProto, map.GridCoords);
+            console = SEntMan.SpawnAtPosition(ConsoleProto, map.GridCoords);
+            SEntMan.System<ResearchSystem>().ModifyServerPoints(server, PlentyOfPoints);
+            CheckCards();
+        });
+
+        await OverrideCVar(Side.Server, CCVars.ResearchTreeMode, (int) ResearchTreeMode.Visible);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(GetSentState(console).Nodes, Is.Not.Empty);
+            Assert.That(SEntMan.GetComponent<TechnologyDatabaseComponent>(console).CurrentTechnologyCards, Is.Empty);
+        });
+
+        await OverrideCVar(Side.Server, CCVars.ResearchTreeMode, (int) ResearchTreeMode.Disabled);
+        await Server.WaitAssertion(CheckCards);
+
+        void CheckCards()
+        {
+            var research = SEntMan.System<ResearchSystem>();
+            var tree = SEntMan.System<ResearchTreeSystem>().GetTree();
+            research.SyncClientWithServer(console);
+            Assert.That(SEntMan.System<UserInterfaceSystem>()
+                .TryGetUiState<ResearchConsoleBoundInterfaceState>(console, ResearchConsoleUiKey.Key, out _));
+
+            var database = SEntMan.GetComponent<TechnologyDatabaseComponent>(console);
+            Assert.That(database.CurrentTechnologyCards, Has.Count.EqualTo(database.SupportedDisciplines.Count));
+
+            // Something that the tree would not allow yet, but the cards could offer.
+            var linked = tree.Entries.First(e => e.Prerequisites.Any(p => !research.IsTechnologyUnlocked(console, p))
+                                                 && research.IsTechnologyAvailable(database, SProtoMan.Index(e.Technology)));
+            Assert.That(research.UnlockTechnology(console, linked.Technology, console));
+            Assert.That(database.CurrentTechnologyCards, Does.Not.Contain(linked.Technology.Id));
+        }
+    }
+
+    /// <summary>
+    /// Consoles learn about technologies that a ninja stole, without waiting for new points.
+    /// </summary>
+    [Test]
+    public async Task StolenTechnologyDisappearsFromConsoles()
+    {
+        var map = await Pair.CreateTestMap();
+        await OverrideCVar(Side.Server, CCVars.ResearchTreeMode, (int) ResearchTreeMode.Visible);
+
+        await Server.WaitAssertion(() =>
+        {
+            var research = SEntMan.System<ResearchSystem>();
+            var server = SEntMan.SpawnAtPosition(ServerProto, map.GridCoords);
+            var console = SEntMan.SpawnAtPosition(ConsoleProto, map.GridCoords);
+            research.ModifyServerPoints(server, PlentyOfPoints);
+
+            var stolen = GetState(console).Nodes.First(n => n.Status == ResearchTreeStatus.Available).Technology!.Value;
+            Assert.That(research.UnlockTechnology(console, stolen, console));
+            Assert.That(GetStatus(), Is.EqualTo(ResearchTreeStatus.Researched));
+
+            Assert.That(research.TryRemoveTechnology((server, SEntMan.GetComponent<TechnologyDatabaseComponent>(server)), stolen));
+            Assert.That(GetStatus(), Is.EqualTo(ResearchTreeStatus.Available));
+
+            ResearchTreeStatus GetStatus() => GetSentState(console).Nodes.Single(n => n.Technology == stolen).Status;
+        });
+    }
+
+    /// <summary>
+    /// The player gets the window that the setting asks for, income arrives without the whole tree,
+    /// and an open window does not write to the console's access log.
+    /// </summary>
+    [Test]
+    public async Task WindowFollowsSettingAndPoints()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid server = default;
+        EntityUid console = default;
+        EntityUid user = default;
+
+        await Server.WaitAssertion(() =>
+        {
+            server = SEntMan.SpawnAtPosition(ServerProto, map.GridCoords);
+            console = SEntMan.SpawnAtPosition(ConsoleProto, map.GridCoords);
+            user = SEntMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            SEntMan.System<SharedPowerReceiverSystem>().SetNeedsPower(console, false);
+            SEntMan.RemoveComponent<AccessReaderComponent>(console);
+            SEntMan.AddComponent<AccessReaderComponent>(console); // Lets everyone in, so every check would be logged
+            Server.ResolveDependency<ISharedPlayerManager>().SetAttachedEntity(ServerSession!, user);
+        });
+        await Pair.RunTicksSync(10);
+
+        await Open();
+        await Client.WaitAssertion(() =>
+        {
+            Assert.That(Windows<ResearchConsoleMenu>(), Has.Count.EqualTo(1));
+            Assert.That(Windows<ResearchTreeConsoleMenu>(), Is.Empty);
+        });
+
+        await OverrideCVar(Side.Server, CCVars.ResearchTreeMode, (int) ResearchTreeMode.Visible);
+        await Pair.RunTicksSync(10);
+        await Client.WaitAssertion(() => Assert.That(Windows<ResearchConsoleMenu>(), Is.Empty));
+
+        await Open();
+        object before = null;
+        var logged = 0;
+        await Client.WaitAssertion(() =>
+        {
+            Assert.That(Windows<ResearchConsoleMenu>(), Is.Empty);
+            Assert.That(Windows<ResearchTreeConsoleMenu>(), Has.Count.EqualTo(1));
+            logged = CEntMan.GetComponent<AccessReaderComponent>(CEntMan.GetEntity(SEntMan.GetNetEntity(console))).AccessLog.Count;
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            before = GetSentState(console);
+            SEntMan.System<ResearchSystem>().ModifyServerPoints(server, 123456);
+            Assert.That(GetSentState(console), Is.SameAs(before), "Income sent the whole tree.");
+        });
+        await Pair.RunTicksSync(90);
+
+        await Client.WaitAssertion(() =>
+        {
+            Assert.That(Descendants(Windows<ResearchTreeConsoleMenu>().Single()).OfType<RichTextLabel>().Select(l => l.GetMessage()),
+                Has.Some.Contains("123456"));
+            Assert.That(CEntMan.GetComponent<AccessReaderComponent>(CEntMan.GetEntity(SEntMan.GetNetEntity(console))).AccessLog,
+                Has.Count.EqualTo(logged));
+        });
+
+        async Task Open()
+        {
+            await Server.WaitAssertion(() =>
+            {
+                SEntMan.System<ResearchSystem>().SyncClientWithServer(console);
+                Assert.That(SEntMan.System<UserInterfaceSystem>().TryOpenUi(console, ResearchConsoleUiKey.Key, user));
+            });
+            await Pair.RunTicksSync(10);
+        }
+
+        List<T> Windows<T>() where T : Control =>
+            Client.ResolveDependency<IUserInterfaceManager>().WindowRoot.Children.OfType<T>().ToList();
+
+        static IEnumerable<Control> Descendants(Control control) => control.Children.SelectMany(c => Descendants(c).Prepend(c));
     }
 
     [Test]

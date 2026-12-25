@@ -3,7 +3,7 @@ using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Shared.Input;
 
-namespace Content.Client._Polonium.Research.UI;
+namespace Content.Client._Goobstation.Research.UI;
 
 /// <summary>
 /// A view of nodes on a grid with lines between them, which can be dragged and zoomed.

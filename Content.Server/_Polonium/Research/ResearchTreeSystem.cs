@@ -6,6 +6,7 @@ using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
 using Content.Shared.Research.Components;
 using Content.Shared.Research.Prototypes;
+using Robust.Server.GameObjects;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -20,9 +21,15 @@ public sealed partial class ResearchTreeSystem : EntitySystem
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ResearchSystem _research = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
 
     private ResearchTree? _tree;
     private int? _seed;
+
+    /// <summary>
+    /// Whether consoles use the tree. If not, they offer random technology cards.
+    /// </summary>
+    public bool Enabled { get; private set; }
 
     public override void Initialize()
     {
@@ -30,11 +37,30 @@ public sealed partial class ResearchTreeSystem : EntitySystem
 
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
-        Subs.CVar(_cfg, CCVars.ResearchTreeMode, OnTreeModeChanged);
+        Subs.CVar(_cfg, CCVars.ResearchTreeMode, OnTreeModeChanged, true);
     }
 
     private void OnTreeModeChanged(int mode)
     {
+        var enabled = mode != (int) ResearchTreeMode.Disabled;
+        if (enabled != Enabled)
+        {
+            Enabled = enabled;
+
+            var servers = EntityQueryEnumerator<ResearchServerComponent, TechnologyDatabaseComponent>();
+            while (servers.MoveNext(out var uid, out _, out var database))
+            {
+                _research.UpdateTechnologyCards(uid, database);
+            }
+
+            // The tree and the cards have different windows.
+            var consoles = EntityQueryEnumerator<ResearchConsoleComponent>();
+            while (consoles.MoveNext(out var uid, out _))
+            {
+                _ui.CloseUi(uid, ResearchConsoleUiKey.Key);
+            }
+        }
+
         UpdateConsoles();
     }
 
@@ -88,10 +114,13 @@ public sealed partial class ResearchTreeSystem : EntitySystem
     }
 
     /// <summary>
-    /// Whether everything that this round's tree puts before a technology was researched.
+    /// Whether everything that this round's tree puts before a technology was researched. Always true if the tree is disabled.
     /// </summary>
     public bool ArePrerequisitesMet(TechnologyDatabaseComponent database, ProtoId<TechnologyPrototype> technology)
     {
+        if (!Enabled)
+            return true;
+
         return GetTree().TryGetEntry(technology, out var entry)
                && entry.Prerequisites.All(database.UnlockedTechnologies.Contains);
     }
@@ -127,8 +156,8 @@ public sealed partial class ResearchTreeSystem : EntitySystem
                 technology.Discipline,
                 technology.Tier,
                 entry.Position,
-                revealed ? GetStatus(entry, technology, database, unlocked, openTiers, points) : ResearchTreeStatus.Unknown,
-                entry.Prerequisites.Select(tree.IndexOf).ToArray());
+                revealed ? GetStatus(entry, technology, database, unlocked, openTiers) : ResearchTreeStatus.Unknown,
+                tree.PrerequisiteIndices[i]);
         }
 
         var tiers = database.SupportedDisciplines
@@ -143,8 +172,7 @@ public sealed partial class ResearchTreeSystem : EntitySystem
         TechnologyPrototype technology,
         TechnologyDatabaseComponent database,
         HashSet<ProtoId<TechnologyPrototype>> unlocked,
-        Dictionary<string, int> openTiers,
-        int points)
+        Dictionary<string, int> openTiers)
     {
         if (unlocked.Contains(entry.Technology))
             return ResearchTreeStatus.Researched;
@@ -156,10 +184,7 @@ public sealed partial class ResearchTreeSystem : EntitySystem
         if (!entry.Prerequisites.All(unlocked.Contains))
             return ResearchTreeStatus.MissingPrerequisites;
 
-        if (technology.Tier > openTier)
-            return ResearchTreeStatus.TierClosed;
-
-        return technology.Cost > points ? ResearchTreeStatus.TooExpensive : ResearchTreeStatus.Available;
+        return technology.Tier > openTier ? ResearchTreeStatus.TierClosed : ResearchTreeStatus.Available;
     }
 
     private static bool IsLockedByMainDiscipline(TechDisciplinePrototype discipline, int tier, TechnologyDatabaseComponent database)

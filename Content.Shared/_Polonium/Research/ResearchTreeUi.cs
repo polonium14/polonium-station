@@ -9,6 +9,11 @@ namespace Content.Shared._Polonium.Research;
 /// </summary>
 public enum ResearchTreeMode
 {
+    /// <summary>
+    /// There is no tree. Consoles offer random technology cards instead.
+    /// </summary>
+    Disabled = 0,
+
     Visible = 1,
 
     /// <summary>
@@ -29,7 +34,14 @@ public enum ResearchTreeMode
 public enum ResearchTreeStatus : byte
 {
     Researched,
+    /// <summary>
+    /// Points may still be missing. Clients work that out for display, because they know the points and the cost.
+    /// </summary>
     Available,
+
+    /// <summary>
+    /// Never sent by the server, see <see cref="Available"/>.
+    /// </summary>
     TooExpensive,
     MissingPrerequisites,
     TierClosed,
@@ -86,4 +98,13 @@ public sealed class ResearchTreeBoundInterfaceState(
     public readonly ResearchTreeNode[] Nodes = nodes;
 
     public readonly ResearchTierProgress[] Tiers = tiers;
+}
+
+/// <summary>
+/// New points of the research server, when nothing else about the tree changed.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class ResearchTreePointsMessage(int points) : BoundUserInterfaceMessage
+{
+    public readonly int Points = points;
 }

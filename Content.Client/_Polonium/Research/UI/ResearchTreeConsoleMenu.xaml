@@ -1,6 +1,7 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:goob="clr-namespace:Content.Client._Goobstation.Research.UI"
                       xmlns:ui="clr-namespace:Content.Client._Polonium.Research.UI"
                       Title="{Loc 'research-console-menu-title'}"
                       MinSize="800 500"
@@ -23,7 +24,7 @@
                     <gfx:StyleBoxFlat BackgroundColor="#0f0f12"/>
                 </PanelContainer.PanelOverride>
                 <ui:CodeRainBackground/>
-                <ui:NodeTreeView Name="Tree" HorizontalExpand="True" VerticalExpand="True"/>
+                <goob:NodeTreeView Name="Tree" HorizontalExpand="True" VerticalExpand="True"/>
                 <Label Name="NoServerLabel"
                        Text="{Loc 'research-tree-no-server'}"
                        HorizontalAlignment="Center"
