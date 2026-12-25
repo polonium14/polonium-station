@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: YoungThugSS14
-  changes:
-  - message: Gorlex Hypospray has a 0.5 delay again
-    type: Fix
-  id: 9688
-  time: '2026-05-11T03:27:52.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43921
 - author: Princess-Cheeseballs
   changes:
   - message: Handheld artifacts will no longer create entities glued to players.
@@ -5341,3 +5334,20 @@
   id: 10182
   time: '2026-12-25T15:17:46.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1347
+- author: nikitosych
+  changes:
+  - message: "Dodano anomali\u0119 memetyczn\u0105, antagonist\u0119 bez cia\u0142\
+      a, kt\xF3ry mieszka w g\u0142owach za\u0142ogant\xF3w i przenosi si\u0119 przez\
+      \ pods\u0142uchane zdania"
+    type: Add
+  - message: "Dodano do podr\u0119cznika stron\u0119 o anomalii memetycznej oraz opis\
+      \ jej wykrywania i leczenia dla Dzia\u0142u Medycznego"
+    type: Add
+  - message: "Haloperidol leczy teraz z obcego g\u0142osu w g\u0142owie"
+    type: Tweak
+  - message: "Regulamin opisuje teraz, kiedy nosiciel musi s\u0142ucha\u0107 anomalii\
+      \ memetycznej, co wie o niej za\u0142oga i dlaczego nie wolno na ni\u0105 polowa\u0107"
+    type: Tweak
+  id: 10183
+  time: '2026-12-25T16:40:51.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1383
