@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: Princess-Cheeseballs
-  changes:
-  - message: Handheld artifacts will no longer create entities glued to players.
-    type: Fix
-  id: 9689
-  time: '2026-05-15T17:38:19.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43589
 - author: 0-Anon
   changes:
   - message: Made the botanical belt in botanist lockers start filled.
@@ -5351,3 +5344,10 @@
   id: 10183
   time: '2026-12-25T16:40:51.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1383
+- author: raythoseways
+  changes:
+  - message: "Przerobiono jak dzia\u0142a drzewo nauki."
+    type: Tweak
+  id: 10184
+  time: '2026-12-25T17:03:29.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1377
