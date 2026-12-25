@@ -1,0 +1,4 @@
+- type: latheRecipe
+  parent: [ BaseGoldCircuitboardRecipe, BaseResearchComputerRecipeCategory ]
+  id: ResearchExperimentComputerCircuitboard
+  result: ResearchExperimentComputerCircuitboard

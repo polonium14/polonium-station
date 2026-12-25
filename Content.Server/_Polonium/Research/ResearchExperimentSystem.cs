@@ -1,0 +1,261 @@
+using System.Linq;
+using Content.Server.Administration.Logs;
+using Content.Server.Research.Systems;
+using Content.Shared._Polonium.Research;
+using Content.Shared.Database;
+using Content.Shared.Interaction;
+using Content.Shared.Popups;
+using Content.Shared.Research.Components;
+using Content.Shared.Research.Prototypes;
+using Content.Shared.UserInterface;
+using Content.Shared.Whitelist;
+using Robust.Server.GameObjects;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
+
+namespace Content.Server._Polonium.Research;
+
+/// <summary>
+/// Gives scientists objects to scan. A finished experiment makes one technology cheaper, or pays points back if it was already researched.
+/// </summary>
+public sealed partial class ResearchExperimentSystem : EntitySystem
+{
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ResearchSystem _research = default!;
+    [Dependency] private ResearchTreeSystem _tree = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<ResearchExperimentsComponent, MapInitEvent>(OnMapInit, after: [typeof(ResearchSystem)]); // It picks the first cards
+        SubscribeLocalEvent<ResearchExperimentsComponent, TechnologyDatabaseModifiedEvent>(OnDatabaseModified);
+        SubscribeLocalEvent<ResearchExperimentScannerComponent, BeforeRangedInteractEvent>(OnScan);
+        SubscribeLocalEvent<ResearchExperimentConsoleComponent, BeforeActivatableUIOpenEvent>(OnConsoleOpen);
+        SubscribeLocalEvent<ResearchExperimentConsoleComponent, ResearchRegistrationChangedEvent>(OnConsoleRegistrationChanged);
+    }
+
+    private void OnMapInit(Entity<ResearchExperimentsComponent> ent, ref MapInitEvent args)
+    {
+        Refresh(ent.AsNullable());
+    }
+
+    private void OnDatabaseModified(Entity<ResearchExperimentsComponent> ent, ref TechnologyDatabaseModifiedEvent args)
+    {
+        // Purchases refresh once the new cards are ready. This is for losing technologies, for example to a ninja.
+        if (args.NewlyUnlockedRecipes == null)
+            Refresh(ent.AsNullable());
+    }
+
+    // The node scanner handles this event for artifacts, and both scanners should still do their own job. So this ignores and never sets Handled.
+    private void OnScan(Entity<ResearchExperimentScannerComponent> ent, ref BeforeRangedInteractEvent args)
+    {
+        if (!args.CanReach || args.Target is not { } target)
+            return;
+
+        foreach (var server in _research.GetServers(ent))
+        {
+            TryScan(server.Owner, target, args.User);
+        }
+    }
+
+    private void OnConsoleOpen(Entity<ResearchExperimentConsoleComponent> ent, ref BeforeActivatableUIOpenEvent args)
+    {
+        UpdateConsole(ent);
+    }
+
+    private void OnConsoleRegistrationChanged(Entity<ResearchExperimentConsoleComponent> ent, ref ResearchRegistrationChangedEvent args)
+    {
+        UpdateConsole(ent);
+    }
+
+    /// <summary>
+    /// What a technology costs on this server, including the discount of a finished experiment.
+    /// </summary>
+    public int GetCost(Entity<ResearchExperimentsComponent?> server, TechnologyPrototype technology)
+    {
+        if (!Resolve(server, ref server.Comp, false) || !server.Comp.Discounted.Contains(technology.ID))
+            return technology.Cost;
+
+        return technology.Cost - GetReward(server.Comp, technology);
+    }
+
+    /// <summary>
+    /// The new prices of all technologies with a discount.
+    /// </summary>
+    public Dictionary<string, int> GetDiscountedCosts(EntityUid? server)
+    {
+        return TryComp<ResearchExperimentsComponent>(server, out var component)
+            ? component.Discounted.ToDictionary(t => t.Id, t => GetCost((server.Value, component), ProtoMan.Index(t)))
+            : [];
+    }
+
+    /// <summary>
+    /// Drops experiments for technologies that can no longer be researched and gives every discipline without an experiment a new one.
+    /// </summary>
+    public void Refresh(Entity<ResearchExperimentsComponent?> server)
+    {
+        if (!Resolve(server, ref server.Comp, false) || !TryComp<TechnologyDatabaseComponent>(server, out var database))
+            return;
+
+        var tiers = _research.GetDisciplineTiers(database);
+        var available = ProtoMan.EnumeratePrototypes<TechnologyPrototype>()
+            .Where(t => _research.IsTechnologyAvailable(database, t, tiers) && _tree.ArePrerequisitesMet(database, t.ID))
+            .ToList();
+
+        // Choosing a main discipline locks the highest tiers of the others.
+        foreach (var active in server.Comp.Active.ToArray())
+        {
+            if (_research.IsTechnologyUnlocked(server, active.Technology, database) || available.Any(t => t.ID == active.Technology))
+                continue;
+
+            server.Comp.Active.Remove(active);
+            server.Comp.Targeted.Remove(active.Technology);
+        }
+
+        foreach (var discipline in database.SupportedDisciplines)
+        {
+            if (server.Comp.Active.Any(a => a.Experiment.Discipline == discipline))
+                continue;
+
+            var technologies = available.Where(t => t.Discipline == discipline && !server.Comp.Targeted.Contains(t.ID)).ToList();
+            var experiments = ProtoMan.EnumeratePrototypes<ResearchExperimentPrototype>().Where(e => e.Discipline == discipline).ToList();
+            if (technologies.Count == 0 || experiments.Count == 0)
+                continue;
+
+            // Without the tree, only technologies on cards can be bought right away.
+            var offered = technologies.IntersectBy(database.CurrentTechnologyCards, t => t.ID).ToList();
+            var technology = _random.Pick(offered.Count > 0 ? offered : technologies);
+            server.Comp.Targeted.Add(technology.ID);
+            server.Comp.Active.Add(new ActiveResearchExperiment(_random.Pick(experiments), technology.ID));
+        }
+
+        UpdateConsoles(server);
+    }
+
+    /// <summary>
+    /// Counts an object towards every experiment of the server that it fits.
+    /// </summary>
+    /// <returns>Whether it counted.</returns>
+    public bool TryScan(Entity<ResearchExperimentsComponent?> server, EntityUid target, EntityUid user)
+    {
+        if (!Resolve(server, ref server.Comp, false))
+            return false;
+
+        var fitting = server.Comp.Active.Where(a => _whitelist.IsWhitelistPass(a.Experiment.Whitelist, target)).ToList();
+        if (fitting.Count == 0)
+            return false;
+
+        if (server.Comp.Scanned.Contains(target))
+        {
+            _popup.PopupEntity(Loc.GetString("research-experiment-popup-already-scanned"), target, user);
+            return false;
+        }
+
+        var kind = Prototype(target)?.ID ?? string.Empty;
+        fitting.RemoveAll(a => !a.Kinds.Add(kind));
+        if (fitting.Count == 0)
+        {
+            _popup.PopupEntity(Loc.GetString("research-experiment-popup-same-kind"), target, user);
+            return false;
+        }
+
+        server.Comp.Scanned.Add(target);
+        foreach (var active in fitting)
+        {
+            if (active.Kinds.Count >= active.Experiment.Amount)
+            {
+                Finish((server, server.Comp), active, target, user);
+                continue;
+            }
+
+            _popup.PopupEntity(
+                Loc.GetString("research-experiment-popup-progress", ("progress", active.Kinds.Count), ("amount", active.Experiment.Amount)),
+                target,
+                user);
+        }
+
+        Refresh(server);
+        return true;
+    }
+
+    private void Finish(Entity<ResearchExperimentsComponent> server, ActiveResearchExperiment active, EntityUid target, EntityUid user)
+    {
+        server.Comp.Active.Remove(active);
+        var technology = ProtoMan.Index(active.Technology);
+        var reward = GetReward(server.Comp, technology);
+        var refund = _research.IsTechnologyUnlocked(server, technology);
+
+        if (refund)
+        {
+            _research.ModifyServerPoints(server, reward);
+        }
+        else
+        {
+            server.Comp.Discounted.Add(technology.ID);
+            SyncClients(server);
+        }
+
+        _popup.PopupEntity(
+            Loc.GetString(refund ? "research-experiment-popup-refund" : "research-experiment-popup-discount",
+                ("technology", Loc.GetString(technology.Name)),
+                ("points", reward)),
+            target,
+            user,
+            PopupType.Medium);
+
+        _adminLog.Add(LogType.Action, LogImpact.Low,
+            $"{ToPrettyString(user):player} finished experiment {active.Experiment.ID} by scanning {ToPrettyString(target)}, {(refund ? "refunding" : "discounting")} {reward} points of {technology.ID} on server {ToPrettyString(server)}.");
+    }
+
+    private static int GetReward(ResearchExperimentsComponent component, TechnologyPrototype technology)
+    {
+        return (int) MathF.Round(technology.Cost * component.Discount);
+    }
+
+    /// <summary>
+    /// Makes R&amp;D consoles show new prices.
+    /// </summary>
+    private void SyncClients(EntityUid server)
+    {
+        foreach (var client in Comp<ResearchServerComponent>(server).Clients)
+        {
+            _research.SyncClientWithServer(client);
+        }
+    }
+
+    private void UpdateConsoles(EntityUid server)
+    {
+        if (!TryComp<ResearchServerComponent>(server, out var component))
+            return;
+
+        foreach (var client in component.Clients)
+        {
+            if (HasComp<ResearchExperimentConsoleComponent>(client))
+                UpdateConsole(client);
+        }
+    }
+
+    private void UpdateConsole(EntityUid console)
+    {
+        var hasServer = _research.TryGetClientServer(console, out var server, out _);
+        ResearchExperimentEntry[] entries = [];
+        if (TryComp<ResearchExperimentsComponent>(server, out var experiments))
+        {
+            entries = experiments.Active
+                .Select(a => new ResearchExperimentEntry(
+                    a.Experiment.ID,
+                    a.Kinds.Count,
+                    a.Technology,
+                    GetReward(experiments, ProtoMan.Index(a.Technology)),
+                    _research.IsTechnologyUnlocked(server!.Value, a.Technology)))
+                .ToArray();
+        }
+
+        _ui.SetUiState(console, ResearchExperimentConsoleUiKey.Key, new ResearchExperimentBoundInterfaceState(hasServer, entries));
+    }
+}

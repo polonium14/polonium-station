@@ -1,0 +1,12 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="{Loc 'research-experiment-console-title'}"
+                      MinSize="450 300"
+                      SetSize="520 420">
+    <BoxContainer Orientation="Vertical" Margin="10">
+        <Label Name="EmptyLabel" HorizontalAlignment="Center"/>
+        <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+            <BoxContainer Name="Experiments" Orientation="Vertical" HorizontalExpand="True"/>
+        </ScrollContainer>
+    </BoxContainer>
+</controls:FancyWindow>

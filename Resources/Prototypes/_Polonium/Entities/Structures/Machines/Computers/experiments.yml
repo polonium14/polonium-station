@@ -1,0 +1,27 @@
+- type: entity
+  parent: BaseComputerAiAccess
+  id: ComputerResearchExperiments
+  name: experiment console
+  description: Lists what the scientists should scan to make technologies cheaper.
+  components:
+  - type: ComputerVisuals
+    stateScreen: experiments
+    stateKeys: tech_key
+  - type: ResearchClient
+  - type: ResearchExperimentConsole
+  - type: ActivatableUI
+    key: enum.ResearchExperimentConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.ResearchExperimentConsoleUiKey.Key:
+        type: ResearchExperimentConsoleBoundUserInterface
+      enum.ResearchClientUiKey.Key:
+        type: ResearchClientBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: ResearchExperimentComputerCircuitboard
+  - type: PointLight
+    radius: 1.5
+    energy: 4.0
+    color: "#b53ca1"

@@ -23,6 +23,7 @@
     color: "#b211b2"
   - type: LitOnPowered
   - type: ResearchServer
+  - type: ResearchExperiments # Polonium: experiments make technologies cheaper
   - type: TechnologyDatabase
     supportedDisciplines:
     - Industrial

@@ -63,6 +63,7 @@
           False: { visible: false }
   - type: AnomalyScanner
   - type: AnomalyScannerScreen
+  - type: ResearchExperimentScanner # Polonium: also scans objects for experiments
   - type: GuideHelp
     guides:
     - ScannersAndVessels

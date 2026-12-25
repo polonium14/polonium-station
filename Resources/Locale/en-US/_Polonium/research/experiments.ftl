@@ -1,0 +1,21 @@
+research-experiment-produce = Scan { $amount } different kinds of harvested plants
+research-experiment-mech = Scan a finished mech
+research-experiment-cyborg = Scan a cyborg
+research-experiment-guns = Scan { $amount } different kinds of guns
+research-experiment-anomalies = Scan { $amount } different kinds of anomalies
+research-experiment-artifact = Scan an artifact
+
+research-experiment-console-title = Experiment Console
+research-experiment-console-empty = No experiments available
+research-experiment-console-entry-discount = [color={ $color }]{ $discipline }[/color]
+    { $task }: [bold]{ $progress }/{ $amount }[/bold]
+    { $technology }: [color=orchid]{ $cost }[/color] → [color=limegreen]{ $reduced }[/color]
+research-experiment-console-entry-refund = [color={ $color }]{ $discipline }[/color]
+    { $task }: [bold]{ $progress }/{ $amount }[/bold]
+    { $technology } is already researched, pays back [color=limegreen]{ $points }[/color]
+
+research-experiment-popup-progress = Scanned: { $progress }/{ $amount }
+research-experiment-popup-already-scanned = This was already scanned
+research-experiment-popup-same-kind = This kind was already scanned, find a different one
+research-experiment-popup-discount = Experiment finished! { $technology } is cheaper by { $points }
+research-experiment-popup-refund = Experiment finished! { $points } points paid back for { $technology }

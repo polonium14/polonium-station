@@ -1,0 +1,50 @@
+- type: researchExperiment
+  id: Produce
+  name: research-experiment-produce
+  discipline: CivilianServices
+  amount: 5
+  whitelist:
+    components:
+    - Produce
+
+- type: researchExperiment
+  id: Mech
+  name: research-experiment-mech
+  discipline: Industrial
+  whitelist:
+    components:
+    - Mech
+
+- type: researchExperiment
+  id: Cyborg
+  name: research-experiment-cyborg
+  discipline: Industrial
+  whitelist:
+    components:
+    - BorgChassis
+
+- type: researchExperiment
+  id: Guns
+  name: research-experiment-guns
+  discipline: Arsenal
+  amount: 3
+  whitelist:
+    components:
+    - Gun
+
+- type: researchExperiment
+  id: Anomalies
+  name: research-experiment-anomalies
+  discipline: Experimental
+  amount: 2
+  whitelist:
+    components:
+    - Anomaly
+
+- type: researchExperiment
+  id: Artifact
+  name: research-experiment-artifact
+  discipline: Experimental
+  whitelist:
+    components:
+    - XenoArtifact
