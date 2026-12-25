@@ -7,6 +7,7 @@ namespace Content.Client.Chat.TypingIndicator;
 public sealed partial class TypingIndicatorVisualizerSystem : VisualizerSystem<TypingIndicatorComponent>
 {
     [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private Content.Client._Polonium.Chat.TypingMaskSystem _mask = default!; // Polonium
 
     protected override void OnAppearanceChange(EntityUid uid, TypingIndicatorComponent component, ref AppearanceChangeEvent args)
     {
@@ -40,6 +41,10 @@ public sealed partial class TypingIndicatorVisualizerSystem : VisualizerSystem<T
         SpriteSystem.LayerSetOffset((uid, args.Sprite), layer, proto.Offset);
 
         args.TryGetData<TypingIndicatorState>(TypingIndicatorVisuals.State, out var state);
+        // Polonium: some players see more or less than there is
+        SpriteSystem.LayerSetColor((uid, args.Sprite), layer, _mask.Apply(uid, ref state));
+        // Polonium end
+
         SpriteSystem.LayerSetVisible((uid, args.Sprite), layer, state != TypingIndicatorState.None);
         switch (state)
         {

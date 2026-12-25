@@ -1,0 +1,14 @@
+<controls:FancyWindow
+    xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    Title="{Loc 'meme-people-window-title'}"
+    MinSize="420 260"
+    SetSize="460 320">
+    <BoxContainer Orientation="Vertical" Margin="8">
+        <Label Name="AttentionLabel" />
+        <ScrollContainer HScrollEnabled="False" VerticalExpand="True" Margin="0 6">
+            <BoxContainer Name="PersonList" Orientation="Vertical" HorizontalExpand="True" />
+        </ScrollContainer>
+        <Button Name="JumpButton" />
+    </BoxContainer>
+</controls:FancyWindow>

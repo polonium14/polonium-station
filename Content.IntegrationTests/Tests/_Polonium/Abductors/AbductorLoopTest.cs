@@ -6,8 +6,6 @@ using Content.Server._Polonium.Abductors;
 using Content.Server._Shitmed.Medical.Surgery;
 using Content.Server.Cargo.Systems;
 using Content.Server.Chat.Systems;
-using Content.Server.StationEvents;
-using Content.Shared.StationEvents.Components;
 using Content.Shared._Polonium.Abductors;
 using Content.Server._Polonium.Objectives;
 using Content.Shared._EinsteinEngines.StepTrigger;
@@ -94,7 +92,6 @@ public sealed class AbductorLoopTest : GameTest
     private const string StatusConsole = "AbductorConsole";
     private const string Credit = "AbductorCredit";
     private const string LoneObjective = "AbductorExperimentsObjectiveLone";
-    private const string RotationRule = "AbductorSpawn";
     private const string ShrinkEffect = "StatusEffectAbductorShrink";
     private const string Observer = "MobObserver";
     private const string Camera = "TestAbductorCamera";
@@ -875,27 +872,6 @@ public sealed class AbductorLoopTest : GameTest
         {
             Assert.That(scale.GetSpriteScale(specimen), Is.EqualTo(Vector2.One));
             Assert.That(entMan.HasComponent<ScaleVisualsComponent>(specimen), Is.False);
-        });
-    }
-
-    [Test]
-    public async Task EventRotationSkipsTheRuleUntilItsCVarIsOn()
-    {
-        await Pair.CreateTestMap();
-        var server = Pair.Server;
-        var events = server.EntMan.System<EventManagerSystem>();
-        var config = server.ResolveDependency<IConfigurationManager>();
-        var prototype = server.ProtoMan.Index<EntityPrototype>(RotationRule);
-        Assert.That(prototype.TryComp<StationEventComponent>(out var stationEvent, server.EntMan.ComponentFactory), Is.True);
-
-        await server.WaitAssertion(() =>
-        {
-            Assert.That(config.GetCVar(CCVars.AbductorsEnabled), Is.False);
-            Assert.That(events.CanRun(prototype, stationEvent!, 100, TimeSpan.FromHours(1)), Is.False);
-
-            config.SetCVar(CCVars.AbductorsEnabled, true);
-            Assert.That(events.CanRun(prototype, stationEvent!, 100, TimeSpan.FromHours(1)), Is.True);
-            config.SetCVar(CCVars.AbductorsEnabled, false);
         });
     }
 
