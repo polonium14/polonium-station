@@ -1,5 +1,7 @@
+using Content.Server._Polonium.Research; // Polonium: research tree
 using Content.Server.Power.EntitySystems;
 using Content.Server.Research.Components;
+using Content.Shared._Polonium.Research; // Polonium: research tree
 using Content.Shared.UserInterface;
 using Content.Shared.Access.Components;
 using Content.Shared.Emag.Systems;
@@ -13,6 +15,7 @@ public sealed partial class ResearchSystem
 {
     [Dependency] private EmagSystem _emag = default!;
     [Dependency] private IdentitySystem _identity = default!;
+    [Dependency] private ResearchTreeSystem _researchTree = default!; // Polonium: research tree
 
     private void InitializeConsole()
     {
@@ -63,24 +66,24 @@ public sealed partial class ResearchSystem
     private void OnConsoleBeforeUiOpened(EntityUid uid, ResearchConsoleComponent component, BeforeActivatableUIOpenEvent args)
     {
         SyncClientWithServer(uid);
+        UpdateConsoleInterface(uid, component); // Polonium: syncing does nothing without a server, but the window needs a state to open
     }
 
-    private void UpdateConsoleInterface(EntityUid uid, ResearchConsoleComponent? component = null, ResearchClientComponent? clientComponent = null)
+    public void UpdateConsoleInterface(EntityUid uid, ResearchConsoleComponent? component = null, ResearchClientComponent? clientComponent = null) // Polonium: public for the research tree
     {
         if (!Resolve(uid, ref component, ref clientComponent, false))
             return;
 
-        ResearchConsoleBoundInterfaceState state;
+        // Polonium: the console can show the research tree instead of random cards
+        TechnologyDatabaseComponent? database = null;
+        var points = 0;
+        if (TryGetClientServer(uid, out var server, out var serverComponent, clientComponent) && TryComp(server, out database))
+            points = serverComponent.Points;
 
-        if (TryGetClientServer(uid, out _, out var serverComponent, clientComponent))
-        {
-            var points = clientComponent.ConnectedToServer ? serverComponent.Points : 0;
-            state = new ResearchConsoleBoundInterfaceState(points);
-        }
-        else
-        {
-            state = new ResearchConsoleBoundInterfaceState(default);
-        }
+        BoundUserInterfaceState state = _researchTree.Enabled
+            ? _researchTree.GetConsoleState(database, points)
+            : new ResearchConsoleBoundInterfaceState(points);
+        // Polonium end
 
         _uiSystem.SetUiState(uid, ResearchConsoleUiKey.Key, state);
     }
@@ -89,6 +92,15 @@ public sealed partial class ResearchSystem
     {
         if (!_uiSystem.IsUiOpen(uid, ResearchConsoleUiKey.Key))
             return;
+
+        // Polonium: income comes every second and changes nothing else. Spending follows a purchase, so it needs the whole state.
+        if (_researchTree.Enabled && args.Delta > 0)
+        {
+            _uiSystem.ServerSendUiMessage(uid, ResearchConsoleUiKey.Key, new ResearchTreePointsMessage(args.Total));
+            return;
+        }
+        // Polonium end
+
         UpdateConsoleInterface(uid, component);
     }
 

@@ -27,7 +27,7 @@ public abstract partial class SharedResearchSystem : EntitySystem
             UpdateTechnologyCards(uid, component);
     }
 
-    public void UpdateTechnologyCards(EntityUid uid, TechnologyDatabaseComponent? component = null)
+    public virtual void UpdateTechnologyCards(EntityUid uid, TechnologyDatabaseComponent? component = null) // Polonium: virtual, the research tree has no cards
     {
         if (!Resolve(uid, ref component))
             return;
@@ -270,6 +270,12 @@ public abstract partial class SharedResearchSystem : EntitySystem
         }
         Dirty(entity, entity.Comp);
         UpdateTechnologyCards(entity, entity);
+
+        // Polonium: consoles and lathes kept showing stolen technologies
+        var ev = new TechnologyDatabaseModifiedEvent();
+        RaiseLocalEvent(entity, ref ev);
+        // Polonium end
+
         return true;
     }
 
