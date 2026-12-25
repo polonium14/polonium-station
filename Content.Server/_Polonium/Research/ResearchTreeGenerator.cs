@@ -159,8 +159,9 @@ public sealed class ResearchTreeGenerator
     private bool TryRequireRandom(Node node, IEnumerable<Node> candidates, bool minimal)
     {
         // Skip links that say nothing new because one prerequisite already requires the other.
+        // The fallback allows them, because sometimes there are no others.
         var options = candidates
-            .Where(c => !node.Required.Contains(c) && !node.Prerequisites.Any(c.Required.Contains))
+            .Where(c => !node.Required.Contains(c) && (minimal || !node.Prerequisites.Any(c.Required.Contains)))
             .Select(c => (Node: c, Count: c.Required.Union(node.Required).Count() + 1))
             .ToList();
 

@@ -71,6 +71,7 @@ public sealed partial class ResearchTreeSystem : EntitySystem
         while (query.MoveNext(out var uid, out _))
         {
             _research.SyncClientWithServer(uid);
+            _research.UpdateConsoleInterface(uid); // Syncing does nothing without a server
         }
     }
 

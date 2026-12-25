@@ -14,6 +14,7 @@ using Content.Shared.GameTicking;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Research.Components;
 using Content.Shared.Research.Prototypes;
+using Content.Shared.UserInterface;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Server.GameObjects;
@@ -127,6 +128,45 @@ public sealed class ResearchTreeTest : GameTest
             Assert.That(withinLimit, Is.False);
             Assert.That(tree.Entries, Has.Count.EqualTo(technologies.Count));
         });
+    }
+
+    /// <summary>
+    /// The fallback for limits that cannot be kept works for every tree, also if everything hangs from one technology.
+    /// </summary>
+    [Test]
+    public async Task FallbackTreeIsAlwaysComplete()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var technologies = SProtoMan.EnumeratePrototypes<TechnologyPrototype>().Where(t => !t.Hidden).ToList();
+            for (var seed = 0; seed < SeedsToTest; seed++)
+            {
+                var tree = Generate(technologies, seed, 1, 1, out var withinLimit);
+                Assert.That(withinLimit, Is.False);
+                Assert.That(tree.Entries, Has.Count.EqualTo(technologies.Count));
+            }
+        });
+    }
+
+    /// <summary>
+    /// The window opens only once there is a state, and without a server it is still needed to select one.
+    /// </summary>
+    [Test]
+    public async Task ConsoleWithoutServerHasState()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid console = default;
+
+        await Server.WaitAssertion(() =>
+        {
+            console = SEntMan.SpawnAtPosition(ConsoleProto, map.GridCoords);
+            SEntMan.EventBus.RaiseLocalEvent(console, new BeforeActivatableUIOpenEvent(console));
+            Assert.That(SEntMan.System<UserInterfaceSystem>()
+                .TryGetUiState<ResearchConsoleBoundInterfaceState>(console, ResearchConsoleUiKey.Key, out _));
+        });
+
+        await OverrideCVar(Side.Server, CCVars.ResearchTreeMode, (int) ResearchTreeMode.Visible);
+        await Server.WaitAssertion(() => Assert.That(GetSentState(console).Nodes, Is.Empty));
     }
 
     /// <summary>
