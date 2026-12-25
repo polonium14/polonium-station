@@ -145,6 +145,11 @@
   id: ModSuitModuleVisionNight
   result: ModSuitModuleVisionNight
 
+- type: latheRecipe
+  parent: BaseModSuitModuleRecipeBasic
+  id: ModSuitModuleNavigation
+  result: ModSuitModuleNavigation
+
 - type: latheRecipePack
   id: RIGStatic
   recipes:
@@ -171,3 +176,4 @@
   - ModSuitModuleVisionSec
   - ModSuitModuleVisionMeson
   - ModSuitModuleVisionNight
+  - ModSuitModuleNavigation

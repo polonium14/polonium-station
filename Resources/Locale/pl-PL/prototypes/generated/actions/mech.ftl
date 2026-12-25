@@ -6,3 +6,5 @@ ent-ActionMechOpenUI = Panel sterowania
     .desc = Otwiera panel sterowania mechem.
 ent-ActionMechEject = Katapultuj
     .desc = Wypycha pilota z kabiny mecha.
+ent-ActionMechToggleLight = Przełącz światła mecha
+    .desc = Włącza lub wyłącza światła mecha.

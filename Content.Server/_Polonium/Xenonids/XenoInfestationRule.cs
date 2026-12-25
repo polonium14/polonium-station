@@ -1,6 +1,7 @@
 using Content.Server.Administration.Logs;
 using Content.Server.StationEvents.Components;
-using Content.Server.StationEvents.Events;
+using Content.Shared.StationEvents.Components;
+using Content.Shared.StationEvents.Events;
 using Content.Shared.Database;
 using Content.Shared.GameTicking.Components;
 using Robust.Shared.Map;

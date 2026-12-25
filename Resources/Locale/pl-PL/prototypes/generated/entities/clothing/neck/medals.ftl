@@ -16,3 +16,5 @@ ent-ClothingNeckClownmedal = medal klauna
     .desc = Przyznawany za najlepszy żart we wszechświecie. HONK!
 ent-ClothingMedalBase = medal
     .desc = A medal to show your mettle. May or may not be made out of metal.
+ent-ClothingNeckServicemedal = medal serwisu
+    .desc = Przyznawany członkom załogi za wyjątkową pracę w dziale serwisu.

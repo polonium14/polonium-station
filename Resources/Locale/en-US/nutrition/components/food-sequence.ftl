@@ -26,10 +26,15 @@ food-sequence-content-mushroom = shrooms
 food-sequence-content-aloe = aloe
 food-sequence-content-poppy = poppy
 food-sequence-content-lily = lily
+food-sequence-content-sunflower = sunflower
+food-sequence-content-solarflower = solarflower
+food-sequence-content-shadowflower = shadowflower
 food-sequence-content-soy = soy
 food-sequence-content-cheese = cheese
 food-sequence-content-tofu = tofu
 food-sequence-content-brain = brain
+food-sequence-content-meat = meat
+food-sequence-content-carp = carp meat
 food-sequence-content-bear = bear meat
 food-sequence-content-penguin = penguin meat
 food-sequence-content-goliath = goliath meat
@@ -56,6 +61,9 @@ food-sequence-content-cherry = cherry
 food-sequence-content-snail = snail
 food-sequence-content-anomaly-berry = anomaly berry
 food-sequence-content-aloe-ignis = aloe ignis
+food-sequence-content-meatball = meatball
+food-sequence-content-patty = patty
+food-sequence-content-bacon = bacon
 
 # added missing - Yaket
 food-sequence-content-mystery-meat = mystery meat
@@ -65,6 +73,7 @@ food-sequence-content-mysterycutlet-cooked = mystery cutlet
 
 food-sequence-burger-gen = {$content}burger
 
+food-sequence-burger-content-meat = meaty
 food-sequence-burger-content-bear = bear
 food-sequence-burger-content-crab = crabs
 food-sequence-burger-content-penguin = peng

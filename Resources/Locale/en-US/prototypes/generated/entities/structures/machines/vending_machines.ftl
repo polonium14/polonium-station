@@ -159,3 +159,11 @@ ent-VendingMachineWallMedical = NanoMed
     .desc = { ent-VendingMachineWallMedicalCivilian.desc }
 ent-BaseVendingMachine = vending machine
     .desc = Just add capitalism!
+
+ent-VendingMachineChemicalsMed = { ent-VendingMachineChemicals }
+    .suffix = Medical Access
+    .desc = { ent-VendingMachineChemicals.desc }
+
+ent-VendingMachineSalvageCargo = { ent-VendingMachineSalvage }
+    .suffix = Cargo Access
+    .desc = { ent-VendingMachineSalvage.desc }

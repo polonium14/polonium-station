@@ -54,6 +54,7 @@ admin-objectives-name-KillRandomPersonObjective = Kill or maroon a random person
 admin-objectives-name-KillStationAiObjective = Destroy the station AI
 admin-objectives-name-MailFraudObjective = Open mail addressed to others
 admin-objectives-name-MorphDevourObjective = Devour crew members
+admin-objectives-name-NinjaKillLimitObjective = Do not permanently kill too many people
 admin-objectives-name-RandomTraitorAliveObjective = Keep another traitor alive
 admin-objectives-name-RandomTraitorProgressObjective = Help another traitor
 admin-objectives-name-SpiderChargeObjective = Detonate the spider clan charge

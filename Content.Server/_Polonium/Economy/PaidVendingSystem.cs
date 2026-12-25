@@ -31,7 +31,7 @@ public sealed partial class PaidVendingSystem : SharedPaidVendingSystem
     protected override bool TryPay(Entity<PaidVendingMachineComponent> machine, EntityUid user, EntProtoId item, int price)
     {
         if (!_idCard.TryFindIdCard(user, out var card)
-            || !_bank.TryGetCardAccount(card, out var bank, out var account))
+            || !_bank.TryGetCardAccount(card.Value, out var bank, out var account))
         {
             Refuse(machine, user, Loc.GetString("paid-vending-no-account"));
             return false;

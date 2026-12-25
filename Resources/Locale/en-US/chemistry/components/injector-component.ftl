@@ -55,8 +55,6 @@ injector-draw-text = Pobierz
 
 injector-inject-text = Wstrzyknij
 
-injector-invalid-injector-toggle-mode = Nieprawidłowy
-
 injector-component-drawing-text = Pobieranie
 
 injector-component-injecting-text = Wstrzykiwanie

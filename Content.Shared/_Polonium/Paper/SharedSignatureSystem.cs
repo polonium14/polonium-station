@@ -96,9 +96,9 @@ public abstract partial class SharedSignatureSystem : EntitySystem
     public string DetermineEntitySignature(EntityUid uid)
     {
         // If the entity has an ID, use the name on it.
-        if (_idCard.TryFindIdCard(uid, out var id) && !string.IsNullOrWhiteSpace(id.Comp.FullName))
+        if (_idCard.TryFindIdCard(uid, out var id) && !string.IsNullOrWhiteSpace(id.Value.Comp.FullName))
         {
-            return id.Comp.FullName;
+            return id.Value.Comp.FullName;
         }
 
         // Alternatively, return the entity name

@@ -197,9 +197,11 @@ public sealed class BarotraumaUnhealableDamageTest : GameTest
 #pragma warning restore CS0618
         });
 
+        // Polonium: chems heal random limbs, a bigger dose could heal the torso fully before the surgery check
+        var chemHeal = organAfterTopical / 2;
         await server.WaitPost(() =>
         {
-            sDamageable.TryChangeDamage(victim, new DamageSpecifier(proto, FixedPoint2.New(-50)), ignoreResistances: true, interruptsDoAfters: false);
+            sDamageable.TryChangeDamage(victim, new DamageSpecifier(proto, -chemHeal), ignoreResistances: true, interruptsDoAfters: false);
         });
 
         await pair.RunTicksSync(5);

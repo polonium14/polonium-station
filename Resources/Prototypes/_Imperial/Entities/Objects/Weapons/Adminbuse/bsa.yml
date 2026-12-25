@@ -93,11 +93,13 @@
   description: Śliczny zestaw do wysadzenia całej stacji — lub tylko tego, kto na to zasłużył.
   suffix: ABS, Debug
   components:
-  - type: StorageFill
-    contents:
-      - id: WeaponDebugBSA
-      - id: WeaponDebugBSAPrecision
-      - id: WeaponDebugBSAInstruction
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: WeaponDebugBSA
+        - id: WeaponDebugBSAPrecision
+        - id: WeaponDebugBSAInstruction
 
 - type: entity
   parent: Paper

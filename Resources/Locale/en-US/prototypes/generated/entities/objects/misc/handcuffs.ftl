@@ -12,3 +12,14 @@ ent-CablecuffsBroken = broken cables
     .desc = These cables are broken in several places and don't seem very useful.
 ent-ClothingOuterStraightjacket = straitjacket
     .desc = Used to restrain those who may cause harm to themselves or others.
+
+ent-BaseHandcuffs = { ent-BaseItem }
+    .desc = { ent-BaseItem.desc }
+
+ent-Nanostraps = nanostraps
+    .desc = Hi-tech temporary restraints made of nanomachines. Breaks on the wearer taking damage.
+    .suffix = No Despawn
+
+ent-NanostrapsNinja = { ent-Nanostraps }
+    .desc = Hi-tech temporary restraints made of nanomachines. Breaks on the wearer taking damage.
+    .suffix = Timed, 60s

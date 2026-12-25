@@ -9,3 +9,4 @@ tech-disk-ui-name = terminal dyskietek technologicznych
 tech-disk-ui-total-label = Jest { $amount } wiedzy na wybranym serwerze
 tech-disk-ui-cost-label = Każda dyskietka kosztuje { $amount } wiedzy przy wydruku
 tech-disk-ui-print-button = Drukuj dyskietkę
+tech-disk-verb-print-disk = Drukuj Dyskietkę
