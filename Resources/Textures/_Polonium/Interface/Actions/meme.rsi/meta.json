@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Made for Polonium Station by nikitosych",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "attack"
+    },
+    {
+      "name": "people"
+    },
+    {
+      "name": "transfer"
+    },
+    {
+      "name": "root"
+    },
+    {
+      "name": "mishear"
+    },
+    {
+      "name": "mouth"
+    },
+    {
+      "name": "heal"
+    },
+    {
+      "name": "painless"
+    },
+    {
+      "name": "spasm"
+    },
+    {
+      "name": "stupor"
+    },
+    {
+      "name": "control"
+    },
+    {
+      "name": "release"
+    },
+    {
+      "name": "resist"
+    }
+  ]
+}

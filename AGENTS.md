@@ -28,6 +28,7 @@ Zasady dla map są niżej, w sekcji "Mapy".
 6. **Duże pomysły najpierw na Discordzie.** Nowy antagonista, tryb gry, system albo zmiana filozofii gry wymagają zgody maintainerów przed implementacją. Jeśli użytkownik prosi o coś takiego, przypomnij mu o tym, zanim zaczniesz pisać kod.
 7. **Nie zgaduj.** Gdy brakuje wartości balansu, nazw, tekstów albo opisu oczekiwanego zachowania, zapytaj użytkownika. Wymyślone liczby i nazwy trudno potem wyłapać w przeglądzie.
 8. **Commity, push i PR-y tylko na wyraźną prośbę użytkownika.**
+9. **Wydajność jest częścią zadania.** Serwer liczy całą rundę na bieżąco, więc wolny kod odczuwają wszyscy gracze. Już przy projektowaniu ustal, jak często kod się wykona i na ilu encjach, i wybierz rozwiązanie, które to wytrzyma. Szczegóły są w sekcji "C# i ECS". Nie komplikuj jednak kodu, który wykonuje się rzadko.
 
 ## Kod Polonium a kod upstreamu
 
@@ -143,6 +144,19 @@ Zmiany testuj w grze, a przed oddaniem pracy uruchom sprawdzenia pasujące do te
 - Ostrzeżenia w testach i błędy lokalizacji w konsoli to błędy do naprawienia, nawet jeśli gra działa.
 - Testów z upstreamu nie zmieniaj bardziej, niż to konieczne.
 
+## Przegląd nowego kodu
+
+Po napisaniu nowego kodu sam zaproponuj użytkownikowi jego sprawdzenie, zanim powstanie commit lub PR. Zadaj jedno krótkie pytanie z propozycjami dopasowanymi do zmiany i poczekaj na zgodę, bo przegląd i testy kosztują czas i tokeny. Przy drobnych poprawkach (literówka, jedna wartość w YAML) nie pytaj. Do wyboru są:
+
+- **Przegląd przez osobnego agenta.** Subagent z czystym kontekstem dostaje diff i opis problemu, a szuka błędów, luk w predykcji i walidacji danych od klienta, problemów z wydajnością i naruszeń zasad z tego pliku. Jeśli narzędzie nie obsługuje subagentów, zaproponuj przegląd w nowej sesji. Każdą uwagę sprawdź w kodzie, zanim ją zastosujesz.
+- **Testy.** Uruchom sprawdzenia z tabeli wyżej, a dla nowej logiki po stronie serwera dopisz test integracyjny.
+- **Harness z klientami headless.** Przydaje się przy zmianach w sieci, predykcji, UI i wszędzie tam, gdzie liczy się kilku graczy naraz. Uruchom lokalny serwer i co najmniej dwóch klientów bez grafiki, każdego z inną nazwą, z folderu `bin/Content.Client`: `dotnet Content.Client.dll --headless --connect --username Test1`. Potem sprawdź błędy w logach obu stron. Klient sam się nie wyłącza, więc ustaw limit czasu i zakończ tylko te procesy, które uruchomiłeś.
+- **Pomiar wydajności.** Przy kodzie w `Update`, na gorących ścieżkach albo działającym na wielu encjach porównaj czas i alokacje przed zmianą i po niej, np. w `Content.Benchmarks`.
+
+Uruchomienie klienta headless ma sens po każdej zmianie w `Content.Client`, bo dopiero prawdziwy klient sprawdza, czy kod używa typów dozwolonych w sandboxie. Budowanie i testy integracyjne tego nie wykryją, a gra może się potem nie uruchomić.
+
+Kod harnessu i testy tymczasowe trzymaj w ignorowanym przez git folderze `artifacts/` i usuń je z drzewa projektu przed oddaniem pracy. Klient headless nie pokaże wyglądu UI ani efektów, więc nie zastępuje testu w grze.
+
 ## Pull requesty
 
 - Pracuj na osobnej gałęzi utworzonej z aktualnego `master` repozytorium Polonium. Nazwa gałęzi zawiera tylko znaki ASCII. PR z gałęzi `master` jest automatycznie zamykany.
@@ -170,6 +184,8 @@ Przejrzyj własny diff (`git status`, `git diff`) tak, jak zrobiłby to maintain
 - Czy stan widoczny dla klienta jest synchronizowany, a dane od klienta sprawdzane na serwerze?
 - Czy w zmianach nie ma magicznych wartości, skopiowanego kodu ani nieużywanych pól i plików?
 - Czy sprawdzenia z tabeli wyżej przechodzą?
+- Czy nowy kod nie robi zbędnej pracy co tick i nie alokuje na gorących ścieżkach?
+- Czy zaproponowałeś użytkownikowi przegląd nowego kodu (sekcja "Przegląd nowego kodu")?
 - Czy w dwóch zdaniach da się wyjaśnić, jaki problem rozwiązuje zmiana i dlaczego działa?
 
 Na koniec powiedz użytkownikowi, co sprawdziłeś, czego nie (np. testu w grze, którego agent nie przeprowadzi) i co musi zrobić sam.

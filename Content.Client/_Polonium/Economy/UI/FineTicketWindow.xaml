@@ -1,0 +1,11 @@
+<ui:FineTicketWindow xmlns="https://spacestation14.io"
+                     xmlns:ui="clr-namespace:Content.Client._Polonium.Economy.UI"
+                     MouseFilter="Stop">
+    <!-- No frame or title bar: like a sheet of paper, the ticket itself is the window. -->
+    <BoxContainer Orientation="Vertical">
+        <PanelContainer StyleClasses="BackgroundPanel" HorizontalAlignment="Right" Margin="6">
+            <TextureButton Name="CloseButton" StyleClasses="windowCloseButton"/>
+        </PanelContainer>
+        <ui:FineTicketControl Name="Ticket" MinWidth="360"/>
+    </BoxContainer>
+</ui:FineTicketWindow>

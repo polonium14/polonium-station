@@ -1,13 +1,10 @@
 using System.Numerics;
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Controls;
 using Content.Client.Resources;
-using Content.Shared.CCVar;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
-using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
-using Robust.Client.UserInterface.CustomControls;
-using Robust.Shared.Configuration;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -29,9 +26,13 @@ public readonly record struct MicrowaveDeviceState(
     public static readonly MicrowaveDeviceState Off = new(Array.Empty<EntityUid>(), 0, 0, false, TimeSpan.Zero, 1f, false, false, false, default);
 }
 
-public sealed partial class MicrowaveDeviceWindow : BaseWindow
+/// <summary>
+/// The microwave drawn as the oven itself, with a note of its contents pinned next to it.
+/// </summary>
+// TODO: The other devices read their entity through a model of their own, see GrinderDeviceModel. This window still
+// asks its interface for a whole new state every frame. Give it a model when it is next reworked.
+public sealed partial class MicrowaveDeviceWindow : PixelWindow
 {
-    [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IResourceCache _cache = default!;
@@ -40,7 +41,6 @@ public sealed partial class MicrowaveDeviceWindow : BaseWindow
     public const string TexturePath = "/Textures/_Polonium/Interface/Microwave/";
     public const int TimeStep = 5;
 
-    private const string KitPath = "/Textures/_Polonium/Interface/PixelUi/";
     private const int TimeKeyCount = 7;
     private const int TimeKeyColumns = 3;
     private const int LegendTop = 77;
@@ -139,7 +139,6 @@ public sealed partial class MicrowaveDeviceWindow : BaseWindow
     private bool _applied;
     private bool _cooking;
     private bool _holding;
-    private bool _reduced;
     private float _holdAge;
     private TimeSpan _doneUntil;
 
@@ -152,13 +151,11 @@ public sealed partial class MicrowaveDeviceWindow : BaseWindow
 
     public MicrowaveDeviceWindow()
     {
-        IoCManager.InjectDependencies(this);
-
         _font = PixelFont.Tiny5(_cache);
         _body = _cache.GetTexture(TexturePath + "body.png");
         _warning = _cache.GetTexture(TexturePath + "warning.png");
-        _segments = _cache.GetTexture(KitPath + "segments.png");
-        var lightKey = _cache.GetTexture(KitPath + "key_light.png");
+        _segments = _cache.GetTexture(PixelKit.Segments);
+        var lightKey = _cache.GetTexture(PixelKit.KeyLight);
 
         SetPlate(StockPlate);
         _legend = Loc.GetString("polonium-microwave-time-legend");
@@ -167,39 +164,34 @@ public sealed partial class MicrowaveDeviceWindow : BaseWindow
         _doneStatus = Loc.GetString("polonium-microwave-status-done");
         _stickerWidth = WrapSticker(Loc.GetString("microwave-menu-footer-flavor-left"));
 
-        MouseFilter = MouseFilterMode.Stop;
-        Resizable = false;
-
-        _chamber = new MicrowaveChamber();
+        _chamber = AddPart(new MicrowaveChamber(), Cavity);
         _chamber.OnItemPressed += uid => OnEject?.Invoke(uid);
         _chamber.OnHoverChanged += SetHovered;
-        AddChild(_chamber);
 
-        _door = new MicrowaveDoor();
-        AddChild(_door);
+        _door = AddPart(new MicrowaveDoor(), DoorArea);
 
         for (var i = 0; i < TimeKeyCount; i++)
         {
             var index = i;
             var text = i == 0 ? Loc.GetString("microwave-menu-instant-button") : (i * TimeStep).ToString();
-            var key = AddKey(lightKey, text);
+            var cell = new Vector2i((i - 1) % TimeKeyColumns, (i - 1) / TimeKeyColumns);
+            var key = AddPanelKey(lightKey, text, i == 0 ? InstantKey : FirstTimeKey.Translated(cell * TimeKeyPitch));
             key.Lamp = false;
             key.OnPressed += _ => OnTimeSelected?.Invoke(index);
             _timeKeys[i] = key;
         }
 
-        _start = AddKey(_cache.GetTexture(KitPath + "key_green.png"), Loc.GetString("microwave-menu-start-button").ToUpperInvariant());
+        _start = AddPanelKey(_cache.GetTexture(PixelKit.KeyGreen), Loc.GetString("microwave-menu-start-button").ToUpperInvariant(), StartKey);
         _start.TextColor = Color.White;
         _start.OnPressed += _ => PressStart();
 
-        _eject = AddKey(lightKey, Loc.GetString("microwave-menu-eject-all-text").ToUpperInvariant());
+        _eject = AddPanelKey(lightKey, Loc.GetString("microwave-menu-eject-all-text").ToUpperInvariant(), EjectKey);
         _eject.TextColor = EjectText;
         _eject.ToolTip = Loc.GetString("microwave-menu-eject-all-tooltip");
         _eject.OnPressed += _ => OnEjectAll?.Invoke();
 
-        _close = AddKey(_cache.GetTexture(KitPath + "key_dark.png"), "x");
+        _close = AddPanelKey(_cache.GetTexture(PixelKit.KeyDark), "x", CloseKey, muted: false);
         _close.TextColor = PlateText;
-        _close.MuteSounds = false;
         _close.OnPressed += _ => Close();
 
         _note = new PixelNote(_cache.GetTexture(TexturePath + "note.png"), PixelFont.Plain(_cache), NoteWidth);
@@ -209,11 +201,17 @@ public sealed partial class MicrowaveDeviceWindow : BaseWindow
         _noteList.EmptyDrop = NoteEmptyDrop;
         _note.OnItemPressed += uid => OnEject?.Invoke(uid);
         _note.OnHoverChanged += SetHovered;
-        AddChild(_note);
+        AddPart(_note, NoteArea);
 
-        _fumes = new PixelParticles();
-        AddChild(_fumes);
+        _fumes = AddPart(new PixelParticles(), UIBox2i.FromDimensions(Vector2i.Zero, CanvasSize));
     }
+
+    protected override Vector2i ArtSize => CanvasSize;
+
+    /// <summary>
+    /// Width of one art pixel in the units the window is placed with.
+    /// </summary>
+    private float Unit => PixelLayout.GetUnit(UIScale);
 
     /// <summary>
     /// Gives the window the look of a particular microwave. Anything left out keeps the stock look.
@@ -233,20 +231,21 @@ public sealed partial class MicrowaveDeviceWindow : BaseWindow
         _title = Loc.GetString(plate,
             ("name", Loc.GetString("microwave-menu-title").ToUpperInvariant()),
             ("version", Loc.GetString("microwave-menu-footer-flavor-right")));
-        _titleWidth = _font.Measure(_title) - 1;
+        _titleWidth = _font.Width(_title);
     }
 
-    private PixelKey AddKey(Texture skin, string text)
+    /// <param name="muted">
+    /// The microwave itself clicks when one of its keys is pressed, so those keys get no interface sound.
+    /// </param>
+    private PixelKey AddPanelKey(Texture skin, string text, UIBox2i art, bool muted = true)
     {
-        var key = new PixelKey
+        return AddPart(new PixelKey
         {
             Skin = skin,
             Font = _font,
             Text = text,
-            MuteSounds = true,
-        };
-        AddChild(key);
-        return key;
+            MuteSounds = muted,
+        }, art);
     }
 
     private int WrapSticker(string text)
@@ -255,7 +254,7 @@ public sealed partial class MicrowaveDeviceWindow : BaseWindow
         foreach (var word in text.Split(' ', StringSplitOptions.RemoveEmptyEntries))
         {
             var longer = line.Length == 0 ? word : $"{line} {word}";
-            if (line.Length > 0 && _font.Measure(longer) - 1 > StickerMaxWidth)
+            if (line.Length > 0 && _font.Width(longer) > StickerMaxWidth)
             {
                 _stickerLines.Add(line);
                 line = word;
@@ -275,7 +274,7 @@ public sealed partial class MicrowaveDeviceWindow : BaseWindow
         var width = 0;
         foreach (var wrapped in _stickerLines)
         {
-            width = Math.Max(width, _font.Measure(wrapped) - 1);
+            width = Math.Max(width, _font.Width(wrapped));
         }
 
         return width;
@@ -301,7 +300,7 @@ public sealed partial class MicrowaveDeviceWindow : BaseWindow
     /// </summary>
     private void PressStart()
     {
-        var watched = _state.TimeIndex == 0 && !_cooking && !_cfg.GetCVar(CCVars.ReducedMotion) && _chamber.HasStartReaction();
+        var watched = _state.TimeIndex == 0 && !_cooking && !ReducedMotion && _chamber.HasStartReaction();
         OnStart?.Invoke();
         if (!watched || StateSource?.Invoke().Active != true)
             return;
@@ -377,7 +376,7 @@ public sealed partial class MicrowaveDeviceWindow : BaseWindow
     /// <param name="settled">The microwave was already broken when the window opened.</param>
     private void Wreck(bool settled)
     {
-        var quiet = settled || _cfg.GetCVar(CCVars.ReducedMotion);
+        var quiet = settled || ReducedMotion;
         _wreckAge = quiet ? FumeTime : 0f;
         _chamber.Wreck(quiet);
         _door.Open = 0f;
@@ -402,8 +401,7 @@ public sealed partial class MicrowaveDeviceWindow : BaseWindow
     {
         base.FrameUpdate(args);
 
-        var reduced = _cfg.GetCVar(CCVars.ReducedMotion);
-        _reduced = reduced;
+        var reduced = ReducedMotion;
         _chamber.ReducedMotion = reduced;
         _note.ReducedMotion = reduced;
 
@@ -468,65 +466,18 @@ public sealed partial class MicrowaveDeviceWindow : BaseWindow
             fade: true);
     }
 
-    protected override DragMode GetDragModeFor(Vector2 relativeMousePos)
+    protected override bool IsOnDevice(Vector2i art)
     {
-        return DragMode.Move;
-    }
-
-    protected override bool HasPoint(Vector2 point)
-    {
-        var art = (Vector2i) (point / Unit);
         return Body.Contains(art)
                || NotePaper.Contains(art)
                || art.X < MicrowaveDoor.OpenWidth && art.Y >= DoorArea.Top && art.Y < DoorArea.Bottom && _door.Open > 0f;
     }
 
-    private float Unit => PixelCanvas.GetScale(UIScale) / UIScale;
-
-    protected override Vector2 MeasureOverride(Vector2 availableSize)
+    protected override void DrawDevice(PixelCanvas canvas)
     {
-        foreach (var child in Children)
-        {
-            child.Measure(availableSize);
-        }
-
-        return PixelLayout.Box(UIScale, UIBox2i.FromDimensions(Vector2i.Zero, CanvasSize)).Size;
-    }
-
-    protected override Vector2 ArrangeOverride(Vector2 finalSize)
-    {
-        Place(_chamber, Cavity);
-        Place(_door, DoorArea);
-        Place(_timeKeys[0], InstantKey);
-        for (var i = 1; i < _timeKeys.Length; i++)
-        {
-            var cell = new Vector2i((i - 1) % TimeKeyColumns, (i - 1) / TimeKeyColumns);
-            Place(_timeKeys[i], FirstTimeKey.Translated(cell * TimeKeyPitch));
-        }
-
-        Place(_start, StartKey);
-        Place(_eject, EjectKey);
-        Place(_close, CloseKey);
-        Place(_note, NoteArea);
-        Place(_fumes, UIBox2i.FromDimensions(Vector2i.Zero, CanvasSize));
-
-        return finalSize;
-    }
-
-    private void Place(Control control, UIBox2i art)
-    {
-        control.Arrange(PixelLayout.Box(UIScale, art));
-    }
-
-    protected override void Draw(DrawingHandleScreen handle)
-    {
-        base.Draw(handle);
-
-        var canvas = new PixelCanvas(handle, UIScale);
         canvas.Texture(_body, Body.Left, Body.Top);
 
-        canvas.Rect(PlateLeft, PlateTop, _titleWidth + 10, 13, Outline);
-        canvas.Rect(PlateLeft + 1, PlateTop + 1, _titleWidth + 8, 11, PlateFill);
+        canvas.OutlinedRect(PlateLeft, PlateTop, _titleWidth + 10, 13, Outline, PlateFill);
         canvas.Text(_font, PlateLeft + 5, PlateTop + 2, _title, PlateText);
 
         DrawSticker(canvas);
@@ -545,8 +496,7 @@ public sealed partial class MicrowaveDeviceWindow : BaseWindow
         var height = _stickerLines.Count * StickerLineHeight + 5;
         var left = StickerRight - width;
         var top = (Body.Top + 26 - height) / 2;
-        canvas.Rect(left, top, width, height, Outline);
-        canvas.Rect(left + 1, top + 1, width - 2, height - 2, StickerFill);
+        canvas.OutlinedRect(left, top, width, height, Outline, StickerFill);
         canvas.Texture(_warning, left + 3, top + (height - _warning.Height) / 2);
         for (var i = 0; i < _stickerLines.Count; i++)
         {
@@ -570,7 +520,7 @@ public sealed partial class MicrowaveDeviceWindow : BaseWindow
         _clock[2] = (char) ('0' + seconds % 60 / 10);
         _clock[3] = (char) ('0' + seconds % 10);
         canvas.Segments(_segments, Display.Left + 4, Display.Top + 4, _clock, Lit, Ghost);
-        canvas.Text(_font, Display.Right - 4 - _font.Measure(_count) + 1, Display.Top + 5, _count, Lit);
+        canvas.Text(_font, Display.Right - 4 - _font.Width(_count), Display.Top + 5, _count, Lit);
         var status = Status();
         var shown = status.AsSpan(ScrollStart(status));
         canvas.Text(_font, Display.Left + 4, Display.Top + 23, shown[.._font.Fit(shown, StatusWidth)], Lit);
@@ -592,7 +542,7 @@ public sealed partial class MicrowaveDeviceWindow : BaseWindow
 
     private int ScrollStart(string text)
     {
-        if (_reduced || _font.Fit(text, StatusWidth) >= text.Length)
+        if (ReducedMotion || _font.Fit(text, StatusWidth) >= text.Length)
             return 0;
 
         var steps = (int) MathF.Max(0f, (_scroll - ScrollPause) / ScrollStep);

@@ -1,15 +1,11 @@
-using System.Numerics;
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Controls;
 using Content.Client.Guidebook;
 using Content.Client.Guidebook.Components;
-using Content.Client.Resources;
 using Content.Shared.Lathe;
 using Content.Shared.Research.Prototypes;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
-using Robust.Client.UserInterface;
-using Robust.Client.UserInterface.Controls;
-using Robust.Client.UserInterface.CustomControls;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -20,7 +16,7 @@ namespace Content.Client._Polonium.Lathe.UI;
 /// The lathe as an operator console: a green screen with the catalog and a plotter, a rack of paper tickets
 /// for the queue, material gauges, an emergency stop and, on lathes that take lube, a tank on the side.
 /// </summary>
-public sealed partial class LathePulpitWindow : BaseWindow
+public sealed partial class LathePulpitWindow : PixelWindow
 {
     [Dependency] private IClyde _clyde = default!;
     [Dependency] private IEntityManager _entMan = default!;
@@ -75,7 +71,6 @@ public sealed partial class LathePulpitWindow : BaseWindow
     private readonly LatheScreenFont _screenFont;
     private readonly PixelFont _plateFont;
     private readonly LatheTextures _textures;
-    private readonly PixelKeySoundUIController _keySounds;
     private readonly SoundSpecifier _stopSound = new SoundCollectionSpecifier(StopSounds);
     private readonly SoundSpecifier _stopAllSound = new SoundCollectionSpecifier(StopAllSounds);
     private readonly SoundSpecifier _denySound = new SoundCollectionSpecifier(DenySounds);
@@ -112,6 +107,9 @@ public sealed partial class LathePulpitWindow : BaseWindow
     private float _stopHeld;
     private bool _stoppedAll;
 
+    // The console stands this far from the left edge of the picture, to make room for the lube tank.
+    private int _consoleLeft;
+
     public event Action<string, int>? OnQueue;
     public event Action<int>? OnDelete;
     public event Action<int, int>? OnMove;
@@ -121,13 +119,10 @@ public sealed partial class LathePulpitWindow : BaseWindow
 
     public LathePulpitWindow()
     {
-        IoCManager.InjectDependencies(this);
-
         _font = PixelFont.Tiny5(_cache);
         _screenFont = new LatheScreenFont(_cache);
-        _plateFont = _screenFont.Coarse;
+        _plateFont = _screenFont.Jersey.Coarse;
         _textures = new LatheTextures(_cache);
-        _keySounds = UserInterfaceManager.GetUIController<PixelKeySoundUIController>();
 
         _queueLabel = Loc.GetString("lathe-menu-queue-title").ToUpperInvariant();
         _amountLabel = Loc.GetString("polonium-lathe-amount").ToUpperInvariant();
@@ -141,11 +136,8 @@ public sealed partial class LathePulpitWindow : BaseWindow
         _lampWidths = new int[_lampLabels.Length];
         for (var i = 0; i < _lampLabels.Length; i++)
         {
-            _lampWidths[i] = _font.Measure(_lampLabels[i]) - 1;
+            _lampWidths[i] = _font.Width(_lampLabels[i]);
         }
-
-        MouseFilter = MouseFilterMode.Stop;
-        Resizable = false;
     }
 
     public LatheTextField? AmountField => _model == null ? null : _amount;
@@ -154,9 +146,7 @@ public sealed partial class LathePulpitWindow : BaseWindow
 
     public IReadOnlyList<LatheCatalogRow> Rows => _model == null ? Array.Empty<LatheCatalogRow>() : _screen.Catalog.Rows;
 
-    private float Unit => PixelCanvas.GetScale(UIScale) / UIScale;
-
-    private int Offset => _tank == null ? 0 : TankGap;
+    protected override Vector2i ArtSize => new(_consoleLeft + ConsoleSize.X, ConsoleSize.Y);
 
     public void SetEntity(EntityUid uid)
     {
@@ -167,36 +157,35 @@ public sealed partial class LathePulpitWindow : BaseWindow
         model.Refresh();
         _model = model;
         _icons = new LatheIconCache(_entMan, _clyde);
+        _consoleLeft = model.Lube != null ? TankGap : 0;
 
         _title = _entMan.GetComponent<MetaDataComponent>(uid).EntityName.ToUpperInvariant();
 
-        _screen = new LatheScreen(model, _icons, _screenFont, _textures.Icons);
+        _screen = AddPart(new LatheScreen(model, _icons, _screenFont, _textures.Icons), OnConsole(ScreenArea));
         _screen.Catalog.OnPressed += Queue;
-        AddChild(_screen);
 
         for (var i = 0; i < _softKeys.Length; i++)
         {
             var index = i;
-            _softKeys[i] = AddKey(_textures.KeyLight, LatheKeyIcon.Mark, LathePalette.KeyMark);
+            var area = UIBox2i.FromDimensions(SoftLeft[i], SoftTop, SoftWidth[i], SoftHeight);
+            _softKeys[i] = AddIconKey(_textures.KeyLight, LatheKeyIcon.Mark, LathePalette.KeyMark, area);
             _softKeys[i].OnPressed += _ => _screen.PressSoft(index);
         }
 
-        _rack = new LatheTicketRack(model, _icons, _font, _screenFont, _textures);
+        _rack = AddPart(new LatheTicketRack(model, _icons, _font, _screenFont, _textures), OnConsole(RackArea));
         _rack.OnMove += (index, change) => OnMove?.Invoke(index, change);
         _rack.OnDelete += index => OnDelete?.Invoke(index);
-        AddChild(_rack);
 
-        _tray = new LatheTray(model, _icons, _font);
-        AddChild(_tray);
+        _tray = AddPart(new LatheTray(model, _icons, _font), OnConsole(TrayArea));
 
-        _minus = AddKey(_textures.KeyLight, LatheKeyIcon.Minus, LathePalette.KeyText);
+        _minus = AddIconKey(_textures.KeyLight, LatheKeyIcon.Minus, LathePalette.KeyText, MinusKey);
         _minus.OnButtonDown += _ => StartRepeat(-1);
         _minus.OnButtonUp += _ => _repeat = 0;
-        _plus = AddKey(_textures.KeyLight, LatheKeyIcon.Plus, LathePalette.KeyText);
+        _plus = AddIconKey(_textures.KeyLight, LatheKeyIcon.Plus, LathePalette.KeyText, PlusKey);
         _plus.OnButtonDown += _ => StartRepeat(1);
         _plus.OnButtonUp += _ => _repeat = 0;
 
-        _amount = new LatheTextField
+        _amount = AddPart(new LatheTextField
         {
             Font = _screenFont,
             TextColor = LathePalette.Screen,
@@ -204,16 +193,15 @@ public sealed partial class LathePulpitWindow : BaseWindow
             MaxLength = 5,
             DigitsOnly = true,
             Readout = true,
-        };
+        }, OnConsole(AmountArea));
         _amount.OnTextChanged += OnAmountTyped;
         _amount.OnStep += OnAmountArrow;
-        AddChild(_amount);
 
-        _clear = AddKey(_textures.KeyLight, LatheKeyIcon.Cross, LathePalette.KeyText);
+        _clear = AddIconKey(_textures.KeyLight, LatheKeyIcon.Cross, LathePalette.KeyText, ClearKey);
         _clear.ToolTip = Loc.GetString("polonium-lathe-amount-clear");
         _clear.OnPressed += _ => SetAmount(1);
 
-        _servers = new PixelKey
+        _servers = AddKey(new PixelKey
         {
             Skin = _textures.KeyDark,
             Font = _font,
@@ -221,13 +209,10 @@ public sealed partial class LathePulpitWindow : BaseWindow
             TextColor = LathePalette.KeyTextDark,
             ToolTip = Loc.GetString("lathe-menu-server-list"),
             Visible = model.HasServers,
-        };
+        }, OnConsole(ServersKey));
         _servers.OnPressed += _ => OnServerList?.Invoke();
-        _keySounds.Attach(_servers);
-        AddChild(_servers);
 
-        _materials = new LatheMaterials(model, _font, _textures);
-        AddChild(_materials);
+        _materials = AddPart(new LatheMaterials(model, _font, _textures), OnConsole(MaterialsArea));
 
         _stop = new LatheStopButton(_textures.Stop, _font, Loc.GetString("polonium-lathe-stop").ToUpperInvariant())
         {
@@ -243,43 +228,44 @@ public sealed partial class LathePulpitWindow : BaseWindow
             if (!_stoppedAll)
                 OnAbort?.Invoke();
         };
-        _keySounds.Attach(_stop, _stopSound);
-        AddChild(_stop);
+        AddKey(_stop, OnConsole(StopArea), _stopSound);
 
         if (_entMan.TryGetComponent(uid, out GuideHelpComponent? guide) && guide.Guides.Count > 0)
         {
-            _help = new PixelKey
+            _help = AddKey(new PixelKey
             {
                 Skin = _textures.KeyLight,
                 Font = _font,
                 Text = "?",
                 TextColor = LathePalette.KeyText,
-            };
+            }, OnConsole(HelpKey));
             _help.OnPressed += _ => _entMan.System<GuidebookSystem>().OpenHelp(guide.Guides);
-            _keySounds.Attach(_help);
-            AddChild(_help);
         }
 
-        _close = AddKey(_textures.KeyLight, LatheKeyIcon.Cross, LathePalette.KeyText);
+        _close = AddIconKey(_textures.KeyLight, LatheKeyIcon.Cross, LathePalette.KeyText, CloseKey);
         _close.OnPressed += _ => Close();
 
         if (model.Lube != null)
-        {
-            _tank = new LatheTank(model, _font, _textures);
-            AddChild(_tank);
-        }
+            _tank = AddPart(new LatheTank(model, _font, _textures), UIBox2i.FromDimensions(0, TankTop, LatheTank.ArtWidth, LatheTank.ArtHeight));
 
         var amount = _entMan.TryGetComponent(uid, out LatheComponent? lathe) ? lathe.DefaultProductionAmount : 1;
         SetAmount(Math.Clamp(amount, 1, LatheConsoleModel.MaxAmount));
         InvalidateMeasure();
     }
 
-    private PixelKey AddKey(Texture skin, LatheKeyIcon icon, Color color)
+    /// <summary>
+    /// The place on the whole picture of something whose place is given on the console.
+    /// </summary>
+    private UIBox2i OnConsole(UIBox2i art)
     {
-        var key = new PixelKey { Skin = skin };
+        return art.Translated(new Vector2i(_consoleLeft, 0));
+    }
+
+    /// <param name="art">Place of the key on the console.</param>
+    private PixelKey AddIconKey(Texture skin, LatheKeyIcon icon, Color color, UIBox2i art)
+    {
+        var key = AddKey(new PixelKey { Skin = skin }, OnConsole(art));
         key.AddChild(new PixelKeyIcon { Texture = _textures.Icons, Region = LathePalette.Icon(icon), Color = color });
-        _keySounds.Attach(key);
-        AddChild(key);
         return key;
     }
 
@@ -301,7 +287,7 @@ public sealed partial class LathePulpitWindow : BaseWindow
         }
 
         _model.Deny(recipe);
-        _keySounds.PlaySignal(_denySound);
+        KeySounds.PlaySignal(_denySound);
     }
 
     private void SetAmount(int amount)
@@ -385,7 +371,7 @@ public sealed partial class LathePulpitWindow : BaseWindow
             _latched = null;
         }
 
-        if (_stop.DrawMode != BaseButton.DrawModeEnum.Pressed)
+        if (!_stop.Held)
         {
             _stopHeld = 0f;
         }
@@ -393,7 +379,7 @@ public sealed partial class LathePulpitWindow : BaseWindow
         {
             _stoppedAll = true;
             _rack.DoomAll();
-            _keySounds.PlaySignal(_stopAllSound);
+            KeySounds.PlaySignal(_stopAllSound);
             OnStopAll?.Invoke();
         }
 
@@ -414,75 +400,22 @@ public sealed partial class LathePulpitWindow : BaseWindow
         _icons?.Clear();
     }
 
-    protected override DragMode GetDragModeFor(Vector2 relativeMousePos)
+    protected override bool IsOnDevice(Vector2i art)
     {
-        return DragMode.Move;
-    }
-
-    protected override bool HasPoint(Vector2 point)
-    {
-        var art = (Vector2i) (point / Unit);
-        if (art.X >= Offset)
-            return art.X < Offset + ConsoleSize.X && art.Y >= 0 && art.Y < ConsoleSize.Y;
+        if (art.X >= _consoleLeft)
+            return art.X < _consoleLeft + ConsoleSize.X && art.Y >= 0 && art.Y < ConsoleSize.Y;
 
         return art.X >= 0 && art.Y >= TankTop && art.Y < TankTop + LatheTank.ArtHeight;
     }
 
-    protected override Vector2 MeasureOverride(Vector2 availableSize)
+    protected override void DrawDevice(PixelCanvas canvas)
     {
-        foreach (var child in Children)
-        {
-            child.Measure(availableSize);
-        }
-
-        return PixelLayout.Box(UIScale, 0, 0, Offset + ConsoleSize.X, ConsoleSize.Y).Size;
-    }
-
-    protected override Vector2 ArrangeOverride(Vector2 finalSize)
-    {
-        if (_model == null)
-            return finalSize;
-
-        Place(_screen, ScreenArea);
-        for (var i = 0; i < _softKeys.Length; i++)
-        {
-            Place(_softKeys[i], UIBox2i.FromDimensions(SoftLeft[i], SoftTop, SoftWidth[i], SoftHeight));
-        }
-
-        Place(_rack, RackArea);
-        Place(_tray, TrayArea);
-        Place(_minus, MinusKey);
-        Place(_amount, AmountArea);
-        Place(_plus, PlusKey);
-        Place(_clear, ClearKey);
-        Place(_servers, ServersKey);
-        Place(_materials, MaterialsArea);
-        Place(_stop, StopArea);
-        Place(_close, CloseKey);
-        if (_help != null)
-            Place(_help, HelpKey);
-
-        _tank?.Arrange(PixelLayout.Box(UIScale, 0, TankTop, LatheTank.ArtWidth, LatheTank.ArtHeight));
-
-        return finalSize;
-    }
-
-    private void Place(Control control, UIBox2i art)
-    {
-        control.Arrange(PixelLayout.Box(UIScale, art.Left + Offset, art.Top, art.Width, art.Height));
-    }
-
-    protected override void Draw(DrawingHandleScreen handle)
-    {
-        base.Draw(handle);
-
-        if (_model == null || _icons == null || PixelSize.X <= 0)
+        if (_model == null || _icons == null)
             return;
 
-        _icons.Render(handle);
+        _icons.Render(canvas.Handle);
 
-        var canvas = new PixelCanvas(handle, UIScale);
-        var left = Offset;
+        var left = _consoleLeft;
         canvas.Texture(_textures.Body, left, 0);
         canvas.Text(_font, left + QueueLabel.X, QueueLabel.Y, _queueLabel, LathePalette.Engraved);
         canvas.Text(_font, left + AmountLabel.X, AmountLabel.Y, _amountLabel, LathePalette.Engraved);
@@ -520,9 +453,9 @@ public sealed partial class LathePulpitWindow : BaseWindow
         var title = _title.AsSpan();
         title = title[.._plateFont.Fit(title, right - left - PlatePadding * 2)];
 
-        var width = _plateFont.Measure(title) - 1 + PlatePadding * 2;
+        var width = _plateFont.Width(title) + PlatePadding * 2;
         canvas.NineSlice(_textures.Plate, PlateFrame, PlateMargin, PlateMargin, PlateMargin, PlateMargin, left, BarTop, width, BarHeight);
         var capTop = BarTop + (BarHeight - _plateFont.CapHeight) / 2;
-        canvas.Text(_plateFont, left + PlatePadding, capTop - _plateFont.CapTop, title, LathePalette.PlateText);
+        canvas.TextAtCaps(_plateFont, left + PlatePadding, capTop, title, LathePalette.PlateText);
     }
 }

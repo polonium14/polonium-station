@@ -1,0 +1,39 @@
+- type: cargoProduct
+  id: ServiceSlotMachine
+  icon:
+    sprite: _Polonium/Structures/Machines/slot_machine.rsi
+    state: slotmachine
+  product: CrateSlotMachine
+  cost: 4000
+  category: cargoproduct-category-name-service
+  group: market
+
+- type: cargoProduct
+  id: ServiceSlotMachineSmall
+  icon:
+    sprite: _Polonium/Structures/Machines/slot_machine.rsi
+    state: slotmachine_small
+  product: CrateSlotMachineSmall
+  cost: 2000
+  category: cargoproduct-category-name-service
+  group: market
+
+- type: cargoProduct
+  id: ServicePaymentTerminal
+  icon:
+    sprite: _Polonium/Objects/Devices/payment_terminal.rsi
+    state: icon
+  product: CratePaymentTerminal
+  cost: 500
+  category: cargoproduct-category-name-service
+  group: market
+
+- type: cargoProduct
+  id: ServiceAtm
+  icon:
+    sprite: _Polonium/Structures/Machines/atm.rsi
+    state: icon
+  product: CrateAtm
+  cost: 1000
+  category: cargoproduct-category-name-service
+  group: market

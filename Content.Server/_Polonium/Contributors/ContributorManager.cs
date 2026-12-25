@@ -18,8 +18,7 @@ public sealed partial class ContributorManager : PlayerListManager
 
     protected override CVarDef<string> ApiUrlCVar => CCVars.ContributorsApiUrl;
 
-    // The same bot as for Discord links, so the same token.
-    protected override CVarDef<string> ApiTokenCVar => CCVars.DiscordLinkApiToken;
+    protected override CVarDef<string> ApiTokenCVar => CCVars.SupportersApiToken;
 
     protected override CVarDef<int> FetchCooldownCVar => CCVars.ContributorsFetchCooldownSeconds;
 

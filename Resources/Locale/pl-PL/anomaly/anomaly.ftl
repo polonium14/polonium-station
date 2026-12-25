@@ -67,8 +67,6 @@ anomaly-generator-charges =
        *[other] { $charges } ładunków
     }
 anomaly-generator-announcement = Anomalia została wygenerowana!
-anomaly-command-pulse = Wysyła impuls do wybranej anomalii
-anomaly-command-supercritical = Sprawia, że wybrana anomalia staje się nadkrytyczna
 # Flavor text on the footer
 anomaly-generator-flavor-left = Anomalia może pojawić się w operatorze.
 anomaly-generator-flavor-right = v1.1

@@ -60,6 +60,8 @@
         - id: NanoTaskCartridge
         - id: NewsReaderCartridge
         - id: WantedListCartridge
+        - id: LogiAppCartridge # Polonium: parcel notifications
+        - id: NanoBankCartridge # Polonium: personal bank account
 
 - type: entity
   parent: [BasePDA, BaseCommandContraband]

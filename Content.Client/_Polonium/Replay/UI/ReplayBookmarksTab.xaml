@@ -1,0 +1,17 @@
+<ui:ReplayBookmarksTab xmlns="https://spacestation14.io"
+                       xmlns:ui="clr-namespace:Content.Client._Polonium.Replay.UI"
+                       Orientation="Vertical"
+                       Margin="4"
+                       SeparationOverride="4">
+    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+        <Button Name="AddButton" Text="{Loc 'replay-viewer-bookmark-add-here'}" />
+        <Control HorizontalExpand="True" />
+        <Label Text="{Loc 'replay-viewer-jump-label'}" VerticalAlignment="Center" />
+        <LineEdit Name="JumpEdit" MinWidth="80" PlaceHolder="0:00:00" />
+        <Button Name="JumpButton" Text="{Loc 'replay-viewer-jump'}" />
+    </BoxContainer>
+    <Label Name="EmptyLabel" Text="{Loc 'replay-viewer-bookmarks-empty'}" StyleClasses="LabelSubText" Margin="2 0" />
+    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+        <BoxContainer Name="BookmarkList" Orientation="Vertical" SeparationOverride="2" />
+    </ScrollContainer>
+</ui:ReplayBookmarksTab>

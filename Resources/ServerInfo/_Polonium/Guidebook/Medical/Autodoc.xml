@@ -1,53 +1,40 @@
-<!--
-SPDX-FileCopyrightText: 2024 Tadeo <td12233a@gmail.com>
-SPDX-FileCopyrightText: 2024 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-SPDX-FileCopyrightText: 2025 amatwiedle <amatwiedle@gmail.com>
-SPDX-FileCopyrightText: 2025 taydeo <td12233a@gmail.com>
-
-SPDX-License-Identifier: AGPL-3.0-or-later
--->
-
 <Document>
-# Autolek Mk.XIV
+# Autodoc NFZ
 
-Dzięki projektom uratowanym z opuszczonego statku KC13 ten potężny mechaniczny chirurg może zostać zaprogramowany do wykonywania niemal każdej chirurgii.
+<Box>
+<GuideEntityEmbed Entity="Autodoc"/>
+</Box>
 
-OSTRZEŻENIE: Obsługa tego urządzenia wymaga odpowiednich uprawnień medycznych oraz przestrzegania ustalonych protokołów medycznych.
+Autodoc NFZ to automatyczny chirurg. Leczy pacjenta przypiętego do stołu operacyjnego albo łóżka stazy, które stoi tuż obok niego. Łóżko stazy spowalnia pacjenta, więc nie umrze ani nie zgnije w trakcie długiego leczenia. Działa wolniej niż chirurg, ale nie potrzebuje nikogo przy stole.
 
-Aby rozpocząć, użyj narzędzia wielofunkcyjnego, aby połączyć urządzenie z pobliskim stołem operacyjnym. Gdy wykryje ono pacjenta śpiącego na stole, możesz przystąpić do operacji!
+Płytkę autodoca odblokowuje technologia [bold]Autodoc NFZ[/bold] (usługi cywilne, poziom 2), a drukuje ją imprinter.
 
-Przed rozpoczęciem operacji umieść wszystkie przedmioty potrzebne do wykonania programu w jego tacach magazynowych. Autodoc nie może podnosić przedmiotów z brudnej, poplamionej krwią podłogi.
+## Jak go używać
 
-# Jak sprawić, by maszyna wykonała zadanie – poradnik
+1. Postaw autodoc przy stole operacyjnym albo łóżku stazy i podłącz go do prądu.
+2. Przypnij pacjenta.
+3. Otwórz autodoc. Skan pokaże listę zabiegów z ceną każdego z nich, tak jak problemy wykrywane przez analizator zdrowia.
+4. Naciśnij [bold]Rozpocznij[/bold]. Autodoc wykonuje zabiegi po kolei, od najpilniejszego.
 
-Urządzenie Autolek posiada listę programów, których etapy są wykonywane po kolei, aż do zakończenia programu.
+Gdy pacjent zejdzie ze stołu albo łóżka albo zabraknie prądu, autodoc przerywa leczenie.
 
-W przypadku wystąpienia jakichkolwiek problemów podczas tych etapów procedura zostanie natychmiast przerwana, chyba że w programie wyłączono zabezpieczenia.
+## Co umie
 
-Aby rozpocząć, utwórz nowy program o łatwej do zapamiętania nazwie, np. „kradzież organów”. Naciśnij „DODAJ KROK”, aby dodać różne rodzaje czynności:
-- [bold]Wykonaj operacje[/bold] – to właśnie ta bestia. Może działać na dowolną część ciała i wykonać dowolną operację. Programista musi zadbać o wybór kompatybilnych operacji – wszczepianie mózgu w czyjeś stopy to zły pomysł.
-  Nie trzeba dodawać czynności wstępnych, takich jak otwarcie klatki piersiowej – są one wykonywane automatycznie.
-- [bold]Chwyć przedmiot[/bold] – funkcja ta przeszuka tacki z przedmiotami w poszukiwaniu przedmiotu o dokładnie tej samej nazwie i podniesie go do wykorzystania podczas operacji. Użyj etykieciarki ręcznej, aby odróżnić wiele identycznych przedmiotów.
-- [bold]Chwyć organ[/bold] – funkja do chwycenia wybranego organu
-- [bold]Chwyć część ciała[/bold] - funkcja do chwycenia części ciała
-- [bold]Odłóż przedmiot[/bold] – powoduje umieszczenie przytrzymanego przedmiotu w tacach na przedmioty (o ile nie są pełne). Należy to zrobić po wyjęciu przedmiotu z ciała pacjenta, w przeciwnym razie przyszłe operacje spowodują upadek przedmiotów na podłogę!
-- [bold]Ustaw etykietę[/bold] – nadaje przytrzymanemu przedmiotowi krótką etykietę. Niezwykle przydatne w przypadku przeszczepów narządów, gdzie potrzebny jest konkretny narząd.
-- [bold]Czekaj[/bold] – powoduje po prostu odczekanie określonego czasu przed kontynuowaniem.
+- tamowanie krwawienia i przetoczenie krwi,
+- naprawę uszkodzonego narządu do 60%, raz na narząd, tak jak operacja naprawy,
+- nastawianie złamanych kości,
+- zamykanie niedokończonych nacięć i usuwanie ciał obcych,
+- dializę szkodliwych substancji,
+- opatrzenie ran, każda kończyna osobno,
+- leczenie oczu.
 
-Po każdej operacji pamiętaj, aby nacisnąć przycisk [bold]"Oczyść narzędzia"[/bold], aby usunąć zanieczyszczenia po poprzednim pacjencie!
+Nie robi przeszczepów i nie przyszywa kończyn. Te pozycje pokazuje pod listą jako „Wymaga chirurga”. Wrodzonej ślepoty z cechy postaci nie leczy nikt, więc autodoc jej nie wymienia.
 
-Teraz już wiesz jak zautomatyzować zbrodnie wojenne i nie ponosić za nich konsekwencji.
+## Opłaty
 
-# Dodatkowe możliwości programu
+Dla każdego z dostępem medycznym leczenie jest bez opłat. Pozostali płacą kartą ID: wkładają ją do autodoca i podają PIN, jak w bankomacie. Przy leczeniu za darmo karta nie jest potrzebna. Cennik: 10 spesos za skan i od 50 do 100 spesos za każdy zabieg, a za opatrzenie jednej kończyny 10. Pieniądze trafiają na konto działu medycznego. Opłata jest pobierana przed każdym zabiegiem, więc gdy pieniądze się skończą, autodoc przerywa leczenie. Karta zostaje w autodocu do końca płatnego leczenia, a jej wyjęcie je przerywa.
 
-- Wyłączenie zabezpieczeń programu sprawia, że pomija on nieudane etapy zamiast przerywać cały program.
-  Rób to tylko wtedy, gdy wiesz, co robisz!
-- Wybranie etapu pozwala go usunąć lub dodać nowy etap przed nim, zamiast zawsze wstawiać go na końcu.
+## Wskrzeszanie
 
-# Ostrzeżenia
-
-- Pod żadnym pozorem nie przecinaj przewodu BEZPIECZEŃSTWA maszyny – spowoduje to unieważnienie licencji medycznej urządzenia.
-  Znieczulenie jest [bold]WYMAGANE[/bold] do bezpiecznego przeprowadzenia operacji, i wyłączenie jego wymogu jest wysoce nieetyczne wobec pacjentów.
-- Amputacja nóg lub rąk spowoduje odłączenie stóp i dłoni upuszczając je na podłogę. Jeżeli ich potrzebujesz, wykonaj ich amputację przed amputowaniem reszty.
-- Jeśli tace magazynowe są pełne, przechowywanie przedmiotów będzie niemożliwe, a urządzenie w zasadzie się zablokuje.
+Autodoc wskrzesza tylko wtedy, gdy na stacji nie ma żadnego żywego lekarza, ordynatora, ratownika ani stażysty. Robi to za darmo, jeśli ciało nadaje się do wskrzeszenia jak przy defibrylatorze: nie jest zgniłe, a serce działa. Najpierw tamuje krwawienie i przetacza krew, żeby pacjent znów się nie wykrwawił, a potem opatruje kolejne kończyny, od najbardziej poranionej, aż obrażenia spadną poniżej progu śmierci. Dopiero wtedy wskrzesza. To wszystko jest za darmo. Resztę zabiegów pacjent opłaca już sam, po przebudzeniu.
 </Document>

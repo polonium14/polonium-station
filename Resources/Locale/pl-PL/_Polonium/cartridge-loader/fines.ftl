@@ -1,0 +1,44 @@
+fines-program-name = Mandaty
+
+fines-no-access = Włóż do PDA kartę ID z dostępem.
+fines-issue-header = Nowy mandat
+fines-search-label = Ukarany
+fines-search-placeholder = Imię, nazwisko albo numer konta
+fines-search-clear = ×
+fines-search-number = #{$number}
+fines-search-none = Nikt nie pasuje.
+fines-search-more = I {$count} więcej, doprecyzuj.
+fines-recipient = Ukarany: {$name}, najwyżej {$max} spesos
+fines-recipient-not-found = Nie ma konta o tym numerze.
+fines-amount-label = Kwota
+fines-reason-label = Powód
+fines-issue-button = Wystaw mandat
+fines-unpaid-header = Niezapłacone mandaty
+fines-none = Brak niezapłaconych mandatów.
+fines-entry-details = {$reason} · {$document} · {$time} · wystawił: {$issuer} · zapłata do {$deadline}
+fines-expired-header = Wygasłe, niezapłacone
+fines-expired-details = {$reason} · {$document} · wystawił: {$issuer} · wygasł o {$deadline}
+fines-unpaid-total = razem {$total} spesos
+fines-cancel-button = Anuluj
+fines-paper-brand = Nanotrasen
+fines-paper-title = Wezwanie do zapłaty grzywny
+fines-paper-fined = Ukarany
+fines-paper-fined-value = {$name} · {$number}
+fines-paper-reason = Powód
+fines-paper-issuer = Wystawił
+fines-paper-due = Do zapłaty
+fines-paper-deadline = Zapłać do {$deadline}
+fines-paper-stamp = WYSTAWIONO
+fines-amount = {$amount} spesos
+fines-document-number = PS-{$id}
+
+fines-popup-issued = Wystawiono mandat na {$amount} spesos.
+fines-radio-expired = Mandat dla {$name} ({$amount} spesos, {$reason}) wygasł niezapłacony.
+
+fines-error-access = Karta ID w PDA nie ma dostępu.
+fines-error-no-account = Nie ma konta o tym numerze.
+fines-error-own = Nie możesz ukarać własnego konta.
+fines-error-reason = Wpisz powód, najwyżej 100 znaków.
+fines-error-amount = Mandat musi wynosić od 1 spesos do jednej pensji ukaranego.
+fines-error-no-fine = Ten mandat jest już zapłacony, anulowany albo wygasł.
+fines-error-cancel = Mandat może anulować tylko wystawiający albo Komendant.

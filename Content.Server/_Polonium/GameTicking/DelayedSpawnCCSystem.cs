@@ -160,6 +160,10 @@ public sealed partial class DelayedSpawnCCSystem : EntitySystem
             ViewportPrefCodes.C => _cfg.GetCVar(CCVars.DscDetailC),
             ViewportPrefCodes.D => _cfg.GetCVar(CCVars.DscDetailD),
             ViewportPrefCodes.E => _cfg.GetCVar(CCVars.DscDetailE),
+            ViewportPrefCodes.L => _cfg.GetCVar(CCVars.DscDetailL),
+            ViewportPrefCodes.M => _cfg.GetCVar(CCVars.DscDetailM),
+            ViewportPrefCodes.N => _cfg.GetCVar(CCVars.DscDetailN),
+            ViewportPrefCodes.O => _cfg.GetCVar(CCVars.DscDetailO),
             _ => string.Empty,
         };
 

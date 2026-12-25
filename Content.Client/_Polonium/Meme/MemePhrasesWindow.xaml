@@ -1,0 +1,24 @@
+<controls:FancyWindow
+    xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    Title="{Loc 'meme-phrases-window-title'}"
+    MinSize="360 320"
+    SetSize="390 440">
+    <BoxContainer Orientation="Vertical" Margin="8">
+        <Label Name="AttentionLabel" />
+        <Label Text="{Loc 'meme-phrases-window-list'}" Margin="0 10 0 2" />
+        <Label Name="EmptyLabel" StyleClasses="LabelSubText" />
+        <ScrollContainer HScrollEnabled="False" VerticalExpand="True" Margin="0 0 0 6">
+            <BoxContainer Name="PhraseList" Orientation="Vertical" HorizontalExpand="True" />
+        </ScrollContainer>
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc 'meme-phrases-window-speaker'}" Margin="0 0 8 0" />
+            <OptionButton Name="SpeakerPicker" HorizontalExpand="True" />
+        </BoxContainer>
+        <BoxContainer Orientation="Horizontal" Margin="0 6 0 0" MinHeight="32">
+            <Button Name="CancelButton" Text="{Loc 'meme-phrases-window-cancel'}" VerticalAlignment="Center" Margin="0 0 8 0" Visible="False" />
+            <RichTextLabel Name="StatusLabel" HorizontalExpand="True" VerticalAlignment="Center" />
+        </BoxContainer>
+        <Label Name="MarksLabel" StyleClasses="LabelSubText" />
+    </BoxContainer>
+</controls:FancyWindow>

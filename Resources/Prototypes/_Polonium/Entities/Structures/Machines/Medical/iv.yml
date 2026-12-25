@@ -142,6 +142,25 @@
         Quantity: 100
 
 - type: entity
+  parent: IVBag
+  id: IVBagBloodUniversal
+  suffix: Universal blood
+  components:
+  # blood without a donor's DNA has no group, so it fits every body of the same blood reagent (BloodGroupSystem)
+  - type: Label
+    localizedLabel: iv-bag-label-universal-blood
+  - type: IVBag
+    fillPercentage: 1
+    fillColor: "#800000"
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
+
+- type: entity
   parent: BaseFlatpack
   id: IVDripFlatpack
   name: IV stand flatpack

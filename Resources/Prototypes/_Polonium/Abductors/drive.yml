@@ -1,0 +1,22 @@
+- type: entity
+  parent: BaseAbductorComputer
+  id: AbductorDriveConsole
+  name: drive console
+  description: Hides the ship from radars and jumps it to another spot near the station. Feeds on the signal of the glands.
+  components:
+  - type: GuideHelp
+    guides:
+    - Abductors
+  - type: Sprite
+    sprite: _Polonium/Structures/Machines/abductor_drive_console.rsi
+  - type: AbductorDriveConsole
+  - type: AbductorDrive
+  - type: RadarConsole
+  - type: ApcPowerReceiver
+    needsPower: false
+  - type: UserInterface
+    interfaces:
+      enum.AbductorDriveUiKey.Key:
+        type: AbductorDriveBoundUserInterface
+  - type: ActivatableUI
+    key: enum.AbductorDriveUiKey.Key

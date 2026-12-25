@@ -36,11 +36,3 @@ guidebook-reagent-recipes-mix-info =
             }
     }
 guidebook-reagent-effects-metabolism-group-rate = [bold]{ $group }[/bold] [color=gray]({ $rate } jednostek na sekundę)[/color]
-guidebook-nested-effect-description =
-    { $chance ->
-        [1] { $effect }
-       *[other] Ma { NATURALPERCENT($chance, 2) } szans, by { $effect }
-    }{ $conditionCount ->
-        [0] .
-       *[other] { " " }gdy { $conditions }.
-    }

@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Controls;
 using Content.Shared.Lathe;
 using Content.Shared.Research.Prototypes;
 using Robust.Client.Graphics;
@@ -145,7 +146,7 @@ public sealed partial class LatheTicketRack : Control
         _keySounds = UserInterfaceManager.GetUIController<PixelKeySoundUIController>();
         _empty = Loc.GetString("polonium-lathe-idle").ToUpperInvariant();
         _stamp = Loc.GetString("polonium-lathe-ticket-stamp").ToUpperInvariant();
-        _stampWidth = _font.Measure(_stamp) - 1 + 6;
+        _stampWidth = _font.Width(_stamp) + 6;
 
         MouseFilter = MouseFilterMode.Stop;
         RectClipContent = true;

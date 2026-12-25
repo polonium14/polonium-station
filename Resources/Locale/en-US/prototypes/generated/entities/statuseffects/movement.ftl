@@ -21,3 +21,6 @@ ent-StatusEffectStunned = stunned
 
 ent-StatusEffectKnockdown = knockdown
     .desc = { ent-MobStatusEffectDebuff.desc }
+
+ent-StatusEffectWeakenedEffect = weakened
+    .desc = { ent-StatusEffectSlowdown.desc }

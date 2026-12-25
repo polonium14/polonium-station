@@ -49,6 +49,7 @@
         - id: IDComputerCircuitboard
         - id: FundingAllocationComputerCircuitboard
         - id: CargoRequestServiceComputerCircuitboard
+        - id: AccountingComputerCircuitboard # Polonium: the HoP builds the accounting console for personal accounts
 
 - type: entity
   parent: BoxStamps

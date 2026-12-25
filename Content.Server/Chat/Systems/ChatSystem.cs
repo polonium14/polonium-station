@@ -273,6 +273,13 @@ public sealed partial class ChatSystem : SharedChatSystem
 
         message = SanitizeInGameICMessage(source, message, out var emoteStr, shouldCapitalize, shouldPunctuate, shouldCapitalizeTheWordI);
 
+        // Polonium: some words never leave the head, like those of a memetic anomaly
+        var redirect = new Content.Shared._Polonium.Chat.SpeechRedirectEvent(message, desiredType);
+        RaiseLocalEvent(source, ref redirect);
+        if (redirect.Handled)
+            return;
+        // Polonium end
+
         // Was there an emote in the message? If so, send it.
         if (player != null && emoteStr != message && emoteStr != null)
         {
@@ -289,7 +296,7 @@ public sealed partial class ChatSystem : SharedChatSystem
             if (TryProcessRadioMessage(source, message, out var modMessage, out var channel))
             {
                 channel = SoftCritRadioChannel(source, ignoreActionBlocker, channel); // Polonium: no radio in soft crit
-                SendEntityWhisper(source, modMessage, range, channel, nameOverride, hideLog, ignoreActionBlocker);
+                SendEntityWhisper(source, modMessage, range, channel, nameOverride, hideLog, ignoreActionBlocker, typed: player != null); // Polonium: typed
                 return;
             }
         }
@@ -298,10 +305,10 @@ public sealed partial class ChatSystem : SharedChatSystem
         switch (desiredType)
         {
             case InGameICChatType.Speak:
-                SendEntitySpeak(source, message, range, nameOverride, hideLog, ignoreActionBlocker);
+                SendEntitySpeak(source, message, range, nameOverride, hideLog, ignoreActionBlocker, typed: player != null); // Polonium: typed
                 break;
             case InGameICChatType.Whisper:
-                SendEntityWhisper(source, message, range, null, nameOverride, hideLog, ignoreActionBlocker);
+                SendEntityWhisper(source, message, range, null, nameOverride, hideLog, ignoreActionBlocker, typed: player != null); // Polonium: typed
                 break;
             case InGameICChatType.Emote:
                 SendEntityEmote(source, message, range, nameOverride, hideLog: hideLog, ignoreActionBlocker: ignoreActionBlocker);

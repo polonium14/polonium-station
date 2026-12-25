@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._Polonium.Cargo; // Polonium
 using Content.Shared.Cargo.Components;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
@@ -9,6 +10,8 @@ namespace Content.Server.Cargo.Systems;
 
 public sealed partial class CargoSystem
 {
+    [Dependency] private CargoAccountActionSystem _accountAction = default!; // Polonium
+
     private bool _allowPrimaryAccountAllocation;
     private bool _allowPrimaryCutAdjustment;
 
@@ -37,7 +40,8 @@ public sealed partial class CargoSystem
         if (Timing.CurTime < ent.Comp.NextAccountActionTime)
             return;
 
-        if (!_accessReaderSystem.IsAllowed(args.Actor, ent))
+        // Polonium: only the head of the department withdraws or transfers its funds
+        if (!_accessReaderSystem.IsAllowed(args.Actor, ent) || !_accountAction.CanUseAccountActions(args.Actor, ent.AsNullable()))
         {
             _popup.PopupCursor(Loc.GetString("cargo-console-order-not-allowed"), args.Actor);
             PlayDenySound(ent);

@@ -1,5 +1,4 @@
 using Content.IntegrationTests.Fixtures;
-using Content.Shared._Polonium.DeviceLinking;
 using Content.Shared.Conveyor;
 using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Components;
@@ -15,7 +14,7 @@ namespace Content.IntegrationTests.Tests._Polonium.DeviceLinking;
 /// so an air alarm or a logic gate could not drive a conveyor anymore.
 /// </summary>
 [TestFixture]
-[TestOf(typeof(SharedLogicSignalPulseSystem))]
+[TestOf(typeof(DeviceLinkSystem))]
 public sealed class LogicSignalPulseTest : GameTest
 {
     private const string SourceProtoId = "PoloniumLogicSignalTestSource";
@@ -38,7 +37,7 @@ public sealed class LogicSignalPulseTest : GameTest
 ";
 
     [Test]
-    public async Task HighSignalPulsesPlainDevicesOnly()
+    public async Task LogicSignalReachesPlainDevices()
     {
         var pair = Pair;
         var server = pair.Server;
@@ -59,15 +58,6 @@ public sealed class LogicSignalPulseTest : GameTest
             var inputA = entMan.GetComponent<LogicGateComponent>(gate).InputPortA;
             link.SaveLinks(null, source, conveyor, [(OutputPort, forward)]);
             link.SaveLinks(null, source, gate, [(OutputPort, inputA)]);
-
-            link.SendSignal(source, OutputPort, false);
-        });
-        await pair.RunTicksSync(2);
-
-        await server.WaitAssertion(() =>
-        {
-            Assert.That(entMan.GetComponent<ConveyorComponent>(conveyor).State, Is.EqualTo(ConveyorState.Off),
-                "A low signal must not pulse a plain device");
         });
 
         await server.WaitPost(() => link.SendSignal(source, OutputPort, true));
@@ -80,7 +70,7 @@ public sealed class LogicSignalPulseTest : GameTest
                 Assert.That(entMan.GetComponent<ConveyorComponent>(conveyor).State, Is.EqualTo(ConveyorState.Forward),
                     "A high signal must reach a device that only handles plain pulses");
                 Assert.That(entMan.GetComponent<LogicGateComponent>(gate).StateA, Is.EqualTo(SignalState.High),
-                    "A device with its own logic state handling must not get an extra pulse");
+                    "A device with its own logic state handling must get the state");
             }
         });
     }

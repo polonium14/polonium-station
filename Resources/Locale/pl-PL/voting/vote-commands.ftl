@@ -28,6 +28,7 @@ cmd-vote-on-execute-error-invalid-vote-id = Nieprawidłowe ID głosowania
 cmd-vote-on-execute-error-invalid-vote-options = Nieprawidłowe opcje głosowania
 cmd-vote-on-execute-error-invalid-vote = Nieprawidłowe głosowanie
 cmd-vote-on-execute-error-invalid-option = Nieprawidłowa opcja
+cmd-vote-on-execute-error-ineligible = Nie możesz głosować w tym głosowaniu
 
 ## 'listvotes' command
 

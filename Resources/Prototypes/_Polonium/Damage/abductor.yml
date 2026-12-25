@@ -1,0 +1,20 @@
+- type: damageModifierSet
+  id: AbductorHullMod
+  coefficients:
+    Blunt: 0.6667
+    Slash: 0.6667
+    Piercing: 0.4667
+    Heat: 0.6667
+    Cold: 0.6667
+    Shock: 0.6667
+    Caustic: 0.6667
+    Structural: 0.6667
+  flatReductions:
+    Blunt: 15
+    Slash: 15
+    Piercing: 15
+    Heat: 15
+    Cold: 15
+    Shock: 15
+    Caustic: 15
+    Structural: 6

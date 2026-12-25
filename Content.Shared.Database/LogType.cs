@@ -533,6 +533,18 @@ public enum LogType
     SiliconLaw = 105,
 
     /// <summary>
+    /// A player has withdrawn from a store
+    /// </summary>
+    StoreWithdrawal = 106,
+
+    // Polonium: personal bank accounts, kept far from upstream numbers so they never collide
+    /// <summary>
+    /// Personal bank accounts: salaries, transfers, cash, PINs.
+    /// </summary>
+    Economy = 4800,
+    // Polonium end
+
+    /// <summary>
     /// A player wrote a custom objective summary at round end.
     /// </summary>
     ObjectiveSummary = 422, // DeltaV

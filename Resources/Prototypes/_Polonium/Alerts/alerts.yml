@@ -30,3 +30,47 @@
     state: icon
   name: alerts-replicator-recall-immune-name
   description: alerts-replicator-recall-immune-desc
+
+- type: alert
+  id: MagnetObjectHold
+  icons:
+  - sprite: /Textures/_Polonium/Interface/Alerts/magnet_hold.rsi
+    state: icon
+  name: alerts-magnet-object-hold-name
+  description: alerts-magnet-object-hold-desc
+
+- type: alert
+  id: MagnetObjectMoored
+  icons:
+  - sprite: /Textures/_Polonium/Interface/Alerts/buoy_moored.rsi
+    state: icon
+  name: alerts-magnet-object-moored-name
+  description: alerts-magnet-object-moored-desc
+
+- type: alert
+  id: DeafenedAlert
+  icons: [ Interface/Actions/ghostHearingToggled.png ]
+  name: alerts-deafened-name
+  description: alerts-deafened-desc
+
+- type: alert
+  id: Navigation
+  icons:
+  - sprite: /Textures/_Polonium/Interface/Alerts/navigation.rsi
+    state: base
+  alertViewEntity: AlertNavigationSpriteView
+  name: alerts-navigation-name
+  description: alerts-navigation-desc
+
+- type: entity
+  id: AlertNavigationSpriteView
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: /Textures/_Polonium/Interface/Alerts/navigation.rsi
+    layers:
+    - map: [ "enum.AlertVisualLayers.Base" ]
+    - map: [ "enum.NavigationAlertLayers.Station" ]
+      state: station-lost
+    - map: [ "enum.NavigationAlertLayers.Shuttle" ]
+      state: shuttle-lost

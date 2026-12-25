@@ -130,6 +130,11 @@ public sealed partial class SalvageSystem
     /// </summary>
     private void EndMagnet(Entity<SalvageMagnetDataComponent> data)
     {
+        // Polonium: objects drift away from the station instead of vanishing, MagnetDriftSystem deletes them later
+        var release = new Content.Server._Polonium.Salvage.SalvageMagnetReleaseEvent();
+        RaiseLocalEvent(data, ref release);
+        // Polonium end
+
         if (data.Comp.ActiveEntities != null)
         {
             // Handle mobrestrictions getting deleted
@@ -387,7 +392,8 @@ public sealed partial class SalvageSystem
             var localPos = salvXForm.LocalPosition;
 
             _transform.SetParent(mapChild, salvXForm, spawnUid.Value);
-            _transform.SetWorldPositionRotation(mapChild, spawnLocation.Position + localPos, spawnAngle, salvXForm);
+            // Polonium: put every piece of a split asteroid inside the spot checked as free, turned with the asteroid, so no piece lands on the station
+            _transform.SetWorldPositionRotation(mapChild, spawnLocation.Position + spawnAngle.RotateVec(localPos - bounds!.Value.Center), spawnAngle, salvXForm);
 
             data.Comp.ActiveEntities ??= new List<EntityUid>();
             data.Comp.ActiveEntities?.Add(mapChild);

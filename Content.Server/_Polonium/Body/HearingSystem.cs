@@ -1,8 +1,9 @@
 using System.Text;
 using Content.Shared._Polonium.Body;
 using Content.Shared.Chat;
+using Content.Shared.StatusEffectNew;
+using Content.Shared.StatusEffectNew.Components;
 using Robust.Shared.Random;
-using Robust.Shared.Utility;
 
 namespace Content.Server._Polonium.Body;
 
@@ -31,6 +32,7 @@ public sealed partial class HearingLossComponent : Component
 public sealed partial class HearingSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private StatusEffectsSystem _status = default!;
 
     /// <summary>
     /// Share of letters a deaf listener still makes out right next to the speaker.
@@ -52,6 +54,7 @@ public sealed partial class HearingSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<HearingLossComponent, ListenerHearsMessageEvent>(OnHears);
+        SubscribeLocalEvent<StatusEffectContainerComponent, ListenerHearsMessageEvent>(OnDeafenedHears);
     }
 
     /// <summary>
@@ -59,7 +62,7 @@ public sealed partial class HearingSystem : EntitySystem
     /// </summary>
     public static MsgChatMessage Hear(IEntityManager entMan, EntityUid listener, MsgChatMessage message)
     {
-        var heard = new ListenerHearsMessageEvent(ChatChannel.Radio, 0f, message.Message.Message, message.Message.WrappedMessage);
+        var heard = new ListenerHearsMessageEvent(entMan.GetEntity(message.Message.SenderEntity), ChatChannel.Radio, 0f, message.Message.Message, message.Message.WrappedMessage);
         entMan.EventBus.RaiseLocalEvent(listener, ref heard);
 
         if (heard.WrappedMessage == message.Message.WrappedMessage)
@@ -83,10 +86,37 @@ public sealed partial class HearingSystem : EntitySystem
 
     private void OnHears(Entity<HearingLossComponent> ent, ref ListenerHearsMessageEvent args)
     {
+        ApplyHearing(ref args, IsDeaf(ent), ent.Comp.Garble);
+    }
+
+    /// <summary>
+    /// A deafening status effect on someone whose ears are fine. With damaged ears <see cref="OnHears"/> handles it.
+    /// </summary>
+    private void OnDeafenedHears(Entity<StatusEffectContainerComponent> ent, ref ListenerHearsMessageEvent args)
+    {
+        if (!HasComp<HearingLossComponent>(ent) && IsDeafened(ent))
+            ApplyHearing(ref args, true, 0f);
+    }
+
+    /// <summary>
+    /// Whether the listener has no working ears right now.
+    /// </summary>
+    public bool IsDeaf(EntityUid listener)
+    {
+        return CompOrNull<HearingLossComponent>(listener) is { Deaf: true } || IsDeafened(listener);
+    }
+
+    private bool IsDeafened(EntityUid listener)
+    {
+        return _status.HasEffectComp<DeafenedStatusEffectComponent>(listener);
+    }
+
+    private void ApplyHearing(ref ListenerHearsMessageEvent args, bool deaf, float garble)
+    {
         var chance = args.Channel switch
         {
-            ChatChannel.Radio => ent.Comp.Deaf ? DeafRadioGarble : ent.Comp.Garble / 2f,
-            ChatChannel.Local or ChatChannel.Whisper => ent.Comp.Deaf ? DeafGarble(args.Distance) : ent.Comp.Garble,
+            ChatChannel.Radio => deaf ? DeafRadioGarble : garble / 2f,
+            ChatChannel.Local or ChatChannel.Whisper => deaf ? DeafGarble(args.Distance) : garble,
             _ => 0f,
         };
 
@@ -94,20 +124,8 @@ public sealed partial class HearingSystem : EntitySystem
             return;
 
         var garbled = Garble(args.Message, chance);
-        if (garbled == args.Message)
-            return;
-
-        // The wrapped text holds the message escaped for markup, swap that part only.
-        // Only its last occurrence: a short message can also appear inside the speaker's name or the markup.
-        var escaped = FormattedMessage.EscapeText(args.Message);
-        var (find, replacement) = args.WrappedMessage.Contains(escaped)
-            ? (escaped, FormattedMessage.EscapeText(garbled))
-            : (args.Message, garbled);
-        var at = args.WrappedMessage.LastIndexOf(find, StringComparison.Ordinal);
-        if (at >= 0)
-            args.WrappedMessage = args.WrappedMessage[..at] + replacement + args.WrappedMessage[(at + find.Length)..];
-
-        args.Message = garbled;
+        if (garbled != args.Message)
+            args.Replace(garbled);
     }
 
     /// <summary>

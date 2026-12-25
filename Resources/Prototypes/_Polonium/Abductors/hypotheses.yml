@@ -1,0 +1,141 @@
+- type: entity
+  abstract: true
+  parent: BaseObjective
+  id: BaseAbductorHypothesisObjective
+  components:
+  - type: Objective
+    difficulty: 1
+    unique: false
+    issuer: AbductorProbingDivision
+    icon:
+      sprite: _Shitmed/Mobs/Species/Misc/Dubious/organs.rsi
+      state: gland
+
+- type: entity
+  abstract: true
+  parent: BaseAbductorHypothesisObjective
+  id: BaseAbductorChamberHypothesisObjective
+  components:
+  - type: Objective
+    icon:
+      sprite: _Shitmed/Structures/abductor_experimentator.rsi
+      state: experimentator_1
+
+- type: entity
+  parent: BaseAbductorHypothesisObjective
+  id: AbductorHypothesisHerd
+  name: Herd hypothesis
+  description: From the observation console, pulse the gland of a specimen while at least three other crew members stand close to it.
+  components:
+  - type: AbductorHypothesis
+    line: AbductorCuratorHypothesisHerd
+  - type: AbductorPulseCondition
+    minWitnesses: 3
+
+- type: entity
+  parent: BaseAbductorHypothesisObjective
+  id: AbductorHypothesisSolitude
+  name: Solitude hypothesis
+  description: From the observation console, pulse the gland of a specimen that has nobody else anywhere near it.
+  components:
+  - type: AbductorHypothesis
+    line: AbductorCuratorHypothesisSolitude
+  - type: AbductorPulseCondition
+    range: 7
+    maxWitnesses: 0
+
+- type: entity
+  parent: BaseAbductorHypothesisObjective
+  id: AbductorHypothesisCommand
+  name: Leadership hypothesis
+  description: From the observation console, pulse the gland of a specimen while someone from the station's command stands close to it.
+  components:
+  - type: AbductorHypothesis
+    line: AbductorCuratorHypothesisCommand
+  - type: AbductorPulseCondition
+    minWitnesses: 1
+    witnessDepartment: Command
+
+- type: entity
+  parent: BaseAbductorHypothesisObjective
+  id: AbductorHypothesisSecurity
+  name: Order hypothesis
+  description: From the observation console, pulse the gland of a specimen while someone from security stands close to it.
+  components:
+  - type: AbductorHypothesis
+    line: AbductorCuratorHypothesisSecurity
+  - type: AbductorPulseCondition
+    minWitnesses: 1
+    witnessDepartment: Security
+
+- type: entity
+  parent: BaseAbductorHypothesisObjective
+  id: AbductorHypothesisMedical
+  name: Care hypothesis
+  description: From the observation console, pulse the gland of a specimen while someone from the medical department stands close to it.
+  components:
+  - type: AbductorHypothesis
+    line: AbductorCuratorHypothesisMedical
+  - type: AbductorPulseCondition
+    minWitnesses: 1
+    witnessDepartment: Medical
+
+- type: entity
+  parent: BaseAbductorHypothesisObjective
+  id: AbductorHypothesisChorus
+  name: Synchronisation hypothesis
+  description: From the observation console, pulse the glands of three different specimens within three minutes.
+  components:
+  - type: AbductorHypothesis
+    line: AbductorCuratorHypothesisChorus
+    credits: 3
+  - type: AbductorPulseCondition
+    specimens: 3
+    window: 180
+
+- type: entity
+  parent: BaseAbductorChamberHypothesisObjective
+  id: AbductorHypothesisIdentity
+  name: Identity hypothesis
+  description: Swap the minds of two catalogued specimens. One goes into the research chamber, the other stays aboard, and the swap is started from the chamber's menu.
+  components:
+  - type: AbductorHypothesis
+    line: AbductorCuratorHypothesisIdentity
+    credits: 3
+  - type: AbductorMindSwapCondition
+
+- type: entity
+  parent: BaseAbductorChamberHypothesisObjective
+  id: AbductorHypothesisProfession
+  name: Profession hypothesis
+  description: Swap the minds of two catalogued specimens that work in different departments. One goes into the research chamber, the other stays aboard, and the swap is started from the chamber's menu.
+  components:
+  - type: AbductorHypothesis
+    line: AbductorCuratorHypothesisProfession
+    credits: 3
+  - type: AbductorMindSwapCondition
+    differentDepartments: true
+
+- type: entity
+  parent: BaseAbductorChamberHypothesisObjective
+  id: AbductorHypothesisSample
+  name: Sample hypothesis
+  description: Enter two more specimens into the register.
+  components:
+  - type: AbductorHypothesis
+    line: AbductorCuratorHypothesisSample
+    weight: 0.5
+  - type: AbductorCatalogueCondition
+    specimens: 2
+
+- type: entity
+  parent: BaseAbductorHypothesisObjective
+  id: AbductorResonanceObjective
+  name: Resonance
+  description: Charge the ship's drive almost to the full and start the resonance from the drive console. The console has to last until the resonance ends.
+  components:
+  - type: Objective
+    icon:
+      sprite: _Polonium/Structures/Machines/abductor_drive_console.rsi
+      state: console
+  - type: AbductorResonanceCondition

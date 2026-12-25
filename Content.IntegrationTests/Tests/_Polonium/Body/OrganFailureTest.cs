@@ -5,6 +5,7 @@ using System.Reflection;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Tests._Polonium.Medical;
 using Content.Server._Polonium.Body;
+using Content.Server._Shitmed.PartStatus;
 using Content.Server.Body.Components;
 using Content.Server.Medical.HealthAnalyzer;
 using Content.Shared._Polonium.Body;
@@ -45,6 +46,7 @@ public sealed class OrganFailureTest : GameTest
 
     private static readonly ProtoId<SatiationTypePrototype> Thirst = "Thirst";
     private static readonly ProtoId<DamageTypePrototype> PoisonType = "Poison";
+    private static readonly EntProtoId Analgesia = "StatusEffectAnalgesia";
 
     private OrganHealingSystem Healing => SEntMan.System<OrganHealingSystem>();
     private OrganFailureSystem Failure => SEntMan.System<OrganFailureSystem>();
@@ -186,6 +188,37 @@ public sealed class OrganFailureTest : GameTest
             var ev = new SurgeryStepEvent(body, body, Organ(body, "Torso"), body, lungRepair, step);
             SEntMan.EventBus.RaiseLocalEvent(step, ref ev);
             Assert.That(FailureOf(lung).Stage, Is.Zero, "The repair surgery ends stage 3.");
+        });
+    }
+
+    /// <summary>
+    /// Checking for injuries shows a failing organ: the patient notices how it feels, others see the signs.
+    /// Pain is hidden under painkillers, and a healthy organ shows nothing.
+    /// </summary>
+    [Test]
+    public async Task FailingOrgansShowWhenCheckingForInjuries()
+    {
+        SetChances(0f, 0f, 0f);
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var status = SEntMan.System<PartStatusSystem>();
+            var felt = Server.ResolveDependency<Robust.Shared.Localization.ILocalizationManager>().GetString("organ-failure-felt-liver");
+            var body = SEntMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            var medic = SEntMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            Assert.That(status.GetOrganSymptoms(body, body), Is.Empty, "A healthy body shows nothing.");
+
+            var liver = Organ(body, "Liver");
+            Wear(liver, 0.5f);
+            Failure.SetStage((liver, FailureOf(liver)), 1);
+
+            Assert.That(status.GetOrganSymptoms(body, body), Is.EqualTo(new[] { felt }));
+            Assert.That(status.GetOrganSymptoms(body, medic), Has.Count.EqualTo(1), "A medic sees the yellowed eyes and skin.");
+            Assert.That(status.GetOrganSymptoms(body, medic)[0], Is.Not.EqualTo(felt));
+
+            SEntMan.System<StatusEffectsSystem>().TryAddStatusEffectDuration(body, Analgesia, TimeSpan.FromMinutes(1));
+            Assert.That(status.GetOrganSymptoms(body, body), Is.Empty, "Liver pain is hidden under painkillers.");
+            Assert.That(status.GetOrganSymptoms(body, medic), Has.Count.EqualTo(1), "The signs stay visible.");
         });
     }
 
@@ -663,10 +696,10 @@ public sealed class OrganFailureTest : GameTest
     }
 
     /// <summary>
-    /// Smoking and a lost lung both read a little low, and a low reading brings a cough; a healthy body has neither.
+    /// Smoking and a lost lung both read a little low, but not low enough to cough (below 94); a healthy body reads full.
     /// </summary>
     [Test]
-    public async Task SmokingAndOneLungReadLowAndBringACough()
+    public async Task SmokingAndOneLungReadLowWithoutACough()
     {
         SetChances(0f, 0f, 0f);
         var map = await Pair.CreateTestMap();
@@ -693,8 +726,9 @@ public sealed class OrganFailureTest : GameTest
                 Assert.That(circulation.ReadSpO2(healthy), Is.InRange(98.5f, 99f));
                 Assert.That(circulation.ReadSpO2(smoker), Is.InRange(95.5f, 96f), "Three points below a healthy reading.");
                 Assert.That(symptoms.HasSymptoms(healthy, out _), Is.False);
-                Assert.That(symptoms.HasSymptoms(smoker, out var smokerSevere) && !smokerSevere, "A smoker coughs.");
-                Assert.That(symptoms.HasSymptoms(oneLung, out var lungSevere) && !lungSevere, "One lung coughs.");
+                Assert.That(circulation.ReadSpO2(oneLung), Is.InRange(96f, 96.5f));
+                Assert.That(symptoms.HasSymptoms(smoker, out _), Is.False, "Smoking alone should not bring a cough.");
+                Assert.That(symptoms.HasSymptoms(oneLung, out _), Is.False, "One lung alone reads above the cough threshold.");
             });
         });
     }
@@ -743,6 +777,41 @@ public sealed class OrganFailureTest : GameTest
         await Server.WaitAssertion(() =>
         {
             Assert.That(SEntMan.System<CirculationSystem>().ReadSpO2(body), Is.LessThan(88f));
+        });
+    }
+
+    /// <summary>
+    /// A sedated patient with low saturation does not cough or gasp, while an awake one does.
+    /// </summary>
+    [Test]
+    public async Task SedatedPatientShowsNoLowOxygenSymptoms()
+    {
+        SetChances(0f, 0f, 0f);
+        // No air on this map.
+        var map = await Pair.CreateTestMap();
+        EntityUid awake = default, sedated = default;
+
+        await Server.WaitAssertion(() =>
+        {
+            awake = SEntMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            sedated = SEntMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            Assert.That(SEntMan.System<StatusEffectsSystem>()
+                .TryUpdateStatusEffectDuration(sedated, "StatusEffectForcedSleeping", TimeSpan.FromMinutes(1)));
+        });
+
+        await Pair.RunSeconds(12);
+
+        await Server.WaitAssertion(() =>
+        {
+            var circulation = SEntMan.System<CirculationSystem>();
+            var symptoms = SEntMan.System<LowOxygenSymptomsSystem>();
+            Assert.Multiple(() =>
+            {
+                Assert.That(circulation.ReadSpO2(sedated), Is.LessThan(88f), "Sanity check: the sedated patient reads low.");
+                Assert.That(symptoms.HasSymptoms(awake, out _), Is.True, "Sanity check: an awake patient this low coughs.");
+                Assert.That(circulation.IsUnresponsive(sedated), Is.True);
+                Assert.That(symptoms.HasSymptoms(sedated, out _), Is.False, "A sedated patient should not cough or gasp.");
+            });
         });
     }
 }

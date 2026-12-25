@@ -25,3 +25,9 @@ ent-DoorRemoteAll = super door remote
     .suffix = Admeme
 ent-DoorRemoteXenoborg = xenoborg door remote
     .desc = { ent-DoorRemoteCanEletrifyDoors.desc }
+
+ent-DoorRemoteOptionsBase = { "" }
+    .desc = { "" }
+
+ent-DoorRemoteOptionsCanElectrifyDoors = { "" }
+    .desc = { "" }

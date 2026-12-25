@@ -92,7 +92,7 @@
   kind: Organ
   weight: 3
   cost: 3
-  severity: 8
+  severity: 0.5 # half the organ's integrity: below the 60% the machine passes, above the 35% failure starts at
   categories: [ Heart, Lungs, Liver, Kidneys, Stomach, Spleen ]
   description: patient-intake-issue-organ
   symptom: patient-intake-symptom-organ
@@ -102,7 +102,7 @@
   kind: Organ
   weight: 2
   cost: 2
-  severity: 5
+  severity: 0.5
   categories: [ Eyes ]
   description: patient-intake-issue-eye-trauma
   symptom: patient-intake-symptom-eye-trauma

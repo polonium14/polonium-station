@@ -291,6 +291,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
             }
         }
 
+        DrawTrackers(handle, mapPos, worldToShuttle * shuttleToView); // Polonium: tracker beacons
     }
 
     /// <summary>

@@ -11,7 +11,7 @@ namespace Content.Client._Polonium.Lathe.UI;
 public readonly struct LatheScreenCanvas
 {
     private readonly DrawingHandleScreen _handle;
-    private readonly LatheScreenFace _face;
+    private readonly PixelFace _face;
 
     public readonly int Scale;
     public readonly int Dot;
@@ -19,9 +19,9 @@ public readonly struct LatheScreenCanvas
     public LatheScreenCanvas(DrawingHandleScreen handle, LatheScreenFont font, float uiScale, bool pixel = false)
     {
         _handle = handle;
-        Scale = PixelCanvas.GetScale(uiScale);
+        Scale = PixelLayout.GetScale(uiScale);
         Dot = GetDot(Scale);
-        _face = pixel ? font.PixelFace(Scale) : font.Face(Scale);
+        _face = pixel ? font.Jersey.Face(Scale) : font.Text(Scale);
     }
 
     public static int GetDot(int scale)

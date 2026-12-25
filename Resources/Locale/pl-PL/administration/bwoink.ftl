@@ -18,6 +18,11 @@ admin-ahelp-admin-only = Tylko do Adminów
 admin-ahelp-admin-only-tooltip =
     Jeśli opcja jest zaznaczona, wiadomość nie będzie widoczna dla gracza,
     ale pozostanie widoczna dla innych administratorów i nadal będzie rejestrowana na Discordzie.
+admin-ahelp-anonymize = Anonimizuj
+admin-ahelp-anonymize-tooltip = Zastępuje nazwy użytkowników oznaczeniami zastępczymi.
+admin-ahelp-anonymous-admin-decorator = (admin)
+admin-ahelp-anonymous-player-name = Uczestnik
+admin-ahelp-copy-buffer = Kopiuje historię wiadomości do schowka.
 admin-bwoink-play-sound = Bwoink?
 bwoink-title-none-selected = Nic nie wybrano
 bwoink-system-rate-limited = System: wysyłasz wiadomości zbyt szybko.

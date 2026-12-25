@@ -128,3 +128,15 @@ ent-DoorElectronicsXenoborg = { ent-DoorElectronics }
 ent-DoorElectronicsEVA = { ent-DoorElectronics }
     .suffix = EVA, Locked
     .desc = { ent-DoorElectronics.desc }
+
+ent-DoorElectronicsAtmosphericsEngineering = { ent-DoorElectronics }
+    .suffix = Atmospherics, Engineering, Locked
+    .desc = { ent-DoorElectronics.desc }
+
+ent-DoorElectronicsCargoSalvage = { ent-DoorElectronics }
+    .suffix = Cargo, Salvage, Locked
+    .desc = { ent-DoorElectronics.desc }
+
+ent-DoorElectronicsMedicalChemistry = { ent-DoorElectronics }
+    .suffix = Medical, Chemistry, Locked
+    .desc = { ent-DoorElectronics.desc }

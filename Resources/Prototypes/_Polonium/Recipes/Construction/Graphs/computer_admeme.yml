@@ -1,0 +1,6 @@
+# A computer that can't be taken apart: its only node has no edges.
+- type: constructionGraph
+  id: ComputerAdmeme
+  start: computer
+  graph:
+  - node: computer

@@ -9,8 +9,6 @@ namespace Content.Client._Polonium.Replicator;
 [UsedImplicitly]
 public sealed partial class ReplicatorBuildMenuBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
-    private static readonly Color LockedBackground = Color.FromHex("#3a3a44").WithAlpha(0.6f);
-
     private readonly IPrototypeManager _prototype = IoCManager.Resolve<IPrototypeManager>();
 
     private SimpleRadialMenu? _menu;
@@ -40,8 +38,7 @@ public sealed partial class ReplicatorBuildMenuBoundUserInterface(EntityUid owne
             {
                 IconSpecifier = RadialMenuIconSpecifier.With(structure.Entity),
                 Order = structure.Order,
-                BackgroundColor = entry.Unlocked ? null : LockedBackground,
-                HoverBackgroundColor = entry.Unlocked ? null : LockedBackground,
+                IsDisabled = !entry.Unlocked,
                 ToolTip = entry.Unlocked
                     ? Loc.GetString("replicator-build-menu-entry", ("structure", entity.Name), ("cost", entry.Cost))
                     : Loc.GetString("replicator-build-menu-locked", ("structure", entity.Name), ("level", structure.MinNestLevel)),

@@ -28,6 +28,7 @@
   recipeUnlocks:
   - RadarConsoleCircuitboard
   - HandHeldMassScanner
+  - ModSuitModuleNavigation # Polonium: R.I.G.
 
 - type: technology
   id: AdvancedPowercells
@@ -105,8 +106,8 @@
   id: RipleyAPLU
   name: research-technology-ripley-aplu
   icon:
-    sprite: Objects/Specific/Mech/mecha.rsi
-    state: ripley
+    sprite: Objects/Specific/Mech/Mechs/ripley.rsi
+    state: base
   discipline: Industrial
   tier: 1
   cost: 7500

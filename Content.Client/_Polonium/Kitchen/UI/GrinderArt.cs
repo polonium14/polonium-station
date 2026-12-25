@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._Polonium.UserInterface.PixelUi;
 
 namespace Content.Client._Polonium.Kitchen.UI;
 
@@ -52,19 +53,11 @@ public static class GrinderArt
     public static readonly UIBox2 JuiceMark = Cell(38, 50, 5, 7);
 
     /// <summary>
-    /// Rounds the way the picture was drawn: a half always goes up.
-    /// </summary>
-    public static int Round(float value)
-    {
-        return (int) MathF.Floor(value + 0.5f);
-    }
-
-    /// <summary>
     /// How far the slanted glass wall stands in from the edge of the jug at the given row.
     /// </summary>
     public static int Inset(int row)
     {
-        return Round(JugTaper * Math.Clamp(row, 0, JugHeight) / (float) JugHeight);
+        return PixelMath.Round(JugTaper * Math.Clamp(row, 0, JugHeight) / (float) JugHeight);
     }
 
     /// <summary>

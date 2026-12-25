@@ -61,7 +61,7 @@ public sealed partial class LatheTank : Control
         _font = font;
         _textures = textures;
         _tag = Loc.GetString("polonium-lathe-tank-tag").ToUpperInvariant();
-        _tagWidth = _font.Measure(_tag) - 1 + 6;
+        _tagWidth = _font.Width(_tag) + 6;
 
         MouseFilter = MouseFilterMode.Stop;
         TooltipSupplier = _ => new RecipeTooltip(TooltipText());

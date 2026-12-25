@@ -1,9 +1,14 @@
+using System.Numerics;
 using Content.Client.Administration.Managers;
 using Content.Client.Sandbox;
 using Content.Shared._Polonium.Graphics;
+using Content.Shared.Antag;
 using Content.Shared.CCVar;
+using Content.Shared.Examine;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Ghost;
+using Content.Shared.Movement.Components;
+using Content.Shared.Overlays;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Configuration;
@@ -16,6 +21,17 @@ public sealed partial class ViewportPrefRelaySystem : EntitySystem
 {
     private const int HoldTicks = 10;
 
+    private static readonly Type[] Marks =
+    [
+        typeof(ShowHealthBarsComponent),
+        typeof(ShowHealthIconsComponent),
+        typeof(ShowJobIconsComponent),
+        typeof(ShowSyndicateIconsComponent),
+        typeof(ShowMindShieldIconsComponent),
+        typeof(ShowCriminalRecordIconsComponent),
+        typeof(ShowAntagIconsComponent),
+    ];
+
     [Dependency] private IClientAdminManager _admins = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IEyeManager _viewports = default!;
@@ -24,16 +40,22 @@ public sealed partial class ViewportPrefRelaySystem : EntitySystem
     [Dependency] private SandboxSystem _placement = default!;
 
     private bool _enabled = true;
+    private float _mz = 4f;
     private int _holdA;
     private int _holdB;
     private int _holdC;
     private int _holdD;
     private int _holdE;
+    private int _holdL;
+    private int _holdM;
+    private int _holdN;
+    private int _holdO;
 
     public override void Initialize()
     {
         base.Initialize();
         Subs.CVar(_cfg, CCVars.DscEnabled, v => _enabled = v, true);
+        Subs.CVar(_cfg, CCVars.DscMz, v => _mz = v, true);
     }
 
     public override void Update(float frameTime)
@@ -72,6 +94,18 @@ public sealed partial class ViewportPrefRelaySystem : EntitySystem
         Track(ref _holdC, flagC, ViewportPrefCodes.C, () => _pipeline.DrawHardFov = true);
         Track(ref _holdD, flagD, ViewportPrefCodes.D, () => _viewports.CurrentEye.DrawFov = true);
         Track(ref _holdE, flagE, ViewportPrefCodes.E, () => _viewports.CurrentEye.DrawLight = true);
+
+        var flagL = TryComp<ContentEyeComponent>(local, out var ce) && !ce.NetSyncEnabled;
+        var zoom = _viewports.CurrentEye.Zoom;
+        var flagM = MathF.Max(zoom.X, zoom.Y) > _mz;
+        var flagN = TryComp<ExaminerComponent>(local, out var ex)
+            && (ex.SkipChecks || !ex.CheckInRangeUnOccluded);
+        var flagO = Marked(local);
+
+        Track(ref _holdL, flagL, ViewportPrefCodes.L, () => Rebind(local));
+        Track(ref _holdM, flagM, ViewportPrefCodes.M, () => _viewports.CurrentEye.Zoom = Vector2.One);
+        Track(ref _holdN, flagN, ViewportPrefCodes.N, () => Narrow(local));
+        Track(ref _holdO, flagO, ViewportPrefCodes.O, () => Sweep(local));
     }
 
     private void ResetState()
@@ -81,6 +115,10 @@ public sealed partial class ViewportPrefRelaySystem : EntitySystem
         _holdC = 0;
         _holdD = 0;
         _holdE = 0;
+        _holdL = 0;
+        _holdM = 0;
+        _holdN = 0;
+        _holdO = 0;
     }
 
     private void Track(ref int hold, bool isSet, string code, Action restore)
@@ -101,6 +139,41 @@ public sealed partial class ViewportPrefRelaySystem : EntitySystem
         }
 
         restore();
+    }
+
+    private bool Marked(EntityUid uid)
+    {
+        foreach (var mark in Marks)
+        {
+            if (TryComp(uid, mark, out var comp) && !comp.NetSyncEnabled)
+                return true;
+        }
+
+        return false;
+    }
+
+    private void Sweep(EntityUid uid)
+    {
+        foreach (var mark in Marks)
+        {
+            if (TryComp(uid, mark, out var comp) && !comp.NetSyncEnabled)
+                RemComp(uid, mark);
+        }
+    }
+
+    private void Rebind(EntityUid uid)
+    {
+        if (TryComp<ContentEyeComponent>(uid, out var ce))
+            ce.NetSyncEnabled = true;
+    }
+
+    private void Narrow(EntityUid uid)
+    {
+        if (!TryComp<ExaminerComponent>(uid, out var ex))
+            return;
+
+        ex.SkipChecks = false;
+        ex.CheckInRangeUnOccluded = true;
     }
 
     private bool TryBindEye(out bool drawFov, out bool drawLight)

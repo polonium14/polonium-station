@@ -75,3 +75,7 @@ ent-RandomHumanoidSpawnerCluwne = Cluwne
     .suffix = spawns a cluwne
     .desc = { "" }
     .gender = female
+
+ent-RandomHumanoidSpawnerGreytider = greytider spawner
+    .suffix = Ghost role
+    .desc = { "" }

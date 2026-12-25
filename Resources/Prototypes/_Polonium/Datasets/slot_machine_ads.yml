@@ -1,0 +1,11 @@
+- type: localizedDataset
+  id: SlotMachineAds
+  values:
+    prefix: advertisement-slotmachine-
+    count: 6
+
+- type: localizedDataset
+  id: SlotMachineSmallAds
+  values:
+    prefix: advertisement-slotmachine-small-
+    count: 3

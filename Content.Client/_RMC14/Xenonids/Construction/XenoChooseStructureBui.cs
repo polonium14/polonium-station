@@ -1,4 +1,3 @@
-using Content.Client.Stylesheets.Palette;
 using Content.Client.UserInterface.Controls;
 using Content.Shared._RMC14.Xenonids.Construction;
 using Content.Shared.Popups;
@@ -12,9 +11,6 @@ namespace Content.Client._RMC14.Xenonids.Construction;
 [UsedImplicitly]
 public sealed partial class XenoChooseStructureBui : BoundUserInterface
 {
-    private static readonly Color SelectedOptionColor = Palettes.Green.Element.WithAlpha(128);
-    private static readonly Color SelectedOptionHoverColor = Palettes.Green.HoveredElement.WithAlpha(128);
-
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
 
@@ -56,13 +52,11 @@ public sealed partial class XenoChooseStructureBui : BoundUserInterface
             if (_xenoConstruction.GetStructurePlasmaCost(structureId) is { } cost)
                 tooltip = Loc.GetString("rmc-xeno-structure-tooltip-cost", ("name", tooltip), ("cost", cost));
 
-            var isSelected = selected == structureId;
             options.Add(new RadialMenuActionOption<EntProtoId>(SelectStructure, structureId)
             {
                 ToolTip = tooltip,
                 IconSpecifier = RadialMenuIconSpecifier.With(structureId),
-                BackgroundColor = isSelected ? SelectedOptionColor : null,
-                HoverBackgroundColor = isSelected ? SelectedOptionHoverColor : null,
+                IsSelected = selected == structureId,
             });
         }
 

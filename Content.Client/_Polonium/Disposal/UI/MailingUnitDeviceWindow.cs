@@ -1,4 +1,5 @@
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Controls;
 using Content.Shared.Disposal.Components;
 using Robust.Client.UserInterface;
 
@@ -59,9 +60,9 @@ public sealed class MailingUnitDeviceWindow : DisposalDeviceWindow
         88,
         15);
 
-    private readonly DisposalDeviceKey[] _rows = new DisposalDeviceKey[BoardRows];
-    private readonly DisposalDeviceKey _up;
-    private readonly DisposalDeviceKey _down;
+    private readonly PixelHotspot[] _rows = new PixelHotspot[BoardRows];
+    private readonly PixelHotspot _up;
+    private readonly PixelHotspot _down;
     private readonly Control _envelope;
     private readonly Control _belt;
     private readonly Control _deadBoard;
@@ -105,17 +106,17 @@ public sealed class MailingUnitDeviceWindow : DisposalDeviceWindow
         for (var i = 0; i < BoardRows; i++)
         {
             var row = i;
-            var key = AddKey(UIBox2i.FromDimensions(BoardX + 2, BoardY + 3 + i * RowPitch, 79, RowPitch), null);
+            var key = AddBodyKey(UIBox2i.FromDimensions(BoardX + 2, BoardY + 3 + i * RowPitch, 79, RowPitch), null);
             key.OnPressed += _ => PressRow(row);
             key.OnWheel += Scroll;
             _rows[i] = key;
         }
 
-        _up = AddKey(UIBox2i.FromDimensions(BoardX + 82, BoardY + 1, 11, 12), Loc.GetString("polonium-mailing-up"));
+        _up = AddBodyKey(UIBox2i.FromDimensions(BoardX + 82, BoardY + 1, 11, 12), Loc.GetString("polonium-mailing-up"));
         _up.OnPressed += _ => Scroll(-1);
         _up.OnWheel += Scroll;
 
-        _down = AddKey(UIBox2i.FromDimensions(BoardX + 82, BoardY + 31, 11, 12), Loc.GetString("polonium-mailing-down"));
+        _down = AddBodyKey(UIBox2i.FromDimensions(BoardX + 82, BoardY + 31, 11, 12), Loc.GetString("polonium-mailing-down"));
         _down.OnPressed += _ => Scroll(1);
         _down.OnWheel += Scroll;
 
@@ -126,9 +127,7 @@ public sealed class MailingUnitDeviceWindow : DisposalDeviceWindow
 
     private Control AddInfo(UIBox2i art)
     {
-        var control = new Control { MouseFilter = MouseFilterMode.Pass };
-        AddPart(control, art);
-        return control;
+        return AddBodyPart(new Control { MouseFilter = MouseFilterMode.Pass }, art);
     }
 
     protected override void OnModelSet(DisposalDeviceModel model)
@@ -215,32 +214,32 @@ public sealed class MailingUnitDeviceWindow : DisposalDeviceWindow
         Slip.SetLiveToolTip(string.IsNullOrEmpty(model.MailTag) ? _ownNone : Text("polonium-mailing-own", "tag", model.MailTag));
     }
 
-    protected override void DrawUnit(DisposalDeviceBrush brush, DisposalDeviceModel model)
+    protected override void DrawUnit(PixelCanvas canvas, DisposalDeviceModel model)
     {
-        DrawEnvelope(brush, model);
-        DrawGrooves(brush, model);
-        DrawBoard(brush, model);
-        DrawBelt(brush, model);
-        DrawSlip(brush, model.MailTag ?? string.Empty, false);
-        DrawSideLever(brush);
+        DrawEnvelope(canvas, model);
+        DrawGrooves(canvas, model);
+        DrawBoard(canvas, model);
+        DrawBelt(canvas, model);
+        DrawSlip(canvas, model.MailTag ?? string.Empty, false);
+        DrawSideLever(canvas);
     }
 
-    private static void DrawEnvelope(DisposalDeviceBrush brush, DisposalDeviceModel model)
+    private static void DrawEnvelope(PixelCanvas canvas, DisposalDeviceModel model)
     {
         var full = model.Contents.Count > 0 && model.Powered;
         var top = full ? Color.White : Envelope;
         var body = full ? Envelope : EnvelopeLow;
         var line = full ? EnvelopeFullLine : EnvelopeLine;
-        brush.Rect(10, 9, 26, 15, body);
-        brush.Rect(10, 9, 26, 4, top);
+        canvas.Rect(10, 9, 26, 15, body);
+        canvas.Rect(10, 9, 26, 4, top);
         for (var i = 0; i < 7; i++)
         {
-            brush.Rect(10 + i * 2, 10 + i, 2, 1, line);
-            brush.Rect(34 - i * 2, 10 + i, 2, 1, line);
+            canvas.Rect(10 + i * 2, 10 + i, 2, 1, line);
+            canvas.Rect(34 - i * 2, 10 + i, 2, 1, line);
         }
     }
 
-    private static void DrawGrooves(DisposalDeviceBrush brush, DisposalDeviceModel model)
+    private static void DrawGrooves(PixelCanvas canvas, DisposalDeviceModel model)
     {
         var lit = model.Powered ? (int) (model.Pressure * GrooveRows * GrooveMarks + 0.001f) : 0;
         for (var row = 0; row < GrooveRows; row++)
@@ -248,19 +247,19 @@ public sealed class MailingUnitDeviceWindow : DisposalDeviceWindow
             for (var mark = 0; mark < GrooveMarks; mark++)
             {
                 var on = (GrooveRows - 1 - row) * GrooveMarks + mark < lit;
-                brush.Rect(43 + mark * 5, 10 + row * 5, 4, 2, on ? Envelope : GrooveOff);
+                canvas.Rect(43 + mark * 5, 10 + row * 5, 4, 2, on ? Envelope : GrooveOff);
                 if (on)
-                    brush.Rect(43 + mark * 5, 10 + row * 5, 4, 1, Color.White);
+                    canvas.Rect(43 + mark * 5, 10 + row * 5, 4, 1, Color.White);
             }
         }
     }
 
-    private void DrawBoard(DisposalDeviceBrush brush, DisposalDeviceModel model)
+    private void DrawBoard(PixelCanvas canvas, DisposalDeviceModel model)
     {
         var live = model.Powered;
         var targets = model.MailTargets;
-        brush.Rect(BoardX, BoardY, BoardWidth, BoardHeight, DisposalDeviceArt.MailEdge);
-        brush.Rect(BoardX + 1, BoardY + 1, BoardWidth - 2, BoardHeight - 2, DisposalDeviceArt.Board);
+        canvas.Rect(BoardX, BoardY, BoardWidth, BoardHeight, DisposalDeviceArt.MailEdge);
+        canvas.Rect(BoardX + 1, BoardY + 1, BoardWidth - 2, BoardHeight - 2, DisposalDeviceArt.Board);
 
         for (var row = 0; row < BoardRows; row++)
         {
@@ -273,53 +272,54 @@ public sealed class MailingUnitDeviceWindow : DisposalDeviceWindow
             var lit = live && chosen;
             var faint = lit && model.Engaged && BlinkDim;
             if (lit)
-                brush.Glow(BoardX + 4, top + 3, LampSize, faint ? AddressLampDim : AddressLamp, faint ? LampHaloDim : LampHalo);
+                canvas.Glow(BoardX + 4, top + 3, LampSize, faint ? AddressLampDim : AddressLamp, faint ? LampHaloDim : LampHalo);
 
-            brush.Rect(BoardX + 4, top + 3, LampSize, LampSize, lit ? faint ? AddressLampDim : AddressLamp : AddressLampOff);
+            canvas.Rect(BoardX + 4, top + 3, LampSize, LampSize, lit ? faint ? AddressLampDim : AddressLamp : AddressLampOff);
             var face = chosen ? DisposalDeviceArt.Paper : live && _rows[row].Hovered ? DisposalDeviceArt.FlapHigh : DisposalDeviceArt.Flap;
-            brush.Rect(BoardX + 10, top, 70, 9, face);
-            brush.Text(Fit(targets[index], 64), BoardX + 13, top + 2, chosen ? DisposalDeviceArt.Ink : DisposalDeviceArt.FlapText);
+            canvas.Rect(BoardX + 10, top, 70, 9, face);
+            canvas.TextAtCaps(Font, BoardX + 13, top + 2, Fit(targets[index], 64), chosen ? DisposalDeviceArt.Ink : DisposalDeviceArt.FlapText);
         }
 
-        var depth = brush.Key(BoardX + 83, BoardY + 2, 9, 10, DisposalDeviceArt.KeyFace, DisposalDeviceArt.KeyHigh, DisposalDeviceArt.KeyLow, live && _up.Held);
-        brush.Arrow(BoardX + 87, BoardY + 5 + depth, true, DisposalDeviceArt.KeyInk, 3);
-        depth = brush.Key(BoardX + 83, BoardY + 32, 9, 10, DisposalDeviceArt.KeyFace, DisposalDeviceArt.KeyHigh, DisposalDeviceArt.KeyLow, live && _down.Held);
-        brush.Arrow(BoardX + 87, BoardY + 35 + depth, false, DisposalDeviceArt.KeyInk, 3);
+        var depth = canvas.FlatKey(BoardX + 83, BoardY + 2, 9, 10, DisposalDeviceArt.KeyInk, DisposalDeviceArt.KeyFace, DisposalDeviceArt.KeyHigh, DisposalDeviceArt.KeyLow, live && _up.Held);
+        canvas.Arrow(BoardX + 87, BoardY + 5 + depth, true, DisposalDeviceArt.KeyInk, 3);
+        depth = canvas.FlatKey(BoardX + 83, BoardY + 32, 9, 10, DisposalDeviceArt.KeyInk, DisposalDeviceArt.KeyFace, DisposalDeviceArt.KeyHigh, DisposalDeviceArt.KeyLow, live && _down.Held);
+        canvas.Arrow(BoardX + 87, BoardY + 35 + depth, false, DisposalDeviceArt.KeyInk, 3);
 
         var max = Math.Max(1, targets.Count - BoardRows);
         var thumb = Math.Max(4, (int) MathF.Round(RailHeight * BoardRows / (float) Math.Max(BoardRows, targets.Count)));
-        brush.Rect(BoardX + 86, BoardY + 14, 3, RailHeight, Rail);
-        brush.Rect(BoardX + 86, BoardY + 14 + (int) MathF.Round((RailHeight - thumb) * _scroll / (float) max), 3, thumb, RailThumb);
+        canvas.Rect(BoardX + 86, BoardY + 14, 3, RailHeight, Rail);
+        canvas.Rect(BoardX + 86, BoardY + 14 + (int) MathF.Round((RailHeight - thumb) * _scroll / (float) max), 3, thumb, RailThumb);
 
-        Dimmed(brush, BoardX + 1, BoardY + 1, BoardWidth - 2, BoardHeight - 2);
+        Dimmed(canvas, BoardX + 1, BoardY + 1, BoardWidth - 2, BoardHeight - 2);
     }
 
-    private void DrawBelt(DisposalDeviceBrush brush, DisposalDeviceModel model)
+    private void DrawBelt(PixelCanvas canvas, DisposalDeviceModel model)
     {
-        var x = 9 + brush.Text(_to, 9, BeltY, RailThumb) + 2;
+        canvas.TextAtCaps(Font, 9, BeltY, _to, RailThumb);
+        var x = 9 + Font.Measure(_to) + 2;
         if (string.IsNullOrEmpty(model.MailTarget))
-            brush.Text(_noTarget, x, BeltY, NoTarget);
+            canvas.TextAtCaps(Font, x, BeltY, _noTarget, NoTarget);
         else
-            brush.Text(Fit(model.MailTarget, 103 - x), x, BeltY, Color.White);
+            canvas.TextAtCaps(Font, x, BeltY, Fit(model.MailTarget, 103 - x), Color.White);
 
-        Dimmed(brush, 5, 77, 102, 9);
+        Dimmed(canvas, 5, 77, 102, 9);
     }
 
     /// <summary>
     /// The board goes dark in four even steps, so it never flickers.
     /// </summary>
-    private void Dimmed(DisposalDeviceBrush brush, int x, int y, int width, int height)
+    private void Dimmed(PixelCanvas canvas, int x, int y, int width, int height)
     {
         if (_dim > 0f)
-            brush.Rect(x, y, width, height, DimShade.WithAlpha(DisposalDeviceArt.Steps(_dim, 4) * DimDepth));
+            canvas.Rect(x, y, width, height, DimShade.WithAlpha(PixelMath.Steps(_dim, 4) * DimDepth));
     }
 
     /// <summary>
     /// The lever on the side swings towards the viewer on its way down.
     /// </summary>
-    private void DrawSideLever(DisposalDeviceBrush brush)
+    private void DrawSideLever(PixelCanvas canvas)
     {
-        var angle = MathF.PI * DisposalDeviceArt.Ease(LeverPosition);
+        var angle = MathF.PI * PixelMath.Ease(LeverPosition);
         var knobX = PivotX + (int) MathF.Round(8f * MathF.Sin(angle));
         var knobY = PivotY - (int) MathF.Round(LeverLength * MathF.Cos(angle));
         var steps = Math.Max(Math.Abs(knobX - PivotX), Math.Abs(knobY - PivotY));
@@ -328,29 +328,29 @@ public sealed class MailingUnitDeviceWindow : DisposalDeviceWindow
             var part = steps == 0 ? 0f : i / (float) steps;
             var x = (int) MathF.Round(PivotX + (knobX - PivotX) * part) - 2;
             var y = (int) MathF.Round(PivotY + (knobY - PivotY) * part) - 2;
-            brush.Rect(x, y, 4, 4, DisposalDeviceArt.Lever);
-            brush.Rect(x, y, 1, 4, DisposalDeviceArt.LeverHigh);
+            canvas.Rect(x, y, 4, 4, DisposalDeviceArt.Lever);
+            canvas.Rect(x, y, 1, 4, DisposalDeviceArt.LeverHigh);
         }
 
         var size = 10 + (int) MathF.Round(2f * MathF.Sin(angle));
         var left = knobX - size / 2;
         var top = knobY - size / 2;
-        brush.Rect(left, top, size, size, DisposalDeviceArt.LeverLow);
-        brush.Rect(left, top, size, size - 2, DisposalDeviceArt.Lever);
-        brush.Rect(left, top, size, 3, DisposalDeviceArt.LeverHigh);
+        canvas.Rect(left, top, size, size, DisposalDeviceArt.LeverLow);
+        canvas.Rect(left, top, size, size - 2, DisposalDeviceArt.Lever);
+        canvas.Rect(left, top, size, 3, DisposalDeviceArt.LeverHigh);
     }
 
     /// <summary>
     /// The flap of the tray: it drops for the flush and stays shut until pressure is back. A thing pushed through swings it.
     /// </summary>
-    private void DrawFlap(DisposalDeviceBrush brush)
+    private void DrawFlap(PixelCanvas canvas)
     {
         if (Model is not { } model)
             return;
 
         var charging = model.State != DisposalsPressureState.Ready;
         var age = model.SinceFlush;
-        var amount = !ReducedMotion && age < FlapClose ? DisposalDeviceArt.Steps(age / FlapClose, 3) : charging ? 1f : 0f;
+        var amount = !ReducedMotion && age < FlapClose ? PixelMath.Steps(age / FlapClose, 3) : charging ? 1f : 0f;
         if (amount > 0f && Kick > 0f)
             amount = 1f / 3f;
 
@@ -359,9 +359,9 @@ public sealed class MailingUnitDeviceWindow : DisposalDeviceWindow
         if (height <= 0)
             return;
 
-        brush.Rect(mouth.Left, mouth.Top, mouth.Width, height, DisposalDeviceArt.MailFace);
-        brush.Rect(mouth.Left, mouth.Top, mouth.Width, 1, DisposalDeviceArt.MailHigh);
-        brush.Rect(mouth.Left, mouth.Top + height - 2, mouth.Width, 1, DisposalDeviceArt.MailMid);
-        brush.Rect(mouth.Left, mouth.Top + height - 1, mouth.Width, 1, DisposalDeviceArt.MailEdge);
+        canvas.Rect(mouth.Left, mouth.Top, mouth.Width, height, DisposalDeviceArt.MailFace);
+        canvas.Rect(mouth.Left, mouth.Top, mouth.Width, 1, DisposalDeviceArt.MailHigh);
+        canvas.Rect(mouth.Left, mouth.Top + height - 2, mouth.Width, 1, DisposalDeviceArt.MailMid);
+        canvas.Rect(mouth.Left, mouth.Top + height - 1, mouth.Width, 1, DisposalDeviceArt.MailEdge);
     }
 }

@@ -7,4 +7,5 @@ entity-category-name-donotmap = Nie mapować
 entity-category-name-status-effects = Efekty Statusu
 entity-category-name-xeno-artifact-effects = Efekty Artefaktu Kseno
 entity-category-name-xeno-artifact-triggers = Wyzwalacze Artefaktu Kseno
+entity-category-name-seeds = Nasiona
 entity-category-suffix-donotmap = NIE MAPOWAĆ

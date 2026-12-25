@@ -18,16 +18,31 @@ stack-runed-steel = runiczna stal
 stack-runed-plasteel = runiczna plastal
 stack-gunpowder = proch strzelniczy
 stack-cardboard = karton
-stack-bones =
-    { $amount ->
-        [1] kość
-       *[other] kości
-    }
 stack-cloth =
     { $amount ->
         [one] tkanina
         [few] tkaniny
        *[many] tkanin
+    }
+stack-silk =
+    { $amount ->
+        [1] jedwab
+       *[other] jedwab
+    }
+stack-cotton =
+    { $amount ->
+        [1] bawełna
+       *[other] bawełny
+    }
+stack-durathread =
+    { $amount ->
+        [1] duratkanina
+       *[other] duratkaniny
+    }
+stack-bones =
+    { $amount ->
+        [1] kość
+       *[other] kości
     }
 stack-lv-cable =
     { $amount ->
@@ -56,11 +71,6 @@ stack-wood-plank =
         [few] drewniane deski
        *[many] drewnianych desek
     }
-stack-durathread =
-    { $amount ->
-        [1] duratkanina
-       *[other] duratkaniny
-    }
 stack-rods =
     { $amount ->
         [1] pręt
@@ -88,16 +98,6 @@ stack-diamond =
         [one] diament
         [few] diamenty
        *[many] diamentów
-    }
-stack-silk =
-    { $amount ->
-        [1] jedwab
-       *[other] jedwab
-    }
-stack-cotton =
-    { $amount ->
-        [1] bawełna
-       *[other] bawełny
     }
 stack-artifact-fragment =
     { $amount ->
@@ -153,7 +153,7 @@ stack-uranium-ore = ruda uranu
 stack-bananium-ore = ruda bananium
 stack-coal = węgiel
 stack-salt = sól
-stack-salvageticket = Bilet Złomiarza
+stack-salvageticket = kupon wymiany odzysku
 stack-inflatable-wall = nadmuchiwana ściana
 stack-inflatable-door = nadmuchiwane drzwi
 stack-ointment = maść

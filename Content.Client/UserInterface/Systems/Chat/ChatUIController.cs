@@ -43,6 +43,7 @@ using System.Globalization;
 using System.Linq;
 using System.Numerics;
 using Content.Client._Polonium.Chat.Emoji;
+using Content.Shared._Polonium.Chat;
 using Content.Client.Administration.Managers;
 using Content.Client.Chat;
 using Content.Client.Chat.Managers;
@@ -183,6 +184,11 @@ public sealed partial class ChatUIController : UIController
 
     private readonly HashSet<ChatBox> _chats = new();
     public IReadOnlySet<ChatBox> Chats => _chats;
+
+    /// <summary>
+    ///     Shows the speech bubbles of everyone on the map, not only the ones in sight.
+    /// </summary>
+    public bool ShowAllSpeechBubbles { get; set; } // Polonium: replay viewer option
 
     /// <summary>
     ///     The max amount of characters an entity can send in one message
@@ -702,6 +708,13 @@ public sealed partial class ChatUIController : UIController
 
             var otherPos = _transform?.GetMapCoordinates(ent) ?? MapCoordinates.Nullspace;
 
+            // Polonium: replay viewer option
+            if (ShowAllSpeechBubbles && otherPos.MapId == playerPos.MapId)
+            {
+                SetBubbles(bubs, true);
+                continue;
+            }
+
             var distance = (otherPos.Position - playerPos.Position).Length();
 
             if (occluded && 
@@ -1020,6 +1033,7 @@ public sealed partial class ChatUIController : UIController
 
         if (!_config.GetCVar(CCVars.ChatTypingPreviewEnabled)
             || _player.LocalEntity is not { } player
+            || _ent.HasComponent<HiddenTypingComponent>(player) // Polonium: thoughts without a body
             || string.IsNullOrEmpty(text))
         {
             ClearTypingPreview();

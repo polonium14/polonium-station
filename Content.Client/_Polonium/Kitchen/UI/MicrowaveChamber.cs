@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client._Polonium.UserInterface.PixelUi;
+using Content.Client._Polonium.UserInterface.PixelUi.Controls;
 using Content.Client.Resources;
 using Content.Shared.Access.Components;
 using Content.Shared.Mobs.Components;
@@ -1066,15 +1067,14 @@ public sealed partial class MicrowaveChamber : Control
         if (_mouse is not { } mouse)
         {
             Hovered = null;
-            DefaultCursorShape = CursorShape.Arrow;
+            this.SetClickable(false);
             return;
         }
 
         EntityUid? hovered = null;
         if (Interactive)
         {
-            var scale = PixelCanvas.GetScale(UIScale);
-            var point = new Vector2i((int) (mouse.X / scale), (int) (mouse.Y / scale));
+            var point = PixelLayout.PixelToArt(UIScale, mouse);
             for (var i = _drawOrder.Count - 1; i >= 0; i--)
             {
                 var item = _drawOrder[i];
@@ -1086,7 +1086,7 @@ public sealed partial class MicrowaveChamber : Control
             }
         }
 
-        DefaultCursorShape = hovered == null ? CursorShape.Arrow : CursorShape.Hand;
+        this.SetClickable(hovered != null);
         if (hovered == Hovered)
             return;
 

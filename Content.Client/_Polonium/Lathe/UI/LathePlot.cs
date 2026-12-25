@@ -51,7 +51,7 @@ public sealed class LathePlot : Control
         base.Draw(handle);
 
         _handle = handle;
-        _scale = PixelCanvas.GetScale(UIScale);
+        _scale = PixelLayout.GetScale(UIScale);
         _tearTop = LatheScreenOverlay.SliceTop(_model) - LatheScreen.PlotTop;
         _tearShift = TearShiftMin + _model.Glitch(TearShiftSalt, TearShiftSpread);
         Head = Vector2i.Zero;

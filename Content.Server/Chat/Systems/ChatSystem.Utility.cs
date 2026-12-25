@@ -80,9 +80,12 @@ public sealed partial class ChatSystem
             var entHideChat = entRange == MessageRangeCheckResult.HideChat;
 
             // Polonium: let the listener's hearing change what they get
-            var heard = new Content.Shared._Polonium.Body.ListenerHearsMessageEvent(channel, data.Range, message, wrappedMessage);
+            var heard = new Content.Shared._Polonium.Body.ListenerHearsMessageEvent(source, channel, data.Range, message, wrappedMessage);
             if (session.AttachedEntity is { } hearer)
                 RaiseLocalEvent(hearer, ref heard);
+
+            if (heard.Held)
+                continue;
 
             _chatManager.ChatMessageToOne(channel, heard.Message, heard.WrappedMessage, source, entHideChat, session.Channel, author: author);
             // Polonium end
@@ -145,9 +148,9 @@ public sealed partial class ChatSystem
         return newMessage;
     }
 
-    public string TransformSpeech(EntityUid sender, string message)
+    public string TransformSpeech(EntityUid sender, string message, bool typed = false) // Polonium: typed
     {
-        var ev = new TransformSpeechEvent(sender, message);
+        var ev = new TransformSpeechEvent(sender, message) { Typed = typed }; // Polonium: typed
         RaiseLocalEvent(sender, ev, true);
 
         return ev.Message;

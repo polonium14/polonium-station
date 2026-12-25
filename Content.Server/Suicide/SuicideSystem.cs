@@ -1,5 +1,6 @@
 using Content.Server.Ghost;
 using Content.Server.Hands.Systems;
+using Content.Shared._Polonium.Interaction;
 using Content.Shared._Polonium.Tutorial.Components;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Damage.Components;
@@ -32,15 +33,6 @@ public sealed partial class SuicideSystem : SharedSuicideSystem
 
     private static readonly ProtoId<TagPrototype> CannotSuicideTag = "CannotSuicide";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DamageableComponent, SuicideEvent>(OnDamageableSuicide);
-        SubscribeLocalEvent<MobStateComponent, SuicideEvent>(OnEnvironmentalSuicide);
-        SubscribeLocalEvent<MindContainerComponent, SuicideGhostEvent>(OnSuicideGhost);
-    }
-
     /// <summary>
     /// Calling this function will attempt to kill the user by suiciding on objects in the surrounding area
     /// or by applying a lethal amount of damage to the user with the default method.
@@ -53,6 +45,13 @@ public sealed partial class SuicideSystem : SharedSuicideSystem
             _popup.PopupEntity(Loc.GetString("tutorial-cannot-suicide"), victim, victim);
             return false;
         }
+
+        // Polonium: a body driven by someone else isn't theirs to kill
+        var attempt = new SuicideAttemptEvent();
+        RaiseLocalEvent(victim, ref attempt);
+        if (attempt.Cancelled)
+            return false;
+        // Polonium end
 
         // Can't suicide if we're already dead
         if (!TryComp<MobStateComponent>(victim, out var mobState) || _mobState.IsDead(victim, mobState))
@@ -97,6 +96,7 @@ public sealed partial class SuicideSystem : SharedSuicideSystem
     /// Event subscription created to handle the ghosting aspect relating to suicides
     /// Mainly useful when you can raise an event in Shared and can't call Suicide() directly
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnSuicideGhost(Entity<MindContainerComponent> victim, ref SuicideGhostEvent args)
     {
         if (args.Handled)
@@ -115,6 +115,16 @@ public sealed partial class SuicideSystem : SharedSuicideSystem
 
         if (_ghostSystem.OnGhostAttempt(victim.Comp.Mind.Value, args.CanReturnToBody, mind: mindComponent))
             args.Handled = true;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnSuicide(Entity<MobStateComponent> victim, ref SuicideEvent args)
+    {
+        // Previously we subbed to damageable but it always required mobstate anyway and this removes the ordered event bug too.
+        OnEnvironmentalSuicide(victim, ref args);
+
+        if (!args.Handled && TryComp<DamageableComponent>(victim, out var damageable))
+            OnDamageableSuicide((victim, damageable), ref args);
     }
 
     /// <summary>

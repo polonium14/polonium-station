@@ -42,6 +42,8 @@ objective-issuer-centcom = [color=#2681a5]Centralne Dowództwo[/color]
 
 ## Nazwy na liście admina dla celów, których prototypy nie mają nazwy, bo prawdziwy tytuł dostają dopiero przy przypisaniu.
 
+admin-objectives-name-AbductorExperimentsObjectiveLone = Zbadaj okazy (samotny porywacz)
+admin-objectives-name-AbductorExperimentsObjectivePair = Zbadaj okazy (para porywaczy)
 admin-objectives-name-CarpRiftsObjective = Otwórz karpie wyrwy
 admin-objectives-name-ChangelingDevouredCountObjective = Pochłoń unikalnych humanoidów
 admin-objectives-name-ChangelingExtractedCountObjective = Wydobądź unikalne sekwencje DNA
@@ -53,7 +55,11 @@ admin-objectives-name-KillRandomHeadObjective = Zabij i porzuć losowego szefa
 admin-objectives-name-KillRandomPersonObjective = Zabij lub porzuć losową osobę
 admin-objectives-name-KillStationAiObjective = Zniszcz SI stacji
 admin-objectives-name-MailFraudObjective = Rozetnij cudze listy i paczki
+admin-objectives-name-MemeEvacuateObjective = Wywieź ze stacji osoby ze śladem anomalii
+admin-objectives-name-MemeInfectHeadObjective = Zostaw ślad anomalii w głowie szefa
+admin-objectives-name-MemeKillObjective = Zabij losową osobę cudzymi rękami
 admin-objectives-name-MorphDevourObjective = Pożryj załogantów
+admin-objectives-name-NinjaKillLimitObjective = Nie zabij trwale zbyt wielu osób
 admin-objectives-name-RandomTraitorAliveObjective = Utrzymaj przy życiu innego zdrajcę
 admin-objectives-name-RandomTraitorProgressObjective = Pomóż innemu zdrajcy
 admin-objectives-name-SpiderChargeObjective = Wysadź ładunek klanu pająka

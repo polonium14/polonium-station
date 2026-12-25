@@ -25,6 +25,9 @@
     shoes: ClothingShoesColorBlack
     id: BartenderPDA
     ears: ClothingHeadsetService
+  storage: # Polonium: the bar sells drinks with a payment terminal
+    back:
+    - PaymentTerminal
   #storage:
     #back:
     #- Stuff

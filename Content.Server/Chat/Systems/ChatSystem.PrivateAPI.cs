@@ -21,13 +21,14 @@ public sealed partial class ChatSystem
         bool hideLog = false,
         bool ignoreActionBlocker = false,
         EntityUid? excludeRecipient = null,
-        bool triggerSpeakEvent = true
+        bool triggerSpeakEvent = true,
+        bool typed = false // Polonium: typed
         )
     {
         if (!_actionBlocker.CanSpeak(source) && !ignoreActionBlocker)
             return;
 
-        var message = TransformSpeech(source, originalMessage);
+        var message = TransformSpeech(source, originalMessage, typed); // Polonium: typed
 
         if (message.Length == 0)
             return;
@@ -97,7 +98,8 @@ public sealed partial class ChatSystem
         RadioChannelPrototype? channel,
         string? nameOverride,
         bool hideLog = false,
-        bool ignoreActionBlocker = false
+        bool ignoreActionBlocker = false,
+        bool typed = false // Polonium: typed
         )
     {
         if (!_actionBlocker.CanSpeak(source) && !ignoreActionBlocker)
@@ -116,7 +118,7 @@ public sealed partial class ChatSystem
         }
         // POLONIUM end
 
-        var message = TransformSpeech(source, FormattedMessage.RemoveMarkupOrThrow(originalMessage));
+        var message = TransformSpeech(source, FormattedMessage.RemoveMarkupOrThrow(originalMessage), typed); // Polonium: typed
         if (message.Length == 0)
             return;
 
@@ -170,8 +172,11 @@ public sealed partial class ChatSystem
             else
                 whisper = (obfuscatedMessage, wrappedUnknownMessage);
 
-            var heard = new Content.Shared._Polonium.Body.ListenerHearsMessageEvent(ChatChannel.Whisper, data.Range, whisper.Message, whisper.Wrapped);
+            var heard = new Content.Shared._Polonium.Body.ListenerHearsMessageEvent(source, ChatChannel.Whisper, data.Range, whisper.Message, whisper.Wrapped) { AlsoRadio = channel != null };
             RaiseLocalEvent(listener, ref heard);
+            if (heard.Held)
+                continue;
+
             _chatManager.ChatMessageToOne(ChatChannel.Whisper, heard.Message, heard.WrappedMessage, source, false, session.Channel);
             // Polonium end
         }
@@ -216,12 +221,13 @@ public sealed partial class ChatSystem
         // get the entity's apparent name (if no override provided).
         var ent = Identity.Entity(source, EntityManager);
         string name = FormattedMessage.EscapeText(nameOverride ?? Name(ent));
+        var message = FormattedMessage.EscapeText(action);
 
         // Emotes use Identity.Name, since it doesn't actually involve your voice at all.
         var wrappedMessage = Loc.GetString("chat-manager-entity-me-wrap-message",
             ("entityName", name),
             ("entity", ent),
-            ("message", FormattedMessage.RemoveMarkupOrThrow(action)));
+            ("message", FormattedMessage.RemoveMarkupOrThrow(message)));
 
         if (checkEmote &&
             !TryEmoteChatInput(source, action))

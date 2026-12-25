@@ -1,0 +1,38 @@
+<ui:ReplayControlBar
+    xmlns="https://spacestation14.io"
+    xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    xmlns:ui="clr-namespace:Content.Client._Polonium.Replay.UI">
+    <PanelContainer MinWidth="720">
+        <PanelContainer.PanelOverride>
+            <graphics:StyleBoxFlat BackgroundColor="#1A1B23E6" BorderColor="#3A3C4C" BorderThickness="1" />
+        </PanelContainer.PanelOverride>
+        <BoxContainer Orientation="Vertical" Margin="8 6" SeparationOverride="4">
+            <ui:ReplayTimeline Name="Timeline" HorizontalExpand="True" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="0">
+                <Button Name="BackLongButton" Text="{Loc 'replay-viewer-skip-back-long'}" StyleClasses="OpenRight" />
+                <Button Name="BackButton" Text="{Loc 'replay-viewer-skip-back'}" StyleClasses="OpenBoth" />
+                <Button Name="StepBackButton" Text="◀|" StyleClasses="OpenBoth" />
+                <Button Name="PlayButton" MinWidth="40" StyleClasses="OpenBoth" />
+                <Button Name="StepForwardButton" Text="|▶" StyleClasses="OpenBoth" />
+                <Button Name="ForwardButton" Text="{Loc 'replay-viewer-skip-forward'}" StyleClasses="OpenBoth" />
+                <Button Name="ForwardLongButton" Text="{Loc 'replay-viewer-skip-forward-long'}" StyleClasses="OpenLeft" />
+                <Label Name="TimeLabel" Margin="10 0" MinWidth="130" />
+                <Control HorizontalExpand="True" />
+                <Button Name="SlowerButton" Text="−" StyleClasses="OpenRight" />
+                <Button Name="SpeedButton" MinWidth="52" StyleClasses="OpenBoth" />
+                <Button Name="FasterButton" Text="+" StyleClasses="OpenLeft" />
+                <Button Name="BookmarkButton" Text="{Loc 'replay-viewer-bookmark-add'}" Margin="8 0 0 0" />
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal" SeparationOverride="0">
+                <Button Name="PlayersButton" Text="{Loc 'replay-viewer-tab-players'}" ToggleMode="True" StyleClasses="OpenRight" />
+                <Button Name="SearchButton" Text="{Loc 'replay-viewer-tab-search'}" ToggleMode="True" StyleClasses="OpenBoth" />
+                <Button Name="GridsButton" Text="{Loc 'replay-viewer-tab-grids'}" ToggleMode="True" StyleClasses="OpenBoth" />
+                <Button Name="BookmarksButton" Text="{Loc 'replay-viewer-tab-bookmarks'}" ToggleMode="True" StyleClasses="OpenBoth" />
+                <Button Name="ViewButton" Text="{Loc 'replay-viewer-tab-view'}" ToggleMode="True" StyleClasses="OpenLeft" />
+                <Label Name="CameraLabel" Margin="10 0 6 0" HorizontalExpand="True" ClipText="True" />
+                <Button Name="FreeCameraButton" Text="{Loc 'replay-viewer-free-camera'}" />
+                <Button Name="ExitButton" Margin="6 0 0 0" Text="{Loc 'replay-viewer-exit'}" StyleClasses="Caution" />
+            </BoxContainer>
+        </BoxContainer>
+    </PanelContainer>
+</ui:ReplayControlBar>

@@ -42,6 +42,8 @@ public readonly record struct LatheIconPixel(byte X, byte Y, Color Color);
 /// <summary>
 /// Keeps one small picture per recipe, drawn from the real entity so that layered sprites look as they do in the world.
 /// </summary>
+// TODO: The pictures are drawn into a render target and read back just as PixelSpriteMeasurer does it.
+// Move the readback into the kit when another device needs pictures of things that are not in the world.
 public sealed class LatheIconCache
 {
     private const int Capacity = 160;

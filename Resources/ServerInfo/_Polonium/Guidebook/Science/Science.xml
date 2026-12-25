@@ -43,6 +43,16 @@ Technologie dzielą się na 4 różne dziedziny:
 
 <GuideEntityEmbed Entity="ComputerResearchAndDevelopment"/> Skorzystaj z najbliższej konsoli badawczo-rozwojowej, aby sprawdzić, jakie rodzaje badań są dostępne w poszczególnych drzewkach dyscyplin.
 
+## Drzewko badań
+Zależnie od ustawień serwera konsola pokazuje losowe karty technologii albo [color=#e8c878]drzewko badań[/color].
+
+Przy kartach widzisz po jednej losowej technologii z każdej dziedziny. Po każdym zakupie karty są losowane od nowa.
+
+W drzewku widzisz technologie połączone liniami. Żeby zbadać technologię, musisz najpierw zbadać wszystkie, które do niej prowadzą. Połączenia są losowane na nowo w każdej rundzie, ale dziedzina, poziom i cena technologii się nie zmieniają.
+- Kliknij technologię, aby zobaczyć jej cenę, wymagania i to, co odblokowuje.
+- Przeciągnij drzewko, aby je przesunąć, a kółkiem myszy zmień powiększenie.
+- Technologie oznaczone znakiem [color=#e8c878]?[/color] są ukryte. Odkryjesz je, badając technologie, które do nich prowadzą.
+
 ## Poziomy
 Każde drzewko zawiera maksymalnie 3 poziomy technologii. Na początku jedynym poziomem, który jest dla ciebie otwarty i dostępny, jest poziom 1.
 

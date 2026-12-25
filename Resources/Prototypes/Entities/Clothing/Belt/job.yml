@@ -50,6 +50,7 @@
       - TRayScanner
       - GasAnalyzer
       - HandLabeler
+      - TapeRoll # Polonium: warning tape from forky-station
   - type: ItemMapper
     sprite: &BeltOverlay Clothing/Belt/belt_overlay.rsi
     mapLayers:
@@ -103,7 +104,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: BaseClothingBeltEngineering
+  parent: [BaseClothingBeltEngineering, BaseCommandContraband]
   id: ClothingBeltChiefEngineer
   name: chief engineer's toolbelt
   description: Holds tools, looks snazzy.
@@ -468,6 +469,7 @@
       - DoorRemote
       - Whistle
       - BalloonPopper
+      - TapeRoll # Polonium: warning tape from forky-station
   - type: ItemMapper
     sprite: *BeltOverlay
     mapLayers:

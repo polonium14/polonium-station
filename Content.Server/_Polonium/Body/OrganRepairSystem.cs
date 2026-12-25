@@ -1,6 +1,8 @@
 using Content.Shared._Polonium.Body;
 using Content.Shared._Polonium.Medical.Surgery;
 using Content.Shared._Shitmed.Medical.Surgery;
+using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
+using Content.Shared.FixedPoint;
 
 namespace Content.Server._Polonium.Body;
 
@@ -23,9 +25,15 @@ public sealed partial class OrganRepairSystem : EntitySystem
 
     private void OnRepairStep(Entity<SurgeryRepairOrganStepComponent> ent, ref SurgeryStepEvent args)
     {
-        if (!_repair.TryGetRepairable(ent, args.Body, args.Surgery, out var organ, out var target))
-            return;
+        if (_repair.TryGetRepairable(ent, args.Body, args.Surgery, out var organ, out var target))
+            Repair(organ, target);
+    }
 
+    /// <summary>
+    /// Brings the organ to <paramref name="target"/> integrity and ends its failure. An organ is repaired only once.
+    /// </summary>
+    public void Repair(Entity<OrganIntegrityComponent> organ, FixedPoint2 target)
+    {
         _healing.HealOrgan(organ, target - organ.Comp.OrganIntegrity);
         if (TryComp<OrganFailureComponent>(organ, out var failure))
             _failure.SetStage((organ, failure), 0);

@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._Polonium.UserInterface.PixelUi;
 using SixLabors.ImageSharp.PixelFormats;
 
 namespace Content.Client._Polonium.Kitchen.UI;
@@ -203,7 +204,7 @@ public sealed class GrinderMassPainter
         else
             y += spin * MathF.Min(5f, height * 0.25f) * (1f - u * u) + PasteRipple[(x + step * 5) / 6 % 8];
 
-        return Math.Min(Floor, GrinderArt.Round(y));
+        return Math.Min(Floor, PixelMath.Round(y));
     }
 
     /// <summary>
@@ -225,7 +226,7 @@ public sealed class GrinderMassPainter
                 : MathF.Min(7f, height * 0.35f) * (MathF.Abs(u) - 0.45f));
             level += (near + (far - near) * along - 0.5f) * 7f + ((float) Hash(x, 3, step >> 1) - 0.5f) * 2.4f;
 
-            var top = Math.Clamp(GrinderArt.Round(level), 0, Floor);
+            var top = Math.Clamp(PixelMath.Round(level), 0, Floor);
             var bottom = GrinderArt.ColumnFloor(x);
             Tops[x] = top < bottom ? top : -1;
             for (var y = top; y < bottom; y++)
