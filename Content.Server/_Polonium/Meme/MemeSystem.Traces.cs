@@ -1,0 +1,234 @@
+using Content.Shared._Polonium.Meme;
+using Content.Shared.Body.Components;
+using Content.Shared.Database;
+using Content.Shared.Mind;
+using Content.Shared.Mind.Components;
+using Content.Shared.Roles;
+
+namespace Content.Server._Polonium.Meme;
+
+public sealed partial class MemeSystem
+{
+    [Dependency] private SharedRoleSystem _role = default!;
+
+    private void InitializeTraces()
+    {
+        SubscribeLocalEvent<MemeComponent, MemeRootActionEvent>(OnRoot);
+        SubscribeLocalEvent<MemeTraceComponent, MindAddedMessage>(OnTraceMindAdded);
+        SubscribeLocalEvent<MemeTraceComponent, BeforeMindRemovedMessage>(OnTraceMindRemoved);
+    }
+
+    public MemeDepth GetDepth(Entity<MemeComponent> ent, EntityUid uid)
+    {
+        return CompOrNull<MemeTraceComponent>(uid) is { } trace && trace.Meme == ent.Owner ? trace.Depth : MemeDepth.None;
+    }
+
+    private void Answered(Entity<MemeComponent> ent, Entity<MemeHostComponent> host, TimeSpan window)
+    {
+        var now = _timing.CurTime;
+        if (host.Comp.LastVoice is not { } voice
+            || now > voice + window
+            || !TryComp<MemeTraceComponent>(host, out var trace)
+            || now < trace.NextReply)
+            return;
+
+        trace.NextReply = now + ent.Comp.ReplyInterval;
+        Grow(ent, ent.Comp.ReplyGrowth);
+    }
+
+    private void OnRoot(Entity<MemeComponent> ent, ref MemeRootActionEvent args)
+    {
+        if (args.Handled || ent.Comp.Host is not { } host)
+            return;
+
+        if (ent.Comp.HostDepth == MemeDepth.Deep)
+        {
+            Warn(ent, "meme-root-deep");
+            return;
+        }
+
+        if (!IsAttentive(host))
+        {
+            Warn(ent, IsShielded(host) ? "meme-target-shielded" : "meme-root-unconscious");
+            return;
+        }
+
+        args.Handled = true;
+        Tell(ent, "meme-root");
+        Grow(ent, ent.Comp.RootGrowth);
+        _adminLog.Add(LogType.Action, LogImpact.Low, $"{ToPrettyString(ent):meme} deepened its trace in {ToPrettyString(host):host}");
+    }
+
+    /// <summary>
+    /// Deepens the trace in the current host, unless a mindshield stops it.
+    /// </summary>
+    public void Grow(Entity<MemeComponent> ent, float amount, bool quiet = false)
+    {
+        if (ent.Comp.Host is not { } host || IsShielded(host) || !TryComp<MemeTraceComponent>(host, out var trace))
+            return;
+
+        trace.Growth = Math.Min(trace.Growth + amount, ent.Comp.DeepThreshold);
+        var depth = trace.Growth >= ent.Comp.DeepThreshold ? MemeDepth.Deep
+            : trace.Growth >= ent.Comp.LightThreshold ? MemeDepth.Light
+            : MemeDepth.None;
+
+        if (depth > trace.Depth)
+        {
+            SetDepth((host, trace), depth);
+            if (depth == MemeDepth.Deep)
+                PlayTo(host, ent.Comp.DeepSound);
+
+            if (!quiet)
+                Tell(ent, "meme-depth-reached", ("depth", Loc.GetString(DepthName(depth))));
+
+            _adminLog.Add(LogType.Mind, LogImpact.Medium, $"{ToPrettyString(ent):meme} left a trace in {ToPrettyString(host):host}: {depth}");
+        }
+
+        SyncHost(ent);
+        UpdateUis(ent);
+    }
+
+    private void SetDepth(Entity<MemeTraceComponent> ent, MemeDepth depth)
+    {
+        var old = ent.Comp.Depth;
+        if (old == depth)
+            return;
+
+        ent.Comp.Depth = depth;
+        if (HasComp<BrainComponent>(ent) || !_mind.TryGetMind(ent, out var mindId, out var mind))
+            return;
+
+        if (depth == MemeDepth.Deep)
+        {
+            AddDeepRole(ent, (mindId, mind));
+            Inform(ent, "meme-free-agent");
+        }
+        else if (old == MemeDepth.Deep)
+        {
+            RemoveDeepRole(ent, (mindId, mind));
+            Inform(ent, "meme-free-agent-end");
+        }
+    }
+
+    #region Free agents
+
+    private void AddDeepRole(Entity<MemeTraceComponent> ent, Entity<MindComponent> mind)
+    {
+        if (TryComp<MemeComponent>(ent.Comp.Meme, out var meme))
+            _role.MindAddRole(mind, meme.DeepTraceRole, mind, true);
+    }
+
+    private void RemoveDeepRole(Entity<MemeTraceComponent> ent, Entity<MindComponent> mind)
+    {
+        if (TryComp<MemeComponent>(ent.Comp.Meme, out var meme))
+            _role.MindRemoveRole((mind.Owner, mind.Comp), meme.DeepTraceRole.Id);
+    }
+
+    /// <summary>
+    /// The trace stays in the body, so a mind that comes back to it is a free agent again and a clone isn't one.
+    /// In a brain without a body it sleeps.
+    /// </summary>
+    private void OnTraceMindAdded(Entity<MemeTraceComponent> ent, ref MindAddedMessage args)
+    {
+        if (IsAgent(ent, args.Mind))
+            AddDeepRole(ent, args.Mind);
+    }
+
+    private void OnTraceMindRemoved(Entity<MemeTraceComponent> ent, ref BeforeMindRemovedMessage args)
+    {
+        if (IsAgent(ent, args.Mind))
+            RemoveDeepRole(ent, args.Mind);
+    }
+
+    private bool IsAgent(Entity<MemeTraceComponent> ent, EntityUid mind)
+    {
+        return ent.Comp.Depth == MemeDepth.Deep && !HasComp<BrainComponent>(ent) && !IsMemeMind(ent, mind) && !IsCaptive(ent, mind);
+    }
+
+    private bool IsMemeMind(Entity<MemeTraceComponent> ent, EntityUid mind)
+    {
+        return CompOrNull<MemeComponent>(ent.Comp.Meme)?.Mind == mind;
+    }
+
+    private bool IsCaptive(EntityUid uid, EntityUid mind)
+    {
+        return CompOrNull<MemeHostComponent>(uid)?.CaptiveMind == mind;
+    }
+
+    #endregion
+
+    #region What the host knows
+
+    private void Reveal(EntityUid host)
+    {
+        if (TryComp<MemeHostComponent>(host, out var comp))
+            comp.Revealed = true;
+    }
+
+    private void SyncHost(Entity<MemeComponent> ent)
+    {
+        var trace = CompOrNull<MemeTraceComponent>(ent.Comp.Host);
+        ent.Comp.HostGrowth = trace?.Growth ?? 0f;
+        ent.Comp.HostDepth = trace?.Depth ?? MemeDepth.None;
+        ent.Comp.Silenced = ent.Comp.Host is { } head && IsMedicated(head);
+        Dirty(ent);
+
+        if (trace == null)
+            _alerts.ClearAlert(ent.Owner, ent.Comp.TraceAlert);
+        else
+            _alerts.ShowAlert(ent.Owner, ent.Comp.TraceAlert);
+    }
+
+    #endregion
+
+    private void Cure(Entity<MemeTraceComponent> ent)
+    {
+        SetDepth(ent, MemeDepth.None);
+        ent.Comp.Growth = 0f;
+        if (TryComp<MemeComponent>(ent.Comp.Meme, out var meme) && meme.Host == ent.Owner)
+            SyncHost((ent.Comp.Meme, meme));
+    }
+
+    private void ForgetEveryone(Entity<MemeComponent> ent)
+    {
+        // People in cryosleep are paused.
+        var traces = AllEntityQuery<MemeTraceComponent>();
+        while (traces.MoveNext(out var uid, out var trace))
+        {
+            if (trace.Meme != ent.Owner)
+                continue;
+
+            SetDepth((uid, trace), MemeDepth.None);
+            RemCompDeferred<MemeTraceComponent>(uid);
+        }
+
+        var listeners = AllEntityQuery<MemeListenerComponent>();
+        while (listeners.MoveNext(out var uid, out var listener))
+        {
+            if (listener.Meme == ent.Owner)
+                RemCompDeferred<MemeListenerComponent>(uid);
+        }
+    }
+
+    private MemePeopleState GetPeopleState(Entity<MemeComponent> ent)
+    {
+        var people = new List<MemePerson>();
+        var query = EntityQueryEnumerator<MemeTraceComponent>();
+        while (query.MoveNext(out var uid, out var trace))
+        {
+            var current = uid == ent.Comp.Host;
+            if (trace.Meme == ent.Owner && (current || trace.Depth != MemeDepth.None))
+                people.Add(new MemePerson(GetNetEntity(uid), Name(uid), trace.Depth, GetState(uid), current));
+        }
+
+        people.Sort((a, b) => a.Current != b.Current
+            ? b.Current.CompareTo(a.Current)
+            : string.Compare(a.Name, b.Name, StringComparison.CurrentCulture));
+
+        return new MemePeopleState(people,
+            ent.Comp.Attention,
+            ent.Comp.JumpCost,
+            ent.Comp.NextJump,
+            ent.Comp.Silenced);
+    }
+}

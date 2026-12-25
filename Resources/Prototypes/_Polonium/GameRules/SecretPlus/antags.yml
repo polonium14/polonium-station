@@ -10,6 +10,7 @@
 #   Traitor                 150 za osobę   od 5 graczy
 #   ThiefSecretPlus          80 za osobę   od 12 graczy
 #   Changeling              200 za osobę   od 20 graczy
+#   Meme                    250            od 15 graczy, tylko przy włączonym meme.enabled
 #   WizardLowpop            900            10-20 graczy
 #   NukeopsLowpop           400            15-20 graczy
 #   Revolutionary          1000            od 15 graczy
@@ -29,6 +30,7 @@
     Traitor: 0.55               # 55%
     ThiefSecretPlus: 0.30       # 30%
     Changeling: 0.15            # 15%
+    Meme: 0.11                  # tylko przy włączonym meme.enabled, wtedy 10%
 
 # Mid: głównie ukryci antagoniści, tryb głośny w mniej więcej jednej trzeciej rund.
 - type: weightedRandom
@@ -36,6 +38,7 @@
   weights:
     Traitor: 0.38                # 38%
     Changeling: 0.14             # 14%
+    Meme: 0.14                   # tylko przy włączonym meme.enabled, wtedy 12%
     Revolutionary: 0.12          # 12%
     Nukeops: 0.10                # 10%
     NukeopsLowpop: 0.08          #  8%
@@ -50,6 +53,7 @@
   weights:
     Traitor: 0.38                # 38%
     Changeling: 0.14             # 14%
+    Meme: 0.14                   # tylko przy włączonym meme.enabled, wtedy 12%
     Revolutionary: 0.12          # 12%
     Nukeops: 0.10                # 10%
     NukeopsLowpop: 0.08          #  8%
@@ -77,6 +81,7 @@
     ThiefSecretPlus: 0.10
     Traitor: 0.25
     Changeling: 0.10
+    Meme: 0.05
     Nukeops: 0.08
     Revolutionary: 0.08
     Wizard: 0.05

@@ -43,6 +43,7 @@ using System.Globalization;
 using System.Linq;
 using System.Numerics;
 using Content.Client._Polonium.Chat.Emoji;
+using Content.Shared._Polonium.Chat;
 using Content.Client.Administration.Managers;
 using Content.Client.Chat;
 using Content.Client.Chat.Managers;
@@ -1032,6 +1033,7 @@ public sealed partial class ChatUIController : UIController
 
         if (!_config.GetCVar(CCVars.ChatTypingPreviewEnabled)
             || _player.LocalEntity is not { } player
+            || _ent.HasComponent<HiddenTypingComponent>(player) // Polonium: thoughts without a body
             || string.IsNullOrEmpty(text))
         {
             ClearTypingPreview();

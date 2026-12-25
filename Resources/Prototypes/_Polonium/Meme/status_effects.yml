@@ -1,0 +1,35 @@
+- type: entity
+  parent: StatusEffectSlowdown
+  id: StatusEffectMemeSpasm
+  name: pain spasm
+  components:
+  - type: MemeNightmareStatusEffect
+    darkness: 0
+    beatSound:
+      path: /Audio/_Polonium/Effects/Meme/heartbeat.ogg
+      params:
+        volume: -2.5
+
+- type: entity
+  parent: MobStatusEffectDebuff
+  id: StatusEffectMemeStupor
+  name: stupor
+  components:
+  - type: StatusEffect
+    whitelist:
+      components:
+      - MobState
+  - type: StatusEffectAlert
+    alert: Stun
+  - type: StunnedStatusEffect
+  - type: MutedStatusEffect
+    speakPopup: meme-stupor-muted
+    actionPopup: meme-stupor-muted
+  - type: MemeNightmareStatusEffect
+    beatSound:
+      path: /Audio/_Polonium/Effects/Meme/heartbeat.ogg
+      params:
+        volume: -2.5
+  - type: ExaminableStatusEffect
+    messageId: status-effect-examine-stunned
+    requiresConciousness: true

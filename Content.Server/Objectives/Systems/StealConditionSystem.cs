@@ -1,4 +1,5 @@
 using Content.Server.Objectives.Components;
+using Content.Shared._Polonium.Objectives;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.Interaction;
 using Content.Shared.Mind;
@@ -89,12 +90,27 @@ public sealed partial class StealConditionSystem : EntitySystem
     }
     private void OnGetProgress(Entity<StealConditionComponent> condition, ref ObjectiveGetProgressEvent args)
     {
-        args.Progress = GetProgress((args.MindId, args.Mind), condition);
+        // Polonium: someone else may carry the loot, like the people a memetic anomaly got into
+        var carriers = new GetStealCarriersEvent(args.MindId);
+        RaiseLocalEvent(condition, ref carriers);
+        if (carriers.Carriers is { } others)
+        {
+            args.Progress = 0f;
+            foreach (var other in others)
+            {
+                args.Progress = MathF.Max(args.Progress.Value, GetProgress((args.MindId, args.Mind), condition, other));
+            }
+
+            return;
+        }
+        // Polonium end
+
+        args.Progress = GetProgress((args.MindId, args.Mind), condition, args.Mind.OwnedEntity);
     }
 
-    private float GetProgress(Entity<MindComponent> mind, StealConditionComponent condition)
+    private float GetProgress(Entity<MindComponent> mind, StealConditionComponent condition, EntityUid? carrier) // Polonium: carrier
     {
-        if (!_containerQuery.TryGetComponent(mind.Comp.OwnedEntity, out var currentManager))
+        if (!_containerQuery.TryGetComponent(carrier, out var currentManager)) // Polonium: carrier
             return 0;
 
         var containerStack = new Stack<ContainerManagerComponent>();
@@ -124,7 +140,7 @@ public sealed partial class StealConditionSystem : EntitySystem
         }
 
         //check pulling object
-        if (TryComp<PullerComponent>(mind.Comp.OwnedEntity, out var pull)) //TO DO: to make the code prettier? don't like the repetition
+        if (TryComp<PullerComponent>(carrier, out var pull)) //TO DO: to make the code prettier? don't like the repetition // Polonium: carrier
         {
             var pulledEntity = pull.Pulling;
             if (pulledEntity != null)

@@ -1,5 +1,6 @@
 using Content.Server.Ghost;
 using Content.Server.Hands.Systems;
+using Content.Shared._Polonium.Interaction;
 using Content.Shared._Polonium.Tutorial.Components;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Damage.Components;
@@ -44,6 +45,13 @@ public sealed partial class SuicideSystem : SharedSuicideSystem
             _popup.PopupEntity(Loc.GetString("tutorial-cannot-suicide"), victim, victim);
             return false;
         }
+
+        // Polonium: a body driven by someone else isn't theirs to kill
+        var attempt = new SuicideAttemptEvent();
+        RaiseLocalEvent(victim, ref attempt);
+        if (attempt.Cancelled)
+            return false;
+        // Polonium end
 
         // Can't suicide if we're already dead
         if (!TryComp<MobStateComponent>(victim, out var mobState) || _mobState.IsDead(victim, mobState))

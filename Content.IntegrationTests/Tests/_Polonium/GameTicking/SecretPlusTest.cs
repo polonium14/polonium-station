@@ -6,6 +6,7 @@ using Content.Shared.Antag.Selectors;
 using Content.Server.GameTicking;
 using Content.Server.StationEvents.SecretPlus;
 using Content.Shared._Goobstation.CCVar;
+using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Timing;
@@ -26,6 +27,7 @@ public sealed class SecretPlusTest : GameTest
   id: SecretPlusTestSupport
   weights:
     SecretPlusTestQuiet: 1
+    SecretPlusTestSwitched: 1
 
 - type: weightedRandom
   id: SecretPlusTestLate
@@ -49,6 +51,14 @@ public sealed class SecretPlusTest : GameTest
   id: SecretPlusTestQuiet
   parent: SecretPlusTestLoudA
   categories: [ GameRules ]
+
+- type: entity
+  id: SecretPlusTestSwitched
+  parent: SecretPlusTestLoudA
+  categories: [ GameRules ]
+  components:
+  - type: GameRuleFeatureSwitch
+    cvar: meme.enabled
 
 - type: entity
   id: SecretPlusTestLateRule
@@ -250,6 +260,7 @@ public sealed class SecretPlusTest : GameTest
     private const string LoudRuleA = "SecretPlusTestLoudA";
     private const string LoudRuleB = "SecretPlusTestLoudB";
     private const string QuietRule = "SecretPlusTestQuiet";
+    private const string SwitchedRule = "SecretPlusTestSwitched";
     private const string LateRule = "SecretPlusTestLateRule";
     private const string Scheduler = "SecretPlusTestScheduler";
     private const string SchedulerLiving = "SecretPlusTestSchedulerLiving";
@@ -310,6 +321,23 @@ public sealed class SecretPlusTest : GameTest
                 Assert.That(ticker.IsGameRuleAdded(QuietRule), Is.True);
                 Assert.That(scheduler.ChaosScore, Is.EqualTo(-1000f * scheduler.StartingPlayers + 200f).Within(0.01f));
             });
+        });
+    }
+
+    [Test]
+    public async Task RulesBehindASwitchAreDrawnOnlyWhenItIsOn([Values] bool enabled)
+    {
+        var server = Pair.Server;
+        var ticker = server.System<ServerGameTicker>();
+
+        server.CfgMan.SetCVar(GoobCVars.StationEventPlayerBias, 10);
+        server.CfgMan.SetCVar(CCVars.MemeEnabled, enabled);
+
+        await server.WaitAssertion(() =>
+        {
+            ticker.AddGameRule(AntagsRule);
+            Assert.That(ticker.IsGameRuleAdded(QuietRule), Is.True);
+            Assert.That(ticker.IsGameRuleAdded(SwitchedRule), Is.EqualTo(enabled));
         });
     }
 

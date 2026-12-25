@@ -1,0 +1,12 @@
+- files: ["deep_trace.ogg"]
+  license: "Custom"
+  copyright: "\"SFX18 glitch\" by yarzur_ofc on Pixabay (Pixabay Content License), trimmed and made louder by nikitosych (github)"
+  source: "https://pixabay.com/sound-effects/sfx18-glitch-338377/"
+- files: ["voice_1.ogg", "voice_2.ogg", "voice_3.ogg", "voice_4.ogg"]
+  license: "CC0-1.0"
+  copyright: "Fragments of a recording by Timbre (Freesound), modified by nikitosych (github)"
+  source: "https://freesound.org/people/Timbre/sounds/550328/"
+- files: ["heartbeat.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "\"Heartbeat, Regular, Single, 01-01, LOOP.wav\" by InspectorJ (www.jshaw.co.uk) of Freesound.org, one beat of it, modified by nikitosych (github)"
+  source: "https://freesound.org/people/InspectorJ/sounds/485076/"
