@@ -30,11 +30,17 @@ public sealed class ResearchTreeGenerator
 
     private const int DisciplineGap = 1;
 
+    /// <summary>
+    /// Science and other departments need these early, so they never require anything.
+    /// </summary>
+    public static readonly ProtoId<TechnologyPrototype>[] KeyTechnologies =
+        ["BasicRobotics", "BasicAnomalousResearch", "SalvageEquipment"];
+
     private readonly IRobustRandom _random;
     private readonly int _starters;
     private readonly int _maxRequired;
 
-    /// <param name="starters">Technologies per discipline without prerequisites. At least one is always made.</param>
+    /// <param name="starters">Technologies per discipline without prerequisites, key ones first. At least one is always made.</param>
     /// <param name="maxRequired">The most technologies that links may require before any single one.</param>
     public ResearchTreeGenerator(IRobustRandom random, int starters, int maxRequired)
     {
@@ -97,7 +103,8 @@ public sealed class ResearchTreeGenerator
                 }
 
                 // The first tier begins with technologies that require nothing. Everything else hangs from something.
-                var isStarter = tierBelow == null && sameTier.Count < _starters && node.Prerequisites.Count == 0;
+                var isStarter = tierBelow == null && node.Prerequisites.Count == 0
+                                && (sameTier.Count < _starters || KeyTechnologies.Contains(tech.ID));
                 if (!isStarter)
                 {
                     var candidates = tierBelow ?? sameTier;
@@ -129,7 +136,12 @@ public sealed class ResearchTreeGenerator
     {
         _random.Shuffle(tier);
         if (startersFirst)
-            tier = tier.OrderBy(t => t.TechnologyPrerequisites.Count > 0).ToList();
+        {
+            tier = tier
+                .OrderBy(t => t.TechnologyPrerequisites.Count > 0)
+                .ThenBy(t => !KeyTechnologies.Contains(t.ID))
+                .ToList();
+        }
 
         var byId = tier.ToDictionary(t => new ProtoId<TechnologyPrototype>(t.ID));
         var visited = new HashSet<TechnologyPrototype>();

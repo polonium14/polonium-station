@@ -52,7 +52,11 @@ public sealed class ResearchTreeConsoleBoundUserInterface(EntityUid owner, Enum 
     {
         base.OnProtoReload(args);
 
-        if (args.WasModified<TechnologyPrototype>() && State is ResearchConsoleBoundInterfaceState cards)
+        if (!args.WasModified<TechnologyPrototype>())
+            return;
+
+        _tree?.RefreshTechnologies();
+        if (State is ResearchConsoleBoundInterfaceState cards)
             UpdateState(cards);
     }
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Content.Client._Polonium.Research.UI;
+using Content.Client._Goobstation.Research.UI;
 using Content.Client.Research.UI;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
@@ -19,6 +20,7 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Server.GameObjects;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Localization;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -66,6 +68,11 @@ public sealed class ResearchTreeTest : GameTest
                 {
                     Assert.That(group.Count(t => entries[t.ID].Prerequisites.Count == 0), Is.EqualTo(starters),
                         $"Seed {seed} has a wrong number of starters in {group.Key}.");
+                }
+
+                foreach (var key in ResearchTreeGenerator.KeyTechnologies)
+                {
+                    Assert.That(entries[key].Prerequisites, Is.Empty, $"Seed {seed} hides {key} behind other technologies.");
                 }
 
                 foreach (var technology in technologies)
@@ -497,6 +504,27 @@ public sealed class ResearchTreeTest : GameTest
                 Has.Some.Contains("123456"));
             Assert.That(CEntMan.GetComponent<AccessReaderComponent>(CEntMan.GetEntity(SEntMan.GetNetEntity(console))).AccessLog,
                 Has.Count.EqualTo(logged));
+        });
+
+        // Nothing about the tree itself changes, but the window shows data of the technologies.
+        await Client.WaitAssertion(() =>
+        {
+            var technology = CProtoMan.EnumeratePrototypes<TechnologyPrototype>().First(t => !t.Hidden);
+            var name = technology.Name;
+            try
+            {
+                technology.Name = "research-tree-unknown-technology";
+                Assert.That(CEntMan.System<SharedUserInterfaceSystem>().TryGetOpenUi(
+                    CEntMan.GetEntity(SEntMan.GetNetEntity(console)), ResearchConsoleUiKey.Key, out var ui));
+                ui!.OnProtoReload(new PrototypesReloadedEventArgs([typeof(TechnologyPrototype)],
+                    new Dictionary<Type, PrototypesReloadedEventArgs.PrototypeChangeSet>()));
+                Assert.That(Descendants(Windows<ResearchTreeConsoleMenu>().Single()).OfType<ResearchTreeButton>().Select(b => b.ToolTip),
+                    Has.One.EqualTo(Client.ResolveDependency<ILocalizationManager>().GetString("research-tree-unknown-technology")));
+            }
+            finally
+            {
+                technology.Name = name;
+            }
         });
 
         async Task Open()

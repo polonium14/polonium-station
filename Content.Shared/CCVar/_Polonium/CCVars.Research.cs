@@ -5,7 +5,7 @@ namespace Content.Shared.CCVar;
 public sealed partial class CCVars
 {
     /// <summary>
-    /// How many technologies per discipline can be researched without any prerequisites. Read when the round's research tree is generated.
+    /// How many technologies per discipline can be researched without any prerequisites, key technologies first. Read when the round's research tree is generated.
     /// </summary>
     public static readonly CVarDef<int> ResearchTreeStarters =
         CVarDef.Create("research.tree_starters", 3, CVar.SERVERONLY);

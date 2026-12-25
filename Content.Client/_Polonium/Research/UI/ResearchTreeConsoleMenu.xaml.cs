@@ -121,12 +121,21 @@ public sealed partial class ResearchTreeConsoleMenu : FancyWindow
         if (previous.Length != _nodes.Length || previous.Zip(_nodes).Any(pair => !HasSamePlace(pair.First, pair.Second)))
             BuildTree();
 
+        _points = state.Points;
+        RefreshTechnologies();
+    }
+
+    /// <summary>
+    /// Shows the current names, icons, prices and unlocks without rebuilding the tree.
+    /// </summary>
+    public void RefreshTechnologies()
+    {
         for (var i = 0; i < _nodes.Length; i++)
         {
             UpdateButton(_buttons[i], _nodes[i]);
         }
 
-        UpdatePoints(state.Points);
+        UpdatePoints(_points);
         UpdateDetails();
     }
 
