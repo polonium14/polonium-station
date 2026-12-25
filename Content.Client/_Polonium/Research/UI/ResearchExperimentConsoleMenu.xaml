@@ -8,5 +8,6 @@
         <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
             <BoxContainer Name="Experiments" Orientation="Vertical" HorizontalExpand="True"/>
         </ScrollContainer>
+        <Button Name="ServerButton" Access="Public" Text="{Loc 'research-console-menu-server-selection-button'}" HorizontalAlignment="Right"/>
     </BoxContainer>
 </controls:FancyWindow>

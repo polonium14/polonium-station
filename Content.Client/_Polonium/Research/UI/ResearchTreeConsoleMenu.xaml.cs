@@ -352,7 +352,7 @@ public sealed partial class ResearchTreeConsoleMenu : FancyWindow
             {
                 var technology = _prototype.Index(id);
                 PrerequisitesContainer.AddChild(
-                    new MiniTechnologyCardControl(technology, _prototype, _sprite, _research.GetTechnologyDescription(technology)));
+                    new MiniTechnologyCardControl(technology, _prototype, _sprite, _research.GetTechnologyDescription(technology, cost: _nodes[index].Cost)));
                 continue;
             }
 

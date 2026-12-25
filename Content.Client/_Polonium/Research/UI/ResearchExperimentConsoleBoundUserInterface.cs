@@ -1,4 +1,5 @@
 using Content.Shared._Polonium.Research;
+using Content.Shared.Research.Components;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
 
@@ -14,6 +15,7 @@ public sealed class ResearchExperimentConsoleBoundUserInterface(EntityUid owner,
     {
         base.Open();
         _menu = this.CreateWindow<ResearchExperimentConsoleMenu>();
+        _menu.ServerButton.OnPressed += _ => SendMessage(new ConsoleServerSelectionMessage());
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

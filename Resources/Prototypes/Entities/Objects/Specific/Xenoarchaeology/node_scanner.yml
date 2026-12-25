@@ -10,7 +10,6 @@
     - type: Item
       sprite: Objects/Specific/Xenoarchaeology/node_scanner.rsi
     - type: NodeScanner
-    - type: ResearchExperimentScanner # Polonium: also scans objects for experiments
     - type: UseDelay
       delay: 1
     - type: GuideHelp

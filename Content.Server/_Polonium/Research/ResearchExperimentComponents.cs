@@ -23,6 +23,12 @@ public sealed partial class ResearchExperimentsComponent : Component
     public List<ActiveResearchExperiment> Active = new();
 
     /// <summary>
+    /// The newest experiment of each discipline, so the same one does not come twice in a row.
+    /// </summary>
+    [ViewVariables]
+    public Dictionary<ProtoId<TechDisciplinePrototype>, ProtoId<ResearchExperimentPrototype>> Last = new();
+
+    /// <summary>
     /// Technologies that had an experiment. Each gets only one, so discounts do not add up.
     /// </summary>
     [ViewVariables]
@@ -41,7 +47,7 @@ public sealed partial class ResearchExperimentsComponent : Component
 public sealed class ActiveResearchExperiment(ResearchExperimentPrototype experiment, ProtoId<TechnologyPrototype> technology)
 {
     public readonly ResearchExperimentPrototype Experiment = experiment;
-    public readonly ProtoId<TechnologyPrototype> Technology = technology;
+    public ProtoId<TechnologyPrototype> Technology = technology;
 
     /// <summary>
     /// Entity prototypes scanned so far.

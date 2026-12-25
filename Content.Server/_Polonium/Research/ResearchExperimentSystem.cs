@@ -51,15 +51,15 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
             Refresh(ent.AsNullable());
     }
 
-    // The node scanner handles this event for artifacts, and both scanners should still do their own job. So this ignores and never sets Handled.
+    // Runs before the target reacts, so a scan does not also put the scanner into it.
     private void OnScan(Entity<ResearchExperimentScannerComponent> ent, ref BeforeRangedInteractEvent args)
     {
-        if (!args.CanReach || args.Target is not { } target)
+        if (args.Handled || !args.CanReach || args.Target is not { } target)
             return;
 
         foreach (var server in _research.GetServers(ent))
         {
-            TryScan(server.Owner, target, args.User);
+            args.Handled |= TryScan(server.Owner, target, args.User);
         }
     }
 
@@ -95,7 +95,7 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
     }
 
     /// <summary>
-    /// Drops experiments for technologies that can no longer be researched and gives every discipline without an experiment a new one.
+    /// Gives every discipline without an experiment a new one, and moves the others to technologies that can be bought right now.
     /// </summary>
     public void Refresh(Entity<ResearchExperimentsComponent?> server)
     {
@@ -107,14 +107,25 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
             .Where(t => _research.IsTechnologyAvailable(database, t, tiers) && _tree.ArePrerequisitesMet(database, t.ID))
             .ToList();
 
-        // Choosing a main discipline locks the highest tiers of the others.
+        // Purchases change the cards, and choosing a main discipline locks the highest tiers of the others. The progress stays.
         foreach (var active in server.Comp.Active.ToArray())
         {
-            if (_research.IsTechnologyUnlocked(server, active.Technology, database) || available.Any(t => t.ID == active.Technology))
+            if (_research.IsTechnologyUnlocked(server, active.Technology, database) || database.CurrentTechnologyCards.Any(c => c == active.Technology.Id))
                 continue;
 
-            server.Comp.Active.Remove(active);
+            var technologies = GetTargets(server.Comp, database, available, active.Experiment.Discipline, out var onCards);
+            if (!onCards && available.Any(t => t.ID == active.Technology))
+                continue;
+
             server.Comp.Targeted.Remove(active.Technology);
+            if (technologies.Count == 0)
+            {
+                server.Comp.Active.Remove(active);
+                continue;
+            }
+
+            active.Technology = _random.Pick(technologies).ID;
+            server.Comp.Targeted.Add(active.Technology);
         }
 
         foreach (var discipline in database.SupportedDisciplines)
@@ -122,19 +133,37 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
             if (server.Comp.Active.Any(a => a.Experiment.Discipline == discipline))
                 continue;
 
-            var technologies = available.Where(t => t.Discipline == discipline && !server.Comp.Targeted.Contains(t.ID)).ToList();
+            var technologies = GetTargets(server.Comp, database, available, discipline, out _);
             var experiments = ProtoMan.EnumeratePrototypes<ResearchExperimentPrototype>().Where(e => e.Discipline == discipline).ToList();
             if (technologies.Count == 0 || experiments.Count == 0)
                 continue;
 
-            // Without the tree, only technologies on cards can be bought right away.
-            var offered = technologies.IntersectBy(database.CurrentTechnologyCards, t => t.ID).ToList();
-            var technology = _random.Pick(offered.Count > 0 ? offered : technologies);
+            var technology = _random.Pick(technologies);
+            var others = experiments.Where(e => server.Comp.Last.GetValueOrDefault(discipline) != e.ID).ToList();
+            var experiment = _random.Pick(others.Count > 0 ? others : experiments);
+            server.Comp.Last[discipline] = experiment.ID;
             server.Comp.Targeted.Add(technology.ID);
-            server.Comp.Active.Add(new ActiveResearchExperiment(_random.Pick(experiments), technology.ID));
+            server.Comp.Active.Add(new ActiveResearchExperiment(experiment, technology.ID));
         }
 
         UpdateConsoles(server);
+    }
+
+    /// <summary>
+    /// Technologies that a discipline's experiment can make cheaper. Without the tree, only those on cards can be bought right away,
+    /// so they come first.
+    /// </summary>
+    private static List<TechnologyPrototype> GetTargets(
+        ResearchExperimentsComponent component,
+        TechnologyDatabaseComponent database,
+        List<TechnologyPrototype> available,
+        ProtoId<TechDisciplinePrototype> discipline,
+        out bool onCards)
+    {
+        var technologies = available.Where(t => t.Discipline == discipline && !component.Targeted.Contains(t.ID)).ToList();
+        var offered = technologies.IntersectBy(database.CurrentTechnologyCards, t => t.ID).ToList();
+        onCards = offered.Count > 0;
+        return onCards ? offered : technologies;
     }
 
     /// <summary>

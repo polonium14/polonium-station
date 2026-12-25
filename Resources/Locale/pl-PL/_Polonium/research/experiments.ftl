@@ -4,6 +4,12 @@ research-experiment-cyborg = Zeskanuj cyborga
 research-experiment-guns = Zeskanuj różne rodzaje broni palnej lub energetycznej ({ $amount })
 research-experiment-anomalies = Zeskanuj różne rodzaje anomalii ({ $amount })
 research-experiment-artifact = Zeskanuj artefakt
+research-experiment-meals = Zeskanuj różne rodzaje gotowych potraw ({ $amount })
+research-experiment-species = Zeskanuj osoby różnych gatunków ({ $amount })
+research-experiment-ores = Zeskanuj różne rodzaje rud ({ $amount })
+research-experiment-power-sources = Zeskanuj różne rodzaje źródeł energii ({ $amount })
+research-experiment-security-gear = Zeskanuj różne rodzaje pałek, kajdanek lub granatów ({ $amount })
+research-experiment-wreck-creatures = Zeskanuj różne rodzaje stworzeń z wraków ({ $amount })
 
 research-experiment-console-title = Konsola Eksperymentów
 research-experiment-console-empty = Brak dostępnych eksperymentów

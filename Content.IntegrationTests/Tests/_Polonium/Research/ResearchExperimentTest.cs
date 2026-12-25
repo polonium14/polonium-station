@@ -7,6 +7,7 @@ using Content.Server.Research.Systems;
 using Content.Shared._Polonium.Research;
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
+using Content.Shared.Interaction;
 using Content.Shared.Research.Components;
 using Content.Shared.Research.Prototypes;
 using Content.Shared.Whitelist;
@@ -24,19 +25,25 @@ public sealed class ResearchExperimentTest : GameTest
     private static readonly EntProtoId ServerProto = "ResearchAndDevelopmentServer";
     private static readonly EntProtoId TreeConsoleProto = "ComputerResearchAndDevelopment";
     private static readonly EntProtoId ConsoleProto = "ComputerResearchExperiments";
-    private static readonly ProtoId<ResearchExperimentPrototype> Guns = "Guns";
-    private static readonly EntProtoId[] GunProtos = ["WeaponPistolMk58", "WeaponRevolverInspector", "WeaponLaserGun"];
+    private static readonly ProtoId<TechDisciplinePrototype> Arsenal = "Arsenal";
 
     private static readonly Dictionary<string, EntProtoId[]> Samples = new()
     {
         ["Produce"] = ["FoodBanana", "FoodCarrot", "FoodTomato", "FoodCorn", "FoodPotato"],
         ["Mech"] = ["MechRipley"],
         ["Cyborg"] = ["BorgChassisGeneric"],
-        ["Guns"] = GunProtos,
+        ["Guns"] = ["WeaponPistolMk58", "WeaponRevolverInspector", "WeaponLaserGun"],
         ["Anomalies"] = ["AnomalyPyroclastic", "AnomalyGravity"],
         ["Artifact"] = ["ComplexXenoArtifact"],
+        ["Meals"] = ["FoodBakedBrownie", "FoodBakedBunHoney", "FoodBakedCannoli"],
+        ["Species"] = ["MobHuman", "MobVox"],
+        ["Ores"] = ["GoldOre", "SteelOre", "PlasmaOre"],
+        ["PowerSources"] = ["AmeController", "Supermatter"],
+        ["SecurityGear"] = ["Stunbaton", "Handcuffs", "GrenadeFlashBang"],
+        ["WreckCreatures"] = ["MobCarpSalvage", "MobTickSalvage"],
     };
 
+    private static readonly EntProtoId ScannerProto = "ExperimentScanner";
     private const int PlentyOfPoints = 10_000_000;
 
     private ResearchExperimentSystem Experiments => SEntMan.System<ResearchExperimentSystem>();
@@ -50,17 +57,17 @@ public sealed class ResearchExperimentTest : GameTest
         await Server.WaitAssertion(() =>
         {
             var (server, treeConsole, console) = Spawn(map.GridCoords);
-            var technology = SProtoMan.Index(GetGuns(console)!.Technology);
-            var reduced = technology.Cost - GetGuns(console)!.Reward;
+            var technology = SProtoMan.Index(GetArsenal(console)!.Technology);
+            var reduced = technology.Cost - GetArsenal(console)!.Reward;
             Assert.That(reduced, Is.EqualTo(technology.Cost * 0.7f).Within(1));
 
             Research.ModifyServerPoints(server, reduced);
             Assert.That(Research.CanServerUnlockTechnology(treeConsole, technology), Is.False, "Discounted before the experiment.");
 
-            ScanAll(server, map.GridCoords, GunProtos);
+            ScanArsenal(server, console, map.GridCoords);
 
             Assert.That(Experiments.GetCost(server, technology), Is.EqualTo(reduced));
-            Assert.That(GetGuns(console)?.Technology.Id, Is.Not.EqualTo(technology.ID), "The same technology got another experiment.");
+            Assert.That(GetArsenal(console)?.Technology.Id, Is.Not.EqualTo(technology.ID), "The same technology got another experiment.");
             Assert.That(GetShownCost(treeConsole, technology, mode), Is.EqualTo(reduced), "The research console shows an old price.");
 
             Assert.That(Research.UnlockTechnology(treeConsole, technology, treeConsole));
@@ -69,19 +76,34 @@ public sealed class ResearchExperimentTest : GameTest
     }
 
     /// <summary>
-    /// Without the tree, a discount only helps right away if the technology is on a card.
+    /// Without the tree, a discount only helps right away if the technology is on a card. Every purchase draws new cards.
     /// </summary>
     [Test]
-    public async Task ExperimentsPreferCards()
+    public async Task ExperimentsFollowCards()
     {
         await OverrideCVar(Side.Server, CCVars.ResearchTreeMode, (int) ResearchTreeMode.Disabled);
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
-            var (server, _, console) = Spawn(map.GridCoords);
-            var cards = SEntMan.GetComponent<TechnologyDatabaseComponent>(server).CurrentTechnologyCards;
-            Assert.That(GetEntries(console), Is.Not.Empty);
-            Assert.That(GetEntries(console).Select(e => e.Technology.Id), Is.SubsetOf(cards));
+            var (server, treeConsole, console) = Spawn(map.GridCoords);
+            var database = SEntMan.GetComponent<TechnologyDatabaseComponent>(server);
+            Research.ModifyServerPoints(server, PlentyOfPoints);
+            var arsenal = GetArsenal(console)!;
+            Assert.That(Experiments.TryScan(server, SEntMan.SpawnAtPosition(Samples[arsenal.Experiment][0], map.GridCoords), server));
+
+            for (var i = 0; i < 5; i++)
+            {
+                var entries = GetEntries(console);
+                Assert.That(entries, Is.Not.Empty);
+                Assert.That(entries.Where(e => !e.Refund).Select(e => e.Technology.Id), Is.SubsetOf(database.CurrentTechnologyCards));
+                Assert.That(GetArsenal(console)!.Experiment, Is.EqualTo(arsenal.Experiment));
+                Assert.That(GetArsenal(console)!.Progress, Is.EqualTo(1), "New cards lost the progress.");
+
+                var card = database.CurrentTechnologyCards
+                    .Select(c => SProtoMan.Index<TechnologyPrototype>(c))
+                    .First(c => c.Discipline != Arsenal);
+                Assert.That(Research.UnlockTechnology(treeConsole, card, treeConsole));
+            }
         });
     }
 
@@ -89,19 +111,24 @@ public sealed class ResearchExperimentTest : GameTest
     /// A ninja can steal a researched technology before its experiment is finished.
     /// </summary>
     [Test]
-    public async Task StolenTechnologyIsDiscountedAgain()
+    public async Task DiscountsWorkAfterTheft()
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
             var (server, treeConsole, console) = Spawn(map.GridCoords);
-            var technology = SProtoMan.Index(GetGuns(console)!.Technology);
+            var technology = SProtoMan.Index(GetArsenal(console)!.Technology);
             Research.ModifyServerPoints(server, technology.Cost);
             Assert.That(Research.UnlockTechnology(treeConsole, technology, treeConsole));
-            Assert.That(GetGuns(console)!.Refund);
+            Assert.That(GetArsenal(console)!.Refund);
 
             Assert.That(Research.TryRemoveTechnology((server, SEntMan.GetComponent<TechnologyDatabaseComponent>(server)), technology));
-            Assert.That(GetGuns(console)!.Refund, Is.False, "The experiment console still shows the stolen technology as researched.");
+            Assert.That(GetArsenal(console)!.Refund, Is.False, "The experiment console still shows the stolen technology as researched.");
+
+            var entry = GetArsenal(console)!;
+            var target = SProtoMan.Index(entry.Technology);
+            ScanArsenal(server, console, map.GridCoords);
+            Assert.That(Experiments.GetCost(server, target), Is.EqualTo(target.Cost - entry.Reward));
         });
     }
 
@@ -112,17 +139,35 @@ public sealed class ResearchExperimentTest : GameTest
         await Server.WaitAssertion(() =>
         {
             var (server, treeConsole, console) = Spawn(map.GridCoords);
-            var entry = GetGuns(console)!;
+            var entry = GetArsenal(console)!;
             var technology = SProtoMan.Index(entry.Technology);
             Research.ModifyServerPoints(server, technology.Cost);
             Assert.That(Research.UnlockTechnology(treeConsole, technology, treeConsole));
 
-            Assert.That(GetGuns(console)!.Technology, Is.EqualTo(entry.Technology), "Buying the technology lost the experiment.");
-            Assert.That(GetGuns(console)!.Refund);
+            Assert.That(GetArsenal(console)!.Technology, Is.EqualTo(entry.Technology), "Buying the technology lost the experiment.");
+            Assert.That(GetArsenal(console)!.Refund);
 
-            ScanAll(server, map.GridCoords, GunProtos);
+            ScanArsenal(server, console, map.GridCoords);
             Assert.That(SEntMan.GetComponent<ResearchServerComponent>(server).Points, Is.EqualTo(entry.Reward));
             Assert.That(Experiments.GetCost(server, technology), Is.EqualTo(technology.Cost), "Paid back and discounted.");
+        });
+    }
+
+    [Test]
+    public async Task ScannerCountsObject()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var (_, _, console) = Spawn(map.GridCoords);
+            var scanner = SEntMan.SpawnAtPosition(ScannerProto, map.GridCoords);
+            var target = SEntMan.SpawnAtPosition(Samples[GetArsenal(console)!.Experiment][0], map.GridCoords);
+
+            var scan = new BeforeRangedInteractEvent(scanner, scanner, target, map.GridCoords, true);
+            SEntMan.EventBus.RaiseLocalEvent(scanner, scan);
+
+            Assert.That(scan.Handled);
+            Assert.That(GetArsenal(console)!.Progress, Is.EqualTo(1));
         });
     }
 
@@ -133,21 +178,26 @@ public sealed class ResearchExperimentTest : GameTest
         await Server.WaitAssertion(() =>
         {
             var (server, _, console) = Spawn(map.GridCoords);
-            var first = SEntMan.SpawnAtPosition(GunProtos[0], map.GridCoords);
-            var sameKind = SEntMan.SpawnAtPosition(GunProtos[0], map.GridCoords);
-            var others = GunProtos.Skip(1).Select(p => SEntMan.SpawnAtPosition(p, map.GridCoords)).ToList();
+            var experiment = GetArsenal(console)!.Experiment;
+            var samples = Samples[experiment];
+            var first = SEntMan.SpawnAtPosition(samples[0], map.GridCoords);
+            var sameKind = SEntMan.SpawnAtPosition(samples[0], map.GridCoords);
 
             Assert.That(Experiments.TryScan(server, first, server));
             Assert.That(Experiments.TryScan(server, first, server), Is.False);
             Assert.That(Experiments.TryScan(server, sameKind, server), Is.False);
-            Assert.That(GetGuns(console)!.Progress, Is.EqualTo(1));
+            Assert.That(GetArsenal(console)!.Progress, Is.EqualTo(1));
 
-            foreach (var gun in others)
+            foreach (var sample in samples.Skip(1))
             {
-                Assert.That(Experiments.TryScan(server, gun, server));
+                Assert.That(Experiments.TryScan(server, SEntMan.SpawnAtPosition(sample, map.GridCoords), server));
             }
 
-            Assert.That(GetGuns(console)!.Progress, Is.Zero, "No new experiment.");
+            Assert.That(GetArsenal(console)!.Experiment, Is.Not.EqualTo(experiment), "The same experiment came twice in a row.");
+            ScanArsenal(server, console, map.GridCoords);
+
+            // Arsenal has two experiments, so the first one is back.
+            Assert.That(GetArsenal(console)!.Experiment, Is.EqualTo(experiment));
             Assert.That(Experiments.TryScan(server, first, server), Is.False, "An object counted in two experiments.");
             Assert.That(Experiments.TryScan(server, sameKind, server), "A new object of a known kind did not count in the next experiment.");
         });
@@ -182,10 +232,10 @@ public sealed class ResearchExperimentTest : GameTest
                     }
                 });
 
-                if (GetGuns(console) is { } guns)
+                if (GetArsenal(console) is { } arsenal)
                 {
-                    ScanAll(server, map.GridCoords, GunProtos);
-                    finished.Add(guns.Technology);
+                    ScanArsenal(server, console, map.GridCoords);
+                    finished.Add(arsenal.Technology);
                 }
 
                 var next = SProtoMan.EnumeratePrototypes<TechnologyPrototype>()
@@ -236,9 +286,9 @@ public sealed class ResearchExperimentTest : GameTest
             SEntMan.SpawnAtPosition(ConsoleProto, coordinates));
     }
 
-    private void ScanAll(EntityUid server, EntityCoordinates coordinates, EntProtoId[] protos)
+    private void ScanArsenal(EntityUid server, EntityUid console, EntityCoordinates coordinates)
     {
-        foreach (var proto in protos)
+        foreach (var proto in Samples[GetArsenal(console)!.Experiment])
         {
             Assert.That(Experiments.TryScan(server, SEntMan.SpawnAtPosition(proto, coordinates), server), $"{proto} did not count.");
         }
@@ -264,8 +314,8 @@ public sealed class ResearchExperimentTest : GameTest
         return state!.Experiments;
     }
 
-    private ResearchExperimentEntry GetGuns(EntityUid console)
+    private ResearchExperimentEntry GetArsenal(EntityUid console)
     {
-        return GetEntries(console).SingleOrDefault(e => e.Experiment == Guns);
+        return GetEntries(console).SingleOrDefault(e => SProtoMan.Index(e.Experiment).Discipline == Arsenal);
     }
 }
