@@ -1,8 +1,11 @@
 // Moves the arms and legs drawn on one clothing or body layer by whole sprite pixels.
 // Limb "a" is the one on the left of the screen, or the one nearer to the viewer when the mob is seen from the side.
 
-// 0 torso, sleeves and trousers in one picture, 1 gloves, 2 shoes
+const highp float TORSO = 0.0;
+const highp float GLOVES = 1.0;
+const highp float SHOES = 2.0;
 uniform highp float part;
+
 // 0 front or back, 1 facing right, -1 facing left
 uniform highp float side;
 // first row of the legs, counted from the top of a 32x32 sprite
@@ -14,13 +17,13 @@ uniform highp vec2 arm_a;
 uniform highp vec2 arm_b;
 uniform highp vec2 leg_a;
 uniform highp vec2 leg_b;
-uniform highp float unshaded;
+uniform bool unshaded;
 
 // set by the displacement layer, see displacement.swsl
-uniform highp float displaced;
+uniform bool displaced;
 uniform sampler2D displacementMap;
-uniform highp float displacementSize;
 uniform highp vec4 displacementUV;
+const highp float DISPLACEMENT_SIZE = 127.0;
 
 const highp float FAR_LEG_SHADE = 0.72;
 
@@ -29,7 +32,6 @@ const highp float ARM_A = 1.0;
 const highp float ARM_B = 2.0;
 const highp float LEG_A = 3.0;
 const highp float LEG_B = 4.0;
-const highp float BOTH_LEGS = 5.0;
 
 // The layer as it looks when moved by the offset.
 highp vec4 moved(highp vec2 offset) {
@@ -38,49 +40,46 @@ highp vec4 moved(highp vec2 offset) {
         return vec4(0.0);
 
     highp vec2 uv = UV - offset * TEXTURE_PIXEL_SIZE;
-    if (displaced < 0.5)
+    if (!displaced)
         return zTexture(uv);
 
     highp vec4 map = texture2D(displacementMap, mix(displacementUV.xy, displacementUV.zw, at));
     highp vec2 value = (map.xy - vec2(128.0 / 255.0)) / (1.0 - 128.0 / 255.0);
-    highp vec4 col = zTexture(uv + value * TEXTURE_PIXEL_SIZE * displacementSize * vec2(1.0, -1.0));
+    highp vec4 col = zTexture(uv + value * TEXTURE_PIXEL_SIZE * DISPLACEMENT_SIZE * vec2(1.0, -1.0));
     col.a *= map.a;
     return col;
 }
 
-// Column from the left and row from the top of a 32x32 sprite.
-highp vec2 cell(highp vec2 offset) {
-    highp vec2 pixel = floor(vec2(UV2.x, 1.0 - UV2.y) * size);
-    return pixel - (size - 32.0) / 2.0 + vec2(-offset.x, offset.y);
-}
+// The limb that lands on this pixel when moved by the offset.
+// Columns and rows are those of a 32x32 sprite, bodies are drawn around column 15.
+highp float limb(highp vec2 offset) {
+    highp vec2 pixel = floor(vec2(UV2.x, 1.0 - UV2.y) * size) - (size - 32.0) / 2.0 + vec2(-offset.x, offset.y);
+    highp float column = pixel.x;
+    highp float row = pixel.y;
+    bool left = column < 15.5;
 
-highp float limb(highp vec2 c) {
-    if (part > 1.5 || (part < 0.5 && c.y >= leg_top)) {
+    if (part == SHOES || (part == TORSO && row >= leg_top)) {
         if (leg_a == leg_b)
             return STILL;
-        if (side != 0.0)
-            return BOTH_LEGS;
-        return c.x < 15.5 ? LEG_A : LEG_B;
-    }
-
-    if (part > 0.5) {
-        if (side == 0.0)
-            return c.x < 15.5 ? ARM_A : ARM_B;
-        return (c.x < 15.5) == (side > 0.0) ? ARM_A : STILL;
+        // From the side both legs share the same place.
+        return left || side != 0.0 ? LEG_A : LEG_B;
     }
 
     if (side != 0.0) {
+        if (part == GLOVES)
+            return left == (side > 0.0) ? ARM_A : STILL;
+
         highp float back = side > 0.0 ? 11.0 : 16.0;
-        return c.x >= back && c.x <= back + 4.0 && c.y >= 12.0 && c.y <= 21.0 ? ARM_A : STILL;
+        return column >= back && column <= back + 4.0 && row >= 12.0 && row <= 21.0 ? ARM_A : STILL;
     }
 
-    if (c.y < 10.0)
-        return STILL;
+    if (part == TORSO) {
+        highp float chest = row <= 15.0 ? 5.0 : 4.0;
+        if (row < 10.0 || abs(column - 15.0) <= chest)
+            return STILL;
+    }
 
-    highp float narrow = c.y < 15.5 ? 1.0 : 0.0;
-    if (c.x <= 10.0 - narrow)
-        return ARM_A;
-    return c.x >= 20.0 + narrow ? ARM_B : STILL;
+    return left ? ARM_A : ARM_B;
 }
 
 highp vec4 over(highp vec4 top, highp vec4 bottom) {
@@ -91,36 +90,36 @@ highp vec4 over(highp vec4 top, highp vec4 bottom) {
 }
 
 highp vec4 add_limb(highp vec4 col, highp float id, highp vec2 offset) {
-    return limb(cell(offset)) == id ? over(moved(offset), col) : col;
+    return limb(offset) == id ? over(moved(offset), col) : col;
 }
 
 void fragment() {
     highp vec4 col = vec4(0.0);
-    highp float here = limb(cell(vec2(0.0)));
+    highp float here = limb(vec2(0.0));
 
     if (here == STILL) {
         col = moved(vec2(0.0));
-    } else if (here == ARM_A || here == ARM_B) {
+    } else if (part == TORSO && (here == ARM_A || here == ARM_B)) {
         highp vec2 arm = here == ARM_A ? arm_a : arm_b;
         // A swung sleeve would leave a hole in the clothes behind it. The hole is filled with what was there before,
         // but under a raised hand only when the clothes go on below it.
-        if (limb(cell(arm)) != here && part < 0.5 && (arm.x != 0.0 || moved(vec2(0.0, 1.0)).a > 0.0))
+        if (limb(arm) != here && (arm.x != 0.0 || moved(vec2(0.0, 1.0)).a > 0.0))
             col = moved(vec2(0.0));
     }
 
     if (side != 0.0) {
-        highp vec4 behind = add_limb(vec4(0.0), BOTH_LEGS, leg_b);
-        behind.rgb *= FAR_LEG_SHADE;
-        col = over(behind, col);
-        col = add_limb(col, BOTH_LEGS, leg_a);
+        highp vec4 far_leg = add_limb(vec4(0.0), LEG_A, leg_b);
+        far_leg.rgb *= FAR_LEG_SHADE;
+        col = over(far_leg, col);
     } else {
         col = add_limb(col, LEG_B, leg_b);
-        col = add_limb(col, LEG_A, leg_a);
-        col = add_limb(col, ARM_B, arm_b);
     }
+
+    col = add_limb(col, LEG_A, leg_a);
+    col = add_limb(col, ARM_B, arm_b);
     col = add_limb(col, ARM_A, arm_a);
 
-    if (unshaded > 0.5)
+    if (unshaded)
         lightSample = vec3(1.0);
 
     COLOR = col;

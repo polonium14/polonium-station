@@ -1,15 +1,13 @@
 using System.Numerics;
-using Content.Shared._EinsteinEngines.Flight;
 using Content.Shared._Polonium.WalkAnimation;
-using Content.Shared.Buckle.Components;
+using Content.Shared.Buckle;
 using Content.Shared.CCVar;
 using Content.Shared.Conveyor;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.Gravity;
-using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Movement.Components;
-using Content.Shared.Movement.Pulling.Components;
+using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Movement.Sprinting;
 using Content.Shared.Standing;
 using Content.Shared.Throwing;
@@ -19,7 +17,9 @@ using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Client.Utility;
 using Robust.Shared.Configuration;
+using Robust.Shared.Containers;
 using Robust.Shared.Graphics.RSI;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
 namespace Content.Client._Polonium.WalkAnimation;
@@ -33,22 +33,20 @@ public sealed partial class WalkAnimationSystem : EntitySystem
     [Dependency] private IEyeManager _eye = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private PullingSystem _pulling = default!;
+    [Dependency] private SharedBuckleSystem _buckle = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedGravitySystem _gravity = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private StandingStateSystem _standing = default!;
 
-    [Dependency] private EntityQuery<BuckleComponent> _buckleQuery;
     [Dependency] private EntityQuery<ConveyedComponent> _conveyedQuery;
     [Dependency] private EntityQuery<CuffableComponent> _cuffableQuery;
-    [Dependency] private EntityQuery<FlightComponent> _flightQuery;
-    [Dependency] private EntityQuery<HandsComponent> _handsQuery;
     [Dependency] private EntityQuery<HopGaitComponent> _hopQuery;
     [Dependency] private EntityQuery<InputMoverComponent> _moverQuery;
     [Dependency] private EntityQuery<MobMoverComponent> _mobMoverQuery;
-    [Dependency] private EntityQuery<PullableComponent> _pullableQuery;
-    [Dependency] private EntityQuery<PullerComponent> _pullerQuery;
     [Dependency] private EntityQuery<SpriteComponent> _spriteQuery;
     [Dependency] private EntityQuery<SprinterComponent> _sprinterQuery;
     [Dependency] private EntityQuery<ThrownItemComponent> _thrownQuery;
@@ -77,10 +75,17 @@ public sealed partial class WalkAnimationSystem : EntitySystem
     private const float MinFrameDistance = 0.0001f;
     private const float DefaultStepLength = 2f;
     private const float CrawlStepLength = 1f;
-    private const float LimbSwing = 1f;
     private const float SprintLegSwing = 2f;
 
     private bool _enabled;
+
+    private enum WalkGait : byte
+    {
+        None,
+        Crawl,
+        Walk,
+        Sprint,
+    }
 
     public override void Initialize()
     {
@@ -90,8 +95,6 @@ public sealed partial class WalkAnimationSystem : EntitySystem
         SubscribeLocalEvent<WalkAnimationComponent, ComponentShutdown>(OnShutdown);
 
         Subs.CVar(_cfg, CCVars.WalkAnimationEnabled, OnEnabledChanged, true);
-
-        InitializeLayers();
     }
 
     private void OnStartup(Entity<WalkAnimationComponent> ent, ref ComponentStartup args)
@@ -131,52 +134,39 @@ public sealed partial class WalkAnimationSystem : EntitySystem
         var query = EntityQueryEnumerator<WalkAnimationComponent, WalkAnimationStateComponent, SpriteComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var walk, out var state, out var sprite, out var xform))
         {
-            var moved = xform.ParentUid == state.LastParent
-                ? (xform.LocalPosition - state.LastPosition).Length()
-                : 0f;
-
-            state.LastParent = xform.ParentUid;
-            state.LastPosition = xform.LocalPosition;
-
-            var moving = moved is > MinFrameDistance and <= MaxFrameDistance;
-            if (!moving && !state.Active)
+            var moved = GetMoved(state, xform.Coordinates);
+            if (moved == 0f && !state.Active)
                 continue;
 
             var gait = GetGait(uid);
-            if (gait == WalkGait.None)
+            if (gait == WalkGait.None || moved == 0f && HasStopped(state, frameTime))
             {
                 Deactivate((uid, state));
                 continue;
             }
 
-            if (moving)
-            {
-                state.Steps += moved / GetStepLength(uid, gait);
-                state.IdleTime = 0f;
-                state.Active = true;
-                SyncWithFootsteps((uid, state), gait, frameTime);
-            }
-            else
-            {
-                state.IdleTime += frameTime;
-                if (state.IdleTime > StopDelay && FinishStep(state, frameTime))
-                {
-                    Deactivate((uid, state));
-                    continue;
-                }
-            }
+            if (moved != 0f)
+                AddSteps((uid, state), gait, moved, frameTime);
 
             var direction = GetDirection(sprite, _transform.GetWorldRotation(xform));
-            UpdateLayers((uid, walk, state, sprite), GetPose((uid, walk), gait, state.Steps, direction));
+            UpdateLayers((uid, state, sprite), GetPose((uid, walk), gait, state.Steps, direction), walk.LegTop);
         }
+    }
+
+    private static float GetMoved(WalkAnimationStateComponent state, EntityCoordinates coordinates)
+    {
+        var last = state.LastCoordinates;
+        state.LastCoordinates = coordinates;
+        if (coordinates.EntityId != last.EntityId)
+            return 0f;
+
+        var moved = (coordinates.Position - last.Position).Length();
+        return moved is > MinFrameDistance and <= MaxFrameDistance ? moved : 0f;
     }
 
     private WalkGait GetGait(EntityUid uid)
     {
-        if ((MetaData(uid).Flags & MetaDataFlags.InContainer) != 0
-            || _buckleQuery.TryComp(uid, out var buckle) && buckle.Buckled
-            || _flightQuery.TryComp(uid, out var flight) && flight.On
-            || _gravity.IsWeightless(uid))
+        if (_container.IsEntityInContainer(uid) || _buckle.IsBuckled(uid) || _gravity.IsWeightless(uid))
             return WalkGait.None;
 
         var moves = _moverQuery.TryComp(uid, out var mover) && mover is { CanMove: true, HasDirectionalMovement: true };
@@ -184,48 +174,45 @@ public sealed partial class WalkAnimationSystem : EntitySystem
             return moves ? WalkGait.Crawl : WalkGait.None;
 
         // Carried along by something else.
-        if (!moves
-            && (_pullableQuery.TryComp(uid, out var pullable) && pullable.BeingPulled
-                || _thrownQuery.HasComp(uid)
-                || _conveyedQuery.HasComp(uid)))
+        if (!moves && (_pulling.IsPulled(uid) || _thrownQuery.HasComp(uid) || _conveyedQuery.HasComp(uid)))
             return WalkGait.None;
-
-        if (_hopQuery.HasComp(uid))
-            return WalkGait.Hop;
 
         return _sprinterQuery.TryComp(uid, out var sprinter) && sprinter.IsSprinting ? WalkGait.Sprint : WalkGait.Walk;
     }
 
-    /// <summary>
-    /// A step is as long as the distance between two footstep sounds, so a foot lands with every sound.
-    /// </summary>
-    private float GetStepLength(EntityUid uid, WalkGait gait)
+    private void AddSteps(Entity<WalkAnimationStateComponent> ent, WalkGait gait, float moved, float frameTime)
     {
-        if (gait == WalkGait.Crawl)
-            return CrawlStepLength;
+        ent.Comp.IdleTime = 0f;
+        if (gait == WalkGait.Crawl || !_mobMoverQuery.TryComp(ent, out var mobMover))
+        {
+            ent.Comp.Steps += moved / (gait == WalkGait.Crawl ? CrawlStepLength : DefaultStepLength);
+            return;
+        }
 
-        if (!_mobMoverQuery.TryComp(uid, out var mobMover))
-            return DefaultStepLength;
-
-        return _moverQuery.TryComp(uid, out var mover) && !mover.Sprinting
+        // A step is as long as the distance between two footstep sounds, so a foot lands with every sound.
+        var length = _moverQuery.TryComp(ent, out var mover) && !mover.Sprinting
             ? mobMover.StepSoundMoveDistanceWalking
             : mobMover.StepSoundMoveDistanceRunning;
-    }
+        ent.Comp.Steps += moved / length;
 
-    private void SyncWithFootsteps(Entity<WalkAnimationStateComponent> ent, WalkGait gait, float frameTime)
-    {
         // Only the player's own footsteps are predicted, the client does not know when others make a sound.
-        if (ent.Owner != _player.LocalEntity || gait == WalkGait.Crawl || !_mobMoverQuery.TryComp(ent, out var mobMover))
+        if (ent.Owner != _player.LocalEntity)
             return;
 
-        var error = mobMover.StepSoundDistance / GetStepLength(ent, gait) - ent.Comp.Steps;
+        var error = mobMover.StepSoundDistance / length - ent.Comp.Steps;
         error -= MathF.Round(error);
         ent.Comp.Steps += error * MathF.Min(1f, frameTime * SoundSyncRate);
     }
 
-    /// <returns>Whether both feet are on the ground.</returns>
-    private static bool FinishStep(WalkAnimationStateComponent state, float frameTime)
+    /// <summary>
+    /// Lets a mob that no longer moves finish its last step first.
+    /// </summary>
+    private static bool HasStopped(WalkAnimationStateComponent state, float frameTime)
     {
+        state.IdleTime += frameTime;
+        if (state.IdleTime <= StopDelay)
+            return false;
+
         var end = MathF.Ceiling(state.Steps);
         state.Steps = MathF.Min(end, state.Steps + frameTime * FinishRate);
         return state.Steps >= end;
@@ -249,7 +236,7 @@ public sealed partial class WalkAnimationSystem : EntitySystem
         var lift = MathF.Sin((steps - step) * MathF.PI);
         var pose = new WalkPose { Direction = direction };
 
-        if (gait == WalkGait.Hop && _hopQuery.TryComp(ent, out var hop))
+        if (gait != WalkGait.Crawl && _hopQuery.TryComp(ent, out var hop))
         {
             pose.Body = new Vector2(0f, lift * hop.Height * EyeManager.PixelsPerMeter);
             pose.Tilt = lift * (even ? hop.Tilt : -hop.Tilt);
@@ -257,10 +244,13 @@ public sealed partial class WalkAnimationSystem : EntitySystem
         }
 
         // Limbs move by whole pixels, anything else would blur the pixel art.
-        var arms = ent.Comp.Arms && !ArmsBusy(ent) ? MathF.Round(lift * LimbSwing) : 0f;
-        var legs = ent.Comp.Legs ? MathF.Round(lift * (gait == WalkGait.Sprint ? SprintLegSwing : LimbSwing)) : 0f;
+        var swing = MathF.Round(lift);
+        var arms = swing != 0f && ent.Comp.Arms && !ArmsBusy(ent) ? swing : 0f;
+        var legs = gait == WalkGait.Sprint ? MathF.Round(lift * SprintLegSwing) : swing;
+        if (!ent.Comp.Legs)
+            legs = 0f;
         if (ent.Comp.Bob)
-            pose.Body = new Vector2(0f, MathF.Round(lift * LimbSwing));
+            pose.Body = new Vector2(0f, swing);
 
         if (direction is RsiDirection.East or RsiDirection.West)
         {
@@ -285,8 +275,7 @@ public sealed partial class WalkAnimationSystem : EntitySystem
 
     private bool ArmsBusy(EntityUid uid)
     {
-        if (_cuffableQuery.TryComp(uid, out var cuffable) && !cuffable.CanStillInteract
-            || _pullerQuery.TryComp(uid, out var puller) && puller.Pulling != null)
+        if (_pulling.IsPulling(uid) || _cuffableQuery.TryComp(uid, out var cuffable) && !cuffable.CanStillInteract)
             return true;
 
         foreach (var held in _hands.EnumerateHeld(uid))

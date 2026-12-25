@@ -5,7 +5,6 @@ using Content.Client._Polonium.WalkAnimation;
 using Content.IntegrationTests.Tests.Movement;
 using Content.Shared._Polonium.WalkAnimation;
 using Content.Shared.Inventory;
-using Content.Shared.Item.ItemToggle;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.GameObjects;
@@ -23,7 +22,6 @@ public sealed class WalkAnimationTest : MovementTest
     /// <summary>
     /// The animation borrows the sprite layers of a mob and must give every one of them back unchanged.
     /// </summary>
-    [Test]
     [TestCase(false)]
     [TestCase(true)]
     public async Task SpriteIsUnchangedAfterWalking(bool hop)
@@ -32,7 +30,7 @@ public sealed class WalkAnimationTest : MovementTest
         await Equip("ClothingHandsGlovesLatex", "gloves");
         var shoes = await Equip("ClothingShoesClown", "shoes");
         if (hop)
-            await Server.WaitAssertion(() => Assert.That(SEntMan.System<ItemToggleSystem>().TryActivate(shoes, SPlayer)));
+            await Server.WaitAssertion(() => Assert.That(ItemToggleSys.TryActivate(shoes, SPlayer)));
 
         await RunTicks(10);
         var before = await GetLayers();
@@ -61,7 +59,7 @@ public sealed class WalkAnimationTest : MovementTest
         var shoes = await Equip("ClothingShoesClown", "shoes");
         AssertComp<HopGaitComponent>(false, Player);
 
-        await Server.WaitAssertion(() => Assert.That(SEntMan.System<ItemToggleSystem>().TryActivate(shoes, SPlayer)));
+        await Server.WaitAssertion(() => Assert.That(ItemToggleSys.TryActivate(shoes, SPlayer)));
         await RunTicks(5);
         AssertComp<HopGaitComponent>(true, Player);
         Assert.That(CEntMan.HasComponent<HopGaitComponent>(CPlayer));
@@ -74,13 +72,10 @@ public sealed class WalkAnimationTest : MovementTest
 
     private async Task<EntityUid> Equip(EntProtoId id, string slot)
     {
-        var item = EntityUid.Invalid;
+        EntityUid? item = null;
         await Server.WaitAssertion(() =>
-        {
-            item = SEntMan.SpawnAtPosition(id, SEntMan.GetCoordinates(PlayerCoords));
-            Assert.That(SEntMan.System<InventorySystem>().TryEquip(SPlayer, item, slot, force: true));
-        });
-        return item;
+            Assert.That(SEntMan.System<InventorySystem>().SpawnItemInSlot(SPlayer, slot, id, out item, force: true)));
+        return item!.Value;
     }
 
     // Integration tests run no frames, only ticks.
@@ -95,7 +90,7 @@ public sealed class WalkAnimationTest : MovementTest
         var layers = new List<(Vector2, Angle, string, ShaderInstance)>();
         await Client.WaitPost(() =>
         {
-            foreach (var layer in CEntMan.GetComponent<SpriteComponent>(CPlayer).AllLayers.Cast<SpriteComponent.Layer>())
+            foreach (var layer in CEntMan.GetComponent<SpriteComponent>(CPlayer).LayerData)
             {
                 layers.Add((layer.Offset, layer.Rotation, layer.ShaderPrototype?.Id, layer.Shader));
             }

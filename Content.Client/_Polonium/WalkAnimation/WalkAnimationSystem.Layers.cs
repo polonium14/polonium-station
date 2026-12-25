@@ -1,7 +1,7 @@
+using System.Linq;
 using System.Numerics;
 using Content.Client.DisplacementMap;
-using Content.Shared._Polonium.WalkAnimation;
-using Content.Shared.DisplacementMap;
+using Content.Client.Inventory;
 using Content.Shared.Hands.Components;
 using Content.Shared.Humanoid;
 using Robust.Client.GameObjects;
@@ -13,278 +13,237 @@ namespace Content.Client._Polonium.WalkAnimation;
 
 public sealed partial class WalkAnimationSystem
 {
-    private static readonly ProtoId<ShaderPrototype> Shader = "PoloniumWalkAnimation";
-    private static readonly ProtoId<ShaderPrototype> Displaced = "DisplacedDraw";
+    [Dependency] private EntityQuery<HandsComponent> _handsQuery;
+    [Dependency] private EntityQuery<InventorySlotsComponent> _slotsQuery;
 
-    /// <summary>
-    /// Clothing slots in the sprite. The layers between two slots or body parts belong to the first of them.
-    /// </summary>
+    private static readonly ProtoId<ShaderPrototype> WalkShader = "PoloniumWalkAnimation";
+    private static readonly ProtoId<ShaderPrototype> Displaced = "DisplacedDraw";
+    private static readonly ProtoId<ShaderPrototype> Shaded = "shaded";
+
     private static readonly Dictionary<string, WalkPart> SlotParts = new()
     {
         { "jumpsuit", WalkPart.Torso },
         { "outerClothing", WalkPart.Torso },
         { "gloves", WalkPart.Gloves },
         { "shoes", WalkPart.Shoes },
-        { "ears", WalkPart.Still },
-        { "eyes", WalkPart.Still },
-        { "belt", WalkPart.Still },
-        { "id", WalkPart.Still },
-        { "back", WalkPart.Still },
-        { "neck", WalkPart.Still },
-        { "suitstorage", WalkPart.Still },
-        { "mask", WalkPart.Still },
-        { "head", WalkPart.Still },
-        { "pocket1", WalkPart.Still },
-        { "pocket2", WalkPart.Still },
     };
 
-    private readonly List<(Enum Key, WalkPart Part)> _bodyParts = new();
-    private readonly List<WalkPart?> _parts = new();
-    private readonly List<SpriteComponent.Layer> _gone = new();
     private readonly Stack<ShaderInstance> _shaders = new();
 
-    private void InitializeLayers()
+    private void UpdateLayers(Entity<WalkAnimationStateComponent, SpriteComponent> ent, WalkPose pose, int legTop)
     {
-        foreach (var layer in Enum.GetValues<HumanoidVisualLayers>())
+        var (uid, state, sprite) = ent;
+        var changed = pose != state.Pose;
+        state.Pose = pose;
+
+        // Clothes and held items that change on the way always come with new layers.
+        if (!HasSameLayers(state.Layers, sprite.LayerData))
         {
-            _bodyParts.Add((layer, GetBodyPart(layer)));
+            BorrowLayers((uid, sprite), state.Layers);
+            changed = true;
+        }
+
+        for (var i = 0; i < state.Layers.Count; i++)
+        {
+            var walked = state.Layers[i];
+            MoveLayer(walked, pose, changed);
+            UpdateShader(sprite, i, walked, pose, legTop, changed);
         }
     }
 
-    private static WalkPart GetBodyPart(HumanoidVisualLayers layer)
+    private static bool HasSameLayers(List<WalkLayer> walked, IReadOnlyList<SpriteComponent.Layer> layers)
     {
-        return layer switch
+        if (walked.Count != layers.Count)
+            return false;
+
+        for (var i = 0; i < walked.Count; i++)
         {
-            HumanoidVisualLayers.Chest => WalkPart.Torso,
-            HumanoidVisualLayers.UndergarmentTop => WalkPart.Torso,
-            HumanoidVisualLayers.UndergarmentBottom => WalkPart.Torso,
-            HumanoidVisualLayers.RArm => WalkPart.RightArm,
-            HumanoidVisualLayers.RHand => WalkPart.RightArm,
-            HumanoidVisualLayers.LArm => WalkPart.LeftArm,
-            HumanoidVisualLayers.LHand => WalkPart.LeftArm,
-            HumanoidVisualLayers.RLeg => WalkPart.RightLeg,
-            HumanoidVisualLayers.RFoot => WalkPart.RightLeg,
-            HumanoidVisualLayers.LLeg => WalkPart.LeftLeg,
-            HumanoidVisualLayers.LFoot => WalkPart.LeftLeg,
+            if (walked[i].Layer != layers[i])
+                return false;
+        }
+
+        return true;
+    }
+
+    private void BorrowLayers(Entity<SpriteComponent> sprite, List<WalkLayer> layers)
+    {
+        var known = layers.ToDictionary(walked => walked.Layer);
+        var parts = GetParts(sprite);
+
+        layers.Clear();
+        for (var i = 0; i < parts.Count; i++)
+        {
+            var layer = sprite.Comp.LayerData[i];
+            layers.Add(known.Remove(layer, out var walked) ? walked : new WalkLayer(layer, parts[i]));
+        }
+
+        foreach (var gone in known.Values)
+        {
+            ReturnShader(gone);
+        }
+    }
+
+    private List<WalkPart> GetParts(Entity<SpriteComponent> sprite)
+    {
+        var parts = Enumerable.Repeat(WalkPart.None, sprite.Comp.LayerData.Count).ToList();
+        foreach (var layer in Enum.GetValues<HumanoidVisualLayers>())
+        {
+            if (_sprite.LayerMapTryGet(sprite.AsNullable(), layer, out var index, false))
+                parts[index] = GetBodyPart(layer);
+        }
+
+        // Markings and damage are drawn right after the body part they belong to.
+        for (var i = 1; i < parts.Count; i++)
+        {
+            if (parts[i] == WalkPart.None)
+                parts[i] = parts[i - 1];
+        }
+
+        if (_slotsQuery.TryComp(sprite, out var slots))
+        {
+            foreach (var (slot, keys) in slots.VisualLayerKeys)
+            {
+                SetParts(sprite, parts, keys, SlotParts.GetValueOrDefault(slot, WalkPart.Still));
+            }
+        }
+
+        if (_handsQuery.TryComp(sprite, out var hands))
+        {
+            foreach (var (location, keys) in hands.RevealedLayers)
+            {
+                SetParts(sprite, parts, keys, GetHeldPart(location));
+            }
+        }
+
+        return parts;
+    }
+
+    private void SetParts(Entity<SpriteComponent> sprite, List<WalkPart> parts, HashSet<string> keys, WalkPart part)
+    {
+        foreach (var key in keys)
+        {
+            if (_sprite.LayerMapTryGet(sprite.AsNullable(), key, out var index, false))
+                parts[index] = part;
+        }
+    }
+
+    private static WalkPart GetHeldPart(HandLocation location)
+    {
+        return location switch
+        {
+            HandLocation.Right => WalkPart.RightArm,
+            HandLocation.Left => WalkPart.LeftArm,
             _ => WalkPart.Still,
         };
     }
 
-    /// <summary>
-    /// Fills <see cref="_parts"/> with the part shown by every layer of the sprite.
-    /// </summary>
-    private void GetParts(Entity<SpriteComponent> sprite)
+    private static WalkPart GetBodyPart(HumanoidVisualLayers layer)
     {
-        _parts.Clear();
-        while (_sprite.LayerExists(sprite.AsNullable(), _parts.Count))
+        switch (layer)
         {
-            _parts.Add(null);
+            case HumanoidVisualLayers.Chest:
+            case HumanoidVisualLayers.UndergarmentTop:
+            case HumanoidVisualLayers.UndergarmentBottom:
+                return WalkPart.Torso;
+            case HumanoidVisualLayers.RArm:
+            case HumanoidVisualLayers.RHand:
+                return WalkPart.RightArm;
+            case HumanoidVisualLayers.LArm:
+            case HumanoidVisualLayers.LHand:
+                return WalkPart.LeftArm;
+            case HumanoidVisualLayers.RLeg:
+            case HumanoidVisualLayers.RFoot:
+                return WalkPart.RightLeg;
+            case HumanoidVisualLayers.LLeg:
+            case HumanoidVisualLayers.LFoot:
+                return WalkPart.LeftLeg;
+            default:
+                return WalkPart.Still;
         }
+    }
 
-        foreach (var (key, part) in _bodyParts)
-        {
-            if (_sprite.LayerMapTryGet(sprite.AsNullable(), key, out var index, false))
-                _parts[index] = part;
-        }
-
-        foreach (var (key, part) in SlotParts)
-        {
-            if (_sprite.LayerMapTryGet(sprite.AsNullable(), key, out var index, false))
-                _parts[index] = part;
-        }
-
-        var current = WalkPart.Still;
-        for (var i = 0; i < _parts.Count; i++)
-        {
-            current = _parts[i] ?? current;
-            _parts[i] = current;
-        }
-
-        if (!_handsQuery.TryComp(sprite, out var hands))
+    private void MoveLayer(WalkLayer walked, WalkPose pose, bool changed)
+    {
+        var layer = walked.Layer;
+        if (!changed && layer.Offset == walked.Offset && layer.Rotation == walked.Rotation)
             return;
 
-        SetHeldParts(sprite, hands, HandLocation.Right, WalkPart.RightArm);
-        SetHeldParts(sprite, hands, HandLocation.Left, WalkPart.LeftArm);
-    }
-
-    private void SetHeldParts(Entity<SpriteComponent> sprite, HandsComponent hands, HandLocation location, WalkPart part)
-    {
-        IReadOnlyDictionary<HandLocation, HashSet<string>> revealed = hands.RevealedLayers;
-        if (!revealed.TryGetValue(location, out var keys))
-            return;
-
-        foreach (var key in keys)
-        {
-            if (_sprite.LayerMapTryGet(sprite.AsNullable(), key, out var index, false))
-                _parts[index] = part;
-        }
-    }
-
-    private void UpdateLayers(Entity<WalkAnimationComponent, WalkAnimationStateComponent, SpriteComponent> ent, WalkPose pose)
-    {
-        var (uid, walk, state, sprite) = ent;
-        var changed = pose != state.Pose;
-        state.Pose = pose;
-
-        GetParts((uid, sprite));
-        for (var i = 0; i < _parts.Count; i++)
-        {
-            if (!_sprite.TryGetLayer((uid, sprite), i, out var layer, false))
-                continue;
-
-            if (!state.Layers.TryGetValue(layer, out var walked))
-            {
-                walked = new WalkLayer
-                {
-                    BaseOffset = layer.Offset,
-                    Offset = layer.Offset,
-                    BaseRotation = layer.Rotation,
-                    Rotation = layer.Rotation,
-                };
-                state.Layers.Add(layer, walked);
-            }
-
-            walked.Seen = true;
-            var part = _parts[i] ?? WalkPart.Still;
-            MoveLayer(layer, walked, pose, GetLimbOffset(part, pose));
-
-            if (part is WalkPart.Torso or WalkPart.Gloves or WalkPart.Shoes)
-                UpdateShader(sprite, i, layer, walked, part, walk.LegTop, pose, changed);
-        }
-
-        foreach (var (layer, walked) in state.Layers)
-        {
-            if (!walked.Seen)
-                _gone.Add(layer);
-
-            walked.Seen = false;
-        }
-
-        foreach (var layer in _gone)
-        {
-            ReturnShader(state.Layers[layer]);
-            state.Layers.Remove(layer);
-        }
-
-        _gone.Clear();
-    }
-
-    private static Vector2 GetLimbOffset(WalkPart part, WalkPose pose)
-    {
-        var rightIsA = pose.Direction is RsiDirection.South or RsiDirection.East;
-        return part switch
-        {
-            WalkPart.RightArm => rightIsA ? pose.ArmA : pose.ArmB,
-            WalkPart.LeftArm => rightIsA ? pose.ArmB : pose.ArmA,
-            WalkPart.RightLeg => rightIsA ? pose.LegA : pose.LegB,
-            WalkPart.LeftLeg => rightIsA ? pose.LegB : pose.LegA,
-            _ => Vector2.Zero,
-        };
-    }
-
-    private void MoveLayer(SpriteComponent.Layer layer, WalkLayer walked, WalkPose pose, Vector2 limb)
-    {
         // Something else moved the layer in the meantime.
         if (!layer.Offset.EqualsApprox(walked.Offset))
             walked.BaseOffset = layer.Offset;
         if (!layer.Rotation.EqualsApprox(walked.Rotation))
             walked.BaseRotation = layer.Rotation;
 
-        walked.Offset = pose.Tilt.RotateVec(walked.BaseOffset + limb / EyeManager.PixelsPerMeter)
-                        + pose.Body / EyeManager.PixelsPerMeter;
+        var limb = pose.GetLimbOffset(walked.Part) / EyeManager.PixelsPerMeter;
+        walked.Offset = pose.Tilt.RotateVec(walked.BaseOffset + limb) + pose.Body / EyeManager.PixelsPerMeter;
         walked.Rotation = walked.BaseRotation + pose.Tilt;
         _sprite.LayerSetOffset(layer, walked.Offset);
         _sprite.LayerSetRotation(layer, walked.Rotation);
     }
 
-    private void UpdateShader(
-        SpriteComponent sprite,
-        int index,
-        SpriteComponent.Layer layer,
-        WalkLayer walked,
-        WalkPart part,
-        int legTop,
-        WalkPose pose,
-        bool changed)
+    private void UpdateShader(SpriteComponent sprite, int index, WalkLayer walked, WalkPose pose, int legTop, bool changed)
     {
-        if (walked.Shader == null || layer.Shader != walked.Shader)
+        // A shader of its own costs every layer a draw call, so it only stays on while a limb is off its place.
+        if (!pose.Splits(walked.Part))
         {
-            if (layer.Blank || !pose.LimbsMove || !TryGetShaderMode(layer, out var displaced, out var unshaded))
+            RestoreShader(sprite, index, walked);
+            return;
+        }
+
+        if (!walked.HasWalkShader)
+        {
+            if (!TryAttachShader(sprite, index, walked, legTop))
                 return;
 
-            walked.BaseShader = layer.Shader;
-            walked.BaseShaderPrototype = layer.ShaderPrototype;
-            walked.Shader ??= _shaders.TryPop(out var used) ? used : _proto.Index(Shader).InstanceUnique();
-            walked.Shader.SetParameter("part", (float) (part - WalkPart.Torso));
-            walked.Shader.SetParameter("leg_top", (float) legTop);
-            walked.Shader.SetParameter("size", (Vector2) (layer.ActualRsi?.Size ?? layer.Texture!.Size));
-            walked.Shader.SetParameter("displaced", displaced ? 1f : 0f);
-            walked.Shader.SetParameter("unshaded", unshaded ? 1f : 0f);
-
-            // The engine drops the shader of a layer whose prototype is "unshaded".
-            sprite.LayerSetShader(index, walked.Shader, displaced ? layer.ShaderPrototype?.Id : null);
             changed = true;
         }
 
-        if (!changed)
+        if (!changed || walked.Shader is not { } shader)
             return;
 
-        walked.Shader.SetParameter("side", pose.Direction switch
+        shader.SetParameter("side", pose.Direction switch
         {
             RsiDirection.East => 1f,
             RsiDirection.West => -1f,
             _ => 0f,
         });
-        walked.Shader.SetParameter("arm_a", pose.ArmA);
-        walked.Shader.SetParameter("arm_b", pose.ArmB);
-        walked.Shader.SetParameter("leg_a", pose.LegA);
-        walked.Shader.SetParameter("leg_b", pose.LegB);
+        shader.SetParameter("arm_a", pose.ArmA);
+        shader.SetParameter("arm_b", pose.ArmB);
+        shader.SetParameter("leg_a", pose.LegA);
+        shader.SetParameter("leg_b", pose.LegB);
     }
 
-    /// <summary>
-    /// The walk shader takes over the shaders it knows. Layers with any other shader keep it and stay still.
-    /// </summary>
-    private static bool TryGetShaderMode(SpriteComponent.Layer layer, out bool displaced, out bool unshaded)
+    private bool TryAttachShader(SpriteComponent sprite, int index, WalkLayer walked, int legTop)
     {
-        displaced = layer.ShaderPrototype == Displaced || layer.ShaderPrototype == DisplacementMapSystem.DisplacedUnshaded;
-        unshaded = layer.ShaderPrototype == SpriteSystem.UnshadedId || layer.ShaderPrototype == DisplacementMapSystem.DisplacedUnshaded;
-        return displaced || unshaded || layer.Shader == null;
+        var layer = walked.Layer;
+        if (layer.Blank || layer.CopyToShaderParameters != null)
+            return false;
+
+        var prototype = layer.ShaderPrototype;
+        var displaced = prototype == Displaced || prototype == DisplacementMapSystem.DisplacedUnshaded;
+        var unshaded = prototype == SpriteSystem.UnshadedId || prototype == DisplacementMapSystem.DisplacedUnshaded;
+
+        // The walk shader can't stand in for any other one, such a layer stays still.
+        if (!displaced && !unshaded && prototype != Shaded && layer.Shader != null)
+            return false;
+
+        walked.BaseShader = layer.Shader;
+        walked.BaseShaderPrototype = prototype;
+        walked.Shader ??= _shaders.TryPop(out var used) ? used : _proto.Index(WalkShader).InstanceUnique();
+        walked.Shader.SetParameter("part", (float) (walked.Part - WalkPart.Torso));
+        walked.Shader.SetParameter("leg_top", (float) legTop);
+        walked.Shader.SetParameter("size", (Vector2) layer.PixelSize);
+        walked.Shader.SetParameter("displaced", displaced);
+        walked.Shader.SetParameter("unshaded", unshaded);
+
+        // The engine drops the shader of a layer whose prototype is "unshaded".
+        sprite.LayerSetShader(index, walked.Shader, displaced ? prototype?.Id : null);
+        return true;
     }
 
-    private void Deactivate(Entity<WalkAnimationStateComponent> ent)
+    private static void RestoreShader(SpriteComponent sprite, int index, WalkLayer walked)
     {
-        if (!ent.Comp.Active)
-            return;
-
-        ent.Comp.Active = false;
-        ent.Comp.Pose = default;
-        ent.Comp.Steps = MathF.Ceiling(ent.Comp.Steps) % 2;
-
-        if (_spriteQuery.TryComp(ent, out var sprite))
-        {
-            for (var i = 0; _sprite.TryGetLayer((ent, sprite), i, out var layer, false); i++)
-            {
-                if (ent.Comp.Layers.TryGetValue(layer, out var walked))
-                    RestoreLayer(sprite, i, layer, walked);
-            }
-        }
-
-        foreach (var walked in ent.Comp.Layers.Values)
-        {
-            ReturnShader(walked);
-        }
-
-        ent.Comp.Layers.Clear();
-    }
-
-    private void RestoreLayer(SpriteComponent sprite, int index, SpriteComponent.Layer layer, WalkLayer walked)
-    {
-        if (layer.Offset.EqualsApprox(walked.Offset))
-            _sprite.LayerSetOffset(layer, walked.BaseOffset);
-        if (layer.Rotation.EqualsApprox(walked.Rotation))
-            _sprite.LayerSetRotation(layer, walked.BaseRotation);
-
-        if (walked.Shader == null || layer.Shader != walked.Shader)
+        if (!walked.HasWalkShader)
             return;
 
         if (walked.BaseShaderPrototype == SpriteSystem.UnshadedId)
@@ -295,9 +254,42 @@ public sealed partial class WalkAnimationSystem
 
     private void ReturnShader(WalkLayer walked)
     {
-        if (walked.Shader != null)
-            _shaders.Push(walked.Shader);
+        if (walked.Shader is { } shader)
+            _shaders.Push(shader);
+    }
 
-        walked.Shader = null;
+    private void Deactivate(Entity<WalkAnimationStateComponent> ent)
+    {
+        if (!ent.Comp.Active)
+            return;
+
+        if (_spriteQuery.TryComp(ent, out var sprite))
+            RestoreLayers(sprite, ent.Comp.Layers);
+
+        foreach (var walked in ent.Comp.Layers)
+        {
+            ReturnShader(walked);
+        }
+
+        ent.Comp.Layers.Clear();
+        ent.Comp.Steps = MathF.Ceiling(ent.Comp.Steps) % 2;
+    }
+
+    private void RestoreLayers(SpriteComponent sprite, List<WalkLayer> layers)
+    {
+        var borrowed = layers.ToDictionary(walked => walked.Layer);
+        for (var i = 0; i < sprite.LayerData.Count; i++)
+        {
+            var layer = sprite.LayerData[i];
+            if (!borrowed.TryGetValue(layer, out var walked))
+                continue;
+
+            if (layer.Offset.EqualsApprox(walked.Offset))
+                _sprite.LayerSetOffset(layer, walked.BaseOffset);
+            if (layer.Rotation.EqualsApprox(walked.Rotation))
+                _sprite.LayerSetRotation(layer, walked.BaseRotation);
+
+            RestoreShader(sprite, i, walked);
+        }
     }
 }
