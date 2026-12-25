@@ -44,6 +44,7 @@ public sealed class ResearchExperimentTest : GameTest
     };
 
     private static readonly EntProtoId ScannerProto = "ExperimentScanner";
+    private static readonly EntProtoId HumanCorpseProto = "SalvageHumanCorpse";
     private const int PlentyOfPoints = 10_000_000;
 
     private ResearchExperimentSystem Experiments => SEntMan.System<ResearchExperimentSystem>();
@@ -200,6 +201,89 @@ public sealed class ResearchExperimentTest : GameTest
             Assert.That(GetArsenal(console)!.Experiment, Is.EqualTo(experiment));
             Assert.That(Experiments.TryScan(server, first, server), Is.False, "An object counted in two experiments.");
             Assert.That(Experiments.TryScan(server, sameKind, server), "A new object of a known kind did not count in the next experiment.");
+        });
+    }
+
+    /// <summary>
+    /// Turning the tree on during a round must not leave experiments on technologies that it locks or hides.
+    /// </summary>
+    [Test]
+    public async Task ExperimentsFollowTreeMode()
+    {
+        await OverrideCVar(Side.Server, CCVars.ResearchTreeMode, (int) ResearchTreeMode.Disabled);
+        var map = await Pair.CreateTestMap();
+        EntityUid treeConsole = default, console = default;
+        await Server.WaitAssertion(() =>
+        {
+            (var server, treeConsole, console) = Spawn(map.GridCoords);
+            Research.ModifyServerPoints(server, PlentyOfPoints);
+        });
+
+        await OverrideCVar(Side.Server, CCVars.ResearchTreeMode, (int) ResearchTreeMode.Hidden);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(GetEntries(console), Is.Not.Empty);
+            foreach (var entry in GetEntries(console))
+            {
+                Assert.That(Research.CanServerUnlockTechnology(treeConsole, SProtoMan.Index(entry.Technology)), $"{entry.Technology} cannot be researched.");
+            }
+        });
+    }
+
+    /// <summary>
+    /// An experiment with nothing left to make cheaper is dropped with its progress. Its objects have to count again later.
+    /// </summary>
+    [Test]
+    public async Task DroppedExperimentReleasesObjects()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var (server, _, console) = Spawn(map.GridCoords);
+            var experiment = GetArsenal(console)!.Experiment;
+            var first = SEntMan.SpawnAtPosition(Samples[experiment][0], map.GridCoords);
+            Assert.That(Experiments.TryScan(server, first, server));
+
+            // An empty database supports no disciplines.
+            SEntMan.RemoveComponent<TechnologyDatabaseComponent>(server);
+            SEntMan.AddComponent<TechnologyDatabaseComponent>(server);
+            Experiments.Refresh(server);
+            Assert.That(GetEntries(console), Is.Empty);
+
+            SEntMan.AddComponents(server, new ComponentRegistry { ["TechnologyDatabase"] = SProtoMan.Index(ServerProto).Components["TechnologyDatabase"] });
+            Experiments.Refresh(server);
+
+            // Arsenal has two experiments, so the first one comes back after the other.
+            ScanArsenal(server, console, map.GridCoords);
+            Assert.That(GetArsenal(console)!.Experiment, Is.EqualTo(experiment));
+            Assert.That(Experiments.TryScan(server, first, server), "An object of the dropped experiment did not count again.");
+        });
+    }
+
+    [Test]
+    public async Task SpeciesCountOnce()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            // Experiments are random, so try servers until one asks for species.
+            for (var i = 0; i < 100; i++)
+            {
+                var (server, treeConsole, console) = Spawn(map.GridCoords);
+                if (GetEntries(console).Any(e => e.Experiment == "Species"))
+                {
+                    Assert.That(Experiments.TryScan(server, SEntMan.SpawnAtPosition(Samples["Species"][0], map.GridCoords), server));
+                    Assert.That(Experiments.TryScan(server, SEntMan.SpawnAtPosition(HumanCorpseProto, map.GridCoords), server), Is.False, "Two humans counted as two species.");
+                    Assert.That(Experiments.TryScan(server, SEntMan.SpawnAtPosition(Samples["Species"][1], map.GridCoords), server));
+                    return;
+                }
+
+                SEntMan.DeleteEntity(console);
+                SEntMan.DeleteEntity(treeConsole);
+                SEntMan.DeleteEntity(server);
+            }
+
+            Assert.Fail("No server asked for species.");
         });
     }
 

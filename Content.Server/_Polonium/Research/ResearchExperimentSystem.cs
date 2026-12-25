@@ -3,6 +3,7 @@ using Content.Server.Administration.Logs;
 using Content.Server.Research.Systems;
 using Content.Shared._Polonium.Research;
 using Content.Shared.Database;
+using Content.Shared.Humanoid;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Research.Components;
@@ -121,6 +122,7 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
             if (technologies.Count == 0)
             {
                 server.Comp.Active.Remove(active);
+                server.Comp.Scanned.ExceptWith(active.Kinds.Values); // The progress is lost, so these can count again
                 continue;
             }
 
@@ -185,8 +187,9 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
             return false;
         }
 
-        var kind = Prototype(target)?.ID ?? string.Empty;
-        fitting.RemoveAll(a => !a.Kinds.Add(kind));
+        // One species can have several prototypes, for example a human and a human corpse from a wreck.
+        var kind = CompOrNull<HumanoidProfileComponent>(target)?.Species.Id ?? Prototype(target)?.ID ?? string.Empty;
+        fitting.RemoveAll(a => !a.Kinds.TryAdd(kind, target));
         if (fitting.Count == 0)
         {
             _popup.PopupEntity(Loc.GetString("research-experiment-popup-same-kind"), target, user);

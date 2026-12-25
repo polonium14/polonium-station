@@ -52,6 +52,7 @@ public sealed partial class ResearchTreeSystem : EntitySystem
             while (servers.MoveNext(out var uid, out _, out var database))
             {
                 _research.UpdateTechnologyCards(uid, database);
+                _experiments.Refresh(uid); // They may point at technologies that cannot be bought or seen now
             }
 
             // The tree and the cards have different windows.

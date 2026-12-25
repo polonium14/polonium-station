@@ -50,9 +50,9 @@ public sealed class ActiveResearchExperiment(ResearchExperimentPrototype experim
     public ProtoId<TechnologyPrototype> Technology = technology;
 
     /// <summary>
-    /// Entity prototypes scanned so far.
+    /// Entity prototypes or species scanned so far, with the object that counted.
     /// </summary>
-    public readonly HashSet<string> Kinds = new();
+    public readonly Dictionary<string, EntityUid> Kinds = new();
 }
 
 /// <summary>
