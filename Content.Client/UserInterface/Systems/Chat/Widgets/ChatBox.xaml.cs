@@ -238,6 +238,7 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
         {
             ChatInput.Input.ReleaseKeyboardFocus();
             ChatInput.Input.Clear();
+            _controller.UpdateSelectedChannel(this);
             args.Handle();
             return;
         }

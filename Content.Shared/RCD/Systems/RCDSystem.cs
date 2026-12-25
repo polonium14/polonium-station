@@ -156,7 +156,8 @@ public partial class RCDSystem : EntitySystem
             return;
 
         // Update cached prototype if required
-        UpdateCachedPrototype(uid, component);
+        if (!UpdateCachedPrototype(uid, component))
+            return;
 
         var displayName = GetPrototypeName(component.CachedPrototype);
 
@@ -177,6 +178,9 @@ public partial class RCDSystem : EntitySystem
 
         var user = args.User;
         var location = args.ClickLocation;
+
+        if (!UpdateCachedPrototype(uid, component))
+            return;
 
         // Initial validity checks
         if (!location.IsValid(EntityManager))
@@ -260,7 +264,7 @@ public partial class RCDSystem : EntitySystem
 
         // Try to start the do after
         var effect = Spawn(effectPrototype, mapGridData.Value.Location);
-        var ev = new RCDDoAfterEvent(GetNetCoordinates(mapGridData.Value.Location), component.ConstructionDirection, component.ProtoId, cost, GetNetEntity(effect), pipeLayer);
+        var ev = new RCDDoAfterEvent(GetNetCoordinates(mapGridData.Value.Location), component.ConstructionDirection, component.CachedPrototype, cost, GetNetEntity(effect), pipeLayer);
 
         var doAfterArgs = new DoAfterArgs(EntityManager, user, delay, ev, uid, target: args.Target, used: uid)
         {
@@ -376,7 +380,8 @@ public partial class RCDSystem : EntitySystem
     public bool IsRCDOperationStillValid(EntityUid uid, RCDComponent component, MapGridData mapGridData, EntityUid? target, EntityUid user, bool popMsgs = true)
     {
         // Update cached prototype if required
-        UpdateCachedPrototype(uid, component);
+        if (!UpdateCachedPrototype(uid, component))
+            return false;
 
         // Check that the RCD has enough ammo to get the job done
         TryComp<LimitedChargesComponent>(uid, out var charges);
@@ -611,7 +616,7 @@ public partial class RCDSystem : EntitySystem
         if (!_net.IsServer)
             return;
 
-        if (component.CachedPrototype.Prototype == null)
+        if (component.CachedPrototype?.Prototype == null)
             return;
 
         switch (component.CachedPrototype.Mode)
@@ -751,14 +756,13 @@ public partial class RCDSystem : EntitySystem
         return boundingPolygon.ComputeAABB(boundingTransform, 0).Intersects(fixture.Shape.ComputeAABB(entXform, 0));
     }
 
-    public void UpdateCachedPrototype(EntityUid uid, RCDComponent component)
+    public bool UpdateCachedPrototype(EntityUid uid, RCDComponent component)
     {
-        if (component.ProtoId.Id != component.CachedPrototype?.Prototype ||
-            (component.CachedPrototype?.MirrorPrototype != null &&
-             component.ProtoId.Id!= component.CachedPrototype?.MirrorPrototype))
-        {
-            component.CachedPrototype = _protoManager.Index(component.ProtoId);
-        }
+        if (component.ProtoId is not { } protoId || !_protoManager.TryIndex(protoId, out var prototype))
+            return false;
+
+        component.CachedPrototype = prototype;
+        return true;
     }
 
     #endregion

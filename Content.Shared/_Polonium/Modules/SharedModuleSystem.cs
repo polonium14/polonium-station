@@ -309,8 +309,14 @@ public abstract partial class SharedModuleSystem : EntitySystem
         if (!Resolve(ent.Owner, ref ent.Comp))
             return false;
 
+        return TryGetContainerUser(ent.Comp.Container, out user);
+    }
+
+    [PublicAPI]
+    public bool TryGetContainerUser(EntityUid container, [NotNullWhen(true)] out EntityUid? user)
+    {
         var ev = new ModuleGetUserEvent();
-        RaiseLocalEvent(ent.Comp.Container, ev);
+        RaiseLocalEvent(container, ev);
 
         user = ev.User;
         return ev.User != null;

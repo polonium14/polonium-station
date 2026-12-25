@@ -115,6 +115,7 @@ public sealed partial class StampCollection : Container
                 childCenter = new Vector2(cx, cy);
             }
 
+            childHePage = Vector2.Min(childHePage, controlBox.Size * 0.5f);
             var clampedCenter = Clamp(Shrink(controlBox, childHePage), childCenter);
             var finalPosition = stamp.HasExplicitTransform
                 ? clampedCenter - childHeLocal

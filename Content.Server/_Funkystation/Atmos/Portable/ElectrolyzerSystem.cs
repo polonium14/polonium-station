@@ -14,6 +14,7 @@ using Content.Shared.Tag;
 using Content.Shared.Hands.Components;
 using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
+using Content.Shared.DeviceLinking.Payloads; // Polonium
 using Robust.Server.Audio;
 using Robust.Shared.Audio;
 using Content.Shared.DeviceLinking.Components;
@@ -41,6 +42,7 @@ public sealed partial class ElectrolyzerSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<ElectrolyzerComponent, SignalReceivedEvent>(OnSignalReceived);
+        SubscribeLocalEvent<ElectrolyzerComponent, SignalReceivedEvent<LogicStatePayload>>(OnLogicSignalReceived); // Polonium: react to air alarms and logic gates
         SubscribeLocalEvent<ElectrolyzerComponent, AtmosDeviceUpdateEvent>(OnDeviceUpdated);
         SubscribeLocalEvent<ElectrolyzerComponent, ActivateInWorldEvent>(OnActivate);
         SubscribeLocalEvent<ElectrolyzerComponent, InteractUsingEvent>(OnInteractUsingFuel);
@@ -82,6 +84,13 @@ public sealed partial class ElectrolyzerSystem : EntitySystem
             UpdateAppearance(uid);
         }
     }
+
+    // Polonium: same as the other devices since Wizden #46567
+    private void OnLogicSignalReceived(Entity<ElectrolyzerComponent> ent, ref SignalReceivedEvent<LogicStatePayload> args)
+    {
+        OnSignalReceived(ent.Owner, ent.Comp, args);
+    }
+    // Polonium end
 
     private void OnActivate(EntityUid uid, ElectrolyzerComponent comp, ActivateInWorldEvent args)
     {

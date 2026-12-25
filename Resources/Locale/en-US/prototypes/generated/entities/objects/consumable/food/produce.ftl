@@ -167,3 +167,12 @@ ent-FoodAloeIgnis = aloe ignis leaf
 
 ent-FoodDragonTail = dragon's tail stalk
     .desc = A long, spiraling stalk that glows with a soft emerald light. It can be processed into useful compress to sooth burns.
+
+ent-FoodShadowflower = shadowflower
+    .desc = A bulky flower with a core of darkness.
+
+ent-FoodSolarflower = solarflower
+    .desc = A bulky flower filled with a glistening solution, it just needs a push to get going.
+
+ent-FoodSunflower = sunflower
+    .desc = A bulky flower filled with natural oils.

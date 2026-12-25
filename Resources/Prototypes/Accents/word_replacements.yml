@@ -1147,3 +1147,7 @@
     accent-dwarf-words-183-2: accent-dwarf-words-replace-183
     accent-dwarf-words-183-3: accent-dwarf-words-replace-183
     accent-dwarf-words-184: accent-dwarf-words-replace-184
+
+# used to give speech back to caks
+- type: accent
+  id: noreplacement

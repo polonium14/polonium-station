@@ -67,7 +67,7 @@ public sealed partial class PaymentTerminalSystem : SharedPaymentTerminalSystem
             return;
 
         args.Handled = true;
-        TapCard(ent, args.User, card);
+        TapCard(ent, args.User, card.Value);
     }
 
     /// <summary>

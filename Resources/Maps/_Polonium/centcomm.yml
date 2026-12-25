@@ -23783,17 +23783,6 @@ entities:
     - type: Transform
       parent: 1668
       pos: 24.5,11.5
-  - uid: 1625
-    components:
-    - type: Transform
-      parent: 1668
-      pos: 24.5,12.5
-  - uid: 1626
-    components:
-    - type: Transform
-      parent: 1668
-      rot: 1.5707963267948966 rad
-      pos: 22.5,12.5
   - uid: 1627
     components:
     - type: Transform
@@ -23808,18 +23797,6 @@ entities:
       parent: 1668
       rot: -1.5707963267948966 rad
       pos: 23.5,10.5
-  - uid: 1751
-    components:
-    - type: Transform
-      parent: 1668
-      rot: 3.141592653589793 rad
-      pos: 22.5,10.5
-  - uid: 2085
-    components:
-    - type: Transform
-      parent: 1668
-      rot: -1.5707963267948966 rad
-      pos: 24.5,10.5
   - uid: 3264
     components:
     - type: Transform
@@ -23849,12 +23826,6 @@ entities:
       parent: 1668
       rot: 3.141592653589793 rad
       pos: 7.5,31.5
-  - uid: 3646
-    components:
-    - type: Transform
-      parent: 1668
-      rot: 3.141592653589793 rad
-      pos: 5.5,32.5
   - uid: 3647
     components:
     - type: Transform
@@ -23869,14 +23840,6 @@ entities:
       parent: 1668
       rot: 3.141592653589793 rad
       pos: 5.5,36.5
-  - uid: 3650
-    components:
-    - type: Transform
-      parent: 1668
-      rot: -1.5707963267948966 rad
-      pos: 1.5,32.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
   - uid: 3651
     components:
     - type: Transform
@@ -23917,11 +23880,6 @@ entities:
       pos: 1.5,33.5
     - type: DeviceLinkSink
       invokeCounter: 1
-  - uid: 3658
-    components:
-    - type: Transform
-      parent: 1668
-      pos: -0.5,32.5
   - uid: 3659
     components:
     - type: Transform
@@ -23933,12 +23891,58 @@ entities:
       parent: 1668
       rot: 3.141592653589793 rad
       pos: 5.5,35.5
+- proto: ConveyorBeltLeft
+  entities:
+  - uid: 3658
+    components:
+    - type: Transform
+      parent: 1668
+      pos: -0.5,32.5
   - uid: 3663
     components:
     - type: Transform
       parent: 1668
       rot: -1.5707963267948966 rad
       pos: 7.5,32.5
+- proto: ConveyorBeltRight
+  entities:
+  - uid: 1625
+    components:
+    - type: Transform
+      parent: 1668
+      pos: 24.5,12.5
+  - uid: 1626
+    components:
+    - type: Transform
+      parent: 1668
+      rot: 1.5707963267948966 rad
+      pos: 22.5,12.5
+  - uid: 1751
+    components:
+    - type: Transform
+      parent: 1668
+      rot: 3.141592653589793 rad
+      pos: 22.5,10.5
+  - uid: 2085
+    components:
+    - type: Transform
+      parent: 1668
+      rot: -1.5707963267948966 rad
+      pos: 24.5,10.5
+  - uid: 3646
+    components:
+    - type: Transform
+      parent: 1668
+      rot: 3.141592653589793 rad
+      pos: 5.5,32.5
+  - uid: 3650
+    components:
+    - type: Transform
+      parent: 1668
+      rot: -1.5707963267948966 rad
+      pos: 1.5,32.5
+    - type: DeviceLinkSink
+      invokeCounter: 1
 - proto: CorporateCircuitBoard
   entities:
   - uid: 9628

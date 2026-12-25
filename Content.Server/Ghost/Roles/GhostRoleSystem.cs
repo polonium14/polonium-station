@@ -844,6 +844,8 @@ public sealed partial class GhostRoleSystem : EntitySystem
             QueueDel(uid);
 
         args.TookRole = true;
+
+        _followerSystem.TransferFollowers(uid, mob);
     }
 
     private void OnJobSpawnerTakeRole(EntityUid uid, SpawnPointComponent component, ref TakeGhostRoleEvent args)

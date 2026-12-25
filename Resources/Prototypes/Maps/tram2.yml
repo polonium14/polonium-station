@@ -17,7 +17,7 @@
           emergencyShuttlePath: /Maps/Shuttles/emergency_tram.yml
         - type: StationJobs
           availableJobs:
-            # TOTAL: 68 job slots
+            # TOTAL: 67 job slots
             # Command (7)
             Captain: [ 1, 1 ]
             HeadOfPersonnel: [ 1, 1 ]
@@ -28,7 +28,7 @@
             Chaplain: [ 0, 1 ]
             Librarian: [ 0, 1 ]
             ServiceWorker: [ 0, 1 ]
-            Detective: [ 0, 2 ]
+            Detective: [ 0, 1 ]
             TramDriver: [ 1, 1 ]
             #engineering 9
             ChiefEngineer: [ 1, 1 ]

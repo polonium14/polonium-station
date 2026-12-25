@@ -23,34 +23,29 @@
     cost: 100
     components:
     - type: Stealth
-      minVisibility: 0.1
-      lastVisibility: 1
       enabledOnDeath: false
-    - type: StealthOnMove
-      passiveVisibilityRate: -0.4
-      movementVisibilityRate: 0.3
+      data:
+        minVisibility: 0.1
+        passiveVisibilityRate: -0.4
+        movementVisibilityRate: 0.3
   - description: replicator-module-cloak-2
     cost: 200
     minNestLevel: 2
     components:
     - type: Stealth
-      minVisibility: -1
-      lastVisibility: 1
       enabledOnDeath: false
-    - type: StealthOnMove
-      passiveVisibilityRate: -0.4
-      movementVisibilityRate: 0.3
+      data:
+        passiveVisibilityRate: -0.4
+        movementVisibilityRate: 0.3
   - description: replicator-module-cloak-3
     cost: 400
     minNestLevel: 3
     components:
     - type: Stealth
-      minVisibility: -1
-      lastVisibility: 1
       enabledOnDeath: false
-    - type: StealthOnMove
-      passiveVisibilityRate: -0.4
-      movementVisibilityRate: 0
+      data:
+        passiveVisibilityRate: -0.4
+        movementVisibilityRate: 0
     - type: ReplicatorSprintReveal
       visibilityRate: 0.6
 

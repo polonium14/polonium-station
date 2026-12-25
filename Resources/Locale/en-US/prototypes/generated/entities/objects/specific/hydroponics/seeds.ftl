@@ -149,3 +149,12 @@ ent-AloeIgnisSeeds = packet of aloe ignis seeds
 
 ent-DragonTailSeeds = packet of dragon's tail seeds
     .desc = { ent-SeedBase.desc }
+
+ent-ShadowflowerSeeds = packet of shadowflower seeds
+    .desc = { ent-SeedBase.desc }
+
+ent-SolarflowerSeeds = packet of solarflower seeds
+    .desc = { ent-SeedBase.desc }
+
+ent-SunflowerSeeds = packet of sunflower seeds
+    .desc = { ent-SeedBase.desc }

@@ -1,35 +1,4 @@
 ﻿Entries:
-- author: Centronias
-  changes:
-  - message: PKA mods now apply their effects immediately upon inserting, instead
-      of requiring somebody to wield them to update with the mods' effects.
-    type: Fix
-  id: 9683
-  time: '2026-05-05T17:33:59.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43856
-- author: rumaks-xyz
-  changes:
-  - message: Chemical dispenser and ChemMaster transfer increments have been changed
-      to 1u, 5u, 10u, 15u, 20u, 30u, 40u, 60u, and 120u
-    type: Tweak
-  id: 9684
-  time: '2026-05-06T09:59:53.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43829
-- author: HoofedEar
-  changes:
-  - message: Wall mounted station maps now properly display their power state
-    type: Tweak
-  id: 9685
-  time: '2026-05-07T16:01:52.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43877
-- author: mokiros
-  changes:
-  - message: You can now examine if an item covers your eyes, mouth, or entire face
-      (like gas masks, sunglasses, etc.)
-    type: Add
-  id: 9686
-  time: '2026-05-07T21:00:47.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/42145
 - author: Cabin-keeper
   changes:
   - message: Added vulpkanin typing indicator
@@ -5329,3 +5298,37 @@
   id: 10177
   time: '2026-12-22T15:19:09.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1364
+- author: Saver310
+  changes:
+  - message: "Naprawiono podw\xF3jne Dr. Gibby w dozowniku napoj\xF3w"
+    type: Fix
+  id: 10178
+  time: '2026-12-22T19:49:05.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1362
+- author: Nikita
+  changes:
+  - message: "Dodano modu\u0142 nawigacji do R.I.G. Przy uszczelnionym he\u0142mie\
+      \ pokazuje ikon\u0119 z dwiema strza\u0142kami, kt\xF3re prowadz\u0105 do stacji\
+      \ i do wahad\u0142owca odzysku. Mo\u017Cna go zrobi\u0107 w fabrykatorze egzoszkielet\xF3\
+      w po zbadaniu technologii \"Skanowanie kosmosu\"."
+    type: Add
+  - message: "R.I.G. g\xF3rniczy ma modu\u0142 nawigacji od razu po z\u0142o\u017C\
+      eniu."
+    type: Tweak
+  id: 10179
+  time: '2026-12-23T18:39:09.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1380
+- author: Nikita
+  changes:
+  - message: Dodano nadajnik lokalizacyjny
+    type: Add
+  id: 10180
+  time: '2026-12-23T18:38:54.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1381
+- author: Oxtailime
+  changes:
+  - message: "Doda\u0142 statek handlowy \"Wagon\","
+    type: Add
+  id: 10181
+  time: '2026-12-23T07:11:32.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1285

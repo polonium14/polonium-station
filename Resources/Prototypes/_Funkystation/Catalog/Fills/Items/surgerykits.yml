@@ -8,15 +8,17 @@
   suffix: Filled
   parent: SurgeryKit
   components:
-  - type: StorageFill
-    contents:
-      - id: Hemostat
-      - id: SawElectric # Shitmed Change
-      - id: Drill
-      - id: Cautery
-      - id: Retractor
-      - id: Scalpel
-      - id: BoneGel # Shitmed Change
-      - id: NitrousOxideTankFilled # DeltaV - add anesthesia
-      - id: ClothingMaskBreathMedical
-      - id: MedicalStitches # NFZ
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Hemostat
+        - id: SawElectric # Shitmed Change
+        - id: Drill
+        - id: Cautery
+        - id: Retractor
+        - id: Scalpel
+        - id: BoneGel # Shitmed Change
+        - id: NitrousOxideTankFilled # DeltaV - add anesthesia
+        - id: ClothingMaskBreathMedical
+        - id: MedicalStitches # NFZ

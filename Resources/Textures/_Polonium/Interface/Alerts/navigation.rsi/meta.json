@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Made for Polonium Station by nikitosych",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "station0"
+    },
+    {
+      "name": "station1"
+    },
+    {
+      "name": "station2"
+    },
+    {
+      "name": "station3"
+    },
+    {
+      "name": "station4"
+    },
+    {
+      "name": "station5"
+    },
+    {
+      "name": "station6"
+    },
+    {
+      "name": "station7"
+    },
+    {
+      "name": "station8"
+    },
+    {
+      "name": "station9"
+    },
+    {
+      "name": "station10"
+    },
+    {
+      "name": "station11"
+    },
+    {
+      "name": "station12"
+    },
+    {
+      "name": "station13"
+    },
+    {
+      "name": "station14"
+    },
+    {
+      "name": "station15"
+    },
+    {
+      "name": "station-here"
+    },
+    {
+      "name": "station-lost"
+    },
+    {
+      "name": "shuttle0"
+    },
+    {
+      "name": "shuttle1"
+    },
+    {
+      "name": "shuttle2"
+    },
+    {
+      "name": "shuttle3"
+    },
+    {
+      "name": "shuttle4"
+    },
+    {
+      "name": "shuttle5"
+    },
+    {
+      "name": "shuttle6"
+    },
+    {
+      "name": "shuttle7"
+    },
+    {
+      "name": "shuttle8"
+    },
+    {
+      "name": "shuttle9"
+    },
+    {
+      "name": "shuttle10"
+    },
+    {
+      "name": "shuttle11"
+    },
+    {
+      "name": "shuttle12"
+    },
+    {
+      "name": "shuttle13"
+    },
+    {
+      "name": "shuttle14"
+    },
+    {
+      "name": "shuttle15"
+    },
+    {
+      "name": "shuttle-here"
+    },
+    {
+      "name": "shuttle-lost"
+    }
+  ]
+}
