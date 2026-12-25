@@ -60,6 +60,23 @@ Aby przejść dalej, musisz zbadać co najmniej [color=brown]75%[/color] bieżą
 
 [color=#8ee99a]Poziom 3[/color] staje się naprawdę interesujący. Jeśli zbadasz technologię z poziomu 3, [color=brown]zablokujesz dostęp[/color] do technologii z poziomu 3 w innych drzewach dyscyplin. Chyba że... znajdziesz jakiś inny sposób na obejście tego ograniczenia – prawdopodobnie powinieneś zapytać o to swojego  [color=purple]kierownika badań[/color].
 
+## Eksperymenty
+  <Box>
+    <GuideEntityEmbed Entity="ComputerResearchExperiments"/>
+    <GuideEntityEmbed Entity="ExperimentScanner"/>
+  </Box>
+Eksperymenty to zadania, dzięki którym technologie są [color=#e8c878]tańsze o 30%[/color]. Nie są obowiązkowe, ale pozwalają zaoszczędzić sporo punktów.
+
+1. Wydrukuj płytkę konsoli eksperymentów w drukarce płytek i zbuduj konsolę.
+2. Sprawdź na konsoli, co trzeba zeskanować i która technologia dzięki temu stanieje. Każda dziedzina ma własne zadanie.
+3. Weź skaner eksperymentów z szafki naukowca albo wydrukuj go w protolacie.
+4. Kliknij skanerem odpowiednie obiekty. Często znajdziesz je w innych działach, więc poproś ich załogę o pomoc.
+
+- Ten sam obiekt liczy się tylko raz. Jeśli zadanie wymaga różnych rodzajów, dwa takie same przedmioty też nie wystarczą.
+- Jeśli technologia została już wynaleziona, zamiast zniżki dostaniesz [color=#e8c878]zwrot punktów[/color].
+- Gdy zakup zmieni karty technologii, zadanie może przejść na inną technologię, ale jego postęp zostaje.
+- Skaner anomalii i skaner węzłów nie zaliczają eksperymentów.
+
 ## Tokarki
   <Box>
     <GuideEntityEmbed Entity="Protolathe"/>

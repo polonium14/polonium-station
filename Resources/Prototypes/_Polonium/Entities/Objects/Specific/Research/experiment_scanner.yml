@@ -10,3 +10,6 @@
   - type: Item
     sprite: _Polonium/Objects/Specific/Research/experiment_scanner.rsi
   - type: ResearchExperimentScanner
+  - type: GuideHelp
+    guides:
+    - Science
