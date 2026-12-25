@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: Cabin-keeper
-  changes:
-  - message: Added vulpkanin typing indicator
-    type: Add
-  id: 9687
-  time: '2026-05-09T16:50:28.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43910
 - author: YoungThugSS14
   changes:
   - message: Gorlex Hypospray has a 0.5 delay again
@@ -5332,3 +5325,19 @@
   id: 10181
   time: '2026-12-23T07:11:32.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1285
+- author: Czuat
+  changes:
+  - message: "Dodano Punkt przesy\u0142u energii do mapy Gax. Pora podkr\u0119ci\u0107\
+      \ ten reaktor!"
+    type: Add
+  - message: "Dodano Cargomat, Silos materia\u0142owy oraz rzeczy dla listonosza do\
+      \ logistyki na mapie Gax"
+    type: Add
+  - message: "Dodano Bankomaty oraz komputer ksi\u0119gowy do mapy Gax"
+    type: Add
+  - message: "Naprawiono obr\xF3t ga\u015Bnic, przycisk\xF3w alarmowych, map, ekran\xF3\
+      w i kilka innych na mapie Gax"
+    type: Fix
+  id: 10182
+  time: '2026-12-25T15:17:46.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1347
