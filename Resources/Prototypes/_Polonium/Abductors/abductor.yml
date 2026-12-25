@@ -308,8 +308,6 @@
     occursDuringRoundEnd: false
   - type: GameRule
     chaosScore: 250
-  - type: GameRuleFeatureSwitch
-    cvar: abductors.enabled
   - type: AbductorDispatchRule
     lone: AbductorLoneSpawn
     pair: AbductorPairSpawn

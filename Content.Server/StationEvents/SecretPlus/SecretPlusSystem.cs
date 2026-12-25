@@ -353,7 +353,6 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
         {
             return _prototypeManager.TryIndex<EntityPrototype>(ruleId, out var proto)
                 && proto.TryComp<GameRuleComponent>(out var rule, _factory)
-                && _event.IsFeatureOn(proto) // Polonium
                 && rule.MinPlayers <= eligiblePlayers
                 && (!proto.TryComp<GameRuleMaxPlayersComponent>(out var max, _factory) // POLONIUM
                     || max.MaxPlayers >= eligiblePlayers);

@@ -376,10 +376,6 @@ public sealed partial class EventManagerSystem : EntitySystem
         if (_gameTicker.IsIgnored(prototype))
             return false;
 
-        // Polonium: a rule behind a feature switch stays out of the rotation while the switch is off
-        if (!IsFeatureOn(prototype))
-            return false;
-
         // Slightly slower if we don't care about MaxOccurrences, but that's not a huge issue in the context of the event scheduler.
         var count = 0;
         var lastRun = TimeSpan.Zero;
