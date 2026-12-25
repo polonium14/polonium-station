@@ -9,8 +9,8 @@ ghost-role-information-meme-name = Anomalia memetyczna
 ghost-role-information-meme-description = Jesteś myślą bez ciała i mieszkasz w czyjejś głowie. Zapamiętujesz, co ludzie mówią przy nosicielu, i dokładasz te zdania do cudzych rozmów. Kto usłyszy trzy, stoi przed tobą otworem. Namawiaj, przekupuj i strasz, żeby inni zabijali i kradli za ciebie.
 ghost-role-information-meme-abandoned-description = Anomalia memetyczna została bez gracza. Przejmujesz jej ślady, neurowęzły i cele. Jeśli nikt się nie zgłosi, umrze.
 
-meme-briefing = Jesteś myślą, która mieszka w cudzych głowach. Dołóż komuś do rozmowy trzy podsłuchane zdania, a jego umysł się otworzy. Rozmowy i podarunki zostawiają w nosicielu ślad, dzięki któremu możesz do niego wrócić. Haloperidol cię ucisza i spala neurowęzły. Gdy je stracisz, lek cię wygoni.
-meme-agent-briefing = Obca myśl zakorzeniła się w tobie. Możesz spełniać jej prośby, także te o zabójstwo albo kradzież, i możesz odmówić. Haloperidol usuwa ślad.
+meme-briefing = Jesteś myślą, która mieszka w cudzych głowach. Dołóż komuś do rozmowy trzy podsłuchane zdania, a jego umysł się otworzy. Rozmowy i podarunki zostawiają w nosicielu ślad, dzięki któremu możesz do niego wrócić. Rozkaz wymuszony karą nosiciel musi wykonać, nawet jeśli każesz mu zabić albo ukraść. Haloperidol cię ucisza i spala neurowęzły. Gdy je stracisz, lek cię wygoni.
+meme-agent-briefing = Obca myśl zakorzeniła się w tobie. Możesz spełniać jej prośby, także te o zabójstwo albo kradzież. Prośbie wolno odmówić, rozkazowi wymuszonemu karą nie.
 
 alerts-meme-attention-name = Neurowęzły (NW)
 alerts-meme-attention-desc = Tkanka, z której jesteś utkana. Płacisz nią za omamy, przejścia i zdolności. Odrasta w przytomnych umysłach tych, którzy cię noszą. Haloperidol w nosicielu wypala 3 NW na jednostkę i wypędzi cię, gdy nic już nie zostanie.
@@ -46,7 +46,7 @@ meme-depth-reached = Ślad w nosicielu się pogłębił: { $depth }.
 meme-root = Ślad w nosicielu rośnie.
 meme-root-deep = Głębiej już się nie zakorzenisz.
 meme-root-unconscious = Ślad rośnie tylko w przytomnym nosicielu.
-meme-free-agent = Obca myśl zakorzeniła się w tobie. Jesteś teraz wolnym agentem: możesz spełniać prośby głosu, także te o zabójstwo albo kradzież, i możesz odmówić. Nadal nie wolno ci zabijać bez powodu.
+meme-free-agent = Obca myśl zakorzeniła się w tobie. Jesteś teraz wolnym agentem: możesz spełniać prośby głosu, także te o zabójstwo albo kradzież. Prośbie wolno odmówić, ale gdy głos zmusza cię karą, musisz go posłuchać. Nadal nie wolno ci zabijać bez powodu.
 meme-free-agent-end = Obca myśl nie jest już w tobie zakorzeniona. Znowu jesteś zwykłym członkiem załogi. Za to, co stało się pod wpływem głosu, nikt nie powinien cię karać.
 meme-free-agent-sleep = Bez ciała nie jesteś już wolnym agentem. Ślad obcej myśli śpi w twoim mózgu i obudzi się dopiero w nowym ciele.
 
