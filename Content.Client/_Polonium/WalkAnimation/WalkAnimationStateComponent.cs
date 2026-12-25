@@ -1,11 +1,13 @@
 using System.Numerics;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
+using Robust.Shared.Graphics.RSI;
+using Robust.Shared.Prototypes;
 
 namespace Content.Client._Polonium.WalkAnimation;
 
 /// <summary>
-/// Client-side step state of a <see cref="Content.Shared._Polonium.WalkAnimation.WalkAnimationComponent"/> entity.
+/// Client-side state of a <see cref="Content.Shared._Polonium.WalkAnimation.WalkAnimationComponent"/> entity.
 /// </summary>
 [RegisterComponent, Access(typeof(WalkAnimationSystem))]
 public sealed partial class WalkAnimationStateComponent : Component
@@ -22,58 +24,80 @@ public sealed partial class WalkAnimationStateComponent : Component
     [ViewVariables]
     public Vector2 LastPosition;
 
+    /// <summary>
+    /// Seconds since the mob last moved.
+    /// </summary>
     [ViewVariables]
-    public TimeSpan LastMove;
+    public float IdleTime;
 
     /// <summary>
-    /// Whether the post-shader is on the sprite. It only stays there while walking, because it costs an extra render pass.
+    /// Whether the sprite layers are currently changed by the animation.
     /// </summary>
     [ViewVariables]
     public bool Active;
 
+    [ViewVariables]
+    public WalkPose Pose;
+
+    public readonly Dictionary<SpriteComponent.Layer, WalkLayer> Layers = new();
+}
+
+public enum WalkGait : byte
+{
+    None,
+    Crawl,
+    Walk,
+    Sprint,
+    Hop,
+}
+
+/// <summary>
+/// What a sprite layer shows, which decides how it moves.
+/// </summary>
+public enum WalkPart : byte
+{
+    Still,
+    RightArm,
+    LeftArm,
+    RightLeg,
+    LeftLeg,
+
+    // These show both sides in one picture, so a shader has to split them.
+    Torso,
+    Gloves,
+    Shoes,
+}
+
+/// <summary>
+/// Offsets for one frame, in sprite pixels with y up. Limb A is the one on the left of the screen,
+/// or the one nearer to the viewer when the mob is seen from the side.
+/// </summary>
+public record struct WalkPose(
+    RsiDirection Direction,
+    Vector2 ArmA,
+    Vector2 ArmB,
+    Vector2 LegA,
+    Vector2 LegB,
+    Vector2 Body,
+    Angle Tilt)
+{
+    public readonly bool LimbsMove =>
+        ArmA != Vector2.Zero || ArmB != Vector2.Zero || LegA != Vector2.Zero || LegB != Vector2.Zero;
+}
+
+/// <summary>
+/// The original values of a sprite layer changed by the animation, and the values the animation gave it.
+/// </summary>
+public sealed class WalkLayer
+{
+    public Vector2 BaseOffset;
+    public Vector2 Offset;
+    public Angle BaseRotation;
+    public Angle Rotation;
+
+    public ShaderInstance? BaseShader;
+    public ProtoId<ShaderPrototype>? BaseShaderPrototype;
     public ShaderInstance? Shader;
 
-    /// <summary>
-    /// Layers drawn by client-side child entities while walking, outside the post-shader: the tail and wings, so the limb
-    /// regions do not cut pieces out of them, and the held items, so they move with the hand holding them.
-    /// </summary>
-    [ViewVariables]
-    public List<WalkDetachedGroup> Detached = new();
-}
-
-public enum WalkDetachedPart : byte
-{
-    Tail,
-    RightHand,
-    LeftHand,
-}
-
-/// <summary>
-/// A child entity that draws one <see cref="WalkDetachedPart"/> of the mob while it walks.
-/// </summary>
-public sealed class WalkDetachedGroup(WalkDetachedPart part, EntityUid copy)
-{
-    public readonly WalkDetachedPart Part = part;
-    public readonly EntityUid Copy = copy;
-    public readonly List<WalkDetachedLayer> Layers = new();
-
-    /// <summary>
-    /// Transparent layer that keeps the bottom of the copy's bounds just below the mob's, so the renderer's y-sort always
-    /// draws the copy right after the mob.
-    /// </summary>
-    public SpriteComponent.Layer? Anchor;
-}
-
-/// <summary>
-/// A mob layer, hidden while walking, and its copy on the <see cref="WalkDetachedGroup"/> entity.
-/// </summary>
-public sealed class WalkDetachedLayer(SpriteComponent.Layer mob, SpriteComponent.Layer copy, Color color)
-{
-    public readonly SpriteComponent.Layer Mob = mob;
-    public readonly SpriteComponent.Layer Copy = copy;
-
-    /// <summary>
-    /// The colour the mob layer should have. It is drawn fully transparent while the copy shows it.
-    /// </summary>
-    public Color Color = color;
+    public bool Seen;
 }

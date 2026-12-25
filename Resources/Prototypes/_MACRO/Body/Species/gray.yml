@@ -60,8 +60,8 @@
   id: AppearanceGray
   name: gray appearance
   components:
-  - type: WalkAnimation # Polonium: arms and legs swing while walking
-    legTop: 21
+  - type: WalkAnimation # Polonium
+    legTop: 20
   - type: Inventory
     templateId: gray
     speciesId: gray

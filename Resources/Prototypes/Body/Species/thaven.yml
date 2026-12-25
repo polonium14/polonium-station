@@ -62,7 +62,8 @@
   categories: [ HideSpawnMenu ]
   name: thaven appearance
   components:
-  - type: WalkAnimation # Polonium: arms and legs swing while walking
+  - type: WalkAnimation # Polonium
+    legTop: 22
   - type: Sprite
     scale: 1, 1.05
   - type: InitialBody

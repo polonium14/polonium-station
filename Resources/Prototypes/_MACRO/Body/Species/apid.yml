@@ -56,7 +56,7 @@
   id: AppearanceApid
   name: apid appearance
   components:
-  - type: WalkAnimation # Polonium: arms and legs swing while walking
+  - type: WalkAnimation # Polonium
     legTop: 21
   - type: Inventory
     speciesId: apid

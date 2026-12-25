@@ -116,7 +116,7 @@
   id: AppearanceDecapoid
   name: decapoid appearance
   components:
-  - type: WalkAnimation # Polonium: arms and legs swing while walking
+  - type: WalkAnimation # Polonium
     legs: false
   - type: Inventory
     templateId: decapoid
