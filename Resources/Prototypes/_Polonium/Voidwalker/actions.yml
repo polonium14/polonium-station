@@ -1,0 +1,170 @@
+- type: entity
+  abstract: true
+  parent: BaseAction
+  id: BaseActionVoidwalker
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+
+- type: entity
+  parent: [ BaseActionVoidwalker, BaseToggleAction ]
+  id: ActionVoidwalkerDive
+  name: Dive
+  description: Sink under the station from open space or a nebula. Use it again to come out in the same kind of place.
+  components:
+  - type: Action
+    checkCanInteract: false # Works while diving
+  - type: Sprite
+    sprite: _Polonium/Actions/voidwalker.rsi
+    layers:
+    - state: dive
+      map: [ "enum.ActionVisuals.Icon" ]
+    - state: surface
+      map: [ "enum.ActionVisuals.IconToggled" ]
+      visible: false
+  - type: InstantAction
+    event: !type:VoidwalkerDiveActionEvent
+
+- type: entity
+  parent: BaseActionVoidwalker
+  id: ActionVoidwalkerNebulaJump
+  name: Next Nebula
+  description: While under the station, move to the next nebula somebody has coughed up.
+  components:
+  - type: Action
+    useDelay: 1
+    checkCanInteract: false # Works while diving
+  - type: Sprite
+    sprite: _Polonium/Actions/voidwalker.rsi
+    layers:
+    - state: nebula
+  - type: InstantAction
+    event: !type:VoidwalkerNebulaJumpActionEvent
+
+- type: entity
+  parent: [ BaseActionVoidwalker, BaseToggleAction ]
+  id: ActionVoidwalkerCamouflage
+  name: Camouflage
+  description: Choose whether space hides you.
+  components:
+  - type: Action
+    checkCanInteract: false # Works while diving
+  - type: Sprite
+    sprite: _Polonium/Actions/voidwalker.rsi
+    layers:
+    - state: camouflage
+      map: [ "enum.ActionVisuals.Icon" ]
+    - state: camouflage_on
+      map: [ "enum.ActionVisuals.IconToggled" ]
+      visible: false
+  - type: InstantAction
+    event: !type:VoidwalkerCamouflageActionEvent
+
+- type: entity
+  parent: BaseActionVoidwalker
+  id: ActionVoidwalkerDash
+  name: Void Dash
+  description: Fly to a chosen place in space and knock down whoever stands in the way.
+  components:
+  - type: Action
+    useDelay: 8
+  - type: Sprite
+    sprite: _Polonium/Actions/voidwalker.rsi
+    layers:
+    - state: dash
+  - type: TargetAction
+    range: 40
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:VoidwalkerDashActionEvent
+
+- type: entity
+  parent: BaseActionVoidwalker
+  id: ActionVoidwalkerUnsettle
+  name: Unsettle
+  description: Stare at somebody for six seconds, also through a window, to knock them down and tangle their tongue.
+  components:
+  - type: Action
+    useDelay: 12
+  - type: Sprite
+    sprite: _Polonium/Actions/voidwalker.rsi
+    layers:
+    - state: unsettle
+  - type: TargetAction
+    range: 9
+    checkCanAccess: false
+    interactOnMiss: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - HumanoidProfile
+    event: !type:VoidwalkerUnsettleActionEvent
+
+- type: entity
+  parent: BaseActionVoidwalker
+  id: ActionVoidwalkerTelepathy
+  name: Transmit
+  description: Send a thought to somebody you can see. They won't know whose it is.
+  components:
+  - type: Action
+    useDelay: 1
+    checkCanInteract: false # Works while diving
+  - type: Sprite
+    sprite: _Polonium/Actions/voidwalker.rsi
+    layers:
+    - state: telepathy
+  - type: TargetAction
+    range: 12
+    checkCanAccess: false
+    interactOnMiss: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - HumanoidProfile
+    event: !type:VoidwalkerTelepathyActionEvent
+
+- type: entity
+  parent: BaseActionVoidwalker
+  id: ActionVoidwalkerKidnap
+  name: Take to the Void
+  description: Take a helpless person who lies in space or by a nebula. They will come back changed, and you will be able to turn one more wall into glass.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Mobs/Voidwalker/wisp.rsi
+    layers:
+    - state: wisp
+  - type: TargetAction
+    interactOnMiss: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - HumanoidProfile
+    event: !type:VoidwalkerKidnapActionEvent
+
+- type: entity
+  parent: BaseActionVoidwalker
+  id: ActionVoidwalkerConvert
+  name: Turn into Glass
+  description: Turn a wall and the walls around it into windows. Reinforced walls resist. Every kidnapped person gives you one more use.
+  components:
+  - type: Action
+    useDelay: 60
+  - type: LimitedCharges
+    maxCharges: 10
+    lastCharges: 2
+    onFailPopup: limited-charges-no-charges
+  - type: Sprite
+    sprite: _Polonium/Objects/Voidwalker/void_eater.rsi
+    layers:
+    - state: icon
+  - type: TargetAction
+    interactOnMiss: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - Wall
+    event: !type:VoidwalkerConvertActionEvent

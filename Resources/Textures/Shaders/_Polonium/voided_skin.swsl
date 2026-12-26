@@ -1,0 +1,30 @@
+// Turns skin into a piece of the night sky. The stars are drawn on the pixels of the sprite, so they fit its style.
+
+uniform highp vec4 tint;
+
+// how many sprite pixels one star has for itself
+const highp float CELL = 4.0;
+
+highp float hash(highp vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+void fragment() {
+    highp vec4 skin = zTexture(UV);
+    highp float light = dot(skin.rgb, vec3(0.299, 0.587, 0.114));
+
+    highp vec2 pixel = floor(UV2 * 32.0);
+    highp vec2 cell = floor(pixel / CELL);
+    highp float seed = hash(cell + 1.7);
+    highp vec2 star = floor(vec2(hash(cell + 3.1), hash(cell + 7.9)) * CELL);
+
+    highp vec3 sky = mix(vec3(0.03, 0.02, 0.08), tint.rgb * 0.45, light * light);
+    if (seed > 0.45 && mod(pixel, CELL) == star) {
+        highp float twinkle = 0.65 + 0.35 * sin(TIME * (1.0 + seed * 2.0) + seed * 40.0);
+        sky = mix(sky, mix(vec3(1.0), tint.rgb, 0.35), twinkle);
+    }
+
+    COLOR = vec4(sky, skin.a);
+}

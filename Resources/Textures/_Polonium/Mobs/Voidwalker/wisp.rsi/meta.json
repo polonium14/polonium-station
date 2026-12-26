@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from AquilaStation at https://github.com/aq33/AquilaStation/blob/8d02b087afab9cb863a7b6aa2f89f86580b308eb/aquila/icons/obj/voidwalker_items.dmi, where it was ported from tgstation (https://github.com/tgstation/tgstation/pull/85856 by Time-Green)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "wisp",
+      "delays": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from AquilaStation at https://github.com/aq33/AquilaStation/blob/8d02b087afab9cb863a7b6aa2f89f86580b308eb/aquila/icons/mob/actions/actions_voidwalker.dmi, where it was ported from tgstation (https://github.com/tgstation/tgstation/pull/93224 by Gaxeer, icons by ell_good; https://github.com/tgstation/tgstation/pull/91646 by Time-Green)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "dash"
+    },
+    {
+      "name": "unsettle"
+    },
+    {
+      "name": "telepathy"
+    },
+    {
+      "name": "camouflage"
+    },
+    {
+      "name": "camouflage_on"
+    },
+    {
+      "name": "dive"
+    },
+    {
+      "name": "surface"
+    },
+    {
+      "name": "nebula"
+    }
+  ]
+}

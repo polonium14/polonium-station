@@ -1,0 +1,184 @@
+- type: damageModifierSet
+  id: PoloniumVoidwalker
+  coefficients:
+    Heat: 0.66
+    Shock: 0.66
+    Caustic: 0.66
+    Cold: 0
+    Asphyxiation: 0
+    Bloodloss: 0
+
+- type: localizedDataset
+  id: PoloniumNamesVoidwalker
+  values:
+    prefix: names-voidwalker-dataset-
+    count: 19
+
+- type: entity
+  parent: [ BaseSimpleMob, FlyingMobBase, MobNightVision ]
+  id: MobVoidwalker
+  name: voidwalker
+  description: A shape of living glass. There are stars inside it, and they are looking at you.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      sprite: _Polonium/Mobs/Voidwalker/voidwalker.rsi
+      state: voidwalker
+      offset: 0, 0.25
+  - type: Clickable
+    bounds:
+      all: -0.4,-0.4,0.4,0.9
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 100
+        mask:
+        - FlyingMobMask
+        layer:
+        - FlyingMobLayer
+  - type: RandomMetadata
+    nameSegments:
+    - PoloniumNamesVoidwalker
+  - type: Eye
+    drawFov: false
+  - type: Damageable
+    damageModifierSet: PoloniumVoidwalker
+  - type: MobState
+    allowedStates:
+    - Alive
+    - Dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Dead
+  - type: DamageOnHighSpeedImpact
+    minimumSpeed: 100 # It dashes through space faster than this would normally allow
+    damage:
+      types:
+        Blunt: 5
+    soundHit:
+      path: /Audio/Effects/hit_kick.ogg
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 4.5
+  - type: Puller
+    needsHands: false
+  - type: CombatMode
+  - type: MeleeWeapon
+    hidden: true
+    altDisarm: false
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcFist
+    soundHit:
+      path: /Audio/_Polonium/Abductors/shrink_hit.ogg
+    damage:
+      types:
+        Blunt: 14
+        Structural: 15
+  - type: Stealth
+    enabled: false
+    data:
+      changeOnMovement: false
+      visibility: -1
+      minVisibility: -1
+      examinedDesc: null
+  - type: IntrinsicRadioReceiver
+  - type: ActiveRadio
+    channels:
+    - Common
+    - Command
+    - Engineering
+    - Medical
+    - Science
+    - Security
+    - Service
+    - Supply
+  - type: Tag
+    tags:
+    - StunImmune
+  - type: GuideHelp
+    guides:
+    - Voidwalker
+  - type: GhostTakeoverAvailable
+  - type: GhostRole
+    name: ghost-role-information-voidwalker-name
+    description: ghost-role-information-voidwalker-description
+    rules: ghost-role-information-voidwalker-rules
+    mindRoles:
+    - MindRoleVoidwalker
+    raffle:
+      settings: default
+  - type: Voidwalker
+    actions:
+    - ActionVoidwalkerNebulaJump
+    - ActionVoidwalkerCamouflage
+    - ActionVoidwalkerDash
+    - ActionVoidwalkerUnsettle
+    - ActionVoidwalkerTelepathy
+    - ActionVoidwalkerKidnap
+    convertedWall:
+    - PoloniumVoidWindow
+    dashDamage:
+      types:
+        Blunt: 20
+    suffocatingHit:
+      types:
+        Blunt: -14
+        Asphyxiation: 14
+    spaceHealing:
+      types:
+        Blunt: -0.67
+        Slash: -0.67
+        Piercing: -0.67
+        Heat: -0.67
+        Shock: -0.67
+        Caustic: -0.67
+    chippedShards: !type:GroupSelector
+      rolls: !type:RangeNumberSelector
+        range: 1, 2
+      children:
+      - id: ShardGlass
+        weight: 3
+      - id: ShardGlassPlasma
+    remains: !type:AllSelector
+      children:
+      - id: PoloniumCosmicSkull
+      - !type:GroupSelector
+        rolls: !type:RangeNumberSelector
+          range: 4, 6
+        children:
+        - id: ShardGlass
+          weight: 3
+        - id: ShardGlassPlasma
+    diveSound:
+      path: /Audio/Magic/ethereal_enter.ogg
+      params:
+        volume: -6
+        variation: 0.1
+        maxDistance: 7
+    kidnapSound:
+      path: /Audio/Magic/ethereal_exit.ogg
+      params:
+        volume: -2
+    shatterSound:
+      collection: GlassBreak
+
+- type: entity
+  parent: Window
+  id: PoloniumVoidWindow
+  name: void-smeared window
+  description: A window so dark that only starlight comes through. Nothing reflects in it.
+  components:
+  - type: Sprite
+    color: "#a07be0"
+  - type: PointLight
+    radius: 1.5
+    energy: 0.8
+    color: "#6b3fc0"

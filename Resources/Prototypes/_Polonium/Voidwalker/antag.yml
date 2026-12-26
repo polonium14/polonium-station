@@ -1,0 +1,132 @@
+- type: antag
+  id: Voidwalker
+  name: roles-antag-voidwalker-name
+  antagonist: true
+  objective: roles-antag-voidwalker-objective
+  setPreference: false
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: Voidwalker
+  spawnerPrototype: SpawnPointGhostVoidwalker
+  pickPlayer: false
+  mindRoles:
+  - MindRoleVoidwalker
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleVoidwalker
+  name: Voidwalker Role
+  components:
+  - type: MindRole
+    antagPrototype: Voidwalker
+    subtype: role-subtype-voidwalker
+    exclusiveAntag: true
+  - type: VoidwalkerRole
+  - type: RoleBriefing
+    briefing: voidwalker-briefing
+
+- type: entity
+  categories: [ HideSpawnMenu, Spawner ]
+  parent: BaseAntagSpawner
+  id: SpawnPointGhostVoidwalker
+  components:
+  - type: GhostRole
+    name: ghost-role-information-voidwalker-name
+    description: ghost-role-information-voidwalker-description
+    rules: ghost-role-information-voidwalker-rules
+    mindRoles:
+    - MindRoleVoidwalker
+    raffle:
+      settings: default
+  - type: Sprite
+    layers:
+    - sprite: Markers/jobs.rsi
+      state: green
+    - sprite: _Polonium/Mobs/Voidwalker/voidwalker.rsi
+      state: voidwalker
+
+- type: entity
+  parent: BaseAntagGhostRoleRule
+  id: VoidwalkerSpawn
+  components:
+  - type: StationEvent
+    weight: 4
+    duration: null
+    maxOccurrences: 1
+    occursDuringRoundEnd: false
+    earliestStart: 20
+    minimumPlayers: 15
+    eventType: HostilesSpawn
+  - type: GameRule
+    chaosScore: 300
+  - type: SpaceSpawnRule
+  - type: VoidwalkerRule
+  - type: AntagSpawner
+    prototype: MobVoidwalker
+  - type: AntagRandomObjectives
+    sets:
+    - groups: VoidwalkerObjectiveGroups
+      maxPicks: 1
+    maxDifficulty: 1
+  - type: AntagSelection
+    agentName: voidwalker-round-end-agent-name
+    antags:
+    - !type:FixedAntagCount
+      proto: Voidwalker
+
+- type: weightedRandom
+  id: VoidwalkerObjectiveGroups
+  weights:
+    VoidwalkerObjectiveGroup: 1
+
+- type: weightedRandom
+  id: VoidwalkerObjectiveGroup
+  weights:
+    VoidwalkerShowBeautyObjective: 19
+    VoidwalkerShowTruthObjective: 19
+    VoidwalkerBringBackObjective: 19
+    VoidwalkerLoveGlassObjective: 3
+
+- type: objectiveIssuer
+  id: Voidwalker
+  name: objective-issuer-voidwalker
+
+- type: entity
+  abstract: true
+  parent: [ BaseObjective, BaseSurviveObjective ]
+  id: BaseVoidwalkerObjective
+  components:
+  - type: Objective
+    difficulty: 1
+    issuer: Voidwalker
+    icon:
+      sprite: _Polonium/Mobs/Voidwalker/voidwalker.rsi
+      state: voidwalker
+  - type: RoleRequirement
+    roles:
+    - VoidwalkerRole
+
+- type: entity
+  parent: BaseVoidwalkerObjective
+  id: VoidwalkerShowBeautyObjective
+  name: Show them the beauty of the void
+  description: Pull them into the abyss of space and pass the truth of the void on to them. Enlighten, don't destroy. You have to live until the end of the shift.
+
+- type: entity
+  parent: BaseVoidwalkerObjective
+  id: VoidwalkerShowTruthObjective
+  name: Show them the truth
+  description: They have to see what you have seen and walk where you have walked. The dead won't learn what you know. You have to live until the end of the shift.
+
+- type: entity
+  parent: BaseVoidwalkerObjective
+  id: VoidwalkerBringBackObjective
+  name: Win back what you have lost
+  description: Take your children into the inky black and bring them back to your flock. You have to live until the end of the shift.
+
+- type: entity
+  parent: BaseVoidwalkerObjective
+  id: VoidwalkerLoveGlassObjective
+  name: Man, do I love glass.
+  description: You have to live until the end of the shift. Preferably near glass.
