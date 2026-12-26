@@ -1,57 +1,67 @@
 using Content.Server.Chat.Managers;
+using Content.Server.Fluids.EntitySystems;
 using Content.Shared._Polonium.Horror;
 using Content.Shared._Polonium.Horror.Components;
 using Content.Shared.Actions;
-using Content.Shared.Actions.Components;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Alert;
 using Content.Shared.Body;
-using Content.Shared.Body.Systems;
 using Content.Shared.Damage.Systems;
-using Content.Shared.Database;
 using Content.Shared.DoAfter;
-using Content.Shared.FixedPoint;
-using Content.Shared.Interaction;
+using Content.Shared.IdentityManagement;
 using Content.Shared.Medical.HealthAnalyzer;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
+using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
+using Content.Shared.StatusEffectNew;
+using Content.Shared.Stunnable;
+using Content.Shared.Throwing;
 using Robust.Server.GameObjects;
 using Robust.Server.Player;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
 namespace Content.Server._Polonium.Horror;
 
 /// <summary>
-/// Server side of the eldritch horror: infesting, leaving, chemicals and the host control.
-/// The infestation flow is ported from the cortical borer of Monolith Station (MPL-2.0).
+/// The eldritch horror: a small parasite that lives in heads, trades chemicals for a ride and lays eggs.
+/// The infestation, the chemicals and the eggs are based on the cortical borer of Monolith Station (MPL-2.0).
 /// </summary>
-public sealed partial class EldritchHorrorSystem : SharedEldritchHorrorSystem
+public sealed partial class EldritchHorrorSystem : EntitySystem
 {
-    [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IChatManager _chat = default!;
-    [Dependency] private ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private AlertsSystem _alerts = default!;
-    [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private DamageableSystem _damageable = default!;
-    [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private HealthAnalyzerSystem _analyzer = default!;
-    [Dependency] private SharedMindSystem _mind = default!;
-    [Dependency] private MobStateSystem _mobState = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
-    [Dependency] private BodySystem _body = default!;
-    [Dependency] private BloodstreamSystem _bloodstream = default!;
-    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private IChatManager _chatManager = default!;
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPlayerManager _player = default!;
-    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private PuddleSystem _puddle = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private StatusEffectsSystem _status = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
 
-    private static readonly ProtoId<OrganCategoryPrototype> HeadCategory = "Head";
-    private static readonly ProtoId<OrganCategoryPrototype> BrainCategory = "Brain";
+    private static readonly ProtoId<OrganCategoryPrototype> Head = "Head";
+    private static readonly ProtoId<OrganCategoryPrototype> Brain = "Brain";
+    private static readonly EntProtoId Sugar = "StatusEffectHorrorSugar";
+
+    private const float TossSpeed = 4f;
 
     public override void Initialize()
     {
@@ -60,46 +70,65 @@ public sealed partial class EldritchHorrorSystem : SharedEldritchHorrorSystem
         SubscribeLocalEvent<EldritchHorrorComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<EldritchHorrorComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<EldritchHorrorComponent, MindRemovedMessage>(OnMindRemoved);
+        SubscribeLocalEvent<EldritchHorrorComponent, MobStateChangedEvent>(OnMobStateChanged);
+        SubscribeLocalEvent<EldritchHorrorComponent, DamageDealtEvent>(OnDamageDealt, after: [typeof(DamageableSystem)]);
+        SubscribeLocalEvent<EldritchHorrorComponent, HorrorScanHostActionEvent>(OnScanHost);
 
         InitializeInfest();
+        InitializeFree();
+        InitializeFace();
         InitializeChemicals();
         InitializeControl();
-        InitializeSouls();
-        InitializeMutations();
-        InitializeAbilities();
+        InitializeEggs();
         InitializeSpeech();
     }
 
     private void OnMapInit(Entity<EldritchHorrorComponent> ent, ref MapInitEvent args)
     {
-        foreach (var ability in ent.Comp.StartingAbilities)
-            ent.Comp.OwnedAbilities.Add(ability);
-
         ent.Comp.NextRegen = _timing.CurTime + ent.Comp.RegenInterval;
-        Dirty(ent);
+        foreach (var ability in ent.Comp.Abilities)
+        {
+            if (_actions.AddAction(ent, ability) is { } action)
+                ent.Comp.ActionEntities.Add(action);
+        }
+
         RefreshActions(ent);
-        UpdateChemicalAlert(ent);
+        _alerts.ShowAlert(ent.Owner, ent.Comp.ChemicalAlert);
     }
 
     private void OnShutdown(Entity<EldritchHorrorComponent> ent, ref ComponentShutdown args)
     {
-        if (ent.Comp.Host is { } host && !TerminatingOrDeleted(host))
-        {
-            ReleaseControl(ent);
-            RemCompDeferred<EldritchHorrorInfestedComponent>(host);
-        }
+        LetGo(ent);
+        if (ent.Comp.Host is not { } host || TerminatingOrDeleted(host))
+            return;
+
+        ReleaseControl(ent);
+        RemCompDeferred<EldritchHorrorInfestedComponent>(host);
     }
 
     private void OnMindRemoved(Entity<EldritchHorrorComponent> ent, ref MindRemovedMessage args)
     {
-        // a horror without a player doesn't keep the host hostage; while controlling, the mind just sits in the host
-        if (ent.Comp.Controlling
-            || TerminatingOrDeleted(ent)
-            || ent.Comp.Host is not { } host
-            || TerminatingOrDeleted(host))
+        if (!ent.Comp.Controlling && !TerminatingOrDeleted(ent))
+            LeaveHost(ent);
+    }
+
+    private void OnMobStateChanged(Entity<EldritchHorrorComponent> ent, ref MobStateChangedEvent args)
+    {
+        if (args.NewMobState != MobState.Dead)
             return;
 
-        TryLeaveHost(ent);
+        LetGo(ent);
+        _audio.PlayPvs(ent.Comp.DeathSound, ent);
+        _puddle.TrySpillAt(ent, ent.Comp.DeathPuddle.Clone(), out _);
+    }
+
+    private void OnDamageDealt(Entity<EldritchHorrorComponent> ent, ref DamageDealtEvent args)
+    {
+        if (!args.AnyPositive || _timing.CurTime < ent.Comp.NextHurt || _mobState.IsDead(ent))
+            return;
+
+        ent.Comp.NextHurt = _timing.CurTime + ent.Comp.HurtCooldown;
+        _audio.PlayPvs(ent.Comp.HurtSound, ent);
     }
 
     public override void Update(float frameTime)
@@ -110,187 +139,96 @@ public sealed partial class EldritchHorrorSystem : SharedEldritchHorrorSystem
         var query = EntityQueryEnumerator<EldritchHorrorComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
+            Entity<EldritchHorrorComponent> ent = (uid, comp);
+            UpdateControl(ent, now);
+            UpdateFace(ent, now);
+
             if (now < comp.NextRegen)
                 continue;
 
             comp.NextRegen = now + comp.RegenInterval;
-            Tick((uid, comp));
+            if (comp.Host == null || _mobState.IsDead(uid))
+                continue;
+
+            _damageable.HealEvenly(uid, -comp.HostHealing);
+            AddChemicals(ent, comp.ChemicalRegen);
         }
 
-        UpdateCaptiveMinds(now);
-        UpdateHitHosts();
+        UpdateEggs(now);
+        UpdateBlur(now);
     }
 
-    /// <summary>
-    /// Chemical regeneration and passive healing, every <see cref="EldritchHorrorComponent.RegenInterval"/>.
-    /// </summary>
-    private void Tick(Entity<EldritchHorrorComponent> ent)
-    {
-        var regen = 0;
-        var heal = FixedPoint2.Zero;
-        var withoutHost = false;
-        foreach (var upgrade in GetUpgrades(ent))
-        {
-            regen += upgrade.ChemicalRegenBonus;
-            heal += upgrade.Regeneration;
-            withoutHost |= upgrade.RegenWithoutHost;
-        }
+    #region Abilities
 
-        var dead = _mobState.IsDead(ent);
-        if (ent.Comp.Host is { } host)
-        {
-            if (_mobState.IsDead(host))
-            {
-                regen = ent.Comp.DeadHostChemicalRegen;
-            }
-            else
-            {
-                regen += ent.Comp.ChemicalRegen;
-                if (!dead)
-                    heal += ent.Comp.HostHealing;
-            }
-        }
-        else if (withoutHost)
-        {
-            regen += ent.Comp.ChemicalRegen;
-        }
-        else
-        {
-            regen = 0;
-        }
-
-        if (!dead && heal > 0)
-            _damageable.HealEvenly(ent.Owner, -heal);
-
-        var ev = new HorrorTickEvent(regen);
-        RaiseLocalEvent(ent, ref ev);
-
-        if (!dead && ev.Regen != 0)
-            AddChemicals(ent, ev.Regen);
-    }
-
-    /// <summary>
-    /// Adds (or with a negative amount removes) chemicals, clamped to the storage.
-    /// </summary>
-    public void AddChemicals(Entity<EldritchHorrorComponent> ent, int amount)
-    {
-        var old = ent.Comp.Chemicals;
-        ent.Comp.Chemicals = Math.Clamp(old + amount, 0, ent.Comp.MaxChemicals);
-        if (old == ent.Comp.Chemicals)
-            return;
-
-        Dirty(ent);
-        UpdateChemicalAlert(ent);
-        UpdateChemicalsUi(ent);
-    }
-
-    /// <summary>
-    /// Spends chemicals if there are enough, otherwise tells the horror.
-    /// </summary>
-    public bool TrySpendChemicals(Entity<EldritchHorrorComponent> ent, int amount)
-    {
-        if (ent.Comp.Chemicals < amount)
-        {
-            _popup.PopupEntity(Loc.GetString("horror-not-enough-chemicals", ("amount", amount)), ent, ent, PopupType.SmallCaution);
-            return false;
-        }
-
-        AddChemicals(ent, -amount);
-        return true;
-    }
-
-    private void UpdateChemicalAlert(Entity<EldritchHorrorComponent> ent)
-    {
-        _alerts.ShowAlert(ent.Owner, ent.Comp.ChemicalAlert);
-    }
-
-    /// <summary>
-    /// Grants the owned abilities usable in the horror's current state and takes away the rest.
-    /// Abilities usable while controlling go to the host body, everything else stays on the horror.
-    /// </summary>
-    public void RefreshActions(Entity<EldritchHorrorComponent> ent)
+    private void RefreshActions(Entity<EldritchHorrorComponent> ent)
     {
         if (TerminatingOrDeleted(ent))
             return;
 
-        var state = GetState(ent.Comp);
-        var performer = state == HorrorActionState.Controlling && ent.Comp.Host is { } host ? host : ent.Owner;
+        var state = ent.Comp.Host == null
+            ? ent.Comp.Face == null ? HorrorActionState.Free : HorrorActionState.Latched
+            : ent.Comp.Controlling ? HorrorActionState.Controlling : HorrorActionState.Infesting;
+        var user = state == HorrorActionState.Controlling ? ent.Comp.Host!.Value : ent.Owner;
 
-        foreach (var (proto, action) in new Dictionary<EntProtoId, EntityUid>(ent.Comp.ActionEntities))
+        foreach (var action in ent.Comp.ActionEntities)
         {
-            var wanted = ent.Comp.OwnedAbilities.Contains(proto) && (GetActionStates(proto) & state) != 0;
-            var attached = CompOrNull<ActionComponent>(action)?.AttachedEntity;
-            if (wanted && attached == performer)
-                continue;
-
+            // Taken away and handed back instead of made anew, so that the cooldowns stay.
             _actions.RemoveAction(action);
-            ent.Comp.ActionEntities.Remove(proto);
-        }
-
-        foreach (var proto in ent.Comp.OwnedAbilities)
-        {
-            if (ent.Comp.ActionEntities.ContainsKey(proto) || (GetActionStates(proto) & state) == 0)
-                continue;
-
-            EntityUid? action = null;
-            if (_actions.AddAction(performer, ref action, proto, ent.Owner) && action is { } added)
-                ent.Comp.ActionEntities[proto] = added;
+            _actions.SetToggled(action, false);
+            if (TryComp<HorrorActionComponent>(action, out var comp) && comp.States.HasFlag(state))
+                _actions.AddActionDirect(user, action);
         }
     }
 
-    private HorrorActionState GetActionStates(EntProtoId proto)
-    {
-        if (!Proto.TryIndex(proto, out var entProto)
-            || !entProto.TryComp<HorrorActionComponent>(out var action, Factory))
-            return HorrorActionState.None;
-
-        return action.States;
-    }
-
-    /// <summary>
-    /// Opens the health analyzer window on the host.
-    /// </summary>
     private void OnScanHost(Entity<EldritchHorrorComponent> ent, ref HorrorScanHostActionEvent args)
     {
-        if (args.Handled || !TryGetHost(ent, out var host))
+        if (args.Handled || ent.Comp.Host is not { } host || !TryComp<HealthAnalyzerComponent>(ent, out var analyzer))
             return;
 
-        if (TryComp<HealthAnalyzerComponent>(ent, out var analyzer))
-            _analyzer.StartScan((ent, analyzer), ent, host);
-
+        _analyzer.StartScan((ent, analyzer), ent, host);
         args.Handled = true;
     }
 
-    /// <summary>
-    /// Whether the target's mind is the soul the horror is hunting.
-    /// </summary>
-    public bool IsSoulTarget(Entity<EldritchHorrorComponent> ent, EntityUid target)
+    #endregion
+
+    public bool IsSugared(EntityUid host)
     {
-        return ent.Comp.SoulTarget is { } soul
-               && _mind.TryGetMind(target, out var mind, out _)
-               && mind == soul;
+        return _status.HasStatusEffect(host, Sugar);
     }
 
-    /// <summary>
-    /// The host of the horror, with a popup when there is none.
-    /// </summary>
-    private bool TryGetHost(Entity<EldritchHorrorComponent> ent, out EntityUid host)
+    private bool CanAct(Entity<EldritchHorrorComponent> ent, EntityUid host)
     {
-        if (ent.Comp.Host is { } found)
-        {
-            host = found;
+        if (!IsSugared(host))
             return true;
-        }
 
-        host = default;
-        _popup.PopupEntity(Loc.GetString("horror-no-host"), ent, ent, PopupType.SmallCaution);
+        Warn(ent, "horror-sugar");
         return false;
     }
 
-}
+    private void Toss(EntityUid uid, Angle direction)
+    {
+        _throwing.TryThrow(uid, direction.ToWorldVec(), TossSpeed, compensateFriction: true, recoil: false, playSound: false);
+    }
 
-/// <summary>
-/// Raised on a horror every tick before it regenerates chemicals, so abilities can take their upkeep.
-/// </summary>
-[ByRefEvent]
-public record struct HorrorTickEvent(int Regen);
+    private EntityUid GetPlayerBody(Entity<EldritchHorrorComponent> ent)
+    {
+        return ent.Comp is { Controlling: true, Host: { } host } ? host : ent;
+    }
+
+    private void Tell(Entity<EldritchHorrorComponent> ent, LocId message, params (string, object)[] args)
+    {
+        var body = GetPlayerBody(ent);
+        _popup.PopupEntity(Loc.GetString(message, args), body, body, PopupType.Medium);
+    }
+
+    private void Warn(Entity<EldritchHorrorComponent> ent, LocId message, params (string, object)[] args)
+    {
+        var body = GetPlayerBody(ent);
+        _popup.PopupEntity(Loc.GetString(message, args), body, body, PopupType.SmallCaution);
+    }
+
+    private EntityUid Identified(EntityUid uid)
+    {
+        return Identity.Entity(uid, EntityManager);
+    }
+}

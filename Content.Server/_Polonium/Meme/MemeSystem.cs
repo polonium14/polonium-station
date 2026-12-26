@@ -43,6 +43,7 @@ namespace Content.Server._Polonium.Meme;
 /// <inheritdoc cref="MemeComponent"/>
 public sealed partial class MemeSystem : SharedMemeSystem
 {
+    [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private AwarenessSystem _awareness = default!;
     [Dependency] private BodySystem _body = default!;

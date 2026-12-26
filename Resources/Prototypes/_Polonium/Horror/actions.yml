@@ -9,8 +9,8 @@
 - type: entity
   parent: BaseActionHorror
   id: ActionHorrorInfest
-  name: Infest
-  description: Crawl into the head of a creature next to you.
+  name: Crawl into a Head
+  description: Slip through the ear into the head of someone next to you, or leap at someone up to five tiles away.
   components:
   - type: Action
     useDelay: 5
@@ -19,6 +19,7 @@
     layers:
     - state: infest
   - type: TargetAction
+    range: 5
     interactOnMiss: false
   - type: EntityTargetAction
     canTargetSelf: false
@@ -30,10 +31,29 @@
     states: Free
 
 - type: entity
+  parent: [ BaseActionHorror, BaseToggleAction ]
+  id: ActionHorrorHide
+  name: Lie Low
+  description: Press yourself to the floor to get under tables and items.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/horror.rsi
+    layers:
+    - state: horror_hiding_true
+      map: [ "enum.ActionVisuals.Icon" ]
+    - state: horror_hiding_false
+      map: [ "enum.ActionVisuals.IconToggled" ]
+      visible: false
+  - type: InstantAction
+    event: !type:HorrorHideActionEvent
+  - type: HorrorAction
+    states: Free
+
+- type: entity
   parent: BaseActionHorror
   id: ActionHorrorLeaveHost
-  name: Leave Host
-  description: Slither out of your host. Use it again to stop.
+  name: Leave the Host
+  description: Crawl out onto the floor. The host will feel something move. Use it again to stay.
   components:
   - type: Sprite
     sprite: _Polonium/Interface/Actions/horror.rsi
@@ -48,7 +68,7 @@
   parent: BaseActionHorror
   id: ActionHorrorChemicals
   name: Secrete Chemicals
-  description: Pump chemicals into your host's bloodstream.
+  description: Pump something helpful or something nasty into the host's blood.
   components:
   - type: Sprite
     sprite: Objects/Specific/Medical/hypospray.rsi
@@ -62,8 +82,8 @@
 - type: entity
   parent: BaseActionHorror
   id: ActionHorrorScanHost
-  name: Scan Host
-  description: Inspect your host's body and the substances in it.
+  name: Examine the Host
+  description: Check how the host's body is doing and what is in its blood.
   components:
   - type: Sprite
     sprite: Objects/Specific/Medical/healthanalyzer.rsi
@@ -77,9 +97,11 @@
 - type: entity
   parent: BaseActionHorror
   id: ActionHorrorTakeControl
-  name: Take Control
-  description: Fully bond with your host's brain and take its body. Use it again to stop.
+  name: Take the Body
+  description: Plug into the host's nerves and move its body for up to 40 seconds.
   components:
+  - type: Action
+    useDelay: 220
   - type: Sprite
     sprite: _Polonium/Interface/Actions/horror.rsi
     layers:
@@ -91,9 +113,24 @@
 
 - type: entity
   parent: BaseActionHorror
+  id: ActionHorrorLayEgg
+  name: Lay an Egg
+  description: Have the host's body bring up your egg. Costs 200 chemicals and ruins its brain.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Horror/horror_egg.rsi
+    layers:
+    - state: icon
+  - type: InstantAction
+    event: !type:HorrorLayEggActionEvent
+  - type: HorrorAction
+    states: Controlling
+
+- type: entity
+  parent: BaseActionHorror
   id: ActionHorrorReleaseControl
-  name: Release Control
-  description: Give the body back to its owner.
+  name: Give the Body Back
+  description: Let go of the host's nerves.
   components:
   - type: Sprite
     sprite: _Polonium/Interface/Actions/horror.rsi
@@ -107,8 +144,8 @@
 - type: entity
   parent: BaseActionHorror
   id: ActionHorrorResistControl
-  name: Resist Control
-  description: Try to take back your own brain. A strong enough nerve impulse should do.
+  name: Resist
+  description: Fight for your own body.
   components:
   - type: Sprite
     sprite: _Polonium/Interface/Actions/horror.rsi
@@ -116,3 +153,49 @@
     - state: resist_control
   - type: InstantAction
     event: !type:HorrorResistControlActionEvent
+
+- type: entity
+  parent: ActionScream
+  id: ActionHorrorScream
+  components:
+  - type: HorrorAction
+    states: Free, Latched
+
+- type: entity
+  parent: BaseActionHorror
+  id: ActionHorrorFaceLeap
+  name: Leap at a Face
+  description: Jump on someone's face and hold on for 6 seconds, then get away.
+  components:
+  - type: Action
+    useDelay: 5
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/horror.rsi
+    layers:
+    - state: face_leap
+  - type: TargetAction
+    range: 3
+    interactOnMiss: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - Body
+    event: !type:HorrorFaceLeapActionEvent
+  - type: HorrorAction
+    states: Free
+
+- type: entity
+  parent: BaseActionHorror
+  id: ActionHorrorLetGo
+  name: Let Go
+  description: Jump off the face before the time is up.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/horror.rsi
+    layers:
+    - state: face_let_go
+  - type: InstantAction
+    event: !type:HorrorLetGoActionEvent
+  - type: HorrorAction
+    states: Latched

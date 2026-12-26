@@ -1,7 +1,8 @@
 using Content.Shared.Alert;
-using Content.Shared.Chemistry.Reagent;
+using Content.Shared.Chemistry.Components;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
+using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
@@ -9,352 +10,251 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 namespace Content.Shared._Polonium.Horror.Components;
 
 /// <summary>
-/// An eldritch horror: a parasite that crawls into heads, feeds on chemicals and devours souls to mutate.
-/// The infestation core follows the cortical borer from Monolith Station (MPL-2.0),
-/// the souls, mutations and host control follow the eldritch horror from Aquila (Yogstation#13033).
+/// A parasite that crawls into heads and breeds there.
+/// The infestation, the chemicals and the eggs follow the cortical borer from Monolith Station (MPL-2.0).
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true), AutoGenerateComponentPause]
 public sealed partial class EldritchHorrorComponent : Component
 {
-    /// <summary>
-    /// The body the horror lives in, if any.
-    /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField]
     public EntityUid? Host;
 
-    /// <summary>
-    /// Chemicals the horror can spend on injections and abilities.
-    /// </summary>
+    [DataField]
+    public bool Controlling;
+
     [DataField, AutoNetworkedField]
-    public int Chemicals = 10;
+    public bool Hiding;
+
+    [DataField]
+    public List<EntProtoId> Abilities = new();
+
+    [ViewVariables]
+    public List<EntityUid> ActionEntities = new();
 
     /// <summary>
-    /// The most chemicals the horror can store.
+    /// What the horror has only inside a host.
     /// </summary>
+    [DataField]
+    public ComponentRegistry HostComponents = new();
+
+    [DataField]
+    public Solution DeathPuddle = new();
+
+    [DataField]
+    public SoundSpecifier? DeathSound;
+
+    [DataField]
+    public SoundSpecifier? HurtSound;
+
+    [DataField]
+    public TimeSpan HurtCooldown = TimeSpan.FromSeconds(1.5);
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextHurt;
+
+    [DataField]
+    public SoundSpecifier? BurrowSound;
+
+    #region Chemicals
+
+    [DataField, AutoNetworkedField]
+    public int Chemicals = 50;
+
     [DataField]
     public int MaxChemicals = 250;
 
     /// <summary>
-    /// Chemicals gained every <see cref="RegenInterval"/> inside a living host.
+    /// Chemicals gained every <see cref="RegenInterval"/> inside a host.
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField]
     public int ChemicalRegen = 2;
 
     /// <summary>
-    /// Chemicals gained every <see cref="RegenInterval"/> inside a dead host.
+    /// Damage healed every <see cref="RegenInterval"/> inside a host.
     /// </summary>
     [DataField]
-    public int DeadHostChemicalRegen = 1;
+    public FixedPoint2 HostHealing = 0.2;
 
-    /// <summary>
-    /// How often chemicals regenerate and the passive effects tick.
-    /// </summary>
     [DataField]
     public TimeSpan RegenInterval = TimeSpan.FromSeconds(2);
 
-    /// <summary>
-    /// When the next regeneration tick happens.
-    /// </summary>
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan NextRegen;
 
+    [DataField]
+    public ProtoId<AlertPrototype> ChemicalAlert = "PoloniumHorrorChemicals";
+
+    #endregion
+
+    #region Getting in and out
+
     /// <summary>
-    /// Damage the horror heals every tick while it sits in a living host.
+    /// Time to crawl into the head of someone within reach, or to get ready to leap at someone further away.
     /// </summary>
     [DataField]
-    public FixedPoint2 HostHealing = 1;
+    public TimeSpan InfestTime = TimeSpan.FromSeconds(1.2);
 
     /// <summary>
-    /// Points to spend on mutations. Each devoured soul adds one.
+    /// How far away the target can be when the horror leaps. The range of the action has to match it.
     /// </summary>
-    [DataField, AutoNetworkedField]
-    public int SoulPoints = 4;
+    [DataField]
+    public float LeapRange = 5f;
+
+    [DataField]
+    public float LeapSpeed = 6.5f;
+
+    [DataField]
+    public TimeSpan MinLeapTime = TimeSpan.FromSeconds(0.3);
 
     /// <summary>
-    /// How many souls the horror has devoured.
+    /// How close to the target a leap has to end to count as a hit.
     /// </summary>
-    [DataField, AutoNetworkedField]
-    public int ConsumedSouls;
+    [DataField]
+    public float LeapTolerance = 0.8f;
 
-    /// <summary>
-    /// Mind of the soul the horror hunts, picked with the seek soul ability.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public EntityUid? SoulTarget;
+    [ViewVariables, AutoNetworkedField]
+    public bool Coiled;
 
-    /// <summary>
-    /// Abilities the horror owns, as action prototypes.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public HashSet<EntProtoId> OwnedAbilities = new();
+    [ViewVariables, AutoNetworkedField]
+    public bool Leaping;
 
-    /// <summary>
-    /// Upgrades the horror owns.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public HashSet<ProtoId<HorrorUpgradePrototype>> Upgrades = new();
-
-    /// <summary>
-    /// Action entities granted for <see cref="OwnedAbilities"/>, by prototype.
-    /// They live on the horror or, while it controls the body, on the host.
-    /// </summary>
     [ViewVariables]
-    public Dictionary<EntProtoId, EntityUid> ActionEntities = new();
+    public EntityUid? LeapTarget;
 
-    /// <summary>
-    /// Whether the horror is in full control of the host's body.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public bool Controlling;
-
-    /// <summary>
-    /// Time it takes to bond with the host's brain before taking control.
-    /// </summary>
-    [DataField]
-    public TimeSpan BondTime = TimeSpan.FromSeconds(20);
-
-    /// <summary>
-    /// Time it takes to crawl out of the host on its own.
-    /// </summary>
     [DataField]
     public TimeSpan LeaveTime = TimeSpan.FromSeconds(10);
 
     /// <summary>
-    /// Time it takes to crawl into a new host.
+    /// Time to crawl out of a dying host, before the horror dies with it.
     /// </summary>
     [DataField]
-    public TimeSpan InfestTime = TimeSpan.FromSeconds(3);
+    public TimeSpan EscapeTime = TimeSpan.FromSeconds(5);
 
     /// <summary>
-    /// While controlling, a hit that leaves the host with at least this much damage hands the body back.
+    /// How long the horror lies stunned after it was pulled out of a head.
+    /// </summary>
+    [DataField]
+    public TimeSpan ExtractionStun = TimeSpan.FromSeconds(7);
+
+    /// <summary>
+    /// Damage a horror takes when its host dies around it.
+    /// </summary>
+    [DataField]
+    public DamageSpecifier HostDeathDamage = new();
+
+    [DataField]
+    public TimeSpan SugarLeaveTime = TimeSpan.FromSeconds(20);
+
+    /// <summary>
+    /// Speed multiplier while it lies low.
+    /// </summary>
+    [DataField]
+    public float HidingSpeed = 0.6f;
+
+    /// <summary>
+    /// Speed multiplier under a closed door.
+    /// </summary>
+    [DataField]
+    public float DoorSpeed = 0.08f;
+
+    /// <summary>
+    /// Friction multiplier under a closed door, so that it can't slide through on its momentum.
+    /// </summary>
+    [DataField]
+    public float DoorFriction = 8f;
+
+    [DataField, AutoNetworkedField]
+    public bool UnderDoor;
+
+    #endregion
+
+    #region On a face
+
+    [DataField, AutoNetworkedField]
+    public EntityUid? Face;
+
+    [ViewVariables]
+    public EntityUid? FaceTarget;
+
+    [DataField]
+    public TimeSpan FaceTime = TimeSpan.FromSeconds(6);
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan FaceEnd;
+
+    [DataField]
+    public TimeSpan TearOffTime = TimeSpan.FromSeconds(1);
+
+    /// <summary>
+    /// Strength of the blur left in the eyes, up to 6.
+    /// </summary>
+    [DataField]
+    public float FaceBlur = 4f;
+
+    [DataField]
+    public TimeSpan FaceBlurTime = TimeSpan.FromSeconds(3);
+
+    #endregion
+
+    #region Control
+
+    [DataField]
+    public TimeSpan ControlTime = TimeSpan.FromSeconds(40);
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan ControlEnd;
+
+    /// <summary>
+    /// Damage to the taken body that hands it back.
     /// </summary>
     [DataField]
     public FixedPoint2 ControlBreakDamage = 25;
 
     /// <summary>
-    /// The trapped mind of the host while the horror controls the body.
+    /// How long the owner of the body has to resist to get it back, picked at random between the two.
     /// </summary>
+    [DataField]
+    public TimeSpan ResistMin = TimeSpan.FromSeconds(8);
+
+    [DataField]
+    public TimeSpan ResistMax = TimeSpan.FromSeconds(20);
+
+    [ViewVariables]
+    public bool Resisted;
+
     [DataField]
     public EntProtoId CaptiveMindPrototype = "PoloniumHorrorCaptiveMind";
 
-    /// <summary>
-    /// Alert counting the stored chemicals.
-    /// </summary>
-    [DataField]
-    public ProtoId<AlertPrototype> ChemicalAlert = "PoloniumHorrorChemicals";
-
-    /// <summary>
-    /// Abilities every horror starts with.
-    /// </summary>
-    [DataField]
-    public List<EntProtoId> StartingAbilities = new();
-
-    #region Souls
-
-    /// <summary>
-    /// How many souls the seek soul ability offers to choose from.
-    /// </summary>
-    [DataField]
-    public int SoulChoices = 4;
-
-    /// <summary>
-    /// Minds offered by the last seek soul, the pick must be one of them.
-    /// </summary>
-    [ViewVariables]
-    public List<EntityUid> SoulCandidates = new();
-
-    /// <summary>
-    /// How long devouring a soul from inside its body takes.
-    /// </summary>
-    [DataField]
-    public TimeSpan ConsumeTime = TimeSpan.FromSeconds(30);
-
-    /// <summary>
-    /// World angle from the horror to the hunted soul, for the locator alert.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public Angle SoulArrow;
-
-    /// <summary>
-    /// How far the hunted soul is, for the locator alert.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public HorrorSoulDistance SoulDistance = HorrorSoulDistance.Unknown;
-
-    /// <summary>
-    /// Alert with the arrow pointing at the hunted soul.
-    /// </summary>
-    [DataField]
-    public ProtoId<AlertPrototype> SoulLocatorAlert = "PoloniumHorrorSoulLocator";
-
-    /// <summary>
-    /// Locator distances: within the first the soul counts as reached, then close, then medium, beyond that far.
-    /// </summary>
-    [DataField]
-    public float SoulReachedDistance = 1f;
-
-    [DataField]
-    public float SoulCloseDistance = 8f;
-
-    [DataField]
-    public float SoulMediumDistance = 16f;
-
     #endregion
 
-    #region Abilities
-
-    /// <summary>
-    /// The horror lies low, under items and tables.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public bool Hiding;
-
-    /// <summary>
-    /// The chameleon skin is on.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public bool Invisible;
-
-    /// <summary>
-    /// Chemicals needed to turn the chameleon skin on.
-    /// </summary>
-    [DataField]
-    public int InvisibilityStartCost = 10;
-
-    /// <summary>
-    /// Chemicals the chameleon skin burns every tick, instead of regenerating.
-    /// </summary>
-    [DataField]
-    public int InvisibilityUpkeep = 5;
-
-    /// <summary>
-    /// How much the chameleon skin fades the horror every tick, on the stealth scale from 1 (seen) to -1 (unseen).
-    /// </summary>
-    [DataField]
-    public float InvisibilityFade = 0.8f;
-
-    /// <summary>
-    /// How far the trip and the lube spill reach around the horror.
-    /// </summary>
-    [DataField]
-    public float AbilityRange = 1.5f;
-
-    /// <summary>
-    /// How long a tripped victim lies on the floor.
-    /// </summary>
-    [DataField]
-    public TimeSpan TripKnockdown = TimeSpan.FromSeconds(7);
-
-    /// <summary>
-    /// How long a tripped victim can't move.
-    /// </summary>
-    [DataField]
-    public TimeSpan TripImmobilize = TimeSpan.FromSeconds(5);
-
-    /// <summary>
-    /// With the paralyzing upgrade, how long the victim is stunned and asleep.
-    /// </summary>
-    [DataField]
-    public TimeSpan ParalyzeTime = TimeSpan.FromSeconds(5);
-
-    /// <summary>
-    /// Shock damage of the paralyzing trip.
-    /// </summary>
-    [DataField]
-    public int ParalyzeShockDamage = 15;
-
-    /// <summary>
-    /// Time to squeeze through a closed airlock.
-    /// </summary>
-    [DataField]
-    public TimeSpan SqueezeTime = TimeSpan.FromSeconds(5);
-
-    /// <summary>
-    /// Chemicals the lube spill costs.
-    /// </summary>
-    [DataField]
-    public int LubeCost = 50;
-
-    /// <summary>
-    /// Chance each tile around the horror gets a puddle.
-    /// </summary>
-    [DataField]
-    public float LubeChance = 0.6f;
-
-    /// <summary>
-    /// Reagent and amount spilled on each tile.
-    /// </summary>
-    [DataField]
-    public ProtoId<ReagentPrototype> LubeReagent = "SpaceLube";
+    #region Eggs
 
     [DataField]
-    public FixedPoint2 LubeAmount = 5;
+    public EntProtoId EggPrototype = "HorrorEgg";
+
+    [DataField]
+    public int EggCost = 200;
+
+    [DataField]
+    public TimeSpan LayTime = TimeSpan.FromSeconds(12);
 
     /// <summary>
-    /// Chemicals growing the tentacle costs.
+    /// Living horrors and eggs there can be at once. Nobody can lay another egg above it.
     /// </summary>
     [DataField]
-    public int TentacleCost = 50;
+    public int BroodLimit = 3;
 
     /// <summary>
-    /// The tentacle put in the host's hand.
+    /// Share of the brain's integrity an egg takes from its host.
     /// </summary>
     [DataField]
-    public EntProtoId TentaclePrototype = "HorrorTentacle";
+    public float EggBrainDamage = 0.75f;
 
     /// <summary>
-    /// Time to move into a new host next to the current one.
+    /// How long the host is too weak to hit anything, shoot or throw after bringing up an egg.
     /// </summary>
     [DataField]
-    public TimeSpan TransferTime = TimeSpan.FromSeconds(30);
-
-    /// <summary>
-    /// Transfer time when the host pulls the new one.
-    /// </summary>
-    [DataField]
-    public TimeSpan TransferPullTime = TimeSpan.FromSeconds(10);
-
-    /// <summary>
-    /// Chemicals reviving the host costs.
-    /// </summary>
-    [DataField]
-    public int JumpstartCost = 250;
-
-    /// <summary>
-    /// Damage the revived host wakes up with, set in the prototype (Aquila: 30 suffocation).
-    /// </summary>
-    [DataField]
-    public DamageSpecifier JumpstartDamage = new();
-
-    /// <summary>
-    /// Shock the revival jolt gives the host.
-    /// </summary>
-    [DataField]
-    public int JumpstartShockDamage = 15;
-
-    /// <summary>
-    /// Chance the host notices the horror going through their memories.
-    /// </summary>
-    [DataField]
-    public float MemoryNoticeChance = 0.2f;
-
-    /// <summary>
-    /// While controlling, the horror's speech goes to the trapped mind instead of out loud.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public bool TalkToCaptive;
+    public TimeSpan EggWeakness = TimeSpan.FromSeconds(90);
 
     #endregion
-}
-
-/// <summary>
-/// How far the hunted soul is, in the steps the locator arrow shows.
-/// </summary>
-public enum HorrorSoulDistance : byte
-{
-    Unknown,
-    Reached,
-    Close,
-    Medium,
-    Far,
 }

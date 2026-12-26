@@ -189,6 +189,10 @@ public sealed partial class MindSystem : SharedMindSystem
             if (TryGetMind(entity.Value, out var entityMindId, out _) && entityMindId != mindId)
                 _ghosts.OnGhostAttempt(entityMindId, false);
 
+            // Polonium: a taken over body gets its own mind back at that point, and it has to make room as well
+            if (TryGetMind(entity.Value, out var ownerMindId, out _) && ownerMindId != mindId && ownerMindId != entityMindId)
+                _ghosts.OnGhostAttempt(ownerMindId, false);
+
             if (TryComp<ActorComponent>(entity.Value, out var actor))
             {
                 // Happens when transferring to your currently visited entity.

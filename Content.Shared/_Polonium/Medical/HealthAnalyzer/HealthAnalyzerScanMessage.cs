@@ -82,6 +82,11 @@ public sealed class HealthAnalyzerScanMessage : BoundUserInterfaceMessage
     public bool XenoEmbryo;
 
     /// <summary>
+    /// Whether an eldritch horror sits in the head.
+    /// </summary>
+    public bool HorrorParasite;
+
+    /// <summary>
     /// Why a defibrillator will not bring the patient back, if it will not.
     /// </summary>
     public LocId? Unrevivable;

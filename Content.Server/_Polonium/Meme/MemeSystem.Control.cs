@@ -1,39 +1,27 @@
-using System.Numerics;
-using Content.Server.Singularity.EntitySystems;
-using Content.Server.Singularity.Events;
-using Content.Shared._Polonium.Interaction;
+using Content.Server._Polonium.MindTakeover;
 using Content.Shared._Polonium.Meme;
 using Content.Shared.Bed.Cryostorage;
-using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
 using Content.Shared.Eye;
-using Content.Shared.FixedPoint;
-using Content.Shared.Mindshield.Components;
 using Content.Shared.Popups;
-using Content.Shared.Revolutionary;
-using Robust.Shared.Containers;
-using Robust.Shared.Map;
 using Robust.Shared.Random;
 
 namespace Content.Server._Polonium.Meme;
 
 public sealed partial class MemeSystem
 {
-    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private MindTakeoverSystem _takeover = default!;
     [Dependency] private SharedEyeSystem _eye = default!;
 
     private void InitializeControl()
     {
         SubscribeLocalEvent<MemeComponent, MemeTakeControlActionEvent>(OnTakeControl);
         SubscribeLocalEvent<MemeComponent, MemeReleaseControlActionEvent>(OnReleaseControl);
-        SubscribeLocalEvent<MemeHostComponent, DamageDealtEvent>(OnHostDamaged);
-        SubscribeLocalEvent<MemeHostComponent, ContainerGettingInsertedAttemptEvent>(OnHostInserted);
-        SubscribeLocalEvent<MemeHostComponent, EntInsertedIntoContainerMessage>(OnHostImplanted);
-        SubscribeLocalEvent<MemeHostComponent, AttemptConvertRevolutionaryEvent>(OnHostConverted);
-        SubscribeLocalEvent<MemeHostComponent, SuicideAttemptEvent>(OnHostSuicide);
+        SubscribeLocalEvent<MemeComponent, MindTakeoverStartedEvent>(OnTakeoverStarted);
+        SubscribeLocalEvent<MemeComponent, MindTakeoverEndedEvent>(OnTakeoverEnded);
+        SubscribeLocalEvent<MemeComponent, MindTakeoverShieldedEvent>(OnTakeoverShielded);
         SubscribeLocalEvent<MemeHostComponent, GetVisMaskEvent>(OnHostGetVisMask);
         SubscribeLocalEvent<MemeCaptiveComponent, GetVisMaskEvent>(OnCaptiveGetVisMask);
-        SubscribeLocalEvent<MemeCaptiveComponent, EventHorizonAttemptConsumeEntityEvent>(EventHorizonSystem.PreventConsume);
         SubscribeLocalEvent<MemeCaptiveComponent, MemeResistActionEvent>(OnResist);
     }
 
@@ -63,36 +51,6 @@ public sealed partial class MemeSystem
         args.Handled = TakeControl(ent, host);
     }
 
-    private void OnHostInserted(Entity<MemeHostComponent> ent, ref ContainerGettingInsertedAttemptEvent args)
-    {
-        if (HasComp<CryostorageComponent>(args.Container.Owner) && IsDriven(ent, out _))
-            args.Cancel();
-    }
-
-    /// <summary>
-    /// A shield throws the anomaly out at once, so that whatever else it does to the mind reaches the owner's.
-    /// </summary>
-    private void OnHostImplanted(Entity<MemeHostComponent> ent, ref EntInsertedIntoContainerMessage args)
-    {
-        if (HasComp<MindShieldImplantComponent>(args.Entity) && IsDriven(ent, out var meme))
-            EndControl(meme, "meme-target-shielded");
-    }
-
-    private void OnHostConverted(Entity<MemeHostComponent> ent, ref AttemptConvertRevolutionaryEvent args)
-    {
-        if (IsDriven(ent, out _))
-            args.Cancelled = true;
-    }
-
-    private void OnHostSuicide(Entity<MemeHostComponent> ent, ref SuicideAttemptEvent args)
-    {
-        if (!IsDriven(ent, out _))
-            return;
-
-        args.Cancelled = true;
-        Warn(ent, "meme-control-suicide");
-    }
-
     private bool IsDriven(Entity<MemeHostComponent> ent, out Entity<MemeComponent> meme)
     {
         return TryGetMeme(ent, out meme) && meme.Comp.Controlling;
@@ -119,33 +77,17 @@ public sealed partial class MemeSystem
     {
         if (ent.Comp.Controlling
             || !TryComp<MemeHostComponent>(host, out var comp)
-            || !_mind.TryGetMind(ent, out var meme, out _)
-            || !_mind.TryGetMind(host, out var owner, out _))
+            || !_takeover.TryStart(ent, host, ent.Comp.CaptivePrototype, out var captive))
             return false;
 
-        var captive = SpawnAttachedTo(ent.Comp.CaptivePrototype, new EntityCoordinates(host, Vector2.Zero));
-        Comp<MemeCaptiveComponent>(captive).Host = host;
-        _eye.RefreshVisibilityMask(captive);
-        _eye.SetTarget(captive, host);
-        _metaData.SetEntityName(captive, Name(host));
-
-        comp.ControlDamage = FixedPoint2.Zero;
-        comp.Captive = captive;
-        comp.CaptiveMind = owner;
-        ent.Comp.Controlling = true;
         _eye.RefreshVisibilityMask(host);
         ent.Comp.ControlEnd = _timing.CurTime + ent.Comp.ControlTime;
         ent.Comp.Order = null;
         ent.Comp.BorrowMouth = false;
-
-        _mind.TransferTo(owner, captive);
-        // Spells and the like belong to the mind and would come along.
-        _actions.RemoveProvidedActions(captive, owner);
-        _mind.TransferTo(meme, host);
         _actions.AddAction(host, ref comp.ReleaseActionEntity, comp.ReleaseAction, ent);
 
         _popup.PopupEntity(Loc.GetString("meme-control-start"), host, host, PopupType.Medium);
-        _popup.PopupEntity(Loc.GetString("meme-control-start-host"), captive, captive, PopupType.LargeCaution);
+        _popup.PopupEntity(Loc.GetString("meme-control-start-host"), captive.Value, captive.Value, PopupType.LargeCaution);
         _adminLog.Add(LogType.Mind, LogImpact.High, $"{ToPrettyString(ent):meme} took control of {ToPrettyString(host):host}");
         _chatManager.SendAdminAlert(Loc.GetString("meme-admin-control", ("target", Name(host))));
         return true;
@@ -175,41 +117,41 @@ public sealed partial class MemeSystem
     /// </summary>
     public void ReleaseControl(Entity<MemeComponent> ent)
     {
-        if (!ent.Comp.Controlling || ent.Comp.Host is not { } host)
-            return;
+        if (ent.Comp.Controlling && ent.Comp.Host is { } host)
+            _takeover.End(host);
+    }
 
-        if (ent.Comp.Mind is { } meme && !TerminatingOrDeleted(meme) && !TerminatingOrDeleted(ent))
-            _mind.TransferTo(meme, ent);
+    private void OnTakeoverStarted(Entity<MemeComponent> ent, ref MindTakeoverStartedEvent args)
+    {
+        ent.Comp.Controlling = true;
+    }
 
+    private void OnTakeoverEnded(Entity<MemeComponent> ent, ref MindTakeoverEndedEvent args)
+    {
         ent.Comp.Controlling = false;
-        if (!TryComp<MemeHostComponent>(host, out var comp))
+        _adminLog.Add(LogType.Mind, LogImpact.Medium, $"{ToPrettyString(ent):meme} released control of {ToPrettyString(args.Body):host}");
+        if (TerminatingOrDeleted(args.Body) || !TryComp<MemeHostComponent>(args.Body, out var comp))
             return;
 
-        if (comp.CaptiveMind is { } owner && !TerminatingOrDeleted(owner) && !TerminatingOrDeleted(host))
-            _mind.TransferTo(owner, host);
-
-        comp.CaptiveMind = null;
-        _adminLog.Add(LogType.Mind, LogImpact.Medium, $"{ToPrettyString(ent):meme} released control of {ToPrettyString(host):host}");
-        if (TerminatingOrDeleted(host))
-            return;
-
-        QueueDel(comp.Captive);
-        comp.Captive = null;
-
-        _eye.RefreshVisibilityMask(host);
-        _actions.RemoveAction(host, comp.ReleaseActionEntity);
+        _eye.RefreshVisibilityMask(args.Body);
+        _actions.RemoveAction(args.Body, comp.ReleaseActionEntity);
         QueueDel(comp.ReleaseActionEntity);
         comp.ReleaseActionEntity = null;
     }
 
+    private void OnTakeoverShielded(Entity<MemeComponent> ent, ref MindTakeoverShieldedEvent args)
+    {
+        EndControl(ent, "meme-target-shielded");
+    }
+
     private void UpdateControl(Entity<MemeComponent> ent, TimeSpan now)
     {
-        if (!ent.Comp.Controlling || ent.Comp.Host is not { } host || !TryComp<MemeHostComponent>(host, out var comp))
+        if (!ent.Comp.Controlling || ent.Comp.Host is not { } host || !TryComp<MindTakeoverComponent>(host, out var takeover))
             return;
 
         if (now >= ent.Comp.ControlEnd)
             EndControl(ent, "meme-control-end");
-        else if (comp.ControlDamage >= ent.Comp.ControlBreakDamage || _mobState.IsIncapacitated(host))
+        else if (takeover.Damage >= ent.Comp.ControlBreakDamage || _mobState.IsIncapacitated(host))
             EndControl(ent, "meme-control-hit");
         else if (IsMedicated(host))
             EndControl(ent, "meme-silenced");
@@ -217,23 +159,12 @@ public sealed partial class MemeSystem
             EndControl(ent, "meme-target-shielded");
     }
 
-    private void OnHostDamaged(Entity<MemeHostComponent> ent, ref DamageDealtEvent args)
-    {
-        if (!IsDriven(ent, out _))
-            return;
-
-        // The mind can't be moved while the damage is still being dealt, so the body is handed back on the next update.
-        foreach (var amount in args.Damage.DamageDict.Values)
-        {
-            if (amount > FixedPoint2.Zero)
-                ent.Comp.ControlDamage += amount;
-        }
-    }
-
     private void OnResist(Entity<MemeCaptiveComponent> ent, ref MemeResistActionEvent args)
     {
-        var host = ent.Comp.Host;
-        if (args.Handled || !TryComp<MemeHostComponent>(host, out var comp) || !IsDriven((host, comp), out var meme))
+        if (args.Handled
+            || CompOrNull<CaptiveMindComponent>(ent)?.Body is not { } host
+            || !TryComp<MemeHostComponent>(host, out var comp)
+            || !IsDriven((host, comp), out var meme))
             return;
 
         args.Handled = true;

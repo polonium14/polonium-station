@@ -1,150 +1,98 @@
+using Content.Server.Chat.Systems;
 using Content.Shared._Polonium.Chat;
-using Content.Shared._Polonium.Horror;
 using Content.Shared._Polonium.Horror.Components;
 using Content.Shared.Chat;
 using Content.Shared.Database;
-using Content.Shared.Ghost.Components;
-using Robust.Shared.Player;
+using Content.Shared.Emoting;
+using Content.Shared.Pointing;
+using Content.Shared.Radio;
+using Content.Shared.Radio.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Server._Polonium.Horror;
 
 /// <summary>
-/// The silent talk inside one head: the horror and its host, and while the horror drives the body, the trapped mind.
-/// Ghosts hear it, like in Aquila.
+/// The voice of a horror in a head, which only the host and ghosts hear. The host answers aloud, like to anyone else.
+/// Horrors reach each other over a channel of their own, wherever they are.
 /// </summary>
 public sealed partial class EldritchHorrorSystem
 {
-    private static readonly EntProtoId TalkToHorrorAction = "ActionHorrorTalkToHorror";
+    [Dependency] private ChatSystem _chat = default!;
+
+    private static readonly ProtoId<RadioChannelPrototype> Brood = "HorrorBrood";
 
     private void InitializeSpeech()
     {
-        SubscribeLocalEvent<EldritchHorrorComponent, PoloniumSpeechRedirectEvent>(OnHorrorSpeech);
-        SubscribeLocalEvent<EldritchHorrorInfestedComponent, PoloniumSpeechRedirectEvent>(OnHostSpeech);
-        SubscribeLocalEvent<HorrorCaptiveMindComponent, PoloniumSpeechRedirectEvent>(OnCaptiveSpeech);
-        SubscribeLocalEvent<EldritchHorrorInfestedComponent, EntitySpokeEvent>(OnHostSpoke);
-
-        SubscribeLocalEvent<EldritchHorrorComponent, HorrorMindLinkActionEvent>(OnHorrorMindLink);
-        SubscribeLocalEvent<EldritchHorrorInfestedComponent, HorrorMindLinkActionEvent>(OnHostMindLink);
-        SubscribeLocalEvent<EldritchHorrorInfestedComponent, ComponentStartup>(OnInfestedStartup);
-        SubscribeLocalEvent<EldritchHorrorInfestedComponent, ComponentShutdown>(OnInfestedShutdown);
+        SubscribeLocalEvent<EldritchHorrorComponent, SpeechRedirectEvent>(OnSpeech);
+        SubscribeLocalEvent<EldritchHorrorComponent, EmoteAttemptEvent>(OnEmote);
+        SubscribeLocalEvent<EldritchHorrorComponent, PointAttemptEvent>(OnPoint);
+        SubscribeLocalEvent<EldritchHorrorComponent, InGameOocMessageAttemptEvent>(OnLooc);
     }
 
-    private void OnInfestedStartup(Entity<EldritchHorrorInfestedComponent> ent, ref ComponentStartup args)
+    private void OnSpeech(Entity<EldritchHorrorComponent> ent, ref SpeechRedirectEvent args)
     {
-        _actions.AddAction(ent, ref ent.Comp.TalkToHorrorAction, TalkToHorrorAction);
-    }
+        if (ent.Comp.Host is not { } host)
+            return;
 
-    private void OnInfestedShutdown(Entity<EldritchHorrorInfestedComponent> ent, ref ComponentShutdown args)
-    {
-        if (!TerminatingOrDeleted(ent))
-            _actions.RemoveAction(ent.Owner, ent.Comp.TalkToHorrorAction);
-    }
-
-    /// <summary>
-    /// A horror sitting in a head can't talk out loud, everything it says goes to the host.
-    /// </summary>
-    private void OnHorrorSpeech(Entity<EldritchHorrorComponent> ent, ref PoloniumSpeechRedirectEvent args)
-    {
-        if (args.Handled || ent.Comp.Controlling || ent.Comp.Host is not { } host)
+        var radio = _chat.TryProcessRadioMessage(ent, args.Message, out var message, out var channel, true);
+        if (radio && channel?.ID == Brood.Id)
             return;
 
         args.Handled = true;
-        SendLinkMessage(ent, [ent.Owner, host], args.Message);
+        if (args.Type != InGameICChatType.Emote && message.Length > 0)
+            SendVoice(ent, host, message);
     }
 
-    private void OnHostSpeech(Entity<EldritchHorrorInfestedComponent> ent, ref PoloniumSpeechRedirectEvent args)
+    private void SendVoice(Entity<EldritchHorrorComponent> ent, EntityUid host, string message)
     {
-        if (args.Handled || ent.Comp.Horror is not { } horror || !TryComp<EldritchHorrorComponent>(horror, out var comp))
+        var text = FormattedMessage.EscapeText(message);
+        _chat.SendLine(host, message, Loc.GetString("horror-voice", ("message", text)));
+        _chat.SendLine(ent, message, Loc.GetString("horror-voice-own", ("message", text)));
+        _chat.SendLineToGhosts(host, message, Loc.GetString("horror-voice-ghosts", ("name", FormattedMessage.EscapeText(Name(host))), ("message", text)));
+        _adminLog.Add(LogType.Chat, LogImpact.Low, $"{ToPrettyString(ent):horror} in the head of {ToPrettyString(host):host}: {message}");
+    }
+
+    private void OnEmote(Entity<EldritchHorrorComponent> ent, ref EmoteAttemptEvent args)
+    {
+        if (ent.Comp.Host != null)
+            args.Cancel();
+    }
+
+    private void OnPoint(Entity<EldritchHorrorComponent> ent, ref PointAttemptEvent args)
+    {
+        if (ent.Comp.Host != null)
+            args.Cancel();
+    }
+
+    private void OnLooc(Entity<EldritchHorrorComponent> ent, ref InGameOocMessageAttemptEvent args)
+    {
+        if (ent.Comp.Host == null)
             return;
 
-        if (comp.Controlling)
+        args.Cancelled = true;
+        Warn(ent, "mind-takeover-no-looc");
+    }
+
+    private void AddBroodChannel(EntityUid host)
+    {
+        EnsureComp<ActiveRadioComponent>(host).Channels.Add(Brood);
+        EnsureComp<IntrinsicRadioReceiverComponent>(host);
+        if (!EnsureComp<IntrinsicRadioTransmitterComponent>(host, out var transmitter))
+            transmitter.Channels.Clear();
+
+        transmitter.Channels.Add(Brood);
+    }
+
+    private void RemoveBroodChannel(EntityUid host)
+    {
+        if (TryComp<ActiveRadioComponent>(host, out var active) && active.Channels.Remove(Brood) && active.Channels.Count == 0)
         {
-            // the horror in the body talks to the mind it locked away
-            if (!comp.TalkToCaptive || ent.Comp.CaptiveMindContainer.ContainedEntity is not { } captive)
-                return;
-
-            args.Handled = true;
-            SendLinkMessage(ent, [ent.Owner, captive], args.Message);
-            return;
+            RemComp(host, active);
+            RemComp<IntrinsicRadioReceiverComponent>(host);
         }
 
-        if (!ent.Comp.TalkToHorror)
-            return;
-
-        args.Handled = true;
-        SendLinkMessage(ent, [ent.Owner, horror], args.Message);
-    }
-
-    private void OnCaptiveSpeech(Entity<HorrorCaptiveMindComponent> ent, ref PoloniumSpeechRedirectEvent args)
-    {
-        args.Handled = true;
-        if (ent.Comp.Host is { } host)
-            SendLinkMessage(ent, [ent.Owner, host], args.Message);
-    }
-
-    private void OnHostSpoke(Entity<EldritchHorrorInfestedComponent> ent, ref EntitySpokeEvent args)
-    {
-        ent.Comp.RecentSpeech.Add(args.Message);
-        if (ent.Comp.RecentSpeech.Count > ent.Comp.RecentSpeechLimit)
-            ent.Comp.RecentSpeech.RemoveAt(0);
-    }
-
-    private void OnHorrorMindLink(Entity<EldritchHorrorComponent> ent, ref HorrorMindLinkActionEvent args)
-    {
-        if (args.Handled || !ent.Comp.Controlling)
-            return;
-
-        ent.Comp.TalkToCaptive = !ent.Comp.TalkToCaptive;
-        Dirty(ent);
-        _actions.SetToggled(args.Action.AsNullable(), ent.Comp.TalkToCaptive);
-        _popup.PopupEntity(Loc.GetString(ent.Comp.TalkToCaptive ? "horror-link-captive-on" : "horror-link-captive-off"), args.Performer, args.Performer);
-        args.Handled = true;
-    }
-
-    private void OnHostMindLink(Entity<EldritchHorrorInfestedComponent> ent, ref HorrorMindLinkActionEvent args)
-    {
-        if (args.Handled)
-            return;
-
-        ent.Comp.TalkToHorror = !ent.Comp.TalkToHorror;
-        Dirty(ent);
-        _actions.SetToggled(args.Action.AsNullable(), ent.Comp.TalkToHorror);
-        _popup.PopupEntity(Loc.GetString(ent.Comp.TalkToHorror ? "horror-link-host-on" : "horror-link-host-off"), ent, ent);
-        args.Handled = true;
-    }
-
-    /// <summary>
-    /// Sends a silent message to everyone in the link and to all ghosts.
-    /// </summary>
-    private void SendLinkMessage(EntityUid speaker, List<EntityUid> listeners, string message)
-    {
-        var wrapped = Loc.GetString("horror-link-message",
-            ("name", FormattedMessage.EscapeText(Name(speaker))),
-            ("message", FormattedMessage.EscapeText(message)));
-
-        var filter = Filter.Empty();
-        foreach (var listener in listeners)
-        {
-            if (TryComp<ActorComponent>(listener, out var actor))
-                filter.AddPlayer(actor.PlayerSession);
-        }
-
-        filter.AddWhereAttachedEntity(HasComp<GhostComponent>);
-        _chat.ChatMessageToManyFiltered(filter, ChatChannel.Local, message, wrapped, speaker, false, true, null);
-        _adminLog.Add(LogType.Chat, LogImpact.Low, $"Horror link from {ToPrettyString(speaker):user}: {message}");
-    }
-
-    /// <summary>
-    /// A chat message only the horror's player sees.
-    /// </summary>
-    private void SendPrivate(EntityUid horror, string message)
-    {
-        if (!TryComp<ActorComponent>(horror, out var actor))
-            return;
-
-        var wrapped = Loc.GetString("horror-private-message", ("message", message));
-        _chat.ChatMessageToOne(ChatChannel.Local, message, wrapped, horror, false, actor.PlayerSession.Channel);
+        if (TryComp<IntrinsicRadioTransmitterComponent>(host, out var transmitter) && transmitter.Channels.Remove(Brood) && transmitter.Channels.Count == 0)
+            RemComp(host, transmitter);
     }
 }

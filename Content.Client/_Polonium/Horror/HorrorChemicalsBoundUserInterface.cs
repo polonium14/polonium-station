@@ -22,6 +22,6 @@ public sealed class HorrorChemicalsBoundUserInterface(EntityUid owner, Enum uiKe
         base.UpdateState(state);
 
         if (state is HorrorChemicalsBoundUserInterfaceState cast)
-            _window?.UpdateState(cast);
+            _window?.SetStored(cast.Stored);
     }
 }

@@ -3,7 +3,6 @@ using Content.Server.Ghost.Roles.Components;
 using Content.Server.Objectives.Components;
 using Content.Shared._Polonium.Meme;
 using Content.Shared.Database;
-using Content.Shared.GameTicking;
 using Content.Shared.Ghost.Systems;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
@@ -21,9 +20,7 @@ public sealed partial class MemeSystem
     {
         SubscribeLocalEvent<MemeComponent, MindAddedMessage>(OnMindAdded);
         SubscribeLocalEvent<MemeComponent, MindRemovedMessage>(OnMindRemoved);
-        SubscribeLocalEvent<MemeCaptiveComponent, GhostAttemptEvent>(OnCaptiveGhostAttempt);
         SubscribeLocalEvent<GhostAttemptHandleEvent>(OnGhostAttempt);
-        SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
     }
 
     #region Who plays it
@@ -60,43 +57,15 @@ public sealed partial class MemeSystem
     }
 
     /// <summary>
-    /// A thought has no body to come back to. Whoever stops playing it leaves it for good, also from inside a host.
+    /// A thought has no body to come back to. Whoever stops playing it leaves it for good.
     /// </summary>
     private void OnGhostAttempt(GhostAttemptHandleEvent args)
     {
-        if (args.Handled || args.Mind.OwnedEntity is not { } body)
+        if (args.Handled || args.Mind.OwnedEntity is not { } ent || !HasComp<MemeComponent>(ent))
             return;
 
-        Entity<MemeComponent> ent;
-        if (TryComp<MemeComponent>(body, out var comp))
-            ent = (body, comp);
-        else if (!TryComp<MemeHostComponent>(body, out var host) || !TryGetMeme((body, host), out ent) || !ent.Comp.Controlling)
-            return;
-
-        ReleaseControl(ent);
         args.Handled = true;
         args.Result = _mind.TryGetMind(ent, out var mind, out _) && _ghost.SpawnGhost(mind, ent) != null;
-    }
-
-    private void OnCaptiveGhostAttempt(Entity<MemeCaptiveComponent> ent, ref GhostAttemptEvent args)
-    {
-        args.Cancelled = true;
-        Tell(ent, "meme-captive-stay");
-    }
-
-    /// <summary>
-    /// The summary of the round looks at minds and their bodies, so everyone has to be in their own.
-    /// </summary>
-    private void OnRunLevelChanged(GameRunLevelChangedEvent args)
-    {
-        if (args.New != GameRunLevel.PostRound)
-            return;
-
-        var query = AllEntityQuery<MemeComponent>();
-        while (query.MoveNext(out var uid, out var comp))
-        {
-            ReleaseControl((uid, comp));
-        }
     }
 
     public bool HasPlayed(Entity<MemeComponent> ent, EntityUid mind)

@@ -12,6 +12,7 @@ using Robust.Server.GameObjects;
 using Robust.Shared.Prototypes;
 using Content.Server._Polonium.Body;
 using Content.Shared._Polonium.Body;
+using Content.Shared._Polonium.Horror.Components;
 using Content.Shared._Polonium.Medical.HealthAnalyzer;
 using Content.Shared._Polonium.Medical.Surgery;
 using Content.Shared._Polonium.Xenonids;
@@ -126,6 +127,7 @@ public sealed partial class PatientScanSystem : EntitySystem
         scan.CirculationStopped = _circulation.IsStopped(patient);
         scan.Lobotomized = body.Organs?.ContainedEntities.Any(HasComp<LobotomizedComponent>) ?? false;
         scan.XenoEmbryo = HasComp<XenoInfectedComponent>(patient);
+        scan.HorrorParasite = HasComp<EldritchHorrorInfestedComponent>(patient);
         // The floor follows the eye organ, which the organ rows already show; only the damage above it is treatable on its own.
         if (TryComp<BlindableComponent>(patient, out var blindable))
             scan.EyeDamage = Math.Max(0, blindable.EyeDamage - blindable.MinDamage);

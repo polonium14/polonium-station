@@ -110,7 +110,6 @@ meme-mouth-mute = Nosiciel nie może teraz mówić.
 meme-mouth-host = Twoje usta poruszyły się same!
 meme-unreachable = Ta osoba cię teraz nie usłyszy.
 meme-no-emote = Myśl nie ma ciała, którym mogłaby coś pokazać.
-meme-no-looc = Stąd nikt nie zobaczy twoich wiadomości LOOC.
 
 ## Podarunki
 meme-gift-offered = { $target } zastanawia się nad podarunkiem.
@@ -130,11 +129,8 @@ meme-stupor-muted = Usta cię nie słuchają!
 ## Przejęte ciało
 meme-control-unconscious = Nosiciel ledwo żyje albo stracił przytomność. Tym ciałem nic teraz nie zrobisz.
 meme-control-pod = Nie przejmiesz ciała, które leży w kapsule kriogenicznej.
-meme-control-suicide = To ciało nie należy do ciebie. Nie możesz odebrać mu życia.
 meme-control-start = To ciało jest teraz twoje. Nie na długo.
 meme-control-start-host = Ktoś inny rusza twoim ciałem!
-meme-captive-mute = Twoje usta należą teraz do kogoś innego.
-meme-captive-stay = Ktoś inny rusza twoim ciałem, ale tylko przez chwilę. Zaraz je odzyskasz.
 meme-control-end = Ciało wraca do właściciela.
 meme-control-end-host = Znowu masz władzę nad swoim ciałem.
 meme-control-hit = Ból wyrzucił cię z przejętego ciała!

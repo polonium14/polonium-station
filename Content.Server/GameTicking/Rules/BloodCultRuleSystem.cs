@@ -10,6 +10,7 @@ using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Content.Shared.GameTicking.Components;
 using Content.Server.GameTicking;
+using Content.Server._Polonium.MindTakeover; // Polonium
 using Content.Server.Roles;
 using Content.Server.RoundEnd;
 using Content.Server.Antag;
@@ -1007,6 +1008,10 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
 
 	private void OnMindRemoved(EntityUid uid, BloodCultistComponent cultist, MindRemovedMessage args)
 	{
+		// Polonium: a mind locked inside its taken over body stays in the cult
+		if (HasComp<MindTakeoverComponent>(uid))
+			return;
+
 		_role.MindRemoveRole<BloodCultRoleComponent>(args.Mind.Owner);
 		CheckCultistCountAndCallEvac();
 	}

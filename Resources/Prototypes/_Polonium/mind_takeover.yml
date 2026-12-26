@@ -1,0 +1,15 @@
+- type: entity
+  abstract: true
+  id: BaseCaptiveMind
+  categories: [ HideSpawnMenu ]
+  name: trapped mind
+  description: The host's own mind, locked away while something else drives the body.
+  components:
+  - type: MindContainer
+  - type: Eye
+  - type: ContentEye
+  - type: Input
+    context: "human"
+  - type: Speech
+  - type: HiddenTyping
+  - type: Examiner

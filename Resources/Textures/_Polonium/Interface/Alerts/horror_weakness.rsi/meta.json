@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "knocked-down from Textures/Interface/Alerts/stunnable.rsi, made by Princess Chesseballs, Pronana on Github https://github.com/Pronana, caption changed by nikitosych",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "weakness"
+    }
+  ]
+}
