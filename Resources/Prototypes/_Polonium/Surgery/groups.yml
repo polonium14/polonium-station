@@ -57,6 +57,7 @@
   - SurgeryInsertSpleen
   - SurgeryRepairAppendix
   - SurgeryRemoveBrain
+  - SurgeryRemoveEldritchHorror
   - SurgeryInsertBrain
   - SurgeryRepairEyes
   - SurgeryRemoveEyes

@@ -126,7 +126,7 @@ public sealed partial class MemeSystem
 
     /// <summary>
     /// The trace stays in the body, so a mind that comes back to it is a free agent again and a clone isn't one.
-    /// In a brain without a body it sleeps.
+    /// In a brain without a body it sleeps, and while someone else moves the body nothing changes.
     /// </summary>
     private void OnTraceMindAdded(Entity<MemeTraceComponent> ent, ref MindAddedMessage args)
     {
@@ -142,17 +142,12 @@ public sealed partial class MemeSystem
 
     private bool IsAgent(Entity<MemeTraceComponent> ent, EntityUid mind)
     {
-        return ent.Comp.Depth == MemeDepth.Deep && !HasComp<BrainComponent>(ent) && !IsMemeMind(ent, mind) && !IsCaptive(ent, mind);
+        return ent.Comp.Depth == MemeDepth.Deep && !HasComp<BrainComponent>(ent) && !IsMemeMind(ent, mind) && _takeover.GetOwner(ent) == null;
     }
 
     private bool IsMemeMind(Entity<MemeTraceComponent> ent, EntityUid mind)
     {
         return CompOrNull<MemeComponent>(ent.Comp.Meme)?.Mind == mind;
-    }
-
-    private bool IsCaptive(EntityUid uid, EntityUid mind)
-    {
-        return CompOrNull<MemeHostComponent>(uid)?.CaptiveMind == mind;
     }
 
     #endregion

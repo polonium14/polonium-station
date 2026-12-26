@@ -128,21 +128,11 @@
     count: 1
 
 - type: entity
+  parent: BaseCaptiveMind
   id: MemeCaptiveMind
-  name: trapped mind
-  description: The host's own mind, locked away while something else drives the body.
-  categories: [ HideSpawnMenu ]
   components:
   - type: Visibility
     layer: 16
-  - type: MindContainer
-  - type: Eye
-  - type: ContentEye
-  - type: Input
-    context: "human"
-  - type: Speech
-  - type: HiddenTyping
-  - type: Examiner
   - type: MemeCaptive
   - type: ActionGrant
     actions:

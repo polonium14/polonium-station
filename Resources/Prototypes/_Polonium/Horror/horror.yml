@@ -1,0 +1,255 @@
+- type: entity
+  parent: [ BaseSimpleMob, MobAtmosExposed, MobFlammable, MobNightVision ]
+  id: MobEldritchHorror
+  name: eldritch horror
+  description: Your eyes can barely comprehend what they're looking at.
+  components:
+  - type: Sprite
+    drawdepth: SmallMobs
+    noRot: true
+    sprite: _Polonium/Mobs/Horror/eldritch_horror.rsi
+    layers:
+    - map: [ "enum.HorrorVisualLayers.Body" ]
+      state: horror
+  - type: HorrorVisuals
+    skin: "#732ab1"
+    gloss: "#9460dc"
+    suckers: "#c9a5f5"
+    drop: PoloniumHorrorDrop
+  - type: Clickable
+    bounds:
+      all: -0.4,-0.3,0.4,0.4
+  - type: StatusIcon
+    bounds: -0.5,-0.5,0.5,0.5
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 100
+        mask:
+        - SmallMobMask
+        layer:
+        - SmallMobLayer
+  - type: Item
+    size: Small
+  - type: CanEscapeInventory
+  - type: MobState
+    allowedStates:
+    - Alive
+    - Dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      20: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 6
+  - type: CombatMode
+  - type: MeleeWeapon
+    hidden: true
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    damage:
+      types:
+        Piercing: 3
+  - type: Barotrauma
+    damage:
+      types:
+        Blunt: 0.25
+  - type: Speech
+    speechVerb: SmallMob
+  - type: NameIdentifier
+    group: GenericNumber
+  - type: IntrinsicRadioReceiver
+  - type: IntrinsicRadioTransmitter
+    channels:
+    - HorrorBrood
+  - type: ActiveRadio
+    channels:
+    - HorrorBrood
+  - type: UserInterface
+    interfaces:
+      enum.HorrorChemicalsUiKey.Key:
+        type: HorrorChemicalsBoundUserInterface
+      enum.HealthAnalyzerUiKey.Key:
+        type: PatientScanBoundUserInterface
+  - type: Tag
+    tags:
+    - VimPilot
+    - FootstepSound
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: PoloniumHorrorCrawl
+      params:
+        volume: -5
+        variation: 0.1
+        maxDistance: 8
+  - type: Emoting
+  - type: Vocal
+    emoteAction: null
+    emoteSounds: PoloniumHorror
+  - type: GuideHelp
+    guides:
+    - MinorAntagonists
+  - type: GhostTakeoverAvailable
+  - type: GhostRole
+    name: ghost-role-information-horror-name
+    description: ghost-role-information-horror-description
+    rules: ghost-role-information-horror-rules
+    mindRoles:
+    - MindRoleEldritchHorror
+    raffle:
+      settings: default
+  - type: EldritchHorror
+    hostComponents:
+    - type: HealthAnalyzer
+      maxScanRange: null
+      silent: true
+    - type: HiddenTyping
+    hostDeathDamage:
+      types:
+        Asphyxiation: 200
+    deathPuddle:
+      reagents:
+      - ReagentId: Slime
+        Quantity: 15
+    burrowSound:
+      path: /Audio/_Polonium/Effects/Horror/burrow.ogg
+      params:
+        volume: -2
+        variation: 0.08
+        maxDistance: 8
+    hurtSound:
+      collection: PoloniumHorrorHurt
+      params:
+        volume: -4
+        variation: 0.08
+    deathSound:
+      path: /Audio/_Polonium/Effects/Horror/death.ogg
+      params:
+        volume: -3.5
+        variation: 0.08
+    abilities:
+    - ActionHorrorInfest
+    - ActionHorrorHide
+    - ActionHorrorFaceLeap
+    - ActionHorrorLetGo
+    - ActionHorrorChemicals
+    - ActionHorrorScanHost
+    - ActionHorrorTakeControl
+    - ActionHorrorLeaveHost
+    - ActionHorrorLayEgg
+    - ActionHorrorReleaseControl
+    - ActionHorrorScream
+
+- type: entity
+  id: PoloniumHorrorDrop
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.85
+  - type: Sprite
+    drawdepth: FloorObjects
+    noRot: true
+    sprite: _Polonium/Mobs/Horror/eldritch_horror.rsi
+    state: drop
+
+- type: entity
+  parent: BaseCaptiveMind
+  id: PoloniumHorrorCaptiveMind
+  components:
+  - type: ActionGrant
+    actions:
+    - ActionHorrorResistControl
+
+- type: entity
+  parent: [ SolutionTiny, BaseItem ]
+  id: HorrorEgg
+  name: strange egg
+  description: Soft, damp and warm. No hen lays these.
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: _Polonium/Objects/Horror/horror_egg.rsi
+    layers:
+    - map: [ "egg" ]
+      state: icon
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.HorrorEggVisuals.Stage:
+        egg:
+          Fresh: { state: icon }
+          Growing: { state: growing }
+          Ripe: { state: ripe }
+  - type: Item
+    size: Tiny
+  - type: Solution
+    id: egg
+    solution:
+      reagents:
+      - ReagentId: Slime
+        Quantity: 30
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Biological
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: desecration
+          params:
+            volume: -4
+      - !type:SpillBehavior
+        solution: egg
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: HorrorEgg
+    ripeComponents:
+    - type: GhostRole
+      name: ghost-role-information-horror-name
+      description: ghost-role-information-horror-egg-description
+      rules: ghost-role-information-horror-rules
+      mindRoles:
+      - MindRoleEldritchHorror
+      raffle:
+        settings: short
+    - type: GhostRoleMobSpawner
+      prototype: MobEldritchHorror
+
+- type: entity
+  parent: MobStatusEffectDebuff
+  id: StatusEffectHorrorSugar
+  name: sugar against parasites
+
+- type: entity
+  parent: StatusEffectSlowdown
+  id: StatusEffectHorrorWeakness
+  name: weakness after an egg
+  components:
+  - type: MovementModStatusEffect
+    walkSpeedModifier: 0.9
+    sprintSpeedModifier: 0.9
+  - type: StatusEffectAlert
+    alert: PoloniumHorrorWeakness
+  - type: ExaminableStatusEffect
+    messageId: horror-weakness-examine
+    requiresConciousness: true
+
+- type: radioChannel
+  id: HorrorBrood
+  name: chat-radio-horror-brood
+  keycode: 'p'
+  frequency: 208.3
+  color: "#c58af9"
+  longRange: true
+  silent: true

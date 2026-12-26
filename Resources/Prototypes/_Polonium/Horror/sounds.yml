@@ -1,0 +1,32 @@
+- type: soundCollection
+  id: PoloniumHorrorCrawl
+  files:
+  - /Audio/_Polonium/Effects/Horror/crawl1.ogg
+  - /Audio/_Polonium/Effects/Horror/crawl2.ogg
+  - /Audio/_Polonium/Effects/Horror/crawl3.ogg
+  - /Audio/_Polonium/Effects/Horror/crawl4.ogg
+  - /Audio/_Polonium/Effects/Horror/crawl5.ogg
+  - /Audio/_Polonium/Effects/Horror/crawl6.ogg
+
+- type: soundCollection
+  id: PoloniumHorrorHurt
+  files:
+  - /Audio/_Polonium/Effects/Horror/hurt1.ogg
+  - /Audio/_Polonium/Effects/Horror/hurt2.ogg
+  - /Audio/_Polonium/Effects/Horror/hurt3.ogg
+
+- type: soundCollection
+  id: PoloniumHorrorScream
+  files:
+  - /Audio/_Polonium/Effects/Horror/scream1.ogg
+  - /Audio/_Polonium/Effects/Horror/scream2.ogg
+  - /Audio/_Polonium/Effects/Horror/scream3.ogg
+
+- type: emoteSounds
+  id: PoloniumHorror
+  sounds:
+    Scream:
+      collection: PoloniumHorrorScream
+      params:
+        volume: -2.5
+        variation: 0.08

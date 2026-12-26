@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Made for Polonium Station by nikitosych",
+  "size": {
+    "x": 48,
+    "y": 48
+  },
+  "states": [
+    {
+      "name": "horror"
+    },
+    {
+      "name": "drop",
+      "delays": [
+        [
+          0.25,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    }
+  ]
+}

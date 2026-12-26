@@ -4,9 +4,6 @@ using Content.Shared.ActionBlocker;
 using Content.Shared.Chat;
 using Content.Shared.Database;
 using Content.Shared.Emoting;
-using Content.Shared.Ghost.Components;
-using Content.Shared.Pointing;
-using Robust.Shared.Player;
 using Robust.Shared.Utility;
 
 namespace Content.Server._Polonium.Meme;
@@ -23,14 +20,10 @@ public sealed partial class MemeSystem
     private void InitializeSpeech()
     {
         SubscribeLocalEvent<MemeComponent, SpeechRedirectEvent>(OnMemeSpeech);
-        SubscribeLocalEvent<MemeCaptiveComponent, SpeechRedirectEvent>(OnCaptiveSpeech);
         SubscribeLocalEvent<MemeHostComponent, EntitySpokeEvent>(OnHostSpoke);
 
         SubscribeLocalEvent<MemeComponent, EmoteAttemptEvent>(OnMemeEmote);
-        SubscribeLocalEvent<MemeCaptiveComponent, EmoteAttemptEvent>(OnCaptiveEmote);
-        SubscribeLocalEvent<MemeCaptiveComponent, PointAttemptEvent>(OnCaptivePoint);
         SubscribeLocalEvent<MemeComponent, InGameOocMessageAttemptEvent>(OnMemeLooc);
-        SubscribeLocalEvent<MemeCaptiveComponent, InGameOocMessageAttemptEvent>(OnCaptiveLooc);
 
         SubscribeLocalEvent<MemeComponent, MemeBorrowMouthActionEvent>(OnBorrowMouth);
     }
@@ -40,26 +33,10 @@ public sealed partial class MemeSystem
         args.Cancel();
     }
 
-    private void OnCaptiveEmote(Entity<MemeCaptiveComponent> ent, ref EmoteAttemptEvent args)
-    {
-        args.Cancel();
-    }
-
-    private void OnCaptivePoint(Entity<MemeCaptiveComponent> ent, ref PointAttemptEvent args)
-    {
-        args.Cancel();
-    }
-
     private void OnMemeLooc(Entity<MemeComponent> ent, ref InGameOocMessageAttemptEvent args)
     {
         args.Cancelled = true;
-        Warn(ent, "meme-no-looc");
-    }
-
-    private void OnCaptiveLooc(Entity<MemeCaptiveComponent> ent, ref InGameOocMessageAttemptEvent args)
-    {
-        args.Cancelled = true;
-        Warn(ent, "meme-no-looc");
+        Warn(ent, "mind-takeover-no-looc");
     }
 
     #region The voice
@@ -168,12 +145,6 @@ public sealed partial class MemeSystem
         Answered(meme, ent, whispered ? meme.Comp.WhisperReplyTime : meme.Comp.AloudReplyTime);
     }
 
-    private void OnCaptiveSpeech(Entity<MemeCaptiveComponent> ent, ref SpeechRedirectEvent args)
-    {
-        args.Handled = true;
-        Warn(ent, "meme-captive-mute");
-    }
-
     #endregion
 
     #region Messages
@@ -185,31 +156,12 @@ public sealed partial class MemeSystem
 
         var text = FormattedMessage.EscapeText(message);
         var name = FormattedMessage.EscapeText(Name(listener));
-        SendTo(listener, message, Loc.GetString("meme-voice", ("message", text)));
-        SendTo(ent, message, Loc.GetString("meme-voice-own", ("name", name), ("message", text)));
-        SendToGhosts(listener, message, Loc.GetString("meme-voice-ghosts", ("name", name), ("message", text)));
+        _chat.SendLine(listener, message, Loc.GetString("meme-voice", ("message", text)));
+        _chat.SendLine(ent, message, Loc.GetString("meme-voice-own", ("name", name), ("message", text)));
+        _chat.SendLineToGhosts(listener, message, Loc.GetString("meme-voice-ghosts", ("name", name), ("message", text)));
         PlayTo(listener, ent.Comp.VoiceSound);
         PlayTo(ent, ent.Comp.VoiceSound);
         _adminLog.Add(LogType.Chat, LogImpact.Low, $"{ToPrettyString(ent):meme} in the mind of {ToPrettyString(listener):host}: {message}");
-    }
-
-    /// <summary>
-    /// Shows a line in the chat without a speaker, so no speech bubble gives it away.
-    /// </summary>
-    private void SendTo(EntityUid listener, string message, string wrapped)
-    {
-        if (TryComp<ActorComponent>(listener, out var actor))
-            _chatManager.ChatMessageToOne(ChatChannel.Local, message, wrapped, default, false, actor.PlayerSession.Channel);
-    }
-
-    /// <summary>
-    /// Ghosts who don't want to hear the whole station get only what happens next to them.
-    /// </summary>
-    private void SendToGhosts(EntityUid source, string message, string wrapped)
-    {
-        var ghosts = Filter.Empty().AddWhereAttachedEntity(uid => HasComp<GhostComponent>(uid)
-            && (HasComp<GhostHearingComponent>(uid) || _transform.InRange(uid, source, SharedChatSystem.VoiceRange)));
-        _chatManager.ChatMessageToManyFiltered(ghosts, ChatChannel.Local, message, wrapped, default, false, true, null);
     }
 
     #endregion

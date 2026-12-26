@@ -1,3 +1,4 @@
+using Content.Shared._Polonium.Horror.Components;
 using Content.Shared._Polonium.Medical.Surgery;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.CCVar;
@@ -28,6 +29,9 @@ public abstract partial class SharedSurgerySystem
 
     private bool PoloniumStepComplete(EntityUid step, EntityUid part, EntityUid body, EntityUid surgery)
     {
+        if (HasComp<HorrorRemovalStepComponent>(step) && HasComp<EldritchHorrorInfestedComponent>(body))
+            return false;
+
         return _cavity.IsStepComplete(step, part) && _organRepair.IsStepComplete(step, body, surgery);
     }
 

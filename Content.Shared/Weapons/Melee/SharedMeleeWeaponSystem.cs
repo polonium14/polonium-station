@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
+using Content.Shared._Polonium.Weapons.Melee;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions.Events;
 using Content.Shared.Administration.Components;
@@ -467,6 +468,17 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
             return false;
         }
+
+        // Polonium: an attacker who can't aim swings past the target
+        var aimEv = new MeleeAimEvent();
+        RaiseLocalEvent(user, ref aimEv);
+        if (aimEv.Miss)
+        {
+            attack = attack is HeavyAttackEvent wide
+                ? new HeavyAttackEvent(wide.Weapon, new HashSet<NetEntity>(), wide.Coordinates)
+                : new LightAttackEvent(null, GetNetEntity(weaponUid), attack.Coordinates);
+        }
+        // Polonium end
 
         // Attack confirmed
         for (var i = 0; i < swings; i++)

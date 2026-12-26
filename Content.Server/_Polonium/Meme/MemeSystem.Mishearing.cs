@@ -271,8 +271,8 @@ public sealed partial class MemeSystem
     private void Misheard(Entity<MemeComponent> ent, EntityUid speaker, EntityUid victim, MemeHeldWords words)
     {
         var line = HeardLine(victim, speaker, words.Text);
-        SendTo(ent, words.Text, line);
-        SendToGhosts(victim, words.Text, line);
+        _chat.SendLine(ent, words.Text, line);
+        _chat.SendLineToGhosts(victim, words.Text, line);
         _adminLog.Add(LogType.Chat, LogImpact.Medium, $"{ToPrettyString(victim):target} misheard {ToPrettyString(speaker):speaker} because of {ToPrettyString(ent):meme}, said: {words.Real}, heard: {words.Text}");
     }
 
