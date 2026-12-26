@@ -76,10 +76,10 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
             return; // TryScan already gave the reason
 
         // Tables and disposal units only take the scanner after this event, so let the target react before calling the scan useless.
-        args.Handled = true;
         var targetEvent = new AfterInteractUsingEvent(args.User, ent, target, args.ClickLocation, args.CanReach);
         RaiseLocalEvent(target, targetEvent);
-        if (targetEvent.Handled)
+        args.Handled = targetEvent.Handled; // Not for the message, because handled clicks leave fingerprints on the target
+        if (args.Handled)
             return;
 
         _popup.PopupEntity(
@@ -135,11 +135,13 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
         // Purchases change the cards, and choosing a main discipline locks the highest tiers of the others. The progress stays.
         foreach (var active in server.Comp.Active.ToArray())
         {
-            if (_research.IsTechnologyUnlocked(server, active.Technology, database) || database.CurrentTechnologyCards.Any(c => c == active.Technology.Id))
+            var isAvailable = available.Any(t => t.ID == active.Technology); // Cards can be outdated after a prototype reload
+            if (_research.IsTechnologyUnlocked(server, active.Technology, database)
+                || isAvailable && database.CurrentTechnologyCards.Any(c => c == active.Technology.Id))
                 continue;
 
             var technologies = GetTargets(server.Comp, database, available, active.Experiment.Discipline, out var onCards);
-            if (!onCards && available.Any(t => t.ID == active.Technology))
+            if (!onCards && isAvailable)
                 continue;
 
             server.Comp.Targeted.Remove(active.Technology);

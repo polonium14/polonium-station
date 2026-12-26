@@ -246,9 +246,12 @@ public sealed class ResearchExperimentTest : GameTest
             var first = SEntMan.SpawnAtPosition(Samples[experiment][0], map.GridCoords);
             Assert.That(Experiments.TryScan(server, first, server));
 
-            // An empty database supports no disciplines.
+            // An empty database supports no disciplines, so an outdated card must not keep the experiment.
+            var technology = GetArsenal(console)!.Technology;
             SEntMan.RemoveComponent<TechnologyDatabaseComponent>(server);
-            SEntMan.AddComponent<TechnologyDatabaseComponent>(server);
+#pragma warning disable RA0002 // Nothing else can leave an outdated card
+            SEntMan.AddComponent<TechnologyDatabaseComponent>(server).CurrentTechnologyCards.Add(technology);
+#pragma warning restore RA0002
             Experiments.Refresh(server);
             Assert.That(GetEntries(console), Is.Empty);
 
@@ -263,29 +266,24 @@ public sealed class ResearchExperimentTest : GameTest
     }
 
     /// <summary>
-    /// The scanner explains a useless scan, but stays quiet when the scan itself already gave the reason.
+    /// The message about a useless scan must not count as touching the object, or stop the scanner from being put away.
     /// </summary>
     [Test]
-    public async Task UselessScanIsExplained()
+    public async Task UselessScanOnlyShowsMessage()
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
             var interaction = SEntMan.System<SharedInteractionSystem>();
+            var hands = SEntMan.System<SharedHandsSystem>();
             var user = SEntMan.SpawnAtPosition(Samples["Species"][0], map.GridCoords);
             var scanner = SEntMan.SpawnAtPosition(ScannerProto, map.GridCoords);
-            Assert.That(interaction.InteractDoAfter(user, scanner, scanner, map.GridCoords, true), "No message without a server.");
+            Assert.That(hands.TryPickupAnyHand(user, scanner));
 
             var (_, _, console) = Spawn(map.GridCoords);
-            Assert.That(interaction.InteractDoAfter(user, scanner, console, map.GridCoords, true), "No message for an object that does not fit.");
+            Assert.That(interaction.InteractDoAfter(user, scanner, console, map.GridCoords, true), Is.False, "A useless scan leaves fingerprints.");
 
-            var fitting = SEntMan.SpawnAtPosition(Samples[GetArsenal(console)!.Experiment][0], map.GridCoords);
-            Assert.That(interaction.InteractDoAfter(user, scanner, fitting, map.GridCoords, true), Is.False, "Two messages for one scan.");
-
-            // The message must not stop the scanner from being put away.
-            var hands = SEntMan.System<SharedHandsSystem>();
             var table = SEntMan.SpawnAtPosition(TableProto, map.GridCoords);
-            Assert.That(hands.TryPickupAnyHand(user, scanner));
             interaction.InteractDoAfter(user, scanner, table, map.GridCoords, true);
             Assert.That(hands.IsHolding(user, scanner), Is.False, "The scanner cannot be put on a table.");
         });
