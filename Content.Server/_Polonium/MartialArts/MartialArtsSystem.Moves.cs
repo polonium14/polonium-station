@@ -89,8 +89,9 @@ public sealed partial class MartialArtsSystem
                 return true;
 
             case ComboMove.CqcPressure:
-                _stamina.TakeStaminaDamage(target, combo.StaminaDamage, source: ent);
+                // An exhausted target drops everything, so the item goes first.
                 StealActiveItem(ent, target);
+                _stamina.TakeStaminaDamage(target, combo.StaminaDamage, source: ent);
                 return true;
 
             case ComboMove.CqcConsecutive:

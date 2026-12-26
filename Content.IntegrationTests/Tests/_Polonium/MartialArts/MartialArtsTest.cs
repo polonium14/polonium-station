@@ -9,6 +9,7 @@ using Content.Server.Gravity;
 using Content.Shared._Polonium.Body;
 using Content.Shared._Polonium.Grab;
 using Content.Shared._Polonium.MartialArts;
+using Content.Shared._Polonium.Weapons.Ranged;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage.Components;
@@ -56,7 +57,7 @@ public sealed class MartialArtsTest : GameTest
     private StatusEffectsSystem Status => SEntMan.System<StatusEffectsSystem>();
     private MobStateSystem MobState => SEntMan.System<MobStateSystem>();
 
-    private async Task Setup()
+    private async Task Setup(string user = "MobHuman", string target = "MobHuman")
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitPost(() =>
@@ -72,8 +73,8 @@ public sealed class MartialArtsTest : GameTest
             SEntMan.System<GravitySystem>().EnableGravity(map.Grid.Owner);
 
             _origin = new EntityCoordinates(map.Grid.Owner, new Vector2(0.5f, 0.5f));
-            _user = SEntMan.SpawnAtPosition("MobHuman", _origin);
-            _target = SEntMan.SpawnAtPosition("MobHuman", _origin.Offset(new Vector2(0.8f, 0f)));
+            _user = SEntMan.SpawnAtPosition(user, _origin);
+            _target = SEntMan.SpawnAtPosition(target, _origin.Offset(new Vector2(0.8f, 0f)));
             SEntMan.System<SharedCombatModeSystem>().SetInCombatMode(_user, true);
         });
         await RunTicksSync(5);
@@ -190,6 +191,99 @@ public sealed class MartialArtsTest : GameTest
     }
 
     [Test]
+    public async Task StunnedPullerCannotTightenTest()
+    {
+        await Setup();
+        await Server.WaitAssertion(() => Grab(GrabStage.Soft));
+        await RunSeconds(1.2f);
+        await Server.WaitAssertion(() =>
+        {
+            SEntMan.EnsureComponent<StunnedComponent>(_user);
+            Pulling.TogglePull(_target, _user);
+            Assert.That(Stage, Is.LessThanOrEqualTo(GrabStage.Soft));
+        });
+    }
+
+    /// <summary>
+    /// Reptilians pull without hands, so the end of a grab must not end the pull.
+    /// </summary>
+    [Test]
+    public async Task HandlessPullerLoosensTest()
+    {
+        await Setup("MobReptilian");
+        await Server.WaitAssertion(() =>
+        {
+            Grab(GrabStage.Soft);
+            Assert.That(SEntMan.System<GrabSystem>().TrySetStage(_user, _target, GrabStage.No));
+        });
+        await RunTicksSync(2);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Pulling.GetPulling(_user), Is.EqualTo(_target));
+            Assert.That(Hands.CountFreeHands(_user), Is.EqualTo(2));
+        });
+    }
+
+    /// <summary>
+    /// Only a firm grab pins to the ground.
+    /// </summary>
+    [TestCase(GrabStage.Soft, false)]
+    [TestCase(GrabStage.Hard, true)]
+    public async Task StandUpWhileGrabbedTest(GrabStage stage, bool pinned)
+    {
+        await Setup();
+        await Server.WaitAssertion(() =>
+        {
+            Grab(stage);
+            Assert.That(Stun.TryKnockdown(_target, TimeSpan.FromSeconds(1)));
+        });
+        await RunSeconds(6);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Stage, Is.EqualTo(stage));
+            Assert.That(Standing.IsDown(_target), Is.EqualTo(pinned));
+        });
+    }
+
+    /// <summary>
+    /// A hostile mob that cannot break free bites whoever holds it.
+    /// </summary>
+    [Test]
+    public async Task GrabbedMobFightsBackTest()
+    {
+        await Setup(target: "MobCarp");
+        await Server.WaitAssertion(() =>
+        {
+            var chances = SEntMan.GetComponent<GrabIntentComponent>(_user).EscapeChances;
+            foreach (var stage in chances.Keys.ToList())
+                chances[stage] = 0f;
+
+            Grab(GrabStage.Hard);
+        });
+
+        float GetBites()
+        {
+            var damage = SEntMan.System<DamageableSystem>().GetAllDamage(_user).DamageDict;
+            return (damage.GetValueOrDefault("Slash") + damage.GetValueOrDefault("Piercing")).Float();
+        }
+
+        // The attack planned before the grab does not count.
+        await RunSeconds(3);
+        var before = 0f;
+        await Server.WaitPost(() => before = GetBites());
+
+        var bites = 0f;
+        for (var i = 0; i < 30 && bites <= 0f && Pulling.GetPulling(_user) == _target; i++)
+        {
+            await RunSeconds(0.2f);
+            await Server.WaitPost(() => bites = GetBites() - before);
+        }
+
+        Assert.That(bites, Is.GreaterThan(0f), "The carp should bite");
+        Assert.That(Pulling.GetPulling(_user), Is.EqualTo(_target), "The carp should bite while it is held");
+    }
+
+    [Test]
     public async Task EscapeTest()
     {
         await Setup();
@@ -272,7 +366,7 @@ public sealed class MartialArtsTest : GameTest
     }
 
     [Test]
-    public async Task CqcPressureStealsTest()
+    public async Task CqcPressureStealsTest([Values] bool exhausts)
     {
         await Setup();
         await Server.WaitAssertion(() =>
@@ -280,7 +374,10 @@ public sealed class MartialArtsTest : GameTest
             Learn("CloseQuartersCombat");
             var item = SEntMan.SpawnAtPosition("Crowbar", _origin);
             Assert.That(Hands.TryPickupAnyHand(_target, item));
+            if (exhausts)
+                Attack(ComboAttackType.Disarm);
             Attack(ComboAttackType.Disarm, ComboAttackType.Grab);
+            Assert.That(SEntMan.GetComponent<StaminaComponent>(_target).Critical, Is.EqualTo(exhausts));
             Assert.That(Hands.IsHolding(_user, item));
         });
     }
@@ -458,6 +555,11 @@ public sealed class MartialArtsTest : GameTest
         {
             var damage = SEntMan.System<DamageableSystem>().GetAllDamage(_target).DamageDict;
             Assert.That(damage.GetValueOrDefault("Piercing") > 0, Is.Not.EqualTo(dodges));
+
+            // The client of the shooter cannot claim that it hit.
+            var claimed = new PredictedHitAttemptEvent(SEntMan.SpawnAtPosition("BulletPistol", _origin));
+            SEntMan.EventBus.RaiseLocalEvent(_target, ref claimed);
+            Assert.That(claimed.Cancelled, Is.EqualTo(dodges));
         });
     }
 

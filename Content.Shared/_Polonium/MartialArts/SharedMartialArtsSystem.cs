@@ -1,6 +1,7 @@
 // Ported from Goob Station (https://github.com/Goob-Station/Goob-Station), reworked for Polonium.
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._Polonium.Weapons.Ranged;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
@@ -37,6 +38,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         SubscribeLocalEvent<MartialArtsKnowledgeComponent, ShotAttemptedEvent>(OnShotAttempted);
         SubscribeLocalEvent<MartialArtBlockedComponent, AttemptMeleeEvent>(OnAttemptMelee);
         SubscribeLocalEvent<ShotDodgeComponent, PreventCollideEvent>(OnPreventCollide);
+        SubscribeLocalEvent<ShotDodgeComponent, PredictedHitAttemptEvent>(OnPredictedHit);
         SubscribeLocalEvent<ShotDodgeComponent, HitScanReflectAttemptEvent>(OnHitscan);
     }
 
@@ -60,14 +62,28 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
 
     private void OnPreventCollide(Entity<ShotDodgeComponent> ent, ref PreventCollideEvent args)
     {
-        if (args.Cancelled
-            || !TryComp<ProjectileComponent>(args.OtherEntity, out var projectile)
+        if (!args.Cancelled)
+            args.Cancelled = TryDodge(ent, args.OtherEntity);
+    }
+
+    /// <summary>
+    /// The client of the shooter says what it hit, but only the server knows who dodged.
+    /// </summary>
+    private void OnPredictedHit(Entity<ShotDodgeComponent> ent, ref PredictedHitAttemptEvent args)
+    {
+        if (!args.Cancelled)
+            args.Cancelled = TryDodge(ent, args.Projectile);
+    }
+
+    private bool TryDodge(Entity<ShotDodgeComponent> ent, EntityUid shot)
+    {
+        if (!TryComp<ProjectileComponent>(shot, out var projectile)
             || projectile.Shooter == ent.Owner
             || !CanDodge(ent))
-            return;
+            return false;
 
-        args.Cancelled = true;
         PlayDodge(ent);
+        return true;
     }
 
     private void OnHitscan(Entity<ShotDodgeComponent> ent, ref HitScanReflectAttemptEvent args)

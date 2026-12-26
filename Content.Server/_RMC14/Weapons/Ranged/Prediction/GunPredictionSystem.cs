@@ -320,6 +320,12 @@ public sealed partial class GunPredictionSystem : SharedGunPredictionSystem
         if (_logHits)
             Log.Info("hit");
 
+        // Polonium: the target may have dodged, which the client does not decide
+        var attemptEv = new Content.Shared._Polonium.Weapons.Ranged.PredictedHitAttemptEvent(projectile);
+        RaiseLocalEvent(hit, ref attemptEv);
+        if (attemptEv.Cancelled)
+            return;
+
         predictedProjectile.ClientImpact = ev.Impact;
         if (projectilePhysics.LinearVelocity.LengthSquared() > 0.01f)
             predictedProjectile.ImpactDirection = Vector2.Normalize(projectilePhysics.LinearVelocity);

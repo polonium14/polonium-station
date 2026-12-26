@@ -71,6 +71,8 @@ public sealed partial class GrabSystem : EntitySystem
         SubscribeLocalEvent<GrabbableComponent, PullStoppedMessage>(OnGrabbableReleased);
         SubscribeLocalEvent<GrabbableComponent, MoveInputEvent>(OnMoveInput);
         SubscribeLocalEvent<GrabbableComponent, UpdateCanMoveEvent>(OnUpdateCanMove);
+        SubscribeLocalEvent<GrabbableComponent, DownedEvent>(OnDowned);
+        SubscribeLocalEvent<GrabbableComponent, StoodEvent>(OnStood);
         SubscribeLocalEvent<GrabbableComponent, SpeakAttemptEvent>(OnSpeakAttempt);
         SubscribeLocalEvent<GrabbableComponent, BreathAttemptEvent>(OnBreathAttempt);
 
@@ -115,6 +117,7 @@ public sealed partial class GrabSystem : EntitySystem
                && !HasComp<PacifiedComponent>(puller)
                && HasComp<MobStateComponent>(target)
                && _pulling.GetPuller(target) == puller
+               && _blocker.CanInteract(puller, target)
                // Somebody who is held cannot hold others.
                && !_pulling.IsPulled(puller);
     }
@@ -169,8 +172,31 @@ public sealed partial class GrabSystem : EntitySystem
 
     private void OnUpdateCanMove(Entity<GrabbableComponent> ent, ref UpdateCanMoveEvent args)
     {
-        if (ent.Comp.Stage != GrabStage.No)
+        // Only those who can move can get up, and a soft hold does not pin anybody to the ground.
+        if (ent.Comp.Stage >= GrabStage.Hard || ent.Comp.Stage == GrabStage.Soft && !_standing.IsDown(ent.Owner))
             args.Cancel();
+    }
+
+    private void OnDowned(Entity<GrabbableComponent> ent, ref DownedEvent args)
+    {
+        if (ent.Comp.Stage != GrabStage.No)
+            _blocker.UpdateCanMove(ent);
+    }
+
+    private void OnStood(Entity<GrabbableComponent> ent, ref StoodEvent args)
+    {
+        if (ent.Comp.Stage != GrabStage.No)
+            _blocker.UpdateCanMove(ent);
+    }
+
+    /// <summary>
+    /// Whether a mob that is pulled can try to break free now, or still has to wait after the last failure.
+    /// </summary>
+    public bool CanTryEscape(Entity<GrabbableComponent?> ent)
+    {
+        return !Resolve(ent, ref ent.Comp, false)
+               || ent.Comp.Stage == GrabStage.No
+               || _timing.CurTime >= ent.Comp.NextEscapeAttempt;
     }
 
     private void OnSpeakAttempt(Entity<GrabbableComponent> ent, ref SpeakAttemptEvent args)
@@ -315,11 +341,16 @@ public sealed partial class GrabSystem : EntitySystem
     /// </summary>
     public bool HasFirmHold(Entity<GrabIntentComponent?> puller, EntityUid target)
     {
-        return Resolve(puller, ref puller.Comp, false)
-               && puller.Comp.Stage != GrabStage.No
-               // The client replaces its predicted hands with the real ones here, only the server can end the pull.
-               && (_timing.ApplyingState
-                   || GetHoldingHands(puller, target).Count >= GetNeededHands(puller, puller.Comp.Stage));
+        if (!Resolve(puller, ref puller.Comp, false))
+            return false;
+
+        var needed = GetNeededHands(puller, puller.Comp.Stage);
+        // Those who pull without hands keep pulling after the grab ends.
+        if (puller.Comp.Stage == GrabStage.No)
+            return needed == 0;
+
+        // The client replaces its predicted hands with the real ones here, only the server can end the pull.
+        return _timing.ApplyingState || GetHoldingHands(puller, target).Count >= needed;
     }
 
     /// <summary>
