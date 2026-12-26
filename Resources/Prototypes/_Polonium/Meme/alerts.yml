@@ -1,0 +1,41 @@
+- type: alert
+  id: MemeAttention
+  icons:
+  - sprite: /Textures/_Polonium/Interface/Alerts/meme.rsi
+    state: attention
+  alertViewEntity: AlertMemeAttentionSpriteView
+  name: alerts-meme-attention-name
+  description: alerts-meme-attention-desc
+
+- type: alert
+  id: MemeTrace
+  icons:
+  - sprite: /Textures/_Polonium/Interface/Alerts/meme.rsi
+    state: trace2
+  alertViewEntity: AlertMemeTraceSpriteView
+  name: alerts-meme-trace-name
+  description: alerts-meme-trace-desc
+
+- type: entity
+  id: AlertMemeAttentionSpriteView
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: GenericCounterAlert
+    centerGlyph: false
+    hideLeadingZeroes: false
+  - type: Sprite
+    sprite: /Textures/Interface/Alerts/chemicals_counter.rsi
+    layers:
+    - map: [ "enum.AlertVisualLayers.Base" ]
+      sprite: /Textures/_Polonium/Interface/Alerts/meme.rsi
+      state: attention
+    - map: [ "1" ]
+      offset: 0.4375, 0.59375
+    - map: [ "10" ]
+      offset: 0.3125, 0.59375
+    - map: [ "100" ]
+      offset: 0.1875, 0.59375
+
+- type: entity
+  parent: AlertMemeAttentionSpriteView
+  id: AlertMemeTraceSpriteView

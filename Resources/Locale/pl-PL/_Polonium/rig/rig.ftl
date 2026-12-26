@@ -31,6 +31,9 @@ modsuit-core-refuel-no-cell = Nie ma baterii do naładowania.
 modsuit-core-refuel-full = Bateria jest już pełna.
 modsuit-core-refuel-done = Rdzeń zamienia paliwo w ładunek.
 
+alerts-navigation-name = Nawigacja
+alerts-navigation-desc = [color=#58b4f4]Niebieska strzałka[/color] prowadzi do stacji, a [color=#ffa630]pomarańczowa[/color] do wahadłowca odzysku. Gdy jesteś na miejscu, zamiast strzałki świeci pierścień. Czerwone kropki oznaczają brak sygnału.
+
 lathe-category-rig = R.I.G.
 cargoproduct-category-name-rig = R.I.G.
 

@@ -29,8 +29,12 @@ public sealed partial class SpeechSoundSystem : EntitySystem
 
         var sound = GetSpeechSound(ent, args.Message);
         ent.Comp.LastTimeSoundPlayed = currentTime;
+        // Polonium: whoever gets the words later hears the voice later too
+        var ev = new Content.Shared._Polonium.Chat.BeforeSpeechSoundEvent(args.Message);
+        RaiseLocalEvent(ent, ref ev);
         if (_net.IsServer) // TODO: replace this call with PlayPredicted when chat is predicted.
-            _audio.PlayPvs(sound, ent);
+            _audio.PlayPredicted(sound, ent, ev.Excluded);
+        // Polonium end
     }
 
     /// <summary>

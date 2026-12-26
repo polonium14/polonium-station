@@ -46,7 +46,7 @@ public sealed class SensesTest : GameTest
 
     private ListenerHearsMessageEvent Hear(EntityUid listener, ChatChannel channel, float distance, string message)
     {
-        var heard = new ListenerHearsMessageEvent(channel, distance, message, $"Someone says, \"{message}\"");
+        var heard = new ListenerHearsMessageEvent(EntityUid.Invalid, channel, distance, message, $"Someone says, \"{message}\"");
         SEntMan.EventBus.RaiseLocalEvent(listener, ref heard);
         return heard;
     }

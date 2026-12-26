@@ -154,11 +154,33 @@ public sealed partial class ResearchSystem
         if (!IsTechnologyAvailable(database, technology))
             return false;
 
+        // Polonium: every round has its own random links between technologies
+        if (!_researchTree.ArePrerequisitesMet(database, technology))
+            return false;
+        // Polonium end
+
         if (technology.Cost > serverComp.Points)
             return false;
 
         return true;
     }
+
+    // Polonium: consoles do not use cards with the research tree, and they are networked, so they would reveal hidden technologies
+    public override void UpdateTechnologyCards(EntityUid uid, TechnologyDatabaseComponent? component = null)
+    {
+        if (!_researchTree.Enabled)
+        {
+            base.UpdateTechnologyCards(uid, component);
+            return;
+        }
+
+        if (!Resolve(uid, ref component) || component.CurrentTechnologyCards.Count == 0)
+            return;
+
+        component.CurrentTechnologyCards.Clear();
+        Dirty(uid, component);
+    }
+    // Polonium end
 
     private void OnDatabaseRegistrationChanged(EntityUid uid, TechnologyDatabaseComponent component, ref ResearchRegistrationChangedEvent args)
     {

@@ -1,48 +1,4 @@
 ﻿Entries:
-- author: rumaks-xyz
-  changes:
-  - message: Chemical dispenser and ChemMaster transfer increments have been changed
-      to 1u, 5u, 10u, 15u, 20u, 30u, 40u, 60u, and 120u
-    type: Tweak
-  id: 9684
-  time: '2026-05-06T09:59:53.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43829
-- author: HoofedEar
-  changes:
-  - message: Wall mounted station maps now properly display their power state
-    type: Tweak
-  id: 9685
-  time: '2026-05-07T16:01:52.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43877
-- author: mokiros
-  changes:
-  - message: You can now examine if an item covers your eyes, mouth, or entire face
-      (like gas masks, sunglasses, etc.)
-    type: Add
-  id: 9686
-  time: '2026-05-07T21:00:47.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/42145
-- author: Cabin-keeper
-  changes:
-  - message: Added vulpkanin typing indicator
-    type: Add
-  id: 9687
-  time: '2026-05-09T16:50:28.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43910
-- author: YoungThugSS14
-  changes:
-  - message: Gorlex Hypospray has a 0.5 delay again
-    type: Fix
-  id: 9688
-  time: '2026-05-11T03:27:52.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43921
-- author: Princess-Cheeseballs
-  changes:
-  - message: Handheld artifacts will no longer create entities glued to players.
-    type: Fix
-  id: 9689
-  time: '2026-05-15T17:38:19.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43589
 - author: 0-Anon
   changes:
   - message: Made the botanical belt in botanist lockers start filled.
@@ -5328,3 +5284,70 @@
   id: 10178
   time: '2026-12-22T19:49:05.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1362
+- author: Nikita
+  changes:
+  - message: "Dodano modu\u0142 nawigacji do R.I.G. Przy uszczelnionym he\u0142mie\
+      \ pokazuje ikon\u0119 z dwiema strza\u0142kami, kt\xF3re prowadz\u0105 do stacji\
+      \ i do wahad\u0142owca odzysku. Mo\u017Cna go zrobi\u0107 w fabrykatorze egzoszkielet\xF3\
+      w po zbadaniu technologii \"Skanowanie kosmosu\"."
+    type: Add
+  - message: "R.I.G. g\xF3rniczy ma modu\u0142 nawigacji od razu po z\u0142o\u017C\
+      eniu."
+    type: Tweak
+  id: 10179
+  time: '2026-12-23T18:39:09.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1380
+- author: Nikita
+  changes:
+  - message: Dodano nadajnik lokalizacyjny
+    type: Add
+  id: 10180
+  time: '2026-12-23T18:38:54.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1381
+- author: Oxtailime
+  changes:
+  - message: "Doda\u0142 statek handlowy \"Wagon\","
+    type: Add
+  id: 10181
+  time: '2026-12-23T07:11:32.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1285
+- author: Czuat
+  changes:
+  - message: "Dodano Punkt przesy\u0142u energii do mapy Gax. Pora podkr\u0119ci\u0107\
+      \ ten reaktor!"
+    type: Add
+  - message: "Dodano Cargomat, Silos materia\u0142owy oraz rzeczy dla listonosza do\
+      \ logistyki na mapie Gax"
+    type: Add
+  - message: "Dodano Bankomaty oraz komputer ksi\u0119gowy do mapy Gax"
+    type: Add
+  - message: "Naprawiono obr\xF3t ga\u015Bnic, przycisk\xF3w alarmowych, map, ekran\xF3\
+      w i kilka innych na mapie Gax"
+    type: Fix
+  id: 10182
+  time: '2026-12-25T15:17:46.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1347
+- author: nikitosych
+  changes:
+  - message: "Dodano anomali\u0119 memetyczn\u0105, antagonist\u0119 bez cia\u0142\
+      a, kt\xF3ry mieszka w g\u0142owach za\u0142ogant\xF3w i przenosi si\u0119 przez\
+      \ pods\u0142uchane zdania"
+    type: Add
+  - message: "Dodano do podr\u0119cznika stron\u0119 o anomalii memetycznej oraz opis\
+      \ jej wykrywania i leczenia dla Dzia\u0142u Medycznego"
+    type: Add
+  - message: "Haloperidol leczy teraz z obcego g\u0142osu w g\u0142owie"
+    type: Tweak
+  - message: "Regulamin opisuje teraz, kiedy nosiciel musi s\u0142ucha\u0107 anomalii\
+      \ memetycznej, co wie o niej za\u0142oga i dlaczego nie wolno na ni\u0105 polowa\u0107"
+    type: Tweak
+  id: 10183
+  time: '2026-12-25T16:40:51.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1383
+- author: raythoseways
+  changes:
+  - message: "Przerobiono jak dzia\u0142a drzewo nauki."
+    type: Tweak
+  id: 10184
+  time: '2026-12-25T17:03:29.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1377

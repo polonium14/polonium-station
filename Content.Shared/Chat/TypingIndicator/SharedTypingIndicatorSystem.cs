@@ -1,3 +1,4 @@
+using Content.Shared._Polonium.Chat;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Clothing;
 using Content.Shared.Inventory;
@@ -73,7 +74,8 @@ public abstract partial class SharedTypingIndicatorSystem : EntitySystem
         }
 
         // check if this entity can speak or emote
-        if (!_actionBlocker.CanEmote(uid.Value) && !_actionBlocker.CanSpeak(uid.Value))
+        if (!_actionBlocker.CanEmote(uid.Value) && !_actionBlocker.CanSpeak(uid.Value)
+            || HasComp<HiddenTypingComponent>(uid.Value)) // Polonium: thoughts without a body
         {
             // nah, make sure that typing indicator is disabled
             SetTypingIndicatorState(uid.Value, TypingIndicatorState.None);

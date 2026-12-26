@@ -273,6 +273,13 @@ public sealed partial class ChatSystem : SharedChatSystem
 
         message = SanitizeInGameICMessage(source, message, out var emoteStr, shouldCapitalize, shouldPunctuate, shouldCapitalizeTheWordI);
 
+        // Polonium: some words never leave the head, like those of a memetic anomaly
+        var redirect = new Content.Shared._Polonium.Chat.SpeechRedirectEvent(message, desiredType);
+        RaiseLocalEvent(source, ref redirect);
+        if (redirect.Handled)
+            return;
+        // Polonium end
+
         // Was there an emote in the message? If so, send it.
         if (player != null && emoteStr != message && emoteStr != null)
         {

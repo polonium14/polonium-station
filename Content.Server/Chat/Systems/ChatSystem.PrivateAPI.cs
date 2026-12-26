@@ -172,8 +172,11 @@ public sealed partial class ChatSystem
             else
                 whisper = (obfuscatedMessage, wrappedUnknownMessage);
 
-            var heard = new Content.Shared._Polonium.Body.ListenerHearsMessageEvent(ChatChannel.Whisper, data.Range, whisper.Message, whisper.Wrapped);
+            var heard = new Content.Shared._Polonium.Body.ListenerHearsMessageEvent(source, ChatChannel.Whisper, data.Range, whisper.Message, whisper.Wrapped) { AlsoRadio = channel != null };
             RaiseLocalEvent(listener, ref heard);
+            if (heard.Held)
+                continue;
+
             _chatManager.ChatMessageToOne(ChatChannel.Whisper, heard.Message, heard.WrappedMessage, source, false, session.Channel);
             // Polonium end
         }

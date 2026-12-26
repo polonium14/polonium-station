@@ -1,0 +1,91 @@
+light_mode unshaded;
+
+uniform highp float level; // 0 to 1, how deep the nightmare is
+uniform highp float beat;  // 0 to 1, swell of the current heartbeat
+uniform highp float darkness; // 0 to 1, how much of the figures and the dark there is
+uniform highp float pain;  // 0 to 1, how far in the vessels reach and how hard they beat
+
+const highp vec3 COLD = vec3(0.045, 0.06, 0.085);
+const highp vec3 SHADE = vec3(0.004, 0.006, 0.012);
+const highp vec3 THREAD = vec3(0.62, 0.58, 0.66);
+const highp vec3 VESSEL = vec3(0.36, 0.03, 0.05);
+const highp vec3 HOT = vec3(0.6, 0.02, 0.04);
+
+highp float blend(highp float a, highp float b, highp float soft) {
+    highp float h = clamp(0.5 + 0.5 * (b - a) / soft, 0.0, 1.0);
+    return mix(b, a, h) - soft * h * (1.0 - h);
+}
+
+// Someone tall standing still, arms along the body. Too blurred to tell who. Coordinates start at the head.
+highp float figure(highp vec2 p, highp float size, highp float lean) {
+    p /= size;
+    p.x += lean * p.y;
+    highp float head = length(p * vec2(1.45, 1.0)) - 0.115;
+    highp float neck = max(abs(p.x) - 0.04, abs(p.y + 0.14) - 0.08);
+    highp float side = 0.2 - 0.05 * smoothstep(-0.35, -1.0, p.y) - 0.17 * smoothstep(-0.33, -0.17, p.y);
+    highp float body = max(abs(p.x) - side, p.y + 0.17);
+    highp float shape = blend(blend(head, neck, 0.05), body, 0.09);
+    highp float gap = smoothstep(0.03, 0.0, abs(abs(p.x) - 0.125)) * smoothstep(-0.45, -0.6, p.y);
+    return (1.0 - smoothstep(-0.05, 0.07, shape)) * (1.0 - 0.45 * gap) * smoothstep(-1.7, -0.7, p.y);
+}
+
+// A thread hanging down from the top edge, thinner and fainter towards its end.
+highp float thread(highp vec2 p, highp float x, highp float end, highp float bend) {
+    highp float way = clamp((1.0 - p.y) / (1.0 - end), 0.0, 1.0);
+    highp float line = x + sin(p.y * 2.3 + bend) * 0.035 + sin(p.y * 6.1 + bend * 2.0) * 0.008;
+    highp float width = 0.0045 * (1.0 - 0.6 * way);
+    return (1.0 - smoothstep(width * 0.4, width * 1.6, abs(p.x - line))) * (1.0 - way);
+}
+
+// Winding vessels: the zero lines of warped noise.
+highp float vessels(highp vec2 p, highp float width) {
+    highp vec2 warp = vec2(zNoise(p * 1.7), zNoise(p * 1.7 + 31.0)) * 0.9;
+    highp float wide = abs(zNoise(p * 1.6 + warp) - 0.5);
+    highp float thin = abs(zNoise(p * 3.7 + warp * 1.4 + 11.0) - 0.5);
+    return max(1.0 - smoothstep(0.0, width, wide), 0.7 * (1.0 - smoothstep(0.0, width * 1.1, thin)));
+}
+
+void fragment() {
+    highp vec2 suv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp float aspect = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
+    highp vec2 centred = suv * 2.0 - 1.0;
+    highp vec2 p = vec2(centred.x * aspect, centred.y);
+
+    highp float uneven = zNoise(p * 1.3 + 4.0) - 0.5;
+    highp float edge = length(centred * vec2(0.88, 0.82)) + uneven * 0.25;
+    highp float dark = smoothstep(1.25 - 0.8 * level, 1.6 - 0.55 * level, edge) * level;
+
+    highp vec3 color = COLD * (1.0 + uneven);
+    highp float alpha = dark * mix(0.5, 0.95, darkness);
+
+    highp float shades = figure(p - vec2(-aspect * 0.9, 0.36), 1.15, 0.03);
+    shades = max(shades, 0.6 * figure(p - vec2(-aspect * 0.7, 0.22), 0.72, -0.04));
+    shades = max(shades, figure(p - vec2(aspect * 0.93, 0.28), 1.05, -0.05));
+    shades = max(shades, 0.7 * figure(p - vec2(aspect * 0.76, 0.42), 0.85, 0.02));
+    shades = max(shades, 0.4 * figure(p - vec2(aspect * 0.61, 0.14), 0.5, 0.0));
+    shades *= smoothstep(0.4, 0.95, abs(centred.x)) * level * darkness;
+    color = mix(color, SHADE, shades * 0.9);
+    alpha = max(alpha, shades * 0.85);
+
+    highp float threads = thread(p, -aspect * 0.93, -0.35, 0.4);
+    threads = max(threads, thread(p, -aspect * 0.78, 0.2, 2.1));
+    threads = max(threads, thread(p, -aspect * 0.55, 0.55, 3.7));
+    threads = max(threads, thread(p, aspect * 0.61, 0.45, 1.2));
+    threads = max(threads, thread(p, aspect * 0.8, -0.1, 5.0));
+    threads = max(threads, thread(p, aspect * 0.95, 0.1, 2.9));
+    threads *= 0.5 * level * darkness;
+    color = mix(color, THREAD, threads);
+    alpha = max(alpha, threads);
+
+    highp float far = length(centred);
+    highp float flush = pain * beat * level * smoothstep(0.75, 1.5, far) * 0.3;
+    color = mix(color, HOT * 0.5, flush);
+    alpha = max(alpha, flush);
+
+    highp float corner = smoothstep(mix(0.95, 0.68 - 0.08 * beat, pain), 1.4, far) * level;
+    highp float vein = vessels(p * 1.5, 0.022 + (0.014 + 0.012 * pain) * beat) * corner * mix(0.45 + 0.4 * beat, 0.4 + 0.6 * beat, pain);
+    color = mix(color, mix(VESSEL, HOT, pain * beat), vein);
+    alpha = max(alpha, vein);
+
+    COLOR = vec4(color, alpha);
+}
