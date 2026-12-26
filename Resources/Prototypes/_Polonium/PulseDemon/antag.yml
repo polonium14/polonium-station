@@ -1,0 +1,131 @@
+- type: antag
+  id: PulseDemon
+  name: roles-antag-pulse-demon-name
+  antagonist: true
+  objective: roles-antag-pulse-demon-objective
+  setPreference: false
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: PulseDemon
+  spawnerPrototype: SpawnPointGhostPulseDemon
+  pickPlayer: false
+  mindRoles:
+  - MindRolePulseDemon
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRolePulseDemon
+  name: Pulse Demon Role
+  components:
+  - type: MindRole
+    antagPrototype: PulseDemon
+    subtype: role-subtype-pulse-demon
+    exclusiveAntag: true
+  - type: PulseDemonRole
+    objectives:
+    - PulseDemonHijackObjective
+    - PulseDemonDrainObjective
+    - PulseDemonSurviveObjective
+  - type: RoleBriefing
+    briefing: pulse-demon-briefing
+
+- type: entity
+  categories: [ HideSpawnMenu, Spawner ]
+  parent: BaseAntagSpawner
+  id: SpawnPointGhostPulseDemon
+  components:
+  - type: GhostRole
+    name: ghost-role-information-pulse-demon-name
+    description: ghost-role-information-pulse-demon-description
+    rules: ghost-role-information-pulse-demon-rules
+    mindRoles:
+    - MindRolePulseDemon
+    raffle:
+      settings: default
+  - type: Sprite
+    layers:
+    - sprite: Markers/jobs.rsi
+      state: green
+    - sprite: _Polonium/Mobs/PulseDemon/pulse_demon.rsi
+      state: pulse_demon
+
+- type: entity
+  parent: BaseAntagGhostRoleRule
+  id: PulseDemonSpawn
+  components:
+  - type: StationEvent
+    weight: 4
+    duration: null
+    maxOccurrences: 1
+    occursDuringRoundEnd: false
+    earliestStart: 20
+    minimumPlayers: 10
+    eventType: HostilesSpawn
+  - type: GameRule
+    chaosScore: 250
+  - type: PulseDemonRule
+  - type: AntagSpawner
+    prototype: MobPulseDemon
+  - type: AntagSelection
+    agentName: pulse-demon-round-end-agent-name
+    antags:
+    - !type:FixedAntagCount
+      proto: PulseDemon
+
+- type: objectiveIssuer
+  id: PulseDemon
+  name: objective-issuer-pulse-demon
+
+- type: entity
+  abstract: true
+  parent: BaseObjective
+  id: BasePulseDemonObjective
+  components:
+  - type: Objective
+    difficulty: 1
+    issuer: PulseDemon
+  - type: RoleRequirement
+    roles:
+    - PulseDemonRole
+
+- type: entity
+  parent: BasePulseDemonObjective
+  id: PulseDemonHijackObjective
+  components:
+  - type: Objective
+    icon:
+      sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+      state: remote_hijack
+  - type: NumberObjective
+    min: 8 # Aquila asks for 15-25, but our maps have about half as many APCs
+    max: 12
+    title: objective-condition-pulse-demon-hijack-title
+    description: objective-condition-pulse-demon-hijack-description
+  - type: PulseDemonHijackCondition
+
+- type: entity
+  parent: BasePulseDemonObjective
+  id: PulseDemonDrainObjective
+  components:
+  - type: Objective
+    icon:
+      sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+      state: drain
+  - type: NumberObjective
+    min: 2
+    max: 5
+    title: objective-condition-pulse-demon-drain-title
+    description: objective-condition-pulse-demon-drain-description
+  - type: PulseDemonDrainCondition
+
+- type: entity
+  parent: [ BasePulseDemonObjective, BaseSurviveObjective ]
+  id: PulseDemonSurviveObjective
+  name: Survive
+  description: Stay alive until the end of the shift.
+  components:
+  - type: Objective
+    icon:
+      sprite: _Polonium/Mobs/PulseDemon/pulse_demon.rsi
+      state: pulse_demon

@@ -1,0 +1,4 @@
+- files: ["zap.ogg", "voice1.ogg", "voice2.ogg", "voice3.ogg", "wail1.ogg", "wail2.ogg", "wail3.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "From Paradise Station, via Aquila Station (https://github.com/aq33/AquilaStation), converted to mono"
+  source: "https://github.com/ParadiseSS13/Paradise/pull/21969"
