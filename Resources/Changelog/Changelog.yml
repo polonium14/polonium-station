@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: 0-Anon
-  changes:
-  - message: Made the botanical belt in botanist lockers start filled.
-    type: Tweak
-  id: 9690
-  time: '2026-05-16T16:10:10.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43939
 - author: Ewanderer
   changes:
   - message: You can now compost biomass to ammonia with the biogenerator!
@@ -5351,3 +5344,14 @@
   id: 10184
   time: '2026-12-25T17:03:29.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1377
+- author: Joker66613, nikitosych
+  changes:
+  - message: "Postacie ruszaj\u0105 r\u0119kami i nogami w czasie chodu. Animacj\u0119\
+      \ mo\u017Cna wy\u0142\u0105czy\u0107 w ustawieniach grafiki."
+    type: Add
+  - message: "Klaun mo\u017Ce podskakiwa\u0107 zamiast chodzi\u0107. Prze\u0142\u0105\
+      cznik pojawia si\u0119 po za\u0142o\u017Ceniu but\xF3w klauna."
+    type: Add
+  id: 10185
+  time: '2026-12-26T10:55:35.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1321
