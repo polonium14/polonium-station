@@ -1,0 +1,115 @@
+- type: gunDeathmatchLadder
+  id: GunDeathmatchRange
+  knifeComponents:
+  - type: AltFireMelee
+    attackType: Heavy
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    attackRate: 1.5
+    angle: 60
+    range: 1.5
+    damage:
+      types:
+        Slash: 12
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  steps:
+  - weapons:
+    - WeaponPistolCobra
+    - WeaponPistolViper
+    - WeaponPistolEchis
+    - WeaponPistolMk58
+    - WeaponVisMPSPistol
+    reloadTime: 1.5
+  - weapons:
+    - WeaponRifleEstoc
+    - WeaponRifleWSPR
+    - WeaponRifleMR8C
+    - WeaponBORSniperGun
+    reloadTime: 2
+  - weapons:
+    - WeaponRifleAk
+    - WeaponRifleLecter
+    - WeaponRifleBeryl
+    - WeaponRifleXlr556
+    - WeaponRifleNtsfLtr
+    cost: 6
+    reloadTime: 2
+  - weapons:
+    - WeaponSubMachineGunMalandro
+    - WeaponSubMachineGunDrozd
+    - WeaponSubMachineGunC20r
+    - WeaponSubMachineGunAtreides
+    - WeaponSubMachineGunWt550
+    cost: 6
+    reloadTime: 1.8
+  - weapons:
+    - WeaponShotgunBulldog
+    - WeaponShotgunKammerer
+    - WeaponShotgunEnforcer
+    - WeaponShotgunFlagbearer
+    - WeaponShotgunHushpup
+    cost: 6
+    reloadTime: 2.5
+  - weapons:
+    - WeaponPulseCarbine
+    - WeaponLRC21PPL
+    - WeaponDEWBasilisk
+    - WeaponEnergyShotgun
+    - WeaponLaserCannon
+    cost: 6
+    reloadTime: 2.5
+  - weapons:
+    - WeaponLauncherChinaLakeGunDeathmatch
+    - WeaponLauncherHydraGunDeathmatch
+    reloadTime: 3
+  - weapons:
+    - WeaponLightMachineGunL6
+    - WeaponLMGGrizzly
+    cost: 6
+    reloadTime: 4
+  - weapons:
+    - WeaponLauncherRocketGunDeathmatch
+    cost: 6
+    reloadTime: 3.5
+  - weapons:
+    - WeaponRevolverPython
+    - WeaponRevolverDeckard
+    - WeaponRevolverMateba
+    - WeaponRevolverInspector
+    reloadTime: 2.5
+  - weapons:
+    - WeaponShotgunSawn
+    - WeaponShotgunDoubleBarreled
+    - WeaponShotgunBlunderbuss
+    reloadTime: 1.5
+  - weapons:
+    - WeaponSniperHristovGunDeathmatch
+    - WeaponAMRShenzhenGunDeathmatch
+    reloadTime: 3
+  - weapons:
+    - MusketGunDeathmatch
+    - WeaponPistolFlintlockGunDeathmatch
+    reloadTime: 4
+    announced: true
+  - weapons:
+    - ThrowingKnife
+    announced: true
+    thrown:
+      weapon: ThrowingKnife
+      delay: 0.8
+  - weapons:
+    - EnergyDaggerLoud
+    announced: true
+    thrown:
+      weapon: ThrowingKnife
+      count: 2
+      delay: 0.5
+    fighterComponents:
+    - type: JumpAbility
+      action: ActionGunDeathmatchDash
+      jumpDistance: 4
+      jumpSound:
+        path: /Audio/Effects/stealthoff.ogg
+        params:
+          volume: -4

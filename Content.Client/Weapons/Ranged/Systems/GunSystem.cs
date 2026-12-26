@@ -285,6 +285,10 @@ public sealed partial class GunSystem : SharedGunSystem
                 attachTo = container.Owner;
         }
 
+        // Polonium: the flash can come after the shooter has left the view, and nothing may be attached to them then
+        if (attachTo != null && (MetaData(attachTo.Value).Flags & MetaDataFlags.Detached) != 0)
+            return;
+
         EntityCoordinates coordinates;
         if (attachTo != null)
         {

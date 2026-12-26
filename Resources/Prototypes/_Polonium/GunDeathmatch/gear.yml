@@ -1,0 +1,30 @@
+- type: startingGear
+  id: GunDeathmatchGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitOperative
+    shoes: ClothingShoesBootsCombat
+    gloves: ClothingHandsGlovesCombat
+    belt: ClothingBeltGunDeathmatchSyndicate
+    id: GunDeathmatchSyndicatePDA
+
+- type: entity
+  parent: SyndiOperativePDA
+  id: GunDeathmatchSyndicatePDA
+  categories: [ HideSpawnMenu ]
+  suffix: Gun Deathmatch
+  components:
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingBeltBase
+  id: ClothingBeltGunDeathmatchSyndicate
+  categories: [ HideSpawnMenu ]
+  name: chest rig
+  description: A set of tactical webbing of the Syndicate. The pockets are sewn shut.
+  suffix: Gun Deathmatch
+  components:
+  - type: Sprite
+    sprite: Clothing/Belt/militarywebbing.rsi
+  - type: Clothing
+    sprite: Clothing/Belt/militarywebbing.rsi
+  - type: Unremoveable

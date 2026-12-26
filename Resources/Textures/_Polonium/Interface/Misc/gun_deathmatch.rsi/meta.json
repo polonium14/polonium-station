@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Made for Polonium Station by nikitosych",
+  "size": {
+    "x": 16,
+    "y": 9
+  },
+  "states": [
+    {
+      "name": "level-1"
+    },
+    {
+      "name": "level-2"
+    },
+    {
+      "name": "level-3"
+    },
+    {
+      "name": "level-4"
+    },
+    {
+      "name": "level-5"
+    },
+    {
+      "name": "level-6"
+    },
+    {
+      "name": "level-7"
+    },
+    {
+      "name": "level-8"
+    },
+    {
+      "name": "level-9"
+    },
+    {
+      "name": "level-10"
+    },
+    {
+      "name": "level-11"
+    },
+    {
+      "name": "level-12"
+    },
+    {
+      "name": "level-13"
+    },
+    {
+      "name": "level-14"
+    },
+    {
+      "name": "level-15"
+    },
+    {
+      "name": "level-1-gold"
+    },
+    {
+      "name": "level-2-gold"
+    },
+    {
+      "name": "level-3-gold"
+    },
+    {
+      "name": "level-4-gold"
+    },
+    {
+      "name": "level-5-gold"
+    },
+    {
+      "name": "level-6-gold"
+    },
+    {
+      "name": "level-7-gold"
+    },
+    {
+      "name": "level-8-gold"
+    },
+    {
+      "name": "level-9-gold"
+    },
+    {
+      "name": "level-10-gold"
+    },
+    {
+      "name": "level-11-gold"
+    },
+    {
+      "name": "level-12-gold"
+    },
+    {
+      "name": "level-13-gold"
+    },
+    {
+      "name": "level-14-gold"
+    },
+    {
+      "name": "level-15-gold"
+    },
+    {
+      "name": "level-1-silver"
+    },
+    {
+      "name": "level-2-silver"
+    },
+    {
+      "name": "level-3-silver"
+    },
+    {
+      "name": "level-4-silver"
+    },
+    {
+      "name": "level-5-silver"
+    },
+    {
+      "name": "level-6-silver"
+    },
+    {
+      "name": "level-7-silver"
+    },
+    {
+      "name": "level-8-silver"
+    },
+    {
+      "name": "level-9-silver"
+    },
+    {
+      "name": "level-10-silver"
+    },
+    {
+      "name": "level-11-silver"
+    },
+    {
+      "name": "level-12-silver"
+    },
+    {
+      "name": "level-13-silver"
+    },
+    {
+      "name": "level-14-silver"
+    },
+    {
+      "name": "level-15-silver"
+    },
+    {
+      "name": "level-1-bronze"
+    },
+    {
+      "name": "level-2-bronze"
+    },
+    {
+      "name": "level-3-bronze"
+    },
+    {
+      "name": "level-4-bronze"
+    },
+    {
+      "name": "level-5-bronze"
+    },
+    {
+      "name": "level-6-bronze"
+    },
+    {
+      "name": "level-7-bronze"
+    },
+    {
+      "name": "level-8-bronze"
+    },
+    {
+      "name": "level-9-bronze"
+    },
+    {
+      "name": "level-10-bronze"
+    },
+    {
+      "name": "level-11-bronze"
+    },
+    {
+      "name": "level-12-bronze"
+    },
+    {
+      "name": "level-13-bronze"
+    },
+    {
+      "name": "level-14-bronze"
+    },
+    {
+      "name": "level-15-bronze"
+    },
+    {
+      "name": "leader"
+    },
+    {
+      "name": "protected"
+    }
+  ]
+}

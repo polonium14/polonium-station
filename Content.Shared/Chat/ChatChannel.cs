@@ -24,7 +24,7 @@ namespace Content.Shared.Chat
     ///     Represents chat channels that the player can filter chat tabs by.
     /// </summary>
     [Flags]
-    public enum ChatChannel : ushort
+    public enum ChatChannel : uint // Polonium: ushort has no room for Kills
     {
         None = 0,
 
@@ -109,6 +109,12 @@ namespace Content.Shared.Chat
         ///     Client-side echo of world popups into chat (WD "log actions in chat").
         /// </summary>
         Popup = 1 << 15,
+
+        // Polonium: who killed whom in Gun Deathmatch
+        /// <summary>
+        ///     The kill feed of a player versus player mode.
+        /// </summary>
+        Kills = 1 << 16,
 
         /// <summary>
         ///     Channels considered to be IC.

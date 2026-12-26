@@ -29,8 +29,8 @@ public sealed class ChatRepeatStacker(IConfigurationManager cfg)
 
         TrimTo(history);
 
-        // Admin messages are never merged, so admins don't miss any of them.
-        if (history == 0 || ChatChannel.AdminRelated.HasFlag(msg.Channel))
+        // Admin messages are never merged, so admins don't miss any of them. Two kills are two kills.
+        if (history == 0 || ChatChannel.AdminRelated.HasFlag(msg.Channel) || msg.Channel == ChatChannel.Kills)
             return false;
 
         // The wrapped message contains the visible speaker name, so different speakers on the radio

@@ -1,4 +1,5 @@
 using Content.Client._Polonium.Chat.Emoji;
+using Content.Client._Polonium.GunDeathmatch.UI;
 using Content.Client.Guidebook.RichText;
 using Content.Client.UserInterface.RichText;
 using Content.Client.Guidebook.Richtext;
@@ -51,5 +52,7 @@ public static class UserFormattableTags
         typeof(ScrambleTag),
         typeof(TextLinkTag),
         typeof(ChatEmojiTag), // Polonium: chat emoji
+        typeof(KillFeedWeaponTag), // Polonium: Gun Deathmatch kill feed
+        typeof(KillFeedMarkTag), // Polonium: Gun Deathmatch kill feed
     ];
 }
