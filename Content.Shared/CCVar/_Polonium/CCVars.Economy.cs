@@ -74,4 +74,17 @@ public sealed partial class CCVars
     /// </summary>
     public static readonly CVarDef<int> EconomyContractMaxOpen =
         CVarDef.Create("economy.contract_max_open", 3, CVar.SERVERONLY);
+
+    /// <summary>
+    /// How many contracts one account can have taken at once, so nobody takes the whole board.
+    /// </summary>
+    public static readonly CVarDef<int> EconomyContractMaxTaken =
+        CVarDef.Create("economy.contract_max_taken", 3, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Minutes after which the poster can withdraw a contract that someone took but hasn't finished. Changes apply to
+    /// contracts taken afterwards.
+    /// </summary>
+    public static readonly CVarDef<float> EconomyContractWithdrawDelay =
+        CVarDef.Create("economy.contract_withdraw_delay", 15f, CVar.SERVERONLY);
 }

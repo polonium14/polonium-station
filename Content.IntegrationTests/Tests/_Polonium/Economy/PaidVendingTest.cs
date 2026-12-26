@@ -42,6 +42,7 @@ public sealed class PaidVendingTest : GameTest
     private static readonly EntProtoId Cigs = "VendingMachineCigs";
     private static readonly EntProtoId CigPack = "CigPackGreen";
     private static readonly EntProtoId Cash = "SpaceCash100";
+    private static readonly EntProtoId[] CookedSnacks = ["FoodSnackPopcorn", "FoodSnackChocolateBar"];
     private static readonly ProtoId<DamageTypePrototype> Blunt = "Blunt";
 
     /// <summary>
@@ -449,6 +450,80 @@ public sealed class PaidVendingTest : GameTest
             Assert.That(paid.GetCredit(machine), Is.Zero, "Closing the window gives the cash back.");
             Assert.That(hands.GetActiveItem(alice) is { } back && stacks.GetCount(back) == 100,
                 "The cash comes back to its owner's hand.");
+        });
+    }
+
+    /// <summary>
+    /// Putting cash in opens the machine, so whoever walks away without buying gets it back and others can pay.
+    /// </summary>
+    [Test]
+    public async Task CashOpensMachine()
+    {
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+        var map = await Pair.CreateTestMap();
+
+        var paid = entMan.System<PaidVendingSystem>();
+        var interaction = entMan.System<SharedInteractionSystem>();
+        var hands = entMan.System<SharedHandsSystem>();
+        var power = entMan.System<SharedPowerReceiverSystem>();
+        var ui = entMan.System<SharedUserInterfaceSystem>();
+
+        EntityUid alice = default, bob = default, machine = default;
+
+        await server.WaitPost(() =>
+        {
+            var coords = new MapCoordinates(Vector2.Zero, map.MapId);
+            alice = entMan.SpawnEntity(Mob, coords);
+            bob = entMan.SpawnEntity(Mob, coords);
+            machine = entMan.SpawnEntity(Cigs, new EntityCoordinates(map.Grid, Vector2.Zero));
+            power.SetNeedsPower(machine, false);
+        });
+
+        await Pair.RunTicksSync(5);
+
+        await server.WaitAssertion(() =>
+        {
+            var paidComp = entMan.GetComponent<PaidVendingMachineComponent>(machine);
+            var cash = entMan.SpawnEntity(Cash, entMan.GetComponent<TransformComponent>(alice).Coordinates);
+            Assert.That(hands.TryPickupAnyHand(alice, cash));
+            interaction.InteractUsing(alice, cash, machine, entMan.GetComponent<TransformComponent>(machine).Coordinates, false, false);
+
+            Assert.That(paid.GetCredit(machine), Is.EqualTo(100));
+            Assert.That(ui.IsUiOpen(machine, VendingMachineUiKey.Key, alice), "Putting cash in opens the machine.");
+            Assert.That(paid.CanUseCash((machine, paidComp), bob), Is.False);
+
+            ui.CloseUi(machine, VendingMachineUiKey.Key, alice);
+            Assert.That(paid.GetCredit(machine), Is.Zero, "Closing the window gives the cash back.");
+            Assert.That(paid.CanUseCash((machine, paidComp), bob), "The machine takes the next customer's cash.");
+        });
+    }
+
+    /// <summary>
+    /// Snacks the chef can make keep their cargo value; only their copies from paid machines are worth nothing.
+    /// </summary>
+    [Test]
+    public async Task CookedSnacksKeepCargoValue()
+    {
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var pricing = entMan.System<PricingSystem>();
+
+            Assert.Multiple(() =>
+            {
+                foreach (var snack in CookedSnacks)
+                {
+                    var cooked = entMan.SpawnEntity(snack, MapCoordinates.Nullspace);
+                    var vended = entMan.SpawnEntity(snack + "Vended", MapCoordinates.Nullspace);
+                    Assert.That(pricing.GetPrice(cooked), Is.GreaterThan(0), $"{snack} made by the chef has no cargo value.");
+                    Assert.That(pricing.GetPrice(vended), Is.Zero, $"{snack} from a machine has a cargo value.");
+                    entMan.DeleteEntity(cooked);
+                    entMan.DeleteEntity(vended);
+                }
+            });
         });
     }
 

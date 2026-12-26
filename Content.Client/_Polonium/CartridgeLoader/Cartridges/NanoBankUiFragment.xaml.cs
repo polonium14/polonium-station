@@ -390,13 +390,23 @@ public sealed partial class NanoBankUiFragment : BoxContainer
             ? Loc.GetString("nanobank-contract-status-taken", ("poster", contract.PosterName), ("taker", taker))
             : Loc.GetString("nanobank-contract-status-open", ("poster", contract.PosterName));
         column.AddChild(new Label { Text = status, StyleClasses = { BlankietStyleClass.Muted }, ClipText = true });
+        if (contract.Mine && contract.WithdrawableAt is { } withdrawable)
+        {
+            column.AddChild(new Label
+            {
+                Text = Loc.GetString("nanobank-contract-withdrawable", ("time", PersonalBankHistoryRow.FormatTime(withdrawable))),
+                StyleClasses = { BlankietStyleClass.Muted },
+                ClipText = true,
+            });
+        }
 
         var buttons = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 8, Margin = new Thickness(0, 4, 0, 0) };
         var open = contract.Status == BankContractStatus.Open;
-        if (contract.Mine && open)
-            AddContractButton(buttons, contract, BankContractAction.Cancel, "nanobank-contract-cancel", false);
         if (contract.Mine && !open)
             AddContractButton(buttons, contract, BankContractAction.Confirm, "nanobank-contract-confirm", true);
+        // Too early for a taken contract the server refuses, as the state isn't sent again when the time comes.
+        if (contract.Mine)
+            AddContractButton(buttons, contract, BankContractAction.Cancel, "nanobank-contract-cancel", false);
         if (!contract.Mine && open)
             AddContractButton(buttons, contract, BankContractAction.Take, "nanobank-contract-take", true);
         if (contract.TakenByMe)

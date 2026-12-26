@@ -135,7 +135,7 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
 
     /// <summary>
     /// Cash put in switches the user to paying with cash and is added to the cash already inside, like the slot machine
-    /// does. A tapped ID card, or a PDA with one, switches the user to paying with that card and opens the machine.
+    /// does. A tapped ID card, or a PDA with one, switches the user to paying with that card. Both open the machine.
     /// </summary>
     private void OnInteractUsing(Entity<PaidVendingMachineComponent> ent, ref InteractUsingEvent args)
     {
@@ -162,6 +162,7 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
                 args.Handled = true;
                 ForgetCard(ent, args.User);
                 SetCashOwner(ent, args.User);
+                OpenMachine(ent, args.User);
                 return;
             }
 
@@ -180,6 +181,7 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
             ForgetCard(ent, args.User);
             SetCashOwner(ent, args.User);
             _audio.PlayPredicted(slot.InsertSound, ent.Owner, args.User);
+            OpenMachine(ent, args.User);
             return;
         }
 
@@ -189,11 +191,20 @@ public abstract partial class SharedPaidVendingSystem : EntitySystem
         args.Handled = true;
         ent.Comp.Cards[args.User] = card.Value;
         Dirty(ent);
-        // The server opens the window: a predicted open would be raised again on the server.
-        if (_net.IsServer)
-            _ui.OpenUi(ent.Owner, VendingMachineUiKey.Key, args.User);
+        OpenMachine(ent, args.User);
 
         OnCardTapped(ent, args.User, card.Value);
+    }
+
+    /// <summary>
+    /// Opens the machine for whoever pays. Closing it ends the card payment and gives the cash back, so paying without
+    /// an open window would leave the cash owned by someone who walked away.
+    /// </summary>
+    private void OpenMachine(Entity<PaidVendingMachineComponent> ent, EntityUid user)
+    {
+        // The server opens the window: a predicted open would be raised again on the server.
+        if (_net.IsServer)
+            _ui.OpenUi(ent.Owner, VendingMachineUiKey.Key, user);
     }
 
     /// <summary>

@@ -91,6 +91,12 @@ public sealed class BankContract
     public EntityUid? TakerMind;
 
     /// <summary>
+    /// Game time from which the poster can withdraw the contract although it is taken, or null while it is open.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan? WithdrawableAt;
+
+    /// <summary>
     /// Goes up whenever someone takes or gives up the contract. A PDA sends the revision it showed, so
     /// confirming pays only the taker the poster saw.
     /// </summary>

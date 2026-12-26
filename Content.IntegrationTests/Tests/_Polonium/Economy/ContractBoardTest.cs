@@ -5,10 +5,12 @@ using Content.Server.Cargo.Systems;
 using Content.Shared._Polonium.Economy;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
+using Content.Shared.CCVar;
 using Content.Shared.Mind;
 using Content.Shared.Roles;
 using NUnit.Framework;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Localization;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
@@ -74,7 +76,7 @@ public sealed class ContractBoardTest : GameTest
                 Assert.That(contracts.TryAct(station, poster, contract.Id, seenOpen, BankContractAction.Confirm, false, user), Is.Not.Null,
                     "Confirming refuses a contract that changed since the poster's PDA showed it.");
                 Assert.That(contracts.TryAct(station, poster, contract.Id, contract.Revision, BankContractAction.Cancel, false, user), Is.Not.Null,
-                    "A taken contract can't be withdrawn.");
+                    "A contract that was just taken can't be withdrawn.");
                 Assert.That(contracts.TryAct(station, taker, contract.Id, contract.Revision, BankContractAction.Confirm, false, user), Is.Not.Null,
                     "Only the poster confirms.");
                 Assert.That(contracts.TryAct(station, poster, contract.Id, contract.Revision, BankContractAction.Confirm, false, user), Is.Null);
@@ -232,6 +234,75 @@ public sealed class ContractBoardTest : GameTest
                     new HashSet<int>(), takerBody), Is.Not.Null, "Whoever took it can't confirm it for the department without its card.");
                 Assert.That(contracts.TryAct(station, arbiter, contract.Id, contract.Revision, BankContractAction.PayTaker, true, otherArbiterBody), Is.Null,
                     "Another arbiter settles a department's contract.");
+            });
+        });
+    }
+
+    /// <summary>
+    /// One account takes only a few contracts at once, and a contract whose taker does nothing can be withdrawn after
+    /// the delay, by a person as well as by a department.
+    /// </summary>
+    [Test]
+    public async Task TakenContractsDontHang()
+    {
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+
+        var bank = entMan.System<PersonalBankSystem>();
+        var cargo = entMan.System<CargoSystem>();
+        var contracts = entMan.System<ContractBoardSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            server.CfgMan.SetCVar(CCVars.EconomyContractMaxTaken, 1);
+
+            var stationUid = entMan.Spawn();
+            entMan.AddComponent<StationBankAccountComponent>(stationUid);
+            Entity<PersonalBankComponent> station = (stationUid, entMan.AddComponent<PersonalBankComponent>(stationUid));
+            cargo.TrySetBankAccount(stationUid, Engineering, 1000);
+            var user = entMan.Spawn(null, MapCoordinates.Nullspace);
+
+            var poster = OpenAccount(entMan, bank, station, "Zleceniodawca");
+            var taker = OpenAccount(entMan, bank, station, "Wykonawca");
+            bank.AdjustBalance(station, poster, 1000 - poster.Balance, PersonalBankTransactionKind.AdminAdjustment);
+
+            LocId? Act(PersonalBankAccount account, BankContract contract, BankContractAction action)
+            {
+                return contracts.TryAct(station, account, contract.Id, contract.Revision, action, false, user);
+            }
+
+            LocId? CancelForDepartment(BankContract contract)
+            {
+                return contracts.TryActForDepartment(station, Engineering, contract.Id, contract.Revision, BankContractAction.Cancel,
+                    new HashSet<int>(), user);
+            }
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(contracts.TryPost(station, poster, "Pierwsze", "", 100, user), Is.Null);
+                Assert.That(contracts.TryPostForDepartment(station, Engineering, "Drugie", "", 100, "Szef", user), Is.Null);
+                var personal = contracts.GetContracts(stationUid)[0];
+                var department = contracts.GetContracts(stationUid)[1];
+
+                Assert.That(Act(taker, personal, BankContractAction.Take), Is.Null);
+                Assert.That(Act(taker, department, BankContractAction.Take), Is.Not.Null, "The limit of taken contracts is used up.");
+                Assert.That(Act(poster, personal, BankContractAction.Cancel), Is.Not.Null, "The taker gets some time first.");
+                Assert.That(Act(taker, personal, BankContractAction.Abandon), Is.Null);
+
+                Assert.That(Act(taker, department, BankContractAction.Take), Is.Null, "Giving one up frees the limit.");
+                Assert.That(CancelForDepartment(department), Is.Not.Null, "A department waits as well.");
+                Assert.That(Act(taker, department, BankContractAction.Abandon), Is.Null);
+
+                server.CfgMan.SetCVar(CCVars.EconomyContractWithdrawDelay, 0f);
+                Assert.That(Act(taker, personal, BankContractAction.Take), Is.Null);
+                Assert.That(Act(taker, personal, BankContractAction.Cancel), Is.Not.Null, "Only the poster withdraws it.");
+                Assert.That(Act(poster, personal, BankContractAction.Cancel), Is.Null, "After the delay the poster withdraws it.");
+                Assert.That(poster.Balance, Is.EqualTo(1000), "The whole reward comes back.");
+
+                Assert.That(Act(taker, department, BankContractAction.Take), Is.Null);
+                Assert.That(CancelForDepartment(department), Is.Null, "After the delay the department withdraws it.");
+                Assert.That(cargo.GetBalanceFromAccount(stationUid, Engineering), Is.EqualTo(1000));
+                Assert.That(contracts.GetContracts(stationUid), Is.Empty);
             });
         });
     }

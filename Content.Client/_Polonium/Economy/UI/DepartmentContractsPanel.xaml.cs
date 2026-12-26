@@ -162,11 +162,18 @@ public sealed partial class DepartmentContractsPanel : BoxContainer
             ? Loc.GetString("department-contracts-status-taken", ("taker", taker))
             : Loc.GetString("department-contracts-status-open");
         column.AddChild(new Label { Text = status, StyleClasses = { StyleClass.LabelSubText }, ClipText = true });
+        if (contract.WithdrawableAt is { } withdrawable)
+        {
+            column.AddChild(new Label
+            {
+                Text = Loc.GetString("nanobank-contract-withdrawable", ("time", PersonalBankHistoryRow.FormatTime(withdrawable))),
+                StyleClasses = { StyleClass.LabelSubText },
+                ClipText = true,
+            });
+        }
 
         var buttons = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 6 };
-        if (contract.Status == BankContractStatus.Open)
-            AddButton(buttons, contract, BankContractAction.Cancel, "nanobank-contract-cancel", StyleClass.Negative, false);
-        else
+        if (contract.Status == BankContractStatus.Taken)
         {
             // Whoever took it can't pay themselves from the department's money.
             AddButton(buttons, contract, BankContractAction.Confirm, "nanobank-contract-confirm", StyleClass.Positive, contract.TakenByMe);
@@ -174,6 +181,8 @@ public sealed partial class DepartmentContractsPanel : BoxContainer
                 column.AddChild(new Label { Text = Loc.GetString("department-contracts-own"), StyleClasses = { StyleClass.LabelSubText } });
         }
 
+        // Too early for a taken contract the server refuses, as the state isn't sent again when the time comes.
+        AddButton(buttons, contract, BankContractAction.Cancel, "nanobank-contract-cancel", StyleClass.Negative, false);
         column.AddChild(buttons);
 
         var panel = new PanelContainer { StyleClasses = { StyleClass.PanelDark }, HorizontalExpand = true };

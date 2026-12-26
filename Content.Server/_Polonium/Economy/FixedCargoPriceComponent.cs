@@ -9,8 +9,9 @@ namespace Content.Server._Polonium.Economy;
 public sealed partial class FixedCargoPriceComponent : Component
 {
     /// <summary>
-    /// Spesos cargo pays for the item itself, without its contents.
+    /// Spesos cargo pays for the item itself, without its contents. Null turns an inherited fixed price off, for food
+    /// that the chef also cooks.
     /// </summary>
     [DataField]
-    public double Price;
+    public double? Price = 0;
 }

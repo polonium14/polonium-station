@@ -383,7 +383,7 @@ public sealed partial class AccountingConsoleSystem : SharedAccountingConsoleSys
 
     private string GetHolderName(EntityUid holder)
     {
-        // the station AI carries no card
+        // borgs and the station AI carry no card, but still see the console without access
         return GetIdCard(holder) is { } card ? GetCardName(card) : Name(holder);
     }
 

@@ -51,3 +51,34 @@
     ingredient: FoodBagelPoppy
   - type: FixedCargoPrice # contraband in the paid donut machine for 10, cargo would pay 20 for its reagents
     price: 8
+
+- type: entity
+  parent: FoodSnackPopcorn
+  id: FoodSnackPopcornVended
+  suffix: Vending machine
+  components:
+  - type: CountsAsIngredient
+    ingredient: FoodSnackPopcorn
+  - type: FixedCargoPrice # sold in the paid Discount Dan machine, packaged snacks are worth nothing on the pallet
+    price: 0
+
+- type: entity
+  parent: FoodSnackChocolateBar
+  id: FoodSnackChocolateBarVended
+  suffix: Vending machine
+  components:
+  - type: CountsAsIngredient
+    ingredient: FoodSnackChocolateBar
+  - type: FixedCargoPrice # comes out of FoodSnackChocolateVended
+    price: 0
+
+- type: entity
+  parent: FoodSnackChocolate
+  id: FoodSnackChocolateVended
+  suffix: Vending machine
+  components:
+  - type: SpawnTableOnUse # the bar inside is the copy too, otherwise unwrapping it would earn money
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackChocolateBarVended
+      - id: FoodPacketChocolateTrash

@@ -32,7 +32,7 @@ public enum BankContractStatus : byte
 public enum BankContractAction : byte
 {
     /// <summary>
-    /// The poster withdraws an open contract and gets the reward back.
+    /// The poster withdraws an open contract, or one taken long ago, and gets the reward back.
     /// </summary>
     Cancel,
 
@@ -75,6 +75,11 @@ public sealed class BankContractEntry
     public string PosterName = string.Empty;
     public string? TakerName;
     public BankContractStatus Status;
+
+    /// <summary>
+    /// Round time from which the poster can withdraw the taken contract, or null while it is open.
+    /// </summary>
+    public TimeSpan? WithdrawableAt;
 
     /// <summary>
     /// Sent back with an action, so the server can refuse it when the contract changed in the meantime.

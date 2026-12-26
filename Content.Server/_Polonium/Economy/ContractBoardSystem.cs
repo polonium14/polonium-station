@@ -7,12 +7,13 @@ using Content.Shared.Database;
 using Content.Shared.Mind;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 
 namespace Content.Server._Polonium.Economy;
 
 /// <summary>
 /// Contracts the crew posts for each other in NanoBank. Posting takes the reward from the poster's account; the reward waits on the board until the poster confirms the work and it goes to whoever took the
-/// contract. An open contract can be withdrawn for the reward back. A dispute over a taken contract is settled
+/// contract. An open contract, or one taken long ago, can be withdrawn for the reward back. A dispute over a taken contract is settled
 /// by an arbiter, the Head of Personnel, who pays either side.
 /// A department head can also post a contract for the department on its request console: the department's account
 /// pays it, within the same limit per pay cycle as bonuses, and whoever manages the department there confirms it.
@@ -20,12 +21,16 @@ namespace Content.Server._Polonium.Economy;
 public sealed partial class ContractBoardSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private PaydaySystem _payday = default!;
     [Dependency] private PersonalBankSystem _bank = default!;
     [Dependency] private SharedMindSystem _mind = default!;
 
     private int _minReward;
     private int _maxOpen;
+    private int _maxTaken;
+    private TimeSpan _withdrawDelay;
 
     /// <summary>
     /// Smallest reward of a new contract.
@@ -38,6 +43,8 @@ public sealed partial class ContractBoardSystem : EntitySystem
 
         Subs.CVar(_cfg, CCVars.EconomyContractMinReward, value => _minReward = Math.Max(1, value), true);
         Subs.CVar(_cfg, CCVars.EconomyContractMaxOpen, value => _maxOpen = Math.Max(1, value), true);
+        Subs.CVar(_cfg, CCVars.EconomyContractMaxTaken, value => _maxTaken = Math.Max(1, value), true);
+        Subs.CVar(_cfg, CCVars.EconomyContractWithdrawDelay, value => _withdrawDelay = TimeSpan.FromMinutes(Math.Max(0f, value)), true);
     }
 
     /// <summary>
@@ -172,6 +179,18 @@ public sealed partial class ContractBoardSystem : EntitySystem
         return posted;
     }
 
+    private static int CountTaken(ContractBoardComponent board, int account)
+    {
+        var taken = 0;
+        foreach (var contract in board.Contracts)
+        {
+            if (contract.TakerAccount == account)
+                taken++;
+        }
+
+        return taken;
+    }
+
     /// <summary>
     /// Does something with a contract on behalf of the account.
     /// </summary>
@@ -208,16 +227,24 @@ public sealed partial class ContractBoardSystem : EntitySystem
 
         switch (action)
         {
-            case BankContractAction.Cancel when mine && contract.Status == BankContractStatus.Open:
+            case BankContractAction.Cancel when mine && contract.WithdrawableAt > _timing.CurTime:
+                return "contract-board-error-too-early";
+
+            // The taker may be gone, so the reward can't wait for them forever.
+            case BankContractAction.Cancel when mine:
                 Finish(station, board, contract, payTaker: false);
                 LogContract(user, contract, "withdrew");
                 return null;
 
             case BankContractAction.Take when !mine && contract.Status == BankContractStatus.Open:
+                if (CountTaken(board, account.Number) >= _maxTaken)
+                    return "contract-board-error-too-many-taken";
+
                 contract.Status = BankContractStatus.Taken;
                 contract.TakerAccount = account.Number;
                 contract.TakerName = account.OwnerName;
                 contract.TakerMind = GetMind(user);
+                contract.WithdrawableAt = _timing.CurTime + _withdrawDelay;
                 contract.Revision++;
                 LogContract(user, contract, $"took it with account {account.Number} ({account.OwnerName})");
                 Changed(station);
@@ -228,6 +255,7 @@ public sealed partial class ContractBoardSystem : EntitySystem
                 contract.TakerAccount = null;
                 contract.TakerName = null;
                 contract.TakerMind = null;
+                contract.WithdrawableAt = null;
                 contract.Revision++;
                 LogContract(user, contract, "gave it up");
                 Changed(station);
@@ -276,7 +304,10 @@ public sealed partial class ContractBoardSystem : EntitySystem
 
         switch (action)
         {
-            case BankContractAction.Cancel when contract.Status == BankContractStatus.Open:
+            case BankContractAction.Cancel when contract.WithdrawableAt > _timing.CurTime:
+                return "contract-board-error-too-early";
+
+            case BankContractAction.Cancel:
                 Finish(station, board, contract, payTaker: false);
                 LogContract(user, contract, "withdrew");
                 return null;
@@ -331,6 +362,7 @@ public sealed partial class ContractBoardSystem : EntitySystem
             PosterName = contract.PosterName,
             TakerName = contract.TakerName,
             Status = contract.Status,
+            WithdrawableAt = contract.WithdrawableAt is { } time ? _payday.ToRoundTime(time) : null,
             Revision = contract.Revision,
             Mine = viewer != null && contract.PosterAccount == viewer,
             TakenByMe = viewer != null && contract.TakerAccount == viewer,

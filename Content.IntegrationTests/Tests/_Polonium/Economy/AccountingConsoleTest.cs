@@ -5,6 +5,7 @@ using Content.Server._Polonium.Economy;
 using Content.Server.Cargo.Systems;
 using Content.Server.Station.Systems;
 using Content.Shared._Polonium.Economy;
+using Content.Shared.Access.Systems;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
 using Content.Shared.Hands.EntitySystems;
@@ -27,6 +28,8 @@ public sealed class AccountingConsoleTest : GameTest
     private static readonly EntProtoId PassengerCard = "PassengerIDCard";
     private static readonly EntProtoId ChiefEngineerCard = "CEIDCard";
     private static readonly EntProtoId Mob = "MobHuman";
+    private static readonly EntProtoId Borg = "BorgChassisSelectable";
+    private static readonly EntProtoId StationAi = "StationAiBrain";
     private static readonly ProtoId<JobPrototype> HoP = "HeadOfPersonnel";
     private static readonly ProtoId<JobPrototype> Captain = "Captain";
     private static readonly ProtoId<JobPrototype> Engineer = "StationEngineer";
@@ -218,6 +221,51 @@ public sealed class AccountingConsoleTest : GameTest
                 payday.StartCycle(station);
                 Assert.That(bank.GetBonusLimit(station, Engineering), Is.EqualTo((int) (0.2 * cargo.GetBalanceFromAccount(stationUid, Engineering))),
                     "A new pay cycle resets the limit.");
+            });
+        });
+    }
+
+    /// <summary>
+    /// Borgs and the station AI have all access themselves, but only an ID card manages accounts.
+    /// </summary>
+    [Test]
+    public async Task SiliconsDontManageAccounts()
+    {
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+        var map = await Pair.CreateTestMap();
+
+        var bank = entMan.System<PersonalBankSystem>();
+        var accounting = entMan.System<AccountingConsoleSystem>();
+        var accessReader = entMan.System<AccessReaderSystem>();
+        var access = entMan.System<SharedAccessSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var stationUid = entMan.Spawn();
+            entMan.AddComponent<StationDataComponent>(stationUid);
+            entMan.AddComponent<StationBankAccountComponent>(stationUid);
+            Entity<PersonalBankComponent> station = (stationUid, entMan.AddComponent<PersonalBankComponent>(stationUid));
+            entMan.System<ServerStationSystem>().AddGridToStation(stationUid, map.Grid);
+
+            var console = entMan.SpawnAttachedTo(Console, map.GridCoords);
+            var consoleComp = entMan.GetComponent<AccountingConsoleComponent>(console);
+            var engineer = OpenAccount(entMan, bank, station, "Inżynier", Engineer, entMan.Spawn(PassengerCard, MapCoordinates.Nullspace));
+
+            Assert.Multiple(() =>
+            {
+                foreach (var proto in new[] { Borg, StationAi })
+                {
+                    var silicon = entMan.Spawn(proto, new MapCoordinates(new Vector2(10, 10), map.MapId));
+                    // A borg's access is off until someone plays it.
+                    access.SetAccessEnabled(silicon, true);
+                    Assert.That(accessReader.FindAccessTags(silicon), Does.Contain(consoleComp.FullAccess[0]), $"{proto} should have the access itself.");
+                    Assert.That(accounting.TryGetScope((console, consoleComp), silicon, out _, out _), Is.False, $"{proto} manages accounts.");
+
+                    var message = new AccountingConsoleSetFrozenMessage(engineer.Number, true) { Actor = silicon };
+                    entMan.EventBus.RaiseLocalEvent(console, message);
+                    Assert.That(engineer.Frozen, Is.False, $"{proto} froze an account.");
+                }
             });
         });
     }

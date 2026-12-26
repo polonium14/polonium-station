@@ -1,3 +1,4 @@
+using Content.Shared.Access;
 using Content.Shared.Access.Systems;
 using Content.Shared.Cargo.Prototypes;
 using Robust.Shared.Prototypes;
@@ -10,6 +11,7 @@ namespace Content.Shared._Polonium.Economy;
 public abstract partial class SharedAccountingConsoleSystem : EntitySystem
 {
     [Dependency] private AccessReaderSystem _accessReader = default!;
+    [Dependency] private SharedIdCardSystem _idCard = default!;
 
     /// <summary>
     /// Seconds between two checks of the user's access by an open console window. Nobody swaps cards every frame,
@@ -27,7 +29,7 @@ public abstract partial class SharedAccountingConsoleSystem : EntitySystem
     }
 
     /// <summary>
-    /// What decides access on the console: the user with everything they carry.
+    /// What decides access on the console: the user with the ID cards they carry.
     /// Null on an admin console, which needs nothing.
     /// </summary>
     public EntityUid? GetAccessHolder(Entity<AccountingConsoleComponent> ent, EntityUid? user)
@@ -61,6 +63,22 @@ public abstract partial class SharedAccountingConsoleSystem : EntitySystem
     }
 
     /// <summary>
+    /// Access of the ID cards the user carries. The user's own access doesn't count, because borgs and the station AI
+    /// have all of it, and they don't manage the crew's money.
+    /// </summary>
+    private HashSet<ProtoId<AccessLevelPrototype>> GetCardAccess(EntityUid user)
+    {
+        var tags = new HashSet<ProtoId<AccessLevelPrototype>>();
+        foreach (var item in _accessReader.FindPotentialAccessItems(user))
+        {
+            if (_idCard.TryGetIdCard(item, out var card))
+                tags.UnionWith(_accessReader.FindAccessTags(card.Value, new HashSet<EntityUid> { card.Value }));
+        }
+
+        return tags;
+    }
+
+    /// <summary>
     /// Departments whose accounts the user manages on the console.
     /// </summary>
     /// <param name="user">Who uses the console.</param>
@@ -83,7 +101,7 @@ public abstract partial class SharedAccountingConsoleSystem : EntitySystem
 
         // The access lists below decide, not the console's access reader: on a department request console
         // that reader guards the orders, so it lets in every engineer but would keep out the Head of Personnel.
-        var tags = _accessReader.FindAccessTags(holder);
+        var tags = GetCardAccess(holder);
 
         var full = false;
         foreach (var access in ent.Comp.FullAccess)

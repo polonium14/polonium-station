@@ -124,6 +124,8 @@
   name: chocolate bar
   description: Tastes like cardboard.
   components:
+  - type: FixedCargoPrice # Polonium: also made by the chef, only the copy from the vending machine has a fixed price
+    price: null
   - type: FlavorProfile
     flavors:
       - chocolate
@@ -213,6 +215,8 @@
   id: FoodSnackPopcorn
   description: Grown on an unknown planet, by an unknown farmer, popped by some jerk on a space station.
   components:
+  - type: FixedCargoPrice # Polonium: also made by the chef, only the copy from the vending machine has a fixed price
+    price: null
   - type: FlavorProfile
     flavors:
       - corn

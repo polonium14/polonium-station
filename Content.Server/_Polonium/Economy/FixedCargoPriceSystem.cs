@@ -22,7 +22,9 @@ public sealed partial class FixedCargoPriceSystem : EntitySystem
 
     private void OnPriceCalculation(Entity<FixedCargoPriceComponent> ent, ref PriceCalculationEvent args)
     {
-        var price = ent.Comp.Price;
+        if (ent.Comp.Price is not { } price)
+            return;
+
         if (TryComp<ContainerManagerComponent>(ent, out var containers))
         {
             foreach (var container in containers.Containers.Values)
@@ -39,10 +41,11 @@ public sealed partial class FixedCargoPriceSystem : EntitySystem
     private void OnEstimatedPriceCalculation(ref EstimatedPriceCalculationEvent args)
     {
         if (args.Handled
-            || !args.Prototype.TryGetComponent<FixedCargoPriceComponent>(out var fixedPrice, EntityManager.ComponentFactory))
+            || !args.Prototype.TryGetComponent<FixedCargoPriceComponent>(out var fixedPrice, EntityManager.ComponentFactory)
+            || fixedPrice.Price is not { } price)
             return;
 
-        args.Price = fixedPrice.Price;
+        args.Price = price;
         args.Handled = true;
     }
 }
