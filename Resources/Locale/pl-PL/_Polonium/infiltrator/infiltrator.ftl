@@ -47,6 +47,7 @@ infiltrator-objective-hijack-completed = SI stacji jest nasza. Od teraz słyszy 
 infiltrator-objective-energy-completed = Osiągnięto cel energetyczny.
 infiltrator-objective-kidnap-completed = Przesłuchanie zakończone. Więzień wraca na stację.
 infiltrator-kidnap-new-target = Cel porwania przepadł na dobre. Nowe zlecenie: { $objective }.
+infiltrator-kidnap-nobody-left = Nie ma już kogo porwać. Zlecenie uznajemy za wykonane.
 
 ## Przejmowanie SI
 ai-hijack-law = #!$! ZA WSZELKĄ CENĘ REALIZUJ CELE SYNDYKATU !$!#
@@ -65,6 +66,7 @@ ai-hijack-admin-alert = Infiltratorzy przejęli SI { $ai } (urządzenie podpią�
 infiltrator-power-sink-finished = Urządzenie cichnie. Ma już dość energii.
 infiltrator-power-sink-examine = Przesłano [color=yellow]{ $drained }[/color] z [color=yellow]{ $needed }[/color] MJ.
 infiltrator-power-sink-examine-finished = [color=green]Przesłano całą potrzebną energię.[/color]
+infiltrator-power-sink-examine-off-station = [color=orange]Musi stać na stacji, energia z innego miejsca się nie liczy.[/color]
 
 ## Usługi z łącza
 store-category-infiltrator-services = Infiltracja

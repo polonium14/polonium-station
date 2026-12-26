@@ -15,6 +15,7 @@ using Content.Shared.Roles.Jobs;
 using Content.Shared.Silicons.StationAi;
 using Robust.Server.Player;
 using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Server._Polonium.Infiltrator;
@@ -74,16 +75,29 @@ public sealed partial class InfiltratorObjectiveSystem : EntitySystem
             if (xform.MapUid != baseMap)
                 continue;
 
-            Spawn(equipment, xform.Coordinates);
+            Deliver(equipment, xform.Coordinates, rule);
             return;
         }
 
         // The base may be gone, for example when an admin starts the rule by hand on another map.
         foreach (var agent in _rule.GetAgents(rule))
         {
-            Spawn(equipment, Transform(agent).Coordinates);
+            Deliver(equipment, Transform(agent).Coordinates, rule);
             return;
         }
+    }
+
+    private void Deliver(EntProtoId equipment, EntityCoordinates coordinates, EntityUid rule)
+    {
+        EnsureComp<InfiltratorEquipmentComponent>(Spawn(equipment, coordinates)).Rule = rule;
+    }
+
+    /// <summary>
+    /// Whether the work of a piece of equipment counts for a team. The one spawned by an admin works for everybody.
+    /// </summary>
+    private bool WorksFor(EntityUid equipment, EntityUid? rule)
+    {
+        return rule != null && (!TryComp<InfiltratorEquipmentComponent>(equipment, out var comp) || comp.Rule == rule);
     }
 
     /// <summary>
@@ -172,7 +186,7 @@ public sealed partial class InfiltratorObjectiveSystem : EntitySystem
         var query = EntityQueryEnumerator<InfiltratorHijackConditionComponent, InfiltratorObjectiveComponent>();
         while (query.MoveNext(out var uid, out _, out var objective))
         {
-            if (objective.Rule != null)
+            if (WorksFor(args.Device, objective.Rule))
                 Complete((uid, objective));
         }
     }
@@ -212,15 +226,15 @@ public sealed partial class InfiltratorObjectiveSystem : EntitySystem
     }
 
     /// <summary>
-    /// Counts energy drained by a sink towards the first objective that still needs it.
+    /// Counts energy drained by a sink towards the objective of its team.
     /// </summary>
-    /// <returns>False if nobody needs more energy.</returns>
-    public bool AddEnergy(float energy)
+    /// <returns>False if the team does not need more energy.</returns>
+    public bool AddEnergy(EntityUid sink, float energy)
     {
         var query = EntityQueryEnumerator<InfiltratorEnergyConditionComponent, InfiltratorObjectiveComponent>();
         while (query.MoveNext(out var uid, out var condition, out var objective))
         {
-            if (objective.Rule == null || objective.Frozen != null)
+            if (!WorksFor(sink, objective.Rule) || objective.Frozen != null)
                 continue;
 
             condition.Drained += energy;
@@ -235,14 +249,14 @@ public sealed partial class InfiltratorObjectiveSystem : EntitySystem
     }
 
     /// <summary>
-    /// Whether any team still needs energy.
+    /// Whether the team of a sink still needs energy.
     /// </summary>
-    public bool TryGetEnergy(out float drained, out float needed)
+    public bool TryGetEnergy(EntityUid sink, out float drained, out float needed)
     {
         var query = EntityQueryEnumerator<InfiltratorEnergyConditionComponent, InfiltratorObjectiveComponent>();
         while (query.MoveNext(out _, out var condition, out var objective))
         {
-            if (objective.Rule == null || objective.Frozen != null)
+            if (!WorksFor(sink, objective.Rule) || objective.Frozen != null)
                 continue;
 
             drained = condition.Drained;
@@ -261,10 +275,10 @@ public sealed partial class InfiltratorObjectiveSystem : EntitySystem
 
     private void OnKidnapAssigned(Entity<InfiltratorKidnapConditionComponent> ent, ref ObjectiveAssignedEvent args)
     {
-        args.Cancelled |= !TryPickKidnapTarget(ent, args.MindId);
+        args.Cancelled |= !TryPickKidnapTarget(ent, args.MindId, null);
     }
 
-    private bool TryPickKidnapTarget(Entity<InfiltratorKidnapConditionComponent> ent, EntityUid agentMind)
+    private bool TryPickKidnapTarget(Entity<InfiltratorKidnapConditionComponent> ent, EntityUid agentMind, EntityUid? previous)
     {
         if (!TryComp<PickRandomPersonComponent>(ent, out var pick))
         {
@@ -274,7 +288,6 @@ public sealed partial class InfiltratorObjectiveSystem : EntitySystem
 
         var minds = _mind.GetAliveHumans(agentMind);
         _mind.FilterMinds(minds, pick.Conditions);
-        _target.GetTarget(ent, out var previous);
 
         var weights = new Dictionary<Entity<MindComponent>, float>();
         foreach (var mind in minds)
@@ -360,9 +373,15 @@ public sealed partial class InfiltratorObjectiveSystem : EntitySystem
     private void ReplaceKidnapTarget(Entity<InfiltratorRuleComponent> rule, Entity<InfiltratorKidnapConditionComponent> ent)
     {
         var old = Name(ent);
-        foreach (var agent in _rule.GetAgents(rule))
+        _target.GetTarget(ent, out var previous);
+        var anyone = false;
+        foreach (var agent in _rule.GetLivingAgents(rule))
         {
-            if (!_mind.TryGetMind(agent, out var mindId, out var mind) || !TryPickKidnapTarget(ent, mindId))
+            if (!_mind.TryGetMind(agent, out var mindId, out var mind))
+                continue;
+
+            anyone = true;
+            if (!TryPickKidnapTarget(ent, mindId, previous))
                 continue;
 
             var ev = new ObjectiveAfterAssignEvent(mindId, mind, Comp<ObjectiveComponent>(ent), MetaData(ent));
@@ -372,8 +391,13 @@ public sealed partial class InfiltratorObjectiveSystem : EntitySystem
             return;
         }
 
+        // A dead team gets no new orders and no credit for the old ones.
+        if (!anyone)
+            return;
+
         // There is nobody left to kidnap and it is not the team's fault.
-        Complete(ent.Owner);
+        Freeze(ent.Owner, 1f);
+        _rule.Announce(rule, Loc.GetString("infiltrator-kidnap-nobody-left"));
     }
 
     #endregion

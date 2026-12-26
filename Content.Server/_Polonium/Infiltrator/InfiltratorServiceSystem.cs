@@ -10,6 +10,7 @@ using Content.Shared.Forensics.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
+using Content.Shared.Roles.Jobs;
 using Content.Shared.Station.Components;
 using Content.Shared.StationRecords.Components;
 using Content.Shared.StationRecords.Systems;
@@ -30,6 +31,7 @@ public sealed partial class InfiltratorServiceSystem : EntitySystem
     [Dependency] private ServerStationSystem _station = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;
+    [Dependency] private SharedJobSystem _jobs = default!;
     [Dependency] private StationRecordsSystem _records = default!;
 
     private static readonly ProtoId<JobPrototype> DefaultJob = "Passenger";
@@ -71,7 +73,10 @@ public sealed partial class InfiltratorServiceSystem : EntitySystem
         {
             cardUid = card;
             name = card.Value.Comp.FullName ?? name;
-            job = card.Value.Comp.JobPrototype ?? job;
+            // The menu of an agent ID only changes the icon and the title.
+            job = _jobs.TryGetJobFromIcon(card.Value.Comp.JobIcon, out var shown)
+                ? shown.ID
+                : card.Value.Comp.JobPrototype ?? job;
         }
 
         var profile = new HumanoidCharacterProfile { Name = name };

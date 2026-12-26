@@ -32,6 +32,7 @@ using Content.Shared.Shuttles.Components;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.Station.Components;
 using Content.Shared.Store.Components;
+using Content.Shared.Trigger.Components.Effects;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
@@ -54,6 +55,7 @@ public sealed class InfiltratorTest : GameTest
     private const string Human = "MobHuman";
 
     private static readonly ProtoId<NpcFactionPrototype> Syndicate = "Syndicate";
+    private static readonly ProtoId<Content.Shared.StatusIcon.JobIconPrototype> ScientistIcon = "JobIconScientist";
 
     [TestPrototypes]
     private const string Prototypes = @"
@@ -206,6 +208,9 @@ public sealed class InfiltratorTest : GameTest
 
         await Server.WaitAssertion(() =>
         {
+            // The ground of a planet is a grid too, and it must not count as an obstacle.
+            var ground = SEntMan.GetComponent<TransformComponent>(GetStationGrid()).MapUid!.Value;
+            SEntMan.EnsureComponent<MapGridComponent>(ground);
             Assert.That(system.CanReturn(rule), Is.False, "it is already in the base");
             Assert.That(system.TryCall(rule, agents[0]));
         });
@@ -295,6 +300,8 @@ public sealed class InfiltratorTest : GameTest
         await RunSeconds(1);
         await Server.WaitPost(() =>
         {
+            // One body has to stay in one piece to get back up later.
+            SEntMan.DeleteEntity(GetImplants<GibOnTriggerComponent>(agents[0]).Single());
             foreach (var agent in agents)
             {
                 Server.System<MobStateSystem>().ChangeMobState(agent, MobState.Dead);
@@ -308,6 +315,64 @@ public sealed class InfiltratorTest : GameTest
             AssertOnStation(victim);
             Assert.That(Server.System<InfiltratorRuleSystem>().GetResult(rule), Is.EqualTo(InfiltratorResult.AllDead));
             Assert.That(rule.Comp.Finished, Is.False);
+        });
+
+        // The questioning goes on if an agent gets back up.
+        var objective = rule.Comp.Objectives.Single();
+        await Server.WaitPost(() => Server.System<MobStateSystem>().ChangeMobState(agents[0], MobState.Alive));
+        await MoveTo(victim, rule.Comp.Shuttle!.Value);
+        await RunSeconds(3);
+        await Server.WaitAssertion(() => Assert.That(GetProgress(agents[0], objective), Is.GreaterThan(0f)));
+
+        // A dead team gets no credit for a target who is gone for good.
+        await Server.WaitPost(() =>
+        {
+            Server.System<MobStateSystem>().ChangeMobState(agents[0], MobState.Dead);
+            SEntMan.DeleteEntity(victim);
+        });
+        await RunSeconds(2);
+        await Server.WaitAssertion(() => Assert.That(SEntMan.GetComponent<InfiltratorObjectiveComponent>(objective).Frozen, Is.Null));
+    }
+
+    [Test]
+    public async Task CaptivesComeBackWhenTheRuleIsEnded()
+    {
+        var rule = await StartRound("TestInfiltratorsKidnapping");
+        await RunUntil(() => rule.Comp.Objectives.Count > 0, 10);
+        var victim = SEntMan.GetComponent<InfiltratorKidnapConditionComponent>(rule.Comp.Objectives.Single()).Body!.Value;
+
+        await MoveTo(victim, rule.Comp.BaseGrid!.Value);
+        await RunSeconds(1);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(IsHeld(rule, victim));
+            Assert.That(Server.System<ServerGameTicker>().EndGameRule(rule.Owner));
+            AssertOnStation(victim);
+        });
+    }
+
+    [Test]
+    public async Task EquipmentWorksOnlyForItsOwnTeam()
+    {
+        var rule = await StartRound("TestInfiltrators");
+        await RunUntil(() => rule.Comp.Objectives.Count > 0, 10);
+        await Server.WaitAssertion(() =>
+        {
+            var system = Server.System<InfiltratorObjectiveSystem>();
+            var other = SEntMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            var ours = SEntMan.SpawnEntity("InfiltratorEnergyObjective", MapCoordinates.Nullspace);
+            var theirs = SEntMan.SpawnEntity("InfiltratorEnergyObjective", MapCoordinates.Nullspace);
+            SEntMan.GetComponent<InfiltratorEnergyConditionComponent>(ours).Energy = 1000f;
+            SEntMan.GetComponent<InfiltratorEnergyConditionComponent>(theirs).Energy = 1000f;
+
+            var before = SEntMan.EntityQuery<InfiltratorPowerSinkComponent>().Select(sink => sink.Owner).ToHashSet();
+            system.Setup(theirs, other, rule.Comp.BaseMap);
+            var sink = SEntMan.EntityQuery<InfiltratorPowerSinkComponent>().Select(comp => comp.Owner).Single(uid => !before.Contains(uid));
+            system.Setup(ours, rule, rule.Comp.BaseMap);
+
+            Assert.That(system.AddEnergy(sink, 500f));
+            Assert.That(SEntMan.GetComponent<InfiltratorEnergyConditionComponent>(theirs).Drained, Is.EqualTo(500f));
+            Assert.That(SEntMan.GetComponent<InfiltratorEnergyConditionComponent>(ours).Drained, Is.Zero);
         });
     }
 
@@ -425,7 +490,7 @@ public sealed class InfiltratorTest : GameTest
             var sinks = SEntMan.EntityQuery<InfiltratorPowerSinkComponent>().ToList();
             Assert.That(sinks, Is.Not.Empty, "the objective comes with its equipment");
 
-            // On the high voltage cable behind the generators of the base.
+            // On the high voltage cable behind the generators of the base, which is not the station yet.
             var generators = SEntMan.EntityQueryEnumerator<PowerSupplierComponent, TransformComponent>();
             while (generators.MoveNext(out _, out var xform))
             {
@@ -440,6 +505,17 @@ public sealed class InfiltratorTest : GameTest
             }
 
             Assert.Fail("the base has no generators");
+        });
+
+        await RunSeconds(5);
+        await Server.WaitAssertion(() =>
+        {
+            var objective = rule.Comp.Objectives.First(SEntMan.HasComponent<InfiltratorEnergyConditionComponent>);
+            Assert.That(SEntMan.GetComponent<InfiltratorEnergyConditionComponent>(objective).Drained, Is.Zero, "the team cannot steal from itself");
+
+            // The test station has no power, so the grid of the base joins it.
+            Assert.That(Server.System<Content.Server.Station.Systems.ServerStationSystem>().TryGetRandomStation<StationEventEligibleComponent>(out var station));
+            Server.System<Content.Server.Station.Systems.ServerStationSystem>().AddGridToStation(station!.Value.Owner, rule.Comp.BaseGrid!.Value);
         });
 
         await RunUntil(() => SEntMan.EntityQuery<InfiltratorPowerSinkComponent>().Any(sink => sink.Finished), 20);
@@ -467,19 +543,30 @@ public sealed class InfiltratorTest : GameTest
             var spoof = new InfiltratorManifestSpoofEvent();
             SEntMan.EventBus.RaiseLocalEvent(agent, spoof);
             Assert.That(CountRecords(), Is.EqualTo(records + 1));
+
+            // An agent ID only pretends to have a job, its menu changes the icon and the title.
+            Assert.That(cards.TryChangeFullName(card.Value, "Anna Testowa", card.Value.Comp));
+            Assert.That(cards.TryChangeJobIcon(card.Value, Server.ProtoMan.Index(ScientistIcon), card.Value.Comp));
+            SEntMan.EventBus.RaiseLocalEvent(agent, new InfiltratorManifestSpoofEvent());
+            Assert.That(GetRecords().Single(record => record.Name == "Anna Testowa").JobPrototype, Is.EqualTo("Scientist"));
         });
 
         int CountRecords()
         {
+            return GetRecords().Count;
+        }
+
+        List<Content.Shared.StationRecords.GeneralStationRecord> GetRecords()
+        {
             var system = Server.System<Content.Shared.StationRecords.Systems.StationRecordsSystem>();
-            var count = 0;
+            var found = new List<Content.Shared.StationRecords.GeneralStationRecord>();
             var query = SEntMan.EntityQueryEnumerator<Content.Shared.StationRecords.Components.StationRecordsComponent>();
             while (query.MoveNext(out var uid, out var comp))
             {
-                count += system.GetRecordsOfType<Content.Shared.StationRecords.GeneralStationRecord>((uid, comp)).Count();
+                found.AddRange(system.GetRecordsOfType<Content.Shared.StationRecords.GeneralStationRecord>((uid, comp)).Select(record => record.Item2));
             }
 
-            return count;
+            return found;
         }
     }
 

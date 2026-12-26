@@ -161,9 +161,9 @@ public sealed partial class InfiltratorShuttleSystem : EntitySystem
                 + _random.NextFloat(rule.Comp.MinArrivalDistance, rule.Comp.MaxArrivalDistance);
             var center = stationBox.Center + _random.NextAngle().ToVec() * distance;
 
-            // Arriving on top of another grid would crush whoever is there.
+            // Arriving on top of another grid would crush whoever is there. The ground of a planet is not an obstacle.
             _grids.Clear();
-            _map.FindGridsIntersecting(xform.MapID, Box2.CenteredAround(center, new Vector2(shuttleRadius * 2f, shuttleRadius * 2f)), ref _grids);
+            _map.FindGridsIntersecting(xform.MapID, Box2.CenteredAround(center, new Vector2(shuttleRadius * 2f, shuttleRadius * 2f)), ref _grids, includeMap: false);
             if (_grids.Count != 0)
                 continue;
 

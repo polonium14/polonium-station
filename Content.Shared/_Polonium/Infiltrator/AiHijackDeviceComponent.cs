@@ -95,4 +95,4 @@ public sealed partial class AiHijackDetachDoAfterEvent : SimpleDoAfterEvent;
 /// Broadcast when a station AI was taken over.
 /// </summary>
 [ByRefEvent]
-public readonly record struct AiHijackedEvent(EntityUid Ai);
+public readonly record struct AiHijackedEvent(EntityUid Ai, EntityUid Device);

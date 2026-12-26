@@ -215,11 +215,11 @@ public sealed partial class AiHijackSystem : EntitySystem
         _adminLog.Add(LogType.SiliconLaw, LogImpact.Extreme, $"{ToPrettyString(ent.Comp.User):player} took over {ToPrettyString(ai):target} for the Syndicate");
         _chat.SendAdminAlert(Loc.GetString("ai-hijack-admin-alert", ("ai", ToPrettyString(ai)), ("user", ToPrettyString(ent.Comp.User))));
 
+        var ev = new AiHijackedEvent(ai, ent.Comp.Device);
+        RaiseLocalEvent(ref ev);
+
         QueueDel(ent.Comp.Device);
         RemComp<AiHijackInProgressComponent>(ent);
-
-        var ev = new AiHijackedEvent(ai);
-        RaiseLocalEvent(ref ev);
     }
 
     private void TellAi(EntityUid ai, LocId text)

@@ -117,6 +117,16 @@ public sealed partial class InfiltratorPowerSinkComponent : Component
 }
 
 /// <summary>
+/// Added to the equipment delivered for an objective, so that its work counts only for the team that got it.
+/// </summary>
+[RegisterComponent, Access(typeof(InfiltratorObjectiveSystem))]
+public sealed partial class InfiltratorEquipmentComponent : Component
+{
+    [ViewVariables]
+    public EntityUid Rule;
+}
+
+/// <summary>
 /// The place in the infiltrator base where the equipment for the objectives is delivered.
 /// </summary>
 [RegisterComponent]

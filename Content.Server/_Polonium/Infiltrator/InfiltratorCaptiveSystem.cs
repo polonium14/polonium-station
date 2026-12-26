@@ -66,9 +66,9 @@ public sealed partial class InfiltratorCaptiveSystem : EntitySystem
         FindPresent(rule);
 
         // The ones who are there at the moment the team dies or finishes have nobody to bring them back.
-        var abandonedNow = !rule.Comp.Abandoned && IsAbandoned(rule);
-        if (abandonedNow)
-            rule.Comp.Abandoned = true;
+        var abandoned = IsAbandoned(rule);
+        var abandonedNow = abandoned && !rule.Comp.Abandoned;
+        rule.Comp.Abandoned = abandoned;
 
         _gone.Clear();
         foreach (var uid in rule.Comp.Captives.Keys)
@@ -94,13 +94,15 @@ public sealed partial class InfiltratorCaptiveSystem : EntitySystem
             captive.Held += rule.Comp.CheckInterval;
             captive.HeldAlive = IsAlive(uid) ? captive.HeldAlive + rule.Comp.CheckInterval : TimeSpan.Zero;
 
-            if (abandonedNow)
+            // Somebody may join or get back up after the last agent fell.
+            if (!abandoned)
+                captive.HeldAbandoned = null;
+            else if (abandonedNow)
                 captive.HeldAbandoned = TimeSpan.Zero;
             else if (captive.HeldAbandoned != null)
                 captive.HeldAbandoned += rule.Comp.CheckInterval;
 
-            // Nobody can walk away from the base or from a cruiser in space.
-            var stranded = Transform(uid).MapUid == rule.Comp.BaseMap || !IsDocked(rule.Comp.Shuttle);
+            var stranded = IsStranded(rule, uid);
             if (hasTarget && uid == target && !rule.Comp.Abandoned)
             {
                 _objectives.SetKidnapProgress(objective, (float) (captive.HeldAlive / rule.Comp.CaptiveTime));
@@ -125,6 +127,27 @@ public sealed partial class InfiltratorCaptiveSystem : EntitySystem
                 TryReturn(rule, uid);
             }
         }
+    }
+
+    /// <summary>
+    /// Sends back everybody who has no way home. Nobody watches the captives after this.
+    /// </summary>
+    public void ReturnAll(Entity<InfiltratorRuleComponent> rule)
+    {
+        FindPresent(rule);
+        foreach (var uid in _present)
+        {
+            if (IsStranded(rule, uid))
+                TryReturn(rule, uid);
+        }
+    }
+
+    /// <summary>
+    /// Nobody can walk away from the base or from a cruiser in space.
+    /// </summary>
+    private bool IsStranded(Entity<InfiltratorRuleComponent> rule, EntityUid uid)
+    {
+        return Transform(uid).MapUid == rule.Comp.BaseMap || !IsDocked(rule.Comp.Shuttle);
     }
 
     private bool IsAbandoned(Entity<InfiltratorRuleComponent> rule)

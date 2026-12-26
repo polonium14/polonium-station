@@ -152,7 +152,7 @@ public sealed partial class InfiltratorRuleComponent : Component
     public Dictionary<EntityUid, InfiltratorCaptive> Captives = new();
 
     /// <summary>
-    /// The team is dead or done, so nobody guards the captives anymore.
+    /// The team is dead or done, so nobody guards the captives.
     /// </summary>
     [ViewVariables]
     public bool Abandoned;

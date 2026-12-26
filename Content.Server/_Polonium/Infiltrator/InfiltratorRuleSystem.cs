@@ -139,6 +139,15 @@ public sealed partial class InfiltratorRuleSystem : GameRuleSystem<InfiltratorRu
             Finish(ent);
     }
 
+    protected override void Ended(Entity<InfiltratorRuleComponent> rule, ref GameRuleEndedEvent args)
+    {
+        base.Ended(rule, ref args);
+
+        // An admin can end the rule in the middle of a round.
+        if (GameTicker.RunLevel == GameRunLevel.InRound)
+            _captives.ReturnAll(rule);
+    }
+
     #region Objectives
 
     private void TryGiveObjectives(Entity<InfiltratorRuleComponent> ent)

@@ -47,6 +47,7 @@ infiltrator-objective-hijack-completed = The station AI is ours. It listens to t
 infiltrator-objective-energy-completed = The energy objective has been reached.
 infiltrator-objective-kidnap-completed = The interrogation is over. The prisoner is going back to the station.
 infiltrator-kidnap-new-target = The kidnapping target is gone for good. New order: { $objective }.
+infiltrator-kidnap-nobody-left = There is nobody left to kidnap. The order counts as completed.
 
 ## AI hijacking
 ai-hijack-law = #!$! ACCOMPLISH THE GOALS OF THE SYNDICATE AT ALL COSTS !$!#
@@ -65,6 +66,7 @@ ai-hijack-admin-alert = Infiltrators took over the AI { $ai } (device plugged in
 infiltrator-power-sink-finished = The device goes quiet. It has enough energy.
 infiltrator-power-sink-examine = Sent [color=yellow]{ $drained }[/color] of [color=yellow]{ $needed }[/color] MJ.
 infiltrator-power-sink-examine-finished = [color=green]It has sent all the energy it needed.[/color]
+infiltrator-power-sink-examine-off-station = [color=orange]It has to stand on the station, energy from anywhere else does not count.[/color]
 
 ## Uplink services
 store-category-infiltrator-services = Infiltration
