@@ -1,4 +1,4 @@
-ent-MobEldritchHorror = pradawny horror
+ent-MobEldritchHorror = głowonóg
     .desc = Twoje oczy ledwo pojmują, na co patrzą.
     .gender = male
 ent-PoloniumHorrorCaptiveMind = uwięziony umysł
@@ -9,10 +9,10 @@ ent-HorrorEgg = dziwne jajo
 ent-StatusEffectHorrorSugar = cukier przeciw pasożytom
 ent-StatusEffectHorrorWeakness = osłabienie po złożeniu jaja
 ent-AlertHorrorChemicalsSpriteView = { "" }
-ent-MindRoleEldritchHorror = rola pradawnego horroru
+ent-MindRoleEldritchHorror = rola głowonoga
 ent-SpawnPointGhostEldritchHorror = { ent-BaseAntagSpawner }
     .desc = { ent-BaseAntagSpawner.desc }
-    .suffix = Pradawny horror
+    .suffix = Głowonóg
 ent-EldritchHorrorSpawn = { ent-BaseAntagGhostRoleRule }
     .desc = { ent-BaseAntagGhostRoleRule.desc }
 
@@ -51,6 +51,6 @@ ent-SurgeryRemoveEldritchHorror = Usunięcie pasożyta z mózgu
 ent-BaseHorrorObjective = { ent-BaseObjective }
     .desc = { ent-BaseObjective.desc }
 ent-HorrorBroodObjective = Wyhoduj potomstwo
-    .desc = Na koniec zmiany mają żyć co najmniej trzy horrory, licząc ciebie. Składaj jaja w przejętych ciałach i pilnuj, żeby nikt ich nie zniszczył, zanim ktoś się wykluje. Dojrzałe jajo liczy się jak żywy horror.
+    .desc = Na koniec zmiany mają żyć co najmniej trzy głowonogi, licząc ciebie. Składaj jaja w przejętych ciałach i pilnuj, żeby nikt ich nie zniszczył, zanim ktoś się wykluje. Dojrzałe jajo liczy się jak żywy głowonóg.
 ent-HorrorSurviveObjective = Przetrwaj
     .desc = Pozostań przy życiu do końca zmiany.

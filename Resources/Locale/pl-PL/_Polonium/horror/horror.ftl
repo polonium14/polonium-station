@@ -1,13 +1,13 @@
-roles-antag-horror-name = Pradawny horror
+roles-antag-horror-name = Głowonóg
 roles-antag-horror-objective = Mieszkaj w cudzych głowach i wyhoduj potomstwo.
-role-subtype-horror = Pradawny horror
-horror-round-end-agent-name = pradawny horror
+role-subtype-horror = Głowonóg
+horror-round-end-agent-name = głowonóg
 objective-issuer-horror = [color=#9b59d0]Głód z otchłani[/color]
 chat-radio-horror-brood = Potomstwo
 
-ghost-role-information-horror-name = Pradawny horror
+ghost-role-information-horror-name = Głowonóg
 ghost-role-information-horror-description = Jesteś małym pasożytem, który mieszka w ludzkich głowach. Dogadaj się z nosicielem albo go zmuś, zbieraj chemikalia i składaj jaja jego ustami. Poza głową zginiesz od kilku ciosów.
-ghost-role-information-horror-egg-description = Wykluj się z jaja pradawnego horroru. Znajdź własnego nosiciela i pomóż potomstwu przetrwać. Z resztą porozmawiasz w myślach na kanale :p.
+ghost-role-information-horror-egg-description = Wykluj się z jaja głowonoga. Znajdź własnego nosiciela i pomóż potomstwu przetrwać. Z resztą porozmawiasz w myślach na kanale :p.
 ghost-role-information-horror-rules =
     Jesteś pobocznym antagonistą. Twoim zadaniem jest rozmnażać się i przeżyć, nie zabijać.
     Nie wykorzystuj przejętego ciała do przypadkowych morderstw, samobójstw i rozwalania stacji. Krzywdź ludzi tylko wtedy, gdy zagrażają tobie, nosicielowi albo jajom.
@@ -89,7 +89,7 @@ horror-control-hit = Ból wyrzucił cię z przejętego ciała!
 horror-control-resisted = Umysł nosiciela wyrwał ci się i odzyskał ciało!
 horror-resist = Szarpiesz się we własnej głowie. Jeszcze chwila!
 horror-resist-felt = Uwięziony umysł zaczyna się szarpać. Zostało ci mniej czasu.
-horror-admin-control = Pradawny horror przejął ciało: { $target }.
+horror-admin-control = Głowonóg przejął ciało: { $target }.
 
 ## Jaja
 horror-egg-start = { CAPITALIZE($target) } krztusi się i zgina wpół!
@@ -107,4 +107,4 @@ alerts-horror-weakness-desc = Jajo wyssało z tego ciała siły. Każdy twój ci
 ## Głos w głowie
 horror-voice = [color=#c58af9][italic]Coś w twojej głowie bełkocze: { $message }[/italic][/color]
 horror-voice-own = [color=#c58af9][italic]Mówisz do nosiciela: { $message }[/italic][/color]
-horror-voice-ghosts = [color=#c58af9][italic]Pradawny horror w głowie ({ $name }): { $message }[/italic][/color]
+horror-voice-ghosts = [color=#c58af9][italic]Głowonóg w głowie ({ $name }): { $message }[/italic][/color]
