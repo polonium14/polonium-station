@@ -456,6 +456,9 @@ public sealed partial class PatientScanWindow : FancyWindow
         if (scan.XenoEmbryo)
             alerts.Add((Loc.GetString("health-analyzer-scan-alert-xeno-embryo"), true));
 
+        if (scan.HorrorParasite)
+            alerts.Add((Loc.GetString("health-analyzer-scan-alert-horror"), true));
+
         if (scan.Lobotomized)
             alerts.Add((Loc.GetString("health-analyzer-scan-alert-lobotomy"), false));
 

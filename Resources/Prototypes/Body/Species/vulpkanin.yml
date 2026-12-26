@@ -85,6 +85,8 @@
   categories: [ HideSpawnMenu ]
   name: vulpkanin appearance
   components:
+  - type: WalkAnimation # Polonium
+    legTop: 22
   - type: InitialBody
     organs:
       Torso: OrganVulpkaninTorso

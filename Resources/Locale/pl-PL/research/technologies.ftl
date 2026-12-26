@@ -1,7 +1,7 @@
 research-discipline-none = Brak
 research-discipline-industrial = Przemysłowa
 research-discipline-arsenal = Zbrojeniowa
-research-discipline-experimental = Eksperymentala
+research-discipline-experimental = Eksperymentalna
 research-discipline-civilian-services = Cywilna
 research-technology-fulton = Balony logistyczne
 research-technology-salvage-equipment = Wyposażenie odzyskowe

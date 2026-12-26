@@ -1,0 +1,49 @@
+- type: horrorChemical
+  id: HorrorSaline
+  reagent: Saline
+  cost: 20
+  description: horror-chemical-saline-desc
+
+- type: horrorChemical
+  id: HorrorEpinephrine
+  reagent: Epinephrine
+  description: horror-chemical-epinephrine-desc
+
+- type: horrorChemical
+  id: HorrorMannitol
+  reagent: Mannitol
+  description: horror-chemical-mannitol-desc
+
+- type: horrorChemical
+  id: HorrorCharcoal
+  reagent: Charcoal
+  description: horror-chemical-charcoal-desc
+
+- type: horrorChemical
+  id: HorrorBicaridine
+  reagent: Bicaridine
+  cost: 40
+  description: horror-chemical-bicaridine-desc
+
+- type: horrorChemical
+  id: HorrorDermaline
+  reagent: Dermaline
+  amount: 8
+  cost: 40
+  description: horror-chemical-dermaline-desc
+
+- type: horrorChemical
+  id: HorrorNocturine
+  reagent: Nocturine
+  amount: 15
+  cost: 60
+  harmful: true
+  description: horror-chemical-nocturine-desc
+
+- type: horrorChemical
+  id: HorrorMuteToxin
+  reagent: MuteToxin
+  amount: 5
+  cost: 90
+  harmful: true
+  description: horror-chemical-mute-toxin-desc

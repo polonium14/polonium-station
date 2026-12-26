@@ -25,112 +25,116 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <GuideEntityEmbed Entity="PosterContrabandEnlistGorlex" Caption=""/>
   </Box>
 
-  Właśnie zostałeś wybrany na operatora nuklearnego w [color=#ff8a8a]Syndykacie[/color]. Masz jeden cel: wysadzić jeden z najlepszych statków Nanotrasen za pomocą głowicy nuklearnej.
+  Jako [bold]Operatorzy Nuklearni[/bold] jesteście terrorystami z bojówki Maruderów Gorlex, którzy wysadzają stacje NanoTrasen razem z załogą. Zaczynacie rundę poza stacją, na własnej bazie. Macie jeden wspólny cel i żadnych osobistych zadań: zdobyć [color=#7ee8f7]dysk autoryzacji nuklearnej[/color], który nosi [color=#ffe566]Kapitan[/color], i z jego pomocą wysadzić stację. Powrót nie jest wymagany, bo wygrywacie także wtedy, gdy wszyscy zginiecie w wybuchu.
 
-  ## Operatorzy
-  Twój zespół będzie składał się z kilku różnych ról, a mianowicie:
-  - [bold]Operatorzy[/bold], zwykli żołnierze, którzy mają wykonywać najcięższe zadania.
-  - [bold]Agent[/bold] zajmujący się odczynnikami w celu wytwarzania leków lub broni chemicznej.
-  - [bold]Dowódca[/bold] opracowujący plan i kierujący zespołem.
+  ## Maruderzy Gorlex
+  Maruderzy należą do [color=#ff8a8a]Syndykatu[/color], tego samego sojuszu firm i bojówek, który wysyła na stacje [textlink="agentów" link="Traitors"]. Dlatego jedni i drudzy mają ten sam kanał łączności, kupują w tym samym uplinku i noszą sprzęt od tych samych producentów. Agent działa jednak w ukryciu i często wykonuje zadanie bez zabijania kogokolwiek. Maruderzy przylatują wtedy, gdy cała placówka NanoTrasen ma zniknąć razem z załogą.
+
+  W ich oczach na pokładzie nie ma niewinnych, bo każdy, kto nosi identyfikator NanoTrasen, pracuje na zysk znienawidzonej korporacji. Ideologia świetnie dogaduje się tu z księgowością. Za stację wymazaną na czysto zleceniodawcy dobrze płacą, każdy ocalały oznacza świadka i okrojoną wypłatę.
+
+  ## Skład oddziału
+  <Box>
+    <GuideEntityEmbed Entity="ClothingOuterHardsuitSyndieCommander" Caption="Dowódca"/>
+    <GuideEntityEmbed Entity="ClothingOuterHardsuitSyndieMedic" Caption="Sanitariusz"/>
+    <GuideEntityEmbed Entity="ClothingOuterHardsuitSyndie" Caption="Operator"/>
+  </Box>
+  Role oddziału włączysz w edytorze postaci, każda jest tam osobną pozycją. W składzie zawsze są Dowódca i Sanitariusz. Zwykłych Operatorów dochodzi od zera do trzech, zależnie od liczby osób na serwerze.
+
+  - [bold]Dowódca[/bold] ustala plan, dzieli zadania i jako jedyny ma deklarator wojny. Jego skafander jest mocniejszy od pozostałych. Startuje z zapasem 60 telekryształów (TK).
+  - [bold]Sanitariusz[/bold] utrzymuje oddział przy życiu i miesza leki w pracowni chemicznej na bazie. Ma hipospray Gorlex, narzędzia chirurgiczne, analizator zdrowia i ładownicę z lekami. Startuje z 40 TK.
+  - [bold]Operator[/bold] bierze na siebie walkę, pilnuje pozostałych i zajmuje się transportem głowicy. Startuje z 40 TK.
+
+  Każdy z was zaczyna też z pistoletem Żmija, pinpointerem, własnym uplinkiem i implantatorem kwasu pośmiertnego, który po śmierci rozpuszcza ciało razem ze sprzętem. Rozmawiacie na kanale Syndykatu [bold].t[/bold].
+
+  [color=#ffa500]Uwaga.[/color] Dowódcę lub Sanitariusza włącz tylko wtedy, gdy naprawdę chcesz robić to, co do nich należy.
+
+  ## Uplink oddziału
+  <Box>
+    <GuideEntityEmbed Entity="BaseUplinkRadio40TCNukeOps" Caption="uplink"/>
+    <GuideEntityEmbed Entity="Telecrystal" Caption="telekryształy"/>
+  </Box>
+  [color=#7ee8f7]Uplink[/color] masz od początku w kieszeni. Wygląda jak zwykłe radio i otwiera się bez żadnego kodu. Kategorie są takie same jak u [textlink="agentów" link="Traitors"], ale wasz oddział widzi też sprzęt niedostępny dla nikogo innego. Swoje TK możesz wypłacić i oddać komuś z drużyny, dzięki czemu droższe rzeczy kupujecie wspólnie. Jeśli nie wiesz jeszcze, co wziąć, wybierz Podstawowy Zestaw Operacyjny za 40 TK.
 
   <Box>
-    <GuideEntityEmbed Entity="ClothingOuterHardsuitSyndie"/>
-    <GuideEntityEmbed Entity="ClothingOuterHardsuitSyndieMedic" Caption="skafander agenta"/>
-    <GuideEntityEmbed Entity="ClothingOuterHardsuitSyndieCommander" Caption="skafander dowódcy"/>
-  </Box>
-
-  Role Agenta lub Dowódcy należy wybrać tylko wtedy, gdy zamierzasz podjąć się związanych z nimi obowiązków. Nie należy wykorzystywać ich jako dodatkowej szansy na uzyskanie roli Operatora Nuklearnego z zamiarem zrzucenia związanych z nimi obowiązków na innego gracza.
-
-  ## Dysk
-
-  Każdy operator na start otrzymuje [color=#7ee8f7]pinpointer[/color], który należy włączyć i mieć przy sobie przez cały czas. Urządzenie to zawsze wskaże [color=#7ee8f7]dysk autoryzacji nuklearnej[/color].
-  Dysk należy do [color=#ffe566]kapitana[/color], który prawie zawsze ma go przy sobie. Podążaj za kierunkiem strzałki na pinpointerze, aby dotrzeć do dysku, i [italic]zrób wszystko, co konieczne, aby go zdobyć[/italic].
-
-  <Box>
-    <GuideEntityEmbed Entity="PinpointerNuclear"/>
-    <GuideEntityEmbed Entity="NukeDisk"/>
-  </Box>
-
-  ## Przygotowania
-  Każdy członek twojej drużyny otrzymał [color=#7ee8f7]uplink[/color], dzięki któremu może kupić wszystko, co będzie potrzebne do wykonania misji, podobnie jak w przypadku [textlink="zdrajców" link="Traitors"].
-
-  <Box>
-    <GuideEntityEmbed Entity="BaseUplinkRadio40TC" Caption="uplink"/>
-  </Box>
-
-  Możesz kupować ten sam rodzaj wyposażenia, co zdrajcy, ale masz do dyspozycji sprzęt wyższej jakości i więcej telekryształów do wydania.
-  <Box>
-    <GuideEntityEmbed Entity="WeaponLightMachineGunL6" Caption="Uzbrojenie"/>
-    <GuideEntityEmbed Entity="MagazineLightRifleBox" State="icon" Caption="Amunicja"/>
-    <GuideEntityEmbed Entity="C4" Caption="Materiały wybuchowe"/>
-    <GuideEntityEmbed Entity="ClothingOuterHardsuitJuggernaut" Caption="Wyposażenie"/>
-    <GuideEntityEmbed Entity="Stimpack" Caption="Medycyna"/>
+    <GuideEntityEmbed Entity="WeaponSubMachineGunC20r" Caption="zestawy z bronią"/>
+    <GuideEntityEmbed Entity="ClothingOuterHardsuitSyndieElite" Caption="elitarny skafander"/>
+    <GuideEntityEmbed Entity="ClothingOuterHardsuitJuggernaut" Caption="Juggernaut"/>
+    <GuideEntityEmbed Entity="EnergyShield" Caption="tarcza energetyczna"/>
   </Box>
   <Box>
-    <GuideEntityEmbed Entity="ChameleonProjector" Caption="Oszustwo"/>
-    <GuideEntityEmbed Entity="Emag" Caption="Zamieszanie"/>
-    <GuideEntityEmbed Entity="MacroBombImplanter" Caption="Implanty"/>
-    <GuideEntityEmbed Entity="BorgChassisSyndicateAssault" Caption="Sojusznicy"/>
-    <GuideEntityEmbed Entity="ClothingEyesGlassesOutlawGlasses" Caption="Bezsensowne"/>
+    <GuideEntityEmbed Entity="DefibrillatorSyndicate" Caption="zestaw medyczny"/>
+    <GuideEntityEmbed Entity="ClothingBeltMilitaryWebbing" Caption="kamizelka z granatami"/>
+    <GuideEntityEmbed Entity="MicroBombImplanter" Caption="implanty z bombą"/>
+    <GuideEntityEmbed Entity="BorgChassisSyndicateAssault" Caption="szturmowy cyborg"/>
   </Box>
+  - [bold]Elitarny skafander[/bold] chroni przed ogniem i promieniowaniem o wiele lepiej od zwykłego, za to trochę słabiej zatrzymuje kule i ostrza.
+  - [bold]Kombinezon Cybersun Juggernaut[/bold] to najmocniejszy pancerz w ofercie, w którym chodzi się wyraźnie wolniej.
+  - [bold]Tarcza Energetyczna[/bold] odbija prawie wszystkie wiązki laserowe, jednak przed kulami chroni słabiej.
+  - [bold]Mikro i Makro Bomba[/bold] wybuchają po śmierci właściciela. Makro Bomba potrafi przy tym zabić także resztę oddziału.
+  - [bold]Zestaw Zombie Syndykatu[/bold] zawiera wszystko, czego potrzeba, żeby wypuścić na stację nieumarłych.
+  - [bold]Teleportery[/bold] ściągają jeszcze jednego operatora albo szturmowego cyborga. Wciela się w nich gracz będący duchem. Cyborg kosztuje więcej, niż ma na start którykolwiek z was, więc trzeba się na niego złożyć.
 
-  Będziesz musiał również zdecydować, czy chcesz [color=#ff8a8a]wypowiedzieć wojnę[/color], czy nie. Jeśli to zrobisz, twoja drużyna otrzyma [bold]po 40 dodatkowych telekryształów[/bold].
-  Jednak załoga natychmiast dowie się o twoim istnieniu i będzie miała mnóstwo czasu, by przygotować się na twoje przybycie.
-
-  Tylko [bold]dowódca[/bold] może wypowiedzieć wojnę. Zdecyduj się szybko, [italic]to oferta ograniczona czasowo![/italic]
+  ## Trzy podejścia
   <Box>
-    <GuideEntityEmbed Entity="NukeOpsDeclarationOfWar"/>
+    <GuideEntityEmbed Entity="NukeOpsDeclarationOfWar" Caption="deklarator wojny"/>
   </Box>
+  Na początku możecie zdecydować się na [color=#ff8a8a]wojnę[/color]. Dowódca ogłasza ją deklaratorem w ciągu pierwszych 6 minut, zanim statek opuści bazę i tylko wtedy, gdy oddział liczy co najmniej czterech operatorów. Każdy uplink na bazie dostaje dodatkowe 40 TK, jednak wasz statek nie ruszy przez 15 minut i załoga ma czas się uzbroić. Przez 25 minut od ogłoszenia nie wezwie też wahadłowca ewakuacyjnego.
 
-  ## Dotarcie na stację
-  Masz plan, masz sprzęt. Teraz czas na jego realizację.
+  Bez ogłaszania wojny stawiacie na [bold]szturm z zaskoczenia[/bold] i możecie lecieć pod stację od razu. Dodatkowych TK nie będzie, za to uderzycie w chwili, gdy nikt was nie oczekuje. Załoga może jednak wezwać ewakuację, gdy tylko zorientuje się w ataku.
 
-  Weź [bold]dżetpak[/bold] ze swojej zbrojowni i udaj się wraz z pozostałymi operatorami do [color=#7ee8f7]statku Syndykatu[/color].
-  Wśród innych przydatnych elementów wyposażenia na swoim statku  znajdziesz [bold]konsolę IFF[/bold]. Pozwala ona ukryć się przed innymi statkami i skanerami mas, gdy opcje [italic]"Pokaż IFF"[/italic] i [italic]"Pokaż statek"[/italic] są wyłączone.
+  Trzecią drogą jest [bold]maskowanie[/bold], czyli ciche wejście na stację w przebraniu załogi. Uplink sprzedaje ubrania z kamuflażem oraz maski zmieniające głos, wasze identyfikatory potrafią też kopiować dostęp z innych kart.
 
-  Kiedy wszyscy będą gotowi, teleportujcie się do stacji za pomocą FTL i lećcie tam dżetpakami. Nie zapomnijcie o kodzie, pinpointerach i głowicy nuklearnej, jeśli ją zabieracie.
-
+  ## Przebieg operacji
   <Box>
-    <GuideEntityEmbed Entity="JetpackBlack"/>
-    <GuideEntityEmbed Entity="ComputerIFFSyndicate"/>
+    <GuideEntityEmbed Entity="BoxFolderNuclearCodes" Caption="teczka z kodami"/>
+    <GuideEntityEmbed Entity="ComputerIFFSyndicate" Caption="konsola IFF"/>
+    <GuideEntityEmbed Entity="JetpackBlackFilled" Caption="dżetpak"/>
+    <GuideEntityEmbed Entity="PinpointerSyndicateNuclear" Caption="pinpointer"/>
+    <GuideEntityEmbed Entity="NukeDisk" Caption="dysk"/>
   </Box>
+  [bold]Przygotujcie się na bazie.[/bold] Ustalcie wspólny plan i zróbcie zakupy. Rozejrzyjcie się też dookoła, bo leżą tam losowe dodatki, w tym broń, granaty oraz apteczki.
 
-  ## Procedura uruchamiania i uzbrojenia głowicy nuklearnej
-  W swoim statku znajdziesz dokument z [color=#7ee8f7]kodami uwierzytelniającymi głowice nuklearnej[/color]. [bold]Sprawdź, czy identyfikator głowicy nuklearnej zgadza się z tym w twoim statku.[/bold] Jeśli nie, będziesz musiał użyć głowicy znajdującej się w skarbcu stacji.
+  [bold]Sprawdźcie kod.[/bold] Na waszym statku leży teczka, która po otwarciu daje kartkę z kodem do jednej głowicy. Numer zaczynający się od SYN oznacza waszą głowicę, numer od NT tę ze skarbca stacji. Kod do jednej nie zadziała w drugiej, więc przed wylotem porównajcie numer z kartki z numerem na głowicy.
 
-  - Zdobądź [bold]dysk autoryzacyjny nuklearnej[/bold] i włóż go do głowicy nuklearnej.
-  - Wpisz [bold]kod uwierzytelniający[/bold] i naciśnij klawisz "[bold]E[/bold]" na klawiaturze, aby go zatwierdzić.
-  - Aby rozpocząć [bold]proces samozniszczenia[/bold], naciśnij "[color=#ff8a8a]URUCHOM[/color]". Po 300 sekundach bomba wybuchnie.
-  - [bold]Brońcie bomby[/bold], nawet jeśli będzie to kosztowało was życie! Wymagania misji nie obejmują waszego powrotu.
-  - [bold]Rozbrojenie[/bold] bomby zajmuje 30 sekund. Ponowne uzbrojenie jest możliwe, ale jeśli do tego dojdzie, szanse na sukces misji spadają.
-  - W przypadku ponownego uzbrojenia bomby licznik czasu rozpocznie odliczanie od miejsca, w którym zostało przerwane.
+  [bold]Lećcie pod stację.[/bold] Statek skacze pod nią z konsoli pilota. Konsola IFF pozwala ukryć go przed radarami i innymi statkami, jeśli wyłączycie w niej obie opcje. Ostatni odcinek przez próżnię pokonujecie na dżetpakach, które czekają na pokładzie.
 
+  [bold]Zdobądźcie dysk.[/bold] Pinpointer przez cały czas wskazuje, gdzie się znajduje. Zwykle nosi go przy sobie Kapitan, bo wymagają tego jego procedury.
+
+  [bold]Dostarczcie głowicę.[/bold] Zabierzcie ze sobą własną albo przebijcie się do skarbca stacji, zależnie od tego, do której macie kod.
+
+  ## Uzbrojenie głowicy
   <Box>
-    <GuideEntityEmbed Entity="NuclearBomb" Caption="Głowica nuklearna"/>
+    <GuideEntityEmbed Entity="NuclearBomb" Caption="głowica nuklearna"/>
   </Box>
+  - Włóż [bold]dysk[/bold] do głowicy, wpisz sześciocyfrowy [bold]kod[/bold] z kartki i zatwierdź go klawiszem "[bold]E[/bold]".
+  - Jeśli głowica nie jest przymocowana, kliknij "[bold]ZAKOTWICZ[/bold]". Dysk musi być wtedy w środku. Potrzebna jest też podłoga dookoła, więc tuż przy dziurze w kosmos zakotwiczenie się nie uda.
+  - Kliknij "[color=#ff8a8a]URUCHOM[/color]". Dysk blokuje się w środku i na stacji zaczyna się alarm Delta. Załoga słyszy ogłoszenie z miejscem oraz czasem do wybuchu, głowica pojawia się też na mapie stacji.
+  - [bold]Brońcie jej.[/bold] Odliczanie trwa 300 sekund. Rozbrajanie zajmuje 30 sekund i może się tym zająć każdy, nawet bez znajomości kodu. Przerywa je ruch rozbrajającego albo otrzymane przez niego obrażenia.
+  - Po rozbrojeniu dysk da się wyjąć. Dopóki jest w środku, głowicę można po 30 sekundach uruchomić ponownie, bez wpisywania kodu. Zegar rusza wtedy z miejsca, w którym stanął, ale nigdy z mniej niż 180 sekund.
 
-  ## Warunki zwycięstwa
+  ## Kto wygrywa
+  - [bold][color=#ff8a8a]Wielkie zwycięstwo Syndykatu.[/color][/bold] Głowica wybucha na stacji. Tak samo liczy się głowica, która w chwili końca rundy jest uzbrojona na stacji albo w Centralnym Dowództwie, dokąd dotarła na przykład wahadłowcem.
+  - [bold][color=#ff8a8a]Małe zwycięstwo Syndykatu.[/color][/bold] Do wybuchu nie doszło, jednak dysk nie dotarł do Centralnego Dowództwa.
+  - [bold][color=#8ee99a]Małe zwycięstwo załogi.[/color][/bold] Stacja uniknęła wybuchu i dysk odleciał razem z załogą.
+  - [bold][color=#8ee99a]Wielkie zwycięstwo załogi.[/color][/bold] Zginęli wszyscy operatorzy albo głowica wybuchła na waszej własnej bazie.
 
-  Na ekranie końcowym rundy ogłaszany jest [color=#00ff00]zwycięzca[/color] rundy oraz skala jego zwycięstwa.
+  Po śmierci całego oddziału Centralne Dowództwo samo wysyła wahadłowiec ewakuacyjny, który przylatuje po 3 minutach. Nie dzieje się tak, dopóki na stacji odlicza uzbrojona głowica.
 
-  [bold][color=#ff8a8a]Syndicate Major Victory![/color][/bold]
-  - Głowica nuklearna wybuchła na stacji.
-  - Załoga ewakuowała się gdy głowica nadal była uzbrojona.
-  - Uzbrojona głowica została przetransportowana promem ewakuacyjnym do Centralnego Dowództwa.
+  ## Samotny operator
+  Czasem tę samą operację wykonujesz w pojedynkę jako [bold]Samotny operator[/bold]. Jest to rola ducha, więc nie włączysz jej w edytorze postaci. Zaczynasz na małym statku zamiast na bazie i nie masz własnej głowicy. Musisz dostać się do tej w skarbcu stacji. Kartka z kodem do niej leży na twoim statku.
 
-  [bold][color=#ff8a8a]Syndicate Minor Victory[/color][/bold]
-  - Załoga uciekła w ramach ewakuacji, ale wszyscy operatorzy przeżyli.
-  - Załoga uciekła, niektórzy operatorzy giną, ale załoga traci dysk.
+  - [bold]Od początku rundy[/bold] zastępujesz cały oddział, gdy graczy jest mało. Masz 30 TK i deklarator wojny, którego wolno ci użyć samemu. Wojna daje 40 TK, ale blokuje twój statek na 11 minut.
+  - [bold]W trakcie zmiany[/bold] przylatujesz nie wcześniej niż po 35 minutach. Dostajesz wtedy 60 TK i nie możesz ogłosić wojny.
 
-  [bold][color=#c8c8c8]Neutral Victory[/color][/bold]
-  - Głowica nuklearna wybuchła w pobliżu stacji.
+  Twoja śmierć nie kończy rundy.
 
-  [bold][color=#8ee99a]Crew Minor Victory[/color][/bold]
-  - Załoga uciekła statkiem ewakuacyjnym z dyskiem, a część operatorów ginie.
+  ## Zasady
+  Zasada [textlink="R9" link="RuleC9"] pozwala Operatorom Nuklearnym na więcej niż innym antagonistom, bo zniszczenie stacji jest ich celem. Nie obowiązuje was zakaz masowego zabijania ani niszczenia stacji. Ta sama zasada każe wam jednak zawsze ze sobą współpracować. Nie wolno ci działać na szkodę własnego oddziału.
 
-  [bold][color=#8ee99a]Crew Major Victory![/color][/bold]
-  - Wszyscy operatorzy zginęli.
-  - Załoga wysadziła w powietrze stanowisko operacyjne za pomocą głowicy nuklearnej.
+  ## Co wie załoga
+  O Operatorach Nuklearnych wiedzą wszyscy na stacji. Załoga zdaje sobie sprawę, że tacy ludzie istnieją i że wysadzają stacje NanoTrasen. Wiadomo też, że potrzebują do tego dysku, dlatego trzeba go pilnować. Dowództwo zna poza tym zalecenia na wypadek ich ataku.
+
+  Nikt nie wie jednak, czy oddział przyleci akurat na tę zmianę, więc załoga nie szykuje się na niego na zapas. Zmienia się to, gdy ktoś znajdzie krwistoczerwony skafander albo statek operatorów, spotka któregoś z nich lub gdy zostanie ogłoszona wojna. Opisuje to zasada [textlink="R5" link="RuleC5"].
+
+  [color=#ffa500]Uwaga.[/color] Jeśli nie chcesz grać tej roli albo musisz wyjść, napisz do administracji przez Ahelp ([keybind="OpenAHelp"/]), zanim opuścisz grę. Wymaga tego zasada [textlink="R6" link="RuleC6"]. Na każdym z was opiera się gra całego oddziału, więc twoje miejsce powinien dostać ktoś inny.
 </Document>
-
-

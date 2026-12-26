@@ -1,0 +1,9 @@
+- type: entity
+  parent: BaseToggleAction
+  id: ActionToggleClownHop
+  name: Hop
+  description: Hop along instead of walking.
+  components:
+  - type: Action
+    itemIconStyle: BigItem
+    useDelay: 0.5

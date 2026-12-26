@@ -1,6 +1,5 @@
 using Content.Shared._Polonium.Meme;
 using Content.Shared.Chat;
-using Content.Shared.FixedPoint;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
@@ -22,20 +21,11 @@ public sealed partial class MemeHostComponent : Component
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan? AbsentSince;
 
-    [ViewVariables]
-    public EntityUid? Captive;
-
-    [ViewVariables]
-    public EntityUid? CaptiveMind;
-
     [DataField]
     public EntProtoId ReleaseAction = "ActionMemeReleaseControl";
 
     [ViewVariables]
     public EntityUid? ReleaseActionEntity;
-
-    [ViewVariables]
-    public FixedPoint2 ControlDamage;
 }
 
 [RegisterComponent, AutoGenerateComponentPause]

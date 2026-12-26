@@ -120,6 +120,28 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   - [bold]Nie potrafisz mówić[/bold] w żadnej postaci.
   - Masz 150 punktów zdrowia, nie potrzebujesz powietrza, widzisz w ciemności i przechodzisz przez stoły. Po śmierci wypluwasz wszystko, co masz w brzuchu.
 
+  # Głowonóg
+
+  <Box>
+    <GuideEntityEmbed Entity="MobEldritchHorror" Scale="2"/>
+    <GuideEntityEmbed Entity="HorrorEgg" Scale="2"/>
+  </Box>
+
+  Głowonogi to małe [color=#c58af9]pasożyty[/color], które wpełzają ludziom do uszu i mieszkają w ich głowach. Pojawiają się przy wentylacji. Twoim celem jest wyhodować [color=#ff8a8a]potomstwo[/color] i przetrwać do końca zmiany.
+  - Poza nosicielem jesteś szybki i kruchy. Możesz gryźć w trybie walki, ale krzywdy tym wielkiej nie zrobisz. Umiesz [italic]przywarować[/italic] pod stołem i pełzniesz wtedy bezgłośnie, ale wolniej. Pod zamkniętymi drzwiami powoli się przeczołgasz, chyba że ktoś je [bold]zaspawał[/bold].
+  - [color=#c58af9][italic]Wpełznij do głowy[/italic][/color] działa na żywego człowieka do 5 kratek od ciebie. Na kogoś, kto nie stoi tuż obok, [bold]skoczysz[/bold], więc może ci się jeszcze uchylić. [bold]Szczelny hełm[/bold] zasłania ci drogę.
+  - Gdy ktoś cię goni, użyj [color=#c58af9][italic]Skoku na twarz[/italic][/color]. Siedzisz na niej [bold]6 sekund[/bold], a oślepiony człowiek chybia. Sam cię nie zerwie, ale każdy, kto stoi obok, już tak. Na szczelnym hełmie nic to nie daje.
+  - W głowie powoli zdrowiejesz i zbierasz [bold]chemikalia[/bold]. Możesz za nie leczyć nosiciela, uśpić go albo odebrać mu głos.
+  - Twoje słowa słyszy tylko nosiciel. On odpowiada zwykłym głosem albo szeptem, więc inni mogą go usłyszeć.
+  - [italic]Przejmij ciało[/italic] oddaje ci ciało nosiciela na [bold]40 sekund[/bold]. Właściciel wszystko widzi. Jeśli się opiera, szybko cię wyrzuci, więc uległy nosiciel jest cenniejszy niż zmuszony. Silny ból i utrata przytomności wyrzucają cię od razu, a [color=#3cff00]tarcza umysłu[/color] w ogóle nie dopuszcza do przejęcia.
+  - W przejętym ciele możesz [color=#ff8a8a][italic]złożyć jajo[/italic][/color]. Nosiciel wymiotuje nim na podłogę, zostaje z [bold]uszkodzonym mózgiem[/bold] i na półtorej minuty [bold]opada z sił[/bold]. Jego ciosy wtedy chybiają, więc sam jaja nie rozbije, ale może kogoś zawołać. Z jednego ciała wyjdzie tylko jedno jajo. Po dwóch minutach może się z niego wykluć kolejny gracz.
+  - Głowonogi rozmawiają ze sobą w myślach na kanale [bold]:p[/bold], niezależnie od odległości.
+  - Jeśli nosiciel umrze, giniesz razem z nim.
+
+  Nosiciel [bold]nie jest antagonistą[/bold] i nie musi ci pomagać.
+
+  Załoga może się bronić. [color=#3cff00]Cukier[/color] zjedzony przez nosiciela albo wstrzyknięty mu do krwi odbiera pasożytowi siły. Może wtedy tylko powoli wypełznąć na oczach wszystkich. Skaner pokazuje, że w mózgu ktoś mieszka, a lekarz może [color=#3cff00]wyciągnąć pasożyta operacją[/color] po rozcięciu głowy. Wyjęty głowonóg przez kilka sekund leży ogłuszony. Jajo pęka od jednego uderzenia, a uszkodzony mózg leczy mannitol.
+
   # Goblin
 
   <Box>

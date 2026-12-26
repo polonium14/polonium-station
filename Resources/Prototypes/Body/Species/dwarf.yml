@@ -4,6 +4,8 @@
   categories: [ HideSpawnMenu ]
   name: dwarf appearance
   components:
+  - type: WalkAnimation # Polonium
+    legTop: 24
   - type: Inventory
     femaleDisplacements: { } # Necessary due to MobHuman inheritance for MobDwarf
     displacements:

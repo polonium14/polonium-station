@@ -24,6 +24,20 @@
           tags:
           - ToyKnife
           - ToySidearm
+  # Polonium: hopping instead of walking
+  - type: ItemToggle
+    onUse: false
+    onActivate: false
+    popupActivate: polonium-clown-hop-on
+    popupDeactivate: polonium-clown-hop-off
+  - type: ToggleClothing
+    action: ActionToggleClownHop
+    disableOnUnequip: true
+  - type: ComponentToggler
+    parent: true
+    components:
+    - type: HopGait
+  # Polonium end
 
 - type: entity
   parent: ClothingShoesClownBase

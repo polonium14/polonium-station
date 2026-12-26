@@ -480,7 +480,7 @@ public sealed partial class MemeSystem
         if (!TryGetMeme(ent, out var meme))
             return;
 
-        var owner = ent.Comp.CaptiveMind;
+        var owner = _takeover.GetOwner(ent);
         ReleaseControl(meme);
         if (owner is { } mind)
             _mind.TransferTo(mind, args.NewEntity);

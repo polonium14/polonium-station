@@ -83,6 +83,7 @@
   - type: ContainerContainer
   - type: Appearance
   - type: HideableHumanoidLayers
+  - type: WalkAnimation # Polonium
   - type: UserInterface
     interfaces:
       enum.HumanoidMarkingModifierKey.Key:

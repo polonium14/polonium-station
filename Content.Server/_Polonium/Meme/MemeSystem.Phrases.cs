@@ -54,7 +54,7 @@ public sealed partial class MemeSystem
             return;
 
         args.Held = true;
-        SendTo(ent, args.Message, args.WrappedMessage);
+        _chat.SendLine(ent, args.Message, args.WrappedMessage);
     }
 
     public void Remember(Entity<MemeComponent> ent, string speaker, string text)
@@ -326,7 +326,7 @@ public sealed partial class MemeSystem
         listener.Meme = ent;
         listener.Heard++;
         listener.ForgetAt = _timing.CurTime + ent.Comp.ForgetTime;
-        SendToGhosts(uid, memory.Text, HeardLine(uid, speaker, memory.Text));
+        _chat.SendLineToGhosts(uid, memory.Text, HeardLine(uid, speaker, memory.Text));
         _adminLog.Add(LogType.Chat, LogImpact.Low, $"{ToPrettyString(uid):target} heard {ToPrettyString(speaker):speaker} also say, because of {ToPrettyString(ent):meme}: {memory.Text}");
 
         if (listener.Heard >= ent.Comp.PhrasesToOpen)

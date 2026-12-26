@@ -7,6 +7,7 @@ using Content.Client.UserInterface.ControlExtensions;
 using Content.Client.UserInterface.Systems.Chat;
 using Content.Client.UserInterface.Systems.Chat.Widgets;
 using Content.Server._Polonium.Meme;
+using Content.Server._Polonium.MindTakeover;
 using Content.Server.Suicide;
 using Content.Shared._Polonium.Meme;
 using Content.Shared.ActionBlocker;
@@ -45,8 +46,12 @@ public sealed class MemeHostTest : MemeTestBase
 
     private bool IsAgent(EntityUid person)
     {
-        return Minds.TryGetMind(person, out _, out var mind)
-               && mind.MindRoleContainer.ContainedEntities.Any(role => SComp<MetaDataComponent>(role).EntityPrototype?.ID == Comp.DeepTraceRole.Id);
+        if (!Minds.TryGetMind(person, out _, out var mind))
+            return false;
+
+        var roles = mind.MindRoleContainer.ContainedEntities.Count(role => SComp<MetaDataComponent>(role).EntityPrototype?.ID == Comp.DeepTraceRole.Id);
+        Assert.That(roles, Is.LessThan(2), "The same role was given twice");
+        return roles == 1;
     }
 
     private void Hurt(EntityUid person, float amount)
@@ -191,7 +196,7 @@ public sealed class MemeHostTest : MemeTestBase
             Assert.That(SComp<EyeComponent>(Node).VisibilityMask & mask, Is.EqualTo(mask), "The anomaly isn't sent to its own player");
 
             Assert.That(System.TakeControl(Anomaly, Host), Is.True);
-            Check(SComp<MemeHostComponent>(Host).Captive!.Value);
+            Check(SComp<MindTakeoverComponent>(Host).Captive);
         });
     }
 
@@ -347,7 +352,7 @@ public sealed class MemeHostTest : MemeTestBase
             Assert.That(Knows(Host), Is.True);
 
             Assert.That(System.TakeControl(Anomaly, Host), Is.True);
-            Assert.That(Knows(SComp<MemeHostComponent>(Host).Captive!.Value), Is.False, "The trapped mind casts spells");
+            Assert.That(Knows(SComp<MindTakeoverComponent>(Host).Captive), Is.False, "The trapped mind casts spells");
             Assert.That(Knows(Host), Is.False);
 
             Assert.That(SEntMan.System<SuicideSystem>().Suicide(Host), Is.False);
@@ -381,7 +386,7 @@ public sealed class MemeHostTest : MemeTestBase
         {
             var comp = SComp<MemeHostComponent>(Host);
             (host, node) = (SEntMan.GetNetEntity(Host), SEntMan.GetNetEntity(Node));
-            (captive, release) = (SEntMan.GetNetEntity(comp.Captive!.Value), SEntMan.GetNetEntity(comp.ReleaseActionEntity!.Value));
+            (captive, release) = (SEntMan.GetNetEntity(SComp<MindTakeoverComponent>(Host).Captive), SEntMan.GetNetEntity(comp.ReleaseActionEntity!.Value));
         });
         await Client.WaitAssertion(() =>
         {
@@ -417,7 +422,7 @@ public sealed class MemeHostTest : MemeTestBase
             Assert.That(Mind(Host), Is.EqualTo(meme));
             Assert.That(IsAgent(Host), Is.False, "The anomaly became its own agent");
 
-            var captive = SComp<MemeHostComponent>(Host).Captive!.Value;
+            var captive = SComp<MindTakeoverComponent>(Host).Captive;
             Assert.That(Mind(captive), Is.EqualTo(owner));
             Assert.That(IsAgent(captive), Is.True, "The owner lost their role while locked in");
             var host = Listen(Host);
