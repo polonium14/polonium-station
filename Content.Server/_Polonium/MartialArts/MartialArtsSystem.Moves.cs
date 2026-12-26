@@ -165,7 +165,7 @@ public sealed partial class MartialArtsSystem
                 return true;
 
             case ComboMove.CarpCrashingWaves:
-                if (downed)
+                if (downed || IsHeldByOther(target, ent))
                     return false;
 
                 ThrowAway(ent, target, combo);
@@ -185,6 +185,10 @@ public sealed partial class MartialArtsSystem
 
     private void ThrowAway(EntityUid user, EntityUid target, MartialArtComboPrototype combo)
     {
+        // Whoever else holds the target keeps it in place.
+        if (IsHeldByOther(target, user))
+            return;
+
         StopPull(target, user);
 
         var direction = _transform.GetWorldPosition(target) - _transform.GetWorldPosition(user);

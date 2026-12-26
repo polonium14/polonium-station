@@ -5,6 +5,7 @@ using Content.Shared._Polonium.Body;
 using Content.Shared._Polonium.MartialArts;
 using Content.Shared.Clothing;
 using Content.Shared.Implants;
+using Content.Shared.Implants.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Prototypes;
@@ -65,6 +66,21 @@ public sealed partial class MartialArtsSystem
         {
             if (_actions.AddAction(user, id) is { } action)
                 krav.Actions.Add(action);
+        }
+    }
+
+    /// <summary>
+    /// An implant can be forced on somebody who knows another style. It starts to work once that style is gone.
+    /// </summary>
+    private void GiveImplantedKravMaga(EntityUid user)
+    {
+        if (!TryComp<ImplantedComponent>(user, out var implanted))
+            return;
+
+        foreach (var implant in implanted.ImplantContainer.ContainedEntities)
+        {
+            if (TryComp<KravMagaSourceComponent>(implant, out var source))
+                GiveKravMaga((implant, source), user);
         }
     }
 

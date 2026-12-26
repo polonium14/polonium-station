@@ -227,9 +227,17 @@ public sealed partial class MartialArtsSystem : SharedMartialArtsSystem
         Standing.Stand(uid);
     }
 
+    private bool IsHeldByOther(EntityUid target, EntityUid user)
+    {
+        return _pulling.GetPuller(target) is { } puller && puller != user;
+    }
+
+    /// <summary>
+    /// Ends the user's own hold on the target. Nobody can end the hold of somebody else this way.
+    /// </summary>
     private void StopPull(EntityUid target, EntityUid user)
     {
-        if (TryComp<PullableComponent>(target, out var pullable))
+        if (TryComp<PullableComponent>(target, out var pullable) && pullable.Puller == user)
             _pulling.TryStopPull(target, pullable, user);
     }
 

@@ -370,6 +370,37 @@ public sealed class MartialArtsTest : GameTest
         });
     }
 
+    /// <summary>
+    /// Moves that need no grab cannot end the grab of somebody else.
+    /// </summary>
+    [TestCase("CloseQuartersCombat", ComboAttackType.Harm, ComboAttackType.Harm)]
+    [TestCase("SleepingCarp", ComboAttackType.Harm, ComboAttackType.Disarm)]
+    public async Task ThrowingMoveKeepsForeignGrabTest(string style, params ComboAttackType[] attacks)
+    {
+        await Setup();
+        await Server.WaitAssertion(() =>
+        {
+            var holder = SEntMan.SpawnAtPosition("MobHuman", _origin.Offset(new Vector2(1.6f, 0f)));
+            Assert.That(Pulling.TryStartPull(holder, _target));
+            Assert.That(SEntMan.System<GrabSystem>().TrySetStage(holder, _target, GrabStage.Hard));
+
+            Learn(style);
+            Attack(attacks);
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(Pulling.GetPuller(_target), Is.EqualTo(holder));
+                Assert.That(Stage, Is.EqualTo(GrabStage.Hard));
+                Assert.That(SEntMan.HasComponent<ThrownItemComponent>(_target), Is.False);
+            }
+
+            // The same move works once nobody else holds the target.
+            Assert.That(Pulling.TryStopPull(_target, SEntMan.GetComponent<PullableComponent>(_target), holder));
+            SEntMan.GetComponent<MartialArtsKnowledgeComponent>(_user).LastAttacks.Clear();
+            Attack(attacks);
+            Assert.That(SEntMan.HasComponent<ThrownItemComponent>(_target));
+        });
+    }
+
     [Test]
     public async Task CqcTalentsTest()
     {
@@ -606,6 +637,31 @@ public sealed class MartialArtsTest : GameTest
             // Nobody can know two styles.
             Learn("CloseQuartersCombat");
             Assert.That(implanters.CanImplant(_user, _user, (implanter, comp), out _, out _), Is.False);
+        });
+    }
+
+    /// <summary>
+    /// An implant forced on a wearer of the judo belt starts to work after the belt is taken off.
+    /// </summary>
+    [Test]
+    public async Task ForcedKravMagaImplantWorksAfterJudoTest()
+    {
+        await Setup();
+        await Server.WaitAssertion(() =>
+        {
+            var belt = SEntMan.SpawnAtPosition("ClothingBeltCorporateJudo", _origin);
+            Assert.That(Inventory.TryEquip(_user, belt, "belt", force: true));
+
+            var implants = SEntMan.System<SharedSubdermalImplantSystem>();
+            var implant = implants.AddImplant(_user, "KravMagaImplant");
+            Assert.That(implant, Is.Not.Null);
+            Assert.That(SEntMan.HasComponent<KravMagaComponent>(_user), Is.False, "Nobody can know two styles");
+
+            Assert.That(Inventory.TryUnequip(_user, "belt", force: true));
+            Assert.That(SEntMan.GetComponent<KravMagaComponent>(_user).Actions, Has.Count.EqualTo(3));
+
+            implants.ForceRemove(_user, implant!.Value);
+            Assert.That(SEntMan.HasComponent<KravMagaComponent>(_user), Is.False);
         });
     }
 

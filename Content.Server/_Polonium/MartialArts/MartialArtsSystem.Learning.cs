@@ -90,6 +90,7 @@ public sealed partial class MartialArtsSystem
 
         ent.Comp.Student = null;
         RemComp<MartialArtsKnowledgeComponent>(args.Wearer);
+        GiveImplantedKravMaga(args.Wearer);
     }
 
     private void Teach(EntityUid user, ProtoId<MartialArtPrototype> style)
