@@ -4,6 +4,11 @@
   text: "/ServerInfo/_Polonium/Guidebook/Antagonist/Replicators.xml"
 
 - type: guideEntry
+  id: Infiltrators
+  name: guide-entry-infiltrators
+  text: "/ServerInfo/_Polonium/Guidebook/Antagonist/Infiltrators.xml"
+
+- type: guideEntry
   id: Abductors
   name: guide-entry-abductors
   text: "/ServerInfo/_Polonium/Guidebook/Antagonist/Abductors.xml"

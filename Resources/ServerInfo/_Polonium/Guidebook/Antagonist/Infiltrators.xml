@@ -1,0 +1,43 @@
+<Document>
+  # Infiltratorzy Syndykatu
+
+  <Box>
+    <GuideEntityEmbed Entity="AiHijackDevice" Caption="urządzenie eksploitujące"/>
+    <GuideEntityEmbed Entity="InfiltratorPowerSink" Caption="pochłaniacz energii"/>
+    <GuideEntityEmbed Entity="ClothingOuterHardsuitInfiltrator" Caption="skafander kameleon"/>
+  </Box>
+
+  Infiltratorzy to zespół od trzech do pięciu agentów [color=#ff8a8a]Syndykatu[/color], który przylatuje na stację własnym krążownikiem i działa w ukryciu. Nie chcą jej wysadzić ani wymordować załogi. Mają wykonać kilka wspólnych zleceń i wrócić do bazy, zanim ktokolwiek się zorientuje. Hałas im szkodzi, dlatego dobry infiltrator nie zabija i nie niszczy bez potrzeby.
+
+  ## Zlecenia
+  Cele przychodzą chwilę po pojawieniu się w bazie i są wspólne dla całego zespołu. Wystarczy, że wykona je jedna osoba. Lista składa się z jednego lub dwóch dużych zleceń oraz trzech lub czterech mniejszych.
+
+  Duże zlecenia:
+  - [bold]Przejęcie SI.[/bold] Podepnij urządzenie z bazy do rdzenia SI i pilnuj go przez cztery minuty. Przejęta SI dostaje prawo służenia Syndykatowi i słyszy jego kanał.
+  - [bold]Kradzież energii.[/bold] Przymocuj pochłaniacz do kabla wysokiego napięcia i poczekaj, aż prześle zleconą ilość energii. Ten model nie wybucha i można go potem zostawić.
+  - [bold]Porwanie.[/bold] Przywieź wskazaną osobę na krążownik albo do bazy i trzymaj ją żywą przez pięć minut. Potem wróci na stację. Jeśli ofiara zginie, przesłuchania nie będzie.
+
+  Mniejsze zlecenia to kradzieże, zabójstwa i dopilnowanie, żeby ktoś nie odleciał wahadłowcem ewakuacyjnym. Skradziony przedmiot liczy się, gdy ma go przy sobie infiltrator albo gdy leży na krążowniku lub w bazie.
+
+  Sprzęt do dużych zleceń czeka w bazie.
+
+  ## Implant
+  Każdy agent ma implant, który otwiera menu z trzema narzędziami:
+  - [bold]Łącze[/bold] jest jedno na cały zespół. Każdy agent dokłada do niego telekryształy, więc zakupy trzeba uzgadniać. Nie ma w nim ciężkiej broni ani materiałów wybuchowych. Są za to usługi, których nie dostanie zwykły zdrajca: wpis na listę załogi, zestaw dostępu i fałszywe komunikaty o zdarzeniach.
+  - [bold]Lokalizator[/bold] wskazuje krążownik albo wybrany cel. Strzałkę widać na pasku alertów.
+  - [bold]Sterowanie krążownikiem[/bold] wzywa statek w pobliże stacji albo odsyła go do bazy bez pilota na pokładzie.
+
+  Poza tym agenci rozmawiają przez wewnętrzne radio na kanale Syndykatu, a po śmierci ich ciała rozpuszcza kwas.
+
+  ## Powrót
+  Po robocie wszyscy żyjący infiltratorzy muszą wrócić do bazy. Jeśli zlecenia są wykonane, misja kończy się sama. Jeśli nie, zespół może ją zakończyć z menu implantu, gdy jest w komplecie w bazie. Wynik zostaje wtedy zapisany i nic, co wydarzy się później na stacji, już go nie zmieni. Krążownik zostaje w bazie.
+
+  Im więcej wykonanych zleceń, tym lepszy wynik. Jeżeli wszyscy infiltratorzy zginą, wygrywa załoga, nawet gdy część zleceń się udała.
+
+  ## Jak bronić stacji
+  - Obcy z dobrą kartą nadal jest obcym. Porównuj ludzi z listą załogi i pytaj o nich ich przełożonych.
+  - SI co jakiś czas dostaje ostrzeżenie, że ktoś podpiął się do jej rdzenia. Urządzenie widać na rdzeniu i każdy może je odłączyć, zanim skończy pracę.
+  - Nagły spadek mocy w sieci to powód, żeby obejść kable wysokiego napięcia. Pochłaniacz wystarczy odkręcić albo zniszczyć.
+  - Porwanej osoby nie trzeba spisywać na straty. Wraca na stację po przesłuchaniu, a także wtedy, gdy zespół zginie.
+  - Fałszywe meteory i pręt nigdy nie nadlatują. Taki komunikat bez skutków to znak, że ktoś odwraca uwagę.
+</Document>

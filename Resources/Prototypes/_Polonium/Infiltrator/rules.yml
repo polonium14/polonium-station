@@ -1,0 +1,107 @@
+- type: entity
+  abstract: true
+  parent: BaseGameRule
+  id: BaseInfiltratorRule
+  components:
+  - type: InfiltratorRule
+    majorObjectives:
+    - InfiltratorHijackAiObjective
+    - InfiltratorEnergyObjective
+    - InfiltratorKidnapObjective
+    stealObjectives: InfiltratorStealObjectives
+    assassinateObjective: InfiltratorAssassinateObjective
+    maroonObjective: InfiltratorMaroonObjective
+    comments:
+      AllDead: InfiltratorCommentsAllDead
+      NoneComplete: InfiltratorCommentsNoneComplete
+      SomeComplete: InfiltratorCommentsSomeComplete
+      MostComplete: InfiltratorCommentsMostComplete
+      AllComplete: InfiltratorCommentsAllComplete
+  - type: RuleGrids
+  - type: LoadMapRule
+    mapPath: /Maps/_Polonium/Nonstations/infiltrator_base.yml
+  - type: AntagLoadProfileRule
+    speciesOverride: Human
+
+# Team picked at the start of the round, as a part of SecretPlus.
+- type: entity
+  parent: [ BaseInfiltratorRule, BaseRoundstartAntagRule ]
+  id: Infiltrators
+  components:
+  - type: GameRule
+    minPlayers: 15
+  - type: AntagSelection
+    antags:
+    - !type:LinearAntagCount
+      proto: InfiltratorRoundstart
+      playerRatio: 7
+      chaosScore: 150
+      range:
+        min: 3
+        max: 5
+  - type: DynamicRuleCost
+    cost: 150
+
+# The main antagonist of the Infiltration preset. The round ends together with the mission.
+- type: entity
+  parent: Infiltrators
+  id: InfiltratorsMode
+  components:
+  - type: InfiltratorRule
+    roundEndBehavior: ShuttleCall
+
+# Team picked from the ghosts in the middle of the round.
+- type: entity
+  parent: [ BaseAntagGhostRoleRule, BaseInfiltratorRule ]
+  id: InfiltratorsSpawn
+  components:
+  - type: StationEvent
+    weight: 4
+    duration: null
+    maxOccurrences: 1
+    occursDuringRoundEnd: false
+    earliestStart: 25
+    minimumPlayers: 15
+    eventType: HostilesSpawn
+  - type: GameRule
+    chaosScore: 450
+  - type: AntagSelection
+    antags:
+    - !type:LinearAntagCount
+      proto: InfiltratorMidround
+      playerRatio: 7
+      range:
+        min: 3
+        max: 4
+  - type: DynamicRuleCost
+    cost: 75
+
+- type: localizedDataset
+  id: InfiltratorCommentsAllDead
+  values:
+    prefix: infiltrator-comment-all-dead-
+    count: 3
+
+- type: localizedDataset
+  id: InfiltratorCommentsNoneComplete
+  values:
+    prefix: infiltrator-comment-none-complete-
+    count: 3
+
+- type: localizedDataset
+  id: InfiltratorCommentsSomeComplete
+  values:
+    prefix: infiltrator-comment-some-complete-
+    count: 3
+
+- type: localizedDataset
+  id: InfiltratorCommentsMostComplete
+  values:
+    prefix: infiltrator-comment-most-complete-
+    count: 3
+
+- type: localizedDataset
+  id: InfiltratorCommentsAllComplete
+  values:
+    prefix: infiltrator-comment-all-complete-
+    count: 4

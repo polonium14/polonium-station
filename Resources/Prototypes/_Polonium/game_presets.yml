@@ -15,3 +15,22 @@
   rules:
   - SecretPlusHigh
   - BasicRoundstartVariation
+
+- type: gamePreset
+  id: Infiltration
+  alias:
+  - infiltration
+  - infiltrators
+  - infiltracja
+  name: infiltration-title
+  description: infiltration-description
+  showInVote: false
+  minPlayers: 15
+  rules:
+  - InfiltratorsMode
+  - DummyNonAntagChance
+  - SubGamemodesRuleNoWizard
+  - BasicStationEventScheduler
+  - MeteorSwarmScheduler
+  - SpaceTrafficControlEventScheduler
+  - BasicRoundstartVariation

@@ -1,0 +1,148 @@
+- type: entity
+  parent: BaseSubdermalImplant
+  id: InfiltratorImplant
+  name: infiltrator implant
+  description: This implant hides the uplink of an infiltration team, a locator and the remote control of its cruiser.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SubdermalImplant
+    permanent: true
+    implantAction: ActionOpenInfiltratorImplant
+  - type: InfiltratorImplant
+  - type: UserInterface
+    interfaces:
+      enum.InfiltratorImplantUiKey.Key:
+        type: InfiltratorImplantBoundUserInterface
+      enum.StoreUiKey.Key:
+        type: StoreBoundUserInterface
+
+- type: entity
+  parent: BaseImplantAction
+  id: ActionOpenInfiltratorImplant
+  name: Infiltrator implant
+  description: Open the uplink, point the locator or control the cruiser.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    priority: -20
+  - type: Sprite
+    sprite: Objects/Devices/communication.rsi
+    layers:
+    - state: old-radio
+  - type: InstantAction
+    event: !type:OpenInfiltratorImplantEvent
+
+- type: alert
+  id: InfiltratorLocator
+  icons:
+  - sprite: /Textures/_Polonium/Interface/Alerts/navigation.rsi
+    state: base
+  alertViewEntity: AlertInfiltratorLocatorSpriteView
+  name: alerts-infiltrator-locator-name
+  description: alerts-infiltrator-locator-desc
+
+- type: entity
+  id: AlertInfiltratorLocatorSpriteView
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: /Textures/_Polonium/Interface/Alerts/navigation.rsi
+    layers:
+    - map: [ "enum.AlertVisualLayers.Base" ]
+    - map: [ "enum.InfiltratorLocatorLayers.Arrow" ]
+      state: shuttle-lost
+
+- type: entity
+  parent: [ BaseItem, BaseSyndicateContraband ]
+  id: AiHijackDevice
+  name: serial exploitation device
+  description: A strange circuit board with a pile of wires. It should fit the service port of an AI core.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: cpu_syndicate
+  - type: Item
+    size: Small
+  - type: AiHijackDevice
+  - type: GuideHelp
+    guides:
+    - Infiltrators
+
+- type: entity
+  parent: [ BaseMachine, BaseSyndicateContraband, BaseMachineDestructible ]
+  id: InfiltratorPowerSink
+  name: infiltrator power sink
+  description: Drains immense amounts of electricity from the grid and sends it somewhere else. This model does not explode.
+  components:
+  - type: Item
+    size: Huge
+  - type: MultiHandedItem
+  - type: HeldSpeedModifier
+    walkModifier: 0.6
+    sprintModifier: 0.6
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      input:
+        !type:CableDeviceNode
+        nodeGroupID: HVPower
+  - type: Transform
+    anchored: false
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.40,-0.40,0.40,0.40"
+        density: 90
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: InfiltratorPowerSink
+  - type: PowerConsumer
+    voltage: High
+    drawRate: 0
+  - type: Sprite
+    sprite: Objects/Power/powersink.rsi
+    state: powersink
+  - type: GuideHelp
+    guides:
+    - Infiltrators
+
+- type: entity
+  parent: [ ClothingOuterHardsuitEngineering, BaseChameleon ]
+  id: ClothingOuterHardsuitInfiltrator
+  suffix: Chameleon
+  components:
+  - type: Tag
+    tags: # ignore "WhitelistChameleon" tag
+    - Hardsuit
+  - type: ChameleonClothing
+    slot: [ outerClothing ]
+    default: ClothingOuterHardsuitEngineering
+
+- type: entity
+  parent: [ BaseItem, BaseSyndicateContraband ]
+  id: InfiltratorAccessKit
+  name: access kit
+  description: A disposable writer that puts the access and the title of an ordinary job on an ID card.
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/access_configurator.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: InfiltratorAccessKit
+    jobs:
+    - Botanist
+    - Janitor
+    - CargoTechnician
+    - Scientist
+    - MedicalDoctor
+    - StationEngineer
+  - type: GuideHelp
+    guides:
+    - Infiltrators

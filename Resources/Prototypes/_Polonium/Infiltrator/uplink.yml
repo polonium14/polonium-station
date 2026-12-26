@@ -1,0 +1,589 @@
+# The shared uplink of an infiltration team. Listings cannot inherit from each other, so the common ones are repeated here
+# with the prices of the traitor uplink. Loud things (explosives, energy swords, hardsuits, bundles) are left out on purpose.
+
+- type: entity
+  id: InfiltratorUplinkStore
+  categories: [ HideSpawnMenu ]
+  name: infiltrator uplink
+  components:
+  - type: Store
+    name: store-preset-name-uplink
+    categories:
+    - InfiltratorServices
+    - InfiltratorWeaponry
+    - InfiltratorChemicals
+    - InfiltratorDeception
+    - InfiltratorDisruption
+    - InfiltratorImplants
+    - InfiltratorWearables
+    currencyWhitelist:
+    - Telecrystal
+    balance:
+      Telecrystal: 0
+    expectedFaction:
+    - Syndicate
+
+- type: storeCategory
+  id: InfiltratorServices
+  name: store-category-infiltrator-services
+  priority: 0
+
+- type: storeCategory
+  id: InfiltratorWeaponry
+  name: store-category-weapons
+  priority: 1
+
+- type: storeCategory
+  id: InfiltratorChemicals
+  name: store-category-chemicals
+  priority: 2
+
+- type: storeCategory
+  id: InfiltratorDeception
+  name: store-category-deception
+  priority: 3
+
+- type: storeCategory
+  id: InfiltratorDisruption
+  name: store-category-disruption
+  priority: 4
+
+- type: storeCategory
+  id: InfiltratorImplants
+  name: store-category-implants
+  priority: 5
+
+- type: storeCategory
+  id: InfiltratorWearables
+  name: store-category-wearables
+  priority: 6
+
+# Services
+
+- type: listing
+  id: InfiltratorManifestSpoof
+  name: infiltrator-uplink-manifest-spoof-name
+  description: infiltrator-uplink-manifest-spoof-desc
+  icon: { sprite: /Textures/Objects/Misc/folders.rsi, state: folder-colormap }
+  productEvent: !type:InfiltratorManifestSpoofEvent
+  raiseProductEventOnUser: true
+  cost:
+    Telecrystal: 4
+  categories:
+  - InfiltratorServices
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: InfiltratorAccessKit
+  name: infiltrator-uplink-access-kit-name
+  description: infiltrator-uplink-access-kit-desc
+  productEntity: InfiltratorAccessKit
+  cost:
+    Telecrystal: 5
+  categories:
+  - InfiltratorServices
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: InfiltratorHardsuit
+  name: infiltrator-uplink-hardsuit-name
+  description: infiltrator-uplink-hardsuit-desc
+  productEntity: ClothingOuterHardsuitInfiltrator
+  cost:
+    Telecrystal: 10
+  categories:
+  - InfiltratorServices
+
+- type: listing
+  id: InfiltratorFakeIonStorm
+  name: infiltrator-uplink-fake-ion-storm-name
+  description: infiltrator-uplink-fake-ion-storm-desc
+  icon: { sprite: /Textures/Objects/Devices/communication.rsi, state: old-radio }
+  productEvent: !type:InfiltratorFakeEventEvent
+    sound:
+      path: /Audio/_Polonium/Announcements/ion_storm.ogg
+  raiseProductEventOnUser: true
+  cost:
+    Telecrystal: 7
+  categories:
+  - InfiltratorServices
+
+- type: listing
+  id: InfiltratorFakeMeteors
+  name: infiltrator-uplink-fake-meteors-name
+  description: infiltrator-uplink-fake-meteors-desc
+  icon: { sprite: /Textures/Objects/Devices/communication.rsi, state: old-radio }
+  productEvent: !type:InfiltratorFakeEventEvent
+    announcement: station-event-meteor-swarm-start-announcement
+    sound:
+      path: /Audio/_Polonium/Announcements/meteors.ogg
+  raiseProductEventOnUser: true
+  cost:
+    Telecrystal: 7
+  categories:
+  - InfiltratorServices
+
+- type: listing
+  id: InfiltratorFakeRod
+  name: infiltrator-uplink-fake-rod-name
+  description: infiltrator-uplink-fake-rod-desc
+  icon: { sprite: /Textures/Objects/Devices/communication.rsi, state: old-radio }
+  productEvent: !type:InfiltratorFakeEventEvent
+    announcement: station-event-immovable-rod-start-announcement
+    sound:
+      path: /Audio/_Polonium/Announcements/attention.ogg
+  raiseProductEventOnUser: true
+  cost:
+    Telecrystal: 6
+  categories:
+  - InfiltratorServices
+
+# Weaponry
+
+- type: listing
+  id: InfiltratorUplinkPistolViper
+  name: uplink-pistol-viper-name
+  description: uplink-pistol-viper-desc
+  productEntity: WeaponPistolViper
+  cost:
+    Telecrystal: 3
+  categories:
+  - InfiltratorWeaponry
+
+- type: listing
+  id: InfiltratorUplinkPistolCobra
+  name: uplink-pistol-cobra-name
+  description: uplink-pistol-cobra-desc
+  productEntity: WeaponPistolCobra
+  cost:
+    Telecrystal: 4
+  categories:
+  - InfiltratorWeaponry
+
+- type: listing
+  id: InfiltratorUplinkPistol9mmMagazine
+  name: uplink-pistol-magazine-name
+  description: uplink-pistol-magazine-desc
+  icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/Pistol/pistol_high_capacity_mag.rsi, state: base-icon }
+  productEntity: MagazinePistolHighCapacity
+  cost:
+    Telecrystal: 1
+  categories:
+  - InfiltratorWeaponry
+
+- type: listing
+  id: InfiltratorUplinkEnergyDagger
+  name: uplink-edagger-name
+  description: uplink-edagger-desc
+  icon: { sprite: /Textures/Objects/Weapons/Melee/e_dagger.rsi, state: icon }
+  productEntity: EnergyDaggerBox
+  cost:
+    Telecrystal: 2
+  categories:
+  - InfiltratorWeaponry
+
+- type: listing
+  id: InfiltratorUplinkEnergyCrossbow
+  name: uplink-energycrossbow-name
+  description: uplink-energycrossbow-desc
+  productEntity: WeaponEnergyCrossbow
+  cost:
+    Telecrystal: 5
+  categories:
+  - InfiltratorWeaponry
+
+- type: listing
+  id: InfiltratorUplinkSmokeGrenade
+  name: uplink-smoke-grenade-name
+  description: uplink-smoke-grenade-desc
+  productEntity: SmokeGrenade
+  cost:
+    Telecrystal: 1
+  categories:
+  - InfiltratorWeaponry
+
+- type: listing
+  id: InfiltratorUplinkEmpGrenade
+  name: uplink-emp-grenade-name
+  description: uplink-emp-grenade-desc
+  productEntity: EmpGrenade
+  cost:
+    Telecrystal: 2
+  categories:
+  - InfiltratorWeaponry
+
+# Chemicals
+
+- type: listing
+  id: InfiltratorUplinkHypopen
+  name: uplink-hypopen-name
+  description: uplink-hypopen-desc
+  icon: { sprite: /Textures/Objects/Misc/pens.rsi, state: pen }
+  productEntity: HypopenBox
+  cost:
+    Telecrystal: 6
+  categories:
+  - InfiltratorChemicals
+
+- type: listing
+  id: InfiltratorUplinkHypoDart
+  name: uplink-hypodart-name
+  description: uplink-hypodart-desc
+  icon: { sprite: /Textures/Objects/Fun/Darts/dart_red.rsi, state: icon }
+  productEntity: HypoDartBox
+  cost:
+    Telecrystal: 2
+  categories:
+  - InfiltratorChemicals
+
+- type: listing
+  id: InfiltratorUplinkNocturineChemistryBottle
+  name: uplink-nocturine-chemistry-bottle-name
+  description: uplink-nocturine-chemistry-bottle-desc
+  productEntity: ChemistryBottleNocturine
+  cost:
+    Telecrystal: 4
+  categories:
+  - InfiltratorChemicals
+
+- type: listing
+  id: InfiltratorUplinkCombatMedkit
+  name: uplink-combat-medkit-name
+  description: uplink-combat-medkit-desc
+  productEntity: MedkitCombatFilled
+  cost:
+    Telecrystal: 3
+  categories:
+  - InfiltratorChemicals
+
+- type: listing
+  id: InfiltratorUplinkCombatMedipen
+  name: uplink-combat-medipen-name
+  description: uplink-combat-medipen-desc
+  productEntity: CombatMedipen
+  cost:
+    Telecrystal: 3
+  categories:
+  - InfiltratorChemicals
+
+- type: listing
+  id: InfiltratorUplinkStimpack
+  name: uplink-stimpack-name
+  description: uplink-stimpack-desc
+  productEntity: Stimpack
+  cost:
+    Telecrystal: 2
+  categories:
+  - InfiltratorChemicals
+
+# Deception
+
+- type: listing
+  id: InfiltratorUplinkAgentIDCard
+  name: uplink-agent-id-card-name
+  description: uplink-agent-id-card-desc
+  productEntity: AgentIDCard
+  cost:
+    Telecrystal: 3
+  categories:
+  - InfiltratorDeception
+
+- type: listing
+  id: InfiltratorUplinkStealthBox
+  name: uplink-stealth-box-name
+  description: uplink-stealth-box-desc
+  productEntity: StealthBox
+  cost:
+    Telecrystal: 5
+  categories:
+  - InfiltratorDeception
+
+- type: listing
+  id: InfiltratorUplinkChameleonProjector
+  name: uplink-chameleon-projector-name
+  description: uplink-chameleon-projector-desc
+  productEntity: ChameleonProjector
+  cost:
+    Telecrystal: 3
+  categories:
+  - InfiltratorDeception
+
+- type: listing
+  id: InfiltratorUplinkHeadsetEncryptionKey
+  name: uplink-encryption-key-name
+  description: uplink-encryption-key-desc
+  icon: { sprite: /Textures/Objects/Devices/encryption_keys.rsi, state: synd_label }
+  productEntity: BoxEncryptionKeySyndie # Two for the price of one
+  cost:
+    Telecrystal: 2
+  categories:
+  - InfiltratorDeception
+
+- type: listing
+  id: InfiltratorUplinkBinaryTranslatorKey
+  name: uplink-binary-translator-key-name
+  description: uplink-binary-translator-key-desc
+  icon: { sprite: /Textures/Objects/Devices/encryption_keys.rsi, state: ai_label }
+  productEntity: EncryptionKeyBinarySyndicate
+  cost:
+    Telecrystal: 1
+  categories:
+  - InfiltratorDeception
+
+- type: listing
+  id: InfiltratorUplinkCyberpen
+  name: uplink-cyberpen-name
+  description: uplink-cyberpen-desc
+  productEntity: CyberPen
+  cost:
+    Telecrystal: 1
+  categories:
+  - InfiltratorDeception
+
+- type: listing
+  id: InfiltratorUplinkDecoyDisk
+  name: uplink-decoy-disk-name
+  description: uplink-decoy-disk-desc
+  productEntity: NukeDiskFake
+  cost:
+    Telecrystal: 1
+  categories:
+  - InfiltratorDeception
+
+- type: listing
+  id: InfiltratorUplinkBribe
+  name: uplink-bribe-name
+  description: uplink-bribe-desc
+  productEntity: BriefcaseSyndieLobbyingBundleFilled
+  cost:
+    Telecrystal: 4
+  categories:
+  - InfiltratorDeception
+
+- type: listing
+  id: InfiltratorUplinkTravelCamera
+  name: uplink-travel-camera-name
+  description: uplink-travel-camera-desc
+  productEntity: TravelCamera
+  cost:
+    Telecrystal: 1
+  categories:
+  - InfiltratorDeception
+
+- type: listing
+  id: InfiltratorUplinkSmugglerSatchel
+  name: uplink-smuggler-satchel-name
+  description: uplink-smuggler-satchel-desc
+  productEntity: ClothingBackpackSatchelSmugglerUnanchored
+  cost:
+    Telecrystal: 1
+  categories:
+  - InfiltratorDeception
+
+# Disruption
+
+- type: listing
+  id: InfiltratorUplinkAccessBreaker
+  name: uplink-access-breaker-name
+  description: uplink-access-breaker-desc
+  productEntity: AccessBreaker
+  cost:
+    Telecrystal: 4
+  categories:
+  - InfiltratorDisruption
+
+- type: listing
+  id: InfiltratorUplinkEmag
+  name: uplink-emag-name
+  description: uplink-emag-desc
+  productEntity: Emag
+  cost:
+    Telecrystal: 5
+  categories:
+  - InfiltratorDisruption
+
+- type: listing
+  id: InfiltratorUplinkRadioJammer
+  name: uplink-radio-jammer-name
+  description: uplink-radio-jammer-desc
+  productEntity: RadioJammer
+  cost:
+    Telecrystal: 3
+  categories:
+  - InfiltratorDisruption
+
+- type: listing
+  id: InfiltratorUplinkSoapSyndie
+  name: uplink-soap-name
+  description: uplink-soap-desc
+  productEntity: SoapSyndie
+  cost:
+    Telecrystal: 1
+  categories:
+  - InfiltratorDisruption
+
+- type: listing
+  id: InfiltratorUplinkToolbox
+  name: uplink-toolbox-name
+  description: uplink-toolbox-desc
+  productEntity: ToolboxSyndicateFilled
+  cost:
+    Telecrystal: 2
+  categories:
+  - InfiltratorDisruption
+
+- type: listing
+  id: InfiltratorUplinkSyndicateJawsOfLife
+  name: uplink-syndicate-jaws-of-life-name
+  description: uplink-syndicate-jaws-of-life-desc
+  productEntity: SyndicateJawsOfLife
+  cost:
+    Telecrystal: 2
+  categories:
+  - InfiltratorDisruption
+
+- type: listing
+  id: InfiltratorUplinkCameraBug
+  name: uplink-cameraBug-name
+  description: uplink-cameraBug-desc
+  productEntity: CameraBug
+  cost:
+    Telecrystal: 2
+  categories:
+  - InfiltratorDisruption
+
+# Implants
+
+- type: listing
+  id: InfiltratorUplinkStorageImplanter
+  name: uplink-storage-implanter-name
+  description: uplink-storage-implanter-desc
+  icon: { sprite: /Textures/Clothing/Back/Backpacks/backpack.rsi, state: icon }
+  productEntity: StorageImplanter
+  cost:
+    Telecrystal: 8
+  categories:
+  - InfiltratorImplants
+
+- type: listing
+  id: InfiltratorUplinkFreedomImplanter
+  name: uplink-freedom-implanter-name
+  description: uplink-freedom-implanter-desc
+  icon: { sprite: /Textures/Actions/Implants/implants.rsi, state: freedom }
+  productEntity: FreedomImplanter
+  cost:
+    Telecrystal: 2
+  categories:
+  - InfiltratorImplants
+
+- type: listing
+  id: InfiltratorUplinkScramImplanter
+  name: uplink-scram-implanter-name
+  description: uplink-scram-implanter-desc
+  icon: { sprite: /Textures/Structures/Specific/anomaly.rsi, state: anom4 }
+  productEntity: ScramImplanter
+  cost:
+    Telecrystal: 2
+  categories:
+  - InfiltratorImplants
+
+- type: listing
+  id: InfiltratorUplinkDnaScramblerImplant
+  name: uplink-dna-scrambler-implanter-name
+  description: uplink-dna-scrambler-implanter-desc
+  icon: { sprite: /Textures/Mobs/Species/Human/parts.rsi, state: full }
+  productEntity: DnaScramblerImplanter
+  cost:
+    Telecrystal: 3
+  categories:
+  - InfiltratorImplants
+
+- type: listing
+  id: InfiltratorUplinkEmpImplanter
+  name: uplink-emp-implanter-name
+  description: uplink-emp-implanter-desc
+  icon: { sprite: /Textures/Effects/emp.rsi, state: emp_disable }
+  productEntity: EmpImplanter
+  cost:
+    Telecrystal: 2
+  categories:
+  - InfiltratorImplants
+
+- type: listing
+  id: InfiltratorUplinkFakeMindshield
+  name: uplink-fake-mindshield-name
+  description: uplink-fake-mindshield-desc
+  icon: { sprite: Interface/Actions/actions_fakemindshield.rsi, state: icon-on }
+  productEntity: FakeMindShieldImplanter
+  cost:
+    Telecrystal: 4
+  categories:
+  - InfiltratorImplants
+
+- type: listing
+  id: InfiltratorUplinkVoiceMaskImplant
+  name: uplink-voice-mask-implanter-name
+  description: uplink-voice-mask-implanter-desc
+  icon: { sprite: Interface/Actions/voice-mask.rsi, state: icon }
+  productEntity: VoiceMaskImplanter
+  cost:
+    Telecrystal: 2
+  categories:
+  - InfiltratorImplants
+
+# Wearables
+
+- type: listing
+  id: InfiltratorUplinkJetpack
+  name: uplink-black-jetpack-name
+  description: uplink-black-jetpack-desc
+  productEntity: JetpackBlackFilled
+  cost:
+    Telecrystal: 1
+  categories:
+  - InfiltratorWearables
+
+- type: listing
+  id: InfiltratorUplinkChestRig
+  name: uplink-chest-rig-name
+  description: uplink-chest-rig-desc
+  productEntity: ClothingBeltMilitaryWebbing
+  cost:
+    Telecrystal: 1
+  categories:
+  - InfiltratorWearables
+
+- type: listing
+  id: InfiltratorUplinkChameleon
+  name: uplink-chameleon-name
+  description: uplink-chameleon-desc
+  icon: { sprite: /Textures/Clothing/Uniforms/Jumpsuits/Color/rainbow.rsi, state: icon }
+  productEntity: ClothingBackpackChameleonFillAgent
+  cost:
+    Telecrystal: 4
+  categories:
+  - InfiltratorWearables
+
+- type: listing
+  id: InfiltratorUplinkClothingNoSlipsShoes
+  name: uplink-clothing-no-slips-shoes-name
+  description: uplink-clothing-no-slips-shoes-desc
+  productEntity: ClothingShoesChameleonNoSlips
+  cost:
+    Telecrystal: 2
+  categories:
+  - InfiltratorWearables
+
+- type: listing
+  id: InfiltratorUplinkClothingEyesHudSyndicate
+  name: uplink-clothing-eyes-hud-syndicate-name
+  description: uplink-clothing-eyes-hud-syndicate-desc
+  productEntity: ClothingEyesHudSyndicate
+  cost:
+    Telecrystal: 2
+  categories:
+  - InfiltratorWearables
