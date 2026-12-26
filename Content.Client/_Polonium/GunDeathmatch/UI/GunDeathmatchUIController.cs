@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._Polonium.Replay.UI;
 using Content.Client.Gameplay;
 using Content.Client.UserInterface.Screens;
 using Content.Shared._Polonium.GunDeathmatch;
@@ -72,7 +73,10 @@ public sealed partial class GunDeathmatchUIController : UIController, IOnStateEx
     {
         _hud ??= new GunDeathmatchHud();
         Attach(_hud, screen);
-        LayoutContainer.SetPosition(_hud, new Vector2((screen.Width - _hud.Width) / 2, HudTop));
+
+        // On a narrow screen the controls of a replay reach under the middle.
+        var top = screen.GetWidget<ReplayControlBar>() is { Visible: true } replay ? replay.Position.Y + replay.Height + HudTop : HudTop;
+        LayoutContainer.SetPosition(_hud, new Vector2((screen.Width - _hud.Width) / 2, top));
 
         _hud.SetTime(match.EndTime - _timing.CurTime);
         _hud.SetStanding(match.LeaderName, match.TopLevel);
