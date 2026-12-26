@@ -67,6 +67,8 @@
   categories: [ HideSpawnMenu ]
   name: harpy appearance
   components:
+  - type: WalkAnimation # Polonium
+    legTop: 22
   - type: InitialBody
     organs:
       Torso: OrganHarpyTorso

@@ -50,6 +50,8 @@
   id: AppearanceGastropoid
   name: gastropoid appearance
   components:
+  - type: WalkAnimation # Polonium
+    legs: false
   - type: Inventory
     speciesId: gastropoid
     templateId: gastropoid

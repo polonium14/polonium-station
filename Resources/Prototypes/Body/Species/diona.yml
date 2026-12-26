@@ -46,6 +46,8 @@
   categories: [ HideSpawnMenu ]
   name: diona appearance
   components:
+  - type: WalkAnimation # Polonium
+    legTop: 21
   - type: Inventory
     templateId: diona
     femaleDisplacements:

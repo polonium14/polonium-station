@@ -57,6 +57,8 @@
   id: AppearanceAllulalo
   name: allulalo appearance
   components:
+  - type: WalkAnimation # Polonium
+    legTop: 20
   - type: Inventory
     displacements:
       jumpsuit:

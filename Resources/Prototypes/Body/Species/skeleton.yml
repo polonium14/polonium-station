@@ -45,6 +45,8 @@
   categories: [ HideSpawnMenu ]
   name: skeletonperson appearance
   components:
+  - type: WalkAnimation # Polonium
+    legTop: 22
   - type: Inventory
     femaleDisplacements:
       jumpsuit:

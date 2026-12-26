@@ -16,6 +16,9 @@
   id: AppearanceAnt
   name: ant appearance
   components:
+  - type: WalkAnimation # Polonium
+    legTop: 22
+    arms: false
   - type: Inventory
     speciesId: ant
     templateId: ant
