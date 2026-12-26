@@ -100,7 +100,7 @@
     materialComposition:
       Steel: 200
   - type: StaticPrice
-    price: 40
+    price: 32 # Polonium: was 40, cheaper so the paid YouTool can sell tools cheap without arbitrage
   - type: IgnitionSource
     temperature: 700
 

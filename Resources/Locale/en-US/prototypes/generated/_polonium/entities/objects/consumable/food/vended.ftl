@@ -1,0 +1,15 @@
+ent-FoodBurgerCarpVended = { ent-FoodBurgerCarp }
+    .desc = { ent-FoodBurgerCarp.desc }
+    .suffix = Vending machine
+ent-FoodSoupMisoVended = { ent-FoodSoupMiso }
+    .desc = { ent-FoodSoupMiso.desc }
+    .suffix = Vending machine
+ent-FoodBakedDumplingsVended = { ent-FoodBakedDumplings }
+    .desc = { ent-FoodBakedDumplings.desc }
+    .suffix = Vending machine
+ent-FoodBagelVended = { ent-FoodBagel }
+    .desc = { ent-FoodBagel.desc }
+    .suffix = Vending machine
+ent-FoodBagelPoppyVended = { ent-FoodBagelPoppy }
+    .desc = { ent-FoodBagelPoppy.desc }
+    .suffix = Vending machine

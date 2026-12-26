@@ -27,6 +27,15 @@ public sealed partial class NanoBankUiFragment : BoxContainer
     public event Action<int, int>? OnTransfer;
     public event Action<ProtoId<CargoProductPrototype>, string>? OnOrder;
     public event Action<int>? OnPayFine;
+    public event Action<string, string, int>? OnContractPost;
+    public event Action<int, int, BankContractAction>? OnContractAction;
+
+    private enum Tab : byte
+    {
+        Account,
+        Shop,
+        Contracts,
+    }
 
     [Dependency] private IEntityManager _entMan = default!;
     private readonly PrivateOrderCatalogSystem _catalog;
@@ -55,6 +64,20 @@ public sealed partial class NanoBankUiFragment : BoxContainer
     /// </summary>
     private int? _balanceBeforeOrder;
 
+    private int _contractMinReward;
+
+    /// <summary>
+    /// Highest contract number on the board when the player pressed post, or null when no post waits for an answer.
+    /// Numbers only grow, so a contract of the player's with a higher one means the post went through and the form
+    /// can be cleared. Counting contracts instead fails when another one is finished at the same time.
+    /// </summary>
+    private int? _lastIdBeforePost;
+
+    /// <summary>
+    /// Highest contract number in the last state.
+    /// </summary>
+    private int _lastContractId;
+
     public NanoBankUiFragment()
     {
         RobustXamlLoader.Load(this);
@@ -79,9 +102,24 @@ public sealed partial class NanoBankUiFragment : BoxContainer
 
         NoAccountLabel.SetMessage(FormattedMessage.FromMarkupOrThrow(Loc.GetString("nanobank-no-account")), BlankietColors.TextMuted);
 
-        AccountTabButton.OnPressed += _ => ShowShop(false);
-        ShopTabButton.OnPressed += _ => ShowShop(true);
-        ShowShop(false);
+        AccountTabButton.OnPressed += _ => ShowTab(Tab.Account);
+        ShopTabButton.OnPressed += _ => ShowTab(Tab.Shop);
+        ContractsTabButton.OnPressed += _ => ShowTab(Tab.Contracts);
+        ShowTab(Tab.Account);
+
+        ContractTitleEdit.IsValid = s => s.Length <= BankContracts.MaxTitleLength;
+        ContractDescriptionEdit.IsValid = s => s.Length <= BankContracts.MaxDescriptionLength;
+        ContractRewardEdit.IsValid = s => IsDigits(s, MaxAmountLength);
+        ContractTitleEdit.OnTextChanged += _ => UpdateContractForm();
+        ContractRewardEdit.OnTextChanged += _ => UpdateContractForm();
+        ContractPostButton.OnPressed += _ =>
+        {
+            if (!int.TryParse(ContractRewardEdit.Text, out var reward))
+                return;
+
+            _lastIdBeforePost = _lastContractId;
+            OnContractPost?.Invoke(ContractTitleEdit.Text, ContractDescriptionEdit.Text, reward);
+        };
 
         ShopSearch.OnTextChanged += _ => PopulateProducts();
         ShopCategories.OnItemSelected += args =>
@@ -164,21 +202,24 @@ public sealed partial class NanoBankUiFragment : BoxContainer
     }
 
     /// <summary>
-    /// Switches between the account and the shop; the open one gets the deep blue button.
+    /// Switches between the account, the shop and the contracts; the open tab is underlined.
     /// </summary>
-    private void ShowShop(bool shop)
+    private void ShowTab(Tab tab)
     {
-        AccountScroll.Visible = !shop;
-        ShopPanel.Visible = shop;
-        SetTabStyle(AccountTabButton, !shop);
-        SetTabStyle(ShopTabButton, shop);
+        AccountScroll.Visible = tab == Tab.Account;
+        ShopPanel.Visible = tab == Tab.Shop;
+        ContractsPanel.Visible = tab == Tab.Contracts;
+        SetTabStyle(AccountTabButton, tab == Tab.Account);
+        SetTabStyle(ShopTabButton, tab == Tab.Shop);
+        SetTabStyle(ContractsTabButton, tab == Tab.Contracts);
     }
 
     private static void SetTabStyle(Button button, bool open)
     {
-        // Only the Blankiet class changes: the button's own base class has to stay.
-        button.RemoveStyleClass(open ? BlankietStyleClass.ButtonSecondary : BlankietStyleClass.ButtonBank);
-        button.AddStyleClass(open ? BlankietStyleClass.ButtonBank : BlankietStyleClass.ButtonSecondary);
+        if (open)
+            button.AddStyleClass(BlankietStyleClass.BankTabOpen);
+        else
+            button.RemoveStyleClass(BlankietStyleClass.BankTabOpen);
     }
 
     public void UpdateState(NanoBankUiState state)
@@ -197,7 +238,7 @@ public sealed partial class NanoBankUiFragment : BoxContainer
         {
             UpdateLogin(state);
             // The next session starts on the account.
-            ShowShop(false);
+            ShowTab(Tab.Account);
         }
 
         if (state.Status != NanoBankStatus.Account)
@@ -205,11 +246,9 @@ public sealed partial class NanoBankUiFragment : BoxContainer
 
         UpdateShop(state);
 
-        OwnerLabel.Text = state.OwnerName;
-        NumberLabel.Text = Loc.GetString("nanobank-login-account", ("number", state.AccountNumber));
+        AccountBalance.SetAccount(state.OwnerName, state.AccountNumber);
         AccountBalance.SetBalance(state.Balance);
-
-        SetMarkup(SalaryLabel, state.NextPayday is { } payday
+        AccountBalance.SetNote(state.NextPayday is { } payday
             ? Loc.GetString("nanobank-salary", ("salary", state.Salary), ("time", PersonalBankHistoryRow.FormatTime(payday)))
             : Loc.GetString("nanobank-salary-not-started", ("salary", state.Salary)));
 
@@ -226,6 +265,7 @@ public sealed partial class NanoBankUiFragment : BoxContainer
             SetMarkup(AdvanceLabel, Loc.GetString("nanobank-advance-owed", ("amount", state.AdvanceOwed)));
 
         UpdateFines(state);
+        UpdateContracts(state);
 
         _recipientNumber = state.RecipientNumber;
         _recipientName = state.RecipientName;
@@ -244,8 +284,7 @@ public sealed partial class NanoBankUiFragment : BoxContainer
 
     private void UpdateLogin(NanoBankUiState state)
     {
-        LoginOwnerLabel.Text = state.OwnerName;
-        LoginNumberLabel.Text = Loc.GetString("nanobank-login-account", ("number", state.AccountNumber));
+        LoginBalance.SetAccount(state.OwnerName, state.AccountNumber);
         LoginBalance.SetBalance(state.Balance);
 
         LoginErrorLabel.Visible = state.Error != null;
@@ -272,6 +311,124 @@ public sealed partial class NanoBankUiFragment : BoxContainer
         {
             FinesContainer.AddChild(BankRows.CreateFineStub(fine, id => OnPayFine?.Invoke(id)));
         }
+    }
+
+    private void UpdateContracts(NanoBankUiState state)
+    {
+        _contractMinReward = state.ContractMinReward;
+        SetMarkup(ContractsHintLabel, FormattedMessage.EscapeText(Loc.GetString("nanobank-contracts-hint",
+            ("min", state.ContractMinReward))));
+
+        if (_lastIdBeforePost is { } before)
+        {
+            if (state.Contracts.Any(c => c.Mine && c.Id > before))
+            {
+                ContractTitleEdit.Text = string.Empty;
+                ContractDescriptionEdit.Text = string.Empty;
+                ContractRewardEdit.Text = string.Empty;
+                _lastIdBeforePost = null;
+            }
+            else if (state.Error != null)
+                _lastIdBeforePost = null;
+        }
+
+        // From this state only: numbers are per station, so a higher one kept from another station's board
+        // would hide the player's new contract there.
+        _lastContractId = 0;
+        foreach (var contract in state.Contracts)
+        {
+            _lastContractId = Math.Max(_lastContractId, contract.Id);
+        }
+
+        UpdateContractForm();
+
+        ContractsContainer.RemoveAllChildren();
+        if (state.Contracts.Count == 0)
+        {
+            ContractsContainer.AddChild(new Label
+            {
+                Text = Loc.GetString("nanobank-contracts-empty"),
+                StyleClasses = { BlankietStyleClass.Muted },
+            });
+        }
+
+        foreach (var contract in state.Contracts)
+        {
+            ContractsContainer.AddChild(CreateContractRow(contract, state.Arbiter));
+        }
+    }
+
+    private void UpdateContractForm()
+    {
+        var hasReward = int.TryParse(ContractRewardEdit.Text, out var reward);
+        ContractPostButton.Disabled = ContractTitleEdit.Text.Trim().Length == 0 || !hasReward || reward < _contractMinReward;
+    }
+
+    private Control CreateContractRow(BankContractEntry contract, bool arbiter)
+    {
+        var column = new BoxContainer { Orientation = LayoutOrientation.Vertical, SeparationOverride = 4, Margin = new Thickness(4, 4) };
+
+        var top = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 8 };
+        top.AddChild(new Label
+        {
+            Text = contract.Title,
+            StyleClasses = { BlankietStyleClass.Heading },
+            HorizontalExpand = true,
+            ClipText = true,
+        });
+        top.AddChild(BankRows.CreateAmount(contract.Reward, BlankietStyleClass.MoneyIn));
+        column.AddChild(top);
+
+        if (contract.Description.Length > 0)
+        {
+            var description = new RichTextLabel { HorizontalExpand = true, StyleClasses = { BlankietStyleClass.Body } };
+            description.SetMessage(FormattedMessage.FromUnformatted(contract.Description), BlankietColors.Text);
+            column.AddChild(description);
+        }
+
+        var status = contract.TakerName is { } taker
+            ? Loc.GetString("nanobank-contract-status-taken", ("poster", contract.PosterName), ("taker", taker))
+            : Loc.GetString("nanobank-contract-status-open", ("poster", contract.PosterName));
+        column.AddChild(new Label { Text = status, StyleClasses = { BlankietStyleClass.Muted }, ClipText = true });
+
+        var buttons = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 8, Margin = new Thickness(0, 4, 0, 0) };
+        var open = contract.Status == BankContractStatus.Open;
+        if (contract.Mine && open)
+            AddContractButton(buttons, contract, BankContractAction.Cancel, "nanobank-contract-cancel", false);
+        if (contract.Mine && !open)
+            AddContractButton(buttons, contract, BankContractAction.Confirm, "nanobank-contract-confirm", true);
+        if (!contract.Mine && open)
+            AddContractButton(buttons, contract, BankContractAction.Take, "nanobank-contract-take", true);
+        if (contract.TakenByMe)
+            AddContractButton(buttons, contract, BankContractAction.Abandon, "nanobank-contract-abandon", false);
+
+        // The arbiter settles disputes between other people only.
+        if (arbiter && !contract.Mine && !contract.TakenByMe)
+        {
+            if (!open)
+                AddContractButton(buttons, contract, BankContractAction.PayTaker, "nanobank-contract-pay-taker", false);
+            AddContractButton(buttons, contract, BankContractAction.RefundPoster, "nanobank-contract-refund-poster", false);
+        }
+
+        if (buttons.ChildCount > 0)
+            column.AddChild(buttons);
+
+        var panel = new PanelContainer { StyleClasses = { BlankietStyleClass.Stub }, HorizontalExpand = true };
+        panel.AddChild(column);
+        return panel;
+    }
+
+    private void AddContractButton(BoxContainer buttons, BankContractEntry contract, BankContractAction action, LocId text, bool primary)
+    {
+        var button = new Button
+        {
+            Text = Loc.GetString(text),
+            StyleClasses = { primary ? BlankietStyleClass.ButtonBank : BlankietStyleClass.ButtonSecondary },
+        };
+        var id = contract.Id;
+        var revision = contract.Revision;
+        button.OnPressed += _ => OnContractAction?.Invoke(id, revision, action);
+        buttons.AddChild(button);
     }
 
     private void UpdateShop(NanoBankUiState state)
@@ -355,12 +512,7 @@ public sealed partial class NanoBankUiFragment : BoxContainer
             VerticalAlignment = VAlignment.Center,
             ClipText = true,
         });
-        content.AddChild(new Label
-        {
-            Text = Loc.GetString("nanobank-shop-price", ("price", _catalog.GetPrice(_station, product))),
-            StyleClasses = { BlankietStyleClass.Mono },
-            VerticalAlignment = VAlignment.Center,
-        });
+        content.AddChild(BankRows.CreateAmount(_catalog.GetPrice(_station, product), BlankietStyleClass.BankFigure));
 
         var row = new ContainerButton
         {

@@ -9,8 +9,6 @@ nanobank-transfer-button = Send
 nanobank-tab-account = Account
 nanobank-tab-shop = Shopping
 
-nanobank-login-header = Log in
-nanobank-login-account = Account { $number }
 nanobank-login-button = Log in
 nanobank-login-attempts = Attempts left before the lock: { $attempts }
 nanobank-login-locked = Locked until { $time }.
@@ -41,7 +39,7 @@ nanobank-cash-hint = Cash is withdrawn and paid in at an ATM.
 nanobank-shop-hint = Cargo delivers the crate. No refunds.
 nanobank-shop-search-placeholder = Search
 nanobank-shop-category-all = All
-nanobank-shop-price = { $price } spesos
+nanobank-currency = spesos
 nanobank-shop-empty = Nothing matches the search.
 nanobank-shop-reason-placeholder = Reason (optional)
 nanobank-shop-pay-button = Pay { $price } spesos
@@ -103,3 +101,12 @@ nanobank-error-fixed-salary = Central Command sets this salary.
 nanobank-error-advance-outstanding = The previous advance isn't paid back yet.
 nanobank-error-department-short = The department has too little money for that.
 nanobank-error-unknown = The operation failed.
+
+nanobank-notification-transfer-in = Incoming transfer: +{ $amount } spesos from { $counterparty }.
+nanobank-notification-salary = { $percent ->
+    [100] Payday: +{ $amount } spesos ({ $counterparty }).
+    *[other] Payday: +{ $amount } spesos ({ $counterparty }, { $percent }% of the salary).
+}
+nanobank-notification-bonus = Bonus: +{ $amount } spesos from { $counterparty }.
+nanobank-notification-contract-reward = Contract reward "{ $counterparty }": +{ $amount } spesos.
+nanobank-notification-card-sale = Card payment received: +{ $amount } spesos from { $counterparty }.

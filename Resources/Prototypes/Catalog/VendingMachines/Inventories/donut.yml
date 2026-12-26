@@ -6,6 +6,6 @@
     FoodDonutPink: 3
     FoodDonutBungo: 3
   contrabandInventory:
-    FoodBagel: 2
-    FoodBagelPoppy: 2
+    FoodBagelVended: 2 # Polonium: copy with a fixed cargo price, the cooked one sells for its reagents
+    FoodBagelPoppyVended: 2 # Polonium: copy with a fixed cargo price, the cooked one sells for its reagents
     FoodDonutPoison: 1

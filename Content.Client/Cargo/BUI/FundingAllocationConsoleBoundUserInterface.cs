@@ -1,4 +1,5 @@
 using Content.Client.Cargo.UI;
+using Content.Shared._Polonium.Economy; // Polonium
 using Content.Shared.Cargo.Components;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
@@ -21,7 +22,23 @@ public sealed class FundingAllocationConsoleBoundUserInterface(EntityUid owner, 
         {
             SendMessage(new SetFundingAllocationBuiMessage(dicts, primary, lockbox));
         };
+
+        // Polonium: the accounts tab
+        _menu.SetOwner(Owner);
+        _menu.AccountsPanel.SendMessagesWith(SendMessage);
+        _menu.OnAccountsRefresh += () => SendMessage(new AccountingConsoleRefreshMessage());
+        // Polonium end
     }
+
+    // Polonium: each user gets their own accounts, so they come as a message instead of the state
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
+    {
+        base.ReceiveMessage(message);
+
+        if (message is AccountingConsoleStateMessage accounts)
+            _menu?.UpdateAccountsState(accounts.State);
+    }
+    // Polonium end
 
     protected override void UpdateState(BoundUserInterfaceState message)
     {

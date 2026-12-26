@@ -910,14 +910,16 @@
 
 - type: entity
   id: ComputerCargoOrders
-  parent: BaseComputerAiAccess
+  parent: [ BaseComputerAiAccess, BaseAccountingConsole ] # Polonium: department heads manage their people's accounts here
   name: cargo request computer
   description: Used to order supplies and approve requests.
   components:
   - type: ComputerVisuals
     stateScreen: request
   - type: CargoOrderConsole
-    accountActionAccess: [ "Quartermaster" ] # Polonium: only the head withdraws or transfers funds, and nobody can lift the transfer limit
+    accountActionAccess: [ "Quartermaster", "HeadOfPersonnel" ] # Polonium: only the head (or the HoP) withdraws or transfers funds, and nobody can lift the transfer limit
+  - type: AccountingConsole # Polonium: the accounts tab shows this department's people
+    department: Cargo
   - type: ActiveRadio
     channels:
     - Supply
@@ -949,6 +951,7 @@
   - type: GuideHelp
     guides:
     - Cargo
+    - Economy # Polonium: department accounts
 
 # Request console variants.
 - type: entity
@@ -962,8 +965,10 @@
   - type: CargoOrderConsole
     account: Engineering
     announcementChannel: Engineering
-    accountActionAccess: [ "ChiefEngineer" ] # Polonium: only the head withdraws or transfers funds, and nobody can lift the transfer limit
+    accountActionAccess: [ "ChiefEngineer", "HeadOfPersonnel" ] # Polonium: only the head (or the HoP) withdraws or transfers funds, and nobody can lift the transfer limit
     mode: SendToPrimary
+  - type: AccountingConsole # Polonium: the accounts tab shows this department's people
+    department: Engineering
   - type: ActiveRadio
     channels:
     - Engineering
@@ -986,8 +991,10 @@
   - type: CargoOrderConsole
     account: Medical
     announcementChannel: Medical
-    accountActionAccess: [ "ChiefMedicalOfficer" ] # Polonium: only the head withdraws or transfers funds, and nobody can lift the transfer limit
+    accountActionAccess: [ "ChiefMedicalOfficer", "HeadOfPersonnel" ] # Polonium: only the head (or the HoP) withdraws or transfers funds, and nobody can lift the transfer limit
     mode: SendToPrimary
+  - type: AccountingConsole # Polonium: the accounts tab shows this department's people
+    department: Medical
   - type: ActiveRadio
     channels:
     - Medical
@@ -1010,8 +1017,10 @@
   - type: CargoOrderConsole
     account: Science
     announcementChannel: Science
-    accountActionAccess: [ "ResearchDirector" ] # Polonium: only the head withdraws or transfers funds, and nobody can lift the transfer limit
+    accountActionAccess: [ "ResearchDirector", "HeadOfPersonnel" ] # Polonium: only the head (or the HoP) withdraws or transfers funds, and nobody can lift the transfer limit
     mode: SendToPrimary
+  - type: AccountingConsole # Polonium: the accounts tab shows this department's people
+    department: Science
   - type: ActiveRadio
     channels:
     - Science
@@ -1033,8 +1042,10 @@
   - type: CargoOrderConsole
     account: Security
     announcementChannel: Security
-    accountActionAccess: [ "HeadOfSecurity" ] # Polonium: only the head withdraws or transfers funds, and nobody can lift the transfer limit
+    accountActionAccess: [ "HeadOfSecurity", "HeadOfPersonnel" ] # Polonium: only the head (or the HoP) withdraws or transfers funds, and nobody can lift the transfer limit
     mode: SendToPrimary
+  - type: AccountingConsole # Polonium: the accounts tab shows this department's people
+    department: Security
   - type: ActiveRadio
     channels:
     - Security
@@ -1058,6 +1069,8 @@
     announcementChannel: Service
     accountActionAccess: [ "HeadOfPersonnel" ] # Polonium: only the head withdraws or transfers funds, and nobody can lift the transfer limit
     mode: SendToPrimary
+  - type: AccountingConsole # Polonium: the accounts tab shows this department's people
+    department: Service
   - type: ActiveRadio
     channels:
     - Service
@@ -1100,7 +1113,7 @@
     - Cargo
 
 - type: entity
-  parent: BaseComputerAiAccess
+  parent: [ BaseComputerAiAccess, BaseAccountingConsole ] # Polonium: the accounts tab for the Head of Personnel
   id: ComputerFundingAllocation
   name: funding allocation computer
   description: Terminal for controlling the distribution of funds and pay to departments.

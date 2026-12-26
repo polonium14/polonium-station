@@ -1,0 +1,29 @@
+nanobank-tab-contracts = Contracts
+nanobank-contracts-hint = Paid tasks for the crew. The reward leaves your account at once and goes to whoever does the job when you confirm it. Minimum {$min} spesos.
+nanobank-contract-title-placeholder = What needs doing
+nanobank-contract-description-placeholder = Details (optional)
+nanobank-contract-reward-placeholder = Reward
+nanobank-contract-post-button = Post
+nanobank-contracts-empty = No contracts on the board.
+nanobank-contract-status-open = Posted by {$poster} · open
+nanobank-contract-status-taken = Posted by {$poster} · taken by {$taker}
+nanobank-contract-cancel = Withdraw
+nanobank-contract-confirm = Confirm and pay
+nanobank-contract-take = Take it
+nanobank-contract-abandon = Give up
+nanobank-contract-pay-taker = Pay the taker
+nanobank-contract-refund-poster = Refund the poster
+nanobank-popup-contract-posted = Contract posted.
+
+nanobank-history-contract-posted = Contract posted: {$counterparty}
+nanobank-history-contract-refunded = Contract reward returned: {$counterparty}
+nanobank-history-contract-reward = Contract done: {$counterparty}
+
+contract-board-error-no-title = Write what needs doing.
+contract-board-error-too-long = The contract is too long.
+contract-board-error-min-reward = The reward is too low.
+contract-board-error-too-many = You have too many unfinished contracts.
+contract-board-error-too-many-department = The department has too many unfinished contracts.
+contract-board-error-gone = This contract is no longer on the board.
+contract-board-error-changed = This contract changed in the meantime. Check who has it now.
+contract-board-error-not-allowed = You can't do that with this contract.

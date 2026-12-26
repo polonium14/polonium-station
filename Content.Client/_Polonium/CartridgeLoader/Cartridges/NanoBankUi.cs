@@ -22,6 +22,8 @@ public sealed partial class NanoBankUi : UIFragment
         _fragment.OnTransfer += (number, amount) => Send(new NanoBankTransferMessage(number, amount), userInterface);
         _fragment.OnOrder += (product, reason) => Send(new NanoBankOrderMessage(product, reason), userInterface);
         _fragment.OnPayFine += fine => Send(new NanoBankPayFineMessage(fine), userInterface);
+        _fragment.OnContractPost += (title, description, reward) => Send(new NanoBankContractPostMessage(title, description, reward), userInterface);
+        _fragment.OnContractAction += (contract, revision, action) => Send(new NanoBankContractActionMessage(contract, revision, action), userInterface);
     }
 
     public override void UpdateState(BoundUserInterfaceState state)

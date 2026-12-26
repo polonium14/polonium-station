@@ -1,21 +1,27 @@
+# The accounts part of a console: which head manages which department. The ID cards the user carries decide.
+# Department request consoles have it too, as a tab of their screen, because not every department has room
+# for an accounting computer. They set a department and list only its people.
 - type: entity
-  parent: BaseComputerAiAccess
-  id: ComputerAccounting
-  name: accounting computer
-  description: Terminal for managing the crew's personal accounts. Insert an ID card with access to change salaries, freeze accounts and pay advances.
+  abstract: true
+  id: BaseAccountingConsole
   components:
   - type: AccountingConsole
-    idSlot:
-      name: accounting-console-id-slot
-      ejectSound: /Audio/Machines/id_swipe.ogg
-      insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
-      ejectOnBreak: true
-      swap: false
-      whitelist:
-        components:
-        - IdCard
-  - type: AccessReader
-    access: [["HeadOfPersonnel"]]
+    departmentAccess:
+      ChiefEngineer: Engineering
+      ChiefMedicalOfficer: Medical
+      HeadOfSecurity: Security
+      ResearchDirector: Science
+      Quartermaster: Cargo
+  - type: GuideHelp
+    guides:
+    - Economy
+
+- type: entity
+  parent: [ BaseComputerAiAccess, BaseAccountingConsole ]
+  id: ComputerAccounting
+  name: accounting computer
+  description: Terminal for managing the crew's personal accounts. Carry an ID card with access to change salaries, freeze accounts and pay advances.
+  components:
   - type: ActivatableUI
     key: enum.AccountingConsoleUiKey.Key
   - type: UserInterface
@@ -29,18 +35,10 @@
     stateKeys: id_key
   - type: Computer
     board: AccountingComputerCircuitboard
-  - type: GuideHelp
-    guides:
-    - Economy
   - type: PointLight
     radius: 1.5
     energy: 4.0
     color: "#3c5eb5"
-  - type: ItemSlots
-  - type: ContainerContainer
-    containers:
-      board: !type:Container
-      AccountingConsole-id: !type:ContainerSlot
 
 - type: entity
   parent: ComputerAccounting

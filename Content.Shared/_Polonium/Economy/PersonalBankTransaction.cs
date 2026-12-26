@@ -46,4 +46,8 @@ public enum PersonalBankTransactionKind : byte
     FineExpired,
     AdminUnlock,
     IntakeBonus,
+    Bonus,
+    ContractPosted,
+    ContractRefunded,
+    ContractReward,
 }

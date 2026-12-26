@@ -33,7 +33,7 @@
     materialComposition:
       Steel: 100
   - type: StaticPrice
-    price: 22
+    price: 16 # Polonium: was 22, cheaper so the paid YouTool can sell tools cheap without arbitrage
   - type: Prying
   - type: Sprite
     sprite: Objects/Tools/crowbar.rsi
