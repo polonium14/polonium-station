@@ -25,7 +25,7 @@ Można znać tylko jeden styl. Changelingi nie nauczą się żadnego.
 <Box>
   <GuideEntityEmbed Entity="CQCManual"/>
 </Box>
-Styl agentów Syndykatu, który męczy i przewraca. Szef Kuchni też go zna, ale tylko w pobliżu swojej kuchni. Każde pchnięcie dodatkowo męczy ofiarę.
+Styl agentów Syndykatu, który męczy i przewraca. Szef Kuchni też go zna, ale tylko w pobliżu swojej kuchni i bez skręcania karku. Oba ograniczenia znosi przeczytanie podręcznika. Każde pchnięcie dodatkowo męczy ofiarę.
 
 - Kopniak: [color=#ff5555]Cios, Cios[/color]. Odrzuca. Leżącą i wyczerpaną osobę usypia.
 - Powalenie: [color=#ffcc44]Chwyt[/color], [color=#ff5555]Cios[/color]. Przewraca stojącą osobę.

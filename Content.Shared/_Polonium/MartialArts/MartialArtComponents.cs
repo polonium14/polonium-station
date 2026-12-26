@@ -24,7 +24,7 @@ public sealed partial class MartialArtsKnowledgeComponent : Component
     public ProtoId<MartialArtPrototype> Style;
 
     /// <summary>
-    /// The style works only near the place where chefs start the shift.
+    /// The style works only near the place where chefs start the shift, and it cannot snap necks.
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool KitchenBound;

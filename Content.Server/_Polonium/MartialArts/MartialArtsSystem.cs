@@ -186,7 +186,8 @@ public sealed partial class MartialArtsSystem : SharedMartialArtsSystem
         if (type != ComboAttackType.Harm)
             return false;
 
-        if (style.NeckSnap && CanSnapNeck(ent, target) && _threshold.TryGetDeadThreshold(target, out var lethal))
+        // Chefs know the style for free, so they have to read the manual before they can kill with it.
+        if (style.NeckSnap && !ent.Comp.KitchenBound && CanSnapNeck(ent, target) && _threshold.TryGetDeadThreshold(target, out var lethal))
         {
             StopPull(target, ent);
             _damageable.TryChangeDamage(target,

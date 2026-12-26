@@ -386,6 +386,16 @@ public sealed class MartialArtsTest : GameTest
             Grab(GrabStage.Suffocate);
             SEntMan.System<SharedStaminaSystem>().TakeStaminaDamage(_target, 200f);
             SEntMan.EnsureComponent<TargetingComponent>(_user).Target = TargetBodyPart.Head;
+
+            // Chefs cannot do it until they read the manual, not even in the kitchen.
+            var knowledge = SEntMan.GetComponent<MartialArtsKnowledgeComponent>(_user);
+            SEntMan.SpawnAtPosition("SpawnPointChef", _origin);
+            knowledge.KitchenBound = true;
+            Attack(ComboAttackType.Harm);
+            Assert.That(MobState.IsDead(_target), Is.False, "A chef should not snap necks");
+
+            knowledge.KitchenBound = false;
+            knowledge.LastAttacks.Clear();
             Attack(ComboAttackType.Harm);
             Assert.That(MobState.IsDead(_target), "A snapped neck should kill");
         });
