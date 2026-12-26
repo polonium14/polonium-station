@@ -919,7 +919,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -0.4565451,1.1112306
-    - type: ActiveUserInterface
     - type: ContainerContainer
       containers:
         storagebase: !type:Container
@@ -932,10 +931,6 @@ entities:
         135:
           position: 0,0
           _rotation: South
-    - type: UserInterface
-      actors:
-        enum.StorageUiKey.Key:
-        - invalid
 - proto: CableApcExtension
   entities:
   - uid: 137
