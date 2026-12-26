@@ -1,0 +1,17 @@
+popup-grab-soft-target = { CAPITALIZE($puller) } lekko cię chwyta.
+popup-grab-hard-target = { CAPITALIZE($puller) } mocno cię chwyta.
+popup-grab-suffocate-target = { CAPITALIZE($puller) } zaczyna cię dusić!
+popup-grab-no-target = { CAPITALIZE($puller) } puszcza cię.
+popup-grab-soft-self = Lekko trzymasz cel: { $target }.
+popup-grab-hard-self = Mocno trzymasz cel: { $target }.
+popup-grab-suffocate-self = Dusisz cel: { $target }.
+popup-grab-no-self = Puszczasz cel: { $target }.
+popup-grab-soft-others = { CAPITALIZE($puller) } lekko chwyta cel: { $target }.
+popup-grab-hard-others = { CAPITALIZE($puller) } mocno chwyta cel: { $target }.
+popup-grab-suffocate-others = { CAPITALIZE($puller) } zaczyna dusić cel: { $target }!
+popup-grab-no-others = { CAPITALIZE($puller) } puszcza cel: { $target }.
+popup-grab-release-fail-self = Próbujesz się wyrwać.
+popup-grab-release-success-self = Wyrywasz się z chwytu!
+popup-grab-release-success-puller = { CAPITALIZE($target) } wyrywa się!
+popup-grabbed-cant-speak = Nie możesz złapać tchu!
+popup-grab-need-hand = Potrzebujesz wolnej ręki!

@@ -1,0 +1,10 @@
+ent-CQCManual = stary podręcznik
+    .desc = Mały, czarny podręcznik. Są w nim rysunkowe instrukcje taktycznej walki wręcz.
+ent-SleepingCarpScroll = tajemniczy zwój
+    .desc = Zwój pełen dziwnych znaków. Wygląda na rysunki jakiejś sztuki walki.
+ent-ClothingBeltCorporateJudo = pas judo korporacyjnego
+    .desc = Uczy noszącego Judo Korporacyjnego NT.
+ent-ClothingHandsGlovesKravMaga = rękawice Krav Maga
+    .desc = Dzięki nanochipom te rękawice uczą cię Krav Magi, dopóki je nosisz.
+ent-MartialArtsSlowdownStatusEffect = oszołomienie
+    .desc = { ent-StatusEffectSlowdown.desc }
