@@ -19,6 +19,7 @@ using Content.Shared.Atmos;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.GameTicking;
+using Content.Shared.GameTicking.Prototypes;
 using Content.Shared.Implants.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
@@ -588,6 +589,9 @@ public sealed class InfiltratorTest : GameTest
         await Pair.WaitCommand($"forcepreset {preset}");
         await RunTicksSync(10);
         Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.InRound));
+
+        // The round has started, and a forced preset would leak into the next test that gets this pooled server.
+        await Server.WaitPost(() => ticker.SetGamePreset((GamePresetPrototype?) null));
 
         Entity<InfiltratorRuleComponent> rule = default;
         await Server.WaitPost(() =>
