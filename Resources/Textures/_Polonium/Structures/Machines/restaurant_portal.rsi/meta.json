@@ -1,0 +1,36 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from tgstation (icons/obj/machines/restaurant_portal.dmi), by MrDoomBringer (added by Qustinnus) at commit https://github.com/tgstation/tgstation/commit/dc78e93543. Copied through https://github.com/aq33/AquilaStation and converted to RSI.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "thought_bubble"
+        },
+        {
+            "name": "eating_zone"
+        },
+        {
+            "name": "portal",
+            "delays": [
+                [
+                    0.1,
+                    0.1,
+                    0.1
+                ]
+            ]
+        },
+        {
+            "name": "portal_door"
+        },
+        {
+            "name": "restaurant"
+        },
+        {
+            "name": "bar"
+        }
+    ]
+}

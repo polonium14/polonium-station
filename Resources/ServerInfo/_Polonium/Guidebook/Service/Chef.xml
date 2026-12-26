@@ -19,6 +19,8 @@ Facet musi jeść, a zadaniem kucharza jest upewnienie się, że ludzie mają co
 
 Przede wszystkim musisz zapoznać się z kuchnią i dostępnymi narzędziami.
 
+Mało gości? Otwórz lokal dla [textlink="robotów turystów" link="RobotTourists"], którzy zamawiają dania i płacą gotówką.
+
 <Box>
 <GuideEntityEmbed Entity="KitchenKnife"/>
 <GuideEntityEmbed Entity="LargeBeaker"/>

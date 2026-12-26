@@ -1,0 +1,171 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from tgstation (icons/mob/tourists.dmi). Base robots by MrDoomBringer at commit https://github.com/tgstation/tgstation/commit/dc78e93543, japanese by tralezab at https://github.com/tgstation/tgstation/commit/c38b4d9109, mexican by ArcaneMusic at https://github.com/tgstation/tgstation/commit/1f9b1ebae0, defect by tralezab at https://github.com/tgstation/tgstation/commit/67e8fafb6b, british by EOBGames and tralezab at https://github.com/tgstation/tgstation/commit/05edacb324, mothbot by MrDoomBringer (added by Mothblocks) at https://github.com/tgstation/tgstation/commit/e15be702a9. Copied through https://github.com/aq33/AquilaStation (aquila/icons/mob/tourists.dmi) and converted to RSI.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "amerifat",
+            "directions": 4
+        },
+        {
+            "name": "amerifat_features",
+            "directions": 4
+        },
+        {
+            "name": "amerifat_clothes",
+            "directions": 4
+        },
+        {
+            "name": "italian",
+            "directions": 4
+        },
+        {
+            "name": "italian_features",
+            "directions": 4
+        },
+        {
+            "name": "italian_godfather",
+            "directions": 4
+        },
+        {
+            "name": "italian_pison",
+            "directions": 4
+        },
+        {
+            "name": "french",
+            "directions": 4
+        },
+        {
+            "name": "french_features",
+            "directions": 4
+        },
+        {
+            "name": "french_fit",
+            "directions": 4
+        },
+        {
+            "name": "french_flag",
+            "directions": 4
+        },
+        {
+            "name": "japanese",
+            "directions": 4
+        },
+        {
+            "name": "japanese_features",
+            "directions": 4
+        },
+        {
+            "name": "japanese_animes",
+            "directions": 4
+        },
+        {
+            "name": "japanese_salary",
+            "directions": 4
+        },
+        {
+            "name": "mexican",
+            "directions": 4
+        },
+        {
+            "name": "mexican_features",
+            "directions": 4,
+            "delays": [
+                [
+                    0.1,
+                    0.1,
+                    0.1
+                ],
+                [
+                    0.1,
+                    0.1,
+                    0.1
+                ],
+                [
+                    0.1,
+                    0.1,
+                    0.1
+                ],
+                [
+                    0.1,
+                    0.1,
+                    0.1
+                ]
+            ]
+        },
+        {
+            "name": "mexican_poncho",
+            "directions": 4
+        },
+        {
+            "name": "mothbot",
+            "directions": 4
+        },
+        {
+            "name": "mothbot_features",
+            "directions": 4
+        },
+        {
+            "name": "mothbot_jetpack",
+            "directions": 4,
+            "delays": [
+                [
+                    0.1,
+                    0.1
+                ],
+                [
+                    0.1,
+                    0.1
+                ],
+                [
+                    0.1,
+                    0.1
+                ],
+                [
+                    0.1,
+                    0.1
+                ]
+            ]
+        },
+        {
+            "name": "mothbot_clothes",
+            "directions": 4
+        },
+        {
+            "name": "defect",
+            "directions": 4
+        },
+        {
+            "name": "defect_features",
+            "directions": 4
+        },
+        {
+            "name": "defect_wires",
+            "directions": 4
+        },
+        {
+            "name": "defect_bad_takes",
+            "directions": 4
+        },
+        {
+            "name": "british",
+            "directions": 4
+        },
+        {
+            "name": "british_features",
+            "directions": 4
+        },
+        {
+            "name": "british_gentleman",
+            "directions": 4
+        },
+        {
+            "name": "british_bobby",
+            "directions": 4
+        }
+    ]
+}

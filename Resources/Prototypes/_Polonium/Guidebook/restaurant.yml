@@ -1,0 +1,4 @@
+- type: guideEntry
+  id: RobotTourists
+  name: guide-entry-robot-tourists
+  text: "/ServerInfo/_Polonium/Guidebook/Service/RobotTourists.xml"

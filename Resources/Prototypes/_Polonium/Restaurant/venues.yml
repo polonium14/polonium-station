@@ -1,0 +1,33 @@
+- type: restaurantVenue
+  id: Restaurant
+  name: restaurant-venue-restaurant
+  customers:
+    TouristAmerican: 50
+    TouristItalian: 30
+    TouristFrench: 30
+    TouristMexican: 30
+    TouristJapanese: 30
+    TouristPolish: 30
+    TouristSalaryman: 20
+    TouristBobby: 20
+    TouristGentleman: 20
+    TouristMoth: 1
+    TouristMalfunction: 1
+
+# Drinks are quicker to make than dishes, so guests come more often.
+- type: restaurantVenue
+  id: Bar
+  name: restaurant-venue-bar
+  minGuestDelay: 40
+  maxGuestDelay: 60
+  customers:
+    TouristAmerican: 50
+    TouristItalian: 30
+    TouristFrench: 30
+    TouristMexican: 30
+    TouristJapanese: 30
+    TouristPolish: 30
+    TouristSalaryman: 20
+    TouristBobby: 20
+    TouristGentleman: 20
+    TouristMalfunction: 1

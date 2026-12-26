@@ -1,0 +1,502 @@
+# What robot tourists order and how many spesos they leave for it. A price is never higher than the price of the
+# same item in paid vending machines (vending_prices.yml), so nobody earns by carrying food from a machine to a table.
+# RestaurantPrototypeTest checks that, and that every dish has a recipe.
+
+- type: restaurantOrder
+  id: TouristCrayonRed
+  price: 5
+  item: CrayonRed
+
+- type: restaurantOrder
+  id: TouristCrayonOrange
+  price: 5
+  item: CrayonOrange
+
+- type: restaurantOrder
+  id: TouristCrayonYellow
+  price: 5
+  item: CrayonYellow
+
+- type: restaurantOrder
+  id: TouristCrayonGreen
+  price: 5
+  item: CrayonGreen
+
+- type: restaurantOrder
+  id: TouristCrayonBlue
+  price: 5
+  item: CrayonBlue
+
+- type: restaurantOrder
+  id: TouristCrayonPurple
+  price: 5
+  item: CrayonPurple
+
+- type: restaurantOrder
+  id: TouristFoodBreadBaguette
+  price: 10
+  item: FoodBreadBaguette
+
+- type: restaurantOrder
+  id: TouristFoodBreadGarlicSlice
+  price: 10
+  item: FoodBreadGarlicSlice
+
+- type: restaurantOrder
+  id: TouristFoodMealFries
+  price: 10
+  item: FoodMealFries
+
+- type: restaurantOrder
+  id: TouristFoodMealNachos
+  price: 10
+  item: FoodMealNachos
+
+- type: restaurantOrder
+  id: TouristFoodNoodlesButter
+  price: 10
+  item: FoodNoodlesButter
+
+- type: restaurantOrder
+  id: TouristFoodPieKremowka
+  price: 10
+  item: FoodPieKremowka
+
+- type: restaurantOrder
+  id: TouristFoodSnackPtasieMleczko
+  price: 10
+  item: FoodSnackPtasieMleczko
+
+- type: restaurantOrder
+  id: TouristFoodBreadPlainSlice
+  price: 10
+  item: FoodBreadPlainSlice
+
+- type: restaurantOrder
+  id: TouristFoodTofuSlice
+  price: 10
+  item: FoodTofuSlice
+
+- type: restaurantOrder
+  id: TouristFoodBurgerPlain
+  price: 15
+  item: FoodBurgerPlain
+
+- type: restaurantOrder
+  id: TouristFoodBurgerCheese
+  price: 15
+  item: FoodBurgerCheese
+
+- type: restaurantOrder
+  id: TouristFoodMealFriesCheesy
+  price: 15
+  item: FoodMealFriesCheesy
+
+- type: restaurantOrder
+  id: TouristFoodHotDog
+  price: 15
+  item: FoodHotDog
+
+- type: restaurantOrder
+  id: TouristFoodNoodles
+  price: 15
+  item: FoodNoodles
+
+- type: restaurantOrder
+  id: TouristFoodBakedCroissant
+  price: 15
+  item: FoodBakedCroissant
+
+- type: restaurantOrder
+  id: TouristFoodMealNachosCheesy
+  price: 15
+  item: FoodMealNachosCheesy
+
+- type: restaurantOrder
+  id: TouristFoodMealNachosCuban
+  price: 15
+  item: FoodMealNachosCuban
+
+- type: restaurantOrder
+  id: TouristFoodTacoBeef
+  price: 15
+  item: FoodTacoBeef
+
+- type: restaurantOrder
+  id: TouristFoodTacoChicken
+  price: 15
+  item: FoodTacoChicken
+
+- type: restaurantOrder
+  id: TouristFoodBakedGrilledCheeseSandwich
+  price: 15
+  item: FoodBakedGrilledCheeseSandwich
+
+- type: restaurantOrder
+  id: TouristFoodBakedMuffinBerry
+  price: 15
+  item: FoodBakedMuffinBerry
+
+- type: restaurantOrder
+  id: TouristFoodBakedDumplings
+  price: 15
+  item: FoodBakedDumplings
+
+- type: restaurantOrder
+  id: TouristFoodMealSashimi
+  price: 15
+  item: FoodMealSashimi
+
+- type: restaurantOrder
+  id: TouristFoodRiceEgg
+  price: 15
+  item: FoodRiceEgg
+
+- type: restaurantOrder
+  id: TouristFoodSoupTomato
+  price: 15
+  item: FoodSoupTomato
+
+- type: restaurantOrder
+  id: TouristFoodSoupMushroom
+  price: 15
+  item: FoodSoupMushroom
+
+- type: restaurantOrder
+  id: TouristFoodTinPeachesMaint
+  price: 15
+  item: FoodTinPeachesMaint
+
+- type: restaurantOrder
+  id: TouristFoodBurgerBacon
+  price: 25
+  item: FoodBurgerBacon
+
+- type: restaurantOrder
+  id: TouristFoodPieApple
+  price: 25
+  item: FoodPieApple
+
+- type: restaurantOrder
+  id: TouristFoodPiePumpkin
+  price: 25
+  item: FoodPiePumpkin
+
+- type: restaurantOrder
+  id: TouristFoodPieMeat
+  price: 25
+  item: FoodPieMeat
+
+- type: restaurantOrder
+  id: TouristFoodPieClafoutis
+  price: 25
+  item: FoodPieClafoutis
+
+- type: restaurantOrder
+  id: TouristFoodNoodlesMeatball
+  price: 25
+  item: FoodNoodlesMeatball
+
+- type: restaurantOrder
+  id: TouristFoodPizzaMargherita
+  price: 25
+  item: FoodPizzaMargherita
+
+- type: restaurantOrder
+  id: TouristFoodPizzaMushroom
+  price: 25
+  item: FoodPizzaMushroom
+
+- type: restaurantOrder
+  id: TouristFoodSoupOnion
+  price: 25
+  item: FoodSoupOnion
+
+- type: restaurantOrder
+  id: TouristFoodSoupVegetable
+  price: 25
+  item: FoodSoupVegetable
+
+- type: restaurantOrder
+  id: TouristFoodRicePork
+  price: 25
+  item: FoodRicePork
+
+- type: restaurantOrder
+  id: TouristFoodRicePudding
+  price: 25
+  item: FoodRicePudding
+
+- type: restaurantOrder
+  id: TouristFoodNoodlesChowmein
+  price: 25
+  item: FoodNoodlesChowmein
+
+- type: restaurantOrder
+  id: TouristFoodMealEnchiladas
+  price: 25
+  item: FoodMealEnchiladas
+
+- type: restaurantOrder
+  id: TouristFoodTacoBeefSupreme
+  price: 25
+  item: FoodTacoBeefSupreme
+
+- type: restaurantOrder
+  id: TouristFoodSoupZurek
+  price: 25
+  item: FoodSoupZurek
+
+- type: restaurantOrder
+  id: TouristFoodGolabki
+  price: 25
+  item: FoodGolabki
+
+- type: restaurantOrder
+  id: TouristFoodBreakfastEnglish
+  price: 25
+  item: FoodBreakfastEnglish
+
+- type: restaurantOrder
+  id: TouristFoodBreakfastAmerican
+  price: 25
+  item: FoodBreakfastAmerican
+
+- type: restaurantOrder
+  id: TouristFoodMealQueso
+  price: 25
+  item: FoodMealQueso
+
+- type: restaurantOrder
+  id: TouristFoodPizzaVegetable
+  price: 40
+  item: FoodPizzaVegetable
+
+- type: restaurantOrder
+  id: TouristFoodPizzaMeat
+  price: 40
+  item: FoodPizzaMeat
+
+- type: restaurantOrder
+  id: TouristFoodPizzaPineapple
+  price: 40
+  item: FoodPizzaPineapple
+
+- type: restaurantOrder
+  id: TouristFoodNoodlesCopy
+  price: 40
+  item: FoodNoodlesCopy
+
+- type: restaurantOrder
+  id: TouristFoodSoupBisque
+  price: 40
+  item: FoodSoupBisque
+
+- type: restaurantOrder
+  id: TouristFoodSoupEscargot
+  price: 40
+  item: FoodSoupEscargot
+
+- type: restaurantOrder
+  id: TouristFoodSoupStew
+  price: 40
+  item: FoodSoupStew
+
+- type: restaurantOrder
+  id: TouristFoodMealCubancarp
+  price: 40
+  item: FoodMealCubancarp
+
+- type: restaurantOrder
+  id: TouristFoodTacoFish
+  price: 40
+  item: FoodTacoFish
+
+- type: restaurantOrder
+  id: TouristFoodBurgerSuper
+  price: 40
+  item: FoodBurgerSuper
+
+- type: restaurantOrder
+  id: TouristDrinkBeer
+  price: 5
+  reagent: Beer
+
+- type: restaurantOrder
+  id: TouristDrinkAle
+  price: 5
+  reagent: Ale
+
+- type: restaurantOrder
+  id: TouristDrinkWine
+  price: 5
+  reagent: Wine
+
+- type: restaurantOrder
+  id: TouristDrinkWhiskey
+  price: 5
+  reagent: Whiskey
+
+- type: restaurantOrder
+  id: TouristDrinkTequila
+  price: 5
+  reagent: Tequila
+
+- type: restaurantOrder
+  id: TouristDrinkGin
+  price: 5
+  reagent: Gin
+
+- type: restaurantOrder
+  id: TouristDrinkVodka
+  price: 5
+  reagent: Vodka
+
+- type: restaurantOrder
+  id: TouristDrinkSake
+  price: 5
+  reagent: Sake
+
+- type: restaurantOrder
+  id: TouristDrinkCognac
+  price: 5
+  reagent: Cognac
+
+- type: restaurantOrder
+  id: TouristDrinkCoffee
+  price: 5
+  reagent: Coffee
+
+- type: restaurantOrder
+  id: TouristDrinkGreenTea
+  price: 5
+  reagent: GreenTea
+
+- type: restaurantOrder
+  id: TouristDrinkRum
+  price: 5
+  reagent: Rum
+
+- type: restaurantOrder
+  id: TouristDrinkLemonade
+  price: 7
+  reagent: Lemonade
+
+- type: restaurantOrder
+  id: TouristDrinkCafeLatte
+  price: 7
+  reagent: CafeLatte
+
+- type: restaurantOrder
+  id: TouristDrinkSoyLatte
+  price: 7
+  reagent: SoyLatte
+
+- type: restaurantOrder
+  id: TouristDrinkTea
+  price: 7
+  reagent: Tea
+
+- type: restaurantOrder
+  id: TouristDrinkChampagne
+  price: 7
+  reagent: Champagne
+
+- type: restaurantOrder
+  id: TouristDrinkKetchup
+  price: 7
+  reagent: Ketchup
+
+- type: restaurantOrder
+  id: TouristDrinkGinTonic
+  price: 7
+  reagent: GinTonic
+
+- type: restaurantOrder
+  id: TouristDrinkTequilaSunrise
+  price: 7
+  reagent: TequilaSunrise
+
+- type: restaurantOrder
+  id: TouristDrinkBraveBull
+  price: 7
+  reagent: BraveBull
+
+- type: restaurantOrder
+  id: TouristDrinkMargarita
+  price: 7
+  reagent: Margarita
+
+- type: restaurantOrder
+  id: TouristDrinkManhattan
+  price: 7
+  reagent: Manhattan
+
+- type: restaurantOrder
+  id: TouristDrinkMartini
+  price: 7
+  reagent: Martini
+
+- type: restaurantOrder
+  id: TouristDrinkCubaLibre
+  price: 7
+  reagent: CubaLibre
+
+- type: restaurantOrder
+  id: TouristDrinkScrewdriverCocktail
+  price: 7
+  reagent: ScrewdriverCocktail
+
+- type: restaurantOrder
+  id: TouristDrinkWhiskeyCola
+  price: 7
+  reagent: WhiskeyCola
+
+- type: restaurantOrder
+  id: TouristDrinkBrancaMenta
+  price: 12
+  reagent: BrancaMenta
+
+- type: restaurantOrder
+  id: TouristDrinkMojito
+  price: 12
+  reagent: Mojito
+
+- type: restaurantOrder
+  id: TouristDrinkBetweenTheSheets
+  price: 12
+  reagent: BetweenTheSheets
+
+- type: restaurantOrder
+  id: TouristDrinkB52
+  price: 12
+  reagent: B52
+
+- type: restaurantOrder
+  id: TouristDrinkAlliesCocktail
+  price: 12
+  reagent: AlliesCocktail
+
+- type: restaurantOrder
+  id: TouristDrinkPatron
+  price: 12
+  reagent: Patron
+
+- type: restaurantOrder
+  id: TouristDrinkSpaceLube
+  price: 12
+  reagent: SpaceLube
+
+- type: restaurantOrder
+  id: TouristDrinkAtomicBomb
+  price: 40
+  reagent: AtomicBomb
+
+# The moth eats a piece of clothing like the one worn by whoever opened the venue.
+- type: restaurantOrder
+  id: TouristOpenerClothing
+  price: 60
+  openerSlots:
+    head: 5
+    gloves: 5
+    shoes: 1

@@ -45,4 +45,9 @@ public enum EconomyTotal : byte
     /// Cash paid out by slot machines.
     /// </summary>
     SlotMachinePayouts,
+
+    /// <summary>
+    /// Cash paid by robot tourists in the restaurant and the bar.
+    /// </summary>
+    Tourists,
 }

@@ -24,3 +24,39 @@
   components:
   - type: Flatpack
     entity: Atm
+
+- type: entity
+  parent: BaseFlatpack
+  id: TouristPortalRestaurantFlatpack
+  name: restaurant tourist portal flatpack
+  description: A flatpack used for constructing a restaurant tourist portal.
+  components:
+  - type: Flatpack
+    entity: TouristPortalRestaurant
+
+- type: entity
+  parent: BaseFlatpack
+  id: TouristTerminalRestaurantFlatpack
+  name: restaurant terminal flatpack
+  description: A flatpack used for constructing a restaurant terminal.
+  components:
+  - type: Flatpack
+    entity: TouristTerminalRestaurant
+
+- type: entity
+  parent: BaseFlatpack
+  id: TouristPortalBarFlatpack
+  name: bar tourist portal flatpack
+  description: A flatpack used for constructing a bar tourist portal.
+  components:
+  - type: Flatpack
+    entity: TouristPortalBar
+
+- type: entity
+  parent: BaseFlatpack
+  id: TouristTerminalBarFlatpack
+  name: bar terminal flatpack
+  description: A flatpack used for constructing a bar terminal.
+  components:
+  - type: Flatpack
+    entity: TouristTerminalBar

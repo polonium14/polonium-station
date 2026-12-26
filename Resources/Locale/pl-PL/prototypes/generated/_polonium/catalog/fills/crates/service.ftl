@@ -6,3 +6,7 @@ ent-CratePaymentTerminal = skrzynia z terminalami płatniczymi
     .desc = Dwa terminale płatnicze do sprzedawania załodze jedzenia, napojów albo usług.
 ent-CrateAtm = skrzynia z bankomatem
     .desc = Skrzynia z bankomatem w środku, żeby załoga miała skąd brać gotówkę.
+ent-CrateTouristRestaurant = skrzynia z restauracją dla robotów turystów
+    .desc = Portal i terminal do podawania posiłków robotom turystom. Stoły i krzesła nie wchodzą w skład zestawu.
+ent-CrateTouristBar = skrzynia z barem dla robotów turystów
+    .desc = Portal i terminal do podawania napojów robotom turystom. Stoły i krzesła nie wchodzą w skład zestawu.

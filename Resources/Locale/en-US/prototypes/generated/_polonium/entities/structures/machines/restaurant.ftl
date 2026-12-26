@@ -1,0 +1,14 @@
+ent-BaseTouristPortal = tourist portal
+    .desc = A bluespace doorway for robot tourists. It needs power and has to be bolted to the floor.
+ent-TouristPortalRestaurant = restaurant tourist portal
+    .desc = Robot tourists come through it to eat in the restaurant. It needs power and has to be bolted to the floor. The restaurant terminal opens it.
+ent-TouristPortalBar = bar tourist portal
+    .desc = Robot tourists come through it to drink in the bar. It needs power and has to be bolted to the floor. The bar terminal opens it.
+ent-BaseTouristTerminal = tourist terminal
+    .desc = Opens and closes a venue for robot tourists and shows what they ordered.
+ent-TouristTerminalRestaurant = restaurant terminal
+    .desc = Opens the restaurant for robot tourists and shows what they ordered. Works with the nearest restaurant portal. Needs kitchen access.
+ent-TouristTerminalBar = bar terminal
+    .desc = Opens the bar for robot tourists and shows what they ordered. Works with the nearest bar portal. Needs bar access.
+ent-RestaurantSeat = seat mark
+    .desc = A holographic mark of a seat for a robot tourist.

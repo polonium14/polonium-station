@@ -62,6 +62,7 @@ economy-round-end-header = [bold]Ekonomia[/bold]
 economy-round-end-salaries = - wypłacone pensje: {$amount} spesos
 economy-round-end-spending = - wydatki w automatach: {$vending} spesos, na zamówienia prywatne: {$orders} spesos, terminalami: {$terminals} spesos
 economy-round-end-slot-machines = - jednoręcy bandyci przyjęli {$stakes} spesos i wypłacili {$payouts} spesos
+economy-round-end-tourists = - roboty turyści zapłacili {$amount} spesos
 economy-round-end-richest-header = - najbogatsi na koniec rundy:
 economy-round-end-richest = {"  "}{$place}. {$name} ({$job}): {$balance} spesos
 economy-round-end-unknown-job = nieznana praca

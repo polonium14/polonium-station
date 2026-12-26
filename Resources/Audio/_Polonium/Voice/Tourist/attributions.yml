@@ -1,0 +1,24 @@
+- files: ["tourist_talk.ogg", "tourist_talk_french.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation, added by Qustinnus. Converted to mono for Polonium Station."
+  source: "https://github.com/tgstation/tgstation/pull/57010"
+
+- files: ["tourist_talk_japanese1.ogg", "tourist_talk_japanese2.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation, added by tralezab and Qustinnus. Converted to mono for Polonium Station."
+  source: "https://github.com/tgstation/tgstation/pull/57305"
+
+- files: ["tourist_talk_mexican.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation, added by ArcaneMusic. Converted to mono for Polonium Station."
+  source: "https://github.com/tgstation/tgstation/pull/57447"
+
+- files: ["tourist_talk_british.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation, by Qustinnus, added by EOBGames. Converted to mono for Polonium Station."
+  source: "https://github.com/tgstation/tgstation/pull/57542"
+
+- files: ["tourist_talk_moth.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation, added by Mothblocks. Converted to mono for Polonium Station."
+  source: "https://github.com/tgstation/tgstation/pull/57563"

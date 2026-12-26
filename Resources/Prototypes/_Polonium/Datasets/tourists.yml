@@ -1,0 +1,395 @@
+- type: localizedDataset
+  id: TouristAmericanNames
+  values:
+    prefix: tourist-american-names-
+    count: 12
+
+- type: localizedDataset
+  id: TouristAmericanFoundSeat
+  values:
+    prefix: tourist-american-found-
+    count: 4
+
+- type: localizedDataset
+  id: TouristAmericanNoSeat
+  values:
+    prefix: tourist-american-noseat-
+    count: 3
+
+- type: localizedDataset
+  id: TouristAmericanWaiting
+  values:
+    prefix: tourist-american-wait-
+    count: 2
+
+- type: localizedDataset
+  id: TouristAmericanHappy
+  values:
+    prefix: tourist-american-happy-
+    count: 3
+
+- type: localizedDataset
+  id: TouristAmericanMad
+  values:
+    prefix: tourist-american-mad-
+    count: 5
+
+- type: localizedDataset
+  id: TouristItalianNames
+  values:
+    prefix: tourist-italian-names-
+    count: 10
+
+- type: localizedDataset
+  id: TouristItalianFoundSeat
+  values:
+    prefix: tourist-italian-found-
+    count: 3
+
+- type: localizedDataset
+  id: TouristItalianNoSeat
+  values:
+    prefix: tourist-italian-noseat-
+    count: 2
+
+- type: localizedDataset
+  id: TouristItalianWaiting
+  values:
+    prefix: tourist-italian-wait-
+    count: 2
+
+- type: localizedDataset
+  id: TouristItalianHappy
+  values:
+    prefix: tourist-italian-happy-
+    count: 3
+
+- type: localizedDataset
+  id: TouristItalianMad
+  values:
+    prefix: tourist-italian-mad-
+    count: 2
+
+- type: localizedDataset
+  id: TouristFrenchNames
+  values:
+    prefix: tourist-french-names-
+    count: 8
+
+- type: localizedDataset
+  id: TouristFrenchFoundSeat
+  values:
+    prefix: tourist-french-found-
+    count: 3
+
+- type: localizedDataset
+  id: TouristFrenchNoSeat
+  values:
+    prefix: tourist-french-noseat-
+    count: 2
+
+- type: localizedDataset
+  id: TouristFrenchWaiting
+  values:
+    prefix: tourist-french-wait-
+    count: 2
+
+- type: localizedDataset
+  id: TouristFrenchHappy
+  values:
+    prefix: tourist-french-happy-
+    count: 3
+
+- type: localizedDataset
+  id: TouristFrenchMad
+  values:
+    prefix: tourist-french-mad-
+    count: 2
+
+- type: localizedDataset
+  id: TouristJapaneseNames
+  values:
+    prefix: tourist-japanese-names-
+    count: 10
+
+- type: localizedDataset
+  id: TouristJapaneseFoundSeat
+  values:
+    prefix: tourist-japanese-found-
+    count: 3
+
+- type: localizedDataset
+  id: TouristJapaneseNoSeat
+  values:
+    prefix: tourist-japanese-noseat-
+    count: 3
+
+- type: localizedDataset
+  id: TouristJapaneseWaiting
+  values:
+    prefix: tourist-japanese-wait-
+    count: 3
+
+- type: localizedDataset
+  id: TouristJapaneseHappy
+  values:
+    prefix: tourist-japanese-happy-
+    count: 3
+
+- type: localizedDataset
+  id: TouristJapaneseMad
+  values:
+    prefix: tourist-japanese-mad-
+    count: 3
+
+- type: localizedDataset
+  id: TouristSalarymanNames
+  values:
+    prefix: tourist-salaryman-names-
+    count: 8
+
+- type: localizedDataset
+  id: TouristSalarymanFoundSeat
+  values:
+    prefix: tourist-salaryman-found-
+    count: 4
+
+- type: localizedDataset
+  id: TouristSalarymanNoSeat
+  values:
+    prefix: tourist-salaryman-noseat-
+    count: 2
+
+- type: localizedDataset
+  id: TouristSalarymanWaiting
+  values:
+    prefix: tourist-salaryman-wait-
+    count: 3
+
+- type: localizedDataset
+  id: TouristSalarymanHappy
+  values:
+    prefix: tourist-salaryman-happy-
+    count: 3
+
+- type: localizedDataset
+  id: TouristSalarymanMad
+  values:
+    prefix: tourist-salaryman-mad-
+    count: 3
+
+- type: localizedDataset
+  id: TouristMexicanNames
+  values:
+    prefix: tourist-mexican-names-
+    count: 10
+
+- type: localizedDataset
+  id: TouristMexicanFoundSeat
+  values:
+    prefix: tourist-mexican-found-
+    count: 4
+
+- type: localizedDataset
+  id: TouristMexicanNoSeat
+  values:
+    prefix: tourist-mexican-noseat-
+    count: 3
+
+- type: localizedDataset
+  id: TouristMexicanWaiting
+  values:
+    prefix: tourist-mexican-wait-
+    count: 2
+
+- type: localizedDataset
+  id: TouristMexicanHappy
+  values:
+    prefix: tourist-mexican-happy-
+    count: 3
+
+- type: localizedDataset
+  id: TouristMexicanMad
+  values:
+    prefix: tourist-mexican-mad-
+    count: 3
+
+- type: localizedDataset
+  id: TouristGentlemanNames
+  values:
+    prefix: tourist-gentleman-names-
+    count: 10
+
+- type: localizedDataset
+  id: TouristGentlemanFoundSeat
+  values:
+    prefix: tourist-gentleman-found-
+    count: 3
+
+- type: localizedDataset
+  id: TouristGentlemanNoSeat
+  values:
+    prefix: tourist-gentleman-noseat-
+    count: 2
+
+- type: localizedDataset
+  id: TouristGentlemanWaiting
+  values:
+    prefix: tourist-gentleman-wait-
+    count: 2
+
+- type: localizedDataset
+  id: TouristGentlemanHappy
+  values:
+    prefix: tourist-gentleman-happy-
+    count: 3
+
+- type: localizedDataset
+  id: TouristGentlemanMad
+  values:
+    prefix: tourist-gentleman-mad-
+    count: 3
+
+- type: localizedDataset
+  id: TouristBobbyNames
+  values:
+    prefix: tourist-bobby-names-
+    count: 8
+
+- type: localizedDataset
+  id: TouristBobbyFoundSeat
+  values:
+    prefix: tourist-bobby-found-
+    count: 3
+
+- type: localizedDataset
+  id: TouristBobbyNoSeat
+  values:
+    prefix: tourist-bobby-noseat-
+    count: 2
+
+- type: localizedDataset
+  id: TouristBobbyWaiting
+  values:
+    prefix: tourist-bobby-wait-
+    count: 2
+
+- type: localizedDataset
+  id: TouristBobbyHappy
+  values:
+    prefix: tourist-bobby-happy-
+    count: 3
+
+- type: localizedDataset
+  id: TouristBobbyMad
+  values:
+    prefix: tourist-bobby-mad-
+    count: 2
+
+- type: localizedDataset
+  id: TouristPolishNames
+  values:
+    prefix: tourist-polish-names-
+    count: 12
+
+- type: localizedDataset
+  id: TouristPolishFoundSeat
+  values:
+    prefix: tourist-polish-found-
+    count: 4
+
+- type: localizedDataset
+  id: TouristPolishNoSeat
+  values:
+    prefix: tourist-polish-noseat-
+    count: 3
+
+- type: localizedDataset
+  id: TouristPolishWaiting
+  values:
+    prefix: tourist-polish-wait-
+    count: 3
+
+- type: localizedDataset
+  id: TouristPolishHappy
+  values:
+    prefix: tourist-polish-happy-
+    count: 4
+
+- type: localizedDataset
+  id: TouristPolishMad
+  values:
+    prefix: tourist-polish-mad-
+    count: 4
+
+- type: localizedDataset
+  id: TouristMothNames
+  values:
+    prefix: tourist-moth-names-
+    count: 8
+
+- type: localizedDataset
+  id: TouristMothFoundSeat
+  values:
+    prefix: tourist-moth-found-
+    count: 3
+
+- type: localizedDataset
+  id: TouristMothNoSeat
+  values:
+    prefix: tourist-moth-noseat-
+    count: 2
+
+- type: localizedDataset
+  id: TouristMothWaiting
+  values:
+    prefix: tourist-moth-wait-
+    count: 3
+
+- type: localizedDataset
+  id: TouristMothHappy
+  values:
+    prefix: tourist-moth-happy-
+    count: 3
+
+- type: localizedDataset
+  id: TouristMothMad
+  values:
+    prefix: tourist-moth-mad-
+    count: 2
+
+- type: localizedDataset
+  id: TouristMalfunctionNames
+  values:
+    prefix: tourist-malfunction-names-
+    count: 8
+
+- type: localizedDataset
+  id: TouristMalfunctionFoundSeat
+  values:
+    prefix: tourist-malfunction-found-
+    count: 3
+
+- type: localizedDataset
+  id: TouristMalfunctionNoSeat
+  values:
+    prefix: tourist-malfunction-noseat-
+    count: 3
+
+- type: localizedDataset
+  id: TouristMalfunctionWaiting
+  values:
+    prefix: tourist-malfunction-wait-
+    count: 4
+
+- type: localizedDataset
+  id: TouristMalfunctionHappy
+  values:
+    prefix: tourist-malfunction-happy-
+    count: 2
+
+- type: localizedDataset
+  id: TouristMalfunctionMad
+  values:
+    prefix: tourist-malfunction-mad-
+    count: 2
