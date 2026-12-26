@@ -388,14 +388,38 @@
 
 - type: alert
   id: Pulled
-  icons: [ /Textures/Interface/Alerts/Pull/pulled.png ]
+  # Polonium: the icons show how firm the grab is
+  icons:
+  - sprite: /Textures/_Polonium/Interface/Alerts/pull.rsi
+    state: pulled
+  - sprite: /Textures/_Polonium/Interface/Alerts/pull.rsi
+    state: grabbed-soft
+  - sprite: /Textures/_Polonium/Interface/Alerts/pull.rsi
+    state: grabbed-hard
+  - sprite: /Textures/_Polonium/Interface/Alerts/pull.rsi
+    state: grabbed-choke
+  minSeverity: 0
+  maxSeverity: 3
+  # Polonium end
   clickEvent: !type:StopBeingPulledAlertEvent
   name: alerts-pulled-name
   description: alerts-pulled-desc
 
 - type: alert
   id: Pulling
-  icons: [ /Textures/Interface/Alerts/Pull/pulling.png ]
+  # Polonium: the icons show how firm the grab is
+  icons:
+  - sprite: /Textures/_Polonium/Interface/Alerts/pull.rsi
+    state: pulling
+  - sprite: /Textures/_Polonium/Interface/Alerts/pull.rsi
+    state: grab-soft
+  - sprite: /Textures/_Polonium/Interface/Alerts/pull.rsi
+    state: grab-hard
+  - sprite: /Textures/_Polonium/Interface/Alerts/pull.rsi
+    state: grab-choke
+  minSeverity: 0
+  maxSeverity: 3
+  # Polonium end
   clickEvent: !type:StopPullingAlertEvent
   name: alerts-pulling-name
   description: alerts-pulling-desc
