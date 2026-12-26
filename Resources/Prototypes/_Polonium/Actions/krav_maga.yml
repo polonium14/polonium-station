@@ -6,9 +6,11 @@
   components:
   - type: Action
     useDelay: 0.5
-    icon:
-      sprite: _Polonium/Actions/kravmaga.rsi
-      state: legsweep
+  - type: Sprite
+    sprite: _Polonium/Actions/kravmaga.rsi
+    layers:
+    - state: legsweep
+      map: [ "enum.ActionVisuals.Icon" ]
   - type: InstantAction
     event: !type:KravMagaActionEvent
   - type: KravMagaAction
@@ -22,9 +24,11 @@
   components:
   - type: Action
     useDelay: 0.5
-    icon:
-      sprite: _Polonium/Actions/kravmaga.rsi
-      state: neckchop
+  - type: Sprite
+    sprite: _Polonium/Actions/kravmaga.rsi
+    layers:
+    - state: neckchop
+      map: [ "enum.ActionVisuals.Icon" ]
   - type: InstantAction
     event: !type:KravMagaActionEvent
   - type: KravMagaAction
@@ -38,9 +42,11 @@
   components:
   - type: Action
     useDelay: 0.5
-    icon:
-      sprite: _Polonium/Actions/kravmaga.rsi
-      state: lungpunch
+  - type: Sprite
+    sprite: _Polonium/Actions/kravmaga.rsi
+    layers:
+    - state: lungpunch
+      map: [ "enum.ActionVisuals.Icon" ]
   - type: InstantAction
     event: !type:KravMagaActionEvent
   - type: KravMagaAction
