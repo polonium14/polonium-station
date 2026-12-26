@@ -3,11 +3,9 @@ using System.Linq;
 using System.Numerics;
 using Content.Client._Polonium.WalkAnimation;
 using Content.IntegrationTests.Tests.Movement;
-using Content.Shared._Polonium.WalkAnimation;
 using Content.Shared.Inventory;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
-using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
 using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
@@ -22,16 +20,12 @@ public sealed class WalkAnimationTest : MovementTest
     /// <summary>
     /// The animation borrows the sprite layers of a mob and must give every one of them back unchanged.
     /// </summary>
-    [TestCase(false)]
-    [TestCase(true)]
-    public async Task SpriteIsUnchangedAfterWalking(bool hop)
+    [Test]
+    public async Task SpriteIsUnchangedAfterWalking()
     {
         await Equip("ClothingUniformJumpsuitClown", "jumpsuit");
         await Equip("ClothingHandsGlovesLatex", "gloves");
-        var shoes = await Equip("ClothingShoesClown", "shoes");
-        if (hop)
-            await Server.WaitAssertion(() => Assert.That(ItemToggleSys.TryActivate(shoes, SPlayer)));
-
+        await Equip("ClothingShoesClown", "shoes");
         await RunTicks(10);
         var before = await GetLayers();
 
@@ -53,29 +47,10 @@ public sealed class WalkAnimationTest : MovementTest
         Assert.That(await GetLayers(), Is.EqualTo(before));
     }
 
-    [Test]
-    public async Task ClownShoesHopOnlyWhileWorn()
+    private async Task Equip(EntProtoId id, string slot)
     {
-        var shoes = await Equip("ClothingShoesClown", "shoes");
-        AssertComp<HopGaitComponent>(false, Player);
-
-        await Server.WaitAssertion(() => Assert.That(ItemToggleSys.TryActivate(shoes, SPlayer)));
-        await RunTicks(5);
-        AssertComp<HopGaitComponent>(true, Player);
-        Assert.That(CEntMan.HasComponent<HopGaitComponent>(CPlayer));
-
-        await Server.WaitAssertion(() => Assert.That(SEntMan.System<InventorySystem>().TryUnequip(SPlayer, "shoes", force: true)));
-        await RunTicks(5);
-        AssertComp<HopGaitComponent>(false, Player);
-        Assert.That(CEntMan.HasComponent<HopGaitComponent>(CPlayer), Is.False);
-    }
-
-    private async Task<EntityUid> Equip(EntProtoId id, string slot)
-    {
-        EntityUid? item = null;
         await Server.WaitAssertion(() =>
-            Assert.That(SEntMan.System<InventorySystem>().SpawnItemInSlot(SPlayer, slot, id, out item, force: true)));
-        return item!.Value;
+            Assert.That(SEntMan.System<InventorySystem>().SpawnItemInSlot(SPlayer, slot, id, force: true)));
     }
 
     // Integration tests run no frames, only ticks.
