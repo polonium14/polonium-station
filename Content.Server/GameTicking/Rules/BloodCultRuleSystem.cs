@@ -10,7 +10,7 @@ using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Content.Shared.GameTicking.Components;
 using Content.Server.GameTicking;
-using Content.Server._Polonium.MindTakeover; // Polonium
+using Content.Server._Polonium.MindTakeover;
 using Content.Server.Roles;
 using Content.Server.RoundEnd;
 using Content.Server.Antag;
