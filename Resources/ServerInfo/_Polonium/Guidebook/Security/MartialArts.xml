@@ -39,7 +39,7 @@ Styl agentów Syndykatu, który męczy i przewraca. Szef Kuchni też go zna, ale
 <Box>
   <GuideEntityEmbed Entity="ClothingBeltCorporateJudo"/>
 </Box>
-Działa, dopóki nosisz pas z szafki Nadzorcy Ochrony. Twoje ciosy są mocniejsze, ale nie użyjesz pałki ogłuszającej, a trzymanie jej w ręce blokuje kombinacje.
+Działa, dopóki nosisz pas. Ochrona może go wybrać w wyposażeniu startowym, a czasem leży też w szafkach oficerów. Twoje ciosy są mocniejsze, ale nie użyjesz pałki ogłuszającej, a trzymanie jej w ręce blokuje kombinacje.
 
 - Rzut: [color=#ffcc44]Chwyt[/color], [color=#5599ff]Pchnięcie[/color]. Przewraca stojącą osobę. Musisz stać.
 - Oszołomienie: [color=#5599ff]Pchnięcie[/color], [color=#ffcc44]Chwyt[/color]. Spowalnia.
@@ -50,8 +50,9 @@ Działa, dopóki nosisz pas z szafki Nadzorcy Ochrony. Twoje ciosy są mocniejsz
 ## Krav Maga
 <Box>
   <GuideEntityEmbed Entity="ClothingHandsGlovesKravMaga"/>
+  <GuideEntityEmbed Entity="KravMagaImplanter"/>
 </Box>
-Działa, dopóki nosisz rękawice. Zamiast kombinacji masz trzy akcje: wybierz jedną, a zadziała przy następnym ciosie gołą ręką.
+Działa, dopóki nosisz rękawice z szafki Nadzorcy Ochrony albo masz implant Syndykatu. Zamiast kombinacji masz trzy akcje: wybierz jedną, a zadziała przy następnym ciosie gołą ręką.
 
 - Podcięcie nóg: przewraca.
 - Cios w szyję: odbiera głos na 20 sekund.

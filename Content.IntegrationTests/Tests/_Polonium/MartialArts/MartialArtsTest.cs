@@ -15,6 +15,8 @@ using Content.Shared.CombatMode;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Implants;
+using Content.Shared.Implants.Components;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs.Systems;
@@ -527,6 +529,38 @@ public sealed class MartialArtsTest : GameTest
 
             Assert.That(Inventory.TryUnequip(_user, "gloves", force: true));
             Assert.That(SEntMan.HasComponent<KravMagaComponent>(_user), Is.False);
+        });
+    }
+
+    [Test]
+    public async Task KravMagaImplantTest()
+    {
+        await Setup();
+        await Server.WaitAssertion(() =>
+        {
+            var implants = SEntMan.System<SharedSubdermalImplantSystem>();
+            var implanters = SEntMan.System<SharedImplanterSystem>();
+            var implanter = SEntMan.SpawnAtPosition("KravMagaImplanter", _origin);
+            var comp = SEntMan.GetComponent<ImplanterComponent>(implanter);
+
+            Assert.That(implanters.CanImplant(_user, _user, (implanter, comp), out _, out _));
+            var implant = implants.AddImplant(_user, "KravMagaImplant");
+            Assert.That(implant, Is.Not.Null);
+            Assert.That(SEntMan.GetComponent<KravMagaComponent>(_user).Actions, Has.Count.EqualTo(3));
+            Assert.That(implanters.CanImplant(_user, _user, (implanter, comp), out _, out _), Is.False);
+
+            // Taking the gloves off does not take the implant's moves away.
+            var gloves = SEntMan.SpawnAtPosition("ClothingHandsGlovesKravMaga", _origin);
+            Assert.That(Inventory.TryEquip(_user, gloves, "gloves", force: true));
+            Assert.That(Inventory.TryUnequip(_user, "gloves", force: true));
+            Assert.That(SEntMan.HasComponent<KravMagaComponent>(_user));
+
+            implants.ForceRemove(_user, implant!.Value);
+            Assert.That(SEntMan.HasComponent<KravMagaComponent>(_user), Is.False);
+
+            // Nobody can know two styles.
+            Learn("CloseQuartersCombat");
+            Assert.That(implanters.CanImplant(_user, _user, (implanter, comp), out _, out _), Is.False);
         });
     }
 

@@ -199,13 +199,13 @@ public sealed partial class ShotDodgeComponent : Component
 }
 
 /// <summary>
-/// Gloves that let the wearer use Krav Maga.
+/// Clothing or an implant that lets its user perform Krav Maga.
 /// </summary>
 [RegisterComponent]
-public sealed partial class KravMagaGlovesComponent : Component
+public sealed partial class KravMagaSourceComponent : Component
 {
     /// <summary>
-    /// The moves the wearer can ready.
+    /// The moves the user can ready.
     /// </summary>
     [DataField(required: true)]
     public List<EntProtoId> Actions = new();
@@ -218,10 +218,10 @@ public sealed partial class KravMagaGlovesComponent : Component
 public sealed partial class KravMagaComponent : Component
 {
     /// <summary>
-    /// The gloves that give the moves.
+    /// The clothing or implant that gives the moves.
     /// </summary>
     [ViewVariables]
-    public EntityUid Gloves;
+    public EntityUid Source;
 
     /// <summary>
     /// The action with the readied move.
@@ -230,7 +230,7 @@ public sealed partial class KravMagaComponent : Component
     public EntityUid? ReadiedMove;
 
     /// <summary>
-    /// The actions given to the wearer.
+    /// The actions given to the user.
     /// </summary>
     [ViewVariables]
     public List<EntityUid> Actions = new();

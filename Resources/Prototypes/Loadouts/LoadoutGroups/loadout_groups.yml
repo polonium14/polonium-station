@@ -1320,6 +1320,7 @@
   loadouts:
   - SecurityBelt
   - SecurityWebbing
+  - SecurityJudoBelt # Polonium: martial arts
 
 - type: loadoutGroup
   id: SecurityGloves

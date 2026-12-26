@@ -46,6 +46,7 @@
     - RadioImplant
     - ChameleonControllerImplant
     - VoiceMaskImplant
+    - KravMagaImplant # Polonium: martial arts
     deimplantFailureDamage:
       types:
         Cellular: 50

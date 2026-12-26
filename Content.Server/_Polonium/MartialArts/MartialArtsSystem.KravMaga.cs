@@ -4,6 +4,7 @@
 using Content.Shared._Polonium.Body;
 using Content.Shared._Polonium.MartialArts;
 using Content.Shared.Clothing;
+using Content.Shared.Implants;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Prototypes;
@@ -16,32 +17,54 @@ public sealed partial class MartialArtsSystem
 
     private void InitializeKravMaga()
     {
-        SubscribeLocalEvent<KravMagaGlovesComponent, ClothingGotEquippedEvent>(OnGlovesEquipped);
-        SubscribeLocalEvent<KravMagaGlovesComponent, ClothingGotUnequippedEvent>(OnGlovesUnequipped);
+        SubscribeLocalEvent<KravMagaSourceComponent, ClothingGotEquippedEvent>(OnSourceEquipped);
+        SubscribeLocalEvent<KravMagaSourceComponent, ClothingGotUnequippedEvent>(OnSourceUnequipped);
+        SubscribeLocalEvent<KravMagaSourceComponent, ImplantImplantedEvent>(OnSourceImplanted);
+        SubscribeLocalEvent<KravMagaSourceComponent, ImplantRemovedEvent>(OnSourceRemoved);
         SubscribeLocalEvent<KravMagaComponent, KravMagaActionEvent>(OnReadyMove);
         SubscribeLocalEvent<KravMagaComponent, MeleeHitEvent>(OnKravMagaHit);
         SubscribeLocalEvent<KravMagaComponent, ComponentShutdown>(OnKravMagaShutdown);
         SubscribeLocalEvent<BreathlessComponent, BreathAttemptEvent>(OnBreathlessBreath);
     }
 
-    private void OnGlovesEquipped(Entity<KravMagaGlovesComponent> ent, ref ClothingGotEquippedEvent args)
+    private void OnSourceEquipped(Entity<KravMagaSourceComponent> ent, ref ClothingGotEquippedEvent args)
     {
-        if (!CanLearn(args.Wearer, ent))
+        GiveKravMaga(ent, args.Wearer);
+    }
+
+    private void OnSourceUnequipped(Entity<KravMagaSourceComponent> ent, ref ClothingGotUnequippedEvent args)
+    {
+        TakeKravMaga(ent, args.Wearer);
+    }
+
+    private void OnSourceImplanted(Entity<KravMagaSourceComponent> ent, ref ImplantImplantedEvent args)
+    {
+        GiveKravMaga(ent, args.Implanted);
+    }
+
+    private void OnSourceRemoved(Entity<KravMagaSourceComponent> ent, ref ImplantRemovedEvent args)
+    {
+        TakeKravMaga(ent, args.Implanted);
+    }
+
+    private void GiveKravMaga(Entity<KravMagaSourceComponent> ent, EntityUid user)
+    {
+        if (!CanLearn(user, user))
             return;
 
-        var krav = AddComp<KravMagaComponent>(args.Wearer);
-        krav.Gloves = ent;
+        var krav = AddComp<KravMagaComponent>(user);
+        krav.Source = ent;
         foreach (var id in ent.Comp.Actions)
         {
-            if (_actions.AddAction(args.Wearer, id) is { } action)
+            if (_actions.AddAction(user, id) is { } action)
                 krav.Actions.Add(action);
         }
     }
 
-    private void OnGlovesUnequipped(Entity<KravMagaGlovesComponent> ent, ref ClothingGotUnequippedEvent args)
+    private void TakeKravMaga(Entity<KravMagaSourceComponent> ent, EntityUid user)
     {
-        if (TryComp<KravMagaComponent>(args.Wearer, out var krav) && krav.Gloves == ent.Owner)
-            RemComp<KravMagaComponent>(args.Wearer);
+        if (TryComp<KravMagaComponent>(user, out var krav) && krav.Source == ent.Owner)
+            RemComp<KravMagaComponent>(user);
     }
 
     private void OnKravMagaShutdown(Entity<KravMagaComponent> ent, ref ComponentShutdown args)

@@ -58,8 +58,28 @@
   - type: GuideHelp
     guides: [ MartialArts ]
 
+# The security belt without the baton, which judo forbids.
 - type: entity
-  parent: [ ClothingHandsBase, BaseSyndicateContraband ]
+  parent: ClothingBeltCorporateJudo
+  id: ClothingBeltCorporateJudoFilled
+  suffix: Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Handcuffs
+          amount: 2
+        - id: RadioHandheldSecurity
+        - id: WarningTapeRollSecurity
+
+- type: loadout
+  id: SecurityJudoBelt
+  equipment:
+    belt: ClothingBeltCorporateJudoFilled
+
+- type: entity
+  parent: [ ClothingHandsBase, BaseSecurityContraband ]
   id: ClothingHandsGlovesKravMaga
   name: Krav Maga gloves
   description: These gloves can teach you to perform Krav Maga using nanochips for as long as you're wearing them.
@@ -71,11 +91,40 @@
   - type: Fiber
     fiberMaterial: fibers-leather
     fiberColor: fibers-red
-  - type: KravMagaGloves
+  - type: KravMagaSource
     actions:
     - ActionKravMagaLegSweep
     - ActionKravMagaNeckChop
     - ActionKravMagaLungPunch
+  - type: GuideHelp
+    guides: [ MartialArts ]
+
+- type: entity
+  parent: BaseSubdermalImplant
+  id: KravMagaImplant
+  name: Krav Maga implant
+  description: This implant lets the user perform Krav Maga moves.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SubdermalImplant
+    blacklist: # nobody can know two styles, and changelings cannot learn any
+      components:
+      - MartialArtsKnowledge
+      - KravMaga
+      - ChangelingIdentity
+  - type: KravMagaSource
+    actions:
+    - ActionKravMagaLegSweep
+    - ActionKravMagaNeckChop
+    - ActionKravMagaLungPunch
+
+- type: entity
+  parent: BaseImplantOnlyImplanterSyndi
+  id: KravMagaImplanter
+  name: Krav Maga implanter
+  components:
+  - type: Implanter
+    implant: KravMagaImplant
   - type: GuideHelp
     guides: [ MartialArts ]
 
