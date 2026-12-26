@@ -1,21 +1,4 @@
 ﻿Entries:
-- author: aada
-  changes:
-  - message: A desk bell is now included in the bureaucracy crate.
-    type: Add
-  - message: Variants can be crafted by adding 2 lv cable or a bike horn after screwdrivering
-      a desk bell.
-    type: Add
-  id: 9693
-  time: '2026-05-16T22:29:20.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/36701
-- author: Nem
-  changes:
-  - message: Atmos devices can now be mapped in an enabled state.
-    type: Fix
-  id: 9694
-  time: '2026-05-17T10:32:33.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43970
 - author: Errant
   changes:
   - message: Chainsaw sound effects have been replaced.
@@ -5358,3 +5341,34 @@
   id: 10187
   time: '2026-12-26T12:35:18.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1384
+- author: Nikita
+  changes:
+  - message: "O Operatorach Nuklearnych wie teraz ca\u0142a za\u0142oga, nie tylko\
+      \ Dow\xF3dztwo. Nikt nadal nie wie, czy przylec\u0105 na dan\u0105 zmian\u0119\
+      \ (zasada R5)."
+    type: Tweak
+  - message: "Artyku\u0142 o Operatorach Nuklearnych w podr\u0119czniku zosta\u0142\
+      \ napisany od nowa i zgadza si\u0119 z obecnymi zasadami gry."
+    type: Tweak
+  id: 10188
+  time: '2026-12-26T14:14:11.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1389
+- author: Joker66613, nikitosych
+  changes:
+  - message: "Dodano nowego antagonist\u0119 z r\xF3l duch\xF3w. G\u0142owon\xF3g\
+      \ to paso\u017Cyt, kt\xF3ry wpe\u0142za ludziom do g\u0142\xF3w, przejmuje na\
+      \ chwil\u0119 ich cia\u0142a i sk\u0142ada przez nie jaja"
+    type: Add
+  - message: "Skaner zdrowia pokazuje paso\u017Cyta w g\u0142owie pacjenta i lekarze\
+      \ mog\u0105 go wyci\u0105gn\u0105\u0107 operacj\u0105"
+    type: Add
+  - message: "Dodano do podr\u0119cznika opis g\u0142owonoga"
+    type: Add
+  - message: "Cukier zjedzony albo wstrzykni\u0119ty os\u0142abia paso\u017Cyta, kt\xF3\
+      ry siedzi w g\u0142owie"
+    type: Tweak
+  - message: "Regulamin opisuje teraz, co za\u0142oga wie o g\u0142owonogu"
+    type: Tweak
+  id: 10189
+  time: '2026-12-26T14:13:11.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1319
