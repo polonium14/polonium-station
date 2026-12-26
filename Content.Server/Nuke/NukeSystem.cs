@@ -1,3 +1,4 @@
+using Content.Server._Polonium.Objectives.Traitor; // Polonium
 using Content.Server.Chat.Systems;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Popups;
@@ -34,6 +35,7 @@ public sealed partial class NukeSystem : EntitySystem
     [Dependency] private NavMapSystem _navMap = default!;
     [Dependency] private PointLightSystem _pointLight = default!;
     [Dependency] private PopupSystem _popups = default!;
+    [Dependency] private StationSecretsSystem _stationSecrets = default!; // Polonium
     [Dependency] private GlobalSoundSystem _sound = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
@@ -481,6 +483,13 @@ public sealed partial class NukeSystem : EntitySystem
 
         if (component.Status == NukeStatus.ARMED)
             return;
+
+        // Polonium: a nuke with its core stolen can't be armed
+        if (!_stationSecrets.HasCore(uid))
+        {
+            _popups.PopupEntity(Loc.GetString("traitor-objective-nuke-core-examine-removed"), uid);
+            return;
+        }
 
         var nukeXform = Transform(uid);
         var stationUid = _station.GetStationInMap(nukeXform.MapID);

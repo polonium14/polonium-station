@@ -295,6 +295,10 @@
     sprite: Clothing/OuterClothing/Armor/riot.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Armor/riot.rsi
+  # Polonium: traitor steal target
+  - type: StealTarget
+    stealGroup:
+    - ClothingOuterArmorRiot
   - type: Armor
     modifiers:
       coefficients:

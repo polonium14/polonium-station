@@ -1,0 +1,97 @@
+- type: stealTargetGroup
+  id: WeaponShotgunDoubleBarreled
+  name: steal-target-groups-polonium-weapon-shotgun-double-barreled
+  sprite:
+    sprite: Objects/Weapons/Guns/Shotguns/db_shotgun.rsi
+    state: icon
+
+- type: stealTargetGroup
+  id: ClothingShoesClown
+  name: steal-target-groups-polonium-clothing-shoes-clown
+  sprite:
+    sprite: Clothing/Shoes/Specific/clown.rsi
+    state: icon
+
+- type: stealTargetGroup
+  id: ClothingMaskMime
+  name: steal-target-groups-polonium-clothing-mask-mime
+  sprite:
+    sprite: Clothing/Mask/mime.rsi
+    state: icon
+
+- type: stealTargetGroup
+  id: WeaponProtoKineticAccelerator
+  name: steal-target-groups-polonium-weapon-proto-kinetic-accelerator
+  sprite:
+    sprite: Objects/Weapons/Guns/Basic/kinetic_accelerator.rsi
+    state: icon
+
+- type: stealTargetGroup
+  id: ClothingMaskItalianMoustache
+  name: steal-target-groups-polonium-clothing-mask-italian-moustache
+  sprite:
+    sprite: Clothing/Mask/italian_moustache.rsi
+    state: icon
+
+- type: stealTargetGroup
+  id: WeaponRevolverInspector
+  name: steal-target-groups-polonium-weapon-revolver-inspector
+  sprite:
+    sprite: Objects/Weapons/Guns/Revolvers/inspector.rsi
+    state: icon
+
+- type: stealTargetGroup
+  id: ClothingNeckLawyerbadge
+  name: steal-target-groups-polonium-clothing-neck-lawyerbadge
+  sprite:
+    sprite: Clothing/Neck/Misc/lawyerbadge.rsi
+    state: icon
+
+- type: stealTargetGroup
+  id: ClothingOuterArmorRiot
+  name: steal-target-groups-polonium-clothing-outer-armor-riot
+  sprite:
+    sprite: Clothing/OuterClothing/Armor/riot.rsi
+    state: icon
+
+- type: stealTargetGroup
+  id: PoloniumSecretDocuments
+  name: steal-target-groups-polonium-secret-documents
+  sprite:
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: documents-secret
+
+- type: stealTargetGroup
+  id: PoloniumStationBlueprints
+  name: steal-target-groups-polonium-station-blueprints
+  sprite:
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: blueprints
+
+- type: stealTargetGroup
+  id: PoloniumBlackBox
+  name: steal-target-groups-polonium-black-box
+  sprite:
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: black-box
+
+- type: stealTargetGroup
+  id: PoloniumNukeCore
+  name: steal-target-groups-polonium-nuke-core
+  sprite:
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: nuke-core
+
+- type: stealTargetGroup
+  id: PoloniumResearchData
+  name: steal-target-groups-polonium-research-data
+  sprite:
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: disk
+
+- type: stealTargetGroup
+  id: PoloniumTelecomData
+  name: steal-target-groups-polonium-telecom-data
+  sprite:
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: disk

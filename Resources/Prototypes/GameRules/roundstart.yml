@@ -194,6 +194,9 @@
   # TODO: uplink in yml
   - type: AntagRandomObjectives
     sets:
+    # Polonium: one free idea for roleplay, has to be first as it is worth no difficulty
+    - groups: TraitorGimmickGroups
+      maxPicks: 1
     - groups: TraitorObjectiveGroups
     maxDifficulty: 5
   - type: AntagSelection

@@ -82,7 +82,7 @@ public sealed partial class HijackShuttleConditionSystem : EntitySystem
             if (!isHumanoid) // Only humanoids count as enemies
                 continue;
 
-            var isAntagonist = _role.MindIsAntagonist(mindId);
+            var isAntagonist = _role.MindIsAntagonist(crewMindId); // Polonium: was the mind of the hijacker, so everybody passed
             if (isAntagonist) // Allow antagonist
                 continue;
 

@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server._Polonium.Objectives.Traitor; // Polonium
 using Content.Server.Administration;
 using Content.Shared.Administration;
 using JetBrains.Annotations;
@@ -45,6 +46,13 @@ public sealed partial class ToggleNukeCommand : LocalizedCommands
         }
 
         var nukeSys = _entManager.System<NukeSystem>();
+
+        // Polonium: arming is refused without the core, so don't touch the timer either
+        if (!_entManager.System<StationSecretsSystem>().HasCore(bombUid.Value))
+        {
+            shell.WriteError(Loc.GetString("traitor-objective-nuke-core-examine-removed"));
+            return;
+        }
 
         if (args.Length >= 1)
         {

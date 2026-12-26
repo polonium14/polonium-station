@@ -1,0 +1,392 @@
+- type: entity
+  parent: [BaseItem, BaseSyndicateContraband]
+  id: PoloniumMappingScanner
+  name: mapping scanner
+  description: A flat device with a rotating sensor. Suction cups and latches on the bottom hold it to the floor.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: scanner
+  - type: Item
+    size: Small
+  - type: MappingScanner
+  - type: ObjectiveDevice
+    workTime: 180
+    pingInterval: 20
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [BaseItem, BaseSyndicateContraband]
+  id: PoloniumBug
+  name: bug
+  description: A tiny listening device.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: bug
+  - type: Item
+    size: Tiny
+  - type: ObjectiveDevice
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [BaseItem, BaseSyndicateContraband]
+  id: PoloniumDoorVirus
+  name: T1de virus
+  description: A box with wires and an antenna. Somebody scratched T1DE on its side.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: virus
+  - type: Item
+    size: Small
+  - type: DoorVirus
+  - type: ObjectiveDevice
+    workTime: 60
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [BaseItem, BaseSyndicateContraband]
+  id: PoloniumHoardMarker
+  name: hoard marker
+  description: Marks everything within two tiles for pickup by the Syndicate.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: hoard-marker
+  - type: Item
+    size: Small
+  - type: StealArea
+    range: 2
+  - type: ObjectiveDevice
+    anyPlace: true
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [BaseItem, BaseSyndicateContraband]
+  id: PoloniumBombBeacon
+  name: bomb beacon
+  description: Calls in a syndicate bomb where you stand. Works once.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: beacon-bomb
+  - type: Item
+    size: Small
+  - type: ObjectiveDeployer
+    prototype: PoloniumObjectiveBomb
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [BaseItem, BaseSyndicateContraband]
+  id: PoloniumPowerSinkBeacon
+  name: power sink beacon
+  description: Calls in a power sink where you stand. Works once.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: beacon-bomb
+  - type: Item
+    size: Small
+  - type: ObjectiveDeployer
+    prototype: PowerSink
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: SyndicateBomb
+  id: PoloniumObjectiveBomb
+  components:
+  - type: ObjectiveBomb
+
+- type: entity
+  parent: [BaseItem, BaseSyndicateContraband]
+  id: PoloniumCommsInterceptor
+  name: comms interceptor
+  description: A module with a plug that fits the service port of a communications console.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: interceptor
+  - type: Item
+    size: Small
+  - type: CommsInterceptor
+    threats: NinjaThreats
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [BaseItem, BaseSyndicateContraband]
+  id: PoloniumRecordForger
+  name: record forger
+  description: Adds a prepared identity to the station records.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: virus
+  - type: Item
+    size: Small
+  - type: RecordForger
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [BaseItem, BaseSyndicateContraband]
+  id: PoloniumPoisonPaper
+  name: poison paper
+  description: A sheet soaked in contact poison. Rub it on an item, preferably in gloves.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    layers:
+    - state: poison-paper
+      map: [ "paper" ]
+  - type: Item
+    size: Tiny
+  - type: PoisonPaper
+    reagents:
+      Lexorin: 6
+      ChloralHydrate: 4
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PoisonPaperVisuals.Used:
+        paper:
+          True: { state: poison-paper-used }
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [BaseItem, BaseSyndicateContraband]
+  id: PoloniumResearchDataExtractor
+  name: data extraction disk
+  description: A disk with a data dump program. Use it on a research server.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: disk
+  - type: Item
+    size: Tiny
+  - type: DataExtractor
+    whitelist:
+      components:
+      - ResearchServer
+    result: PoloniumResearchData
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [BaseItem, BaseSyndicateContraband]
+  id: PoloniumResearchData
+  name: research data disk
+  description: A disk full of data copied from a research server.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: disk
+  - type: Item
+    size: Tiny
+  - type: StealTarget
+    stealGroup:
+    - PoloniumResearchData
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [BaseItem, BaseSyndicateContraband]
+  id: PoloniumTelecomDataExtractor
+  name: data extraction disk
+  description: A disk with a data dump program. Use it on a telecommunication server.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: disk
+  - type: Item
+    size: Tiny
+  - type: DataExtractor
+    whitelist:
+      components:
+      - TelecomServer
+    result: PoloniumTelecomData
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [BaseItem, BaseSyndicateContraband]
+  id: PoloniumTelecomData
+  name: telecommunication data disk
+  description: A disk full of data copied from a telecommunication server.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: disk
+  - type: Item
+    size: Tiny
+  - type: StealTarget
+    stealGroup:
+    - PoloniumTelecomData
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [BaseItem, BaseSyndicateContraband]
+  id: PoloniumCallingCard
+  name: calling card
+  description: A card with a red S on it. Everybody knows who leaves these.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: calling-card
+  - type: Item
+    size: Tiny
+  - type: CallingCard
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [BaseItem, BaseSyndicateContraband]
+  id: PoloniumDocumentsRed
+  name: red secret documents
+  description: Top secret documents marked with red. They describe Syndicate operatives.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: documents-red
+  - type: Item
+    size: Small
+  - type: Tag
+    tags:
+    - Document
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [BaseItem, BaseSyndicateContraband]
+  id: PoloniumDocumentsBlue
+  name: blue secret documents
+  description: Top secret documents marked with blue. They describe Syndicate operatives.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: documents-blue
+  - type: Item
+    size: Small
+  - type: Tag
+    tags:
+    - Document
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [BaseItem, BaseGrandTheftContraband]
+  id: PoloniumSecretDocuments
+  name: secret documents
+  description: Top secret Nanotrasen documents. For the eyes of the captain only.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: documents-secret
+  - type: Item
+    size: Small
+  - type: Tag
+    tags:
+    - Document
+  - type: StealTarget
+    stealGroup:
+    - PoloniumSecretDocuments
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [BaseItem, BaseGrandTheftContraband]
+  id: PoloniumStationBlueprints
+  name: station blueprints
+  description: Detailed plans of the station. Property of the chief engineer.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: blueprints
+  - type: Item
+    size: Small
+  - type: StealTarget
+    stealGroup:
+    - PoloniumStationBlueprints
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [BaseItem, BaseGrandTheftContraband]
+  id: PoloniumBlackBox
+  name: black box
+  description: A durable recorder of everything said on the station radio.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: black-box
+  - type: Item
+    size: Normal
+  - type: StealTarget
+    stealGroup:
+    - PoloniumBlackBox
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [BaseItem, BaseGrandTheftContraband]
+  id: PoloniumNukeCore
+  name: plutonium core
+  description: The core of a nuclear bomb. Extremely radioactive, do not hold it without protection.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/traitor_objectives.rsi
+    state: nuke-core
+  - type: Item
+    size: Normal
+  - type: RadiationSource
+    intensity: .75
+  - type: PointLight
+    radius: 2
+    energy: 1.5
+    color: "#8cff33"
+  - type: StealTarget
+    stealGroup:
+    - PoloniumNukeCore
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: entity
+  parent: [Paper, BaseSyndicateContraband]
+  id: PoloniumSupermatterGuide
+  name: How to break the supermatter
+  description: A short manual with a bloody thumbprint.
+  components:
+  - type: Paper
+    content: traitor-objective-supermatter-guide
+  - type: GuideHelp
+    guides:
+    - Traitors

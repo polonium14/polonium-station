@@ -1,0 +1,9 @@
+- type: weightedRandom
+  id: TraitorGimmickGroups
+  weights:
+    TraitorObjectiveGroupGimmick: 1
+
+- type: weightedRandom
+  id: TraitorObjectiveGroupGimmick
+  weights:
+    GimmickObjective: 1

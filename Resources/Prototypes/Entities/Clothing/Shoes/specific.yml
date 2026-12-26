@@ -54,6 +54,10 @@
       collection: FootstepClown
       params:
         variation: 0.17
+  # Polonium: traitor steal target
+  - type: StealTarget
+    stealGroup:
+    - ClothingShoesClown
   # for H.O.N.K. construction
   - type: Tag
     tags:

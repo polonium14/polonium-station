@@ -157,6 +157,10 @@
     graph: ShotgunSawn
     node: start
     deconstructionTarget: null
+  # Polonium: traitor steal target
+  - type: StealTarget
+    stealGroup:
+    - WeaponShotgunDoubleBarreled
 
 - type: entity
   name: double-barreled shotgun

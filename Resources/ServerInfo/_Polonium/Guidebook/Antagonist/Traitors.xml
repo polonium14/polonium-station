@@ -124,4 +124,50 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <GuideEntityEmbed Entity="FoodMeatCorgi" Caption=""/>
   </Box>
 
+  - Okradnięcie załogi z charakterystycznych przedmiotów, np. dwururki Barmana, butów Klauna, maski Mima albo odznaki Prawnika. Takie cele dostajesz tylko wtedy, gdy właściciel żyje.
+
+  ## Trudniejsze kradzieże
+  - [bold]Czarna skrzynka[/bold] siedzi w jednym z serwerów telekomunikacji. Obejrzyj serwery, aby znaleźć właściwy, i wyciągnij ją z menu pod prawym przyciskiem myszy.
+  - [bold]Rdzeń plutonowy[/bold] wyjmiesz ze stacyjnej bomby atomowej śrubokrętem, łomem i zapaloną spawarką. Obejrzyj bombę, aby poznać następny krok. Rdzeń jest [color=#ff8a8a]silnie radioaktywny[/color], a bomby bez rdzenia nie da się uzbroić.
+  - [bold]Plany stacji[/bold] leżą w szafce [color=#ffc966]Głównego Inżyniera[/color], a [bold]tajne dokumenty[/bold] w szafce [color=#ffe566]Kapitana[/color].
+  - [bold]Dane serwerów[/bold] zgrasz dostarczonym dyskiem w 20 sekund. SI stacji od razu dostanie alarm.
+  - [bold]Skrytka:[/bold] podłóż dostarczony znacznik i zgromadź wokół niego wymagane rzeczy.
+  <Box>
+    <GuideEntityEmbed Entity="PoloniumBlackBox" Caption=""/>
+    <GuideEntityEmbed Entity="PoloniumNukeCore" Caption=""/>
+    <GuideEntityEmbed Entity="PoloniumStationBlueprints" Caption=""/>
+    <GuideEntityEmbed Entity="PoloniumSecretDocuments" Caption=""/>
+    <GuideEntityEmbed Entity="PoloniumHoardMarker" Caption=""/>
+  </Box>
+
+  ## Nietypowe zabójstwa
+  Syndykat może chcieć czegoś więcej niż śmierci celu: jego [bold]głowy[/bold], [bold]zdjęcia zwłok[/bold] albo naszej [bold]wizytówki[/bold] zostawionej w kieszeni ofiary. Czasem wystarczy zabić kogoś z dowództwa [bold]raz[/bold], nawet jeśli medycy przywrócą go do życia. Celem może być też inny agent, który dostanie ostrzeżenie.
+  <Box>
+    <GuideEntityEmbed Entity="PoloniumCallingCard" Caption=""/>
+    <GuideEntityEmbed Entity="PoloniumCamera" Caption=""/>
+  </Box>
+
+  ## Urządzenia i sabotaż
+  Potrzebny sprzęt dostajesz razem z celem do plecaka, a jeśli się nie mieści, do rąk albo pod nogi. Urządzenia podkładasz, używając ich w dłoni w jednym z miejsc podanych w celu. [bold]Każdy, kto je znajdzie, może je zdjąć gołą ręką.[/bold]
+  - [bold]Skaner kartograficzny[/bold] pracuje 3 minuty w każdym miejscu i co jakiś czas piszczy.
+  - [bold]Pluskwa[/bold] musi przetrwać do końca zmiany.
+  - [bold]Wirus T1de[/bold] po minucie otwiera, rygluje albo elektryzuje śluzy całego działu.
+  - [bold]Beacony[/bold] sprowadzają bombę lub pochłaniacz mocy. Bombę można rozbroić.
+  - [bold]Przechwytywacz łączności[/bold] ściąga na stację zagrożenie po 30 sekundach pracy przy konsoli komunikacyjnej.
+  - [bold]Papier z trucizną[/bold] zatruwa pierwszą osobę, która weźmie przedmiot bez rękawic. Truciznę zmywa mydło.
+  <Box>
+    <GuideEntityEmbed Entity="PoloniumMappingScanner" Caption=""/>
+    <GuideEntityEmbed Entity="PoloniumBug" Caption=""/>
+    <GuideEntityEmbed Entity="PoloniumDoorVirus" Caption=""/>
+    <GuideEntityEmbed Entity="PoloniumBombBeacon" Caption=""/>
+    <GuideEntityEmbed Entity="PoloniumCommsInterceptor" Caption=""/>
+    <GuideEntityEmbed Entity="PoloniumPoisonPaper" Caption=""/>
+  </Box>
+
+  ## Wymiana dokumentów
+  Dwóch agentów dostaje dokumenty w różnych kolorach i każdy chce tych, które ma drugi. Możecie się dogadać albo oszukać.
+
+  ## Pomysł na historię
+  Pierwszy cel na liście to luźny pomysł na odgrywanie postaci. [bold]Zalicza się zawsze,[/bold] więc potraktuj go jako inspirację. Nadal obowiązują cię zasady serwera.
+
 </Document>

@@ -110,6 +110,7 @@
   - type: StealTarget
     stealGroup:
     - OfficerHandgun
+    - WeaponRevolverInspector # Polonium: traitor steal target
 
 - type: entity
   name: Mateba
