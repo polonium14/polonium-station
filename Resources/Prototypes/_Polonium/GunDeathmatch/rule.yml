@@ -32,6 +32,7 @@
       damageCoefficient: 0.72
     fighters:
       dm01-entryway: 10
+    botNames: GunDeathmatchBotNames
     botComponents:
     - type: InputMover
     - type: MobMover

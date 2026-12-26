@@ -1,6 +1,7 @@
 using Content.Shared.Maps;
 using Content.Shared._Polonium.GunDeathmatch;
 using Content.Shared.Damage.Prototypes;
+using Content.Shared.Dataset;
 using Content.Shared.Roles;
 using Robust.Shared.Audio;
 using Robust.Shared.Map;
@@ -86,6 +87,9 @@ public sealed partial class GunDeathmatchRuleComponent : Component
     /// </summary>
     [DataField]
     public Dictionary<ProtoId<GameMapPrototype>, int> Fighters = [];
+
+    [DataField(required: true)]
+    public ProtoId<LocalizedDatasetPrototype> BotNames;
 
     /// <summary>
     /// Put on the body of a bot, its brain among other things.

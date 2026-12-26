@@ -5,6 +5,7 @@ using Content.Shared.NPC.Systems;
 using Content.Shared.Preferences;
 using Content.Shared.SSDIndicator;
 using Robust.Shared.Network;
+using Robust.Shared.Random;
 
 namespace Content.Server._Polonium.GunDeathmatch;
 
@@ -40,10 +41,22 @@ public sealed partial class GunDeathmatchSystem
         for (var i = bots.Count; i < wanted; i++)
         {
             var profile = HumanoidCharacterProfile.Random();
-            // Next to the mark a full name would be too long for the kill feed.
-            var name = Loc.GetString("gun-deathmatch-bot-name", ("name", profile.Name.Split(' ')[0]));
+            var name = PickBotName(match.Comp1);
             SpawnBot(match, EnsureContestant(match, new NetUserId(Guid.NewGuid()), name, profile.WithName(name)));
         }
+    }
+
+    /// <summary>
+    /// A name no other bot has. They repeat only when there are more bots than names.
+    /// </summary>
+    private string PickBotName(GunDeathmatchRuleComponent rule)
+    {
+        var taken = rule.Contestants.Values.Select(contestant => contestant.Name).ToHashSet();
+        var names = _proto.Index(rule.BotNames).Values
+            .Select(name => Loc.GetString("gun-deathmatch-bot-name", ("name", Loc.GetString(name))))
+            .ToList();
+        var free = names.Where(name => !taken.Contains(name)).ToList();
+        return _random.Pick(free.Count > 0 ? free : names);
     }
 
     private void SpawnBot(Entity<GunDeathmatchRuleComponent, GunDeathmatchMatchComponent> match, GunDeathmatchContestant bot)
