@@ -4,7 +4,7 @@ meta:
   engineVersion: 299.3.0
   forkId: ""
   forkVersion: ""
-  time: 12/25/2026 21:28:36
+  time: 12/26/2026 11:35:55
   entityCount: 200
 maps: []
 grids:
@@ -518,7 +518,7 @@ entities:
     components:
     - type: Transform
       parent: 1
-      pos: -4.42921,-1.3733929
+      pos: -4.351239,-1.25
 - proto: CarpetGreen
   entities:
   - uid: 76
