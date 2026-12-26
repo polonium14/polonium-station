@@ -33,7 +33,7 @@
     - WeaponRifleBeryl
     - WeaponRifleXlr556
     - WeaponRifleNtsfLtr
-    cost: 6
+    cost: 5
     reloadTime: 2
   - weapons:
     - WeaponSubMachineGunMalandro
@@ -49,7 +49,7 @@
     - WeaponShotgunEnforcer
     - WeaponShotgunFlagbearer
     - WeaponShotgunHushpup
-    cost: 6
+    cost: 7
     reloadTime: 2.5
   - weapons:
     - WeaponPulseCarbine
@@ -62,15 +62,17 @@
   - weapons:
     - WeaponLauncherChinaLakeGunDeathmatch
     - WeaponLauncherHydraGunDeathmatch
+    cost: 6
     reloadTime: 3
   - weapons:
     - WeaponLightMachineGunL6
     - WeaponLMGGrizzly
-    cost: 6
+    - WeaponLauncherMk348
+    cost: 7
     reloadTime: 4
   - weapons:
     - WeaponLauncherRocketGunDeathmatch
-    cost: 6
+    cost: 8
     reloadTime: 3.5
   - weapons:
     - WeaponRevolverPython
@@ -82,6 +84,7 @@
     - WeaponShotgunSawn
     - WeaponShotgunDoubleBarreled
     - WeaponShotgunBlunderbuss
+    cost: 5
     reloadTime: 1.5
   - weapons:
     - WeaponSniperHristovGunDeathmatch
@@ -90,10 +93,12 @@
   - weapons:
     - MusketGunDeathmatch
     - WeaponPistolFlintlockGunDeathmatch
+    cost: 3
     reloadTime: 4
     announced: true
   - weapons:
     - ThrowingKnife
+    cost: 3
     announced: true
     thrown:
       weapon: ThrowingKnife

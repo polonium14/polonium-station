@@ -100,6 +100,9 @@ public sealed partial class GunDeathmatchSystem
         EnsureComp<WholeBodyDamageComponent>(body).KeepLimbs = true;
         EnsureComp<SkipDamageBridgeComponent>(body);
 
+        // Blood is only for looks here.
+        _bloodstream.SetBloodLossThreshold(body, 0f);
+
         _stationSpawning.EquipStartingGear(body, match.Comp1.Gear);
 
         contestant.Body = body;

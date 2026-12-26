@@ -11,6 +11,7 @@ using Content.Shared._Polonium.GunDeathmatch;
 using Content.Shared.CCVar;
 using Content.Shared.Damage.Systems;
 using Content.Server.Destructible;
+using Content.Shared.Fluids.Components;
 using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.GameTicking.Prototypes;
@@ -117,7 +118,7 @@ public sealed partial class GunDeathmatchSystem : SharedGunDeathmatchSystem
                 continue;
 
             ent.Comp.Arena = Transform(grid).MapID;
-            ProtectArena(ent.Comp.Arena);
+            PrepareArena(ent.Comp.Arena);
             break;
         }
     }
@@ -154,14 +155,23 @@ public sealed partial class GunDeathmatchSystem : SharedGunDeathmatchSystem
         }
     }
 
-    // Otherwise rockets leave the players fighting in the dark among the rubble.
-    private void ProtectArena(MapId arena)
+    private void PrepareArena(MapId arena)
     {
-        var query = EntityQueryEnumerator<DestructibleComponent, TransformComponent>();
+        // The arena is still paused when the match starts, and an ordinary query would skip all of it.
+        // Without this rockets leave the players fighting in the dark among the rubble.
+        var query = AllEntityQuery<DestructibleComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out _, out var xform))
         {
             if (xform.MapID == arena && xform.Anchored)
                 _godmode.EnableGodmode(uid);
+        }
+
+        // The floor drains would swallow the blood in a couple of seconds.
+        var drains = AllEntityQuery<DrainComponent, TransformComponent>();
+        while (drains.MoveNext(out var uid, out _, out var xform))
+        {
+            if (xform.MapID == arena)
+                RemCompDeferred<DrainComponent>(uid);
         }
     }
 

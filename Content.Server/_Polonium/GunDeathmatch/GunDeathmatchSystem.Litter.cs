@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Shared._Funkystation.Footprints;
+using Content.Shared._Funkystation.WallStains.Components;
 using Content.Shared._Polonium.GunDeathmatch;
 using Content.Shared.Fluids.Components;
 using Content.Shared.Item;
@@ -63,6 +64,13 @@ public sealed partial class GunDeathmatchSystem
 
         var footprints = EntityQueryEnumerator<FootprintComponent, TransformComponent>();
         while (footprints.MoveNext(out var uid, out _, out var xform))
+        {
+            if (xform.MapID == rule.Arena)
+                AddLitter(uid, rule.StainTime);
+        }
+
+        var stains = EntityQueryEnumerator<WallStainComponent, TransformComponent>();
+        while (stains.MoveNext(out var uid, out _, out var xform))
         {
             if (xform.MapID == rule.Arena)
                 AddLitter(uid, rule.StainTime);

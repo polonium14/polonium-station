@@ -2,6 +2,7 @@ using Content.Shared.Maps;
 using Content.Shared._Polonium.GunDeathmatch;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Dataset;
+using Content.Shared.FixedPoint;
 using Content.Shared.Roles;
 using Robust.Shared.Audio;
 using Robust.Shared.Map;
@@ -149,6 +150,12 @@ public sealed partial class GunDeathmatchRuleComponent : Component
     #endregion
 
     #region Litter
+
+    /// <summary>
+    /// Blood that a fighter leaves on the floor when they die.
+    /// </summary>
+    [DataField]
+    public FixedPoint2 DeathBlood = 30;
 
     [DataField]
     public TimeSpan BodyTime = TimeSpan.FromSeconds(20);

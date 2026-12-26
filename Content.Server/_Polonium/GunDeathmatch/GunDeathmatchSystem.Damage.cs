@@ -131,6 +131,7 @@ public sealed partial class GunDeathmatchSystem
             return;
 
         AddLitter(ent, match.Value.Comp1.BodyTime);
+        _bloodstream.TryBleedOut(ent.Owner, match.Value.Comp1.DeathBlood);
 
         // The red screen would hide who did it, and a new life starts too soon for it to fade.
         RemComp<DamageOverlayComponent>(ent);
