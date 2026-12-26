@@ -27,101 +27,120 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <Box>
     <GuideEntityEmbed Entity="PosterContrabandSyndicateRecruitment" Caption=""/>
   </Box>
-  Zdrajcy są antagonistami wynajętymi przez [color=#ff8a8a]Syndykat.[/color] Jesteś uśpionym agentem który w swoim [bold]uplinku[/bold] posiada szeroki wachlarz narzędzi oraz uzbrojenia.
-  Ponadto otrzymujesz [bold]słowa kodowe[/bold] które możesz użyć do zidentyfikowania innych agentów, a dobrze skoordynowana drużyna zdrajców może osiągnąć brutalne resultaty.
-  
-  Wszyscy oprócz [textlink="szefów departamentów" link="Command"] lub członków [textlink="Ochrony" link="Security"] mogą być zdrajcami, chyba że pozwala na to specjalny tryb gry.
-   
-  ## Uplink i Aktywacja
-  [color=#7ee8f7]Uplink[/color] jest twoim najważniejszym narzędziem jako zdrajca. Możesz rozmienić 100 [color=#ff8a8a]telekryształów[/color] (TK) z którymi zaczynasz na przedmioty które pomogą ci w osiągnięciu twoich celów.
 
-  Poprzez naciśnięcie [color=#ffe566][bold][keybind="OpenCharacterMenu"][/bold][/color] możesz zobaczyć swój personalny kod do uplinka przypisany do twojego startowego [bold]PDA[/bold], [bold]kod ten musisz wprowadzić w ustawieniach PDA do zmiany dzwonka aby móc otworzyć ten Uplink.[/bold]
-  Naciśnięcie [color=#ffe566][bold][keybind="OpenCharacterMenu"][/bold][/color] wyświetla także twoje cele oraz słowa kodowe.
+  Zdrajca, oficjalnie [bold]Agent Syndykatu[/bold], jest zwykłym członkiem załogi, który potajemnie pracuje dla wrogów stacji. Na pokładzie masz swój normalny zawód, ale obok niego dostajesz kilka tajnych celów oraz dostęp do ukrytego sklepu ze sprzętem.
 
-  Jeżeli nie posiadasz PDA w momencie aktywacji, zostaniesz zaopatrzony w [color=#7ee8f7]implant uplinku[/color] [bold]za pełną cenę implantu w [color=#ff8a8a]telekryształach[/color].[/bold]
-  Możesz otworzyć go z hotbara.
+  [color=#ff8a8a]Syndykat[/color] to sojusz korporacji i organizacji, których wspólnym wrogiem jest NanoTrasen, właściciel stacji. Każdego agenta wysyła konkretna firma albo grupa. Nazwę zleceniodawcy widać w wiadomości na początku roli.
+
+  Agentem nie zostaniesz w [textlink="Dowództwie" link="Command"] ani w [textlink="Ochronie" link="Security"]. Odpadają też SI, cyborgi, stażyści i goście.
+
+  ## Pierwsze kroki
+  Rola przychodzi kilka minut po starcie rundy razem z krótkim dźwiękiem i kolorową wiadomością na czacie. Wciśnij wtedy [color=#ffe566][bold][keybind="OpenCharacterMenu"/][/bold][/color], żeby otworzyć menu postaci. Sprawdzisz w nim swoje cele, hasła oraz kod do uplinku. Do tego okna możesz wracać przez całą rundę.
+
+  ## Uplink
   <Box>
     <GuideEntityEmbed Entity="PassengerPDA" Caption="PDA"/>
-    <GuideEntityEmbed Entity="Telecrystal" Caption="Telekryształy"/>
-    <GuideEntityEmbed Entity="BaseUplinkRadio" Caption="Implant Uplinku"/>
+    <GuideEntityEmbed Entity="Telecrystal" Caption="telekryształy"/>
+    <GuideEntityEmbed Entity="UplinkImplanter" Caption="implant uplinku"/>
   </Box>
+  [color=#7ee8f7]Uplink[/color] to twój ukryty sklep w PDA. Walutą są w nim [color=#ff8a8a]telekryształy[/color] (TK), których na start masz 20.
 
-  [bold]Upewnij się aby zamknąć swój uplink w PDA aby nikt się do niego nie dostał[/bold]. Nie chcesz aby [color=#ff8a8a]Ochrona[/color] go znalazła i skonfiskowała!
+  [bold]Otwórz sklep.[/bold] Wejdź w ustawienia swojego PDA i wybierz dzwonek. Wpisz tam kod z menu postaci, po czym go ustaw. W PDA pojawi się wtedy przycisk otwierający uplink.
 
-  Normalnie inni nie są w stanie się dostać do zaimplantowanego uplinka, dlatego nie ma dla nich środków bezpieczeństwa, jednak można je usunąć z twojego ciała za pomocą pustego implantera
+  [bold]Zrób zakupy.[/bold] Zanim coś kupisz, zajrzyj do kategorii "Wyprzedaż!". Każdy agent dostaje w niej własny zestaw losowych zniżek.
 
+  [bold]Zablokuj uplink.[/bold] Po zakupach kliknij przycisk "Zablokuj Uplink" albo ponownie ustaw ten sam kod w dzwonku. Odblokowany uplink otworzy każdy, kto weźmie twoje PDA do ręki.
+
+  Kod działa w dowolnym PDA, więc strata własnego nie odcina cię od sklepu. Jeśli w chwili aktywacji nie masz przy sobie PDA, dostajesz uplink jako implant pod skórą i otwierasz go z paska zdolności. Taki implant działa, dopóki ktoś nie usunie go z twojego ciała.
+
+  ## Co kupisz
   <Box>
-    <GuideEntityEmbed Entity="WeaponPistolViper" Caption="Bronie"/>
-    <GuideEntityEmbed Entity="FireAxe" State="icon" Caption="Broń Biała"/>
-    <GuideEntityEmbed Entity="C4" Caption="Ładunki Wybuchowe"/>
-    <GuideEntityEmbed Entity="Syringe" Caption="Implanty"/>
-    <GuideEntityEmbed Entity="ClothingBackpackDuffelSyndicate" Caption="Zestawy"/>
+    <GuideEntityEmbed Entity="WeaponPistolViper" Caption="broń"/>
+    <GuideEntityEmbed Entity="C4" Caption="ładunki wybuchowe"/>
+    <GuideEntityEmbed Entity="ChameleonProjector" Caption="kamuflaż"/>
+    <GuideEntityEmbed Entity="Emag" Caption="sabotaż"/>
+    <GuideEntityEmbed Entity="FreedomImplanter" Caption="implanty"/>
   </Box>
+  Broń, amunicja i materiały wybuchowe mają w sklepie osobne kategorie. W "Medycynie" obok leków bojowych leżą trucizny. "Oszustwo" pomaga zmienić tożsamość, "Zamieszanie" służy do psucia zamków, maszyn i łączności. Implanty pozwalają między innymi zrzucić kajdanki albo uciec teleportem. Możesz też wezwać pomocnika, w którego najczęściej wciela się gracz będący duchem.
 
-  Twoje zakupy powinny ci pomóc w osiągnieciu celów. Niektóre rzeczy jednak mogą być dla ciebie zbędne, dlatego musisz się zdecydować czy idziesz na cicho czy na głośno.
-  
-  ## Koordynacja
-  Słowa kodowe są słowami i frazami które każdy zdrajca syndykatu zna. Pozwalają one na dyskretne zydentyfikowanie i nawiązanie kontaktu z innymi zdrajcami, co może być pomocne w osiągnięciu celów jeśli przykładowo musisz [italic][color=#7ee8f7]utrzymać ich przy życiu[/color][/italic] lub [italic][color=#7ee8f7]pomóc im w osiągnieciu celów[/color][/italic]
- 
-  Jeśli znajdziesz przyjaciół, [bold]możesz wypłacić [color=#ff8a8a]telekryształy[/color] z twojego uplinka i im podarować.[/bold] Mogą je wpłacić do swojego uplinka wkładając [color=#ff8a8a]telekryształy[/color] do PDA z uplinkiem lub w siebie jeśli mają implant.
+  Dwie kategorie nie u każdego wyglądają tak samo. W "Pracy" trafia się sprzęt dostępny tylko dla konkretnego zawodu, na przykład dla kucharza albo klauna. W "Celu" pojawiają się przedmioty przeznaczone dla agenta z określonym zadaniem.
 
-  Niektóre oferty w twoim uplinku wymagają wiecej niż 100 TK aby je zakupić, więc jeśli chcesz je zakupić to musisz się z kimś podzielić
-  
-  Trzeba jednak pamiętać o tym że możesz zostać [bold]zdradzony[/bold] przez innego zdrajce przez to że macie sprzeczne cele, a nawet samemu być celem zabójstwa. bądz gotowy na to że w każdym momencie możesz zostać wykorzystany i zabity, takie są realia w tym fachu i trzeba się z tym pogodzić.
+  Niektóre oferty kosztują więcej, niż masz na start. Żeby je kupić, trzeba złożyć się z innym agentem. Kary za posiadanie sprzętu Syndykatu opisuje [textlink="Prawo Kosmiczne" link="SpaceLaw"].
 
-  ## Asasynacja
-  Jednym z twoich celów może być [italic][color=#7ee8f7]zabójstwo lub porzucenie załoganta.[/color][/italic]
-  
-  Możesz [color=#7ee8f7]porzucić[/color] swój cel [bold]uniemożliwiając mu dotarcie do centralnego dowództwa[/bold] poprzez wahadłowiec ewakuacyjny lub kapsułe ratunkową.
+  ## Cele
+  Gra losuje cele dla każdego agenta osobno. Postęp sprawdzisz w menu postaci, wynik zobaczysz na końcu rundy.
 
-  Jeżeli nie możesz porzucić swojego celu lub jest zbyt ważnym celem aby pozostawić go przy życiu, będziesz sobie musiał pobrudzić ręce i ich [color=#7ee8f7]zamordować.[/color] upewnij się że twój cel jest martwy w momencie [bold]zadokowania wahadłowca ewakuacyjnego do centralnego dowództwa,[/bold] i nie dopuść do ich resuscytacji.
+  - [bold]Kradzież.[/bold] Na koniec rundy musisz mieć przy sobie konkretny przedmiot. Wszystkie możliwe łupy znajdziesz niżej.
+  - [bold]Zatrzymanie na stacji.[/bold] Wyznaczona osoba nie może dotrzeć wahadłowcem ewakuacyjnym do Centralnego Dowództwa. Zabicie jej nie jest konieczne, bo cel zaliczy się tak samo, jeśli po prostu nie odleci.
+  - [bold]Zabójstwo szefa.[/bold] Wskazany członek Dowództwa musi zginąć. Dopilnuj też ciała, bo przewiezienie go wahadłowcem do Centralnego Dowództwa oznacza porażkę.
+  - [bold]Zniszczenie SI.[/bold] Sztuczna inteligencja stacji musi przestać działać i pozostać nieaktywna do samego końca rundy.
+  - [bold]Ucieczka.[/bold] Musisz dolecieć wahadłowcem ewakuacyjnym do Centralnego Dowództwa żywy i bez kajdanek na rękach. Kapsuła ratunkowa się nie liczy.
+  - [bold]Chwalebna śmierć.[/bold] Kiedy runda się skończy, twoja postać ma nie żyć, więc to zlecenie nigdy nie wypada w parze z ucieczką.
+  - [bold]Pomoc drugiemu agentowi.[/bold] Twoje powodzenie zależy od tego, ile własnych zadań zrealizuje wskazany wspólnik. Taki cel wypada wyłącznie w rundach z udziałem co najmniej trzech agentów.
+  - [bold]Anomalie.[/bold] Musisz doprowadzić 3 lub 4 anomalie do stanu superkrytycznego. Chodzi o moment, gdy anomalia gwałtownie się rozpada i wyrządza największe zniszczenia.
+  - [bold]Stacja handlowa.[/bold] W uplinku czeka darmowy Nadajnik Przejęcia, który musisz uruchomić na Automatycznej Stacji Handlowej i obronić do końca jego pracy. Od razu po starcie cała stacja słyszy ogłoszenie o włamaniu razem z pozostałym czasem.
+  - [bold]Cudza poczta.[/bold] Musisz rozciąć od 8 do 12 listów albo paczek zaadresowanych do innych osób.
 
-  Pamiętaj że syndykat chce tylko aby cele były martwe. [color=#ff8a8a]Unikaj masowego mordu i ogromnych uszkodzeń stacji,[/color] ponieważ im więcej zabierzesz niewinnych żyć, tym większą kulą u nogi stajesz się dla syndykatu.
-  
-  ## Ucieczka oraz Samolikwidacja
-  Twoje cele mogą wymagać od ciebie [italic][color=#7ee8f7]dotarcia do centralnego dowództwa bez bycia zabitym lub schwytanym.[/color][/italic] Nie pozwól [color=#ff8a8a]Ochronie[/color] cię powstrzymać przed wykonaniem swoich celów i [bold]powróceniem żywym.[/bold]
-  
-  Alternatywnie, twój cel może wymagać od ciebie [italic][color=#7ee8f7]chwalebnej śmierci.[/color][/italic] [bold]Upewnij się że nie powrócisz do świata żywych,[/bold] w innym przypadku obudzisz się w kajdanach.
+  ## Lista łupów
+  Łup leży zwykle w gabinecie właściciela albo jest częścią jego wyposażenia.
 
-  ## Przywłaszczenie
-  Często będzie od ciebie wymagane [italic][color=#7ee8f7]ukradnięcie własności szefa departamentu.[/color][/italic]
-  
-  Cel może znajdować się w ich biurze, lub w ich ekwipunku. Jeśli nie będziesz w stanie im cicho podkraść celu będziesz musiał ich zabić
-
-  Z celów jakie możesz dostać w swoim zadaniu:
-  - Okradnięcie [color=#ffe566]Kapitana[/color] z [bold]Karty ID[/bold], [bold]Antycznego pistoletu laserowego[/bold], [bold]plecaka odrzutowego kapitana[/bold], albo [bold]dysku autoryzacji nuklearnej[/bold].
+  - [color=#ffe566]Kapitan[/color]: identyfikator, antyczny pistolet laserowy, dżetpak albo dysk autoryzacji nuklearnej.
   <Box>
     <GuideEntityEmbed Entity="CaptainIDCard" Caption=""/>
     <GuideEntityEmbed Entity="WeaponAntiqueLaser" Caption=""/>
     <GuideEntityEmbed Entity="JetpackCaptainFilled" Caption=""/>
     <GuideEntityEmbed Entity="NukeDisk" Caption=""/>
   </Box>
-  - Okradnięcie [color=#9dd4f5]Ordynatora medycznego[/color] z [bold]hypospreju[/bold] lub [bold]ręcznego monitora załogi[/bold].
+  - [color=#9dd4f5]Ordynator[/color]: hipospray albo ręczny monitor załogi.
   <Box>
     <GuideEntityEmbed Entity="Hypospray" Caption=""/>
     <GuideEntityEmbed Entity="HandheldCrewMonitorEmpty" Caption=""/>
   </Box>
-  - Okradnięcie [color=#e8a0ff]Dyrektora badawczego[/color] z [bold]eksperymentalnego skafandra badawczego[/bold] albo [bold]portatywnego teleportera[/bold].
+  - [color=#e8a0ff]Kierownik Badań[/color]: eksperymentalny skafander badawczy albo ręczny teleporter.
   <Box>
     <GuideEntityEmbed Entity="ClothingOuterHardsuitRd" Caption=""/>
     <GuideEntityEmbed Entity="HandTeleporter" Caption=""/>
   </Box>
-  - Okradnięcie [color=#ff8a8a]Komendanta ochrony[/color] z [bold]energetycznej strzelby[/bold].
+  - [color=#ff8a8a]Komendant[/color]: magnum energetyczny.
   <Box>
-    <GuideEntityEmbed Entity="WeaponEnergyShotgun" Caption=""/>
+    <GuideEntityEmbed Entity="WeaponEnergyMagnum" Caption=""/>
   </Box>
-  - Okradnięcie [color=#ffc966]Głownego inżyniera[/color] z [bold]zaawansowanych butów magnetycznych[/bold].
+  - [color=#ffc966]Główny Inżynier[/color]: zaawansowane buty magnetyczne.
   <Box>
     <GuideEntityEmbed Entity="ClothingShoesBootsMagAdv" Caption=""/>
   </Box>
-  - Okradnięcie [color=#e8c878]Kwatermistrza[/color] z [bold]cyfrowej tablicy zamówień[/bold].
+  - [color=#e8c878]Kwatermistrz[/color]: cyfrowa tablica zamówień albo złote kastety.
   <Box>
     <GuideEntityEmbed Entity="BoxFolderQmClipboard" Caption=""/>
+    <GuideEntityEmbed Entity="ClothingHandsKnuckleDustersQM" Caption=""/>
   </Box>
-  - Zarżnij Iana, psa [color=#b8ff9e]Kierownika personelu[/color] i uzyskaj [bold]pierwszorzędny kawałek mięsa korgi[/bold].
+  - [color=#b8ff9e]Kierownik Personelu[/color]: mięso z jego psa Iana.
   <Box>
     <GuideEntityEmbed Entity="MobCorgiIan" Caption=""/>
     <GuideEntityEmbed Entity="FoodMeatCorgi" Caption=""/>
   </Box>
 
+  ## Cicho czy głośno
+  Gra po cichu opiera się na cierpliwości. Pracujesz pod przykrywką w swoim dziale, używasz przebrań i kradniesz bez świadków. Załoga potrafi wtedy do końca rundy nie wiedzieć, że na stacji w ogóle działał agent.
+
+  Głośny styl stawia na otwartą walkę z bronią i ładunkami wybuchowymi. Wszystko idzie szybciej i bardziej widowiskowo, ale już po pierwszym strzale szuka cię cała Ochrona. Do roli zwykłego pracownika trudno wtedy wrócić.
+
+  Przy obu podejściach wiąże cię zasada [textlink="R9" link="RuleC9"]. Realizujesz swoje cele i nie zabijasz wszystkich po kolei. Wysadzenie wahadłowca ewakuacyjnego i masowe niszczenie stacji, na przykład wypuszczenie osobliwości, wymagają wcześniejszej zgody administracji.
+
+  ## Inni agenci
+  Gra nie podaje listy pozostałych agentów. Rozpoznasz ich przez [bold]hasła[/bold], czyli cztery niewinnie brzmiące słowa wspólne dla wszystkich agentów w rundzie. Wplataj je w zwykłą rozmowę. Wypowiedziane hasło podświetli się na czacie tylko innym agentom, reszta załogi zobaczy normalny tekst.
+
+  Stałą łączność dają Klucze Szyfrujące Syndykatu z uplinku, które otwierają wspólny kanał radiowy [bold].t[/bold]. Możesz też wypłacić ze sklepu TK i oddać je wspólnikowi. Żeby wpłacić otrzymane kryształy na swoje konto, wystarczy włożyć je do odblokowanego PDA. Kto ma implant, wkłada je w siebie.
+
+  Współpraca jest dobrowolna. Wasze cele potrafią się wykluczać, więc kolega po fachu może mieć zadanie, żeby się ciebie pozbyć.
+
+  ## Uśpiony agent
+  W edytorze postaci znajdziesz też osobną rolę [bold]Uśpiony agent Syndykatu[/bold]. Gra budzi jedną lub dwie takie osoby w trakcie zmiany, nie wcześniej niż po pół godzinie i tylko przy większej liczbie graczy. Stacja słyszy wtedy ogłoszenie o przechwyceniu wrogiej komunikacji i podniesieniu poziomu zagrożenia, jednak nikt nie wie, kogo to dotyczy. Twoje cele, hasła i uplink działają tak samo jak u zwykłego agenta. Masz po prostu mniej czasu.
+
+  ## Co wie załoga
+  Cała załoga wie, że Syndykat jest wrogiem NanoTrasen, choć korporacja zapewnia, że sama zajmie się tym zagrożeniem. Ochrona i Dowództwo zdają sobie sprawę, że Syndykat wysyła tajnych agentów do szpiegowania, sabotażu oraz kradzieży cennych rzeczy. Wiedzą też o używanych przez nich uplinkach i możliwych implantach. Dokładnie opisuje to zasada [textlink="R5" link="RuleC5"].
+
+  Na starcie zmiany załoga nie ma pojęcia o istnieniu większości sprzętu Syndykatu. Więcej wolno wiedzieć dopiero wtedy, gdy postać sama zobaczy dowody w trakcie rundy albo usłyszy o nich od innych postaci.
+
+  [color=#ffa500]Uwaga.[/color] Jeśli nie masz ochoty grać agentem albo musisz wyjść, napisz do administracji przez Ahelp ([keybind="OpenAHelp"/]), zanim opuścisz grę. Twoja rola trafi wtedy do kogoś innego.
 </Document>
