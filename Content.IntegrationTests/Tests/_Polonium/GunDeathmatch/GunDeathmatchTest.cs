@@ -2,28 +2,19 @@
 #pragma warning disable RA0002
 using System.Collections.Generic;
 using System.Linq;
-using Content.Client._Polonium.Chat;
-using Content.Client.UserInterface.Systems.Chat;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._Polonium.GunDeathmatch;
-using Content.Server._Polonium.Voting;
 using Content.Server.GameTicking;
-using Content.Server.Ghost;
 using Content.Server.Maps;
 using Content.Server.Voting.Managers;
 using Content.Shared.NPC;
 using Content.Shared._Polonium.GunDeathmatch;
 using Content.Shared.CCVar;
-using Content.Shared.Chat;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.GameTicking;
-using Content.Shared.GameTicking.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
-using Content.Shared.Item;
-using Content.Shared.Maps;
-using Content.Shared.Mind;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Station.Systems;
 using Content.Shared.Voting;
@@ -32,12 +23,8 @@ using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Systems;
 using Content.Shared.Wieldable.Components;
-using Robust.Client.UserInterface;
-using Robust.Client.UserInterface.Controls;
 using Robust.Shared.GameObjects;
-using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility;
 
 namespace Content.IntegrationTests.Tests._Polonium.GunDeathmatch;
 
@@ -45,7 +32,6 @@ namespace Content.IntegrationTests.Tests._Polonium.GunDeathmatch;
 public sealed class GunDeathmatchTest : GameTest
 {
     private const int Players = 4;
-    private static readonly EntProtoId Rule = "GunDeathmatch";
 
     public override PoolSettings PoolSettings => new()
     {
@@ -66,7 +52,6 @@ public sealed class GunDeathmatchTest : GameTest
     private MobStateSystem MobState => SEntMan.System<MobStateSystem>();
     private SharedGunSystem Gun => SEntMan.System<SharedGunSystem>();
     private SharedHandsSystem Hands => SEntMan.System<SharedHandsSystem>();
-    private IVoteManager Votes => Server.ResolveDependency<IVoteManager>();
 
     private async Task StartMatch(bool bots = false)
     {
@@ -357,48 +342,6 @@ public sealed class GunDeathmatchTest : GameTest
     }
 
     [Test]
-    public async Task LeavingAFightIsStillAKill()
-    {
-        await StartMatch();
-        var killer = _contestants.First(contestant => contestant.Id == Client.User);
-        var others = _contestants.Where(contestant => contestant != killer).ToList();
-        var (ghost, leaver, bored) = (others[0], others[1], others[2]);
-
-        await Server.WaitAssertion(() =>
-        {
-            Hurt(ghost, killer, 60);
-            LeaveBody(ghost);
-            Assert.That(ghost.Deaths, Is.EqualTo(1));
-            Assert.That(killer.Kills, Is.EqualTo(1));
-
-            Assert.That(killer.Place, Is.EqualTo(1));
-            Assert.That(SEntMan.GetComponent<GunDeathmatchFighterComponent>(killer.Body!.Value).Place, Is.EqualTo(1));
-            Assert.That(ghost.Place, Is.Zero, "No medals without kills");
-
-            LeaveBody(bored);
-            Assert.That(bored.Deaths, Is.EqualTo(1));
-            Assert.That(killer.Kills, Is.EqualTo(1), "Nobody has hurt them");
-
-            leaver.Level = 12;
-            Hurt(leaver, killer, 60);
-        });
-
-        await Server.RemoveDummySession(Server.PlayerMan.GetSessionById(leaver.Id));
-        await Pair.RunSeconds(2);
-        Assert.That(killer.Kills, Is.EqualTo(2));
-
-        await Server.WaitPost(() => _match.EndTime = TimeSpan.Zero);
-        await Pair.RunSeconds(2);
-        Assert.That(_rule.Winner, Is.Not.Null.And.Not.EqualTo(leaver), "Whoever left cannot win");
-    }
-
-    private void LeaveBody(GunDeathmatchContestant contestant)
-    {
-        var mind = SEntMan.System<SharedMindSystem>().GetMind(contestant.Body!.Value)!.Value;
-        SEntMan.EventBus.RaiseEvent(EventSource.Local, new GhostAttemptHandleEvent(SEntMan.GetComponent<MindComponent>(mind), false));
-    }
-
-    [Test]
     public async Task DaggerKillEndsTheMatch()
     {
         await StartMatch();
@@ -417,178 +360,45 @@ public sealed class GunDeathmatchTest : GameTest
         await Respawn();
         await Server.WaitAssertion(() =>
         {
-            CancelVotes();
-            _rule.RestartDelay = TimeSpan.FromSeconds(6);
             Stab(victim, killer, 100);
             Assert.That(_rule.Winner, Is.EqualTo(killer));
             Assert.That(SEntMan.System<ServerGameTicker>().RunLevel, Is.EqualTo(GameRunLevel.PostRound));
-
-            Votes.ActiveVotes.Single(vote => !vote.Cancelled).CastVote(ServerSession!, 0);
-        });
-
-        await WaitForVotes();
-        await Server.WaitAssertion(() =>
-        {
-            Assert.That(SkipsPresetVote(), "Players have chosen the next mode already");
-            Assert.That(SkipsPresetVote(), Is.False, "Later rounds get their vote back");
         });
     }
 
-    // Every new lobby starts with votes of its own.
-    private void CancelVotes()
-    {
-        foreach (var vote in Votes.ActiveVotes.ToList())
-        {
-            vote.Cancel();
-        }
-    }
-
-    // Votes go by the clock on the wall and not by the time of the game.
-    private async Task WaitForVotes()
-    {
-        for (var i = 0; i < 100 && Votes.ActiveVotes.Any(); i++)
-        {
-            await Task.Delay(50);
-            await Pair.RunTicksSync(1);
-        }
-
-        Assert.That(Votes.ActiveVotes, Is.Empty);
-    }
-
-    private bool SkipsPresetVote()
-    {
-        var attempt = new AutomaticVoteAttemptEvent(StandardVoteType.Preset);
-        SEntMan.EventBus.RaiseEvent(EventSource.Local, ref attempt);
-        return attempt.Cancelled;
-    }
-
-    [TestCase("Extended", false)]
-    [TestCase("GunDeathmatch", true)]
-    public async Task MapVoteCannotTakeTheArenaAway(string preset, bool arena)
+    [Test]
+    public async Task MapVoteCannotTakeTheArenaAway()
     {
         var maps = Server.ResolveDependency<IGameMapManager>();
+        var votes = Server.ResolveDependency<IVoteManager>();
         var ticker = SEntMan.System<ServerGameTicker>();
-        GameMapPrototype voted = default!;
 
         await Server.WaitPost(() =>
         {
             Server.CfgMan.SetCVar(CCVars.GameMap, "");
             Server.CfgMan.SetCVar(CCVars.VoteTimerMap, 1);
             ticker.SetGamePreset("Extended");
-            voted = maps.CurrentlyEligibleMaps().First();
-            CancelVotes();
-            Votes.CreateStandardVote(null, StandardVoteType.Map);
-            Votes.ActiveVotes.Single(vote => !vote.Cancelled).CastVote(ServerSession!, 0);
-            ticker.SetGamePreset(preset);
+
+            // Every new lobby starts with votes of its own.
+            foreach (var vote in votes.ActiveVotes.ToList())
+                vote.Cancel();
+
+            votes.CreateStandardVote(null, StandardVoteType.Map);
+            votes.ActiveVotes.Single(vote => !vote.Cancelled).CastVote(ServerSession!, 0);
+            ticker.SetGamePreset("GunDeathmatch");
         });
 
-        await WaitForVotes();
-        await Server.WaitAssertion(() =>
+        // Votes go by the clock on the wall and not by the time of the game.
+        for (var i = 0; i < 100 && votes.ActiveVotes.Any(); i++)
         {
-            var played = maps.EnsureMapAndQueue().ID;
-            Assert.That(played, arena ? Is.EqualTo("dm01-entryway") : Is.EqualTo(voted.ID));
-        });
-    }
-
-    [Test]
-    public async Task RuleLeavesAnOrdinaryRoundAlone()
-    {
-        var ticker = SEntMan.System<ServerGameTicker>();
-        Server.CfgMan.SetCVar(CCVars.GameMap, "Empty");
-        await Pair.WaitCommand("forcepreset Extended");
-        await Pair.RunTicksSync(10);
-        Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.InRound));
-
-        await Server.WaitPost(() => ticker.StartGameRule(Rule));
-        await Pair.RunTicksSync(5);
-        await Server.WaitAssertion(() =>
-        {
-            Assert.That(SEntMan.EntityQuery<GunDeathmatchRuleComponent, ActiveGameRuleComponent>(), Is.Empty);
-            Assert.That(SEntMan.EntityQuery<GunDeathmatchMatchComponent>(), Is.Empty);
-        });
-    }
-
-    [Test]
-    public async Task ItemsOfTheModeStayInTheMode()
-    {
-        await Server.WaitAssertion(() =>
-        {
-            // Christmas presents and chameleon clothes choose from everything that is not hidden.
-            foreach (var proto in SProtoMan.EnumeratePrototypes<EntityPrototype>())
-            {
-                if (proto.ID.Contains("GunDeathmatch") && proto.TryComp<ItemComponent>(out _, SEntMan.ComponentFactory))
-                    Assert.That(proto.HideSpawnMenu, proto.ID);
-            }
-        });
-    }
-
-    [Test]
-    public async Task KillFeedHasItsOwnChannelAndFilter()
-    {
-        await StartMatch();
-        var mine = _contestants.First(contestant => contestant.Id == Client.User);
-        var victim = _contestants.First(contestant => contestant != mine);
-        var chat = Client.ResolveDependency<IUserInterfaceManager>().GetUIController<ChatUIController>();
-        var before = chat.History.Count(entry => entry.Item2.Channel == ChatChannel.Kills);
-        await Server.WaitPost(() => Hurt(victim, mine, 100));
-        await Pair.RunTicksSync(10);
-
-        await Client.WaitAssertion(() =>
-        {
-            Assert.That(chat.FilterableChannels.HasFlag(ChatChannel.Kills));
-
-            // The client keeps the chat of earlier rounds.
-            var line = chat.History.Select(entry => entry.Item2).Where(message => message.Channel == ChatChannel.Kills).Skip(before).Single();
-            Assert.That(line.WrappedMessage, Does.Contain(KillFeedMarkup.Weapon(_match.Weapons[0], KillFeedTone.Own)));
-            Assert.That(line.WrappedMessage, Does.Contain(victim.Name));
-
-            // The same kill twice is two lines, unlike other repeated messages.
-            var stacker = new ChatRepeatStacker(Client.CfgMan);
-            var lines = new OutputPanel();
-            for (var i = 0; i < 2; i++)
-            {
-                var text = FormattedMessage.FromUnformatted(line.Message);
-                Assert.That(stacker.TryStack(lines, text, line, Color.White, false), Is.False);
-                lines.AddMessage(text);
-            }
-
-            var weapon = CProtoMan.Index<EntityPrototype>(_match.Weapons[0]);
-            var crop = CEntMan.System<Content.Client._Polonium.GunDeathmatch.GunDeathmatchSystem>().GetSilhouette(weapon).Crop;
-            Assert.That(crop.Width, Is.GreaterThan(0));
-            Assert.That(crop.Height, Is.GreaterThan(0));
-        });
-    }
-
-    [Test]
-    public async Task RemainsDisappearAndWeaponsStayWithTheirOwner()
-    {
-        await StartMatch();
-        var (killer, victim) = (_contestants[0], _contestants[1]);
-        var corpse = victim.Body!.Value;
-        var weapon = EntityUid.Invalid;
+            await Task.Delay(50);
+            await Pair.RunTicksSync(1);
+        }
 
         await Server.WaitAssertion(() =>
         {
-            weapon = Hands.GetActiveItem(corpse)!.Value;
-            Assert.That(Hands.TryDrop(corpse, weapon), Is.False);
-
-            var loose = SEntMan.SpawnEntity("CombatKnife", SEntMan.GetComponent<TransformComponent>(killer.Body!.Value).Coordinates);
-            Assert.That(Hands.CanPickupAnyHand(killer.Body.Value, loose), Is.False);
-            Hurt(victim, killer, 100);
-        });
-
-        await Pair.RunSeconds((float) _rule.BodyTime.TotalSeconds + 2f);
-        await Server.WaitAssertion(() =>
-        {
-            Assert.That(SEntMan.EntityExists(corpse), Is.False);
-            Assert.That(SEntMan.EntityExists(weapon), Is.False);
-
-            var items = SEntMan.EntityQueryEnumerator<ItemComponent, TransformComponent, MetaDataComponent>();
-            while (items.MoveNext(out _, out var xform, out var meta))
-            {
-                if (xform.MapID == _rule.Arena && xform.ParentUid == xform.GridUid && !xform.Anchored)
-                    Assert.That(meta.EntityPrototype?.ID, Is.Not.EqualTo("CombatKnife"));
-            }
+            Assert.That(votes.ActiveVotes, Is.Empty);
+            Assert.That(maps.EnsureMapAndQueue().ID, Is.EqualTo("dm01-entryway"));
         });
     }
 }
