@@ -1,20 +1,4 @@
 ﻿Entries:
-- author: Ewanderer
-  changes:
-  - message: You can now compost biomass to ammonia with the biogenerator!
-    type: Add
-  id: 9691
-  time: '2026-05-16T18:18:37.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43804
-- author: ProPeperos
-  changes:
-  - message: Conveyor Belts now have a new directional sprite!
-    type: Add
-  - message: Conveyor Belts now stack to 3, but are 2 times bigger in inventory
-    type: Tweak
-  id: 9692
-  time: '2026-05-16T20:10:12.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43599
 - author: aada
   changes:
   - message: A desk bell is now included in the bureaucracy crate.
@@ -5355,3 +5339,22 @@
   id: 10185
   time: '2026-12-26T10:55:35.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1321
+- author: Nikita
+  changes:
+  - message: "Artyku\u0142 o zdrajcach w podr\u0119czniku zosta\u0142 napisany od\
+      \ nowa i zgadza si\u0119 z obecnymi zasadami gry."
+    type: Tweak
+  - message: "W\u0142amanie na Automatyczn\u0105 Stacj\u0119 Handlow\u0105 trwa teraz\
+      \ 300 sekund zamiast 200."
+    type: Tweak
+  id: 10186
+  time: '2026-12-26T12:34:58.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1387
+- author: Oxtailime
+  changes:
+  - message: "Zaprojektowa\u0142 i zaimplementowa\u0142 statek typu obl\u0119\u017C\
+      nicy, model \"Harpia\". Powodzenia!"
+    type: Add
+  id: 10187
+  time: '2026-12-26T12:35:18.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1384
