@@ -1,0 +1,13 @@
+ent-SpyPenCase = pen case
+    .desc = A plastic case for the breast pocket, to keep ink off the shirt.
+ent-ClothingEyesGlassesSpy = spy glasses
+    .desc = Sunglasses with an earpiece and a tiny screen in the lens. Touch a bug with them to tune in.
+ent-BoxSpyKit = spy kit
+    .desc = A bug in a pen case, together with glasses that receive it.
+ent-SpyCigPack = { ent-CigPackGreen }
+    .desc = { ent-CigPackGreen.desc }
+    .suffix = Bug
+ent-SpyReceiver = bug receiver
+    .desc = A small receiver with an earpiece. Touch a bug with it to tune in.
+ent-BoxSpyCigPack = bug box
+    .desc = A bug hidden in a cigarette pack, and its receiver.

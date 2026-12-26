@@ -1,0 +1,35 @@
+- type: entity
+  parent: StorageImplant
+  id: DetectiveImplant
+  name: detective's implant
+  description: Keeps a forensic scanner, a lighter and evidence bags under a hidden panel in the arm.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Storage
+    grid:
+    - 0,0,6,1
+    whitelist:
+      components:
+      - EvidenceBag
+      - ForensicScanner
+      tags:
+      - PlasticLighter
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ForensicScanner
+        - id: Lighter
+        - id: EvidenceBag
+          amount: 3
+
+- type: entity
+  parent: BaseImplantOnlyImplanter
+  id: DetectiveImplanter
+  name: detective's implanter
+  components:
+  - type: Implanter
+    implant: DetectiveImplant
+  - type: GuideHelp
+    guides:
+    - Forensics

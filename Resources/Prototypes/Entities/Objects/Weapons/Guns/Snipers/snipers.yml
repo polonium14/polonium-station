@@ -5,6 +5,7 @@
   description: A rooty tooty point and shooty.
   abstract: true
   components:
+  - type: GunSerial # Polonium: serial number for the gun registry
   - type: Sprite
     layers:
     - state: base

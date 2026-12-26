@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.Cargo.Components;
+using Content.Shared._Polonium.Forensics;
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.BUI;
 using Content.Shared.Cargo.Components;
@@ -605,6 +606,11 @@ public sealed partial class CargoSystem
                 item = containerEntity;
             }
         }
+
+        // Polonium: ordered guns go to the gun registry
+        var spawnedEv = new CargoOrderSpawnedEvent(item, order.Requester);
+        RaiseLocalEvent(ref spawnedEv);
+        // Polonium end
 
         // Create a sheet of paper to write the order details on
         var printed = SpawnAttachedTo(paperProto, spawn);

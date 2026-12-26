@@ -1,0 +1,9 @@
+- type: cargoProduct
+  id: SecurityForensics
+  icon:
+    sprite: Objects/Devices/forensic_scanner.rsi
+    state: icon
+  product: CrateSecurityForensics
+  cost: 2500
+  category: cargoproduct-category-name-security
+  group: market

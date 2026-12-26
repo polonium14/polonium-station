@@ -1,0 +1,16 @@
+ent-EvidenceBag = evidence bag
+    .desc = Keeps one item together with all of its traces, untouched by anyone who handles the bag.
+ent-BoxEvidenceBags = evidence bag box
+    .desc = A box of evidence bags.
+ent-DetectiveChalk = detective's chalk
+    .desc = White chalk for drawing around bodies. Used on a corpse, it outlines it.
+ent-CrimeBarrierProjector = crime scene projector
+    .desc = Puts up holographic barriers that shock whoever touches them. Used in hand, it takes them all down.
+ent-CrimeSceneBarrier = crime scene barrier
+    .desc = Hard light with a warning on it. It hums quietly.
+ent-CrimeZoneCorner = crime scene
+    .desc = A holographic line on the floor. Behind it is a crime scene, do not enter.
+ent-CrimeZoneSide = crime scene
+    .desc = A holographic line on the floor. Behind it is a crime scene, do not enter.
+ent-BoxCrimeSceneKit = crime scene kit
+    .desc = Chalk, lamp, luminol, recorder and barriers. Everything that a fresh crime scene needs.

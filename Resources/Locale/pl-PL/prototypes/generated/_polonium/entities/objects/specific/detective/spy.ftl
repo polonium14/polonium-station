@@ -1,0 +1,13 @@
+ent-SpyPenCase = etui na długopisy
+    .desc = Plastikowe etui do kieszeni na piersi, żeby tusz nie poplamił koszuli.
+ent-ClothingEyesGlassesSpy = okulary szpiegowskie
+    .desc = Okulary przeciwsłoneczne ze słuchawką i maleńkim ekranem w szkle. Dotknij nimi pluskwy, żeby się dostroić.
+ent-BoxSpyKit = zestaw szpiegowski
+    .desc = Pluskwa w etui na długopisy razem z okularami, które ją odbierają.
+ent-SpyCigPack = { ent-CigPackGreen }
+    .desc = { ent-CigPackGreen.desc }
+    .suffix = Pluskwa
+ent-SpyReceiver = odbiornik pluskwy
+    .desc = Mały odbiornik ze słuchawką. Dotknij nim pluskwy, żeby się dostroić.
+ent-BoxSpyCigPack = pudełko z pluskwą
+    .desc = Pluskwa ukryta w paczce papierosów i jej odbiornik.

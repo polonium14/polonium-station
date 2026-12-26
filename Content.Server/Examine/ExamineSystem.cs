@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Server.Verbs;
+using Content.Shared._Polonium.Forensics; // Polonium
 using Content.Shared.Examine;
 using Content.Shared.Verbs;
 using JetBrains.Annotations;
@@ -72,6 +73,11 @@ namespace Content.Server.Examine
             var text = GetExamineText(entity, player.AttachedEntity);
             RaiseNetworkEvent(new ExamineSystemMessages.ExamineInfoResponseMessage(
                 request.NetEntity, request.Id, text, verbs?.ToList()), channel);
+
+            // Polonium: the investigation glasses and the noir vision react to what people look at
+            var looked = new TookALookEvent(entity);
+            RaiseLocalEvent(playerEnt, ref looked);
+            // Polonium end
         }
     }
 }

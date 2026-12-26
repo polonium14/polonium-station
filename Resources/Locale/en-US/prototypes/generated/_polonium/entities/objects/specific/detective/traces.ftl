@@ -1,0 +1,10 @@
+ent-LatentBloodGlow = glowing stain
+    .desc = Blood that someone washed off. It could not be washed off well enough.
+ent-LatentBloodGlowItem = glowing traces
+    .desc = Blood that someone washed off.
+ent-GunshotResidue = gunshot residue
+    .desc = Fine grey dust. Someone fired a gun here.
+ent-BulletFragment = bullet fragment
+    .desc = A deformed piece of a bullet. The marks of the barrel are still on it.
+ent-WarningTapeScrap = torn security tape
+    .desc = Whoever tore it down had to hold it with their hands.

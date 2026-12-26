@@ -1,6 +1,7 @@
 using Content.Server._Funkystation.ReagentFires.Systems;
 using Content.Server.Fluids.Components;
 using Content.Server.Spreader;
+using Content.Shared._Polonium.Forensics;
 using Content.Shared._Polonium.Tutorial.Components;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
@@ -318,6 +319,11 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
 
         if (addedSolution.Volume == 0 || !_solutionContainerSystem.ResolveSolution(puddleUid, puddleComponent.SolutionName, ref puddleComponent.Solution))
             return false;
+
+        // Polonium: fresh blood in an old puddle
+        var filledEv = new PuddleFilledEvent(addedSolution);
+        RaiseLocalEvent(puddleUid, ref filledEv);
+        // Polonium end
 
         _solutionContainerSystem.AddSolution(puddleComponent.Solution.Value, addedSolution);
 

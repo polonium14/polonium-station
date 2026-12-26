@@ -1,0 +1,21 @@
+- type: entity
+  parent: FoodBase
+  id: FoodCandyCorn
+  name: candy corn
+  description: A handful of candy corn. It can be kept in a detective's hat.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Consumable/Food/candy_corn.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: FlavorProfile
+    flavors:
+    - sweet
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 4
+      - ReagentId: Sugar
+        Quantity: 2

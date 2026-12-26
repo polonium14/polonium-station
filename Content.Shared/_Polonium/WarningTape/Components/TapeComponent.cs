@@ -1,5 +1,6 @@
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Polonium.WarningTape.Components;
 
@@ -14,6 +15,12 @@ public sealed partial class TapeComponent : Component
     /// </summary>
     [DataField]
     public TimeSpan RemoveDelay = TimeSpan.FromSeconds(1.5);
+
+    /// <summary>
+    /// What stays on the floor with the traces of whoever took the tape down
+    /// </summary>
+    [DataField]
+    public EntProtoId? Scrap;
 
     [DataField]
     public SoundSpecifier RemoveSound = new SoundPathSpecifier("/Audio/Effects/poster_broken.ogg");

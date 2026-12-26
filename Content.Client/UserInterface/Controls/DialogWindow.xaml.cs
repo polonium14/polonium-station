@@ -115,6 +115,20 @@ public sealed partial class DialogWindow : FancyWindow
         _promptLines[0].Item2.GrabKeyboardFocus();
     }
 
+    // Polonium: editing texts that already exist
+    /// <summary>
+    /// Fills a field with text that the user can then edit.
+    /// </summary>
+    public void SetFieldText(string fieldId, string text)
+    {
+        foreach (var (field, edit) in _promptLines)
+        {
+            if (field == fieldId)
+                edit.Text = text;
+        }
+    }
+    // Polonium end
+
     private void Confirm()
     {
         var results = new Dictionary<string, string>();
