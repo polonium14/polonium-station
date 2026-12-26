@@ -7,6 +7,7 @@ using Content.Server.Research.Systems;
 using Content.Shared._Polonium.Research;
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Research.Components;
 using Content.Shared.Research.Prototypes;
@@ -45,6 +46,7 @@ public sealed class ResearchExperimentTest : GameTest
 
     private static readonly EntProtoId ScannerProto = "ExperimentScanner";
     private static readonly EntProtoId HumanCorpseProto = "SalvageHumanCorpse";
+    private static readonly EntProtoId TableProto = "Table";
     private const int PlentyOfPoints = 10_000_000;
 
     private ResearchExperimentSystem Experiments => SEntMan.System<ResearchExperimentSystem>();
@@ -279,6 +281,13 @@ public sealed class ResearchExperimentTest : GameTest
 
             var fitting = SEntMan.SpawnAtPosition(Samples[GetArsenal(console)!.Experiment][0], map.GridCoords);
             Assert.That(interaction.InteractDoAfter(user, scanner, fitting, map.GridCoords, true), Is.False, "Two messages for one scan.");
+
+            // The message must not stop the scanner from being put away.
+            var hands = SEntMan.System<SharedHandsSystem>();
+            var table = SEntMan.SpawnAtPosition(TableProto, map.GridCoords);
+            Assert.That(hands.TryPickupAnyHand(user, scanner));
+            interaction.InteractDoAfter(user, scanner, table, map.GridCoords, true);
+            Assert.That(hands.IsHolding(user, scanner), Is.False, "The scanner cannot be put on a table.");
         });
     }
 

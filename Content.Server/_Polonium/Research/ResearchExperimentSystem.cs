@@ -65,7 +65,7 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
         }
     }
 
-    // Runs only if the click did nothing else, so putting the scanner away shows no message.
+    // Runs only if the click did nothing else.
     private void OnNothingScanned(Entity<ResearchExperimentScannerComponent> ent, ref AfterInteractEvent args)
     {
         if (args.Handled || !args.CanReach || args.Target is not { } target)
@@ -75,11 +75,17 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
         if (servers.Any(server => GetFitting(server.Owner, target).Count > 0))
             return; // TryScan already gave the reason
 
+        // Tables and disposal units only take the scanner after this event, so let the target react before calling the scan useless.
+        args.Handled = true;
+        var targetEvent = new AfterInteractUsingEvent(args.User, ent, target, args.ClickLocation, args.CanReach);
+        RaiseLocalEvent(target, targetEvent);
+        if (targetEvent.Handled)
+            return;
+
         _popup.PopupEntity(
             Loc.GetString(servers.Count == 0 ? "research-experiment-popup-no-server" : "research-experiment-popup-not-needed"),
             target,
             args.User);
-        args.Handled = true;
     }
 
     private void OnConsoleOpen(Entity<ResearchExperimentConsoleComponent> ent, ref BeforeActivatableUIOpenEvent args)

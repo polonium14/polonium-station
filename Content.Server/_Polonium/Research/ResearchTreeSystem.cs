@@ -90,6 +90,13 @@ public sealed partial class ResearchTreeSystem : EntitySystem
 
         // The seed stays, so links only change if the technologies did.
         _tree = null;
+
+        var servers = EntityQueryEnumerator<ResearchExperimentsComponent>();
+        while (servers.MoveNext(out var uid, out _))
+        {
+            _experiments.Refresh(uid); // Their technologies may have new requirements
+        }
+
         UpdateConsoles();
     }
 
