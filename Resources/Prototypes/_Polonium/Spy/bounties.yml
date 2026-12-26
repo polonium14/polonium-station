@@ -1,0 +1,237 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Zlecenia szpiega. Wagi i czasy pochodzą z AquilaStation (SS13), a przedmioty i maszyny są dobrane
+# do map z rotacji Polonium. Zlecenie, którego celu nie ma na stacji, po prostu się nie wylosuje.
+
+# ====================================================================================================
+# Łatwe
+# ====================================================================================================
+
+- type: spyBounty
+  id: EasyItem
+  difficulty: Easy
+  weight: 4
+  scanTime: 2
+  target: !type:SpyItemTarget
+    groups:
+    - Bible
+    - BoxFolderQmClipboard
+    - ClothingEyesHuds
+    - ClothingNeckClownmedal
+    - ClothingNeckGoldmedal
+    - FlippoEngravedLighter
+    - ForensicScanner
+    - HandheldCrewMonitor
+    - IDCard
+    - LAMP
+    - Mail
+    - TechnologyDisk
+
+- type: spyBounty
+  id: EasyMachine
+  difficulty: Easy
+  weight: 4
+  scanTime: 10
+  target: !type:SpyMachineTarget
+    machines:
+    - BorgCharger
+    - FaxMachineBase
+    - KitchenElectricGrill
+    - KitchenMicrowave
+    - KitchenReagentGrinder
+    - OperatingTable
+    - SeedExtractor
+    - SodaDispenser
+    - StasisBed
+    - VendingBarDrobe
+    - VendingMachineBooze
+    - VendingMachineCargoDrobe
+    - VendingMachineChefDrobe
+    - VendingMachineClothing
+    - VendingMachineCoffee
+    - VendingMachineEngiDrobe
+    - VendingMachineGames
+    - VendingMachineJaniDrobe
+    - VendingMachineMedical
+    - VendingMachineMediDrobe
+    - VendingMachineSciDrobe
+    - VendingMachineSecDrobe
+    - VendingMachineTheater
+
+- type: spyBounty
+  id: EasyPhoto
+  difficulty: Easy
+  weight: 2
+  scanTime: 2
+  target: !type:SpyPhotoTarget
+
+- type: spyBounty
+  id: EasyBot
+  difficulty: Easy
+  weight: 1
+  scanTime: 10
+  departmentBlacklist: [ Medical ]
+  target: !type:SpyMachineTarget
+    machines:
+    - MobCleanBot
+    - MobMedibot
+
+# ====================================================================================================
+# Średnie
+# ====================================================================================================
+
+- type: spyBounty
+  id: MediumItem
+  difficulty: Medium
+  weight: 2
+  scanTime: 2
+  target: !type:SpyItemTarget
+    groups:
+    - AmmoTechFabCircuitboard
+    - CargoShuttleConsoleCircuitboard
+    - ChiefEngineerToolBelt
+    - ClothingHandsKnuckleDustersQM
+    - ClothingHeadHatWarden
+    - ClothingHeadsetAltMedical
+    - ClothingOuterHardsuitVoidParamed
+    - ClothingShoesBootsMagAdv
+    - DoorRemote
+    - EncryptionKey
+    - FaxMachineCaptain
+    - FireAxe
+    - HeadBedsheet
+    - HeadCloak
+    - MedicalTechFabCircuitboard
+    - ResearchAndDevelopmentServerMachineCircuitboard
+    - SalvageExpeditionsComputerCircuitboard
+    - SalvageShuttleConsoleCircuitboard
+    - Stamp
+    - WantedListCartridge
+
+- type: spyBounty
+  id: MediumMachine
+  difficulty: Medium
+  weight: 4
+  scanTime: 10
+  target: !type:SpyMachineTarget
+    machines:
+    - ChemDispenser
+    - ComputerAnalysisConsole
+    - ComputerCargoBounty
+    - ComputerCargoOrders
+    - ComputerCrewMonitoring
+    - ComputerCriminalRecords
+    - ComputerFundingAllocation
+    - ComputerPowerMonitoring
+    - ComputerResearchAndDevelopment
+    - ComputerRoboticsControl
+    - ComputerSalvageExpedition
+    - ComputerShuttleCargo
+    - ComputerStationRecords
+    - ComputerSurveillanceCameraMonitor
+    - CryoPod
+    - ExosuitFabricator
+    - MachineAnomalyVessel
+    - MachineArtifactAnalyzer
+    - MedicalTechFab
+    - SecurityTechFab
+
+- type: spyBounty
+  id: MediumEmitter
+  difficulty: Medium
+  weight: 1
+  scanTime: 10
+  departmentBlacklist: [ Engineering ]
+  target: !type:SpyMachineTarget
+    machines:
+    - Emitter
+
+- type: spyBounty
+  id: MediumOrgan
+  difficulty: Medium
+  weight: 4
+  scanTime: 12
+  target: !type:SpyOrganTarget
+    organs:
+    - ArmLeft
+    - ArmRight
+    - LegLeft
+    - LegRight
+    - Appendix
+    - Eyes
+    - Liver
+    - Stomach
+
+- type: spyBounty
+  id: MediumIdCard
+  difficulty: Medium
+  weight: 1
+  scanTime: 12
+  target: !type:SpyIdCardTarget
+
+- type: spyBounty
+  id: MediumPda
+  difficulty: Medium
+  weight: 1
+  scanTime: 12
+  target: !type:SpyPdaTarget
+
+- type: spyBounty
+  id: MediumPhoto
+  difficulty: Medium
+  weight: 2
+  scanTime: 2
+  target: !type:SpyPhotoTarget
+    places:
+    - department: Security
+      beacon: DefaultStationBeaconSecurity
+      name: spy-photo-place-security
+    - department: Engineering
+      beacon: DefaultStationBeaconEngineering
+      name: spy-photo-place-engineering
+    - department: Medical
+      beacon: DefaultStationBeaconMedical
+      name: spy-photo-place-medical
+    - department: Science
+      beacon: DefaultStationBeaconScience
+      name: spy-photo-place-science
+    - department: Cargo
+      beacon: DefaultStationBeaconSupply
+      name: spy-photo-place-cargo
+    # Kapitan, HoP i inni z dowództwa bez własnego działu.
+    - department: Command
+      beacon: DefaultStationBeaconCommand
+      name: spy-photo-place-command
+
+# ====================================================================================================
+# Trudne
+# ====================================================================================================
+
+- type: spyBounty
+  id: HardItem
+  difficulty: Hard
+  weight: 1
+  scanTime: 2
+  target: !type:SpyItemTarget
+    groups:
+    - CaptainIDCard
+    - CaptainSword
+    - ClothingOuterHardsuitRd
+    - HandTeleporter
+    - HeadHardsuit
+    - Hypospray
+    - JetpackCaptainFilled
+    - OfficerHandgun
+    - WeaponAntiqueLaser
+    - WeaponEnergyMagnum
+
+- type: spyBounty
+  id: HardMachine
+  difficulty: Hard
+  weight: 1
+  scanTime: 10
+  departmentBlacklist: [ Command ]
+  target: !type:SpyMachineTarget
+    machines:
+    - ComputerComms
+    - ComputerId

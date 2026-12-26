@@ -1,4 +1,5 @@
 using Content.Client.CartridgeLoader;
+using Content.Shared._Polonium.Spy;
 using Content.Shared._Polonium.Tutorial.Components;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.Containers.ItemSlots;
@@ -78,6 +79,8 @@ namespace Content.Client.PDA
                 SendMessage(new PdaLockUplinkMessage());
             };
 
+            _menu.ShowSpyUplinkButton.OnPressed += _ => SendMessage(new PdaShowSpyUplinkMessage()); // Polonium: spy uplink
+
             _menu.OnProgramItemPressed += ActivateCartridge;
             _menu.OnInstallButtonPressed += InstallCartridge;
             _menu.OnUninstallButtonPressed += UninstallCartridge;
@@ -106,6 +109,8 @@ namespace Content.Client.PDA
             }
 
             _menu.UpdateState(updateState);
+            // Polonium: the component is only sent to those who may open the uplink, and the PDA state is the same for everyone.
+            _menu.ShowSpyUplinkButton.Visible = EntMan.HasComponent<SpyUplinkComponent>(Owner);
 
             if (IsTutorialTrainee())
             {

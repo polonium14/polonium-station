@@ -478,6 +478,7 @@
   items:
   - ClothingHandsGlovesColorYellow
   - CostumeBundleYakuza
+  - PoloniumCamera
 
 - type: vendingPriceTier
   id: VendingPrice625

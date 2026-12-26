@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Nagrody, których nie ma w uplinku zdrajcy. Są zwykłymi ofertami, tylko w kategorii, której nie pokazuje żaden sklep.
+# Cena służy wyłącznie do ustalenia trudności zlecenia.
+
+- type: storeCategory
+  id: SpyRewards
+  name: store-category-spy-rewards
+
+- type: listing
+  id: SpyRewardTelecrystals
+  productEntity: Telecrystal5
+  cost:
+    Telecrystal: 5
+  categories:
+  - SpyFallbackReward
+
+- type: storeCategory
+  id: SpyFallbackReward
+  name: store-category-spy-rewards
+
+- type: listing
+  id: SpyRewardCombatGloves
+  productEntity: ClothingHandsGlovesCombat
+  cost:
+    Telecrystal: 1
+  categories:
+  - SpyRewards
+
+- type: listing
+  id: SpyRewardLethalShells
+  productEntity: BoxLethalshot
+  cost:
+    Telecrystal: 1
+  categories:
+  - SpyRewards
+
+- type: listing
+  id: SpyRewardCombatKnife
+  productEntity: CombatKnife
+  cost:
+    Telecrystal: 5
+  categories:
+  - SpyRewards
+
+- type: listing
+  id: SpyRewardThermalGlasses
+  productEntity: ClothingEyesGlassesThermal
+  cost:
+    Telecrystal: 5
+  categories:
+  - SpyRewards
+
+- type: listing
+  id: SpyRewardRocketLauncher
+  productEntity: WeaponLauncherRocket
+  cost:
+    Telecrystal: 11
+  categories:
+  - SpyRewards
+
+- type: listing
+  id: SpyRewardRocket
+  productEntity: CartridgeRocket
+  cost:
+    Telecrystal: 5
+  categories:
+  - SpyRewards
+
+- type: listing
+  id: SpyRewardDoubleBarreled
+  productEntity: WeaponShotgunDoubleBarreled
+  cost:
+    Telecrystal: 12
+  categories:
+  - SpyRewards
+
+- type: listing
+  id: SpyRewardKatana
+  productEntity: Katana
+  cost:
+    Telecrystal: 12
+  categories:
+  - SpyRewards
+
+# W uplinku te trzy są tylko dla operatorów nuklearnych.
+- type: listing
+  id: SpyRewardBulldog
+  name: uplink-bulldog-name
+  description: uplink-bulldog-desc
+  icon: { sprite: /Textures/Objects/Weapons/Guns/Shotguns/bulldog.rsi, state: icon }
+  productEntity: BriefcaseWeaponBulldogFilled
+  cost:
+    Telecrystal: 14
+  categories:
+  - SpyRewards
+
+- type: listing
+  id: SpyRewardC20R
+  name: uplink-c20r-name
+  description: uplink-c20r-desc
+  icon: { sprite: /Textures/Objects/Weapons/Guns/SMGs/c20r.rsi, state: icon }
+  productEntity: BriefcaseWeaponC20Filled
+  cost:
+    Telecrystal: 14
+  categories:
+  - SpyRewards
+
+- type: listing
+  id: SpyRewardEliteHardsuit
+  name: uplink-hardsuit-syndieelite-name
+  description: uplink-hardsuit-syndieelite-desc
+  icon: { sprite: /Textures/Clothing/OuterClothing/Hardsuits/syndieelite.rsi, state: icon }
+  productEntity: ClothingBackpackDuffelSyndicateEliteHardsuitBundle
+  cost:
+    Telecrystal: 13
+  categories:
+  - SpyRewards

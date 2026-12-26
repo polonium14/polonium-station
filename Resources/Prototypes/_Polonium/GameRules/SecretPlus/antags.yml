@@ -8,6 +8,7 @@
 #
 # Reguły, ich cena i ilu gotowych graczy potrzebują:
 #   Traitor                 150 za osobę   od 5 graczy
+#   Spy                     150 za osobę   od 5 graczy
 #   ThiefSecretPlus          80 za osobę   od 12 graczy
 #   Changeling              200 za osobę   od 20 graczy
 #   Meme                    250            od 15 graczy
@@ -27,23 +28,25 @@
 - type: weightedRandom
   id: SecretPlusHidden
   weights:
-    Traitor: 0.55               # 44%
-    ThiefSecretPlus: 0.30       # 24%
-    Changeling: 0.15            # 12%
-    Meme: 0.25                  # 20%
+    Traitor: 0.55               # 38%
+    Spy: 0.20                   # 14%
+    ThiefSecretPlus: 0.30       # 21%
+    Changeling: 0.15            # 10%
+    Meme: 0.25                  # 17%
 
 # Mid: głównie ukryci antagoniści, tryb głośny w mniej więcej jednej trzeciej rund.
 - type: weightedRandom
   id: SecretPlusPrimaryMid
   weights:
-    Traitor: 0.38                # 30%
-    Changeling: 0.14             # 11%
-    Meme: 0.25                   # 20%
-    Revolutionary: 0.12          # 10%
-    Nukeops: 0.10                #  8%
+    Traitor: 0.38                # 26%
+    Spy: 0.20                    # 14%
+    Changeling: 0.14             # 10%
+    Meme: 0.25                   # 17%
+    Revolutionary: 0.12          #  8%
+    Nukeops: 0.10                #  7%
     NukeopsLowpop: 0.08          #  6%
-    Wizard: 0.05                 #  4%
-    WizardLowpop: 0.05           #  4%
+    Wizard: 0.05                 #  3%
+    WizardLowpop: 0.05           #  3%
     Zombie: 0.04                 #  3%
     Xenoborgs: 0.04              #  3%
 
@@ -51,14 +54,15 @@
 - type: weightedRandom
   id: SecretPlusPrimaryMidHigh
   weights:
-    Traitor: 0.38                # 30%
-    Changeling: 0.14             # 11%
-    Meme: 0.25                   # 20%
-    Revolutionary: 0.12          # 10%
-    Nukeops: 0.10                #  8%
+    Traitor: 0.38                # 26%
+    Spy: 0.20                    # 14%
+    Changeling: 0.14             # 10%
+    Meme: 0.25                   # 17%
+    Revolutionary: 0.12          #  8%
+    Nukeops: 0.10                #  7%
     NukeopsLowpop: 0.08          #  6%
-    Wizard: 0.05                 #  4%
-    WizardLowpop: 0.05           #  4%
+    Wizard: 0.05                 #  3%
+    WizardLowpop: 0.05           #  3%
     Zombie: 0.04                 #  3%
     Xenoborgs: 0.04              #  3%
 
@@ -80,6 +84,7 @@
   weights:
     ThiefSecretPlus: 0.10
     Traitor: 0.25
+    Spy: 0.15
     Changeling: 0.10
     Meme: 0.10
     Nukeops: 0.08
@@ -98,9 +103,10 @@
 - type: weightedRandom
   id: SecretPlusSupport
   weights:
-    ThiefSecretPlus: 0.40       # 40%
-    Traitor: 0.35               # 35%
-    Changeling: 0.25            # 25%
+    ThiefSecretPlus: 0.40       # 33%
+    Traitor: 0.35               # 29%
+    Spy: 0.20                   # 17%
+    Changeling: 0.25            # 21%
 
 # ====================================================================================================
 # Reguły antagonistów przygotowane dla SecretPlus

@@ -80,6 +80,13 @@
                                        Visible="False"
                                        Text="{Loc 'pda-bound-user-interface-lock-uplink-title'}"
                                        Description="{Loc 'pda-bound-user-interface-lock-uplink-description'}"/>
+                <!-- Polonium: spy uplink -->
+                <pda:PdaSettingsButton Name="ShowSpyUplinkButton"
+                                       Access="Public"
+                                       Visible="False"
+                                       Text="{Loc 'spy-uplink-pda-button'}"
+                                       Description="{Loc 'spy-uplink-pda-button-description'}"/>
+                <!-- Polonium end -->
             </BoxContainer>
         </ScrollContainer>
         <BoxContainer Orientation="Vertical"

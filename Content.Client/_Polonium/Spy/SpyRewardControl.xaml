@@ -1,0 +1,24 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Control xmlns="https://spacestation14.io" HorizontalExpand="True">
+    <PanelContainer StyleClasses="BackgroundPanel" Margin="5" HorizontalExpand="True">
+        <BoxContainer Margin="6 4" Orientation="Vertical" SeparationOverride="2">
+            <BoxContainer Orientation="Horizontal">
+                <Label Name="RewardName" HorizontalExpand="True" ClipText="True" StyleClasses="LabelKeyText" />
+                <Button Name="CollectButton" HorizontalAlignment="Right" Text="{Loc 'spy-uplink-collect'}" />
+            </BoxContainer>
+
+            <BoxContainer Margin="0 2" Orientation="Horizontal">
+                <TextureRect
+                    Name="RewardTexture"
+                    Margin="0 0 8 0"
+                    SetSize="48 48"
+                    VerticalAlignment="Top"
+                    Stretch="KeepAspectCentered" />
+                <RichTextLabel Name="RewardDescription" HorizontalExpand="True" VerticalAlignment="Top" />
+            </BoxContainer>
+        </BoxContainer>
+    </PanelContainer>
+</Control>

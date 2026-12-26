@@ -12,3 +12,8 @@
   id: Meme
   name: guide-entry-meme
   text: "/ServerInfo/_Polonium/Guidebook/Antagonist/Meme.xml"
+
+- type: guideEntry
+  id: Spies
+  name: guide-entry-spies
+  text: "/ServerInfo/_Polonium/Guidebook/Antagonist/Spies.xml"

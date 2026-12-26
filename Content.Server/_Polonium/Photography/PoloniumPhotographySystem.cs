@@ -12,6 +12,8 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Item.ItemToggle;
+using Content.Shared.Mobs.Systems;
+using Content.Shared.Pinpointer;
 using Content.Shared.Popups;
 using Robust.Server.GameObjects;
 using Robust.Server.Player;
@@ -45,11 +47,13 @@ public sealed partial class PoloniumPhotographySystem : SharedPoloniumPhotograph
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private NavMapSystem _navMap = default!;
 
     private static readonly SoundSpecifier ShutterSound = new SoundPathSpecifier("/Audio/Misc/camera_snap.ogg");
     private static readonly SoundSpecifier SignSound = new SoundCollectionSpecifier("PaperScribbles", AudioParams.Default.WithVariation(0.1f));
 
-    private sealed record PendingCapture(ICommonSession Session, EntityUid User, EntityCoordinates Coords, EntProtoId Photograph, string? SubjectName);
+    private sealed record PendingCapture(ICommonSession Session, EntityUid User, EntityCoordinates Coords, EntProtoId Photograph, string? SubjectName, PhotographSubjectComponent? Subject);
 
     // Per-round state, pruned incrementally: blobs freed when their photograph terminates,
     // pending tokens when the shooter answers, fires again, or disconnects.
@@ -109,15 +113,25 @@ public sealed partial class PoloniumPhotographySystem : SharedPoloniumPhotograph
         // for humanoids (viewer null = not see-through), else the plain entity name; a
         // bare-tile click (no target) leaves the photo subjectless.
         string? subjectName = null;
+        PhotographSubjectComponent? subjectFacts = null;
         if (target is { } subject && !TerminatingOrDeleted(subject))
+        {
             subjectName = Identity.Name(subject, EntityManager);
+            _navMap.TryGetNearestBeacon(subject, out var beacon, out _);
+            subjectFacts = new PhotographSubjectComponent
+            {
+                Subject = subject,
+                Alive = _mobState.IsAlive(subject),
+                Beacon = beacon is { } nearest ? Prototype(nearest)?.ID : null,
+            };
+        }
 
         // One outstanding capture per session: drop any earlier unanswered token so
         // _pending can't accumulate.
         RemovePendingForSession(actor.PlayerSession);
 
         var captureId = _nextCaptureId++;
-        _pending[captureId] = new PendingCapture(actor.PlayerSession, user, coords, camera.Comp.Photograph, subjectName);
+        _pending[captureId] = new PendingCapture(actor.PlayerSession, user, coords, camera.Comp.Photograph, subjectName, subjectFacts);
 
         _audio.PlayPvs(ShutterSound, camera.Owner);
 
@@ -175,6 +189,9 @@ public sealed partial class PoloniumPhotographySystem : SharedPoloniumPhotograph
         var photoComp = EnsureComp<PoloniumPhotographComponent>(spawned);
         photoComp.PhotoId = photoId;
         Dirty(spawned, photoComp);
+
+        if (pending.Subject is { } subject)
+            AddComp(spawned, subject);
 
         UpdatePhotoUi((spawned, photoComp));
 
