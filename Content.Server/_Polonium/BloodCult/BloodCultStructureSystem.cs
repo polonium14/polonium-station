@@ -53,6 +53,7 @@ public sealed partial class BloodCultStructureSystem : EntitySystem
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private VisibilitySystem _visibility = default!;
     [Dependency] private EntityQuery<BloodCultConcealableComponent> _concealableQuery = default!;
+    [Dependency] private EntityQuery<CultRuneRendingComponent> _rendingQuery = default!;
     [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
 
     private static readonly ProtoId<ContentTileDefinition> CultFloor = "CultFloor";
@@ -286,6 +287,8 @@ public sealed partial class BloodCultStructureSystem : EntitySystem
         var user = args.Performer;
         _concealable.Clear();
         _lookup.GetEntitiesInRange(Transform(user).Coordinates, args.Range, _concealable, LookupFlags.All | LookupFlags.StaticSundries);
+        // The crew has to be able to find the rune and stop the ritual
+        _concealable.RemoveWhere(thing => _rendingQuery.TryComp(thing, out var rending) && rending.Ritual != null);
 
         // Anything still visible is hidden first, and only then the spell works the other way around
         var conceal = _concealable.Any(thing => !thing.Comp.Concealed) || HasTile(user, args.Range, CultFloor);

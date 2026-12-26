@@ -69,7 +69,7 @@
     - reagents: [ Holywater ]
       methods: [ Touch ]
       effects:
-      - !type:Delete
+      - !type:DeleteEntity
 #endregion
 
 #region Runes

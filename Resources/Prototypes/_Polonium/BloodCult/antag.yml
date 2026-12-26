@@ -70,6 +70,10 @@
 - type: statusIcon
   id: BloodCultMember
   priority: 11
+  showTo:
+    components:
+    - ShowAntagIcons
+    - BloodCultMember
   locationPreference: Left
   icon:
     sprite: /Textures/_Polonium/BloodCult/cult_hud.rsi

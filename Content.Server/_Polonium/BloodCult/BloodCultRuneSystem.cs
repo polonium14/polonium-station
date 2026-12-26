@@ -46,6 +46,7 @@ public sealed partial class BloodCultRuneSystem : EntitySystem
     [Dependency] private AnchorableSystem _anchorable = default!;
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private BloodCultRuleSystem _rule = default!;
+    [Dependency] private BloodCultStructureSystem _structures = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;

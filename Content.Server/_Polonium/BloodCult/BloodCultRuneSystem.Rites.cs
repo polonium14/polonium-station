@@ -145,6 +145,10 @@ public sealed partial class BloodCultRuneSystem
         }
 
         ent.Comp.Ritual = id;
+        // The crew has to be able to find the rune and stop the ritual
+        if (_structures.IsConcealed(ent))
+            _structures.SetConcealed((ent, Comp<BloodCultConcealableComponent>(ent)), false);
+
         ent.Comp.NextCheck = _timing.CurTime + ent.Comp.CheckInterval;
         _appearance.SetData(ent, CultStructureVisuals.Active, true);
 
@@ -166,7 +170,10 @@ public sealed partial class BloodCultRuneSystem
                 continue;
 
             rending.NextCheck = _timing.CurTime + rending.CheckInterval;
-            if (GetInvokers((uid, rune), ritual.Uid).Count < rune.RequiredInvokers)
+            // A deleted invoker takes the do-after along, and nobody hears that it ended
+            if (!_doAfter.IsRunning(ritual))
+                StopRending((uid, rending));
+            else if (GetInvokers((uid, rune), ritual.Uid).Count < rune.RequiredInvokers)
                 _doAfter.Cancel(ritual);
         }
     }

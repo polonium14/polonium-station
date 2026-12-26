@@ -70,7 +70,6 @@
           False: { state: soul_stone }
   - type: Speech
   - type: IsDeadIC
-  - type: ActionsContainer
   - type: SoulShard
   - type: UserInterface
     interfaces:

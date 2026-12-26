@@ -1,11 +1,11 @@
 ## Preparing spells
 blood-cult-pick-tooltip =
-    [bold]{ $name }[/bold]
+    { "" }[bold]{ $name }[/bold]
     { $description }
 blood-cult-pick-tooltip-note =
-    [bold]{ $name }[/bold]
+    { "" }[bold]{ $name }[/bold]
     { $description }
-    [color=crimson]{ $note }[/color]
+    { "" }[color=crimson]{ $note }[/color]
 blood-cult-spell-prepare = You start carving a spell into your flesh...
 blood-cult-spell-forget = Already prepared. Pick it to forget it.
 blood-cult-spell-limit = You can't hold more spells. A rune of empowerment raises the limit.

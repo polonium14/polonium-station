@@ -74,8 +74,6 @@ public sealed class EldritchHorrorTest : PeopleTestBase
     private EldritchHorrorComponent Comp => SComp<EldritchHorrorComponent>(_horror);
     private Entity<EldritchHorrorComponent> Horror => (_horror, Comp);
 
-    private sealed class RadioListenerSystem : TestListenerSystem<RadioReceiveEvent>;
-
     private async Task Setup(bool infested = true)
     {
         var sessions = await SetupRow(8, 3);

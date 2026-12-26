@@ -1,11 +1,11 @@
 ## Przygotowanie czarów
 blood-cult-pick-tooltip =
-    [bold]{ $name }[/bold]
+    { "" }[bold]{ $name }[/bold]
     { $description }
 blood-cult-pick-tooltip-note =
-    [bold]{ $name }[/bold]
+    { "" }[bold]{ $name }[/bold]
     { $description }
-    [color=crimson]{ $note }[/color]
+    { "" }[color=crimson]{ $note }[/color]
 blood-cult-spell-prepare = Zaczynasz wycinać czar na własnym ciele...
 blood-cult-spell-forget = Już przygotowany. Wybierz, żeby go zapomnieć.
 blood-cult-spell-limit = Nie utrzymasz więcej czarów. Limit podnosi runa Wzmocnienia.

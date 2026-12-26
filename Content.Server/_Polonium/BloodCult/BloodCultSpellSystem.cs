@@ -183,6 +183,13 @@ public sealed partial class BloodCultSpellSystem : EntitySystem
         {
             RemoveSpell(ent, action);
         }
+
+        // The aura can't be dropped, so it would block the hand forever
+        foreach (var held in _hands.EnumerateHeld(ent.Owner))
+        {
+            if (HasComp<BloodRitesAuraComponent>(held))
+                QueueDel(held);
+        }
     }
 
     [SubscribeLocalEvent]

@@ -307,7 +307,7 @@ public sealed partial class CultRuneRendingComponent : Component
 }
 
 /// <summary>
-/// Left on a body that was already given to Nar'Sie, so it can't be offered again.
+/// Left on a body that was already given to Nar'Sie, so it can't be offered again until somebody revives it.
 /// </summary>
 [RegisterComponent]
 public sealed partial class BloodCultSacrificedComponent : Component;

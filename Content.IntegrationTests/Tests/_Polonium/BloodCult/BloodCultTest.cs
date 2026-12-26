@@ -25,12 +25,14 @@ using Content.Shared.DoAfter;
 using Content.Shared.GameTicking;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
+using Content.Shared.Interaction.Events;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Movement.Pulling.Components;
+using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Objectives.Systems;
-using Content.Shared.Radio;
 using Content.Shared.Roles;
 using Content.Shared.Station;
 using Content.Shared.StatusEffectNew;
@@ -71,8 +73,6 @@ public sealed class BloodCultTest : PeopleTestBase
     private BloodCultRuneSystem Runes => SEntMan.System<BloodCultRuneSystem>();
     private BloodCultRuleComponent Cult => SComp<BloodCultRuleComponent>(_rule);
     private Entity<BloodCultRuleComponent> Rule => (_rule, Cult);
-
-    private sealed class RadioListenerSystem : TestListenerSystem<RadioReceiveEvent>;
 
     /// <summary>
     /// Three people next to each other, with two more in the same row, and a cult with the first few of them in it.
@@ -220,6 +220,9 @@ public sealed class BloodCultTest : PeopleTestBase
             Cult.Eyes = true;
             Rules.AddCultist(_first, Rule);
             Assert.That(SEntMan.HasComponent<BloodCultMarksComponent>(_first), Is.True);
+            var aura = SSpawnAtPosition("BloodRitesAura", Tile(1));
+            Assert.That(SEntMan.System<SharedHandsSystem>().TryPickupAnyHand(_first, aura), Is.True);
+
             Rules.RemoveCultist(_first);
         });
         await RunTicksSync(5);
@@ -230,6 +233,7 @@ public sealed class BloodCultTest : PeopleTestBase
             Assert.That(Members.IsMember(_first), Is.False);
             Assert.That(SEntMan.HasComponent<BloodCultMarksComponent>(_first), Is.False);
             Assert.That(SEntMan.HasComponent<BloodCultSpellsComponent>(_first), Is.False);
+            Assert.That(SEntMan.System<SharedHandsSystem>().EnumerateHeld(_first), Is.Empty, "The aura is stuck in the hand");
             Assert.That(SEntMan.System<SharedRoleSystem>().MindHasRole<BloodCultistRoleComponent>(mind), Is.False);
             Assert.That(SComp<MindComponent>(mind).Objectives, Is.Empty);
             Assert.That(Cult.Personal, Does.Not.ContainKey(mind));
@@ -340,6 +344,9 @@ public sealed class BloodCultTest : PeopleTestBase
             Assert.That(SEntMan.EntityExists(_victim), Is.True, "The body is gone, so nobody can bring them back");
             Assert.That(Cult.Sacrificed, Is.EqualTo(1));
             Assert.That(Offer(), Is.Not.Null, "The same body can be sacrificed twice");
+
+            SEntMan.System<MobStateSystem>().ChangeMobState(_victim, MobState.Alive);
+            Assert.That(Offer(), Is.Null, "Somebody revived can't be offered again");
         });
     }
 
@@ -522,6 +529,8 @@ public sealed class BloodCultTest : PeopleTestBase
             MakeStation();
             Send(dagger, new BloodCultPickMessage(Offering), BloodCultUiKey.Pick, _victim);
             Assert.That(SComp<DoAfterComponent>(_victim).DoAfters, Is.Empty, "A crewman can draw runes");
+            Assert.That(SEntMan.System<SharedInteractionSystem>().UseInHandInteraction(_first, dagger), Is.True);
+            Assert.That(SEntMan.System<SharedUserInterfaceSystem>().IsUiOpen(dagger, BloodCultUiKey.Pick, _first), Is.True, "The dagger didn't open its menu");
             Send(dagger, new BloodCultPickMessage(Offering), BloodCultUiKey.Pick, _first);
         });
         await RunSeconds(1);
@@ -651,6 +660,30 @@ public sealed class BloodCultTest : PeopleTestBase
     }
 
     [Test]
+    public async Task AVeilShifterBringsWhoeverIsPulled()
+    {
+        await Setup();
+        await Server.WaitAssertion(() =>
+        {
+            var transform = SEntMan.System<SharedTransformSystem>();
+            transform.SetLocalRotation(_first, Direction.East.ToAngle());
+            foreach (var other in new[] { _second, _third, _other })
+                SEntMan.DeleteEntity(other);
+
+            var shifter = SSpawnAtPosition("VeilShifter", Tile(1));
+            var comp = SComp<VeilShifterComponent>(shifter);
+            comp.MinDistance = comp.MaxDistance = 5;
+            Assert.That(SEntMan.System<SharedHandsSystem>().TryPickupAnyHand(_first, shifter), Is.True);
+            Assert.That(SEntMan.System<PullingSystem>().TryStartPull(_first, _victim), Is.True);
+            SEntMan.EventBus.RaiseLocalEvent(shifter, new UseInHandEvent(_first));
+
+            Assert.That(transform.GetWorldPosition(_first).X, Is.GreaterThan(5));
+            Assert.That((transform.GetWorldPosition(_victim) - transform.GetWorldPosition(_first)).Length(), Is.LessThan(1.5f), "The victim stayed behind");
+            Assert.That(SComp<PullerComponent>(_first).Pulling, Is.EqualTo(_victim));
+        });
+    }
+
+    [Test]
     public async Task HiddenThingsComeBack()
     {
         await Setup();
@@ -704,7 +737,7 @@ public sealed class BloodCultTest : PeopleTestBase
     }
 
     [Test]
-    public async Task TheSummoningCanBeStopped([Values("walk", "bible")] string how)
+    public async Task TheSummoningCanBeStopped([Values("walk", "bible", "deleted")] string how)
     {
         await Setup(3);
         var rune = await StartSummoning();
@@ -716,6 +749,12 @@ public sealed class BloodCultTest : PeopleTestBase
                 return;
             }
 
+            if (how == "deleted")
+            {
+                SEntMan.DeleteEntity(_first);
+                return;
+            }
+
             SEntMan.EnsureComponent<BibleUserComponent>(_other);
             Interact(_other, SSpawnAtPosition("Bible", Tile(6)), rune);
         });
@@ -723,11 +762,28 @@ public sealed class BloodCultTest : PeopleTestBase
         await Server.WaitAssertion(() =>
         {
             Assert.That(Cult.NarsieSummoned, Is.False);
-            Assert.That(IsCultist(_first), Is.True);
-            if (how == "walk")
-                Assert.That(SComp<CultRuneRendingComponent>(rune).Ritual, Is.Null);
-            else
+            Assert.That(IsCultist(_second), Is.True);
+            if (how == "bible")
                 Assert.That(SEntMan.EntityExists(rune), Is.False);
+            else
+                Assert.That(SComp<CultRuneRendingComponent>(rune).Ritual, Is.Null);
+        });
+    }
+
+    [Test]
+    public async Task TheSummoningCantBeHidden()
+    {
+        await Setup(3);
+        var rune = await StartSummoning();
+        await Server.WaitAssertion(() =>
+        {
+            var actions = SEntMan.System<SharedActionsSystem>();
+            SComp<BloodCultSpellsComponent>(_first).Prepared.Add(actions.AddAction(_first, ConcealSpell)!.Value);
+            var other = Rune("CultRuneBarrier", 4);
+            Assert.That(Use(_first, ConcealSpell), Is.True);
+            var structures = SEntMan.System<BloodCultStructureSystem>();
+            Assert.That(structures.IsConcealed(other), Is.True);
+            Assert.That(structures.IsConcealed(rune), Is.False);
         });
     }
 

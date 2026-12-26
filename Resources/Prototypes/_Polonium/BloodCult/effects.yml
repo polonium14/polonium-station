@@ -97,7 +97,7 @@
   - type: Sprite
     sprite: _Polonium/BloodCult/Entities/Items/arcane_barrage.rsi
   - type: Reflective
-    reflective: Magic
+    reflective: None
   - type: Projectile
     damage:
       types:
@@ -132,7 +132,7 @@
     - state: cult_fist
       shader: unshaded
   - type: Reflective
-    reflective: Magic
+    reflective: None
   - type: Projectile
     soundHit:
       path: /Audio/Weapons/smash.ogg

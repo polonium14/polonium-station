@@ -104,7 +104,11 @@ public sealed partial class BloodCultRuneSystem
         _lookup.GetEntitiesInRange(Transform(ent).Coordinates, ent.Comp.Range, _mobs);
         foreach (var mob in _mobs)
         {
-            if (_cult.IsMember(mob) || invokers.Contains(mob) || HasComp<BloodCultSacrificedComponent>(mob) || HasComp<CultConstructComponent>(mob))
+            if (_cult.IsMember(mob) || invokers.Contains(mob) || HasComp<CultConstructComponent>(mob))
+                continue;
+
+            // Somebody brought back to life can be offered again
+            if (_mobState.IsDead(mob) && HasComp<BloodCultSacrificedComponent>(mob))
                 continue;
 
             // A person goes before a mouse that ran over the rune
@@ -150,7 +154,8 @@ public sealed partial class BloodCultRuneSystem
         }
 
         var gift = Spawn(ent.Comp.ConvertGift, Transform(victim).Coordinates);
-        _hands.PickupOrDrop(victim, gift);
+        // The convert is still stunned, so the usual check would leave the gift on the floor
+        _hands.PickupOrDrop(victim, gift, checkActionBlocker: false);
 
         _audio.PlayPvs(ent.Comp.Sound, ent);
         _popup.PopupEntity(Loc.GetString("blood-cult-offering-converted", ("name", Name(victim))), victim, PopupType.LargeCaution);

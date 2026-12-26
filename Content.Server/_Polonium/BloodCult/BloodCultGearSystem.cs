@@ -19,6 +19,8 @@ using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Maps;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Movement.Pulling.Components;
+using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Content.Shared.Random.Helpers;
@@ -49,6 +51,7 @@ public sealed partial class BloodCultGearSystem : EntitySystem
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private PullingSystem _pulling = default!;
     [Dependency] private RoundEndSystem _roundEnd = default!;
     [Dependency] private SharedBloodCultSystem _cult = default!;
     [Dependency] private SharedChargesSystem _charges = default!;
@@ -83,7 +86,15 @@ public sealed partial class BloodCultGearSystem : EntitySystem
 
         _charges.TryUseCharge(ent.Owner);
         _audio.PlayPvs(ent.Comp.Sound, args.User);
+        var pulled = CompOrNull<PullerComponent>(args.User)?.Pulling;
+        var behind = target.Offset(-Transform(args.User).LocalRotation.GetCardinalDir().ToVec());
         _runes.Teleport(args.User, target);
+        if (pulled is { } passenger)
+        {
+            _runes.Teleport(passenger, IsFree(behind) ? behind : target);
+            _pulling.TryStartPull(args.User, passenger);
+        }
+
         _adminLog.Add(LogType.Teleport, LogImpact.Low, $"{ToPrettyString(args.User):player} teleported with {ToPrettyString(ent):item} to {target}");
         if (_charges.IsEmpty(ent.Owner))
             _appearance.SetData(ent, CultItemVisuals.Used, true);
@@ -97,11 +108,16 @@ public sealed partial class BloodCultGearSystem : EntitySystem
         for (var distance = ent.Comp.MinDistance; distance <= ent.Comp.MaxDistance; distance++)
         {
             var target = coords.Offset(direction * distance).SnapToGrid(EntityManager);
-            if (_turf.TryGetTileRef(target, out var tile) && !tile.Value.Tile.IsEmpty && !_turf.IsTileBlocked(tile.Value, CollisionGroup.MobMask))
+            if (IsFree(target))
                 targets.Add(target);
         }
 
         return targets.Count == 0 ? null : _random.Pick(targets);
+    }
+
+    private bool IsFree(EntityCoordinates coords)
+    {
+        return _turf.TryGetTileRef(coords, out var tile) && !tile.Value.Tile.IsEmpty && !_turf.IsTileBlocked(tile.Value, CollisionGroup.MobMask);
     }
 
     #endregion

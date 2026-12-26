@@ -80,6 +80,13 @@ public sealed partial class SharedBloodCultSystem : EntitySystem
         DirtyMembers();
     }
 
+    // A soul gets its new body after the body joins the cult, so its player still knows nothing at the startup
+    [SubscribeLocalEvent]
+    private void OnMemberAttached(Entity<BloodCultMemberComponent> ent, ref PlayerAttachedEvent args)
+    {
+        DirtyMembers();
+    }
+
     // Not the startup, because the revolution already listens to it
     [SubscribeLocalEvent]
     private void OnIconsInit(Entity<ShowAntagIconsComponent> ent, ref ComponentInit args)
