@@ -58,21 +58,25 @@ public sealed partial class WalkAnimationSystem : EntitySystem
     private const float StopDelay = 0.1f;
 
     /// <summary>
-    /// How fast a stopped mob finishes its last step, in steps per second.
+    /// How fast a stopped mob finishes its last step at least, in steps per second.
     /// </summary>
-    private const float FinishRate = 4f;
+    private const float FinishRate = 1.5f;
 
     /// <summary>
-    /// How fast the steps of the player's own mob catch up with its footstep sounds.
+    /// How fast the measured speed follows the real one, which is uneven from frame to frame.
     /// </summary>
-    private const float SoundSyncRate = 8f;
+    private const float SpeedSmoothing = 30f;
 
     /// <summary>
-    /// A longer jump between frames is a teleport or a lag spike, not walking.
+    /// Anything faster, in tiles per second, is a teleport and not walking.
     /// </summary>
-    private const float MaxFrameDistance = 1f;
+    private const float MaxSpeed = 20f;
 
-    private const float MinFrameDistance = 0.0001f;
+    /// <summary>
+    /// Anything slower, in tiles per second, is a mob that stands still and only trembles from physics.
+    /// </summary>
+    private const float MinSpeed = 0.1f;
+
     private const float DefaultStepLength = 2f;
     private const float CrawlStepLength = 1f;
     private const float SprintLegSwing = 2f;
@@ -90,6 +94,9 @@ public sealed partial class WalkAnimationSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+
+        // Mobs only get their smoothed position there, before that they are where the last tick has put them.
+        UpdatesAfter.Add(typeof(TransformSystem));
 
         SubscribeLocalEvent<WalkAnimationComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<WalkAnimationComponent, ComponentShutdown>(OnShutdown);
@@ -128,32 +135,39 @@ public sealed partial class WalkAnimationSystem : EntitySystem
     {
         base.FrameUpdate(frameTime);
 
-        if (!_enabled)
+        if (!_enabled || frameTime <= 0f)
             return;
 
         var query = EntityQueryEnumerator<WalkAnimationComponent, WalkAnimationStateComponent, SpriteComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var walk, out var state, out var sprite, out var xform))
         {
-            var moved = GetMoved(state, xform.Coordinates);
+            var moved = GetMoved(state, xform.Coordinates, frameTime);
+            var steered = IsSteered(uid);
             if (moved == 0f && !state.Active)
+            {
+                state.Steered = false;
+                continue;
+            }
+
+            // Whoever let go of the keys only slides to a halt, that is not worth another step.
+            state.Steered |= steered;
+            var stopping = state.Steered && !steered;
+            if (stopping && !state.Active)
                 continue;
 
-            var gait = GetGait(uid);
-            if (gait == WalkGait.None || moved == 0f && HasStopped(state, frameTime))
+            var gait = GetGait(uid, steered);
+            if (gait == WalkGait.None || !AddSteps((uid, state), gait, moved, stopping, frameTime))
             {
                 Deactivate((uid, state));
                 continue;
             }
-
-            if (moved != 0f)
-                AddSteps((uid, state), gait, moved, frameTime);
 
             var direction = GetDirection(sprite, _transform.GetWorldRotation(xform));
             UpdateLayers((uid, state, sprite), GetPose((uid, walk), gait, state.Steps, direction), walk.LegTop);
         }
     }
 
-    private static float GetMoved(WalkAnimationStateComponent state, EntityCoordinates coordinates)
+    private static float GetMoved(WalkAnimationStateComponent state, EntityCoordinates coordinates, float frameTime)
     {
         var last = state.LastCoordinates;
         state.LastCoordinates = coordinates;
@@ -161,61 +175,76 @@ public sealed partial class WalkAnimationSystem : EntitySystem
             return 0f;
 
         var moved = (coordinates.Position - last.Position).Length();
-        return moved is > MinFrameDistance and <= MaxFrameDistance ? moved : 0f;
+        return moved > MinSpeed * frameTime && moved < MaxSpeed * frameTime ? moved : 0f;
     }
 
-    private WalkGait GetGait(EntityUid uid)
+    private bool IsSteered(EntityUid uid)
+    {
+        return _moverQuery.TryComp(uid, out var mover) && mover is { CanMove: true, HasDirectionalMovement: true };
+    }
+
+    private WalkGait GetGait(EntityUid uid, bool steered)
     {
         if (_container.IsEntityInContainer(uid) || _buckle.IsBuckled(uid) || _gravity.IsWeightless(uid))
             return WalkGait.None;
 
-        var moves = _moverQuery.TryComp(uid, out var mover) && mover is { CanMove: true, HasDirectionalMovement: true };
         if (_standing.IsDown(uid))
-            return moves ? WalkGait.Crawl : WalkGait.None;
+            return steered ? WalkGait.Crawl : WalkGait.None;
 
         // Carried along by something else.
-        if (!moves && (_pulling.IsPulled(uid) || _thrownQuery.HasComp(uid) || _conveyedQuery.HasComp(uid)))
+        if (!steered && (_pulling.IsPulled(uid) || _thrownQuery.HasComp(uid) || _conveyedQuery.HasComp(uid)))
             return WalkGait.None;
 
         return _sprinterQuery.TryComp(uid, out var sprinter) && sprinter.IsSprinting ? WalkGait.Sprint : WalkGait.Walk;
     }
 
-    private void AddSteps(Entity<WalkAnimationStateComponent> ent, WalkGait gait, float moved, float frameTime)
+    /// <returns>False once the mob stands still with both feet on the ground.</returns>
+    private bool AddSteps(Entity<WalkAnimationStateComponent> ent, WalkGait gait, float moved, bool stopping, float frameTime)
     {
-        ent.Comp.IdleTime = 0f;
-        if (gait == WalkGait.Crawl || !_mobMoverQuery.TryComp(ent, out var mobMover))
-        {
-            ent.Comp.Steps += moved / (gait == WalkGait.Crawl ? CrawlStepLength : DefaultStepLength);
-            return;
-        }
+        var state = ent.Comp;
+        state.IdleTime = moved == 0f ? state.IdleTime + frameTime : 0f;
+        state.Speed += (moved / frameTime - state.Speed) * MathF.Min(1f, frameTime * SpeedSmoothing);
+        stopping |= state.IdleTime > StopDelay;
 
-        // A step is as long as the distance between two footstep sounds, so a foot lands with every sound.
-        var length = _moverQuery.TryComp(ent, out var mover) && !mover.Sprinting
+        _mobMoverQuery.TryComp(ent, out var mobMover);
+        var length = GetStepLength(ent, gait, mobMover);
+
+        // The last step does not slow down together with the mob, or it would hang in the air.
+        state.StepRate = stopping ? MathF.Max(state.StepRate, FinishRate) : state.Speed / length;
+        var landing = MathF.Floor(state.Steps) + 1f;
+        state.Steps += state.StepRate * frameTime;
+        var landed = state.Steps >= landing;
+
+        // Only the player's own footsteps are predicted, the server decides when others make a sound.
+        if (mobMover != null && gait != WalkGait.Crawl && ent.Owner == _player.LocalEntity)
+            SyncFootstepSound(mobMover, length, landed, stopping);
+
+        return !landed || !stopping;
+    }
+
+    private float GetStepLength(EntityUid uid, WalkGait gait, MobMoverComponent? mobMover)
+    {
+        if (gait == WalkGait.Crawl)
+            return CrawlStepLength;
+
+        if (mobMover == null)
+            return DefaultStepLength;
+
+        // The distance between two footstep sounds.
+        return _moverQuery.TryComp(uid, out var mover) && !mover.Sprinting
             ? mobMover.StepSoundMoveDistanceWalking
             : mobMover.StepSoundMoveDistanceRunning;
-        ent.Comp.Steps += moved / length;
-
-        // Only the player's own footsteps are predicted, the client does not know when others make a sound.
-        if (ent.Owner != _player.LocalEntity)
-            return;
-
-        var error = mobMover.StepSoundDistance / length - ent.Comp.Steps;
-        error -= MathF.Round(error);
-        ent.Comp.Steps += error * MathF.Min(1f, frameTime * SoundSyncRate);
     }
 
     /// <summary>
-    /// Lets a mob that no longer moves finish its last step first.
+    /// Makes the footstep sound play when a foot lands, instead of whenever the mob has moved far enough.
     /// </summary>
-    private static bool HasStopped(WalkAnimationStateComponent state, float frameTime)
+    private static void SyncFootstepSound(MobMoverComponent mobMover, float length, bool landed, bool stopping)
     {
-        state.IdleTime += frameTime;
-        if (state.IdleTime <= StopDelay)
-            return false;
-
-        var end = MathF.Ceiling(state.Steps);
-        state.Steps = MathF.Min(end, state.Steps + frameTime * FinishRate);
-        return state.Steps >= end;
+        if (landed)
+            mobMover.StepSoundDistance = stopping ? 0f : length;
+        else if (mobMover.StepSoundDistance < length) // Otherwise the sound of the last landing still waits for its tick.
+            mobMover.StepSoundDistance = 0f;
     }
 
     /// <summary>

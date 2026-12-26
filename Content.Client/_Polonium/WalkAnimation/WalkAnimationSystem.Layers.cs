@@ -272,7 +272,9 @@ public sealed partial class WalkAnimationSystem
         }
 
         ent.Comp.Layers.Clear();
-        ent.Comp.Steps = MathF.Ceiling(ent.Comp.Steps) % 2;
+        ent.Comp.Steps = MathF.Round(ent.Comp.Steps) % 2;
+        ent.Comp.StepRate = 0f;
+        ent.Comp.Speed = 0f;
     }
 
     private void RestoreLayers(SpriteComponent sprite, List<WalkLayer> layers)

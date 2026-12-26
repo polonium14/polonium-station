@@ -11,6 +11,21 @@ public sealed partial class WalkAnimationStateComponent : Component
     [ViewVariables]
     public float Steps;
 
+    /// <summary>
+    /// Steps per second of the current step.
+    /// </summary>
+    [ViewVariables]
+    public float StepRate;
+
+    [ViewVariables]
+    public float Speed;
+
+    /// <summary>
+    /// Whether the mob has been moving by its own input since it last stood still.
+    /// </summary>
+    [ViewVariables]
+    public bool Steered;
+
     [ViewVariables]
     public EntityCoordinates LastCoordinates;
 
