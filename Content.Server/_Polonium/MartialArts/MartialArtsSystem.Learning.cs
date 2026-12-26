@@ -33,7 +33,8 @@ public sealed partial class MartialArtsSystem
         // A chef who reads the manual can use the style everywhere.
         var unbinds = TryComp<MartialArtsKnowledgeComponent>(user, out var known)
                       && known.KitchenBound
-                      && known.Style == comp.Style;
+                      && known.Style == comp.Style
+                      && !HasComp<ChangelingIdentityComponent>(user);
         if (!unbinds && !CanLearn(user, ent))
             return;
 

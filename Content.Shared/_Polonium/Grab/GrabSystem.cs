@@ -77,6 +77,7 @@ public sealed partial class GrabSystem : EntitySystem
         SubscribeLocalEvent<GrabbableComponent, BreathAttemptEvent>(OnBreathAttempt);
 
         SubscribeLocalEvent<GrabIntentComponent, PullStoppedMessage>(OnPullerReleased);
+        SubscribeLocalEvent<GrabIntentComponent, PullHandFreedEvent>(OnPullHandFreed);
         SubscribeLocalEvent<GrabIntentComponent, AttackedEvent>(OnPullerAttacked);
         SubscribeLocalEvent<GrabIntentComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshSpeed);
         SubscribeLocalEvent<GrabIntentComponent, BeforeThrowEvent>(OnBeforeThrow);
@@ -152,10 +153,13 @@ public sealed partial class GrabSystem : EntitySystem
 
     private void OnGrabbableReleased(Entity<GrabbableComponent> ent, ref PullStoppedMessage args)
     {
-        if (args.PulledUid != ent.Owner || ent.Comp.Stage == GrabStage.No)
+        if (args.PulledUid != ent.Owner
+            || ent.Comp.Stage == GrabStage.No && ent.Comp.NextEscapeAttempt == TimeSpan.Zero)
             return;
 
         ent.Comp.Stage = GrabStage.No;
+        // The next grab is a new one, a failed escape from this one does not count there.
+        ent.Comp.NextEscapeAttempt = TimeSpan.Zero;
         Dirty(ent);
         _blocker.UpdateCanMove(ent);
     }
@@ -336,21 +340,17 @@ public sealed partial class GrabSystem : EntitySystem
     }
 
     /// <summary>
-    /// Whether the puller still holds a grabbed target with as many hands as the grab takes.
-    /// Loosening a grab frees a hand, and that must not end the pull.
+    /// Loosening a grab frees a hand, and that must not end the pull
+    /// while the puller still holds the target with as many hands as the grab takes.
     /// </summary>
-    public bool HasFirmHold(Entity<GrabIntentComponent?> puller, EntityUid target)
+    private void OnPullHandFreed(Entity<GrabIntentComponent> ent, ref PullHandFreedEvent args)
     {
-        if (!Resolve(puller, ref puller.Comp, false))
-            return false;
-
-        var needed = GetNeededHands(puller, puller.Comp.Stage);
+        var needed = GetNeededHands(ent, ent.Comp.Stage);
         // Those who pull without hands keep pulling after the grab ends.
-        if (puller.Comp.Stage == GrabStage.No)
-            return needed == 0;
-
         // The client replaces its predicted hands with the real ones here, only the server can end the pull.
-        return _timing.ApplyingState || GetHoldingHands(puller, target).Count >= needed;
+        args.KeepPull |= ent.Comp.Stage == GrabStage.No
+            ? needed == 0
+            : _timing.ApplyingState || GetHoldingHands(ent, args.Pulled).Count >= needed;
     }
 
     /// <summary>

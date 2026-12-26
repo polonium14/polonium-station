@@ -11,6 +11,7 @@ using Content.Shared._Polonium.Grab;
 using Content.Shared._Polonium.MartialArts;
 using Content.Shared._Polonium.Weapons.Ranged;
 using Content.Shared._Shitmed.Targeting;
+using Content.Shared.Changeling.Components;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
@@ -28,6 +29,7 @@ using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Melee;
+using Content.Shared.Weapons.Hitscan.Events;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
@@ -301,6 +303,28 @@ public sealed class MartialArtsTest : GameTest
         Assert.That(Pulling.GetPulling(_user), Is.Null, "Nobody should be held forever");
     }
 
+    /// <summary>
+    /// A failed escape does not hinder the escape from the next grab.
+    /// </summary>
+    [Test]
+    public async Task EscapeCooldownEndsWithGrabTest()
+    {
+        await Setup();
+        await Server.WaitAssertion(() =>
+        {
+            var grabs = SEntMan.System<GrabSystem>();
+            Grab(GrabStage.Hard);
+            SEntMan.GetComponent<GrabbableComponent>(_target).NextEscapeAttempt = TimeSpan.MaxValue;
+            Assert.That(grabs.CanTryEscape(_target), Is.False);
+
+            // The cooldown also ends when the grab was loosened to a pull first.
+            Assert.That(grabs.TrySetStage(_user, _target, GrabStage.No));
+            Assert.That(Pulling.TryStopPull(_target, SEntMan.GetComponent<PullableComponent>(_target), _user));
+            Grab(GrabStage.Soft);
+            Assert.That(grabs.CanTryEscape(_target));
+        });
+    }
+
     [Test]
     public async Task ThrowGrabbedTest()
     {
@@ -400,8 +424,14 @@ public sealed class MartialArtsTest : GameTest
             Attack(ComboAttackType.Grab, ComboAttackType.Harm);
             Assert.That(Standing.IsDown(_target), "The style should work in the kitchen");
 
-            // The manual lifts the restriction.
+            // Changelings cannot learn any style, so the manual does not lift the restriction for them.
             var manual = SEntMan.SpawnAtPosition("CQCManual", _origin);
+            SEntMan.AddComponent<ChangelingIdentityComponent>(_user);
+            SEntMan.EventBus.RaiseLocalEvent(manual, new UseInHandEvent(_user));
+            Assert.That(SEntMan.GetComponent<MartialArtsKnowledgeComponent>(_user).KitchenBound);
+            SEntMan.RemoveComponent<ChangelingIdentityComponent>(_user);
+
+            // The manual lifts the restriction.
             SEntMan.EventBus.RaiseLocalEvent(manual, new UseInHandEvent(_user));
             Assert.That(SEntMan.GetComponent<MartialArtsKnowledgeComponent>(_user).KitchenBound, Is.False);
         });
@@ -555,7 +585,12 @@ public sealed class MartialArtsTest : GameTest
             Assert.That(Inventory.TryUnequip(_user, "gloves", force: true));
             Assert.That(SEntMan.HasComponent<KravMagaComponent>(_user));
 
+            // Removing the implant does not take the gloves' moves away.
+            Assert.That(Inventory.TryEquip(_user, gloves, "gloves", force: true));
             implants.ForceRemove(_user, implant!.Value);
+            Assert.That(SEntMan.GetComponent<KravMagaComponent>(_user).Actions, Has.Count.EqualTo(3));
+
+            Assert.That(Inventory.TryUnequip(_user, "gloves", force: true));
             Assert.That(SEntMan.HasComponent<KravMagaComponent>(_user), Is.False);
 
             // Nobody can know two styles.
@@ -594,6 +629,43 @@ public sealed class MartialArtsTest : GameTest
             var claimed = new PredictedHitAttemptEvent(SEntMan.SpawnAtPosition("BulletPistol", _origin));
             SEntMan.EventBus.RaiseLocalEvent(_target, ref claimed);
             Assert.That(claimed.Cancelled, Is.EqualTo(dodges));
+        });
+    }
+
+    /// <summary>
+    /// A laser flies past any number of masters of the carp, even in the same place, and hits whoever is behind them.
+    /// </summary>
+    [Test]
+    public async Task DodgeLaserTest()
+    {
+        await Setup();
+        await Server.WaitAssertion(() =>
+        {
+            var masters = new List<EntityUid> { _target };
+            foreach (var x in new[] { 0.8f, 2f, 3f, 4f })
+                masters.Add(SEntMan.SpawnAtPosition("MobHuman", _origin.Offset(new Vector2(x, 0f))));
+            foreach (var master in masters)
+                SEntMan.EnsureComponent<ShotDodgeComponent>(master);
+            var bystander = SEntMan.SpawnAtPosition("MobHuman", _origin.Offset(new Vector2(6f, 0f)));
+
+            var laser = SEntMan.SpawnAtPosition("RedLaser", _origin);
+            var ev = new HitscanTraceEvent
+            {
+                FromCoordinates = _origin,
+                ShotDirection = Vector2.UnitX,
+                Gun = _user,
+                Shooter = _user,
+                Target = _target,
+            };
+            SEntMan.EventBus.RaiseLocalEvent(laser, ref ev);
+
+            var damageable = SEntMan.System<DamageableSystem>();
+            using (Assert.EnterMultipleScope())
+            {
+                foreach (var master in masters)
+                    Assert.That(damageable.GetTotalDamage(master).Float(), Is.Zero);
+                Assert.That(damageable.GetTotalDamage(bystander).Float(), Is.GreaterThan(0f));
+            }
         });
     }
 

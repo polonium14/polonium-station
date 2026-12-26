@@ -54,7 +54,6 @@ public sealed partial class PullingSystem : EntitySystem
     [Dependency] private HeldSpeedModifierSystem _clothingMoveSpeed = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedVirtualItemSystem _virtual = default!;
-    [Dependency] private GrabSystem _grab = default!; // Polonium
 
     public override void Initialize()
     {
@@ -255,7 +254,9 @@ public sealed partial class PullingSystem : EntitySystem
             return;
 
         // Polonium: loosening a grab frees one of the hands, the pull goes on
-        if (_grab.HasFirmHold(uid, args.BlockingEntity))
+        var handEv = new PullHandFreedEvent(args.BlockingEntity);
+        RaiseLocalEvent(uid, ref handEv);
+        if (handEv.KeepPull)
             return;
 
         if (TryComp(args.BlockingEntity, out PullableComponent? comp))

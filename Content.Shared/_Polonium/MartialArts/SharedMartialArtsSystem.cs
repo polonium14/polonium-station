@@ -39,7 +39,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         SubscribeLocalEvent<MartialArtBlockedComponent, AttemptMeleeEvent>(OnAttemptMelee);
         SubscribeLocalEvent<ShotDodgeComponent, PreventCollideEvent>(OnPreventCollide);
         SubscribeLocalEvent<ShotDodgeComponent, PredictedHitAttemptEvent>(OnPredictedHit);
-        SubscribeLocalEvent<ShotDodgeComponent, HitScanReflectAttemptEvent>(OnHitscan);
+        SubscribeLocalEvent<ShotDodgeComponent, HitscanHitAttemptEvent>(OnHitscan);
     }
 
     private void OnShotAttempted(Entity<MartialArtsKnowledgeComponent> ent, ref ShotAttemptedEvent args)
@@ -86,13 +86,12 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         return true;
     }
 
-    private void OnHitscan(Entity<ShotDodgeComponent> ent, ref HitScanReflectAttemptEvent args)
+    private void OnHitscan(Entity<ShotDodgeComponent> ent, ref HitscanHitAttemptEvent args)
     {
-        if (args.Reflected || !CanDodge(ent))
+        if (args.Cancelled || !CanDodge(ent))
             return;
 
-        // The direction stays the same, so the shot flies on.
-        args.Reflected = true;
+        args.Cancelled = true;
         PlayDodge(ent);
     }
 

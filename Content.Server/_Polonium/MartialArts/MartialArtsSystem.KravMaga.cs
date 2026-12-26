@@ -49,11 +49,18 @@ public sealed partial class MartialArtsSystem
 
     private void GiveKravMaga(Entity<KravMagaSourceComponent> ent, EntityUid user)
     {
+        // The gloves and the implant can work at the same time, the moves stay until both are gone.
+        if (TryComp<KravMagaComponent>(user, out var known))
+        {
+            known.Sources.Add(ent);
+            return;
+        }
+
         if (!CanLearn(user, user))
             return;
 
         var krav = AddComp<KravMagaComponent>(user);
-        krav.Source = ent;
+        krav.Sources.Add(ent);
         foreach (var id in ent.Comp.Actions)
         {
             if (_actions.AddAction(user, id) is { } action)
@@ -63,7 +70,7 @@ public sealed partial class MartialArtsSystem
 
     private void TakeKravMaga(Entity<KravMagaSourceComponent> ent, EntityUid user)
     {
-        if (TryComp<KravMagaComponent>(user, out var krav) && krav.Source == ent.Owner)
+        if (TryComp<KravMagaComponent>(user, out var krav) && krav.Sources.Remove(ent) && krav.Sources.Count == 0)
             RemComp<KravMagaComponent>(user);
     }
 
