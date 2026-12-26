@@ -29,9 +29,11 @@ namespace Content.Shared.Research.Components
     public sealed class ResearchConsoleBoundInterfaceState : BoundUserInterfaceState
     {
         public int Points;
-        public ResearchConsoleBoundInterfaceState(int points)
+        public Dictionary<string, int> DiscountedCosts; // Polonium: experiment discounts
+        public ResearchConsoleBoundInterfaceState(int points, Dictionary<string, int> discountedCosts) // Polonium: experiment discounts
         {
             Points = points;
+            DiscountedCosts = discountedCosts; // Polonium: experiment discounts
         }
     }
 }

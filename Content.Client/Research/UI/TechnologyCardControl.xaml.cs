@@ -13,7 +13,7 @@ public sealed partial class TechnologyCardControl : Control
 {
     public Action? OnPressed;
 
-    public TechnologyCardControl(TechnologyPrototype technology, IPrototypeManager prototypeManager, SpriteSystem spriteSys, FormattedMessage description, int points, bool hasAccess)
+    public TechnologyCardControl(TechnologyPrototype technology, IPrototypeManager prototypeManager, SpriteSystem spriteSys, FormattedMessage description, int points, bool hasAccess, int cost) // Polonium: cost with experiment discounts
     {
         RobustXamlLoader.Load(this);
 
@@ -33,7 +33,7 @@ public sealed partial class TechnologyCardControl : Control
         if (!hasAccess)
             ResearchButton.ToolTip = Loc.GetString("research-console-no-access-popup");
 
-        ResearchButton.Disabled = points < technology.Cost || !hasAccess;
+        ResearchButton.Disabled = points < cost || !hasAccess; // Polonium: cost with experiment discounts
         ResearchButton.OnPressed += _ => OnPressed?.Invoke();
     }
 }

@@ -1,0 +1,15 @@
+- type: entity
+  parent: BaseItem
+  id: ExperimentScanner
+  name: experiment scanner
+  description: A hand-held scanner that records objects for the experiments listed on the experiment console.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Specific/Research/experiment_scanner.rsi
+    state: icon
+  - type: Item
+    sprite: _Polonium/Objects/Specific/Research/experiment_scanner.rsi
+  - type: ResearchExperimentScanner
+  - type: GuideHelp
+    guides:
+    - Science

@@ -8,3 +8,14 @@
     state: cpu_command
   - type: ComputerBoard
     prototype: ComputerAccounting
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: ResearchExperimentComputerCircuitboard
+  name: experiment console board
+  description: A computer printed circuit board for an experiment console.
+  components:
+  - type: Sprite
+    state: cpu_science
+  - type: ComputerBoard
+    prototype: ComputerResearchExperiments

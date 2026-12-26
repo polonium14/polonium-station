@@ -191,9 +191,7 @@ public sealed partial class ResearchTreeConsoleMenu : FancyWindow
 
     private ResearchTreeStatus GetStatus(ResearchTreeNode node)
     {
-        return node.Status == ResearchTreeStatus.Available
-               && node.Technology is { } id
-               && _prototype.Index(id).Cost > _points
+        return node.Status == ResearchTreeStatus.Available && node.Cost > _points
             ? ResearchTreeStatus.TooExpensive
             : node.Status;
     }
@@ -205,7 +203,7 @@ public sealed partial class ResearchTreeConsoleMenu : FancyWindow
 
     private static bool IsSame(ResearchTreeNode a, ResearchTreeNode b)
     {
-        return a.Technology == b.Technology && a.Status == b.Status && HasSamePlace(a, b);
+        return a.Technology == b.Technology && a.Status == b.Status && a.Cost == b.Cost && HasSamePlace(a, b);
     }
 
     private void UpdateHeader(ResearchTreeBoundInterfaceState state)
@@ -325,8 +323,8 @@ public sealed partial class ResearchTreeConsoleMenu : FancyWindow
         UpdateResearchButton();
 
         CostLabel.Visible = technology != null;
-        if (technology != null)
-            CostLabel.SetMarkup(Loc.GetString("research-console-cost", ("amount", technology.Cost)));
+        if (node.Cost is { } cost)
+            CostLabel.SetMarkup(Loc.GetString("research-console-cost", ("amount", cost)));
 
         UpdatePrerequisites(node);
         UpdateUnlocks(technology);
@@ -354,7 +352,7 @@ public sealed partial class ResearchTreeConsoleMenu : FancyWindow
             {
                 var technology = _prototype.Index(id);
                 PrerequisitesContainer.AddChild(
-                    new MiniTechnologyCardControl(technology, _prototype, _sprite, _research.GetTechnologyDescription(technology)));
+                    new MiniTechnologyCardControl(technology, _prototype, _sprite, _research.GetTechnologyDescription(technology, cost: _nodes[index].Cost)));
                 continue;
             }
 

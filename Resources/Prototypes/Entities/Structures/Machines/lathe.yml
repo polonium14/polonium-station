@@ -365,6 +365,7 @@
     staticPacks:
     - ChemistryStatic
     - SurgeryStatic
+    - ExperimentsStatic # Polonium: experiments
     dynamicPacks:
     - AdvancedTools
     - ScienceEquipment

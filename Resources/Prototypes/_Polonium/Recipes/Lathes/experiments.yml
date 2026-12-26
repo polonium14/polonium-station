@@ -1,0 +1,17 @@
+- type: latheRecipe
+  parent: [ BaseGoldCircuitboardRecipe, BaseResearchComputerRecipeCategory ]
+  id: ResearchExperimentComputerCircuitboard
+  result: ResearchExperimentComputerCircuitboard
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: ExperimentScanner
+  result: ExperimentScanner
+  materials:
+    Plastic: 200
+    Glass: 150
+
+- type: latheRecipePack
+  id: ExperimentsStatic
+  recipes:
+  - ExperimentScanner

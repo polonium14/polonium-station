@@ -20,6 +20,7 @@ public sealed partial class ResearchTreeSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ResearchExperimentSystem _experiments = default!;
     [Dependency] private ResearchSystem _research = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
 
@@ -51,6 +52,7 @@ public sealed partial class ResearchTreeSystem : EntitySystem
             while (servers.MoveNext(out var uid, out _, out var database))
             {
                 _research.UpdateTechnologyCards(uid, database);
+                _experiments.Refresh(uid); // They may point at technologies that cannot be bought or seen now
             }
 
             // The tree and the cards have different windows.
@@ -88,6 +90,13 @@ public sealed partial class ResearchTreeSystem : EntitySystem
 
         // The seed stays, so links only change if the technologies did.
         _tree = null;
+
+        var servers = EntityQueryEnumerator<ResearchExperimentsComponent>();
+        while (servers.MoveNext(out var uid, out _))
+        {
+            _experiments.Refresh(uid); // Their technologies may have new requirements
+        }
+
         UpdateConsoles();
     }
 
@@ -129,10 +138,10 @@ public sealed partial class ResearchTreeSystem : EntitySystem
     /// <summary>
     /// What a console shows for a research server. Hidden technologies are not identified in any way.
     /// </summary>
-    /// <param name="database">Null if the console has no server.</param>
-    public ResearchTreeBoundInterfaceState GetConsoleState(TechnologyDatabaseComponent? database, int points)
+    /// <param name="server">Null if the console has no server.</param>
+    public ResearchTreeBoundInterfaceState GetConsoleState(EntityUid? server, TechnologyDatabaseComponent? database, int points)
     {
-        if (database == null)
+        if (server == null || database == null)
             return new ResearchTreeBoundInterfaceState(points, null, [], []);
 
         var tree = GetTree();
@@ -158,7 +167,8 @@ public sealed partial class ResearchTreeSystem : EntitySystem
                 technology.Tier,
                 entry.Position,
                 revealed ? GetStatus(entry, technology, database, unlocked, openTiers) : ResearchTreeStatus.Unknown,
-                tree.PrerequisiteIndices[i]);
+                tree.PrerequisiteIndices[i],
+                revealed ? _experiments.GetCost(server.Value, technology) : null);
         }
 
         var tiers = database.SupportedDisciplines

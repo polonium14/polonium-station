@@ -53,7 +53,7 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
         TechnologyCardsContainer.Children.Clear();
 
         var availableTech = _research.GetAvailableTechnologies(Entity);
-        SyncTechnologyList(AvailableCardsContainer, availableTech);
+        SyncTechnologyList(AvailableCardsContainer, availableTech, state.DiscountedCosts); // Polonium: experiment discounts
 
         if (!_entity.TryGetComponent(Entity, out TechnologyDatabaseComponent? database))
             return;
@@ -70,13 +70,16 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
         foreach (var techId in database.CurrentTechnologyCards)
         {
             var tech = _prototype.Index<TechnologyPrototype>(techId);
-            var cardControl = new TechnologyCardControl(tech, _prototype, _sprite, _research.GetTechnologyDescription(tech, includeTier: false), state.Points, hasAccess);
+            // Polonium: cost with experiment discounts
+            var cost = state.DiscountedCosts.GetValueOrDefault(techId, tech.Cost);
+            var cardControl = new TechnologyCardControl(tech, _prototype, _sprite, _research.GetTechnologyDescription(tech, includeTier: false, cost: cost), state.Points, hasAccess, cost);
+            // Polonium end
             cardControl.OnPressed += () => OnTechnologyCardPressed?.Invoke(techId);
             TechnologyCardsContainer.AddChild(cardControl);
         }
 
         var unlockedTech = database.UnlockedTechnologies.Select(x => _prototype.Index<TechnologyPrototype>(x));
-        SyncTechnologyList(UnlockedCardsContainer, unlockedTech);
+        SyncTechnologyList(UnlockedCardsContainer, unlockedTech, state.DiscountedCosts); // Polonium: experiment discounts
     }
 
     public void UpdateInformationPanel(ResearchConsoleBoundInterfaceState state)
@@ -145,7 +148,8 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
     /// </summary>
     /// <param name="container">The container which contains the UI cards</param>
     /// <param name="technologies">The current set of technologies for which there should be cards</param>
-    private void SyncTechnologyList(BoxContainer container, IEnumerable<TechnologyPrototype> technologies)
+    /// <param name="discountedCosts">Polonium: prices lowered by experiments</param>
+    private void SyncTechnologyList(BoxContainer container, IEnumerable<TechnologyPrototype> technologies, Dictionary<string, int> discountedCosts) // Polonium: experiment discounts
     {
         // For the cards which already exist, build a map from technology prototype to the UI card
         var currentTechControls = new Dictionary<TechnologyPrototype, Control>();
@@ -159,15 +163,17 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
 
         foreach (var tech in technologies)
         {
+            var description = _research.GetTechnologyDescription(tech, cost: discountedCosts.GetValueOrDefault(tech.ID, tech.Cost)); // Polonium: experiment discounts
             if (!currentTechControls.ContainsKey(tech))
             {
                 // Create a card for any technology which doesn't already have one.
-                var mini = new MiniTechnologyCardControl(tech, _prototype, _sprite, _research.GetTechnologyDescription(tech));
+                var mini = new MiniTechnologyCardControl(tech, _prototype, _sprite, description); // Polonium: experiment discounts
                 container.AddChild(mini);
             }
             else
             {
                 // The tech already exists in the UI; remove it from the set, so we won't revisit it below
+                ((MiniTechnologyCardControl) currentTechControls[tech]).SetDescription(description); // Polonium: the price may have changed
                 currentTechControls.Remove(tech);
             }
         }

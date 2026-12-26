@@ -1,0 +1,110 @@
+- type: researchExperiment
+  id: Produce
+  name: research-experiment-produce
+  discipline: CivilianServices
+  amount: 5
+  whitelist:
+    components:
+    - Produce
+
+- type: researchExperiment
+  id: Mech
+  name: research-experiment-mech
+  discipline: Industrial
+  whitelist:
+    components:
+    - Mech
+
+- type: researchExperiment
+  id: Cyborg
+  name: research-experiment-cyborg
+  discipline: Industrial
+  whitelist:
+    components:
+    - BorgChassis
+
+- type: researchExperiment
+  id: Guns
+  name: research-experiment-guns
+  discipline: Arsenal
+  amount: 3
+  whitelist:
+    requireAll: true
+    components:
+    - Gun
+    - Item # Emitters, turrets and some creatures shoot too
+
+- type: researchExperiment
+  id: Anomalies
+  name: research-experiment-anomalies
+  discipline: Experimental
+  amount: 2
+  whitelist:
+    components:
+    - Anomaly
+
+- type: researchExperiment
+  id: Artifact
+  name: research-experiment-artifact
+  discipline: Experimental
+  whitelist:
+    components:
+    - XenoArtifact
+
+- type: researchExperiment
+  id: Meals
+  name: research-experiment-meals
+  discipline: CivilianServices
+  amount: 3
+  whitelist:
+    tags:
+    - FinishedMeal
+
+- type: researchExperiment
+  id: Species
+  name: research-experiment-species
+  discipline: CivilianServices
+  amount: 2
+  whitelist:
+    components:
+    - HumanoidProfile
+
+- type: researchExperiment
+  id: Ores
+  name: research-experiment-ores
+  discipline: Industrial
+  amount: 3
+  whitelist:
+    tags:
+    - Ore
+
+- type: researchExperiment
+  id: PowerSources
+  name: research-experiment-power-sources
+  discipline: Industrial
+  amount: 2
+  whitelist:
+    components:
+    - PowerSupplier
+    - Singularity
+    - Supermatter
+
+- type: researchExperiment
+  id: SecurityGear
+  name: research-experiment-security-gear
+  discipline: Arsenal
+  amount: 3
+  whitelist:
+    tags:
+    - HandGrenade
+    - Handcuffs
+    - Stunbaton
+
+- type: researchExperiment
+  id: WreckCreatures
+  name: research-experiment-wreck-creatures
+  discipline: Experimental
+  amount: 2
+  whitelist:
+    components:
+    - SalvageMobRestrictions # Only creatures from salvage wrecks have it
