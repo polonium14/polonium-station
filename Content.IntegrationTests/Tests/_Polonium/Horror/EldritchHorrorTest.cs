@@ -8,6 +8,7 @@ using Content.Server._Polonium.MindTakeover;
 using Content.Server.Ghost.Roles.Components;
 using Content.Server.Gravity;
 using Content.Server.Resist;
+using Content.Shared._Polonium.BloodCult.Components;
 using Content.Shared._Polonium.Horror.Components;
 using Content.Shared._Polonium.Weapons.Melee;
 using Content.Shared._Shitmed.Body;
@@ -18,8 +19,6 @@ using Content.Shared.ActionBlocker;
 using Content.Shared.Actions.Components;
 using Content.Shared.Atmos;
 using Content.Shared.Bed.Cryostorage;
-using Content.Shared.BloodCult;
-using Content.Shared.BloodCult.Components;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
@@ -401,14 +400,14 @@ public sealed class EldritchHorrorTest : PeopleTestBase
             var roles = SEntMan.System<SharedRoleSystem>();
             SEntMan.RemoveComponent<BloodstreamComponent>(_host);
             SEntMan.EnsureComponent<BloodCultistComponent>(_host);
-            roles.MindAddRole(owner, "MindRoleCultist", silent: true);
+            roles.MindAddRole(owner, "MindRoleBloodCultist", silent: true);
 
             Assert.That(System.TakeControl(Horror), Is.True);
             Assert.That(SComp<GhostRoleComponent>(_horror).Taken, Is.True, "Ghosts can take the horror while it moves the body");
 
             SEntMan.System<MindTakeoverSystem>().End(_host);
             Assert.That(MindOf(_host), Is.EqualTo(owner));
-            Assert.That(roles.MindHasRole<BloodCultRoleComponent>(owner), Is.True, "The host fell out of the cult");
+            Assert.That(roles.MindHasRole<BloodCultistRoleComponent>(owner), Is.True, "The host fell out of the cult");
             Assert.That(SEntMan.HasComponent<GhostTakeoverAvailableComponent>(_horror), Is.True, "Ghosts can't take a horror left by its player");
 
             SEntMan.RemoveComponent<BloodCultistComponent>(_host);

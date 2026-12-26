@@ -510,18 +510,6 @@ entity-effect-disarm =
     } the entity
 
 
-entity-effect-guidebook-bleed-unholy-blood =
-    { $chance ->
-        [1] Converts
-        *[other] convert
-    } bleeding blood into unholy blood
-
-entity-effect-guidebook-de-cultify =
-    { $chance ->
-        [1] Reduces
-        *[other] reduce
-    } cult corruption by {$amount}
-
 entity-effect-guidebook-make-trap-in-container =
     { $chance ->
         [1] Traps

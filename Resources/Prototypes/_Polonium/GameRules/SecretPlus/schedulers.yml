@@ -142,6 +142,7 @@
     exclusiveRules:  # dwa tryby drużynowe dopiero od 55 graczy, zombie nigdy z innym trybem drużynowym
       Nukeops: 55
       Revolutionary: 55
+      BloodCult: 55
       Xenoborgs: 55
       Zombie: 1000
   - type: SelectedGameRules

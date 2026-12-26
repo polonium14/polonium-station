@@ -1,0 +1,111 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: antag
+  id: BloodCultist
+  name: roles-antag-blood-cultist-name
+  antagonist: true
+  setPreference: true
+  objective: roles-antag-blood-cultist-objective
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 2h
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: BloodCultist
+  # A mime can't speak the incantations
+  jobBlacklist: [ Chaplain, Mime ]
+  briefing:
+    text: blood-cult-role-greeting
+    color: Red
+    sound: /Audio/Ambience/Antag/cultist_start.ogg
+  startingGear: BloodCultistGear
+  prefRoles: [ BloodCultist ]
+  mindRoles: [ MindRoleBloodCultist ]
+
+- type: startingGear
+  id: BloodCultistGear
+  storage:
+    back:
+    - BloodCultRitualDagger
+    - RunedMetal20
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleBloodCultist
+  name: Blood Cultist Role
+  components:
+  - type: MindRole
+    antagPrototype: BloodCultist
+    subtype: role-subtype-blood-cultist
+    roleType: TeamAntagonist
+    exclusiveAntag: true
+  - type: BloodCultistRole
+  - type: RoleBriefing
+    briefing: blood-cult-role-briefing
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleBloodCultConstruct
+  name: Blood Cult Construct Role
+  components:
+  - type: MindRole
+    subtype: role-subtype-blood-cult-construct
+    roleType: TeamAntagonist
+    exclusiveAntag: true
+  - type: BloodCultConstructRole
+  - type: RoleBriefing
+    briefing: blood-cult-role-briefing-construct
+
+- type: entity
+  parent: BaseMindRole
+  id: MindRolePurifiedConstruct
+  name: Purified Construct Role
+  components:
+  - type: MindRole
+    subtype: role-subtype-purified-construct
+  - type: RoleBriefing
+    briefing: blood-cult-role-briefing-purified-construct
+
+- type: statusIcon
+  id: BloodCultMember
+  priority: 11
+  locationPreference: Left
+  icon:
+    sprite: /Textures/_Polonium/BloodCult/cult_hud.rsi
+    state: cult_member
+
+- type: npcFaction
+  id: BloodCult
+  hostile:
+  - NanoTrasen
+  - SimpleHostile
+  - Xeno
+  - PetsNT
+  - Zombie
+
+- type: alert
+  id: CultEmpowered
+  icons:
+  - sprite: /Textures/_Polonium/BloodCult/Entities/Runes/regular.rsi
+    state: strength
+  name: alerts-blood-cult-empowered-name
+  description: alerts-blood-cult-empowered-desc
+
+- type: localizedDataset
+  id: BloodCultDeconversionSpeech
+  values:
+    prefix: blood-cult-deconversion-speech-
+    count: 8
+
+- type: localizedDataset
+  id: BloodCultDeconversionWhispers
+  values:
+    prefix: blood-cult-deconversion-whisper-
+    count: 4
+
+- type: localizedDataset
+  id: BloodCultShuttleCurses
+  values:
+    prefix: blood-cult-shuttle-curse-reason-
+    count: 11

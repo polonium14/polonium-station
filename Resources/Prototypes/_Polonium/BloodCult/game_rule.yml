@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: [ BaseGameRule, BaseRoundstartAntagRule ]
+  id: BloodCult
+  components:
+  - type: GameRule
+    minPlayers: 20
+    chaosScore: 1000
+  - type: BloodCultRule
+  - type: AntagSelection
+    agentName: blood-cult-round-end-agent-name
+    antags:
+    - !type:LinearAntagCount
+      proto: BloodCultist
+      playerRatio: 10
+      range:
+        min: 2
+        max: 4

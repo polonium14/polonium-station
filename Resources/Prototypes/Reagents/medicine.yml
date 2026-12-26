@@ -1416,8 +1416,7 @@
         factor: 4
     Bloodstream: # begin funkystation
       effects:
-      - !type:DeCultify
-        amount: 2.5
+      - !type:BloodCultDeconvert # Polonium: frees blood cultists
       - !type:HealthChange
         conditions:
         damage:

@@ -97,6 +97,7 @@
 - type: cloningSettings
   id: Antag
   components:
+  - BloodCultist # Polonium: a cloned cultist stays in the cult
   - HeadRevolutionary
   - Revolutionary
   - NukeOperative

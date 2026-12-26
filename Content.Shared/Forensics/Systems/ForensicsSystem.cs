@@ -1,4 +1,3 @@
-using Content.Shared.BloodCult.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
@@ -195,11 +194,8 @@ public sealed partial class ForensicsSystem : EntitySystem
         if (!args.CanInteract || !args.CanAccess)
             return;
 
-        // Only offer the verb for blood cult runes or entities that carry forensics.
-        var isRune = HasComp<CleanableRuneComponent>(args.Target);
-        var hasForensics = _forensicsQuery.HasComp(args.Target);
-
-        if (!isRune && !hasForensics)
+        // Only offer the verb for entities that carry forensics.
+        if (!_forensicsQuery.HasComp(args.Target))
             return;
 
         // These need to be set outside for the anonymous method!
@@ -210,8 +206,8 @@ public sealed partial class ForensicsSystem : EntitySystem
         {
             Act = () => TryStartCleaning(entity, user, target),
             Icon = new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/VerbIcons/bubbles.svg.192dpi.png")),
-            Text = isRune ? Loc.GetString("cult-rune-clean-verb-text") : Loc.GetString("forensics-verb-text"),
-            Message = isRune ? Loc.GetString("cult-rune-clean-verb-message") : Loc.GetString("forensics-verb-message"),
+            Text = Loc.GetString("forensics-verb-text"),
+            Message = Loc.GetString("forensics-verb-message"),
             // This is important because if its true using the cleaning device will count as touching the object.
             DoContactInteraction = false,
         };
@@ -228,25 +224,6 @@ public sealed partial class ForensicsSystem : EntitySystem
     /// <returns>True if the target can be cleaned and has some sort of DNA or fingerprints / fibers and false otherwise.</returns>
     public bool TryStartCleaning(Entity<CleansForensicsComponent> cleanForensicsEntity, EntityUid user, EntityUid target)
     {
-        // Blood cult runes can be scrubbed away with soap.
-        if (HasComp<CleanableRuneComponent>(target))
-        {
-            var runeDelay = cleanForensicsEntity.Comp.CleanDelay;
-            var runeDoAfter = new DoAfterArgs(EntityManager, user, runeDelay, new CleanForensicsDoAfterEvent(), target, target: target, used: cleanForensicsEntity)
-            {
-                NeedHand = true,
-                BreakOnDamage = true,
-                BreakOnMove = true,
-                MovementThreshold = 0.01f,
-            };
-
-            if (!_doAfterSystem.TryStartDoAfter(runeDoAfter))
-                return false;
-
-            _popupSystem.PopupEntity(Loc.GetString("cult-rune-cleaning", ("target", target)), user, user);
-            return true;
-        }
-
         if (!_forensicsQuery.TryComp(target, out var forensicsComp))
         {
             _popupSystem.PopupEntity(Loc.GetString("forensics-cleaning-cannot-clean", ("target", Identity.Entity(target, EntityManager))), user, user, PopupType.MediumCaution);
@@ -304,24 +281,6 @@ public sealed partial class ForensicsSystem : EntitySystem
             targetComp.Residues.Add(string.IsNullOrEmpty(residue.ResidueColor) ? Loc.GetString("forensic-residue", ("adjective", residue.ResidueAdjective)) : Loc.GetString("forensic-residue-colored", ("color", residue.ResidueColor), ("adjective", residue.ResidueAdjective)));
 
         Dirty(args.Target.Value, targetComp);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnCleanRuneDoAfter(Entity<CleanableRuneComponent> ent, ref CleanForensicsDoAfterEvent args)
-    {
-        if (args.Handled || args.Cancelled || args.Args.Target == null)
-            return;
-
-        var target = args.Args.Target.Value;
-
-        // Double-check it's still a cleanable rune.
-        if (!HasComp<CleanableRuneComponent>(target))
-            return;
-
-        QueueDel(target);
-
-        _popupSystem.PopupEntity(Loc.GetString("cult-rune-cleaned", ("target", target)), args.Args.User, args.Args.User, PopupType.Medium);
-        args.Handled = true;
     }
 
     public string GenerateFingerprint()

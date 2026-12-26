@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: objectiveIssuer
+  id: BloodCult
+  name: objective-issuer-blood-cult
+
+- type: entity
+  abstract: true
+  parent: BaseObjective
+  id: BaseBloodCultObjective
+  components:
+  - type: Objective
+    difficulty: 3
+    issuer: BloodCult
+  - type: RoleRequirement
+    roles:
+    - BloodCultistRole
+
+- type: entity
+  parent: BaseBloodCultObjective
+  id: BloodCultPowerObjective
+  name: Gather the power of the cult
+  description: Complete rituals until the power of the cult reaches 100%. You can see them in your character window.
+  components:
+  - type: Objective
+    icon:
+      sprite: Objects/Weapons/Melee/cult_dagger.rsi
+      state: icon
+  - type: BloodCultObjective
+
+- type: entity
+  parent: BaseBloodCultObjective
+  id: BloodCultNarsieObjective
+  name: Summon Nar'Sie
+  description: When the power is full, draw the rune of dimensional rending on the station and invoke it with three cultists.
+  components:
+  - type: Objective
+    icon:
+      sprite: _Polonium/BloodCult/mobs.rsi
+      state: harvester
+  - type: BloodCultObjective
+    summoning: true

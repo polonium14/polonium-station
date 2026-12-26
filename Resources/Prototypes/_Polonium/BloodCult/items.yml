@@ -1,0 +1,426 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  abstract: true
+  id: BaseBloodContraband
+  components:
+  - type: Contraband
+    severity: BloodCult
+
+#region Tools
+- type: entity
+  parent: [ RitualDagger, BaseBloodContraband ]
+  id: BloodCultRitualDagger
+  description: A strange dagger used by sinister groups for rituals and sacrifices. It can draw and erase runes with blood.
+  components:
+  - type: CultItem
+    weapon: true
+  - type: RuneDrawer
+    startSound: /Audio/Weapons/slash.ogg
+    endSound: /Audio/Effects/Fluids/blood1.ogg
+  - type: UserInterface
+    interfaces:
+      enum.BloodCultUiKey.Pick:
+        type: BloodCultPickBoundUserInterface
+  - type: GuideHelp
+    guides:
+    - BloodCult
+
+- type: entity
+  parent: [ BaseItem, BaseBloodContraband ]
+  id: ShuttleCurse
+  name: cursed orb
+  description: You peer within this smoky orb and glimpse terrible fates befalling the emergency escape shuttle.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Items/shuttle_curse.rsi
+    state: icon
+  - type: CultItem
+  - type: ShuttleCurse
+    sound:
+      path: /Audio/Effects/glass_break1.ogg
+
+- type: entity
+  parent: [ BaseItem, BaseBloodContraband ]
+  id: WhetstoneCult
+  name: eldritch whetstone
+  description: A block empowered by dark magic. It sharpens one blade and then loses its power.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Items/whetstone_cult.rsi
+    layers:
+    - state: icon
+      map: [ "enum.CultItemVisuals.Layer" ]
+  - type: Item
+    storedRotation: -90
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CultItemVisuals.Used:
+        enum.CultItemVisuals.Layer:
+          True: { color: "#666666" }
+          False: { color: "#ffffff" }
+  - type: CultItem
+  - type: CultWhetstone
+    bonus:
+      types:
+        Slash: 4
+    sound:
+      path: /Audio/Weapons/bladeslice.ogg
+
+- type: entity
+  parent: [ BaseItem, BaseBloodContraband ]
+  id: VeilShifter
+  name: veil shifter
+  description: This relic instantly teleports you, and anything you're pulling, forward by a moderate distance.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Items/veil_shifter.rsi
+    layers:
+    - state: icon
+      map: [ "enum.CultItemVisuals.Layer" ]
+  - type: CultItem
+  - type: VeilShifter
+    sound:
+      path: /Audio/Magic/blink.ogg
+  - type: LimitedCharges
+    maxCharges: 3
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CultItemVisuals.Used:
+        enum.CultItemVisuals.Layer:
+          True: { state: icon_off }
+          False: { state: icon }
+
+- type: entity
+  parent: [ Handcuffs, BaseBloodContraband ]
+  id: ShadowShackles
+  name: shadow shackles
+  description: Shackles that bind the wrists with sinister magic.
+  components:
+  - type: Item
+    size: Small
+    storedRotation: 90
+  - type: Handcuff
+    breakoutTime: 5
+    breakOnRemove: true
+    cuffedRSI: Objects/Misc/cablecuffs.rsi
+    bodyIconState: body-overlay
+    color: black
+  - type: Sprite
+    sprite: _Polonium/BloodCult/actions.rsi
+    state: cuff
+
+- type: entity
+  parent: ShadowShackles
+  id: PhantomShackles
+  name: phantom shackles
+  description: Bloody tendrils clenched around the wrists. They can be torn off with time.
+  components:
+  - type: Handcuff
+    breakoutTime: 60
+    color: "#8a0f1c"
+
+- type: entity
+  parent: [ SheetOtherBase, BaseQuickConstructionMaterial, BaseBloodContraband ]
+  id: RunedMetal
+  name: runic metal
+  description: An unusual sheet of metal with a pulsating rune.
+  suffix: Full
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/runic_metal.rsi
+    layers:
+    - state: runic_3
+      map: [ "base" ]
+  - type: Tag
+    tags:
+    - Sheet
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      RunedMetal: 100
+  - type: Stack
+    stackType: RunedMetalSheets
+    baseLayer: base
+    layerStates:
+    - runic
+    - runic_2
+    - runic_3
+  - type: Appearance
+  - type: Item
+    size: Small
+  - type: CultItem
+  - type: QuickConstructable
+    category: RunedMetal
+
+- type: entity
+  parent: RunedMetal
+  id: RunedMetal1
+  suffix: Single
+  components:
+  - type: Sprite
+    state: runic
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: RunedMetal
+  id: RunedMetal20
+  suffix: 20
+  components:
+  - type: Sprite
+    state: runic
+  - type: Stack
+    count: 20
+
+- type: material
+  id: RunedMetal
+  stackEntity: RunedMetal1
+  name: materials-runed-metal
+  icon: { sprite: /Textures/_Polonium/BloodCult/Entities/runic_metal.rsi, state: runic }
+  color: "#9d2b39"
+  price: 0.05
+
+- type: stack
+  id: RunedMetalSheets
+  name: materials-runed-metal
+  icon: { sprite: /Textures/_Polonium/BloodCult/Entities/runic_metal.rsi, state: runic }
+  spawn: RunedMetal1
+  maxCount: 30
+#endregion
+
+#region Weapons
+- type: entity
+  parent: [ BaseSword, BaseBloodContraband ]
+  id: EldritchLongsword
+  name: eldritch longsword
+  description: A sword humming with unholy energy. It glows with a dim red light.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Items/Weapons/cult_blade.rsi
+    state: icon
+  - type: MeleeWeapon
+    range: 1.65
+    damage:
+      types:
+        Slash: 20
+    angle: 90
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Item
+    size: Huge
+  - type: DisarmMalus
+  - type: CultItem
+    weapon: true
+  - type: PointLight
+    color: Red
+    radius: 2
+    softness: 1
+
+- type: entity
+  parent: [ BaseItem, BaseBloodContraband ]
+  id: BloodSpear
+  name: blood spear
+  description: A sickening spear composed entirely of crystallized blood.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Items/Weapons/cult_spear.rsi
+    state: icon
+  - type: EmbeddableProjectile
+    offset: -0.15,0.0
+  - type: ThrowingAngle
+    angle: 225
+  - type: LandAtCursor
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PolygonShape
+          vertices:
+          - -0.40,-0.30
+          - -0.30,-0.40
+          - 0.40,0.30
+          - 0.30,0.40
+        density: 20
+        mask:
+        - ItemMask
+        restitution: 0.3
+        friction: 0.2
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Piercing: 30
+    angle: 0
+    animation: WeaponArcThrust
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+    range: 2
+    attackRate: 0.7
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 30
+  - type: Item
+    storedRotation: 44
+    size: Huge
+    shape:
+    - 0,0,5,0
+  - type: Wieldable
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Piercing: 10
+  - type: UseDelay
+  - type: DisarmMalus
+  - type: CultItem
+    weapon: true
+  - type: BloodSpear
+    breakSound:
+      collection: GlassBreak
+
+- type: entity
+  parent: [ BaseItem, BaseBloodContraband ]
+  id: BloodBoltBarrage
+  name: blood bolt barrage
+  description: A crackling orb of blood-red energy, straining for the chance to kill. Simply point at the target, and let it loose.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Items/arcane_barrage.rsi
+    state: icon
+  - type: PointLight
+    color: Red
+    radius: 2
+  - type: Gun
+    fireRate: 2
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Magic/staff_animation.ogg
+  - type: BasicEntityAmmoProvider
+    proto: BloodBoltProjectile
+    capacity: 25
+    count: 25
+  - type: AmmoCounter
+  - type: CultItem
+
+- type: entity
+  parent: [ BaseBola, BaseBloodContraband ]
+  id: CultBola
+  name: nar'sien bola
+  description: A strong bola, bound with dark magic that allows it to pass harmlessly through Nar'Sien cultists. Throw it to trip and slow your victim.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Items/bola.rsi
+    state: icon
+  - type: CultItem
+  - type: CultPassable
+  - type: Ensnaring
+    freeTime: 2
+    breakoutTime: 3.5
+    walkSpeed: 0.7
+    sprintSpeed: 0.7
+    staminaDamage: 55
+    canThrowTrigger: true
+    canMoveBreakout: true
+
+- type: entity
+  parent: [ BaseShield, BaseBloodContraband ]
+  id: MirrorShieldCult
+  name: mirror shield
+  description: An infamous shield used by Nar'Sien sects to confuse and disorient their enemies.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Items/mirror_shield.rsi
+    state: icon
+  - type: Item
+    sprite: _Polonium/BloodCult/Entities/Items/mirror_shield.rsi
+    heldPrefix: mirror
+    size: Ginormous
+  - type: CultItem
+  - type: Reflect
+    reflectProb: 0.5
+    reflects:
+    - Energy
+  - type: Blocking
+    passiveBlockModifier:
+      coefficients: &MirrorShieldCoefficients
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.8
+        Heat: 0.8
+    activeBlockModifier:
+      coefficients: *MirrorShieldCoefficients
+      flatReductions:
+        Blunt: 1
+        Slash: 1
+        Piercing: 1
+        Heat: 1
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+#endregion
+
+#region Blood rites
+- type: entity
+  parent: [ BaseItem, BaseBloodContraband ]
+  id: BloodRitesAura
+  name: blood rite aura
+  description: Absorbs blood from anything you touch and heals cultists and constructs. Use it in your hand to create an item.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Items/rites.rsi
+    state: icon
+  - type: Unremoveable
+  - type: BloodRitesAura
+    reagents: # Blood of all kinds of crew
+    - Blood
+    - InsectBlood
+    - CopperBlood
+    - AmmoniaBlood
+    crafts: # Costs from Aquila
+      BloodOrb: 50
+      BloodSpear: 150
+      BloodBoltBarrage: 300
+    drainSound:
+      path: /Audio/Effects/Fluids/blood2.ogg
+  - type: UserInterface
+    interfaces:
+      enum.BloodCultUiKey.Pick:
+        type: BloodCultPickBoundUserInterface
+  - type: PointLight
+    radius: 2
+    energy: 1
+    color: Red
+  - type: UseDelay
+    delay: 0.5
+  - type: CultItem
+
+- type: entity
+  parent: [ BaseItem, BaseBloodContraband ]
+  id: BloodOrb
+  name: blood orb
+  description: A solid orb of crystallized blood, likely taken unwillingly. It can be used to pass blood between the faithful.
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Items/summoning_orb.rsi
+    state: icon
+  - type: PointLight
+    radius: 2
+    energy: 1
+    color: Red
+  - type: BloodOrb
+#endregion

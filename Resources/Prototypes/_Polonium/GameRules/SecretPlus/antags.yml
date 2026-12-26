@@ -15,6 +15,7 @@
 #   NukeopsLowpop           400            15-20 graczy
 #   Revolutionary          1000            od 15 graczy
 #   Zombie                 1000            od 20 graczy
+#   BloodCult              1000            od 20 graczy
 #   Nukeops                 300 za osobę   od 21 graczy
 #   Wizard                 2000            od 21 graczy
 #   Xenoborgs               800            od 30 graczy
@@ -36,12 +37,13 @@
 - type: weightedRandom
   id: SecretPlusPrimaryMid
   weights:
-    Traitor: 0.38                # 30%
+    Traitor: 0.38                # 29%
     Changeling: 0.14             # 11%
-    Meme: 0.25                   # 20%
-    Revolutionary: 0.12          # 10%
+    Meme: 0.25                   # 19%
+    Revolutionary: 0.12          #  9%
     Nukeops: 0.10                #  8%
     NukeopsLowpop: 0.08          #  6%
+    BloodCult: 0.08              #  6%
     Wizard: 0.05                 #  4%
     WizardLowpop: 0.05           #  4%
     Zombie: 0.04                 #  3%
@@ -51,12 +53,13 @@
 - type: weightedRandom
   id: SecretPlusPrimaryMidHigh
   weights:
-    Traitor: 0.38                # 30%
+    Traitor: 0.38                # 29%
     Changeling: 0.14             # 11%
-    Meme: 0.25                   # 20%
-    Revolutionary: 0.12          # 10%
+    Meme: 0.25                   # 19%
+    Revolutionary: 0.12          #  9%
     Nukeops: 0.10                #  8%
     NukeopsLowpop: 0.08          #  6%
+    BloodCult: 0.08              #  6%
     Wizard: 0.05                 #  4%
     WizardLowpop: 0.05           #  4%
     Zombie: 0.04                 #  3%
@@ -66,13 +69,14 @@
 - type: weightedRandom
   id: SecretPlusPrimaryHigh
   weights:
-    Revolutionary: 0.22          # 22%
-    Nukeops: 0.20                # 20%
-    NukeopsLowpop: 0.16          # 16%
-    WizardLowpop: 0.12           # 12%
-    Xenoborgs: 0.12              # 12%
-    Wizard: 0.10                 # 10%
-    Zombie: 0.08                 #  8%
+    Revolutionary: 0.22          # 19%
+    Nukeops: 0.20                # 17%
+    NukeopsLowpop: 0.16          # 14%
+    BloodCult: 0.16              # 14%
+    WizardLowpop: 0.12           # 10%
+    Xenoborgs: 0.12              # 10%
+    Wizard: 0.10                 #  9%
+    Zombie: 0.08                 #  7%
 
 # Admeme. Ta sama tabela dla głównego antagonisty i dla reszty budżetu.
 - type: weightedRandom
@@ -84,6 +88,7 @@
     Meme: 0.10
     Nukeops: 0.08
     Revolutionary: 0.08
+    BloodCult: 0.08
     Wizard: 0.05
     WizardLowpop: 0.02
     Xenoborgs: 0.08

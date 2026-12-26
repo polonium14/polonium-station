@@ -1,0 +1,106 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Personal rituals, every cultist has two of them at a time
+- type: cultRitual
+  id: BloodCultAnimalOffering
+  name: blood-cult-ritual-animal
+  description: blood-cult-ritual-animal-desc
+  deed: AnimalSacrificed
+  power: 3
+
+- type: cultRitual
+  id: BloodCultBlindCameras
+  name: blood-cult-ritual-cameras
+  description: blood-cult-ritual-cameras-desc
+  deed: CameraBlinded
+  goal: 3
+  power: 3
+
+- type: cultRitual
+  id: BloodCultSowConfusion
+  name: blood-cult-ritual-confusion
+  description: blood-cult-ritual-confusion-desc
+  deed: Hallucination
+  goal: 2
+  unique: true
+  power: 4
+
+- type: cultRitual
+  id: BloodCultFirstBlood
+  name: blood-cult-ritual-blood
+  description: blood-cult-ritual-blood-desc
+  deed: WeaponHit
+  goal: 3
+  unique: true
+  power: 4
+
+- type: cultRitual
+  id: BloodCultSilencing
+  name: blood-cult-ritual-silencing
+  description: blood-cult-ritual-silencing-desc
+  deed: Stunned
+  goal: 2
+  unique: true
+  power: 4
+
+- type: cultRitual
+  id: BloodCultNewSoul
+  name: blood-cult-ritual-soul
+  description: blood-cult-ritual-soul-desc
+  deed: SoulTaken
+  power: 5
+
+# Shared rituals, the whole cult has three of them at a time
+- type: cultRitual
+  id: BloodCultFullCircle
+  name: blood-cult-ritual-circle
+  description: blood-cult-ritual-circle-desc
+  shared: true
+  deed: CultFull
+  power: 15
+
+- type: cultRitual
+  id: BloodCultStoneServants
+  name: blood-cult-ritual-servants
+  description: blood-cult-ritual-servants-desc
+  shared: true
+  deed: ConstructMade
+  goal: 3
+  unique: true
+  power: 15
+
+- type: cultRitual
+  id: BloodCultBlindStation
+  name: blood-cult-ritual-station
+  description: blood-cult-ritual-station-desc
+  shared: true
+  deed: CameraBlinded
+  goal: 10
+  power: 10
+
+- type: cultRitual
+  id: BloodCultCommandOffering
+  name: blood-cult-ritual-command
+  description: blood-cult-ritual-command-desc
+  shared: true
+  deed: CommandSacrificed
+  power: 25
+
+- type: cultRitual
+  id: BloodCultSigns
+  name: blood-cult-ritual-signs
+  description: blood-cult-ritual-signs-desc
+  shared: true
+  deed: RuneDrawn
+  goal: 6
+  unique: true
+  power: 10
+
+- type: cultRitual
+  id: BloodCultBloodTribute
+  name: blood-cult-ritual-tribute
+  description: blood-cult-ritual-tribute-desc
+  shared: true
+  deed: CrewSacrificed
+  goal: 2
+  power: 15
