@@ -4,6 +4,6 @@
   source: "https://github.com/polonium14/polonium-station"
 
 - files: ["voided_skin.swsl"]
-  license: "AGPL-3.0-or-later"
-  copyright: "Made for Polonium Station by Joker66613"
+  license: "Custom"
+  copyright: "Made for Polonium Station by Joker66613. Licensed under AGPL-3.0-or-later (see LICENSES/AGPL-3.0-or-later.txt)."
   source: "https://github.com/polonium14/polonium-station"
