@@ -1,3 +1,4 @@
+using Content.Client._Polonium.Alerts;
 using Content.Shared._Polonium.Meme;
 using Content.Shared.Alert.Components;
 using Content.Shared.GameTicking;
@@ -28,6 +29,7 @@ public sealed partial class MemeSystem : SharedMemeSystem
         base.Initialize();
 
         SubscribeLocalEvent<MemeComponent, GetGenericAlertCounterAmountEvent>(OnGetCounterAmount);
+        SubscribeLocalEvent<AlertTooltipEvent>(OnAlertTooltip);
         SubscribeNetworkEvent<RoundRestartCleanupEvent>(_ => Array.Fill(Drafts, string.Empty));
 
         _nightmare = new MemeNightmareOverlay();

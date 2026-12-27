@@ -1,3 +1,4 @@
+using System.Numerics;
 using Content.Shared.Actions;
 using Content.Shared.Eui;
 using Robust.Shared.Serialization;
@@ -180,7 +181,7 @@ public enum MemePersonState : byte
 }
 
 [Serializable, NetSerializable]
-public sealed record MemePerson(NetEntity Entity, string Name, MemeDepth Depth, MemePersonState State, bool Current);
+public sealed record MemePerson(NetEntity Entity, string Name, MemeDepth Depth, MemePersonState State, bool Current, Vector2? Offset);
 
 [Serializable, NetSerializable]
 public sealed class MemePeopleState(List<MemePerson> people,

@@ -22,6 +22,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Server._Polonium.Objectives; // Polonium
 using Content.Server.Shuttles.Systems;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.GameTicking.Components;
@@ -122,6 +123,11 @@ public sealed partial class ObjectivesSystem : SharedObjectivesSystem
                 summary[prepend.Text] = info.Minds.ToList();
             }
         }
+
+        // Polonium: antagonists that came without a game rule
+        var unlisted = new UnlistedAntagsEvent(listedMinds, summaries);
+        RaiseLocalEvent(ref unlisted);
+        // Polonium end
 
         // convert the data into summary text
         foreach (var (agent, summary) in summaries)

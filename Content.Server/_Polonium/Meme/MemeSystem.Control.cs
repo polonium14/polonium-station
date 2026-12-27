@@ -81,6 +81,7 @@ public sealed partial class MemeSystem
             return false;
 
         _eye.RefreshVisibilityMask(host);
+        _ui.SetUiState(ent.Owner, MemeUiKey.People, null);
         ent.Comp.ControlEnd = _timing.CurTime + ent.Comp.ControlTime;
         ent.Comp.Order = null;
         ent.Comp.BorrowMouth = false;

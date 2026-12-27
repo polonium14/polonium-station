@@ -23,6 +23,7 @@ public sealed partial class MemePeopleWindow : FancyWindow
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
 
+        Radar.OnPick += Choose;
         JumpButton.OnPressed += _ =>
         {
             if (_chosen is { } person)
@@ -32,58 +33,92 @@ public sealed partial class MemePeopleWindow : FancyWindow
 
     public void UpdateState(MemePeopleState state)
     {
-        var people = _state == null || !_state.People.SequenceEqual(state.People);
+        var others = _state == null || !_state.People.Select(Listed).SequenceEqual(state.People.Select(Listed));
         _state = state;
         AttentionLabel.Text = Loc.GetString("meme-window-attention", ("amount", (int) state.Attention));
 
-        if (people)
-            RebuildPeople();
+        if (Chosen() is not { Current: false, Depth: MemeDepth.Deep })
+            _chosen = state.People.FirstOrDefault(person => !person.Current && person.Depth == MemeDepth.Deep)?.Entity;
 
+        Radar.Center = state.People.FirstOrDefault(person => person.Current)?.Name;
+        Radar.SetPeople(state.People.Where(person => !person.Current && person.Depth == MemeDepth.Deep));
+        Radar.Chosen = _chosen;
+
+        if (others)
+            RebuildOthers();
+
+        UpdateChosen();
         UpdateButtons();
     }
 
-    private void RebuildPeople()
+    /// <summary>
+    /// What the list under the radar is made of. It isn't rebuilt while people only walk around.
+    /// </summary>
+    private static (NetEntity, string, MemeDepth, MemePersonState, bool, bool) Listed(MemePerson person)
     {
-        PersonList.RemoveAllChildren();
-        if (Chosen() == null)
-            _chosen = _state!.People.FirstOrDefault()?.Entity;
+        return (person.Entity, person.Name, person.Depth, person.State, person.Current, person.Offset != null);
+    }
 
-        var group = new ButtonGroup();
+    private void RebuildOthers()
+    {
+        OtherList.RemoveAllChildren();
         foreach (var person in _state!.People)
         {
-            var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, HorizontalExpand = true };
-            row.AddChild(new Label { Text = person.Name, HorizontalExpand = true, ClipText = true });
-            row.AddChild(new Label { Text = Describe(person), StyleClasses = { "LabelSubText" } });
-
-            var button = new Button
+            if (person.Current)
             {
-                ToggleMode = true,
-                Group = group,
-                Pressed = person.Entity == _chosen,
-                HorizontalExpand = true,
-                StyleClasses = { "ButtonSquare" },
-                Children = { row },
-            };
-            button.OnPressed += _ =>
+                AddLine("meme-people-window-host", person);
+            }
+            else if (person.Depth != MemeDepth.Deep)
             {
-                _chosen = person.Entity;
-                UpdateButtons();
-            };
-            PersonList.AddChild(button);
+                AddLine("meme-people-window-shallow", person);
+            }
+            else if (person.Offset == null)
+            {
+                // Somewhere the radar doesn't reach, but still a head to jump to.
+                var button = new Button
+                {
+                    Text = Loc.GetString("meme-people-window-off-radar", ("name", person.Name), ("description", Describe(person))),
+                };
+                button.OnPressed += _ => Choose(person.Entity);
+                OtherList.AddChild(button);
+            }
         }
+    }
+
+    private void AddLine(string message, MemePerson person)
+    {
+        var line = new RichTextLabel();
+        line.SetMessage(Loc.GetString(message, ("name", person.Name), ("description", Describe(person))));
+        OtherList.AddChild(line);
+    }
+
+    private void Choose(NetEntity person)
+    {
+        _chosen = person;
+        Radar.Chosen = person;
+        UpdateChosen();
+        UpdateButtons();
+    }
+
+    private void UpdateChosen()
+    {
+        string text;
+        if (Chosen() is not { } person)
+            text = Loc.GetString("meme-people-window-radar-empty");
+        else if (person.Offset is { } offset)
+            text = Loc.GetString("meme-people-window-distance", ("name", person.Name), ("description", Describe(person)), ("distance", (int) MathF.Round(offset.Length())));
+        else
+            text = Loc.GetString("meme-people-window-no-distance", ("name", person.Name), ("description", Describe(person)));
+
+        ChosenLabel.SetMessage(text);
     }
 
     private static string Describe(MemePerson person)
     {
-        var parts = new List<string>();
-        if (person.Current)
-            parts.Add(Loc.GetString("meme-people-window-current"));
-
-        parts.Add(Loc.GetString(SharedMemeSystem.DepthName(person.Depth)));
-        if (person.State != MemePersonState.Awake)
-            parts.Add(Loc.GetString($"meme-person-{person.State.ToString().ToLowerInvariant()}"));
-
-        return string.Join(", ", parts);
+        var depth = Loc.GetString(SharedMemeSystem.DepthName(person.Depth));
+        return person.State == MemePersonState.Awake
+            ? depth
+            : $"{depth}, {Loc.GetString($"meme-person-{person.State.ToString().ToLowerInvariant()}")}";
     }
 
     private MemePerson? Chosen()
@@ -111,6 +146,6 @@ public sealed partial class MemePeopleWindow : FancyWindow
                               || _state.Silenced
                               || _state.Attention < _state.JumpCost
                               || chosen is not { Current: false, Depth: MemeDepth.Deep }
-                              || chosen.State is MemePersonState.Dead or MemePersonState.Bodiless or MemePersonState.Shielded or MemePersonState.Medicated;
+                              || !MemeRadar.CanBeJumpedTo(chosen);
     }
 }

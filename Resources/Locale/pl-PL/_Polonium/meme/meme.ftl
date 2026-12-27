@@ -9,7 +9,7 @@ ghost-role-information-meme-name = Anomalia memetyczna
 ghost-role-information-meme-description = Jesteś myślą bez ciała i mieszkasz w czyjejś głowie. Zapamiętujesz, co ludzie mówią przy nosicielu, i dokładasz te zdania do cudzych rozmów. Kto usłyszy trzy, stoi przed tobą otworem. Namawiaj, przekupuj i strasz, żeby inni zabijali i kradli za ciebie.
 ghost-role-information-meme-abandoned-description = Anomalia memetyczna została bez gracza. Przejmujesz jej ślady, neurowęzły i cele. Jeśli nikt się nie zgłosi, umrze.
 
-meme-briefing = Jesteś myślą, która mieszka w cudzych głowach. Dołóż komuś do rozmowy trzy podsłuchane zdania, a jego umysł się otworzy. Rozmowy i podarunki zostawiają w nosicielu ślad, dzięki któremu możesz do niego wrócić. Rozkaz wymuszony karą nosiciel musi wykonać, nawet jeśli każesz mu zabić albo ukraść. Haloperidol cię ucisza i spala neurowęzły. Gdy je stracisz, lek cię wygoni.
+meme-briefing = Jesteś myślą, która mieszka w cudzych głowach. Na początku latasz niewidoczna, więc podleć do kogoś i kliknij tę osobę, żeby wejść do jej głowy. Dołóż komuś do rozmowy trzy podsłuchane zdania, a jego umysł się otworzy. Rozmowy i podarunki zostawiają w nosicielu ślad, dzięki któremu możesz do niego wrócić. Rozkaz wymuszony karą nosiciel musi wykonać, nawet jeśli każesz mu zabić albo ukraść. Haloperidol cię ucisza i spala neurowęzły. Gdy je stracisz, lek cię wygoni.
 meme-agent-briefing = Obca myśl zakorzeniła się w tobie. Możesz spełniać jej prośby, także te o zabójstwo albo kradzież. Prośbie wolno odmówić, rozkazowi wymuszonemu karą nie.
 
 alerts-meme-attention-name = Neurowęzły (NW)
@@ -42,8 +42,17 @@ meme-trapped = Siedzisz w wyjętym mózgu. Dopóki nie wróci do żywego ciała,
 meme-depth-none = brak śladu
 meme-depth-light = zmącenie świadomości
 meme-depth-deep = zakorzenienie
-meme-depth-reached = Ślad w nosicielu się pogłębił: { $depth }.
-meme-root = Ślad w nosicielu rośnie.
+meme-stage-light = { $target }: zmącenie świadomości, stadium 2 z 3. Wrócisz do tej osoby bez zdań, wystarczy stanąć obok i użyć zdolności Przejście.
+meme-stage-deep = { $target }: zakorzenienie, stadium 3 z 3. Skoczysz do tej osoby z dowolnej odległości przez okno "Twoi ludzie", gdzie widać ją na radarze. Siedząc w jej głowie, możesz też przejąć ciało.
+meme-growth-reply = Nosiciel ci odpowiada. Ślad +{ $amount } ({ $total }/{ $max }).
+meme-growth-root = Zapuszczasz korzenie. Ślad +{ $amount } ({ $total }/{ $max }).
+meme-growth-gift = { $target } przyjmuje podarunek. Ślad +{ $amount } ({ $total }/{ $max }).
+meme-trace-total = Teraz: { $total }/{ $max }.
+meme-trace-reply = Odpowiedź szeptem na twój głos: +{ $amount }, { $ready }.
+meme-trace-gift = Przyjęty podarunek ({ $cheap } albo { $dear } NW): +{ $amount }, { $ready }.
+meme-trace-root = Zapuść korzenie ({ $cost } NW): +{ $amount }, { $ready }.
+meme-trace-ready = gotowe
+meme-trace-wait = za { $seconds } s
 meme-root-deep = Głębiej już się nie zakorzenisz.
 meme-root-unconscious = Ślad rośnie tylko w przytomnym nosicielu.
 meme-free-agent = Obca myśl zakorzeniła się w tobie. Jesteś teraz wolnym agentem: możesz spełniać prośby głosu, także te o zabójstwo albo kradzież. Prośbie wolno odmówić, ale gdy głos zmusza cię karą, musisz go posłuchać. Nadal nie wolno ci zabijać bez powodu.
@@ -51,8 +60,11 @@ meme-free-agent-end = Obca myśl nie jest już w tobie zakorzeniona. Znowu jeste
 meme-free-agent-sleep = Bez ciała nie jesteś już wolnym agentem. Ślad obcej myśli śpi w twoim mózgu i obudzi się dopiero w nowym ciele.
 
 ## Głowy
-meme-first-host = Od kogo chcesz zacząć? Wybierz pierwszą ofiarę do przejęcia umysłu i kliknij ją.
-meme-first-host-hurry = Zostało { $seconds } s. Potem o pierwszej głowie zdecyduje los.
+meme-first-host = Od kogo chcesz zacząć? Podleć do tej osoby i kliknij ją lewym przyciskiem myszy, a wejdziesz do jej głowy.
+meme-first-host-reminder = Kliknij osobę, od której chcesz zacząć. Zostało { $seconds } s, potem zdecyduje los.
+meme-first-host-far = Za daleko. Podleć bliżej i kliknij jeszcze raz.
+meme-transfer-far = Za daleko. Przejście działa najwyżej na 2 kratki od nosiciela.
+meme-transfer-hidden = Nosiciel nie widzi tej osoby. Podejdźcie tak, żeby nic was nie zasłaniało.
 meme-target-newcomer = Ta osoba dopiero uczy się swojej pracy. Zacznij od kogoś innego.
 meme-target-mindless = Tu nie ma umysłu, w którym dałoby się zamieszkać.
 meme-target-dead = Ta głowa jest już martwa.
@@ -84,6 +96,7 @@ meme-phrase-own-words = { $target } nie może usłyszeć zdania we własnych sł
 meme-phrase-failed = Tego zdania nie da się teraz podłożyć.
 meme-phrase-too-soon = Za wcześnie na następne zdanie.
 meme-phrase-no-attention = Za mało neurowęzłów, żeby podłożyć zdanie.
+meme-phrase-traced = { $target } ma już twój ślad i nie potrzebuje zdań. Stań obok i użyj zdolności Przejście.
 meme-phrase-deaf = { $target } nie usłyszy twoich zdań.
 meme-phrase-apart = Nosiciel, mówiący i słuchacz muszą stać blisko siebie i nawzajem się widzieć.
 meme-phrase-expired = Zdanie nie zabrzmiało, bo nikt się nie odezwał. Neurowęzły zostały przy tobie.
@@ -116,6 +129,7 @@ meme-gift-offered = { $target } zastanawia się nad podarunkiem.
 meme-gift-too-soon = Ta osoba dopiero co odmówiła. Daj jej trochę spokoju.
 meme-gift-pending = Ta osoba jeszcze nie odpowiedziała na poprzedni podarunek.
 meme-gift-accepted = { $target } przyjmuje podarunek.
+meme-gift-accepted-flat = { $target } przyjmuje podarunek, ale ślad od niego jeszcze nie rośnie.
 meme-gift-refused = { $target } odrzuca podarunek.
 meme-gift-failed = Głos ucichł, zanim zdążył coś dać.
 meme-gift-heal = Rany zaczynają się zamykać.
@@ -182,6 +196,7 @@ meme-phrases-window-marks =
         [one] zdaniu
        *[other] zdaniach
     } możesz do niej przejść.
+    Komplet mają też osoby z twoim śladem.
 
 meme-mishear-window-title = Przesłyszenie
 meme-mishear-window-drafts = Gotowe zdania
@@ -201,7 +216,18 @@ meme-mishear-bubble-price = { $amount } NW
 meme-mishear-bubble-enter = Enter, { $amount } NW
 
 meme-people-window-title = Twoi ludzie
-meme-people-window-current = nosiciel
+meme-people-window-ring = { $distance }
+meme-people-window-radar-empty = Poza nosicielem nie masz nikogo z zakorzenieniem, więc radar jest pusty.
+meme-people-window-host = Nosiciel: { $name }, { $description }.
+meme-people-window-distance =
+    { $name }: { $description }. Odległość: { $distance } { $distance ->
+        [one] kratka
+        [few] kratki
+       *[many] kratek
+    }.
+meme-people-window-no-distance = { $name }: { $description }. Poza zasięgiem radaru.
+meme-people-window-off-radar = { $name }, { $description }, poza radarem
+meme-people-window-shallow = { $name }: { $description }. Radar pokazuje dopiero zakorzenienie.
 meme-people-window-jump = Skocz do tej głowy ({ $cost } NW)
 meme-person-absent = nieobecny umysł
 meme-person-asleep = nieprzytomny umysł

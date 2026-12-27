@@ -1,13 +1,16 @@
 <controls:FancyWindow
     xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:meme="clr-namespace:Content.Client._Polonium.Meme"
     Title="{Loc 'meme-people-window-title'}"
-    MinSize="420 260"
-    SetSize="460 320">
+    MinSize="420 520"
+    SetSize="460 580">
     <BoxContainer Orientation="Vertical" Margin="8">
         <Label Name="AttentionLabel" />
-        <ScrollContainer HScrollEnabled="False" VerticalExpand="True" Margin="0 6">
-            <BoxContainer Name="PersonList" Orientation="Vertical" HorizontalExpand="True" />
+        <meme:MemeRadar Name="Radar" VerticalExpand="True" HorizontalExpand="True" MinSize="300 300" Margin="0 6" />
+        <RichTextLabel Name="ChosenLabel" />
+        <ScrollContainer HScrollEnabled="False" MinHeight="90" Margin="0 6">
+            <BoxContainer Name="OtherList" Orientation="Vertical" HorizontalExpand="True" />
         </ScrollContainer>
         <Button Name="JumpButton" />
     </BoxContainer>

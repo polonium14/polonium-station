@@ -101,13 +101,17 @@ public sealed partial class MemeSystem
 
         Give(ent, person, offer.Gift);
         AddAttention(ent, -offer.Cost);
-        if (offer.Deepens)
+        if (!offer.Deepens)
+        {
+            Tell(ent, "meme-gift-accepted-flat", ("target", NameOf(person)));
+        }
+        else
         {
             Comp<MemeTraceComponent>(person).NextGift = _timing.CurTime + comp.GiftInterval;
-            Grow(ent, comp.GiftGrowth);
+            if (!Grow(ent, comp.GiftGrowth, "meme-growth-gift"))
+                Tell(ent, "meme-gift-accepted", ("target", NameOf(person)));
         }
 
-        Tell(ent, "meme-gift-accepted", ("target", NameOf(person)));
         _adminLog.Add(LogType.Action, LogImpact.Low, $"{ToPrettyString(person):target} took a gift from {ToPrettyString(ent):meme}: {offer.Gift}");
         UpdateUis(ent);
     }
