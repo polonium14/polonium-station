@@ -1,6 +1,7 @@
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.NodeContainer.EntitySystems;
 using Content.Server.NodeContainer.Nodes;
+using Content.Shared._Polonium.Atmos.GasFilter;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.Piping.Components;
@@ -53,46 +54,52 @@ public sealed partial class GasFilterSystem : SharedGasFilterSystem
         else if (ent.Comp.FilteredGas is { } filtered)
             gasesToFilter = new HashSet<Gas> { filtered };
 
+        // Polonium start: gas that does not fit goes back to the inlet, the filtered gas never reaches the outlet
+        var combinedRatio = GetOutputRatio(removed, outletNode.Air);
+        var filteredGas = new GasMixture { Temperature = removed.Temperature };
         if (gasesToFilter != null)
         {
-            // Make sure we don't pump over the pressure limit.
-            var limitMolesFilter =
-                AtmosphereSystem.MolesToMaxPressure(removed, filterNode.Air, Atmospherics.MaxOutputPressure);
-
-            var filteredGasMixture = new GasMixture { Temperature = removed.Temperature };
-            var remainingLimit = limitMolesFilter;
-            var totalFiltered = 0f;
-
             foreach (var gas in gasesToFilter)
             {
-                if (remainingLimit <= 0f)
-                    break;
-
-                var availableMoles = removed.GetMoles(gas);
-                var filteredMoles = Math.Max(Math.Min(remainingLimit, availableMoles), 0f);
-                if (filteredMoles <= 0f)
-                    continue;
-
-                filteredGasMixture.SetMoles(gas, filteredMoles);
-                removed.AdjustMoles(gas, -filteredMoles);
-                remainingLimit -= filteredMoles;
-                totalFiltered += filteredMoles;
+                filteredGas.SetMoles(gas, removed.GetMoles(gas));
+                removed.SetMoles(gas, 0f);
             }
-
-            _atmosphereSystem.Merge(filterNode.Air, filteredGasMixture);
-            _ambientSoundSystem.SetAmbience(ent.Owner, totalFiltered > 0f);
         }
 
-        // Fraction of `removed` that can be sent to outlet without exceeding max pressure.
-        var limitRatioOutlet =
-            AtmosphereSystem.FractionToMaxPressure(removed, outletNode.Air, Atmospherics.MaxOutputPressure);
+        var filterRatio = GetOutputRatio(filteredGas, filterNode.Air);
+        var outletRatio = GetOutputRatio(removed, outletNode.Air);
 
-        // This might end up negative, but such cases are handled correctly by the `RemoveRatio` method
-        var passthrough = removed.RemoveRatio(limitRatioOutlet);
+        // Joined outputs fill the same room.
+        if (ReferenceEquals(filterNode.Air, outletNode.Air))
+            filterRatio = outletRatio = combinedRatio;
+        else if (ent.Comp.OverflowMode == GasFilterOverflowMode.StopAll)
+            filterRatio = outletRatio = Math.Min(filterRatio, outletRatio);
 
-        _atmosphereSystem.Merge(outletNode.Air, passthrough);
+        var filteredOut = filteredGas.RemoveRatio(filterRatio);
+        _atmosphereSystem.Merge(filterNode.Air, filteredOut);
+        _atmosphereSystem.Merge(outletNode.Air, removed.RemoveRatio(outletRatio));
+        _atmosphereSystem.Merge(inletNode.Air, filteredGas);
         _atmosphereSystem.Merge(inletNode.Air, removed);
+
+        if (gasesToFilter != null)
+            _ambientSoundSystem.SetAmbience(ent.Owner, filteredOut.TotalMoles > 0f);
     }
+
+    /// <summary>
+    /// Fraction of the gas that fits into the output without exceeding max pressure.
+    /// </summary>
+    private static float GetOutputRatio(GasMixture gas, GasMixture output)
+    {
+        // An empty part must not hold back the other one.
+        if (gas.TotalMoles <= 0f)
+            return 1f;
+
+        if (output.Pressure >= Atmospherics.MaxOutputPressure)
+            return 0f;
+
+        return Math.Min(1f, AtmosphereSystem.FractionToMaxPressure(gas, output, Atmospherics.MaxOutputPressure));
+    }
+    // Polonium end
 
     [SubscribeLocalEvent]
     private void OnFilterLeaveAtmosphere(Entity<GasFilterComponent> ent, ref AtmosDeviceDisabledEvent args)

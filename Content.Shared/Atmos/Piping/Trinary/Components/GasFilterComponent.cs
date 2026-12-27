@@ -1,3 +1,4 @@
+using Content.Shared._Polonium.Atmos.GasFilter;
 using Robust.Shared.GameStates;
 
 namespace Content.Shared.Atmos.Piping.Trinary.Components;
@@ -56,4 +57,10 @@ public sealed partial class GasFilterComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public HashSet<Gas> FilterGases = new();
+
+    /// <summary>
+    /// What the filter does when one of its outputs is full.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public GasFilterOverflowMode OverflowMode = GasFilterOverflowMode.PassOthers; // Polonium
 }
