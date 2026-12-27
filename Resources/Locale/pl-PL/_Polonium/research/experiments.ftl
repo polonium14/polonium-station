@@ -1,3 +1,5 @@
+research-technology-experiments = Eksperymenty
+
 research-experiment-produce = Zeskanuj różne rodzaje zebranych roślin ({ $amount })
 research-experiment-mech = Zeskanuj ukończonego mecha
 research-experiment-cyborg = Zeskanuj cyborga

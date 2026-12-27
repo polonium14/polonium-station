@@ -1,3 +1,5 @@
+research-technology-experiments = Experiments
+
 research-experiment-produce = Scan { $amount } different kinds of harvested plants
 research-experiment-mech = Scan a finished mech
 research-experiment-cyborg = Scan a cyborg

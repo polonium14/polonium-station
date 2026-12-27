@@ -7,7 +7,6 @@
   - ExosuitFabricatorMachineCircuitboard
   - CutterMachineCircuitboard
   - BorgChargerCircuitboard
-  - ResearchExperimentComputerCircuitboard # Polonium: experiments
 
 ## Dynamic
 
@@ -85,6 +84,7 @@
   - ArtifactCrusherMachineCircuitboard
   - StationTeleportersControlCircuitboard
   - StationTeleporterMachineCircuitboard
+  - ResearchExperimentComputerCircuitboard # Polonium: experiments
 
 - type: latheRecipePack
   id: CameraBoards
