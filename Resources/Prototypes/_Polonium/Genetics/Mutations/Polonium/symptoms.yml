@@ -1,0 +1,193 @@
+- type: entity
+  parent: BaseMutation
+  id: MutationMassEmesis
+  name: Mass Emesis
+  description: The stomach of the holder empties itself at random, usually at the worst time.
+  components:
+  - type: Mutation
+    instability: -20
+  - type: MutationSymptom
+    chance: 0.01
+  - type: EffectSymptom
+    effects:
+    - !type:Vomit
+      thirstAmount: -8
+      hungerAmount: -8
+
+- type: entity
+  parent: BaseMutation
+  id: MutationEmpField
+  name: Electromagnetic Field
+  description: The body of the holder builds up a charge and sometimes releases it as an electromagnetic pulse.
+  components:
+  - type: Mutation
+    instability: -20
+    difficulty: 16
+    rarity: Rare
+  - type: MutationSymptom
+    chance: 0.003
+    requireAwake: false
+  - type: EffectSymptom
+    popup: mutation-emp-field-you
+    effects:
+    - !type:Emp
+      rangeModifier: 1
+      maxRange: 2
+      energyConsumption: 5000
+      duration: 10
+
+- type: entity
+  parent: BaseMutation
+  id: MutationDizziness
+  name: Dizziness
+  description: The sense of balance of the holder is broken, which makes them feel drunk from time to time.
+  components:
+  - type: Mutation
+    instability: -20
+  - type: MutationSymptom
+    chance: 0.02
+  - type: EffectSymptom
+    effects:
+    - !type:ModifyStatusEffect
+      effectProto: StatusEffectDrunk
+      time: 20
+      type: Update
+
+- type: entity
+  parent: BaseMutation
+  id: MutationHallucinations
+  name: Hallucinations
+  description: The brain of the holder makes up things that aren't there.
+  components:
+  - type: Mutation
+    instability: -20
+  - type: MutationSymptom
+    chance: 0.01
+  - type: EffectSymptom
+    effects:
+    - !type:ModifyStatusEffect
+      effectProto: StatusEffectSeeingRainbow
+      time: 25
+      type: Update
+
+- type: entity
+  parent: BaseMutation
+  id: MutationTinnitus
+  name: Tinnitus
+  description: A loud ringing in the ears makes the holder deaf for a moment.
+  components:
+  - type: Mutation
+    instability: -15
+  - type: MutationSymptom
+    chance: 0.01
+  - type: EffectSymptom
+    popup: mutation-tinnitus-you
+    effects:
+    - !type:ModifyStatusEffect
+      effectProto: StatusEffectDeafened
+      time: 8
+      type: Update
+
+- type: entity
+  parent: BaseMutation
+  id: MutationBloodyHell
+  name: Hemorrhagic Fever
+  description: The blood vessels of the holder burst for no reason.
+  components:
+  - type: Mutation
+    instability: -30
+    difficulty: 12
+  - type: MutationSymptom
+    chance: 0.01
+    requireAwake: false
+  - type: EffectSymptom
+    popup: mutation-bloody-hell-you
+    othersPopup: mutation-bloody-hell-others
+    effects:
+    - !type:ModifyBleed
+      amount: 3
+
+- type: entity
+  parent: BaseMutation
+  id: MutationAlcoholGeneration
+  name: Auto-Brewery Syndrome
+  description: The gut of the holder turns food into alcohol.
+  components:
+  - type: Mutation
+  - type: MutationSymptom
+    chance: 0.02
+    requireAwake: false
+  - type: EffectSymptom
+    effects:
+    - !type:AddReagentToBloodstream
+      reagent: Ethanol
+      quantity: 3
+
+- type: entity
+  parent: BaseMutation
+  id: MutationRavenous
+  name: Ravenous
+  description: The holder burns energy far too quickly and is always hungry.
+  components:
+  - type: Mutation
+    instability: -15
+  - type: MutationSymptom
+    chance: 0.2
+    requireAwake: false
+  - type: EffectSymptom
+    effects:
+    - !type:Satiate
+      satiationType: Hunger
+      factor: -0.5
+
+- type: entity
+  parent: BaseMutation
+  id: MutationAnemia
+  name: Anemia
+  description: The body of the holder barely replaces the lost blood.
+  components:
+  - type: Mutation
+    instability: -30
+    difficulty: 12
+  - type: BloodMutation
+    refresh: 0.1
+
+- type: entity
+  parent: BaseMutation
+  id: MutationParaplegia
+  name: Paraplegia
+  description: The legs of the holder don't work.
+  components:
+  - type: Mutation
+    instability: -40
+  - type: ComponentMutation
+    added:
+    - type: LegsParalyzed
+
+- type: entity
+  parent: BaseMutation
+  id: MutationFat
+  name: Obesity
+  description: The body of the holder stores every calorie it gets.
+  components:
+  - type: Mutation
+    instability: -15
+    conflicts:
+    - MutationDwarfism
+  - type: StatusEffectMutation
+    effects:
+    - StatusEffectMutationFat
+  - type: ScaleMutation
+    scale: 1.2, 1
+
+- type: entity
+  parent: BaseMutation
+  id: MutationColorblindness
+  name: Colorblindness
+  description: The holder sees the world in black and white.
+  components:
+  - type: Mutation
+    instability: -10
+  - type: ComponentMutation
+    added:
+    - type: BlackAndWhiteOverlay

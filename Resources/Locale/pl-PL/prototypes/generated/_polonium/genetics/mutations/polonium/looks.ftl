@@ -1,0 +1,14 @@
+ent-MutationUnsightly = Skrajna brzydota
+    .desc = Na nosiciela trudno patrzeć.
+ent-MutationComely = Niezwykła uroda
+    .desc = Na nosiciela aż miło popatrzeć.
+ent-MutationPseudonecrosis = Pseudonekroza
+    .desc = Skóra nosiciela wygląda, jakby gniła, ale to tylko pozory.
+ent-MutationMimicry = Mimikra
+    .desc = Nosiciel potrafi przybrać wygląd i imię innej osoby. Odciski palców zostają własne.
+ent-ActionMutationMimicry = Skopiuj wygląd
+    .desc = Skopiuj wygląd i imię osoby obok ciebie. Użyj na sobie, żeby wrócić do własnego.
+ent-MutationMidasTouch = Dotyk Midasa
+    .desc = Nosiciel potrafi pokrywać przedmioty złotem. Warstwa jest cieńsza od włosa i nic niewarta.
+ent-ActionMutationMidasTouch = Dotyk Midasa
+    .desc = Pokryj przedmiot złotem. Czasem trafiasz w siebie.
