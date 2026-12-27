@@ -1,19 +1,4 @@
 ﻿Entries:
-- author: TheMas3212
-  changes:
-  - message: Cows and Goats are now able to eat wheat as intended
-    type: Fix
-  id: 9697
-  time: '2026-05-18T14:35:54.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43983
-- author: Pok27
-  changes:
-  - message: Radial menus no longer prevent sending to chat, or deleting text from
-      the chat input box.
-    type: Fix
-  id: 9698
-  time: '2026-05-19T11:59:10.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/40929
 - author: SlamBamActionman
   changes:
   - message: Exo now has a Psychologist's office and job slot.
@@ -5391,3 +5376,22 @@
   id: 10191
   time: '2026-12-27T08:12:26.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1404
+- author: Czuat
+  changes:
+  - message: "Dodano mape Tram2, pora larpowa\u0107 motorniczego z warszawy!"
+    type: Add
+  id: 10192
+  time: '2026-12-27T08:31:47.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1369
+- author: Nikita
+  changes:
+  - message: "Filtr gazu nie przepuszcza ju\u017C filtrowanego gazu dalej, gdy jego\
+      \ boczne wyj\u015Bcie jest pe\u0142ne. Nadmiar wraca na wej\u015Bcie."
+    type: Fix
+  - message: "W filtrze gazu mo\u017Cna wybra\u0107, czy przy pe\u0142nym wyj\u015B\
+      ciu ma przepuszcza\u0107 reszt\u0119 gaz\xF3w, czy ca\u0142kowicie si\u0119\
+      \ zatrzyma\u0107."
+    type: Add
+  id: 10193
+  time: '2026-12-27T08:30:43.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1405
