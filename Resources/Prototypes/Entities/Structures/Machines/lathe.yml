@@ -438,6 +438,7 @@
     - MechBoards
     - ShuttleBoards
     - ReactorCircuitboards # FH edit
+    - ExodroneBoards # Polonium: exploration drones
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - SecurityBoards

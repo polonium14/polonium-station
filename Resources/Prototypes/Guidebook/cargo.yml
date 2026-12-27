@@ -18,6 +18,7 @@
   children:
   - CargoBounties
   - Salvage
+  - Exodrones # Polonium: exploration drones
 
 - type: guideEntry
   id: CargoBounties

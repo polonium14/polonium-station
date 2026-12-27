@@ -1,0 +1,413 @@
+# Drone
+
+- type: entity
+  parent: BaseItem
+  id: Exodrone
+  name: exploration drone
+  description: A long range, semi-autonomous exploration drone.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Exodrone/exodrone.rsi
+    state: drone
+  - type: Item
+    size: Huge
+  - type: Exodrone
+    forbiddenCargo:
+      components:
+      - MobState
+      - MindContainer
+      - NukeDisk
+      - CargoSellBlacklist
+      tags:
+      - HighRiskItem
+  - type: ContainerContainer
+    containers:
+      exodrone_cargo: !type:Container
+  - type: Pullable
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 3
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: Repairable
+    doAfterDelay: 5
+  - type: Explosive # self-destruct
+    explosionType: Default
+    totalIntensity: 20
+    intensitySlope: 5
+    maxIntensity: 4
+    canCreateVacuum: false
+  - type: StaticPrice
+    price: 300
+  - type: GuideHelp
+    guides:
+    - Exodrones
+
+# Fuel
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: ExodroneFuelBase
+  description: A compressed fuel pellet for long-distance drone flight.
+  components:
+  - type: Item
+    size: Small
+  - type: GuideHelp
+    guides:
+    - Exodrones
+
+- type: entity
+  parent: ExodroneFuelBase
+  id: ExodroneFuelBasic
+  name: standard fuel pellet
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Exodrone/exodrone.rsi
+    state: fuel_basic
+  - type: ExodroneFuel
+    kind: Basic
+    travelTime: 25
+  - type: StaticPrice
+    price: 150
+
+- type: entity
+  parent: ExodroneFuelBase
+  id: ExodroneFuelAdvanced
+  name: advanced fuel pellet
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Exodrone/exodrone.rsi
+    state: fuel_advanced
+  - type: ExodroneFuel
+    kind: Advanced
+    travelTime: 20
+  - type: StaticPrice
+    price: 225
+
+- type: entity
+  parent: ExodroneFuelBase
+  id: ExodroneFuelExotic
+  name: exotic fuel pellet
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Exodrone/exodrone.rsi
+    state: fuel_exotic
+  - type: ExodroneFuel
+    kind: Exotic
+    travelTime: 10
+  - type: StaticPrice
+    price: 500
+
+# Machines
+
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
+  id: ExodroneLauncher
+  name: exploration drone launcher
+  description: A launch pad designed to send exploration drones into the great beyond.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Structures/Machines/exodrone_launcher.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: launcher
+    - state: fuel_basic
+      map: [ "fuel" ]
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ExodroneLauncherVisuals.Fuel:
+        fuel:
+          None: { visible: false }
+          Basic: { visible: true, state: fuel_basic }
+          Advanced: { visible: true, state: fuel_advanced }
+          Exotic: { visible: true, state: fuel_exotic }
+  - type: ExodroneLauncher
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: Machine
+    board: ExodroneLauncherMachineCircuitboard
+  - type: WiresPanel
+  - type: PlaceableSurface
+    placeCentered: true
+  - type: ItemSlots
+    slots:
+      exodrone_fuel:
+        name: exodrone-slot-fuel
+        whitelist:
+          components:
+          - ExodroneFuel
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      exodrone_fuel: !type:ContainerSlot
+  - type: GuideHelp
+    guides:
+    - Exodrones
+
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
+  id: Exoscanner
+  name: scanner dish
+  description: A sophisticated scanner dish. Easily influenced by its environment.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Structures/Machines/exoscanner.rsi
+    layers:
+    - state: "off"
+      map: [ "dish" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ExoscannerVisuals.State:
+        dish:
+          Off: { state: "off" }
+          Open: { state: open }
+          Ready: { state: ready }
+          Scanning: { state: "on" }
+  - type: Exoscanner
+  - type: ApcPowerReceiver
+    powerLoad: 100
+  - type: Machine
+    board: ExoscannerMachineCircuitboard
+  - type: WiresPanel
+  - type: GuideHelp
+    guides:
+    - Exodrones
+
+- type: entity
+  parent: BaseComputerAiAccess
+  id: ComputerExodrone
+  name: exploration drone control console
+  description: Flies exploration drones to distant places and shows what they see.
+  components:
+  - type: ExodroneConsole
+  - type: ComputerVisuals
+    stateScreen: dron_control_monitor
+    stateKeys: tech_key
+  - type: GenericVisualizer
+    visuals:
+      enum.ExodroneConsoleVisuals.Alert:
+        enum.ComputerVisualLayers.Screen:
+          True: { state: alert-2 }
+          False: { state: dron_control_monitor }
+  - type: ActivatableUI
+    key: enum.ExodroneConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.ExodroneConsoleUiKey.Key:
+        type: ExodroneConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: ExodroneComputerCircuitboard
+  - type: PointLight
+    color: "#b89f25"
+  - type: GuideHelp
+    guides:
+    - Exodrones
+
+- type: entity
+  parent: BaseComputerAiAccess
+  id: ComputerExoscanner
+  name: scanner array control console
+  description: Controls scanner dishes that look for places worth sending exploration drones to.
+  components:
+  - type: ExoscannerConsole
+  - type: ComputerVisuals
+    stateScreen: telesci
+    stateKeys: tech_key
+  - type: ActivatableUI
+    key: enum.ExoscannerConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.ExoscannerConsoleUiKey.Key:
+        type: ExoscannerConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: ExoscannerComputerCircuitboard
+  - type: PointLight
+    color: "#b89f25"
+  - type: GuideHelp
+    guides:
+    - Exodrones
+
+- type: entity
+  parent: BaseSign
+  id: SignExodrone
+  name: exploration drones sign
+  description: A sign indicating a place where exploration drones are used.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Structures/Wallmounts/exodrone_sign.rsi
+    state: exodrone
+
+# Loot
+
+- type: entity
+  parent: BaseItem
+  id: ExodroneAntique
+  name: antique
+  description: Valuable and completely incomprehensible.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Exodrone/exodrone.rsi
+    state: antique
+  - type: StaticPrice
+    price: 1000
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: ExodroneTradeChipBase
+  name: trade contract chip
+  description: Connects to a black market supplier over the cargo network. Use it on a cargo request computer to unlock a new crate for orders.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Exodrone/exodrone.rsi
+    state: trade_chip
+  - type: Item
+    size: Tiny
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: ExodroneTradeChipBase
+  id: ExodroneTradeChipScrapyard
+  suffix: Scrapyard
+  components:
+  - type: ExodroneTradeChip
+    market: ExodroneScrapyard
+
+- type: entity
+  parent: ExodroneTradeChipBase
+  id: ExodroneTradeChipCatering
+  suffix: Catering
+  components:
+  - type: ExodroneTradeChip
+    market: ExodroneCatering
+
+- type: entity
+  parent: ExodroneTradeChipBase
+  id: ExodroneTradeChipShrubbery
+  suffix: Shrubbery
+  components:
+  - type: ExodroneTradeChip
+    market: ExodroneShrubbery
+
+- type: entity
+  parent: PetCarrier
+  id: ExodronePetCarrier
+  suffix: Random animal
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:GroupSelector
+        children:
+        - id: MobCatSpace
+        - id: MobCorgiPuppy
+        - id: MobPenguin
+        - id: MobCat
+
+- type: entity
+  parent: Pill
+  id: ExodronePillHappiness
+  name: happiness pill
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Happiness
+        Quantity: 10
+
+- type: entity
+  parent: Pill
+  id: ExodronePillMindbreaker
+  name: mindbreaker pill
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MindbreakerToxin
+        Quantity: 10
+
+- type: entity
+  parent: Pill
+  id: ExodronePillEphedrine
+  name: ephedrine pill
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ephedrine
+        Quantity: 10
+
+- type: entity
+  parent: PillCanister
+  id: ExodronePillCanisterHappiness
+  name: happiness pill canister
+  suffix: 10u, 4
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: ExodronePillHappiness
+        amount: 4
+
+- type: entity
+  parent: PillCanister
+  id: ExodronePillCanisterMindbreaker
+  name: mindbreaker pill canister
+  suffix: 10u, 4
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: ExodronePillMindbreaker
+        amount: 4
+
+- type: entity
+  parent: PillCanister
+  id: ExodronePillCanisterEphedrine
+  name: ephedrine pill canister
+  suffix: 10u, 4
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: ExodronePillEphedrine
+        amount: 4
+
+# Effects
+
+- type: entity
+  id: ExodroneLaunchEffect
+  name: launch smoke
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Effects/chemsmoke.rsi
+    state: chemsmoke
+    scale: 0.7, 0.7
+    drawdepth: Effects
+  - type: TimedDespawn
+    lifetime: 1.5

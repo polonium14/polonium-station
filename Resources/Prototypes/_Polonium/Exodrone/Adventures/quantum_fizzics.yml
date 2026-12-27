@@ -1,0 +1,122 @@
+# Ported from tgstation, Polish version from AquilaStation. Written by EOBGames.
+- type: exodroneAdventure
+  id: QuantumFizzics
+  requiredTraits:
+  - Technology
+  - Space
+  bands:
+    Technology: 10
+  loot:
+  - ExodroneLootUnique
+  start: Start
+  nodes:
+    Start:
+      text: exodrone-adventure-quantum-fizzics-start
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: quantum_fizzics_start
+      choices:
+      - text: exodrone-adventure-quantum-fizzics-start-choice-1
+        result: Failure
+        delay: 1
+        delayText: exodrone-adventure-quantum-fizzics-start-choice-1-delay
+      - text: exodrone-adventure-quantum-fizzics-start-choice-2
+        node: ItsStuck
+        delay: 1
+        delayText: exodrone-adventure-quantum-fizzics-start-choice-2-delay
+        requirements:
+        - quality: Jammed
+          min: 1
+          max: 1
+          invert: true
+      - text: exodrone-adventure-quantum-fizzics-start-choice-3
+        node: Smashing
+        delay: 3
+        delayText: exodrone-adventure-quantum-fizzics-start-choice-3-delay
+      - text: exodrone-adventure-quantum-fizzics-start-choice-4
+        node: LostWallet
+        delay: 10
+        delayText: exodrone-adventure-quantum-fizzics-start-choice-4-delay
+        requirements:
+        - quality: HasCoin
+          min: 1
+          max: 1
+          invert: true
+      - text: exodrone-adventure-quantum-fizzics-start-choice-5
+        node: ChoicesChoices
+        delay: 1
+        delayText: exodrone-adventure-quantum-fizzics-start-choice-5-delay
+        requirements:
+        - quality: Jammed
+          min: 0
+          max: 0
+        - quality: HasCoin
+          min: 1
+          max: 1
+    ItsStuck:
+      text: exodrone-adventure-quantum-fizzics-its-stuck
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: quantum_fizzics_it_s_stuck
+      choices:
+      - text: exodrone-adventure-quantum-fizzics-its-stuck-choice-1
+        node: Start
+        delay: 1
+        delayText: exodrone-adventure-quantum-fizzics-its-stuck-choice-1-delay
+        effects:
+        - quality: Jammed
+          set: true
+          min: 1
+          max: 1
+    LostWallet:
+      text: exodrone-adventure-quantum-fizzics-lost-wallet
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: quantum_fizzics_lost_wallet
+      choices:
+      - text: exodrone-adventure-quantum-fizzics-lost-wallet-choice-1
+        node: Start
+        delay: 1
+        delayText: exodrone-adventure-quantum-fizzics-lost-wallet-choice-1-delay
+        effects:
+        - quality: HasCoin
+          min: 1
+          max: 1
+    ChoicesChoices:
+      text: exodrone-adventure-quantum-fizzics-choices-choices
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: quantum_fizzics_start
+      choices:
+      - text: exodrone-adventure-quantum-fizzics-choices-choices-choice-1
+        node: ChaClunk
+        delay: 1
+        delayText: exodrone-adventure-quantum-fizzics-choices-choices-choice-1-delay
+      - text: exodrone-adventure-quantum-fizzics-choices-choices-choice-2
+        node: ChaClunk
+        delay: 1
+        delayText: exodrone-adventure-quantum-fizzics-choices-choices-choice-2-delay
+      - text: exodrone-adventure-quantum-fizzics-choices-choices-choice-3
+        node: ChaClunk
+        delay: 1
+        delayText: exodrone-adventure-quantum-fizzics-choices-choices-choice-3-delay
+    ChaClunk:
+      text: exodrone-adventure-quantum-fizzics-cha-clunk
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: quantum_fizzics_start
+      choices:
+      - text: exodrone-adventure-quantum-fizzics-cha-clunk-choice-1
+        result: Success
+        delay: 1
+        delayText: exodrone-adventure-quantum-fizzics-cha-clunk-choice-1-delay
+    Smashing:
+      text: exodrone-adventure-quantum-fizzics-smashing
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: quantum_fizzics_it_s_stuck
+      choices:
+      - text: exodrone-adventure-quantum-fizzics-smashing-choice-1
+        result: Death
+        delay: 1
+        delayText: exodrone-adventure-quantum-fizzics-smashing-choice-1-delay

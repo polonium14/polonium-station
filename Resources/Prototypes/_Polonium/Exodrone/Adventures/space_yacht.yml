@@ -1,0 +1,151 @@
+# Ported from tgstation, Polish version from AquilaStation. Written by Kinnebian.
+- type: exodroneAdventure
+  id: SpaceYacht
+  requiredTraits:
+  - Space
+  bands:
+    Plasma: 5
+  loot:
+  - ExodroneLootCash
+  - ExodroneLootDrugs
+  start: AYachtInSpace
+  nodes:
+    AYachtInSpace:
+      text: exodrone-adventure-space-yacht-ayacht-in-space
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: space_yacht_a_yacht_in_space
+      choices:
+      - text: exodrone-adventure-space-yacht-ayacht-in-space-choice-1
+        result: Failure
+        delay: 1
+        delayText: exodrone-adventure-space-yacht-ayacht-in-space-choice-1-delay
+      - text: exodrone-adventure-space-yacht-ayacht-in-space-choice-2
+        node: LooksLikeTheDoorsAreSealedShut
+        delay: 3
+        delayText: exodrone-adventure-space-yacht-ayacht-in-space-choice-2-delay
+    LooksLikeTheDoorsAreSealedShut:
+      text: exodrone-adventure-space-yacht-looks-like-the-doors-are-sealed-shut
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: space_yacht_looks_like_the_doors_are_sealed_shut
+      choices:
+      - text: exodrone-adventure-space-yacht-looks-like-the-doors-are-sealed-shut-choice-1
+        node: YouDestroyedTheDrone
+        delay: 1
+        delayText: exodrone-adventure-space-yacht-looks-like-the-doors-are-sealed-shut-choice-1-delay
+      - text: exodrone-adventure-space-yacht-looks-like-the-doors-are-sealed-shut-choice-2
+        node: TheMusicGrowsLouder
+        delay: 2
+        delayText: exodrone-adventure-space-yacht-looks-like-the-doors-are-sealed-shut-choice-2-delay
+      - text: exodrone-adventure-space-yacht-looks-like-the-doors-are-sealed-shut-choice-3
+        result: Failure
+        delay: 0.5
+        delayText: exodrone-adventure-space-yacht-looks-like-the-doors-are-sealed-shut-choice-3-delay
+      - text: exodrone-adventure-space-yacht-looks-like-the-doors-are-sealed-shut-choice-4
+        node: TheMusicGrowsLouder
+        delay: 0.5
+        delayText: exodrone-adventure-space-yacht-looks-like-the-doors-are-sealed-shut-choice-4-delay
+        requirements:
+        - quality: Welder
+          min: 1
+          max: 1
+    TheMusicGrowsLouder:
+      text: exodrone-adventure-space-yacht-the-music-grows-louder
+      image:
+        sprite: _Polonium/Interface/exodrone_scenes.rsi
+        state: default
+      choices:
+      - text: exodrone-adventure-space-yacht-the-music-grows-louder-choice-1
+        node: YouFallDown
+        delay: 0.5
+        delayText: exodrone-adventure-space-yacht-the-music-grows-louder-choice-1-delay
+      - text: exodrone-adventure-space-yacht-the-music-grows-louder-choice-2
+        node: LooksLikeTheDoorsAreSealedShut
+        delay: 0.5
+        delayText: exodrone-adventure-space-yacht-the-music-grows-louder-choice-2-delay
+    YouFallDown:
+      text: exodrone-adventure-space-yacht-you-fall-down
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: space_yacht_you_fall_down
+      choices:
+      - text: exodrone-adventure-space-yacht-you-fall-down-choice-1
+        node: ARockinParty
+      - text: exodrone-adventure-space-yacht-you-fall-down-choice-2
+        node: TheMusicGrowsLouder
+        delay: 0.5
+        delayText: exodrone-adventure-space-yacht-you-fall-down-choice-2-delay
+      - text: exodrone-adventure-space-yacht-you-fall-down-choice-3
+        node: DrugsAndCash
+        requirements:
+        - quality: HasKey
+          min: 1
+          max: 1
+      - text: exodrone-adventure-space-yacht-you-fall-down-choice-4
+        node: TheAtmosphericsScan
+        delay: 3
+        delayText: exodrone-adventure-space-yacht-you-fall-down-choice-4-delay
+      - text: exodrone-adventure-space-yacht-you-fall-down-choice-5
+        node: YouWreckedYourself
+        delay: 3
+        delayText: exodrone-adventure-space-yacht-you-fall-down-choice-5-delay
+    YouWreckedYourself:
+      text: exodrone-adventure-space-yacht-you-wrecked-yourself
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: space_yacht_you_wrecked_yourself
+      choices:
+      - text: exodrone-adventure-space-yacht-you-wrecked-yourself-choice-1
+        result: Death
+    DrugsAndCash:
+      text: exodrone-adventure-space-yacht-drugs-and-cash
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: space_yacht_drugs_and_cash
+      choices:
+      - text: exodrone-adventure-space-yacht-drugs-and-cash-choice-1
+        result: Success
+        delay: 3
+        delayText: exodrone-adventure-space-yacht-drugs-and-cash-choice-1-delay
+      - text: exodrone-adventure-space-yacht-drugs-and-cash-choice-2
+        node: YouFallDown
+    ARockinParty:
+      text: exodrone-adventure-space-yacht-arockin-party
+      image:
+        sprite: _Polonium/Interface/exodrone_scenes.rsi
+        state: default
+      choices:
+      - text: exodrone-adventure-space-yacht-arockin-party-choice-1
+        node: YouFallDown
+        effects:
+        - quality: HasKey
+          set: true
+          min: 1
+          max: 1
+      - text: exodrone-adventure-space-yacht-arockin-party-choice-2
+        node: Weak
+    Weak:
+      text: exodrone-adventure-space-yacht-weak
+      image:
+        sprite: _Polonium/Interface/exodrone_scenes.rsi
+        state: default
+      choices:
+      - text: exodrone-adventure-space-yacht-weak-choice-1
+        node: ARockinParty
+    YouDestroyedTheDrone:
+      text: exodrone-adventure-space-yacht-you-destroyed-the-drone
+      image:
+        sprite: _Polonium/Interface/exodrone_scenes.rsi
+        state: signal_lost
+      choices:
+      - text: exodrone-adventure-space-yacht-you-destroyed-the-drone-choice-1
+        result: Death
+    TheAtmosphericsScan:
+      text: exodrone-adventure-space-yacht-the-atmospherics-scan
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: space_yacht_the_atmospherics_scan
+      choices:
+      - text: exodrone-adventure-space-yacht-the-atmospherics-scan-choice-1
+        node: YouFallDown

@@ -1,0 +1,94 @@
+- type: entity
+  parent: [ BaseComputerCircuitboard, BaseCargoContraband ]
+  id: ExodroneComputerCircuitboard
+  name: exploration drone control computer board
+  description: A computer printed circuit board for an exploration drone control console.
+  components:
+  - type: Sprite
+    state: cpu_supply
+  - type: ComputerBoard
+    prototype: ComputerExodrone
+
+- type: entity
+  parent: [ BaseComputerCircuitboard, BaseCargoContraband ]
+  id: ExoscannerComputerCircuitboard
+  name: scanner array control computer board
+  description: A computer printed circuit board for a scanner array control console.
+  components:
+  - type: Sprite
+    state: cpu_supply
+  - type: ComputerBoard
+    prototype: ComputerExoscanner
+
+- type: entity
+  parent: [ BaseMachineCircuitboard, BaseCargoContraband ]
+  id: ExodroneLauncherMachineCircuitboard
+  name: exploration drone launcher machine board
+  description: A machine printed circuit board for an exploration drone launcher.
+  components:
+  - type: Sprite
+    state: supply
+  - type: MachineBoard
+    prototype: ExodroneLauncher
+    stackRequirements:
+      Capacitor: 2
+      Manipulator: 2
+      Cable: 5
+
+- type: entity
+  parent: [ BaseMachineCircuitboard, BaseCargoContraband ]
+  id: ExoscannerMachineCircuitboard
+  name: scanner dish machine board
+  description: A machine printed circuit board for a scanner dish.
+  components:
+  - type: Sprite
+    state: supply
+  - type: MachineBoard
+    prototype: Exoscanner
+    stackRequirements:
+      Capacitor: 4
+      Glass: 2
+      Cable: 5
+
+- type: latheRecipe
+  parent: [ BaseGoldCircuitboardRecipe, BaseSupplyComputerRecipeCategory ]
+  id: ExodroneComputerCircuitboard
+  result: ExodroneComputerCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseGoldCircuitboardRecipe, BaseSupplyComputerRecipeCategory ]
+  id: ExoscannerComputerCircuitboard
+  result: ExoscannerComputerCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseGoldCircuitboardRecipe, BaseSupplyMachineRecipeCategory ]
+  id: ExodroneLauncherMachineCircuitboard
+  result: ExodroneLauncherMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseGoldCircuitboardRecipe, BaseSupplyMachineRecipeCategory ]
+  id: ExoscannerMachineCircuitboard
+  result: ExoscannerMachineCircuitboard
+
+- type: latheRecipePack
+  id: ExodroneBoards
+  recipes:
+  - ExodroneComputerCircuitboard
+  - ExoscannerComputerCircuitboard
+  - ExodroneLauncherMachineCircuitboard
+  - ExoscannerMachineCircuitboard
+
+- type: technology
+  id: ExplorationDrones
+  name: research-technology-exploration-drones
+  icon:
+    sprite: _Polonium/Objects/Exodrone/exodrone.rsi
+    state: drone
+  discipline: Industrial
+  tier: 1
+  cost: 5000
+  recipeUnlocks:
+  - ExodroneComputerCircuitboard
+  - ExoscannerComputerCircuitboard
+  - ExodroneLauncherMachineCircuitboard
+  - ExoscannerMachineCircuitboard

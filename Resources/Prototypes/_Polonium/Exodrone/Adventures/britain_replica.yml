@@ -1,0 +1,313 @@
+# Ported from tgstation, Polish version from AquilaStation. Written by Armhulen.
+- type: exodroneAdventure
+  id: BritainReplica
+  requiredTraits:
+  - Space
+  loot:
+  - ExodroneLootResearch
+  start: PlanetStart
+  nodes:
+    PlanetStart:
+      text: exodrone-adventure-britain-replica-planet-start
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: britain_replica_scanning_from_orbit
+      choices:
+      - text: exodrone-adventure-britain-replica-planet-start-choice-1
+        result: Failure
+      - text: exodrone-adventure-britain-replica-planet-start-choice-2
+        node: ScanningFromOrbit
+        delay: 3
+        delayText: exodrone-adventure-britain-replica-planet-start-choice-2-delay
+        requirements:
+        - quality: LongRangeScanReport
+          min: 0
+          max: 0
+      - text: exodrone-adventure-britain-replica-planet-start-choice-3
+        node: OrbitalDescent
+        delay: 3
+        delayText: exodrone-adventure-britain-replica-planet-start-choice-3-delay
+    ScanningFromOrbit:
+      text: exodrone-adventure-britain-replica-scanning-from-orbit
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: britain_replica_scanning_from_orbit
+      effects:
+      - quality: LongRangeScanReport
+        min: 1
+        max: 1
+      choices:
+      - text: exodrone-adventure-britain-replica-scanning-from-orbit-choice-1
+        node: PlanetStart
+    OrbitalDescent:
+      text: exodrone-adventure-britain-replica-orbital-descent
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: britain_replica_orbital_descent
+      effects:
+      - quality: GarbledTransmissions
+        min: 1
+        max: 1
+      choices:
+      - text: exodrone-adventure-britain-replica-orbital-descent-choice-1
+        node: TractorBeam
+        delay: 3
+        delayText: exodrone-adventure-britain-replica-orbital-descent-choice-1-delay
+        effects:
+        - quality: TractorBeamTurns
+          min: 2
+          max: 2
+        - quality: UFOsShotDown
+          min: 1
+          max: 1
+      - text: exodrone-adventure-britain-replica-orbital-descent-choice-2
+        node: UFOEvasion
+        delay: 3
+        delayText: exodrone-adventure-britain-replica-orbital-descent-choice-2-delay
+        effects:
+        - quality: UFOsViolentlyCrashedInto
+          min: 0
+          max: 1
+      - text: exodrone-adventure-britain-replica-orbital-descent-choice-3
+        result: Death
+        delay: 3
+        delayText: exodrone-adventure-britain-replica-orbital-descent-choice-3-delay
+    UFOEvasion:
+      text: exodrone-adventure-britain-replica-ufoevasion
+      image:
+        sprite: _Polonium/Interface/exodrone_scenes.rsi
+        state: default
+      choices:
+      - text: exodrone-adventure-britain-replica-ufoevasion-choice-1
+        result: Death
+        requirements:
+        - quality: UFOsViolentlyCrashedInto
+          min: 1
+          max: 1
+      - text: exodrone-adventure-britain-replica-ufoevasion-choice-2
+        node: TractorBeam
+        requirements:
+        - quality: UFOsViolentlyCrashedInto
+          min: 0
+          max: 0
+        effects:
+        - quality: TractorBeamTurns
+          min: 2
+          max: 2
+    TractorBeam:
+      text: exodrone-adventure-britain-replica-tractor-beam
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: britain_replica_tractor_beam
+      choices:
+      - text: exodrone-adventure-britain-replica-tractor-beam-choice-1
+        node: DecipheringTransmission
+        delay: 3
+        delayText: exodrone-adventure-britain-replica-tractor-beam-choice-1-delay
+        requirements:
+        - quality: GarbledTransmissions
+          min: 1
+          max: 1
+        - quality: TractorBeamTurns
+          min: 2
+      - text: exodrone-adventure-britain-replica-tractor-beam-choice-2
+        node: LookingAtTheSurface
+        delay: 1
+        delayText: exodrone-adventure-britain-replica-tractor-beam-choice-2-delay
+        requirements:
+        - quality: TractorBeamTurns
+          min: 2
+      - text: exodrone-adventure-britain-replica-tractor-beam-choice-3
+        node: LandedKinda
+        delay: 5
+        delayText: exodrone-adventure-britain-replica-tractor-beam-choice-3-delay
+        effects:
+        - quality: TractorBeamTurns
+          set: true
+          min: 0
+          max: 0
+    DecipheringTransmission:
+      text: exodrone-adventure-britain-replica-deciphering-transmission
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: britain_replica_deciphering_transmission
+      effects:
+      - quality: CommercialAirlinerTransmissions
+        min: 1
+        max: 1
+      choices:
+      - text: exodrone-adventure-britain-replica-deciphering-transmission-choice-1
+        node: TractorBeam
+        requirements:
+        - quality: UFOsShotDown
+          min: 1
+          max: 1
+      - text: exodrone-adventure-britain-replica-deciphering-transmission-choice-2
+        node: TractorBeam
+        requirements:
+        - quality: UFOsShotDown
+          min: 0
+          max: 0
+    LandedKinda:
+      text: exodrone-adventure-britain-replica-landed-kinda
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: britain_replica_landed_kinda
+      choices:
+      - text: exodrone-adventure-britain-replica-landed-kinda-choice-1
+        result: Failure
+      - text: exodrone-adventure-britain-replica-landed-kinda-choice-2
+        node: BritishCourtroomStart
+        delay: 5
+        delayText: exodrone-adventure-britain-replica-landed-kinda-choice-2-delay
+    BritishCourtroomStart:
+      text: exodrone-adventure-britain-replica-british-courtroom-start
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: britain_replica_british_courtroom_start
+      choices:
+      - text: exodrone-adventure-britain-replica-british-courtroom-start-choice-1
+        node: BritishCourtroomContinued
+        effects:
+        - quality: CrimesCommitted
+          min: 1
+          max: 1
+    BritishCourtroomContinued:
+      text: exodrone-adventure-britain-replica-british-courtroom-continued
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: britain_replica_british_courtroom_start
+      choices:
+      - text: exodrone-adventure-britain-replica-british-courtroom-continued-choice-1
+        node: BritishCourtroomContinued
+        requirements:
+        - quality: LongRangeScanReport
+          min: 1
+        effects:
+        - quality: LongRangeScanReport
+          min: -1
+          max: -1
+        - quality: CrimesCommitted
+          min: 1
+          max: 1
+      - text: exodrone-adventure-britain-replica-british-courtroom-continued-choice-2
+        node: BritishCourtroomContinued
+        requirements:
+        - quality: UFOsShotDown
+          min: 1
+          max: 1
+        effects:
+        - quality: UFOsShotDown
+          min: -1
+          max: -1
+        - quality: CrimesCommitted
+          min: 1
+          max: 1
+      - text: exodrone-adventure-britain-replica-british-courtroom-continued-choice-3
+        node: BritishCourtroomContinued
+        requirements:
+        - quality: CommercialAirlinerTransmissions
+          min: 1
+          max: 1
+        effects:
+        - quality: CommercialAirlinerTransmissions
+          min: -1
+          max: -1
+        - quality: CrimesCommitted
+          min: 1
+          max: 1
+      - text: exodrone-adventure-britain-replica-british-courtroom-continued-choice-4
+        node: BritishCourtroomContinued
+        requirements:
+        - quality: GarbledTransmissions
+          min: 1
+          max: 1
+        effects:
+        - quality: GarbledTransmissions
+          min: -1
+          max: -1
+      - text: exodrone-adventure-britain-replica-british-courtroom-continued-choice-5
+        node: Verdict
+        requirements:
+        - quality: LongRangeScanReport
+          min: 0
+          max: 0
+        - quality: GarbledTransmissions
+          min: 0
+          max: 0
+        - quality: CommercialAirlinerTransmissions
+          min: 1
+          max: 1
+          invert: true
+        - quality: UFOsShotDown
+          min: 1
+          max: 1
+          invert: true
+    LookingAtTheSurface:
+      text: exodrone-adventure-britain-replica-looking-at-the-surface
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: britain_replica_looking_at_the_surface
+      choices:
+      - text: exodrone-adventure-britain-replica-looking-at-the-surface-choice-1
+        node: TractorBeam
+      - text: exodrone-adventure-britain-replica-looking-at-the-surface-choice-2
+        node: RoboBrits
+        delay: 3
+        delayText: exodrone-adventure-britain-replica-looking-at-the-surface-choice-2-delay
+    RoboBrits:
+      text: exodrone-adventure-britain-replica-robo-brits
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: britain_replica_robo_brits
+      effects:
+      - quality: LongRangeScanReport
+        min: 1
+        max: 1
+      choices:
+      - text: exodrone-adventure-britain-replica-robo-brits-choice-1
+        node: TractorBeam
+    Verdict:
+      text: exodrone-adventure-britain-replica-verdict
+      image:
+        sprite: _Polonium/Interface/exodrone_scenes.rsi
+        state: default
+      choices:
+      - text: exodrone-adventure-britain-replica-verdict-choice-1
+        result: Death
+        requirements:
+        - quality: CrimesCommitted
+          min: 4
+      - text: exodrone-adventure-britain-replica-verdict-choice-2
+        node: NotActuallySpaceJailJustNormalJail
+        delay: 2
+        delayText: exodrone-adventure-britain-replica-verdict-choice-2-delay
+        requirements:
+        - quality: CrimesCommitted
+          min: 2
+      - text: exodrone-adventure-britain-replica-verdict-choice-3
+        node: SweetSweetFreedom
+        delay: 1
+        delayText: exodrone-adventure-britain-replica-verdict-choice-3-delay
+        requirements:
+        - quality: CrimesCommitted
+          min: 1
+          max: 1
+    NotActuallySpaceJailJustNormalJail:
+      text: exodrone-adventure-britain-replica-not-actually-space-jail-just-normal-jail
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: britain_replica_not_actually_space_jail_just_normal_jail
+      choices:
+      - text: exodrone-adventure-britain-replica-not-actually-space-jail-just-normal-jail-choice-1
+        node: SweetSweetFreedom
+        delay: 120
+        delayText: exodrone-adventure-britain-replica-not-actually-space-jail-just-normal-jail-choice-1-delay
+    SweetSweetFreedom:
+      text: exodrone-adventure-britain-replica-sweet-sweet-freedom
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: britain_replica_sweet_sweet_freedom
+      choices:
+      - text: exodrone-adventure-britain-replica-sweet-sweet-freedom-choice-1
+        result: Success

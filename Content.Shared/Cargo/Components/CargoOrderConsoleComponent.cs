@@ -84,6 +84,11 @@ public sealed partial class CargoOrderConsoleComponent : Component
         "SalvageJobReward2",
         "SalvageJobReward3",
         "SalvageJobRewardMAX",
+        // Polonium: unlocked with trade contracts found by exploration drones
+        "ExodroneScrapyard",
+        "ExodroneCatering",
+        "ExodroneShrubbery",
+        // Polonium end
     };
 
     /// <summary>

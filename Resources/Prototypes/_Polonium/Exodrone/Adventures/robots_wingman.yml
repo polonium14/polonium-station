@@ -1,0 +1,193 @@
+# Ported from tgstation, Polish version from AquilaStation. Written by Lucky Luther.
+- type: exodroneAdventure
+  id: RobotsWingman
+  requiredTraits:
+  - Space
+  bands:
+    Technology: 2
+  loot:
+  - ExodroneLootTradeContract
+  qualities:
+    Love: 3
+  triggers:
+  - node: LoveBirds
+    requirements:
+    - quality: Love
+      min: 7
+  - node: Obliteration
+    requirements:
+    - quality: Love
+      max: 0
+  start: DateStart
+  nodes:
+    DateStart:
+      text: exodrone-adventure-robots-wingman-date-start
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: robots_wingman_date_start
+      choices:
+      - text: exodrone-adventure-robots-wingman-date-start-choice-1
+        node: FirstContact
+        delay: 0.5
+        delayText: exodrone-adventure-robots-wingman-date-start-choice-1-delay
+      - text: exodrone-adventure-robots-wingman-date-start-choice-2
+        result: Failure
+    FirstContact:
+      text: exodrone-adventure-robots-wingman-first-contact
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: robots_wingman_first_contact
+      choices:
+      - text: exodrone-adventure-robots-wingman-first-contact-choice-1
+        node: SentienceAchieved
+        delay: 0.5
+        delayText: exodrone-adventure-robots-wingman-first-contact-choice-1-delay
+      - text: exodrone-adventure-robots-wingman-first-contact-choice-2
+        node: SentienceAchieved
+        effects:
+        - quality: Love
+          min: -2
+          max: -2
+      - text: exodrone-adventure-robots-wingman-first-contact-choice-3
+        node: LackOfTrust
+    SentienceAchieved:
+      text: exodrone-adventure-robots-wingman-sentience-achieved
+      image:
+        sprite: _Polonium/Interface/exodrone_scenes.rsi
+        state: default
+      choices:
+      - text: exodrone-adventure-robots-wingman-sentience-achieved-choice-1
+        node: FirstReply
+        effects:
+        - quality: Love
+          min: 1
+          max: 1
+      - text: exodrone-adventure-robots-wingman-sentience-achieved-choice-2
+        node: FirstReply
+        effects:
+        - quality: Love
+          min: -1
+          max: -1
+      - text: exodrone-adventure-robots-wingman-sentience-achieved-choice-3
+        node: FirstReply
+        requirements:
+        - quality: Love
+          min: 3
+          max: 3
+        effects:
+        - quality: Love
+          min: -1
+          max: 2
+      - text: exodrone-adventure-robots-wingman-sentience-achieved-choice-4
+        node: FirstReply
+        requirements:
+        - quality: Love
+          min: 1
+          max: 1
+        effects:
+        - quality: Love
+          min: -1
+          max: 2
+    FirstReply:
+      text: exodrone-adventure-robots-wingman-first-reply
+      image:
+        sprite: _Polonium/Interface/exodrone_scenes.rsi
+        state: default
+      choices:
+      - text: exodrone-adventure-robots-wingman-first-reply-choice-1
+        node: SecondReply
+        effects:
+        - quality: Love
+          min: 1
+          max: 1
+      - text: exodrone-adventure-robots-wingman-first-reply-choice-2
+        node: SecondReply
+        effects:
+        - quality: Love
+          min: -1
+          max: 2
+      - text: exodrone-adventure-robots-wingman-first-reply-choice-3
+        node: SecondReply
+        requirements:
+        - quality: Love
+          max: 3
+        effects:
+        - quality: Love
+          set: true
+          min: 0
+          max: 0
+    SecondReply:
+      text: exodrone-adventure-robots-wingman-second-reply
+      image:
+        sprite: _Polonium/Interface/exodrone_scenes.rsi
+        state: default
+      choices:
+      - text: exodrone-adventure-robots-wingman-second-reply-choice-1
+        node: Realization
+        delay: 0.5
+        delayText: exodrone-adventure-robots-wingman-second-reply-choice-1-delay
+      - text: exodrone-adventure-robots-wingman-second-reply-choice-2
+        node: Realization
+        delay: 0.5
+        delayText: exodrone-adventure-robots-wingman-second-reply-choice-2-delay
+        effects:
+        - quality: Love
+          min: 1
+          max: 1
+      - text: exodrone-adventure-robots-wingman-second-reply-choice-3
+        node: Realization
+        delay: 0.5
+        delayText: exodrone-adventure-robots-wingman-second-reply-choice-3-delay
+        effects:
+        - quality: Love
+          set: true
+          min: 0
+          max: 0
+    Realization:
+      text: exodrone-adventure-robots-wingman-realization
+      image:
+        sprite: _Polonium/Interface/exodrone_scenes.rsi
+        state: default
+      choices:
+      - text: exodrone-adventure-robots-wingman-realization-choice-1
+        result: Success
+        delay: 0.5
+        delayText: exodrone-adventure-robots-wingman-realization-choice-1-delay
+      - text: exodrone-adventure-robots-wingman-realization-choice-2
+        result: Failure
+    LoveBirds:
+      text: exodrone-adventure-robots-wingman-love-birds
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: robots_wingman_love_birds
+      choices:
+      - text: exodrone-adventure-robots-wingman-love-birds-choice-1
+        result: Success
+      - text: exodrone-adventure-robots-wingman-love-birds-choice-2
+        result: Failure
+    Obliteration:
+      text: exodrone-adventure-robots-wingman-obliteration
+      image:
+        sprite: _Polonium/Interface/exodrone_scenes.rsi
+        state: signal_lost
+      choices:
+      - text: exodrone-adventure-robots-wingman-obliteration-choice-1
+        result: Death
+        delay: 0.5
+        delayText: exodrone-adventure-robots-wingman-obliteration-choice-1-delay
+      - text: exodrone-adventure-robots-wingman-obliteration-choice-2
+        result: Death
+        delay: 0.5
+        delayText: exodrone-adventure-robots-wingman-obliteration-choice-2-delay
+        effects:
+        - quality: Love
+          min: 0
+          max: 8
+    LackOfTrust:
+      text: exodrone-adventure-robots-wingman-lack-of-trust
+      image:
+        sprite: _Polonium/Interface/exodrone_scenes.rsi
+        state: default
+      choices:
+      - text: exodrone-adventure-robots-wingman-lack-of-trust-choice-1
+        result: Failure

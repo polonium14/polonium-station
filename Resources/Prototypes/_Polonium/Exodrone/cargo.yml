@@ -1,0 +1,150 @@
+- type: cargoProduct
+  id: Exodrone
+  icon:
+    sprite: _Polonium/Objects/Exodrone/exodrone.rsi
+    state: drone
+  product: Exodrone
+  container:
+    entity: CrateGenericSteel
+    containerId: entity_storage
+  cost: 1000
+  category: cargoproduct-category-name-cargo
+  group: market
+
+- type: cargoProduct
+  id: ExodroneFuelBasic
+  icon:
+    sprite: _Polonium/Objects/Exodrone/exodrone.rsi
+    state: fuel_basic
+  product: ExodroneFuelBasic
+  container:
+    entity: WrappedParcel
+    containerId: contents
+  cost: 600
+  category: cargoproduct-category-name-cargo
+  group: market
+
+- type: cargoProduct
+  id: ExodroneFuelAdvanced
+  icon:
+    sprite: _Polonium/Objects/Exodrone/exodrone.rsi
+    state: fuel_advanced
+  product: ExodroneFuelAdvanced
+  container:
+    entity: WrappedParcel
+    containerId: contents
+  cost: 900
+  category: cargoproduct-category-name-cargo
+  group: market
+
+# Unlocked with trade contract chips
+
+- type: cargoMarket
+  id: ExodroneScrapyard
+
+- type: cargoProduct
+  id: ExodroneScrapyard
+  icon:
+    sprite: Structures/Storage/Crates/generic.rsi
+    state: icon
+  product: CrateExodroneScrapyard
+  cost: 3000 # more than the reward for the artifact bounty
+  category: cargoproduct-category-name-cargo
+  group: ExodroneScrapyard
+
+- type: cargoMarket
+  id: ExodroneCatering
+
+- type: cargoProduct
+  id: ExodroneCatering
+  icon:
+    sprite: Structures/Storage/Crates/plastic.rsi
+    state: icon
+  product: CrateExodroneCatering
+  cost: 1000
+  category: cargoproduct-category-name-cargo
+  group: ExodroneCatering
+
+- type: cargoMarket
+  id: ExodroneShrubbery
+
+- type: cargoProduct
+  id: ExodroneShrubbery
+  icon:
+    sprite: Structures/Storage/Crates/hydroponics.rsi
+    state: icon
+  product: CrateExodroneShrubbery
+  cost: 1000
+  category: cargoproduct-category-name-cargo
+  group: ExodroneShrubbery
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateExodroneScrapyard
+  name: scrapyard crate
+  suffix: Filled
+  description: A crate of assorted junk from an outsourced supplier.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ComplexXenoArtifactItem
+        - id: BrokenBottle
+        - id: Pickaxe
+
+- type: entity
+  parent: CratePlastic
+  id: CrateExodroneCatering
+  name: catering crate
+  suffix: Filled
+  description: No cook? No problem! Food quality may vary depending on the provider.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:GroupSelector
+        children:
+        - id: FoodBakedGrilledCheeseSandwich
+          amount: 5
+          weight: 70
+        - id: FoodBreadMoldySlice
+          amount: 5
+          weight: 30
+
+- type: entity
+  parent: CrateHydroponics
+  id: CrateExodroneShrubbery
+  name: shrubbery crate
+  suffix: Filled
+  description: A crate full of decorative plants.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:GroupSelector
+        rolls: !type:ConstantNumberSelector
+          value: 8
+        children:
+        - id: PottedPlant0
+        - id: PottedPlant1
+        - id: PottedPlant2
+        - id: PottedPlant3
+        - id: PottedPlant4
+        - id: PottedPlant5
+        - id: PottedPlant6
+        - id: PottedPlant7
+        - id: PottedPlant8
+        - id: PottedPlant10
+        - id: PottedPlant11
+        - id: PottedPlant12
+        - id: PottedPlant13
+        - id: PottedPlant14
+        - id: PottedPlant15
+        - id: PottedPlant16
+        - id: PottedPlant17
+        - id: PottedPlant18
+        - id: PottedPlant19
+        - id: PottedPlant20
+        - id: PottedPlant21
+        - id: PottedPlant22
+        - id: PottedPlant23
+        - id: PottedPlant24

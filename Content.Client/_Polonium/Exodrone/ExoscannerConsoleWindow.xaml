@@ -1,0 +1,61 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="{Loc 'exoscanner-ui-title'}"
+                      MinSize="700 440"
+                      SetSize="820 580">
+    <Control Margin="8">
+        <!-- Shown when a scan was interrupted -->
+        <BoxContainer Name="FailedPanel" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" SeparationOverride="8" Visible="False">
+            <Label Text="{Loc 'exoscanner-ui-failed'}" StyleClasses="LabelHeading" HorizontalAlignment="Center"/>
+            <Label Text="{Loc 'exoscanner-ui-failed-description'}" HorizontalAlignment="Center"/>
+            <Button Name="ConfirmButton" Text="{Loc 'exodrone-ui-confirm'}"/>
+        </BoxContainer>
+
+        <!-- Shown during a scan -->
+        <BoxContainer Name="ScanPanel" Orientation="Vertical" VerticalAlignment="Center" SeparationOverride="8" Visible="False">
+            <Label Text="{Loc 'exoscanner-ui-scanning'}" StyleClasses="LabelHeading" HorizontalAlignment="Center"/>
+            <RichTextLabel Name="ScanLabel" HorizontalAlignment="Center"/>
+            <Label Name="ScanPower" HorizontalAlignment="Center"/>
+            <ProgressBar Name="ScanBar" MinHeight="24" MaxValue="1">
+                <Label Name="ScanTime" HorizontalAlignment="Center"/>
+            </ProgressBar>
+            <Button Name="StopButton" Text="{Loc 'exoscanner-ui-stop'}" StyleClasses="negative" HorizontalAlignment="Center"/>
+        </BoxContainer>
+
+        <BoxContainer Name="MainPanel" Orientation="Horizontal" SeparationOverride="10" Visible="False">
+            <BoxContainer Orientation="Vertical" SetWidth="300" SeparationOverride="4">
+                <Label Name="PowerLabel"/>
+                <Label Text="{Loc 'exoscanner-ui-wide'}" StyleClasses="LabelHeading"/>
+                <RichTextLabel Text="{Loc 'exoscanner-ui-wide-description'}"/>
+                <Button Name="WideButton"/>
+                <controls:Separator Margin="0 4"/>
+                <Label Text="{Loc 'exoscanner-ui-sites'}" StyleClasses="LabelHeading"/>
+                <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+                    <BoxContainer Name="SiteList" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2"/>
+                </ScrollContainer>
+            </BoxContainer>
+
+            <ScrollContainer HScrollEnabled="False" HorizontalExpand="True">
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+                    <Label Name="SelectLabel" Text="{Loc 'exoscanner-ui-select'}"/>
+                    <BoxContainer Name="SitePanel" Orientation="Vertical" SeparationOverride="6">
+                        <RichTextLabel Name="SiteName" StyleClasses="LabelKeyText"/>
+                        <RichTextLabel Name="SiteText"/>
+                        <Label Name="SitePower"/>
+                        <BoxContainer Name="ConditionsPanel" Orientation="Vertical">
+                            <Label Text="{Loc 'exoscanner-ui-conditions'}" StyleClasses="LabelHeading"/>
+                            <RichTextLabel Name="ConditionsText"/>
+                        </BoxContainer>
+                        <controls:Separator Margin="0 4"/>
+                        <Label Text="{Loc 'exoscanner-ui-point'}" StyleClasses="LabelHeading"/>
+                        <RichTextLabel Text="{Loc 'exoscanner-ui-point-description'}"/>
+                        <Button Name="PointButton"/>
+                        <Label Text="{Loc 'exoscanner-ui-deep'}" StyleClasses="LabelHeading"/>
+                        <RichTextLabel Text="{Loc 'exoscanner-ui-deep-description'}"/>
+                        <Button Name="DeepButton"/>
+                    </BoxContainer>
+                </BoxContainer>
+            </ScrollContainer>
+        </BoxContainer>
+    </Control>
+</controls:FancyWindow>

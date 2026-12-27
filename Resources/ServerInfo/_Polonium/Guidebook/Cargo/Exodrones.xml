@@ -1,0 +1,78 @@
+<Document>
+# Drony eksploracyjne
+Drony eksploracyjne latają w miejsca, do których nikt ze stacji nie dotrze: do wraków, ruin obcych, na planety i nielegalne targi. Anteny szukają celów, dron leci, a ty z konsoli decydujesz, co robi na miejscu. Wraca z łupem albo wcale.
+
+<Box>
+  <GuideEntityEmbed Entity="Exodrone"/>
+  <GuideEntityEmbed Entity="ExodroneLauncher"/>
+  <GuideEntityEmbed Entity="Exoscanner"/>
+</Box>
+
+## Czego potrzebujesz
+Dział Naukowy musi opracować technologię [color=#a4885c]Drony eksploracyjne[/color] (dyscyplina Przemysłowa). Wtedy drukarka płytek wydrukuje cztery płytki:
+
+- konsolę sterowania skanerami,
+- konsolę sterowania dronami,
+- antenę skanującą (przyda się kilka),
+- wyrzutnię.
+
+Drona i pellety paliwowe zamówisz w Logistyce.
+
+<Box>
+  <GuideEntityEmbed Entity="ComputerExoscanner"/>
+  <GuideEntityEmbed Entity="ComputerExodrone"/>
+  <GuideEntityEmbed Entity="ExodroneFuelBasic"/>
+</Box>
+
+## Szukanie celów
+Wszystkie działające anteny skanują razem, a każda dodaje 1 do mocy. Większa moc to krótszy skan. Naraz może trwać tylko jeden.
+
+- [bold]Skan szeroki[/bold] odkrywa nowe miejsca. Każdy kolejny sięga dalej i trwa dłużej, najwyżej 10 minut.
+- [bold]Skan punktowy[/bold] mówi, co to za miejsce, i pokazuje odczyty: na przykład dużo egzotycznego promieniowania albo fal radiowych zapowiada coś niezwykłego.
+- [bold]Skan głęboki[/bold] pokazuje ślady tego, co czeka na miejscu, więc wiesz, jakie narzędzia zabrać. Im dalej miejsce, tym dłużej trwa.
+
+Skany nie są obowiązkowe: dron może polecieć też do nieznanej anomalii.
+
+Część miejsc ma specjalne warunki, które muszą spełnić anteny: odstęp 15 kratek między nimi, brak innych pracujących maszyn w promieniu 2 kratek, ustawienie poza stacją albo co najmniej 7 ścian dookoła. Antena, która nie spełnia warunku, po prostu nie pomaga. Jeśli w trakcie skanu moc spadnie, skan się nie uda i trzeba zacząć od nowa.
+
+## Przygotowanie drona
+Dron ma 6 miejsc wspólnych dla narzędzi i ładunku, więc każde narzędzie to jeden łup mniej. Narzędzia wybierasz za darmo w konsoli, ale tylko gdy dron jest na stacji.
+
+- [bold]Spawarka[/bold] otwiera zaspawane skrytki.
+- [bold]Tłumacz[/bold] odczytuje obce pisma i pozwala dogadać się z handlarzami.
+- [bold]Laser[/bold] odpędza napastników i tnie to, co delikatne.
+- [bold]Multitool[/bold] łamie zamki i chroni przed prądem oraz promieniowaniem.
+- [bold]Wiertło[/bold] wydobywa złoża i przekopuje się przez gruz.
+
+Do ładowni włożysz też przedmioty na wymianę: baterie, części maszyn, organy, pancerze albo identyfikator do ozdobienia. Kliknij drona przedmiotem w ręce. Żywych istot, dysku nuklearnego i cennych przedmiotów szefów nie wyślesz. Zawartość wyjmiesz pod prawym przyciskiem myszy.
+
+## Lot
+Połóż drona na zasilonej wyrzutni, włóż do niej pellet i wybierz cel w konsoli. Jeden pellet wystarcza na 5 startów. Lepsze paliwo to szybszy lot:
+
+- standardowe: 25 sekund na jednostkę odległości,
+- zaawansowane: 20 sekund,
+- egzotyczne: 10 sekund. Nie kupisz go, trzeba je znaleźć.
+
+Z miejsca dron może lecieć dalej albo wrócić, nie zużywa to pelletu. Ląduje na wyrzutni, z której wystartował. Jeśli jej nie ma, szuka innej, a w ostateczności spada w losowym miejscu stacji.
+
+## Na miejscu
+Przycisk [bold]Badaj[/bold] szuka czegoś nowego. Trafisz na:
+
+- [color=#a4885c]zagrożenia[/color], których nie ominiesz: z dobrym narzędziem nic się nie stanie, bez niego dron traci 30 punktów wytrzymałości z 200,
+- [color=#a4885c]znaleziska[/color], które odzyskasz odpowiednim narzędziem,
+- [color=#a4885c]handlarzy[/color], którzy wymieniają się na to, co masz w ładowni,
+- [color=#a4885c]przygody[/color], czyli dłuższe historie z wyborami. Każda zdarza się raz na rundę. Dobre zakończenie daje cenny łup, złe zabiera połowę wytrzymałości, a najgorsze całego drona.
+
+Do znaleziska albo handlarza możesz wrócić później, na przykład z innym narzędziem. Gdy brakuje miejsca, dron zostawia łup, więc wyrzuć coś albo wracaj.
+
+Ekran konsoli miga na czerwono, gdy dron czeka na decyzję. Uszkodzonego drona naprawisz na stacji spawarką. Drona, który został zniszczony w drodze, nie odzyskasz razem z ładunkiem.
+
+## Kontrakty handlowe
+Czasem dron przywozi chip z kontraktem. Użyj go na konsoli zamówień, a Logistyka będzie mogła zamawiać nową skrzynię: ze złomowiska, z cateringiem albo z krzewami.
+
+<Box>
+  <GuideEntityEmbed Entity="ExodroneTradeChipScrapyard"/>
+  <GuideEntityEmbed Entity="ExodroneFuelExotic"/>
+  <GuideEntityEmbed Entity="ExodroneAntique"/>
+</Box>
+</Document>

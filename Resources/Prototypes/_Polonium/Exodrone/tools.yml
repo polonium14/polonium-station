@@ -1,0 +1,39 @@
+- type: exodroneTool
+  id: Welder
+  name: exodrone-tool-welder
+  description: exodrone-tool-welder-description
+  icon:
+    sprite: Objects/Tools/welder.rsi
+    state: icon
+
+- type: exodroneTool
+  id: Translator
+  name: exodrone-tool-translator
+  description: exodrone-tool-translator-description
+  icon:
+    sprite: Objects/Devices/communication.rsi
+    state: walkietalkie
+
+- type: exodroneTool
+  id: Laser
+  name: exodrone-tool-laser
+  description: exodrone-tool-laser-description
+  icon:
+    sprite: Objects/Weapons/Guns/Battery/laser_retro.rsi
+    state: icon
+
+- type: exodroneTool
+  id: Multitool
+  name: exodrone-tool-multitool
+  description: exodrone-tool-multitool-description
+  icon:
+    sprite: Objects/Tools/multitool.rsi
+    state: icon
+
+- type: exodroneTool
+  id: Drill
+  name: exodrone-tool-drill
+  description: exodrone-tool-drill-description
+  icon:
+    sprite: Objects/Tools/handdrill.rsi
+    state: handdrill
