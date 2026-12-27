@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: Nem
-  changes:
-  - message: Custom NavMapBeacon text is displayed
-    type: Fix
-  id: 9696
-  time: '2026-05-17T20:29:48.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43898
 - author: TheMas3212
   changes:
   - message: Cows and Goats are now able to eat wheat as intended
@@ -5389,3 +5382,12 @@
   id: 10190
   time: '2026-12-27T07:51:41.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1373
+- author: Nikita
+  changes:
+  - message: "Na pocz\u0105tku rundy gra najpierw przydziela prace ustawione na wysokim\
+      \ priorytecie, a dopiero potem te na \u015Brednim i niskim. Dow\xF3dztwo ma\
+      \ pierwsze\u0144stwo tylko w\u015Br\xF3d prac o tym samym priorytecie."
+    type: Fix
+  id: 10191
+  time: '2026-12-27T08:12:26.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1404
