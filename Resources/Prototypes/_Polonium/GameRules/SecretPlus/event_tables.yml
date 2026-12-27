@@ -153,7 +153,7 @@
     - !type:EventSelector               # waga 5    koszt 250   gracze 15  od 20 min   ponownie po 30 min
       id: SpiderSpawnHorde
       chaosScore: 250
-    - !type:EventSelector               # waga 5    koszt 150   gracze 0   od 15 min   raz na rundę
+    - !type:EventSelector               # waga 5    koszt 150   gracze 15  od 15 min   raz na rundę
       id: UtilityLineRupture
       eventWeight: 5
       chaosScore: 150

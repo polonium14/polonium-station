@@ -935,7 +935,10 @@
   name: Utility Line Rupture
   components:
   - type: UtilityLineRuptureRule
+    spillVolume: 400 # Polonium
+    possibleReagents: [ WeldingFuel, Acetone ] # Polonium
   - type: StationEvent
+    minimumPlayers: 15 # Polonium
     earliestStart: 15
     weight: 6.5
     duration: null
