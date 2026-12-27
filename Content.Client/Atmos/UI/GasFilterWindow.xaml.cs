@@ -18,6 +18,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Content.Client.Atmos.EntitySystems;
+using Content.Shared._Polonium.Atmos.GasFilter;
 using Content.Shared.Atmos;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Atmos.Prototypes;
@@ -54,6 +55,8 @@ namespace Content.Client.Atmos.UI
 
         public event Action<HashSet<Gas>>? FilterGasesChanged; // Funky - for filtering of multiple gases
 
+        public event Action<GasFilterOverflowMode>? OverflowModeChanged; // Polonium
+
         public GasFilterWindow()
         {
             RobustXamlLoader.Load(this);
@@ -76,6 +79,21 @@ namespace Content.Client.Atmos.UI
 
             SelectAllButton.OnPressed += args => SelectAllGases(args); // Funky - for filtering of multiple gases
             DeselectAllButton.OnPressed += args => DeselectAllGases(args); // Funky - for filtering of multiple gases
+
+            // Polonium start
+            var overflowGroup = new ButtonGroup();
+            PassOthersButton.Group = overflowGroup;
+            StopAllButton.Group = overflowGroup;
+            PassOthersButton.OnPressed += _ => OverflowModeChanged?.Invoke(GasFilterOverflowMode.PassOthers);
+            StopAllButton.OnPressed += _ => OverflowModeChanged?.Invoke(GasFilterOverflowMode.StopAll);
+            // Polonium end
+        }
+
+        // Polonium
+        public void SetOverflowMode(GasFilterOverflowMode mode)
+        {
+            PassOthersButton.Pressed = mode == GasFilterOverflowMode.PassOthers;
+            StopAllButton.Pressed = mode == GasFilterOverflowMode.StopAll;
         }
 
         public void SetTransferRate(float rate)

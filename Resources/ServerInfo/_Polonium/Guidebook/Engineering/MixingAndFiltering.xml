@@ -55,7 +55,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <GuideEntityEmbed Entity="GasPipeStraight" Caption="Filtered Output"/>
   </Box>
 
-  Filtry gazowe ulegną zablokowaniu i nie będą filtrować gazu, jeśli którekolwiek z wyjść zostanie zablokowane.
+  Wyjście filtra przestaje przyjmować gaz przy ciśnieniu 4500 kPa. Gaz, który się nie zmieścił, wraca na wejście. W panelu filtra można wybrać, co dzieje się wtedy z drugim wyjściem:
+  - [bold]Przepuszczaj resztę[/bold]: drugie wyjście działa dalej. Jedno pełne wyjście nie zatrzyma całej instalacji, ale proporcje gazów na wejściu mogą się zmienić.
+  - [bold]Zatrzymaj wszystko[/bold]: oba wyjścia zwalniają i zatrzymują się razem, dzięki czemu proporcje gazów na wejściu się nie zmieniają.
 
   Filtry gazowe mogą być wykorzystywane w wielu różnych zastosowaniach, na przykład:
   - do odfiltrowywania niepożądanych gazów z [textlink="sieci rurociągowych" link="PipeNetworks"]
