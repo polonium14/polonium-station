@@ -216,4 +216,10 @@ public sealed partial class GunDeathmatchRuleComponent : Component
 
     [ViewVariables]
     public TimeSpan NextUpkeep;
+
+    /// <summary>
+    /// What lay on the arena before the match. It belongs to the map and stays.
+    /// </summary>
+    [ViewVariables]
+    public HashSet<EntityUid>? Scenery;
 }

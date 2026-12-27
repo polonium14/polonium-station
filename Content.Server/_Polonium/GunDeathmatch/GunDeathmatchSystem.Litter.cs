@@ -10,6 +10,8 @@ namespace Content.Server._Polonium.GunDeathmatch;
 
 public sealed partial class GunDeathmatchSystem
 {
+    [Dependency] private SharedMapSystem _map = default!;
+
     private readonly List<Entity<GunDeathmatchLitterComponent>> _litter = [];
 
     private void AddLitter(EntityUid uid, TimeSpan time)
@@ -76,10 +78,21 @@ public sealed partial class GunDeathmatchSystem
                 AddLitter(uid, rule.StainTime);
         }
 
+        // The map stays paused until the round has started, and there is nothing to see on it yet.
+        var first = rule.Scenery == null && !_map.IsPaused(rule.Arena);
+        if (first)
+            rule.Scenery = [];
+
         var items = EntityQueryEnumerator<ItemComponent, TransformComponent>();
         while (items.MoveNext(out var uid, out _, out var xform))
         {
             if (xform.MapID != rule.Arena || xform.Anchored || xform.ParentUid != xform.GridUid && xform.ParentUid != xform.MapUid)
+                continue;
+
+            if (first)
+                rule.Scenery?.Add(uid);
+
+            if (rule.Scenery?.Contains(uid) == true)
                 continue;
 
             var ammo = HasComp<AmmoComponent>(uid) || HasComp<CartridgeAmmoComponent>(uid) || HasComp<BallisticAmmoProviderComponent>(uid);
