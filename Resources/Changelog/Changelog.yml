@@ -1,12 +1,4 @@
 ﻿Entries:
-- author: mqole
-  changes:
-  - message: A toggle in the Accessibility menu will now allow you to turn off the
-      static in the AI camera overlay.
-    type: Add
-  id: 9700
-  time: '2026-05-20T19:49:00.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/44003
 - author: ScarKy0
   changes:
   - message: Vulpkanin can now use more saturated colors in the red-orange-yellow
@@ -5400,3 +5392,34 @@
   id: 10194
   time: '2026-12-27T11:54:01.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1386
+- author: oxtailime, nikita
+  changes:
+  - message: "Dodano tryb Gun Deathmatch, w kt\xF3rym za zab\xF3jstwa dostaje si\u0119\
+      \ coraz inn\u0105 bro\u0144. Wolne miejsca na arenie zajmuj\u0105 boty"
+    type: Add
+  - message: "Dodano aren\u0119 Poligon Syndykatu na za\u015Bnie\u017Conej planecie,\
+      \ przeznaczon\u0105 dla trybu Gun Deathmatch"
+    type: Add
+  - message: "Dodano dru\u017Cynowy Gun Deathmatch, w kt\xF3rym Syndykat walczy z\
+      \ JSR, a punkty i bro\u0144 s\u0105 wsp\xF3lne dla dru\u017Cyny"
+    type: Add
+  - message: "Na arenach Gun Deathmatch pojawiaj\u0105 si\u0119 kamizelki, kt\xF3\
+      re zak\u0142ada ten, kto pierwszy ich dotknie"
+    type: Add
+  - message: "Stary Deathmatch znikn\u0105\u0142 z g\u0142osowania na tryb"
+    type: Remove
+  - message: "Po otrzymaniu obra\u017Ce\u0144 krew pojawia si\u0119 tylko na kraw\u0119\
+      dziach ekranu"
+    type: Tweak
+  - message: "NPC nie pr\xF3buj\u0105 ju\u017C przechodzi\u0107 na wylot przez niskie\
+      \ p\u0142oty"
+    type: Fix
+  - message: "Promie\u0144 lasera nie rysuje si\u0119 ju\u017C ty\u0142em na prz\xF3\
+      d przy strzale z bliska"
+    type: Fix
+  - message: "G\u0142osowanie na map\u0119 nie podmienia ju\u017C areny wybranego\
+      \ trybu na zwyk\u0142\u0105 stacj\u0119"
+    type: Fix
+  id: 10195
+  time: '2026-12-27T13:19:43.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1394
