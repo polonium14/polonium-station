@@ -1,0 +1,429 @@
+- type: entity
+  abstract: true
+  parent: [ BaseSlimeCross, BaseSlimeExtract ]
+  id: BaseSlimeCrossBurning
+  components:
+  - type: SlimeCross
+    family: Burning
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningGrey
+  name: burning grey extract
+  description: Makes a hungry baby slime that treats you as a friend.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#828282"
+  - type: SlimeActivatedCross
+    slimes: 1
+    effects:
+    - !type:SpawnSlime
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningOrange
+  name: burning orange extract
+  description: Lets out a cloud of pepper and tear gas.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#ff9f1a"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:ReagentCloud
+      entity: Smoke
+      solution:
+        reagents:
+        - ReagentId: CapsaicinOil
+          Quantity: 20
+        - ReagentId: TearGas
+          Quantity: 20
+      spread: 30
+      duration: 10
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningPurple
+  name: burning purple extract
+  description: Fills you with regenerative jelly and a stimulant.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#bf77f6"
+  - type: SlimeActivatedCross
+    userEffects:
+    - !type:AddReagentToBloodstream
+      reagent: XenoRegenerativeJelly
+      quantity: 30
+    - !type:AddReagentToBloodstream
+      reagent: Desoxyephedrine
+      quantity: 9
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningBlue
+  name: burning blue extract
+  description: Covers the floor around it in ice and chills everyone nearby but you.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#79f6fc"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnAround
+      entity: XenoSlimeIce
+      minRadius: 0
+      maxRadius: 3
+    - !type:NearbyEffects
+      radius: 5
+      whitelist:
+        components:
+        - MobState
+      sparesUser: true
+      effects:
+      - !type:AdjustTemperature
+        amount: -40000
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningMetal
+  name: burning metal extract
+  description: Shatters the ordinary walls next to it. Reinforced ones hold.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#595959"
+  - type: SlimeActivatedCross
+    delay: 3
+    effects:
+    - !type:NearbyEffects
+      radius: 1.5
+      whitelist:
+        components:
+        - Wall
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Structural: 300
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningYellow
+  name: burning yellow extract
+  description: Electrocutes everyone nearby but you.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#ffff1a"
+  - type: SlimeActivatedCross
+    delay: 1
+    effects:
+    - !type:NearbyEffects
+      radius: 4
+      whitelist:
+        components:
+        - MobState
+      sparesUser: true
+      effects:
+      - !type:Electrocute
+        electrocuteTime: 4
+        shockDamage: 20
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningDarkPurple
+  name: burning dark purple extract
+  description: Turns into a cloud of plasma gas.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#8e0ff0"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:CreateGas
+      gas: Plasma
+      moles: 50
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningDarkBlue
+  name: burning dark blue extract
+  description: Lets out smoke with cryoxadone that freezes and heals at once.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#1e8cfa"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:ReagentCloud
+      entity: Smoke
+      solution:
+        reagents:
+        - ReagentId: FrostOil
+          Quantity: 10
+        - ReagentId: Cryoxadone
+          Quantity: 20
+      spread: 20
+      duration: 10
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningSilver
+  name: burning silver extract
+  description: Makes three random meals.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#c4c4c4"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntityTable
+      predicted: false
+      table: !type:NestedSelector
+        tableId: XenoSlimeMeals
+        rolls: 3
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningBluespace
+  name: burning bluespace extract
+  description: Teleports everyone standing next to it but you.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#f0f8ff"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:NearbyEffects
+      radius: 2
+      whitelist:
+        components:
+        - MobState
+      sparesUser: true
+      effects:
+      - !type:RandomTeleport
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningSepia
+  name: burning sepia extract
+  description: After 10 seconds takes you back to where you used it and undoes the damage you got since then.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#704214"
+  - type: SlimeActivatedCross
+    userEffects:
+    - !type:Rewind
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningCerulean
+  name: burning cerulean extract
+  description: Makes a potion that copies an ordinary extract.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#2a52be"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: SlimePotionCloning
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningPyrite
+  name: burning pyrite extract
+  description: Shatters the lights nearby.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#dcaa4f"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:NearbyEffects
+      radius: 8
+      whitelist:
+        components:
+        - PoweredLight
+      effects:
+      - !type:BreakLight
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningRed
+  name: burning red extract
+  description: Makes slimes nearby attack everyone for 30 seconds, friends included.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#ff3333"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:NearbyEffects
+      radius: 8
+      whitelist:
+        components:
+        - XenoSlime
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectXenoRage
+        time: 30
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningGreen
+  name: burning green extract
+  description: Turns your arm into a dull blade for a minute.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#4dff4d"
+  - type: SlimeActivatedCross
+    userEffects:
+    - !type:ModifyStatusEffect
+      effectProto: StatusEffectForcedItemArmblade
+      time: 60
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningPink
+  name: burning pink extract
+  description: Makes a medipen that takes away the will to fight.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#ff33cc"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: XenoPaxMedipen
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningGold
+  name: burning gold extract
+  description: Summons three dangerous creatures that spare you. Only you.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#e8b923"
+  - type: SlimeActivatedCross
+    delay: 3
+    effects:
+    - !type:SpawnLoyalMobs
+      table: !type:NestedSelector
+        tableId: XenoSlimeHostileMobs
+        rolls: 3
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningOil
+  name: burning oil extract
+  description: Explodes after 5 seconds.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#383936"
+  - type: SlimeActivatedCross
+    delay: 5
+    effects:
+    - !type:Explosion
+      explosionType: FireBomb
+      maxIntensity: 10
+      intensitySlope: 4
+      maxTotalIntensity: 350
+      intensityPerUnit: 350
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningBlack
+  name: burning black extract
+  description: Turns you into a slime for 3 minutes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#1a1a1a"
+  - type: SlimeActivatedCross
+    userEffects:
+    - !type:Polymorph
+      prototype: XenoSlimeAnimal
+      force: true
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningLightPink
+  name: burning light pink extract
+  description: Pacifies everyone nearby but you.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#ffb3ec"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:NearbyEffects
+      radius: 7
+      whitelist:
+        components:
+        - MobState
+      sparesUser: true
+      effects:
+      - !type:AddReagentToBloodstream
+        reagent: Pax
+        quantity: 5
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningAdamantine
+  name: burning adamantine extract
+  description: Makes an adamantine shield.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#005c33"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: XenoAdamantineShield
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossBurning
+  id: SlimeCrossBurningRainbow
+  name: burning rainbow extract
+  description: Makes a knife that cuts, burns, freezes, shocks and corrodes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: burning
+    color: "#ffffff"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: XenoRainbowKnife
+      predicted: false

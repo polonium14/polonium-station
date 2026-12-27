@@ -1,0 +1,207 @@
+- type: entity
+  parent: BaseItem
+  id: SlimePotionCloning
+  name: extract cloning potion
+  description: Makes another ordinary extract of the same breed. The copy can react once.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#2a52be"
+  - type: SlimePotion
+    applied: slime-potion-cloning-applied
+    whitelist:
+      components:
+      - SlimeExtract
+    blacklist:
+      components:
+      - SlimeCross
+  - type: SlimeClonePotion
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionRevival
+  name: slime revival potion
+  description: Brings a dead slime back to life.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#828282"
+  - type: SlimePotion
+    applied: slime-potion-revival-applied
+    whitelist:
+      components:
+      - XenoSlime
+  - type: SlimeEffectPotion
+    forDead: true
+    effects:
+    - !type:ReviveSlime
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionOmnistabilizer
+  name: slime omnistabilizer
+  description: The offspring of the slime will not mutate at all.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#79f6fc"
+  - type: SlimePotion
+    applied: slime-potion-omnistabilizer-applied
+    whitelist:
+      components:
+      - XenoSlime
+  - type: SlimeStatPotion
+    mutationChance: -1
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionPressure
+  name: pressure potion
+  description: Makes clothing protect from pressure for good. The head and the body need protection separately.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#1e8cfa"
+  - type: SlimePotion
+    applied: slime-potion-pressure-applied
+    uses: 2
+    whitelist:
+      components:
+      - Clothing
+    blacklist:
+      components:
+      - PressureProtection
+  - type: SlimeCoatingPotion
+    components:
+    - type: PressureProtection
+      highPressureMultiplier: 0.5
+      lowPressureMultiplier: 1000
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionStrongEnhancer
+  name: strong extract enhancer
+  description: Lets an ordinary slime extract react five more times.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#2a52be"
+  - type: SlimePotion
+    applied: slime-potion-strong-enhancer-applied
+    whitelist:
+      components:
+      - SlimeExtract
+    blacklist:
+      components:
+      - SlimeCross
+  - type: SlimeExtractPotion
+    uses: 5
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionStepproof
+  name: sure-footing potion
+  description: Makes clothing protect its wearer from shards and mousetraps underfoot.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#ff3333"
+  - type: SlimePotion
+    applied: slime-potion-stepproof-applied
+    uses: 2
+    whitelist:
+      components:
+      - Clothing
+    blacklist:
+      components:
+      - ProtectedFromStepTriggers
+  - type: SlimeCoatingPotion
+    components:
+    - type: ProtectedFromStepTriggers
+      slots: WITHOUT_POCKET
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionLove
+  name: friendship potion
+  description: Makes a creature without a mind your friend for good.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#ff33cc"
+  - type: SlimePotion
+    applied: slime-potion-love-applied
+    whitelist:
+      components:
+      - MobState
+    blacklist:
+      components:
+      - HumanoidProfile
+      - BorgChassis
+  - type: SlimeEffectPotion
+    effects:
+    - !type:Befriend
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionPeace
+  name: peace potion
+  description: Takes away the will to fight from a creature without a mind for good.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#ffb3ec"
+  - type: SlimePotion
+    applied: slime-potion-peace-applied
+    whitelist:
+      components:
+      - MobState
+    blacklist:
+      components:
+      - HumanoidProfile
+      - BorgChassis
+  - type: SlimeEffectPotion
+    effects:
+    - !type:AddComponents
+      components:
+      - type: Pacified
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle

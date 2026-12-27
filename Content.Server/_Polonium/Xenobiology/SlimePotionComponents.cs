@@ -1,5 +1,6 @@
 using Content.Shared.EntityEffects;
 using Content.Shared.Radio;
+using Content.Shared.Stacks;
 using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
 
@@ -100,7 +101,32 @@ public sealed partial class SlimeEffectPotionComponent : Component
 {
     [DataField(required: true)]
     public EntityEffect[] Effects = [];
+
+    /// <summary>
+    /// The potion works on the dead instead of the living.
+    /// </summary>
+    [DataField]
+    public bool ForDead;
 }
+
+/// <summary>
+/// Adds to a stack of material.
+/// </summary>
+[RegisterComponent, Access(typeof(SlimePotionSystem))]
+public sealed partial class SlimeStackPotionComponent : Component
+{
+    [DataField(required: true)]
+    public HashSet<ProtoId<StackPrototype>> Materials = new();
+
+    [DataField]
+    public int Amount = 1;
+}
+
+/// <summary>
+/// Makes another extract of the same kind.
+/// </summary>
+[RegisterComponent, Access(typeof(SlimePotionSystem))]
+public sealed partial class SlimeClonePotionComponent : Component;
 
 /// <summary>
 /// Gives a creature a new name. Other players have to agree to it.

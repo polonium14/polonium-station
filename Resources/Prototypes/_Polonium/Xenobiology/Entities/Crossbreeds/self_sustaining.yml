@@ -1,0 +1,275 @@
+- type: entity
+  abstract: true
+  parent: [ BaseSlimeCross, BaseSlimeExtract ]
+  id: BaseSlimeCrossSelfSustaining
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: SlimeCross
+    family: SelfSustaining
+  - type: SlimeExtract
+    uses: 4
+  - type: SlimeSelfSustainingExtract
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractGrey ]
+  id: SlimeCrossSelfSustainingGrey
+  name: self-sustaining grey extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#828282"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractOrange ]
+  id: SlimeCrossSelfSustainingOrange
+  name: self-sustaining orange extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#ff9f1a"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractPurple ]
+  id: SlimeCrossSelfSustainingPurple
+  name: self-sustaining purple extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#bf77f6"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractBlue ]
+  id: SlimeCrossSelfSustainingBlue
+  name: self-sustaining blue extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#79f6fc"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractMetal ]
+  id: SlimeCrossSelfSustainingMetal
+  name: self-sustaining metal extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#595959"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractYellow ]
+  id: SlimeCrossSelfSustainingYellow
+  name: self-sustaining yellow extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#ffff1a"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractDarkPurple ]
+  id: SlimeCrossSelfSustainingDarkPurple
+  name: self-sustaining dark purple extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#8e0ff0"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractDarkBlue ]
+  id: SlimeCrossSelfSustainingDarkBlue
+  name: self-sustaining dark blue extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#1e8cfa"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractSilver ]
+  id: SlimeCrossSelfSustainingSilver
+  name: self-sustaining silver extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#c4c4c4"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractBluespace ]
+  id: SlimeCrossSelfSustainingBluespace
+  name: self-sustaining bluespace extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#f0f8ff"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractSepia ]
+  id: SlimeCrossSelfSustainingSepia
+  name: self-sustaining sepia extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#704214"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractCerulean ]
+  id: SlimeCrossSelfSustainingCerulean
+  name: self-sustaining cerulean extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#2a52be"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractPyrite ]
+  id: SlimeCrossSelfSustainingPyrite
+  name: self-sustaining pyrite extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#dcaa4f"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractRed ]
+  id: SlimeCrossSelfSustainingRed
+  name: self-sustaining red extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#ff3333"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractGreen ]
+  id: SlimeCrossSelfSustainingGreen
+  name: self-sustaining green extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#4dff4d"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractPink ]
+  id: SlimeCrossSelfSustainingPink
+  name: self-sustaining pink extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#ff33cc"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractGold ]
+  id: SlimeCrossSelfSustainingGold
+  name: self-sustaining gold extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#e8b923"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractOil ]
+  id: SlimeCrossSelfSustainingOil
+  name: self-sustaining oil extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#383936"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractBlack ]
+  id: SlimeCrossSelfSustainingBlack
+  name: self-sustaining black extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#1a1a1a"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractLightPink ]
+  id: SlimeCrossSelfSustainingLightPink
+  name: self-sustaining light pink extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#ffb3ec"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractAdamantine ]
+  id: SlimeCrossSelfSustainingAdamantine
+  name: self-sustaining adamantine extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#005c33"
+
+- type: entity
+  parent: [ BaseSlimeCrossSelfSustaining, SlimeExtractRainbow ]
+  id: SlimeCrossSelfSustainingRainbow
+  name: self-sustaining rainbow extract
+  description: Reacts like an ordinary extract of its breed, but without reagents.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    layers:
+    - state: selfsustaining
+      color: "#ffffff"

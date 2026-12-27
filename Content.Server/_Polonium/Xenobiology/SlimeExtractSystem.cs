@@ -84,13 +84,46 @@ public sealed partial class SlimeExtractSystem : EntitySystem
             if (GetHelpings(solution, reaction) is not { } helpings)
                 continue;
 
-            if (reaction.Slimes > 0 && !_slime.HasRoomFor(reaction.Slimes + CountComingSlimes()))
-                _popup.PopupEntity(Loc.GetString("slime-extract-no-room"), ent, PopupType.Medium);
-            else
-                Start(ent, args.Solution, reaction, helpings);
+            if (!CheckRoom(ent, reaction))
+                return;
+
+            Start(ent, reaction, helpings);
+
+            // Blood remembers whose it was, so one reagent can come in several entries.
+            var contents = solution.Contents;
+            for (var i = contents.Count - 1; i >= 0; i--)
+            {
+                if (reaction.Reagents.ContainsKey(contents[i].Reagent.Prototype))
+                    _solution.RemoveReagent(args.Solution, contents[i]);
+            }
 
             return;
         }
+    }
+
+    private bool CheckRoom(Entity<SlimeExtractComponent> ent, SlimeReactionPrototype reaction)
+    {
+        if (reaction.Slimes == 0 || _slime.HasRoomFor(reaction.Slimes + CountComingSlimes()))
+            return true;
+
+        _popup.PopupEntity(Loc.GetString("slime-extract-no-room"), ent, PopupType.Medium);
+        return false;
+    }
+
+    /// <summary>
+    /// Starts a reaction of the extract without any reagents.
+    /// </summary>
+    public bool TryActivate(Entity<SlimeExtractComponent> ent, ProtoId<SlimeReactionPrototype> id)
+    {
+        if (ent.Comp.Uses <= 0 || !ent.Comp.Reactions.Contains(id) || HasComp<SlimeExtractReactingComponent>(ent))
+            return false;
+
+        var reaction = _prototype.Index(id);
+        if (!CheckRoom(ent, reaction))
+            return false;
+
+        Start(ent, reaction, 1f);
+        return true;
     }
 
     /// <summary>
@@ -128,7 +161,6 @@ public sealed partial class SlimeExtractSystem : EntitySystem
 
     private void Start(
         Entity<SlimeExtractComponent> ent,
-        Entity<SolutionComponent> solution,
         SlimeReactionPrototype reaction,
         float helpings)
     {
@@ -140,14 +172,6 @@ public sealed partial class SlimeExtractSystem : EntitySystem
 
         ent.Comp.Uses--;
         Dirty(ent);
-
-        // Blood remembers whose it was, so one reagent can come in several entries.
-        var contents = solution.Comp.Solution.Contents;
-        for (var i = contents.Count - 1; i >= 0; i--)
-        {
-            if (reaction.Reagents.ContainsKey(contents[i].Reagent.Prototype))
-                _solution.RemoveReagent(solution, contents[i]);
-        }
 
         _popup.PopupEntity(Loc.GetString(reaction.Popup), ent, PopupType.Medium);
         _audio.PlayPvs(reaction.Sound, ent);

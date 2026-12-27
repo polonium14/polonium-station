@@ -66,6 +66,9 @@
   - [color=#a3be8c]Podtrzymywanie[/color]: szlamy nie głodują, ale też nie dorastają i się nie dzielą.
   - [color=#a3be8c]Rozmnażanie[/color]: szlamy jedzą aż do podziału. Karmnik przestaje, gdy w pobliżu jest już 8 szlamów.
 
+  ## Krzyżówki
+  Z trzech dorosłych szlamów można w [color=#a3be8c]kompresorze[/color] zrobić krzyżówkę. To już wyższa szkoła jazdy, dlatego ma osobną stronę: [textlink="Krzyżówki Szlamów" link="XenobiologyCrossbreeds"].
+
   ## Automat z ekstraktami
   <Box>
     <GuideEntityEmbed Entity="SlimeExtractVendor"/>

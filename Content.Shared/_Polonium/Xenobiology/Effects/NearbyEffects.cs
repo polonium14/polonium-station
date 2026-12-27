@@ -19,4 +19,10 @@ public sealed partial class NearbyEffects : EntityEffectBase<NearbyEffects>
 
     [DataField]
     public EntityWhitelist? Blacklist;
+
+    /// <summary>
+    /// Leaves out whoever caused the effect.
+    /// </summary>
+    [DataField]
+    public bool SparesUser;
 }

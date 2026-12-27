@@ -1,0 +1,16 @@
+ent-SlimePotionCloning = extract cloning potion
+    .desc = Makes another ordinary extract of the same breed. The copy can react once.
+ent-SlimePotionRevival = slime revival potion
+    .desc = Brings a dead slime back to life.
+ent-SlimePotionOmnistabilizer = slime omnistabilizer
+    .desc = The offspring of the slime will not mutate at all.
+ent-SlimePotionPressure = pressure potion
+    .desc = Makes clothing protect from pressure for good. The head and the body need protection separately.
+ent-SlimePotionStrongEnhancer = strong extract enhancer
+    .desc = Lets an ordinary slime extract react five more times.
+ent-SlimePotionStepproof = sure-footing potion
+    .desc = Makes clothing protect its wearer from shards and mousetraps underfoot.
+ent-SlimePotionLove = friendship potion
+    .desc = Makes a creature without a mind your friend for good.
+ent-SlimePotionPeace = peace potion
+    .desc = Takes away the will to fight from a creature without a mind for good.

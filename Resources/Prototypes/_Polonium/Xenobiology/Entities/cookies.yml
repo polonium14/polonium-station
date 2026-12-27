@@ -1,0 +1,362 @@
+- type: entity
+  abstract: true
+  parent: FoodBakedBase
+  id: BaseSlimeCookie
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 2
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsProducing
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieGrey
+  name: grey slime cookie
+  description: Tastes of nothing and does nothing.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: grey
+  - type: SlimeCookie
+    effects: []
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieOrange
+  name: orange slime cookie
+  description: Warms you up.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: orange
+  - type: SlimeCookie
+    effects:
+    - !type:AdjustTemperature
+      amount: 30000
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookiePurple
+  name: purple slime cookie
+  description: Heals a little.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: purple
+  - type: SlimeCookie
+    effects:
+    - !type:EvenHealthChange
+      damage:
+        Brute: -5
+        Burn: -5
+        Toxin: -5
+        Airloss: -5
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieBlue
+  name: blue slime cookie
+  description: Keeps you from slipping for a minute.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: blue
+  - type: SlimeCookie
+    effects:
+    - !type:ModifyStatusEffect
+      effectProto: StatusEffectXenoNoSlip
+      time: 60
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieMetal
+  name: metal slime cookie
+  description: Makes your skin harder for a minute.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: metal
+  - type: SlimeCookie
+    effects:
+    - !type:ModifyStatusEffect
+      effectProto: StatusEffectXenoBruteSkin
+      time: 60
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieYellow
+  name: yellow slime cookie
+  description: Charges a battery that you carry by a quarter.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: yellow
+  - type: SlimeCookie
+    effects:
+    - !type:ChargeBattery
+      fraction: 0.25
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieDarkPurple
+  name: dark purple slime cookie
+  description: Heals poisoning.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: dark_purple
+  - type: SlimeCookie
+    effects:
+    - !type:EvenHealthChange
+      damage:
+        Toxin: -15
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieDarkBlue
+  name: dark blue slime cookie
+  description: Cools you down and puts you out.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: dark_blue
+  - type: SlimeCookie
+    effects:
+    - !type:AdjustTemperature
+      amount: -30000
+    - !type:Extinguish
+      fireStacksAdjustment: -20
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieSilver
+  name: silver slime cookie
+  description: Is as filling as a whole dinner.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: silver
+  - type: SlimeCookie
+    effects:
+    - !type:Satiate
+      factor: 60
+      satiationType: Hunger
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieBluespace
+  name: bluespace slime cookie
+  description: Teleports you a few tiles away.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: bluespace
+  - type: SlimeCookie
+    effects:
+    - !type:RandomTeleport
+      minDistance: 2
+      maxDistance: 6
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieSepia
+  name: sepia slime cookie
+  description: Makes you faster for a minute.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: sepia
+  - type: SlimeCookie
+    effects:
+    - !type:MovementSpeedModifier
+      walkSpeedModifier: 1.15
+      sprintSpeedModifier: 1.15
+      time: 60
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieCerulean
+  name: cerulean slime cookie
+  description: There may be another one inside.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: cerulean
+  - type: SlimeCookie
+    effects:
+    - !type:SpawnEntity
+      entity: SlimeCookieCerulean
+      predicted: false
+      probability: 0.5
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookiePyrite
+  name: pyrite slime cookie
+  description: Paints you a random colour for 5 minutes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: pyrite
+  - type: SlimeCookie
+    effects:
+    - !type:Tint
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieRed
+  name: red slime cookie
+  description: Restores some blood.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: red
+  - type: SlimeCookie
+    effects:
+    - !type:ModifyBloodLevel
+      amount: 40
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieGreen
+  name: green slime cookie
+  description: Makes you throw up and cleans your blood.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: green
+  - type: SlimeCookie
+    effects:
+    - !type:Vomit
+    - !type:CleanBloodstream
+      cleanseRate: 15
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookiePink
+  name: pink slime cookie
+  description: Makes you happy.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: pink
+  - type: SlimeCookie
+    effects:
+    - !type:SpawnEntity
+      entity: EffectHearts
+      predicted: false
+    - !type:AddReagentToBloodstream
+      reagent: Happiness
+      quantity: 5
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieGold
+  name: gold slime cookie
+  description: There is a coin inside.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: gold
+  - type: SlimeCookie
+    effects:
+    - !type:SpawnEntityTable
+      predicted: false
+      table: !type:NestedSelector
+        tableId: XenoSlimeCoins
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieOil
+  name: oil slime cookie
+  description: Slows everyone around you for 10 seconds.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: oil
+  - type: SlimeCookie
+    effects:
+    - !type:NearbyEffects
+      radius: 3
+      whitelist:
+        components:
+        - MobState
+      sparesUser: true
+      effects:
+      - !type:MovementSpeedModifier
+        walkSpeedModifier: 0.6
+        sprintSpeedModifier: 0.6
+        time: 10
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieBlack
+  name: black slime cookie
+  description: Leaves only your bones for a minute.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: black
+  - type: SlimeCookie
+    effects:
+    - !type:Polymorph
+      prototype: XenoSkeleton
+      force: true
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieLightPink
+  name: light pink slime cookie
+  description: Pacifies everyone around you for 15 seconds.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: light_pink
+  - type: SlimeCookie
+    effects:
+    - !type:NearbyEffects
+      radius: 3
+      whitelist:
+        components:
+        - MobState
+      sparesUser: true
+      effects:
+      - !type:GenericStatusEffect
+        key: Pacified
+        component: Pacified
+        time: 15
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieAdamantine
+  name: adamantine slime cookie
+  description: Protects from burns for a minute.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: adamantine
+  - type: SlimeCookie
+    effects:
+    - !type:ModifyStatusEffect
+      effectProto: StatusEffectXenoBurnSkin
+      time: 60
+
+- type: entity
+  parent: BaseSlimeCookie
+  id: SlimeCookieRainbow
+  name: rainbow slime cookie
+  description: Turns into another cookie at the first bite.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_cookies.rsi
+    state: rainbow
+  - type: SlimeCookie
+    effects:
+    - !type:SpawnEntityTable
+      predicted: false
+      table: !type:NestedSelector
+        tableId: XenoSlimeCookies

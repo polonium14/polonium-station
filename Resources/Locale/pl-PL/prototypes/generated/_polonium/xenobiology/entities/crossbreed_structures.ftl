@@ -1,0 +1,12 @@
+ent-XenoBarrierWall = szlamowa bariera
+    .desc = Sprężysta ściana ze szlamu. Nie przepuści nikogo, dopóki ktoś się przez nią nie przebije.
+ent-XenoSlimeWall = kryształowa bariera
+    .desc = Już zaczyna pękać i długo nie postoi.
+ent-XenoRainbowBarrier = tęczowa bariera
+    .desc = Migocząca zasłona, która nikogo nie przepuści. Zniknie po minucie.
+ent-XenoSlimeIce = szlamowy lód
+    .desc = Cienki lód. Stopnieje w ciągu minuty.
+ent-XenoSlimeFire = szlamowy ogień
+    .desc = Płonący szlam. Lepiej go obejść.
+ent-XenoPrismLight = pryzmatyczne światło
+    .desc = Mały kryształ, który ciągle zmienia kolor.

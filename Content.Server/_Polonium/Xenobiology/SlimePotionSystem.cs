@@ -1,3 +1,4 @@
+using Content.Server._Polonium.Xenobiology.Effects;
 using Content.Server.Administration;
 using Content.Server.EUI;
 using Content.Shared._Polonium.Xenobiology;
@@ -40,6 +41,7 @@ public sealed partial class SlimePotionSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private MovementSpeedModifierSystem _speed = default!;
     [Dependency] private QuickDialogSystem _dialog = default!;
+    [Dependency] private RefillStackSystem _refill = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedEntityEffectsSystem _effects = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
@@ -55,6 +57,8 @@ public sealed partial class SlimePotionSystem : EntitySystem
         SubscribeLocalEvent<SlimePotionComponent, AfterInteractEvent>(OnAfterInteract);
         SubscribeLocalEvent<SlimeStatPotionComponent, SlimePotionAppliedEvent>(OnStat);
         SubscribeLocalEvent<SlimeExtractPotionComponent, SlimePotionAppliedEvent>(OnExtract);
+        SubscribeLocalEvent<SlimeClonePotionComponent, SlimePotionAppliedEvent>(OnClone);
+        SubscribeLocalEvent<SlimeStackPotionComponent, SlimePotionAppliedEvent>(OnStack);
         SubscribeLocalEvent<SlimeCoatingPotionComponent, SlimePotionAppliedEvent>(OnCoating);
         SubscribeLocalEvent<SlimeRadioPotionComponent, SlimePotionAppliedEvent>(OnRadio);
         SubscribeLocalEvent<SlimeEffectPotionComponent, SlimePotionAppliedEvent>(OnEffect);
@@ -126,6 +130,22 @@ public sealed partial class SlimePotionSystem : EntitySystem
         args.Applied = true;
     }
 
+    private void OnClone(Entity<SlimeClonePotionComponent> ent, ref SlimePotionAppliedEvent args)
+    {
+        if (Prototype(args.Target)?.ID is not { } id)
+            return;
+
+        SpawnNextToOrDrop(id, args.Target);
+        args.Applied = true;
+    }
+
+    private void OnStack(Entity<SlimeStackPotionComponent> ent, ref SlimePotionAppliedEvent args)
+    {
+        args.Applied = _refill.TryRefill(args.Target, ent.Comp.Materials, ent.Comp.Amount);
+        if (!args.Applied)
+            args.Refusal = "slime-potion-no-effect";
+    }
+
     private void OnCoating(Entity<SlimeCoatingPotionComponent> ent, ref SlimePotionAppliedEvent args)
     {
         if (Prototype(ent)?.ID is not { } id)
@@ -162,9 +182,9 @@ public sealed partial class SlimePotionSystem : EntitySystem
 
     private void OnEffect(Entity<SlimeEffectPotionComponent> ent, ref SlimePotionAppliedEvent args)
     {
-        if (_mobState.IsDead(args.Target))
+        if (_mobState.IsDead(args.Target) != ent.Comp.ForDead)
         {
-            args.Refusal = "slime-potion-dead";
+            args.Refusal = ent.Comp.ForDead ? "slime-potion-alive" : "slime-potion-dead";
             return;
         }
 

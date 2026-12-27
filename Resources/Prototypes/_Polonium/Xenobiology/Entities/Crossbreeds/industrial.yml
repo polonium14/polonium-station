@@ -1,0 +1,344 @@
+- type: entity
+  abstract: true
+  parent: [ BaseSlimeCross, BaseSlimeExtract ]
+  id: BaseSlimeCrossIndustrial
+  components:
+  - type: SlimeCross
+    family: Industrial
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialGrey
+  name: industrial grey extract
+  description: Turns 10u of plasma into three monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#828282"
+  - type: SlimeProducer
+    cost: 10
+    table: !type:EntSelector
+      id: MonkeyCube
+      amount: 3
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialOrange
+  name: industrial orange extract
+  description: Turns 6u of plasma into a lighter.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#ff9f1a"
+  - type: SlimeProducer
+    cost: 6
+    table: !type:EntSelector
+      id: FlippoLighter
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialPurple
+  name: industrial purple extract
+  description: Turns 10u of plasma into a medipen with regenerative jelly.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#bf77f6"
+  - type: SlimeProducer
+    cost: 10
+    table: !type:EntSelector
+      id: XenoJellyMedipen
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialBlue
+  name: industrial blue extract
+  description: Turns 10u of plasma into a fire extinguisher.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#79f6fc"
+  - type: SlimeProducer
+    cost: 10
+    table: !type:EntSelector
+      id: FireExtinguisher
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialMetal
+  name: industrial metal extract
+  description: Turns 10u of plasma into 10 sheets of steel.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#595959"
+  - type: SlimeProducer
+    cost: 10
+    table: !type:EntSelector
+      id: SheetSteel10
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialYellow
+  name: industrial yellow extract
+  description: Turns 10u of plasma into a high-capacity power cell.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#ffff1a"
+  - type: SlimeProducer
+    cost: 10
+    table: !type:EntSelector
+      id: PowerCellHigh
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialDarkPurple
+  name: industrial dark purple extract
+  description: Turns 15u of plasma into a sheet of plasma.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#8e0ff0"
+  - type: SlimeProducer
+    cost: 15
+    table: !type:EntSelector
+      id: SheetPlasma1
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialDarkBlue
+  name: industrial dark blue extract
+  description: Turns 15u of plasma into a fireproofing potion.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#1e8cfa"
+  - type: SlimeProducer
+    cost: 15
+    table: !type:EntSelector
+      id: SlimePotionFireproof
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialSilver
+  name: industrial silver extract
+  description: Turns 5u of plasma into a random meal or drink.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#c4c4c4"
+  - type: SlimeProducer
+    cost: 5
+    table: !type:GroupSelector
+      children:
+      - !type:NestedSelector
+        tableId: XenoSlimeMeals
+      - !type:NestedSelector
+        tableId: XenoSlimeDrinks
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialBluespace
+  name: industrial bluespace extract
+  description: Turns 30u of plasma into a bluespace beaker.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#f0f8ff"
+  - type: SlimeProducer
+    cost: 30
+    table: !type:EntSelector
+      id: BluespaceBeaker
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialSepia
+  name: industrial sepia extract
+  description: Turns 10u of plasma into a camera.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#704214"
+  - type: SlimeProducer
+    cost: 10
+    table: !type:EntSelector
+      id: PoloniumCamera
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialCerulean
+  name: industrial cerulean extract
+  description: Turns 25u of plasma into an extract enhancer.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#2a52be"
+  - type: SlimeProducer
+    cost: 25
+    table: !type:EntSelector
+      id: SlimePotionEnhancer
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialPyrite
+  name: industrial pyrite extract
+  description: Turns 5u of plasma into crayons or spray painter ammo.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#dcaa4f"
+  - type: SlimeProducer
+    cost: 5
+    table: !type:GroupSelector
+      children:
+      - id: CrayonBox
+      - id: SprayPainterAmmo
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialRed
+  name: industrial red extract
+  description: Turns 10u of plasma into a blood pack.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#ff3333"
+  - type: SlimeProducer
+    cost: 10
+    table: !type:EntSelector
+      id: Bloodpack
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialGreen
+  name: industrial green extract
+  description: Turns 15u of plasma into a medipen that turns people into slime people.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#4dff4d"
+  - type: SlimeProducer
+    cost: 15
+    table: !type:EntSelector
+      id: XenoSlimeJellyMedipen
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialPink
+  name: industrial pink extract
+  description: Turns 10u of plasma into a medipen that takes away the will to fight.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#ff33cc"
+  - type: SlimeProducer
+    cost: 10
+    table: !type:EntSelector
+      id: XenoPaxMedipen
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialGold
+  name: industrial gold extract
+  description: Turns 20u of plasma into a random coin.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#e8b923"
+  - type: SlimeProducer
+    cost: 20
+    table: !type:NestedSelector
+      tableId: XenoSlimeCoins
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialOil
+  name: industrial oil extract
+  description: Turns 25u of plasma into a pipe bomb.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#383936"
+  - type: SlimeProducer
+    cost: 25
+    table: !type:EntSelector
+      id: PipeBomb
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialBlack
+  name: industrial black extract
+  description: Turns 6u of plasma into a pack of cigarettes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#1a1a1a"
+  - type: SlimeProducer
+    cost: 6
+    table: !type:EntSelector
+      id: CigPackBlack
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialLightPink
+  name: industrial light pink extract
+  description: Turns 5u of plasma into a chocolate bar.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#ffb3ec"
+  - type: SlimeProducer
+    cost: 5
+    table: !type:EntSelector
+      id: FoodSnackChocolateBar
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialAdamantine
+  name: industrial adamantine extract
+  description: Turns 20u of plasma into 10 sheets of plasteel.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#005c33"
+  - type: SlimeProducer
+    cost: 20
+    table: !type:EntSelector
+      id: SheetPlasteel10
+
+- type: entity
+  parent: BaseSlimeCrossIndustrial
+  id: SlimeCrossIndustrialRainbow
+  name: industrial rainbow extract
+  description: Turns 25u of plasma into a random extract.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: industrial
+    color: "#ffffff"
+  - type: SlimeProducer
+    cost: 25
+    table: !type:NestedSelector
+      tableId: XenoSlimeExtracts

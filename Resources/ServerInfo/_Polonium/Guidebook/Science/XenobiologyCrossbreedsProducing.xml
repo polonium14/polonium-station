@@ -1,0 +1,10 @@
+<Document>
+  # Krzyżówki Wytwarzające
+  Wytwarzają kolejne rzeczy, dopóki masz czym je karmić. Jak powstają, przeczytasz na stronie [textlink="Krzyżówki Szlamów" link="XenobiologyCrossbreeds"].
+
+  ## Przemysłowe
+  <GuideSlimeCrossesEmbed Family="Industrial"/>
+
+  ## Żarłoczne
+  <GuideSlimeCrossesEmbed Family="Consuming"/>
+</Document>

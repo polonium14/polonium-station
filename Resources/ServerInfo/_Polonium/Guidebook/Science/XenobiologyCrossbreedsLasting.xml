@@ -1,0 +1,16 @@
+<Document>
+  # Krzyżówki O Stałym Działaniu
+  Działają cały czas albo na zawsze zmieniają szlama. Jak powstają, przeczytasz na stronie [textlink="Krzyżówki Szlamów" link="XenobiologyCrossbreeds"].
+
+  ## Stabilizowane
+  <GuideSlimeCrossesEmbed Family="Stabilized"/>
+
+  ## Przemieniające
+  <GuideSlimeCrossesEmbed Family="Transformative"/>
+
+  ## Krystaliczne
+  <GuideSlimeCrossesEmbed Family="Crystalline"/>
+
+  ## Wypaczające
+  <GuideSlimeCrossesEmbed Family="Warping"/>
+</Document>

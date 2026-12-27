@@ -21,6 +21,7 @@ public sealed partial class NearbyEffectsSystem : EntityEffectSystem<TransformCo
         foreach (var target in targets)
         {
             if (target == entity.Owner
+                || args.Effect.SparesUser && target == args.User
                 || TerminatingOrDeleted(target)
                 || _whitelist.IsWhitelistFail(args.Effect.Whitelist, target)
                 || _whitelist.IsWhitelistPass(args.Effect.Blacklist, target)

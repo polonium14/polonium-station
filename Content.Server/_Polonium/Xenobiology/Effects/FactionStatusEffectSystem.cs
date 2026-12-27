@@ -30,7 +30,15 @@ public sealed partial class FactionStatusEffectSystem : EntitySystem
         if (TerminatingOrDeleted(args.Target) || !TryComp<NpcFactionMemberComponent>(args.Target, out var member))
             return;
 
-        _faction.ClearFactions((args.Target, member), false);
+        // Something else, like zombification, has changed the factions for good.
+        if (!ent.Comp.Factions.IsSubsetOf(member.Factions))
+            return;
+
+        foreach (var faction in ent.Comp.Factions)
+        {
+            _faction.RemoveFaction((args.Target, member), faction, false);
+        }
+
         _faction.AddFactions((args.Target, member), ent.Comp.Original);
     }
 }

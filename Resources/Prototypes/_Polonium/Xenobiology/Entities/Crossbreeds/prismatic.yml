@@ -1,0 +1,296 @@
+- type: entity
+  abstract: true
+  parent: BaseSlimeCross
+  id: BaseSlimeCrossPrismatic
+  description: Paints things in the colour of its breed.
+  components:
+  - type: SlimeCross
+    family: Prismatic
+  - type: UseDelay
+    delay: 1
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticGrey
+  name: prismatic grey extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#828282"
+  - type: SlimePainter
+    color: "#828282"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticOrange
+  name: prismatic orange extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#ff9f1a"
+  - type: SlimePainter
+    color: "#ff9f1a"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticPurple
+  name: prismatic purple extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#bf77f6"
+  - type: SlimePainter
+    color: "#bf77f6"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticBlue
+  name: prismatic blue extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#79f6fc"
+  - type: SlimePainter
+    color: "#79f6fc"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticMetal
+  name: prismatic metal extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#595959"
+  - type: SlimePainter
+    color: "#595959"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticYellow
+  name: prismatic yellow extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#ffff1a"
+  - type: SlimePainter
+    color: "#ffff1a"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticDarkPurple
+  name: prismatic dark purple extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#8e0ff0"
+  - type: SlimePainter
+    color: "#8e0ff0"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticDarkBlue
+  name: prismatic dark blue extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#1e8cfa"
+  - type: SlimePainter
+    color: "#1e8cfa"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticSilver
+  name: prismatic silver extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#c4c4c4"
+  - type: SlimePainter
+    color: "#c4c4c4"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticBluespace
+  name: prismatic bluespace extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#f0f8ff"
+  - type: SlimePainter
+    color: "#f0f8ff"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticSepia
+  name: prismatic sepia extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#704214"
+  - type: SlimePainter
+    color: "#704214"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticCerulean
+  name: prismatic cerulean extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#2a52be"
+  - type: SlimePainter
+    color: "#2a52be"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticPyrite
+  name: prismatic pyrite extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#dcaa4f"
+  - type: SlimePainter
+    color: "#dcaa4f"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticRed
+  name: prismatic red extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#ff3333"
+  - type: SlimePainter
+    color: "#ff3333"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticGreen
+  name: prismatic green extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#4dff4d"
+  - type: SlimePainter
+    color: "#4dff4d"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticPink
+  name: prismatic pink extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#ff33cc"
+  - type: SlimePainter
+    color: "#ff33cc"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticGold
+  name: prismatic gold extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#e8b923"
+  - type: SlimePainter
+    color: "#e8b923"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticOil
+  name: prismatic oil extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#383936"
+  - type: SlimePainter
+    color: "#383936"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticBlack
+  name: prismatic black extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#1a1a1a"
+  - type: SlimePainter
+    color: "#1a1a1a"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticLightPink
+  name: prismatic light pink extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#ffb3ec"
+  - type: SlimePainter
+    color: "#ffb3ec"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticAdamantine
+  name: prismatic adamantine extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#005c33"
+  - type: SlimePainter
+    color: "#005c33"
+
+- type: entity
+  parent: BaseSlimeCrossPrismatic
+  id: SlimeCrossPrismaticRainbow
+  name: prismatic rainbow extract
+  description: Paints things in the colour of its breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: prismatic
+    color: "#ffffff"
+  - type: SlimePainter
+    color: "#ffffff"

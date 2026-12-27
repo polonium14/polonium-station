@@ -1,0 +1,61 @@
+- type: entityTable
+  id: XenoSlimeCoins
+  table: !type:GroupSelector
+    children:
+    - id: TreasureCoinIron
+      weight: 60
+    - id: TreasureCoinSilver
+      weight: 30
+    - id: TreasureCoinGold
+      weight: 10
+
+- type: entityTable
+  id: XenoSlimeCookies
+  table: !type:GroupSelector
+    children:
+    - id: SlimeCookieGrey
+    - id: SlimeCookieOrange
+    - id: SlimeCookiePurple
+    - id: SlimeCookieBlue
+    - id: SlimeCookieMetal
+    - id: SlimeCookieYellow
+    - id: SlimeCookieDarkPurple
+    - id: SlimeCookieDarkBlue
+    - id: SlimeCookieSilver
+    - id: SlimeCookieBluespace
+    - id: SlimeCookieSepia
+    - id: SlimeCookieCerulean
+    - id: SlimeCookiePyrite
+    - id: SlimeCookieRed
+    - id: SlimeCookieGreen
+    - id: SlimeCookiePink
+    - id: SlimeCookieGold
+    - id: SlimeCookieOil
+    - id: SlimeCookieBlack
+    - id: SlimeCookieLightPink
+    - id: SlimeCookieAdamantine
+
+- type: entityTable
+  id: XenoSlimeFirstAid
+  table: !type:GroupSelector
+    children:
+    - id: Brutepack
+    - id: Ointment
+    - id: Gauze
+    - id: Bloodpack
+
+- type: cloningSettings
+  id: XenoSlimeDouble
+  parent: Body
+
+- type: polymorph
+  id: XenoSkeleton
+  configuration:
+    entity: MobSkeletonPerson
+    forced: true
+    duration: 60
+    transferName: true
+    transferDamage: true
+    inventory: Transfer
+    revertOnCrit: true
+    revertOnDeath: true

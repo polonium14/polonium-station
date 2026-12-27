@@ -1,0 +1,294 @@
+- type: entity
+  abstract: true
+  parent: BaseSlimeCross
+  id: BaseSlimeCrossTransformative
+  components:
+  - type: SlimeCross
+    family: Transformative
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeGrey
+  name: transformative grey extract
+  description: The slime splits into one more slime.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#828282"
+  - type: SlimeTransformative
+    trait: Grey
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeOrange
+  name: transformative orange extract
+  description: The slime sets fire to whoever it attacks.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#ff9f1a"
+  - type: SlimeTransformative
+    trait: Orange
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativePurple
+  name: transformative purple extract
+  description: The slime slowly heals its wounds.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#bf77f6"
+  - type: SlimeTransformative
+    trait: Purple
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeBlue
+  name: transformative blue extract
+  description: The slime always has one child of its own breed.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#79f6fc"
+  - type: SlimeTransformative
+    trait: Blue
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeMetal
+  name: transformative metal extract
+  description: The slime is harder to hurt.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#595959"
+  - type: SlimeTransformative
+    trait: Metal
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeYellow
+  name: transformative yellow extract
+  description: The slime shocks whoever it attacks.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#ffff1a"
+  - type: SlimeTransformative
+    trait: Yellow
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeDarkPurple
+  name: transformative dark purple extract
+  description: The slime cleans the air of plasma.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#8e0ff0"
+  - type: SlimeTransformative
+    trait: DarkPurple
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeDarkBlue
+  name: transformative dark blue extract
+  description: The slime hardly minds water and cold.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#1e8cfa"
+  - type: SlimeTransformative
+    trait: DarkBlue
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeSilver
+  name: transformative silver extract
+  description: The slime goes hungry more slowly.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#c4c4c4"
+  - type: SlimeTransformative
+    trait: Silver
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeBluespace
+  name: transformative bluespace extract
+  description: The slime jumps right next to whoever it is chasing.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#f0f8ff"
+  - type: SlimeTransformative
+    trait: Bluespace
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeSepia
+  name: transformative sepia extract
+  description: The slime moves faster.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#704214"
+  - type: SlimeTransformative
+    trait: Sepia
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeCerulean
+  name: transformative cerulean extract
+  description: The slime has two children that are born as adults.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#2a52be"
+  - type: SlimeTransformative
+    trait: Cerulean
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativePyrite
+  name: transformative pyrite extract
+  description: The slime has children of random breeds, but never rainbow ones.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#dcaa4f"
+  - type: SlimeTransformative
+    trait: Pyrite
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeRed
+  name: transformative red extract
+  description: The slime hits and feeds harder.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#ff3333"
+  - type: SlimeTransformative
+    trait: Red
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeGreen
+  name: transformative green extract
+  description: The slime gets more out of its food.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#4dff4d"
+  - type: SlimeTransformative
+    trait: Green
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativePink
+  name: transformative pink extract
+  description: The slime never hunts people, however hungry it is.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#ff33cc"
+  - type: SlimeTransformative
+    trait: Pink
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeGold
+  name: transformative gold extract
+  description: The slime leaves one more extract behind.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#e8b923"
+  - type: SlimeTransformative
+    trait: Gold
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeOil
+  name: transformative oil extract
+  description: The slime covers whoever it attacks in flammable oil.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#383936"
+  - type: SlimeTransformative
+    trait: Oil
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeBlack
+  name: transformative black extract
+  description: The slime is hard to notice.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#1a1a1a"
+  - type: SlimeTransformative
+    trait: Black
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeLightPink
+  name: transformative light pink extract
+  description: The slime becomes sentient. A ghost can play it.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#ffb3ec"
+  - type: SlimeTransformative
+    effects:
+    - !type:MakeSentient
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeAdamantine
+  name: transformative adamantine extract
+  description: The slime has a shell that softens blows.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#005c33"
+  - type: SlimeTransformative
+    trait: Adamantine
+
+- type: entity
+  parent: BaseSlimeCrossTransformative
+  id: SlimeCrossTransformativeRainbow
+  name: transformative rainbow extract
+  description: The slime changes its breed every minute.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: transformative
+    color: "#ffffff"
+  - type: SlimeTransformative
+    trait: Rainbow

@@ -1,0 +1,361 @@
+- type: entity
+  abstract: true
+  parent: BaseSlimeCross
+  id: BaseSlimeCrossWarping
+  components:
+  - type: SlimeCross
+    family: Warping
+  - type: UseDelay
+    delay: 30
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingGrey
+  name: warping grey extract
+  description: Turns eight extracts of the same breed into an adult slime.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#828282"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneGrey
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingOrange
+  name: warping orange extract
+  description: Bursts into flames under whoever steps on it.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#ff9f1a"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneOrange
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingPurple
+  name: warping purple extract
+  description: Every 5 minutes makes two random first aid items.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#bf77f6"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRunePurple
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingBlue
+  name: warping blue extract
+  description: Trips whoever steps on it.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#79f6fc"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneBlue
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingMetal
+  name: warping metal extract
+  description: Puts up invisible walls around itself for 15 seconds.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#595959"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneMetal
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingYellow
+  name: warping yellow extract
+  description: Lets out a small electromagnetic pulse.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#ffff1a"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneYellow
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingDarkPurple
+  name: warping dark purple extract
+  description: Turns two sheets of plasma into a random chunk of ore.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#8e0ff0"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneDarkPurple
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingDarkBlue
+  name: warping dark blue extract
+  description: Chills whoever steps on it and puts them out.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#1e8cfa"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneDarkBlue
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingSilver
+  name: warping silver extract
+  description: Feeds whoever steps on it.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#c4c4c4"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneSilver
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingBluespace
+  name: warping bluespace extract
+  description: Two of these are linked. Touching one takes you to the other.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#f0f8ff"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneBluespace
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingSepia
+  name: warping sepia extract
+  description: Stops time for 3 seconds for whoever steps on it.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#704214"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneSepia
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingCerulean
+  name: warping cerulean extract
+  description: Makes a lifeless double of whoever touches it for a minute.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#2a52be"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneCerulean
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingPyrite
+  name: warping pyrite extract
+  description: Paints whoever steps on it a random colour for 5 minutes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#dcaa4f"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRunePyrite
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingRed
+  name: warping red extract
+  description: Makes whoever steps on it faster for 10 seconds.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#ff3333"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneRed
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingGreen
+  name: warping green extract
+  description: Gives whoever touches it a random look.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#4dff4d"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneGreen
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingPink
+  name: warping pink extract
+  description: Makes whoever steps on it happy.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#ff33cc"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRunePink
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingGold
+  name: warping gold extract
+  description: Turns 10 gold bars into a random extract.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#e8b923"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneGold
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingOil
+  name: warping oil extract
+  description: Explodes under the first one to step on it.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#383936"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneOil
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingBlack
+  name: warping black extract
+  description: Hides whoever steps on it for 20 seconds.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#1a1a1a"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneBlack
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingLightPink
+  name: warping light pink extract
+  description: Pacifies whoever steps on it.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#ffb3ec"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneLightPink
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingAdamantine
+  name: warping adamantine extract
+  description: Makes whoever steps on it tougher for 30 seconds.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#005c33"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneAdamantine
+
+- type: entity
+  parent: BaseSlimeCrossWarping
+  id: SlimeCrossWarpingRainbow
+  name: warping rainbow extract
+  description: Teleports whoever steps on it far away.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: warping
+    color: "#ffffff"
+  - type: SlimeDeployer
+    singleUse: false
+    delay: 5
+    table: !type:EntSelector
+      id: XenoRuneRainbow

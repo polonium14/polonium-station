@@ -1,4 +1,6 @@
+using Content.Server._Polonium.Xenobiology.Crossbreeds;
 using Content.Shared._Polonium.Xenobiology;
+using Content.Shared._Polonium.Xenobiology.Crossbreeds;
 using Content.Shared.Administration.Logs;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
@@ -13,6 +15,7 @@ using Content.Shared.NameModifier.EntitySystems;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Popups;
+using Content.Shared.StatusEffectNew;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
 using Robust.Shared.Containers;
@@ -29,6 +32,8 @@ namespace Content.Server._Polonium.Xenobiology;
 public sealed partial class XenoSlimeSystem : SharedXenoSlimeSystem
 {
     private const int MinOffspring = 2;
+
+    private static readonly EntProtoId BabyPrototype = "MobXenoSlime";
 
     /// <summary>
     /// How much the mutation chance of an offspring can drift from its parent's.
@@ -52,8 +57,10 @@ public sealed partial class XenoSlimeSystem : SharedXenoSlimeSystem
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SlimeSpecialMutationSystem _special = default!;
+    [Dependency] private StatusEffectsSystem _status = default!;
     [Dependency] private XenoSlimeAgeingSystem _ageing = default!;
     [Dependency] private XenoSlimeBehaviorSystem _behavior = default!;
+    [Dependency] private XenoSlimeTraitSystem _trait = default!;
 
     private readonly List<Entity<XenoSlimeComponent>> _splitting = new();
     private readonly HashSet<Entity<ActorComponent>> _witnesses = new();
@@ -186,9 +193,12 @@ public sealed partial class XenoSlimeSystem : SharedXenoSlimeSystem
             return 0;
 
         var breed = _prototype.Index(ent.Comp.Breed);
+        var trait = _trait.GetTrait(ent);
         var count = Math.Min(
             room,
-            _random.Next(MinOffspring, Math.Max(MinOffspring, ent.Comp.MaxOffspring) + 1) + ent.Comp.BonusOffspring);
+            _random.Next(MinOffspring, Math.Max(MinOffspring, ent.Comp.MaxOffspring) + 1)
+            + ent.Comp.BonusOffspring
+            + (trait?.ExtraOffspring ?? 0));
         var perfect = ent.Comp.MutationChance >= 1f ? ent.Comp.PerfectMutation : null;
         var offspring = new List<EntityUid>(count);
         FindWitnesses(ent);
@@ -198,6 +208,11 @@ public sealed partial class XenoSlimeSystem : SharedXenoSlimeSystem
             var childBreed = ent.Comp.Breed;
             if (i == 0 && perfect != null)
                 childBreed = perfect.Value;
+            // Counted from the end, so that both promises can be kept.
+            else if (count - i <= (trait?.FaithfulOffspring ?? 0))
+                childBreed = ent.Comp.Breed;
+            else if (trait is { OffspringBreeds.Count: > 0 })
+                childBreed = _random.Pick(trait.OffspringBreeds);
             else if (ent.Comp.SpecialMutation is { } special)
                 childBreed = special;
             else if (breed.Mutations.Count > 0 && _random.Prob(Math.Clamp(ent.Comp.MutationChance, 0f, 1f)))
@@ -224,6 +239,13 @@ public sealed partial class XenoSlimeSystem : SharedXenoSlimeSystem
             child.MutationChance = ent.Comp.MutationChance <= 0f
                 ? 0f
                 : Math.Clamp(ent.Comp.MutationChance + _random.NextFloat(-MutationDrift, MutationDrift), 0f, 1f);
+            if (trait != null)
+            {
+                _trait.SetTrait((uid, child), trait);
+                if (i < trait.AdultOffspring)
+                    SetStage((uid, child), XenoSlimeStage.Adult);
+            }
+
             offspring.Add(uid);
         }
 
@@ -238,6 +260,24 @@ public sealed partial class XenoSlimeSystem : SharedXenoSlimeSystem
         _adminLog.Add(LogType.Action, LogImpact.Low, $"{ToPrettyString(ent):entity} split into {count} slimes");
         QueueDel(ent);
         return count - 1;
+    }
+
+    /// <summary>
+    /// Makes a baby slime next to something, if there is still room for one.
+    /// </summary>
+    /// <param name="friend">Whom the slime treats as its own from the start.</param>
+    public EntityUid? SpawnSlime(ProtoId<SlimeBreedPrototype> breed, EntityUid near, EntityUid? friend)
+    {
+        if (!HasRoomFor(1))
+            return null;
+
+        var uid = SpawnNextToOrDrop(BabyPrototype, near);
+        var slime = Comp<XenoSlimeComponent>(uid);
+        SetBreed((uid, slime), breed);
+        if (friend != null)
+            slime.Friends.Add(friend.Value);
+
+        return uid;
     }
 
     private void FindWitnesses(Entity<XenoSlimeComponent> ent)
@@ -344,7 +384,9 @@ public sealed partial class XenoSlimeSystem : SharedXenoSlimeSystem
     /// </summary>
     public bool IsFriend(Entity<XenoSlimeComponent> ent, EntityUid other)
     {
-        return ent.Comp.Tamer == other || ent.Comp.Friends.Contains(other);
+        return ent.Comp.Tamer == other
+            || ent.Comp.Friends.Contains(other)
+            || _status.HasEffectComp<SlimeFriendStatusEffectComponent>(other);
     }
 
     /// <summary>

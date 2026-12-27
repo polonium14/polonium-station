@@ -1,0 +1,47 @@
+<Document>
+  # Krzyżówki Szlamów
+  Trzy dorosłe szlamy można sprasować w jedną [color=#a3be8c]krzyżówkę[/color]. To przedmiot, który robi więcej niż zwykły ekstrakt, a wiele krzyżówek działa bez końca. Jest 14 rodzajów po 22 kolory, razem 308 krzyżówek.
+
+  <Box>
+    <GuideEntityEmbed Entity="SlimeCompressor"/>
+    <GuideEntityEmbed Entity="SlimeCompressorMachineCircuitboard"/>
+  </Box>
+
+  ## Kompresor
+  Płytkę kompresora wydrukujesz w drukarce obwodów po zbadaniu technologii [color=#e8c878]Ksenobiologia[/color]. Przeciągnij na niego trzy żywe, dorosłe szlamy:
+  - dwa tej samej rasy decydują o [color=#e8c878]rodzaju[/color] krzyżówki,
+  - trzeci decyduje o jej [color=#e8c878]kolorze[/color].
+
+  Na przykład dwa pomarańczowe i niebieski dają płonący niebieski ekstrakt, a trzy pomarańczowe płonący pomarańczowy. Obejrzyj kompresor, żeby zobaczyć, co powstaje. Praca trwa 40 sekund i czasem wychodzą z niej dwie krzyżówki naraz. Szlamy, które wrzucisz przez pomyłkę, wypuścisz z menu pod prawym przyciskiem. Szlamy specjalne się nie nadają.
+
+  ## Rodzaje
+  - [textlink="Jednorazowe" link="XenobiologyCrossbreedsSingle"]: płonące (pomarańczowy), naładowane (żółty), mrożące (ciemnoniebieski) i regeneracyjne (fioletowy).
+  - [textlink="Wytwarzające" link="XenobiologyCrossbreedsProducing"]: przemysłowe (metalowy) i żarłoczne (srebrny).
+  - [textlink="O stałym działaniu" link="XenobiologyCrossbreedsLasting"]: stabilizowane (niebieski), przemieniające (czarny), krystaliczne (adamantowy) i wypaczające (bluespace'owy).
+
+  W nawiasie jest rasa, z której potrzebujesz dwóch szlamów. Pozostałe cztery rodzaje działają tak samo w każdym kolorze.
+
+  ## Rozrodcze
+  <Box>
+    <GuideEntityEmbed Entity="SlimeCrossReproductiveGrey"/>
+  </Box>
+  Dwa [color=#e8c878]szare[/color] szlamy. Nakarm ekstrakt trzema małpimi kostkami, a powstanie młody szlam tej samej rasy. Potem odpoczywa 30 sekund. Limit szlamów na stacji nadal obowiązuje.
+
+  ## Odnawialne
+  <Box>
+    <GuideEntityEmbed Entity="SlimeCrossRecurringCerulean"/>
+  </Box>
+  Dwa [color=#e8c878]lazurowe[/color] szlamy. Reaguje tak samo jak zwykły ekstrakt tej rasy, ale co 30 sekund odzyskuje jedno użycie, najwyżej do pięciu. Zostaw w nim zawsze jedno, bo pusty się rozpada.
+
+  ## Samowystarczalne
+  <Box>
+    <GuideEntityEmbed Entity="SlimeCrossSelfSustainingDarkPurple"/>
+  </Box>
+  Dwa [color=#e8c878]ciemnofioletowe[/color] szlamy. Ma cztery użycia i nie potrzebuje żadnych odczynników. Reakcję wybierasz w menu pod prawym przyciskiem.
+
+  ## Pryzmatyczne
+  <Box>
+    <GuideEntityEmbed Entity="SlimeCrossPrismaticPyrite"/>
+  </Box>
+  Dwa [color=#e8c878]pirytowe[/color] szlamy. Maluje przedmioty i konstrukcje na kolor trzeciego szlama. Ponowne pomalowanie tej samej rzeczy ją czyści.
+</Document>

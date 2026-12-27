@@ -1,0 +1,515 @@
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: BaseXenoPylon
+  components:
+  - type: Sprite
+    noRot: true
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.3
+        hard: true
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+  - type: Damageable
+    damageModifierSet: Glass
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsLasting
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonGrey
+  name: grey slime crystal
+  description: Keeps the slimes nearby from starving.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#828282"
+  - type: SlimePylon
+    effects:
+    - !type:NearbyEffects
+      radius: 3
+      whitelist:
+        components:
+        - XenoSlime
+      effects:
+      - !type:Satiate
+        factor: 0.4
+        satiationType: Hunger
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonOrange
+  name: orange slime crystal
+  description: Warms the air and burns whoever stands next to it.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#ff9f1a"
+  - type: SlimePylon
+    effects:
+    - !type:AdjustAir
+      radius: 2
+      temperature: 305
+    - !type:NearbyEffects
+      radius: 1.5
+      whitelist:
+        components:
+        - MobState
+      effects:
+      - !type:Flammable
+        multiplier: 0.5
+      - !type:Ignite
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonPurple
+  name: purple slime crystal
+  description: Slowly heals everyone nearby.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#bf77f6"
+  - type: SlimePylon
+    effects:
+    - !type:NearbyEffects
+      radius: 3
+      whitelist:
+        components:
+        - MobState
+      effects:
+      - !type:EvenHealthChange
+        damage:
+          Brute: -0.5
+          Burn: -0.5
+          Toxin: -0.5
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonBlue
+  name: blue slime crystal
+  description: Keeps the air next to it breathable.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#79f6fc"
+  - type: SlimePylon
+    interval: 10
+    effects:
+    - !type:AdjustAir
+      restore: true
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonMetal
+  name: metal slime crystal
+  description: Repairs the cyborgs nearby.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#595959"
+  - type: SlimePylon
+    effects:
+    - !type:NearbyEffects
+      radius: 3
+      whitelist:
+        components:
+        - BorgChassis
+      effects:
+      - !type:EvenHealthChange
+        damage:
+          Brute: -2
+          Burn: -2
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonYellow
+  name: yellow slime crystal
+  description: Charges the power cells lying nearby.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#ffff1a"
+  - type: SlimePylon
+    effects:
+    - !type:NearbyEffects
+      radius: 2
+      whitelist:
+        components:
+        - PowerCell
+      effects:
+      - !type:ChargeBattery
+        fraction: 0.04
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonDarkPurple
+  name: dark purple slime crystal
+  description: Turns plasma gas into sheets of plasma.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#8e0ff0"
+  - type: SlimePylon
+    interval: 5
+    effects:
+    - !type:AdjustAir
+      radius: 2
+      remove: Plasma
+      product: SheetPlasma1
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonDarkBlue
+  name: dark blue slime crystal
+  description: Dries up the puddles nearby.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#1e8cfa"
+  - type: SlimePylon
+    effects:
+    - !type:NearbyEffects
+      radius: 4
+      whitelist:
+        components:
+        - Puddle
+      effects:
+      - !type:DeleteEntity
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonSilver
+  name: silver slime crystal
+  description: Kills the weeds and pests in the plants nearby.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#c4c4c4"
+  - type: SlimePylon
+    interval: 10
+    effects:
+    - !type:NearbyEffects
+      radius: 4
+      whitelist:
+        components:
+        - PlantTray
+      effects:
+      - !type:PlantAdjustWeeds
+        amount: -1
+      - !type:PlantAdjustPests
+        amount: -1
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonBluespace
+  name: bluespace slime crystal
+  description: Two of these are linked. Touching one takes you to the other.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#f0f8ff"
+  - type: SlimePylon
+  - type: SlimeTwin
+  - type: UseDelay
+    delay: 5
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonSepia
+  name: sepia slime crystal
+  description: Those nearby need neither air nor a suit.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#704214"
+  - type: SlimePylon
+    effects:
+    - !type:NearbyEffects
+      radius: 3
+      whitelist:
+        components:
+        - MobState
+      effects:
+      - !type:Oxygenate
+        factor: 8
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectPressureImmunity
+        time: 4
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonCerulean
+  name: cerulean slime crystal
+  description: Every 3 minutes grows a crystal that adds 5 sheets to a stack of simple material.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#2a52be"
+  - type: SlimePylon
+    interval: 180
+    effects:
+    - !type:SpawnEntity
+      entity: XenoCeruleanCrystal
+      predicted: false
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonPyrite
+  name: pyrite slime crystal
+  description: Shines in every colour.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#dcaa4f"
+  - type: SlimePylon
+  - type: PointLight
+    radius: 6
+    energy: 3
+    color: "#ff0000"
+  - type: RgbLightController
+    cycleRate: 0.2
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonRed
+  name: red slime crystal
+  description: Restores blood and stops bleeding nearby.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#ff3333"
+  - type: SlimePylon
+    effects:
+    - !type:NearbyEffects
+      radius: 3
+      whitelist:
+        components:
+        - MobState
+      effects:
+      - !type:ModifyBloodLevel
+        amount: 2
+      - !type:ModifyBleed
+        amount: -1
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonGreen
+  name: green slime crystal
+  description: Cleans the blood of everyone nearby and heals radiation.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#4dff4d"
+  - type: SlimePylon
+    effects:
+    - !type:NearbyEffects
+      radius: 3
+      whitelist:
+        components:
+        - MobState
+      effects:
+      - !type:CleanBloodstream
+        cleanseRate: 1
+      - !type:HealthChange
+        damage:
+          types:
+            Radiation: -1
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonPink
+  name: pink slime crystal
+  description: Nobody nearby can fight.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#ff33cc"
+  - type: SlimePylon
+    effects:
+    - !type:NearbyEffects
+      radius: 3
+      whitelist:
+        components:
+        - MobState
+      effects:
+      - !type:GenericStatusEffect
+        key: Pacified
+        component: Pacified
+        time: 4
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonGold
+  name: gold slime crystal
+  description: Hatches into a gentle animal after a minute.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#e8b923"
+  - type: SlimePylon
+    interval: 60
+    uses: 1
+    effects:
+    - !type:SpawnEntityTable
+      predicted: false
+      table: !type:NestedSelector
+        tableId: XenoSlimeFriendlyMobs
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonOil
+  name: oil slime crystal
+  description: Spills slippery lube five times, every 20 seconds.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#383936"
+  - type: SlimePylon
+    interval: 20
+    uses: 5
+    effects:
+    - !type:ReagentCloud
+      entity: Foam
+      solution:
+        reagents:
+        - ReagentId: SpaceLube
+          Quantity: 5
+      spread: 8
+      duration: 5
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonBlack
+  name: black slime crystal
+  description: Grows into a slime person after 2 minutes. A ghost can play them.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#1a1a1a"
+  - type: SlimePylon
+    interval: 120
+    uses: 1
+    effects:
+    - !type:SpawnEntity
+      entity: MobXenoSlimeNewborn
+      predicted: false
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonLightPink
+  name: light pink slime crystal
+  description: Keeps the dying nearby alive.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#ffb3ec"
+  - type: SlimePylon
+    effects:
+    - !type:NearbyEffects
+      radius: 3
+      whitelist:
+        components:
+        - MobState
+      effects:
+      - !type:EvenHealthChange
+        damage:
+          Airloss: -2
+        conditions:
+        - !type:MobStateCondition
+          mobstate: Critical
+      - !type:EvenHealthChange
+        damage:
+          Brute: -0.5
+          Burn: -0.5
+          Toxin: -0.5
+        conditions:
+        - !type:MobStateCondition
+          mobstate: Critical
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonAdamantine
+  name: adamantine slime crystal
+  description: Makes everyone nearby a bit tougher.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#005c33"
+  - type: SlimePylon
+    effects:
+    - !type:NearbyEffects
+      radius: 3
+      whitelist:
+        components:
+        - MobState
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectXenoToughness
+        time: 4
+
+- type: entity
+  parent: BaseXenoPylon
+  id: XenoPylonRainbow
+  name: rainbow slime crystal
+  description: Heals everyone nearby a little and keeps them from slipping.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: pylon
+    color: "#ffffff"
+  - type: SlimePylon
+    effects:
+    - !type:NearbyEffects
+      radius: 3
+      whitelist:
+        components:
+        - MobState
+      effects:
+      - !type:EvenHealthChange
+        damage:
+          Brute: -0.2
+          Burn: -0.2
+          Toxin: -0.2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectXenoNoSlip
+        time: 4

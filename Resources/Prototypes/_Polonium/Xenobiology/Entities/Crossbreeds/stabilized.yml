@@ -1,0 +1,412 @@
+- type: entity
+  abstract: true
+  parent: BaseSlimeCross
+  id: BaseSlimeCrossStabilized
+  components:
+  - type: SlimeCross
+    family: Stabilized
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedGrey
+  name: stabilized grey extract
+  description: Slimes treat you as one of their own.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#828282"
+  - type: SlimeCharm
+    statusEffects:
+    - StatusEffectXenoSlimeFriend
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedOrange
+  name: stabilized orange extract
+  description: Keeps your body warm in the cold and cool in the heat.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#ff9f1a"
+  - type: SlimeCharm
+    effects:
+    - !type:AdjustTemperature
+      amount: 4000
+      conditions:
+      - !type:TemperatureCondition
+        max: 308
+    - !type:AdjustTemperature
+      amount: -4000
+      conditions:
+      - !type:TemperatureCondition
+        min: 313
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedPurple
+  name: stabilized purple extract
+  description: Slowly heals injuries and poisoning.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#bf77f6"
+  - type: SlimeCharm
+    interval: 5
+    effects:
+    - !type:EvenHealthChange
+      damage:
+        Brute: -1
+        Burn: -1
+        Toxin: -1
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedBlue
+  name: stabilized blue extract
+  description: Keeps you from slipping.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#79f6fc"
+  - type: SlimeCharm
+    statusEffects:
+    - StatusEffectXenoNoSlip
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedMetal
+  name: stabilized metal extract
+  description: Every 30 seconds adds a sheet to steel, glass, plastic or wood that you carry.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#595959"
+  - type: SlimeCharm
+    interval: 30
+    effects:
+    - !type:RefillStack
+      materials:
+      - Steel
+      - Glass
+      - Plastic
+      - WoodPlank
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedYellow
+  name: stabilized yellow extract
+  description: Every 10 seconds charges a battery that you carry by a tenth.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#ffff1a"
+  - type: SlimeCharm
+    interval: 10
+    effects:
+    - !type:ChargeBattery
+      fraction: 0.1
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedDarkPurple
+  name: stabilized dark purple extract
+  description: Halves the damage from poison.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#8e0ff0"
+  - type: SlimeCharm
+    statusEffects:
+    - StatusEffectXenoToxinSkin
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedDarkBlue
+  name: stabilized dark blue extract
+  description: Puts you out as soon as you catch fire.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#1e8cfa"
+  - type: SlimeCharm
+    effects:
+    - !type:Extinguish
+      fireStacksAdjustment: -3
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedSilver
+  name: stabilized silver extract
+  description: Makes you go hungry half as fast.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#c4c4c4"
+  - type: SlimeCharm
+    interval: 10
+    effects:
+    - !type:Satiate
+      factor: 0.08
+      satiationType: Hunger
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedBluespace
+  name: stabilized bluespace extract
+  description: Teleports you a few tiles away when something hurts you. Needs 2 minutes to recover.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#f0f8ff"
+  - type: SlimeCharm
+  - type: SlimeReflexCharm
+    effects:
+    - !type:RandomTeleport
+      minDistance: 4
+      maxDistance: 8
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedSepia
+  name: stabilized sepia extract
+  description: Changes your speed at random, more often for the better.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#704214"
+  - type: SlimeCharm
+    interval: 10
+    effects:
+    - !type:MovementSpeedModifier
+      walkSpeedModifier: 1.2
+      sprintSpeedModifier: 1.2
+      time: 10
+      probability: 0.6
+    - !type:MovementSpeedModifier
+      walkSpeedModifier: 0.9
+      sprintSpeedModifier: 0.9
+      time: 10
+      probability: 0.2
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedCerulean
+  name: stabilized cerulean extract
+  description: When you die, it turns into a living copy of you and takes your mind along.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#2a52be"
+  - type: SlimeCharm
+  - type: SlimeRescueCharm
+    state: Dead
+    effects:
+    - !type:SpawnDouble
+      transferMind: true
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedPyrite
+  name: stabilized pyrite extract
+  description: Keeps changing your colour.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#dcaa4f"
+  - type: SlimeCharm
+    interval: 10
+    effects:
+    - !type:Tint
+      duration: 15
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedRed
+  name: stabilized red extract
+  description: Pain does not slow you down.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#ff3333"
+  - type: SlimeCharm
+    statusEffects:
+    - StatusEffectAdrenaline
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedGreen
+  name: stabilized green extract
+  description: Slowly cleans the blood of every reagent, medicine included.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#4dff4d"
+  - type: SlimeCharm
+    interval: 2
+    effects:
+    - !type:CleanBloodstream
+      cleanseRate: 1
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedPink
+  name: stabilized pink extract
+  description: Wild animals do not attack you.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#ff33cc"
+  - type: SlimeCharm
+    statusEffects:
+    - StatusEffectXenoAnimalFriend
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedGold
+  name: stabilized gold extract
+  description: Summons a gentle animal. Another one can take its place every 5 minutes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#e8b923"
+  - type: UseDelay
+    delay: 300
+  - type: SlimeDeployer
+    singleUse: false
+    table: !type:NestedSelector
+      tableId: XenoSlimeFriendlyMobs
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedOil
+  name: stabilized oil extract
+  description: If you die with it, your body explodes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#383936"
+  - type: SlimeCharm
+  - type: SlimeRescueCharm
+    state: Dead
+    effects:
+    - !type:Explosion
+      explosionType: FireBomb
+      maxIntensity: 10
+      intensitySlope: 4
+      maxTotalIntensity: 150
+      intensityPerUnit: 150
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedBlack
+  name: stabilized black extract
+  description: Slowly takes the life of whoever you are pulling and gives it to you.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#1a1a1a"
+  - type: SlimeCharm
+    interval: 2
+    effects:
+    - !type:PulledEffects
+      effects:
+      - !type:EvenHealthChange
+        damage:
+          Toxin: 1
+      selfEffects:
+      - !type:EvenHealthChange
+        damage:
+          Brute: -0.5
+          Burn: -0.5
+          Toxin: -0.5
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedLightPink
+  name: stabilized light pink extract
+  description: Makes you fast and peaceful, and keeps the dying next to you alive.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#ffb3ec"
+  - type: SlimeCharm
+    interval: 2
+    effects:
+    - !type:MovementSpeedModifier
+      walkSpeedModifier: 1.15
+      sprintSpeedModifier: 1.15
+      time: 3
+    - !type:GenericStatusEffect
+      key: Pacified
+      component: Pacified
+      time: 3
+    - !type:NearbyEffects
+      radius: 3
+      whitelist:
+        components:
+        - MobState
+      effects:
+      - !type:EvenHealthChange
+        damage:
+          Airloss: -1
+        conditions:
+        - !type:MobStateCondition
+          mobstate: Critical
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedAdamantine
+  name: stabilized adamantine extract
+  description: Makes you a bit tougher.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#005c33"
+  - type: SlimeCharm
+    statusEffects:
+    - StatusEffectXenoToughness
+
+- type: entity
+  parent: BaseSlimeCrossStabilized
+  id: SlimeCrossStabilizedRainbow
+  name: stabilized rainbow extract
+  description: Heals you and protects you for 5 seconds once you fall into critical condition. Works once.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: stabilized
+    color: "#ffffff"
+  - type: SlimeCharm
+  - type: SlimeRescueCharm
+    state: Critical
+    effects:
+    - !type:EvenHealthChange
+      damage:
+        Brute: -50
+        Burn: -50
+        Toxin: -50
+        Airloss: -50
+    - !type:ModifyStatusEffect
+      effectProto: StatusEffectXenoInvulnerable
+      time: 5

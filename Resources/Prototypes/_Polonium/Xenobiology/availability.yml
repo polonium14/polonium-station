@@ -12,6 +12,7 @@
   - MonkeyRecyclerMachineCircuitboard
   - SlimeExtractVendorMachineCircuitboard
   - SlimeFeederMachineCircuitboard
+  - SlimeCompressorMachineCircuitboard
   - XenobiologyComputerCircuitboard
   - SlimeScanner
   - ClothingBackpackXenoVac
@@ -35,6 +36,11 @@
   parent: [ BaseCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
   id: SlimeFeederMachineCircuitboard
   result: SlimeFeederMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: SlimeCompressorMachineCircuitboard
+  result: SlimeCompressorMachineCircuitboard
 
 - type: latheRecipe
   parent: [ BaseCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
@@ -66,6 +72,7 @@
   - MonkeyRecyclerMachineCircuitboard
   - SlimeExtractVendorMachineCircuitboard
   - SlimeFeederMachineCircuitboard
+  - SlimeCompressorMachineCircuitboard
   - XenobiologyComputerCircuitboard
 
 - type: latheRecipePack
@@ -93,8 +100,33 @@
   text: "/ServerInfo/_Polonium/Guidebook/Science/Xenobiology.xml"
   children:
   - XenobiologyExtracts
+  - XenobiologyCrossbreeds
 
 - type: guideEntry
   id: XenobiologyExtracts
   name: guide-entry-xenobiology-extracts
   text: "/ServerInfo/_Polonium/Guidebook/Science/XenobiologyExtracts.xml"
+
+- type: guideEntry
+  id: XenobiologyCrossbreeds
+  name: guide-entry-xenobiology-crossbreeds
+  text: "/ServerInfo/_Polonium/Guidebook/Science/XenobiologyCrossbreeds.xml"
+  children:
+  - XenobiologyCrossbreedsSingle
+  - XenobiologyCrossbreedsProducing
+  - XenobiologyCrossbreedsLasting
+
+- type: guideEntry
+  id: XenobiologyCrossbreedsSingle
+  name: guide-entry-xenobiology-crossbreeds-single
+  text: "/ServerInfo/_Polonium/Guidebook/Science/XenobiologyCrossbreedsSingle.xml"
+
+- type: guideEntry
+  id: XenobiologyCrossbreedsProducing
+  name: guide-entry-xenobiology-crossbreeds-producing
+  text: "/ServerInfo/_Polonium/Guidebook/Science/XenobiologyCrossbreedsProducing.xml"
+
+- type: guideEntry
+  id: XenobiologyCrossbreedsLasting
+  name: guide-entry-xenobiology-crossbreeds-lasting
+  text: "/ServerInfo/_Polonium/Guidebook/Science/XenobiologyCrossbreedsLasting.xml"

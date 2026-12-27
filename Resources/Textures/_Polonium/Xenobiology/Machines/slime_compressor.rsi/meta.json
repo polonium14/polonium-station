@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from Monkestation at https://github.com/Monkestation/Monkestation2.0/blob/79ab5130248e8610937a7b18d845a8efeeeb219d/monkestation/code/modules/slimecore/icons/machinery.dmi (Monkestation/Monkestation2.0#1442 by dwasint)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "compressor"
+    },
+    {
+      "name": "compressor_off"
+    },
+    {
+      "name": "compressor_running",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    }
+  ]
+}

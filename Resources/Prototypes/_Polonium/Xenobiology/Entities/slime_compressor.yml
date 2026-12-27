@@ -1,0 +1,65 @@
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  id: SlimeCompressor
+  name: slime compressor
+  description: Presses three adult slimes into a crossbreed. The breeds decide what comes out.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Machines/slime_compressor.rsi
+    layers:
+    - state: compressor
+      map: [ enum.PowerDeviceVisualLayers.Powered ]
+    - state: compressor_running
+      map: [ enum.SlimeCompressorVisuals.Running ]
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True:
+            state: compressor
+          False:
+            state: compressor_off
+      enum.SlimeCompressorVisuals.Running:
+        enum.SlimeCompressorVisuals.Running:
+          True:
+            visible: true
+          False:
+            visible: false
+  - type: SlimeCompressor
+  - type: Climbable
+    delay: 1
+  - type: AmbientSound
+    enabled: false
+    volume: -5
+    range: 5
+    sound:
+      path: /Audio/Ambience/Objects/reclaimer_ambience.ogg
+  - type: ContainerContainer
+    containers:
+      slimes: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: Machine
+    board: SlimeCompressorMachineCircuitboard
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreeds
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: SlimeCompressorMachineCircuitboard
+  name: slime compressor machine board
+  description: A machine printed circuit board for a slime compressor.
+  components:
+  - type: Sprite
+    state: science
+  - type: MachineBoard
+    prototype: SlimeCompressor
+    stackRequirements:
+      Manipulator: 2
+      MatterBin: 2
+      Plasteel: 5

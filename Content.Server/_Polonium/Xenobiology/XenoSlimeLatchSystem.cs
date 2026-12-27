@@ -1,3 +1,4 @@
+using Content.Server._Polonium.Xenobiology.Crossbreeds;
 using Content.Server.NPC.HTN;
 using Content.Shared._Polonium.Xenobiology;
 using Content.Shared.ActionBlocker;
@@ -49,6 +50,7 @@ public sealed partial class XenoSlimeLatchSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private XenoSlimeTraitSystem _trait = default!;
 
     private readonly List<(EntityUid Victim, XenoSlimeVictimComponent Comp)> _feeding = new();
 
@@ -107,13 +109,15 @@ public sealed partial class XenoSlimeLatchSystem : EntitySystem
         }
 
         victim.Comp.NextFeed = _timing.CurTime + comp.FeedInterval;
+        var trait = _trait.GetTrait(slime);
+        var damage = comp.FeedDamage * (trait?.DamageMultiplier ?? 1f);
 
         if (TryComp<SatiationComponent>(slime, out var satiation))
         {
             _satiation.ModifyValue(
                 (slime, satiation),
                 SatiationSystem.Hunger,
-                comp.FeedDamage.GetTotal().Float());
+                damage.GetTotal().Float() * (trait?.NutritionMultiplier ?? 1f));
         }
 
         if (TryComp<BloodstreamComponent>(victim, out var bloodstream))
@@ -125,7 +129,7 @@ public sealed partial class XenoSlimeLatchSystem : EntitySystem
         }
 
         // Last, because this is what can end the feeding.
-        _damageable.TryChangeDamage(victim.Owner, comp.FeedDamage, true, origin: slime);
+        _damageable.TryChangeDamage(victim.Owner, damage, true, origin: slime);
     }
 
     private void OnLatchAction(Entity<XenoSlimeComponent> ent, ref XenoSlimeLatchActionEvent args)

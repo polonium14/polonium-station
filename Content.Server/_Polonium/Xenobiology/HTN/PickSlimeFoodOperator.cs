@@ -1,5 +1,6 @@
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Server._Polonium.Xenobiology.Crossbreeds;
 using Content.Server.NPC;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.HTN.PrimitiveTasks;
@@ -27,6 +28,7 @@ public sealed partial class PickSlimeFoodOperator : HTNOperator
     private SharedTransformSystem _transform = default!;
     private XenoSlimeLatchSystem _latch = default!;
     private XenoSlimeSystem _slime = default!;
+    private XenoSlimeTraitSystem _trait = default!;
 
     [DataField]
     public string RangeKey = "IdleRange";
@@ -48,6 +50,7 @@ public sealed partial class PickSlimeFoodOperator : HTNOperator
         _transform = _entity.System<SharedTransformSystem>();
         _latch = _entity.System<XenoSlimeLatchSystem>();
         _slime = _entity.System<XenoSlimeSystem>();
+        _trait = _entity.System<XenoSlimeTraitSystem>();
     }
 
     public override async Task<(bool Valid, Dictionary<string, object>? Effects)> Plan(
@@ -63,7 +66,8 @@ public sealed partial class PickSlimeFoodOperator : HTNOperator
             return (false, null);
         }
 
-        var huntsPeople = _slime.GetHunger(owner) < slime.HuntPeopleHunger;
+        var huntsPeople = _slime.GetHunger(owner) < slime.HuntPeopleHunger
+            && _trait.GetTrait(owner) is not { SparesPeople: true };
         var origin = _transform.GetWorldPosition(owner);
         var targets = new List<(EntityUid Uid, bool Person, float Distance)>();
         foreach (var uid in _faction.GetNearbyHostiles(owner, range))
