@@ -1,0 +1,16 @@
+ent-MutationAntenna = Antena
+    .desc = Nosicielowi wyrasta antena, dzięki której może korzystać ze wspólnego kanału radiowego bez słuchawek.
+ent-MutationMindReader = Czytanie w myślach
+    .desc = Nosiciel potrafi zajrzeć w niedawne wspomnienia innych.
+ent-ActionMutationMindReader = Czytaj w myślach
+    .desc = Sprawdź, co ktoś ostatnio mówił i kim naprawdę jest.
+ent-MutationTelepathy = Telepatia
+    .desc = Rzadka mutacja, dzięki której nosiciel może telepatycznie mówić do innych.
+ent-ActionMutationTelepathy = Telepatyczna wiadomość
+    .desc = Wyślij wiadomość prosto do czyjegoś umysłu. Odbiorca nie dowie się, od kogo jest.
+ent-MutationTelekinesis = Telekineza
+    .desc = Dziwna mutacja, dzięki której nosiciel używa i przyciąga przedmioty siłą woli.
+ent-ActionMutationTelekinesis = Telekineza
+    .desc = Przyciągnij przedmiot albo użyj maszyny na odległość. Przyciąganie ciężkich obiektów męczy.
+ent-MutationClever = Bystrość
+    .desc = Nosiciel czuje się odrobinę mądrzejszy. Najlepiej działa na mało inteligentne okazy, np. na małpy.

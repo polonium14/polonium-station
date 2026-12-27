@@ -102,6 +102,9 @@
   id: MobHuman
   name: Urist McHands
   components:
+  - type: Mutatable # Polonium: genetics
+    dormant:
+    - MutationMonkified
   - type: Butcherable
     spawned:
     - id: FoodMeatHuman

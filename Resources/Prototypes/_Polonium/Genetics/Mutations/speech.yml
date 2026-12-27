@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseMutation
+  id: MutationNervousness
+  name: Nervousness
+  description: Causes the holder to stutter.
+  components:
+  - type: Mutation
+  - type: StutteringAccent
+
+- type: entity
+  parent: BaseMutation
+  id: MutationWacky
+  name: Wacky
+  description: You are not a clown. You are the entire circus.
+  components:
+  - type: Mutation
+  - type: ReplacementAccent
+    accent: MutationWacky
+
+- type: entity
+  parent: BaseMutation
+  id: MutationHeckaciousLarincks
+  name: Heckacious Larincks
+  description: duge what is WISH your words man...........
+  components:
+  - type: Mutation
+  - type: RemovesMutation
+    removes:
+    - MutationWacky
+    - MutationStoner
+  - type: ScrambledAccent
+
+- type: entity
+  parent: BaseMutation
+  id: MutationStoner
+  name: Stoner
+  description: A common mutation that severely decreases intelligence.
+  components:
+  - type: Mutation
+  - type: SlowAccent
+
+- type: entity
+  parent: BaseMutation
+  id: MutationUnintelligible
+  name: Unintelligible
+  description: Partially inhibits the vocal center of the brain, severely distorting speech.
+  components:
+  - type: Mutation
+    instability: -30
+    conflicts:
+    - MutationMute
+  - type: MumbleAccent
+
+- type: entity
+  parent: BaseMutation
+  id: MutationMute
+  name: Mute
+  description: Completely inhibits the vocal section of the brain.
+  components:
+  - type: Mutation
+    instability: -40
+  - type: RemovesMutation
+    removes:
+    - MutationUnintelligible
+  - type: StatusEffectMutation
+    effects:
+    - StatusEffectMutationMuted
+
+- type: entity
+  parent: BaseMutation
+  id: MutationChav
+  name: Chav
+  description: Makes the subject talk like somebody who hangs around with the wrong crowd.
+  components:
+  - type: Mutation
+  - type: ReplacementAccent
+    accent: MutationChav
+
+- type: entity
+  parent: BaseMutation
+  id: MutationElvis
+  name: Elvis
+  description: "A terrifying mutation named after its 'patient-zero'."
+  components:
+  - type: Mutation
+  - type: MutationSymptom
+    chance: 0.03
+  - type: ReplacementAccent
+    accent: MutationElvis
+  - type: EmoteSymptom
+    emotes: [ Spin, Snap ]
+
+- type: entity
+  parent: BaseMutation
+  id: MutationMedieval
+  name: Medieval
+  description: A horrible mutation originating from the distant past, thought to have once been a common gene in all of old world Europe.
+  components:
+  - type: Mutation
+  - type: ReplacementAccent
+    accent: MutationMedieval
+
+- type: entity
+  parent: BaseMutation
+  id: MutationPigLatin
+  name: Pig Latin
+  description: Historians say that back in the 2020's humanity spoke entirely in this mystical language.
+  components:
+  - type: Mutation
+  - type: PigLatinAccent

@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseComputerAiAccess
+  id: ComputerGeneticsConsole
+  name: genetics console
+  description: From here you can research the mysteries of DNA! Needs a medical scanner nearby and biomass.
+  components:
+  - type: ComputerVisuals
+    stateScreen: dna
+  - type: Computer
+    board: GeneticsConsoleCircuitboard
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#1f8c28"
+  - type: MaterialStorage
+    materialWhiteList: [ Biomass ]
+  - type: GeneticsConsole
+    sequenceFailSound: /Audio/Effects/smoke.ogg
+    writeSound: /Audio/Machines/printer.ogg
+    printSound: /Audio/Machines/printer.ogg
+  - type: GeneticsConsoleEnzymes
+  - type: GeneticsScanner
+  - type: DoAfter # to start the doafters
+  - type: GeneticsDiskSlot
+  - type: ItemSlots
+    slots:
+      genetics_disk:
+        name: genetics-console-disk-slot
+        insertSound: /Audio/Machines/scanning.ogg
+        ejectSound: /Audio/Machines/tray_eject.ogg
+        whitelist:
+          components:
+          - GeneticsDisk
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+      genetics_disk: !type:ContainerSlot
+  - type: DeviceNetwork
+    deviceNetId: Wired
+  - type: DeviceLinkSource
+    range: 4
+    ports:
+    - MedicalScannerSender
+  - type: ActivatableUI
+    key: enum.GeneticsConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.GeneticsConsoleUiKey.Key:
+        type: GeneticsConsoleBUI
+      enum.ResearchClientUiKey.Key:
+        type: ResearchClientBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: ActiveRadio
+    channels:
+    - Science
+  - type: GeneticsResearchConsole
+  - type: ResearchClient
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: Pai
+  - type: GuideHelp
+    guides:
+    - Genetics
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: GeneticsConsoleCircuitboard
+  name: genetics console board
+  description: A computer printed circuit board for a genetics console.
+  components:
+  - type: Sprite
+    state: cpu_science
+  - type: ComputerBoard
+    prototype: ComputerGeneticsConsole

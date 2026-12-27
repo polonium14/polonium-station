@@ -1,0 +1,16 @@
+ent-MutationDogNose = Transcendent Olfaction
+    .desc = Your sense of smell is comparable to that of a canine. You can follow the scent of whoever touched an item.
+ent-ActionMutationDogNose = Sniff
+    .desc = Smell an item to find out where the people who touched it are.
+ent-MutationFarsight = Farsight
+    .desc = The subject's eyes are able to see further than normal.
+ent-MutationNearSightedness = Near Sightedness
+    .desc = The holder of this mutation has poor eyesight.
+ent-MutationBlindness = Blindness
+    .desc = Renders the subject completely blind.
+ent-MutationThermalVision = Thermal Vision
+    .desc = The user of this genome can briefly see the heat of living creatures through walls.
+ent-ActionMutationThermalVision = Thermal Vision
+    .desc = See living creatures through walls for a while.
+ent-MutationIlliterate = Illiterate
+    .desc = Causes a severe case of agraphia that prevents writing.

@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseItem
+  id: GeneticsDisk
+  name: genetics disk
+  suffix: Blank
+  description: A storage disk capable of encoding a single mutation or a set of unique enzymes for use in a genetics console. Do not expose to microwave radiation.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    layers:
+    - state: datadisk_base
+      map: ["base"]
+    - state: datadisk_label
+  - type: RandomSprite
+    available:
+    - base:
+        datadisk_base: Sixteen
+  - type: Item
+    size: Tiny
+  - type: GeneticsDisk
+  - type: GuideHelp
+    guides:
+    - Genetics
+
+- type: entity
+  parent: GeneticsDisk
+  id: GeneticsDiskMouse
+  name: genetics disk
+  suffix: Mouse, Admeme
+  components:
+  - type: GeneticsDisk
+    mutation: MutationMouse

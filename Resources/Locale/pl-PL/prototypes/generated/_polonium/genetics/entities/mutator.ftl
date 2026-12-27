@@ -1,0 +1,9 @@
+ent-GeneticsMutator = mutator
+    .desc = Jednorazowy wstrzykiwacz z mutagenem, który wprowadza do organizmu wybrany gen. Gen jest obcy, więc zwiększa niestabilność genetyczną.
+    .suffix = Empty
+ent-GeneticsActivator = aktywator
+    .desc = Jednorazowy wstrzykiwacz z mutagenem, który budzi uśpioną mutację i nie zwiększa niestabilności.
+    .suffix = Empty
+ent-GeneticsCleanser = oczyszczacz
+    .desc = Jednorazowy wstrzykiwacz z mutagenem, który usuwa z organizmu wybrany gen.
+    .suffix = Empty

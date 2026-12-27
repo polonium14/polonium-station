@@ -1,0 +1,130 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseMutation
+  id: MutationTongueSpike
+  name: Tongue Spike
+  description: Allows a creature to shoot a sharp piece of its tongue as a deadly weapon.
+  components:
+  - type: Mutation
+    instability: 5
+    conflicts:
+    - MutationChemSpike
+  - type: ActionMutation
+    action: ActionMutationTongueSpike
+  - type: ShotMutation
+    projectile: ProjectileTongueSpike
+  - type: SelfDamageMutation
+    popup: mutation-tongue-spike-hurt
+    damage:
+      types:
+        Piercing: 4
+
+- type: entity
+  parent: BaseMutationAction
+  id: ActionMutationTongueSpike
+  name: Shoot Tongue Spike
+  description: Shoot a sharp piece of your tongue. It hurts and needs some time to grow back.
+  components:
+  - type: Action
+    useDelay: 20
+  - type: Sprite
+    sprite: _Polonium/Actions/mutations.rsi
+    layers:
+    - state: spike
+  - type: TargetAction
+    range: 15
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:MutationWorldActionEvent
+
+- type: entity
+  parent: BaseMutation
+  id: MutationChemSpike
+  name: Chem Spike
+  description: Allows a creature to shoot a piece of its tongue which can transfer chemicals from its blood to the target.
+  components:
+  - type: Mutation
+    instability: 10
+  - type: RemovesMutation
+    removes:
+    - MutationTongueSpike
+  - type: ActionMutation
+    action: ActionMutationChemSpike
+  - type: ShotMutation
+    projectile: ProjectileChemSpike
+  - type: ChemSpikeMutation
+    action: ActionMutationChemSpikeSend
+
+- type: entity
+  parent: BaseMutationAction
+  id: ActionMutationChemSpike
+  name: Shoot Chem Spike
+  description: Shoot a piece of your tongue that lets you transfer chemicals to whoever it sticks into.
+  components:
+  - type: Action
+    useDelay: 15
+  - type: Sprite
+    sprite: _Polonium/Actions/mutations.rsi
+    layers:
+    - state: chemspike
+  - type: TargetAction
+    range: 15
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:MutationWorldActionEvent
+
+- type: entity
+  parent: BaseMutationAction
+  id: ActionMutationChemSpikeSend
+  name: Transfer Chemicals
+  description: Send all chemicals from your blood through the spike.
+  components:
+  - type: Action
+    useDelay: 1
+  - type: Sprite
+    sprite: _Polonium/Actions/mutations.rsi
+    layers:
+    - state: chemspike_swap
+  - type: InstantAction
+    event: !type:MutationInstantActionEvent
+
+- type: entity
+  parent: BaseBullet
+  id: ProjectileTongueSpike
+  categories: [ HideSpawnMenu ]
+  name: tongue spike
+  description: A sharp piece of somebody's tongue. Gross.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Weapons/tonguespike.rsi
+    layers:
+    - state: icon
+  - type: Projectile
+    impactEffect: null
+    deleteOnCollide: false
+    damage:
+      types:
+        Piercing: 18
+  - type: EmbeddableProjectile
+    removalTime: 1.5
+    deleteOnRemove: true
+    embedOnThrow: false
+    sound: /Audio/Weapons/pierce.ogg
+  - type: TimedDespawn
+    lifetime: 60
+
+- type: entity
+  parent: ProjectileTongueSpike
+  id: ProjectileChemSpike
+  categories: [ HideSpawnMenu ]
+  name: chem spike
+  description: A piece of somebody's tongue. It seems to be hollow inside.
+  components:
+  - type: Sprite
+    layers:
+    - state: chemspike
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 3

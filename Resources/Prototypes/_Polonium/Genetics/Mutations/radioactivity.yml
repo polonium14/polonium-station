@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseMutation
+  id: MutationRadioactivity
+  name: Radioactivity
+  description: A volatile mutation that causes the host to emit deadly radiation. It affects both the host and their surroundings.
+  components:
+  - type: Mutation
+    instability: -40
+  - type: PointLight
+    radius: 2
+    energy: 0.9
+    color: "#008dc7"
+  - type: RadiationSource
+    intensity: 0.2
+  - type: RadiationMutation

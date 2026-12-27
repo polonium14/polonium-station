@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseItem
+  id: HandheldGeneticsScanner
+  name: handheld genome scanner
+  description: A combined DNA sampler and readout device that can show all sequences in a subject outside of the lab.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/healthanalyzer.rsi
+    layers:
+    - state: icon
+      color: "#b9e6a5" # so it isn't mistaken for a health analyzer
+    - state: analyzer
+      shader: unshaded
+  - type: GeneticsScanner
+  - type: HandheldGeneticsScanner
+  - type: GeneticsPrintout
+  - type: DoAfter
+  - type: ActivatableUI
+    key: enum.GeneticsConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.GeneticsConsoleUiKey.Key:
+        type: GeneticsScannerBUI
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: Pai
+  - type: Item
+    size: Small
+    storedRotation: -90
+  - type: GuideHelp
+    guides:
+    - Genetics
+
+- type: entity
+  parent: PaperArtifactAnalyzer
+  id: PaperGeneticsScanner
+  name: genetics printout
+  description: Information printed from a handheld genome scanner.

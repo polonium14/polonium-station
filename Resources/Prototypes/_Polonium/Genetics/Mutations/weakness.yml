@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseMutation
+  id: MutationColdWeakness
+  name: Cold Weakness
+  description: A strange mutation that cripples the host's ability to raise its body temperature. Cold is far more dangerous.
+  components:
+  - type: Mutation
+    instability: -15
+    difficulty: 12
+    rarity: Rare
+    conflicts:
+    - MutationThermalWeakness
+  - type: TemperatureMutation
+    shivering: 0.05
+    metabolism: 0.3
+    coldOffset: 35
+  - type: ArmorMutation
+    modifiers:
+      coefficients:
+        Cold: 1.5
+
+- type: entity
+  parent: BaseMutation
+  id: MutationHeatWeakness
+  name: Heat Weakness
+  description: A strange mutation that cripples the host's ability to lower its body temperature. Heat is far more dangerous.
+  components:
+  - type: Mutation
+    instability: -15
+    difficulty: 12
+    rarity: Rare
+    conflicts:
+    - MutationThermalWeakness
+  - type: TemperatureMutation
+    sweating: 0.05
+    metabolism: 1.5
+    heatOffset: -10
+  - type: ArmorMutation
+    modifiers:
+      coefficients:
+        Heat: 1.2
+
+- type: entity
+  parent: BaseMutation
+  id: MutationThermalWeakness
+  name: Homeostatic Shutdown
+  description: A life-threatening mutation that almost shuts down the host's ability to control its body temperature.
+  components:
+  - type: Mutation
+    instability: -40
+    difficulty: 12
+    rarity: Rare
+  - type: RemovesMutation
+    removes:
+    - MutationColdWeakness
+    - MutationHeatWeakness
+  - type: TemperatureMutation
+    shivering: 0.001
+    sweating: 0.001
+    metabolism: 0.001
+    regulation: 0.001
+    coldOffset: 40
+    heatOffset: -12
+  - type: ArmorMutation
+    modifiers:
+      coefficients:
+        Cold: 1.8
+        Heat: 1.3

@@ -542,6 +542,11 @@ public enum LogType
     /// Personal bank accounts: salaries, transfers, cash, PINs.
     /// </summary>
     Economy = 4800,
+
+    /// <summary>
+    /// Scanning, scrambling and changing the genome of mobs.
+    /// </summary>
+    Genetics = 4801,
     // Polonium end
 
     /// <summary>

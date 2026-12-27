@@ -121,6 +121,10 @@
   id: MobReptilian
   name: Urist McScales
   components:
+  - type: Mutatable # Polonium: genetics
+    dormant:
+    - MutationFireBreath
+    - MutationMonkified
   - type: Puller
     needsHands: false
   - type: Butcherable

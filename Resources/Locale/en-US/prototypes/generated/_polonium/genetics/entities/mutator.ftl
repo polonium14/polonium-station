@@ -1,0 +1,9 @@
+ent-GeneticsMutator = mutator
+    .desc = A single-use injector of a mutagen designed to replicate a specific gene throughout the body. The gene is foreign to the body, so it raises genetic instability.
+    .suffix = Empty
+ent-GeneticsActivator = activator
+    .desc = A single-use injector of a mutagen which can activate a dormant mutation without increasing instability.
+    .suffix = Empty
+ent-GeneticsCleanser = cleanser
+    .desc = A single-use injector of a mutagen designed to remove and de-express a specific gene from the body.
+    .suffix = Empty

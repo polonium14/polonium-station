@@ -1,0 +1,14 @@
+ent-MutationAdrenalineRush = Adrenaline Rush
+    .desc = Allows the host to trigger their body's adrenaline response at will.
+ent-ActionMutationAdrenalineRush = Adrenaline Rush
+    .desc = Get a short burst of energy. You will be tired afterwards.
+ent-MutationAutotomy = Autotomy
+    .desc = Allows a creature to voluntarily discard a random appendage.
+ent-ActionMutationAutotomy = Drop Limb
+    .desc = Make one of your limbs fall off. You don't get to choose which one.
+ent-MutationVoidMagnet = Void Magnet
+    .desc = A rare genome that attracts odd forces not usually observed.
+ent-ActionMutationVoidMagnet = Convoke Void
+    .desc = Step out of reality for a moment. Nothing can hurt you there, but you can't move either.
+ent-MutationWebbingProduction = Webbing Production
+    .desc = Allows the user to lay webbing and travel through it.

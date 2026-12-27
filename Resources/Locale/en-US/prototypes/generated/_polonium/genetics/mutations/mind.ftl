@@ -1,0 +1,16 @@
+ent-MutationAntenna = Antenna
+    .desc = The affected person sprouts an antenna. This is known to allow them to access the common radio channel without a headset.
+ent-MutationMindReader = Mind Reader
+    .desc = The affected person can look into the recent memories of others.
+ent-ActionMutationMindReader = Read Mind
+    .desc = Find out what someone said recently and who they really are.
+ent-MutationTelepathy = Telepathy
+    .desc = A rare mutation that allows the user to telepathically communicate to others.
+ent-ActionMutationTelepathy = Telepathic Message
+    .desc = Send a message straight to somebody's mind. They won't know who sent it.
+ent-MutationTelekinesis = Telekinesis
+    .desc = A strange mutation that allows the holder to interact with objects through thought.
+ent-ActionMutationTelekinesis = Telekinesis
+    .desc = Pull an item to yourself or use a machine from afar. Heavy objects are tiring.
+ent-MutationClever = Clever
+    .desc = Causes the subject to feel just a little bit smarter. Most effective in specimens with low levels of intelligence.

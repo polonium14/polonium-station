@@ -1,0 +1,10 @@
+ent-MutationShockTouch = Porażający dotyk
+    .desc = Nosiciel potrafi porazić innych prądem przez dłonie, nie robiąc sobie krzywdy. Zwykle to niegroźne! Zwykle...
+ent-ActionMutationShockTouch = Porażający dotyk
+    .desc = Poraź kogoś prądem samym dotykiem. Izolowane rękawice go ochronią.
+ent-MutationMendingTouch = Uzdrawiający dotyk
+    .desc = Nosiciel potrafi dotykiem przenieść na siebie część obrażeń innej osoby.
+ent-ActionMutationMendingTouch = Uzdrawiający dotyk
+    .desc = Dotknij kogoś, żeby przejąć część jego obrażeń. Leczysz więcej, niż sam obrywasz.
+ent-MutationElasticArms = Elastyczne ręce
+    .desc = Ręce nosiciela są elastyczne, dzięki czemu może uderzać ze znacznie większej odległości.
