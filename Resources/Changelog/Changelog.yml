@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: Errant
-  changes:
-  - message: Chainsaw sound effects have been replaced.
-    type: Tweak
-  id: 9695
-  time: '2026-05-17T19:17:57.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43976
 - author: Nem
   changes:
   - message: Custom NavMapBeacon text is displayed
@@ -5372,3 +5365,27 @@
   id: 10189
   time: '2026-12-26T14:13:11.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1319
+- author: pinkscreen
+  changes:
+  - message: "Szefowie dzia\u0142\xF3w ustawiaj\u0105 pensje i daj\u0105 premie swoim\
+      \ ludziom w konsoli zam\xF3wie\u0144 dzia\u0142u."
+    type: Add
+  - message: "W NanoBanku jest tablica zlece\u0144, na kt\xF3rej mo\u017Cna zleci\u0107\
+      \ innym graczom prac\u0119 za nagrod\u0119."
+    type: Add
+  - message: "W p\u0142atnych automatach mo\u017Cna p\u0142aci\u0107 got\xF3wk\u0105\
+      \ albo kart\u0105 ID."
+    type: Add
+  - message: "PDA dzwoni, gdy przyjd\u0105 pieni\u0105dze."
+    type: Add
+  - message: "Bicie p\u0142atnego automatu nie wyrzuca ju\u017C towaru."
+    type: Tweak
+  - message: "Ka\u017Cdy zaczyna rund\u0119 z co najmniej 300 spesos."
+    type: Tweak
+  - message: Zmieniono ceny w automatach i w skupie cargo.
+    type: Tweak
+  - message: "NanoBank ma nowy wygl\u0105d."
+    type: Tweak
+  id: 10190
+  time: '2026-12-27T07:51:41.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1373
