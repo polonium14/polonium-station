@@ -2,8 +2,8 @@
   id: Overeaten
   category: Hunger
   icons:
-  - sprite: /Textures/Interface/Alerts/hunger.rsi
-    state: overfed
+  - sprite: /Textures/_Polonium/Interface/Alerts/overeating.rsi
+    state: overeaten
   name: alerts-overeaten-name
   description: alerts-overeaten-desc
 
@@ -11,7 +11,7 @@
   id: Overstuffed
   category: Hunger
   icons:
-  - sprite: /Textures/Interface/Alerts/hunger.rsi
-    state: overfed
+  - sprite: /Textures/_Polonium/Interface/Alerts/overeating.rsi
+    state: overstuffed
   name: alerts-overstuffed-name
   description: alerts-overstuffed-desc

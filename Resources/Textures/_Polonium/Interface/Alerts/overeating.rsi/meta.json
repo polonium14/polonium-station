@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "license": "CC-BY-NC-SA-3.0",
+  "copyright": "Based on the stomach sprite from Goonstation at commit https://github.com/goonstation/goonstation/commit/3f15a3c702c9161c0c6aa1c596c7e9bdec136eb3, icons/obj/items/organs/. Both states are bloated versions of it, modified for Polonium.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "overeaten"
+    },
+    {
+      "name": "overstuffed"
+    }
+  ]
+}
