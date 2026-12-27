@@ -1,56 +1,4 @@
 ﻿Entries:
-- author: Errant
-  changes:
-  - message: Chainsaw sound effects have been replaced.
-    type: Tweak
-  id: 9695
-  time: '2026-05-17T19:17:57.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43976
-- author: Nem
-  changes:
-  - message: Custom NavMapBeacon text is displayed
-    type: Fix
-  id: 9696
-  time: '2026-05-17T20:29:48.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43898
-- author: TheMas3212
-  changes:
-  - message: Cows and Goats are now able to eat wheat as intended
-    type: Fix
-  id: 9697
-  time: '2026-05-18T14:35:54.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43983
-- author: Pok27
-  changes:
-  - message: Radial menus no longer prevent sending to chat, or deleting text from
-      the chat input box.
-    type: Fix
-  id: 9698
-  time: '2026-05-19T11:59:10.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/40929
-- author: SlamBamActionman
-  changes:
-  - message: Exo now has a Psychologist's office and job slot.
-    type: Add
-  - message: Exo now features 5 Security Officer job slots (was 4) and 3 Cadet job
-      slots (was 4).
-    type: Tweak
-  - message: Exo Botany has an additional scrubber to prevent gas leakage.
-    type: Tweak
-  - message: Exo Security's mini-armory is now Sec access, and there has been a temporary
-      holding cell added.
-    type: Tweak
-  id: 9699
-  time: '2026-05-20T07:22:18.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43533
-- author: mqole
-  changes:
-  - message: A toggle in the Accessibility menu will now allow you to turn off the
-      static in the AI camera overlay.
-    type: Add
-  id: 9700
-  time: '2026-05-20T19:49:00.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/44003
 - author: ScarKy0
   changes:
   - message: Vulpkanin can now use more saturated colors in the red-orange-yellow
@@ -5372,3 +5320,106 @@
   id: 10189
   time: '2026-12-26T14:13:11.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1319
+- author: pinkscreen
+  changes:
+  - message: "Szefowie dzia\u0142\xF3w ustawiaj\u0105 pensje i daj\u0105 premie swoim\
+      \ ludziom w konsoli zam\xF3wie\u0144 dzia\u0142u."
+    type: Add
+  - message: "W NanoBanku jest tablica zlece\u0144, na kt\xF3rej mo\u017Cna zleci\u0107\
+      \ innym graczom prac\u0119 za nagrod\u0119."
+    type: Add
+  - message: "W p\u0142atnych automatach mo\u017Cna p\u0142aci\u0107 got\xF3wk\u0105\
+      \ albo kart\u0105 ID."
+    type: Add
+  - message: "PDA dzwoni, gdy przyjd\u0105 pieni\u0105dze."
+    type: Add
+  - message: "Bicie p\u0142atnego automatu nie wyrzuca ju\u017C towaru."
+    type: Tweak
+  - message: "Ka\u017Cdy zaczyna rund\u0119 z co najmniej 300 spesos."
+    type: Tweak
+  - message: Zmieniono ceny w automatach i w skupie cargo.
+    type: Tweak
+  - message: "NanoBank ma nowy wygl\u0105d."
+    type: Tweak
+  id: 10190
+  time: '2026-12-27T07:51:41.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1373
+- author: Nikita
+  changes:
+  - message: "Na pocz\u0105tku rundy gra najpierw przydziela prace ustawione na wysokim\
+      \ priorytecie, a dopiero potem te na \u015Brednim i niskim. Dow\xF3dztwo ma\
+      \ pierwsze\u0144stwo tylko w\u015Br\xF3d prac o tym samym priorytecie."
+    type: Fix
+  id: 10191
+  time: '2026-12-27T08:12:26.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1404
+- author: Czuat
+  changes:
+  - message: "Dodano mape Tram2, pora larpowa\u0107 motorniczego z warszawy!"
+    type: Add
+  id: 10192
+  time: '2026-12-27T08:31:47.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1369
+- author: Nikita
+  changes:
+  - message: "Filtr gazu nie przepuszcza ju\u017C filtrowanego gazu dalej, gdy jego\
+      \ boczne wyj\u015Bcie jest pe\u0142ne. Nadmiar wraca na wej\u015Bcie."
+    type: Fix
+  - message: "W filtrze gazu mo\u017Cna wybra\u0107, czy przy pe\u0142nym wyj\u015B\
+      ciu ma przepuszcza\u0107 reszt\u0119 gaz\xF3w, czy ca\u0142kowicie si\u0119\
+      \ zatrzyma\u0107."
+    type: Add
+  id: 10193
+  time: '2026-12-27T08:30:43.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1405
+- author: Oxtailime, nikitosych
+  changes:
+  - message: "Dodano statek \"Korgi\", kt\xF3rym Centralne Dow\xF3dztwo mo\u017Ce\
+      \ przys\u0142a\u0107 na stacj\u0119 inspekcj\u0119"
+    type: Add
+  - message: "Dodano role ducha Inspektora CD i jego Ochroniarza. Inspektor ocenia\
+      \ prac\u0119 wszystkich dzia\u0142\xF3w i wysy\u0142a raport do Centralnego\
+      \ Dow\xF3dztwa, Ochroniarz pilnuje jego bezpiecze\u0144stwa"
+    type: Add
+  - message: "Dodano formularz raportu z inspekcji, instrukta\u017C oraz wytyczne\
+      \ dla Inspektora"
+    type: Add
+  - message: "Dodano mundury, skafandry i PDA dla Inspektora i Ochroniarza oraz pistolet\
+      \ N1984 z gumow\u0105 amunicj\u0105 w szafce CD"
+    type: Add
+  - message: "Dodano og\u0142oszenie g\u0142osowe o wys\u0142aniu inspekcji na stacj\u0119"
+    type: Add
+  id: 10194
+  time: '2026-12-27T11:54:01.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1386
+- author: oxtailime, nikita
+  changes:
+  - message: "Dodano tryb Gun Deathmatch, w kt\xF3rym za zab\xF3jstwa dostaje si\u0119\
+      \ coraz inn\u0105 bro\u0144. Wolne miejsca na arenie zajmuj\u0105 boty"
+    type: Add
+  - message: "Dodano aren\u0119 Poligon Syndykatu na za\u015Bnie\u017Conej planecie,\
+      \ przeznaczon\u0105 dla trybu Gun Deathmatch"
+    type: Add
+  - message: "Dodano dru\u017Cynowy Gun Deathmatch, w kt\xF3rym Syndykat walczy z\
+      \ JSR, a punkty i bro\u0144 s\u0105 wsp\xF3lne dla dru\u017Cyny"
+    type: Add
+  - message: "Na arenach Gun Deathmatch pojawiaj\u0105 si\u0119 kamizelki, kt\xF3\
+      re zak\u0142ada ten, kto pierwszy ich dotknie"
+    type: Add
+  - message: "Stary Deathmatch znikn\u0105\u0142 z g\u0142osowania na tryb"
+    type: Remove
+  - message: "Po otrzymaniu obra\u017Ce\u0144 krew pojawia si\u0119 tylko na kraw\u0119\
+      dziach ekranu"
+    type: Tweak
+  - message: "NPC nie pr\xF3buj\u0105 ju\u017C przechodzi\u0107 na wylot przez niskie\
+      \ p\u0142oty"
+    type: Fix
+  - message: "Promie\u0144 lasera nie rysuje si\u0119 ju\u017C ty\u0142em na prz\xF3\
+      d przy strzale z bliska"
+    type: Fix
+  - message: "G\u0142osowanie na map\u0119 nie podmienia ju\u017C areny wybranego\
+      \ trybu na zwyk\u0142\u0105 stacj\u0119"
+    type: Fix
+  id: 10195
+  time: '2026-12-27T13:19:43.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1394

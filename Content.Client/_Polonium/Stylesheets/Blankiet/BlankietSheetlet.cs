@@ -28,8 +28,8 @@ public sealed class BlankietSheetlet : Sheetlet<NanotrasenStylesheet>
             E<PanelContainer>().Class(BlankietStyleClass.Paper).Panel(PaperBox()),
             E<PanelContainer>().Class(BlankietStyleClass.PaperRule).Panel(Line(BlankietColors.Ink)).MinHeight(2),
             E<PanelContainer>().Class(BlankietStyleClass.PaperDots).Panel(new StyleBoxDotted { DotColor = BlankietColors.InkDots }).MinHeight(1),
-            E<PanelContainer>().Class(BlankietStyleClass.BankCard).Panel(Card(BlankietColors.Bank)),
-            E<PanelContainer>().Class(BlankietStyleClass.BankRule).Panel(Line(BlankietColors.Bank)).MinHeight(2),
+            E<PanelContainer>().Class(BlankietStyleClass.BankCard).Panel(BankCardBox()),
+            E<PanelContainer>().Class(BlankietStyleClass.BankRule).Panel(Line(BlankietColors.Border)).MinHeight(2),
         };
 
         // Labels on the desk
@@ -38,6 +38,7 @@ public sealed class BlankietSheetlet : Sheetlet<NanotrasenStylesheet>
         AddTextRules(rules, BlankietStyleClass.Positive, BlankietFonts.Text(ResCache), BlankietColors.Positive);
         AddTextRules(rules, BlankietStyleClass.Negative, BlankietFonts.Text(ResCache), BlankietColors.Negative);
         AddTextRules(rules, BlankietStyleClass.Mono, BlankietFonts.Mono(ResCache), BlankietColors.Text);
+        AddTextRules(rules, BlankietStyleClass.Body, BlankietFonts.Text(ResCache), BlankietColors.Text);
 
         // Labels on paper
         AddTextRules(rules, BlankietStyleClass.PaperTitle, BlankietFonts.Heavy(ResCache, BlankietFonts.TitleSize), BlankietColors.Ink);
@@ -46,9 +47,13 @@ public sealed class BlankietSheetlet : Sheetlet<NanotrasenStylesheet>
         AddTextRules(rules, BlankietStyleClass.PaperFigure, BlankietFonts.Heavy(ResCache, BlankietFonts.AmountSize), BlankietColors.Ink);
 
         // Bank labels
-        AddTextRules(rules, BlankietStyleClass.Balance, BlankietFonts.Heavy(ResCache, BlankietFonts.AmountSize), BlankietColors.MoneyIn);
-        AddTextRules(rules, BlankietStyleClass.MoneyIn, BlankietFonts.Mono(ResCache), BlankietColors.MoneyIn);
-        AddTextRules(rules, BlankietStyleClass.MoneyOut, BlankietFonts.Mono(ResCache), BlankietColors.MoneyOut);
+        AddTextRules(rules, BlankietStyleClass.Balance, BlankietFonts.Heavy(ResCache, BlankietFonts.AmountSize), BlankietColors.BankText);
+        AddTextRules(rules, BlankietStyleClass.BankCardCaption, BlankietFonts.Text(ResCache, BlankietFonts.SmallSize), BlankietColors.BankCardMuted);
+        AddTextRules(rules, BlankietStyleClass.BankCardNumber, BlankietFonts.Figures(ResCache), BlankietColors.BankCardMuted);
+        AddTextRules(rules, BlankietStyleClass.BankCardName, BlankietFonts.Strong(ResCache), BlankietColors.BankText);
+        AddTextRules(rules, BlankietStyleClass.BankFigure, BlankietFonts.Figures(ResCache), BlankietColors.Text);
+        AddTextRules(rules, BlankietStyleClass.MoneyIn, BlankietFonts.Figures(ResCache), BlankietColors.MoneyIn);
+        AddTextRules(rules, BlankietStyleClass.MoneyOut, BlankietFonts.Figures(ResCache), BlankietColors.MoneyOut);
 
         AddFieldRules(rules);
         AddButtonRules(rules, BlankietStyleClass.ButtonPrimary, BlankietColors.Ink,
@@ -67,6 +72,7 @@ public sealed class BlankietSheetlet : Sheetlet<NanotrasenStylesheet>
             Rounded(BlankietColors.BankPressed),
             Rounded(Color.InterpolateBetween(BlankietColors.Desk, BlankietColors.Bank, 0.35f)));
         AddRowRules(rules);
+        AddTabRules(rules);
 
         return rules.ToArray();
     }
@@ -107,6 +113,31 @@ public sealed class BlankietSheetlet : Sheetlet<NanotrasenStylesheet>
             RowRule().PseudoPressed().Box(Row(BlankietColors.CardPressed, BlankietColors.Bank)),
             RowRule().PseudoDisabled().Box(Row(BlankietColors.Desk)),
         ]);
+    }
+
+    private void AddTabRules(List<StyleRule> rules)
+    {
+        var idle = TabBox(Color.Transparent);
+        var open = TabBox(BlankietColors.Bank);
+
+        rules.AddRange([
+            TabRule(false).MinHeight(ControlHeight),
+            TabRule(false).PseudoNormal().Box(idle).Modulate(Color.White),
+            TabRule(false).PseudoHovered().Box(idle).Modulate(Color.White),
+            TabRule(false).PseudoPressed().Box(idle).Modulate(Color.White),
+            TabRule(false).ParentOf(E<Label>()).Font(BlankietFonts.Strong(ResCache)).FontColor(BlankietColors.TextMuted),
+            TabRule(false).PseudoHovered().ParentOf(E<Label>()).FontColor(BlankietColors.Text),
+            TabRule(true).PseudoNormal().Box(open),
+            TabRule(true).PseudoHovered().Box(open),
+            TabRule(true).PseudoPressed().Box(open),
+            TabRule(true).ParentOf(E<Label>()).FontColor(BlankietColors.Text),
+        ]);
+    }
+
+    private static MutableSelectorElement TabRule(bool open)
+    {
+        var rule = E<Button>().Class(ContainerButton.StyleClassButton).Class(BlankietStyleClass.BankTab);
+        return open ? rule.Class(BlankietStyleClass.BankTabOpen) : rule;
     }
 
     private static MutableSelectorElement RowRule()
@@ -160,16 +191,33 @@ public sealed class BlankietSheetlet : Sheetlet<NanotrasenStylesheet>
         return box;
     }
 
-    private static StyleBoxRounded Card(Color border)
+    private static StyleBoxRounded BankCardBox()
     {
         var box = new StyleBoxRounded
         {
-            BackgroundColor = BlankietColors.Card,
-            BorderColor = border,
+            BackgroundColor = BlankietColors.BankCard,
+            BorderColor = BlankietColors.BankCardBorder,
             BorderThickness = 1,
+            Radius = 8,
         };
-        box.SetContentMarginOverride(StyleBox.Margin.Horizontal, 12);
-        box.SetContentMarginOverride(StyleBox.Margin.Vertical, 10);
+        box.SetContentMarginOverride(StyleBox.Margin.Horizontal, 16);
+        box.SetContentMarginOverride(StyleBox.Margin.Vertical, 12);
+        return box;
+    }
+
+    /// <summary>
+    /// A tab: no background, a 2 px line along the bottom, transparent unless the tab is open.
+    /// </summary>
+    private static StyleBoxFlat TabBox(Color underline)
+    {
+        var box = new StyleBoxFlat
+        {
+            BackgroundColor = Color.Transparent,
+            BorderColor = underline,
+            BorderThickness = new Thickness(0, 0, 0, 2),
+        };
+        box.SetContentMarginOverride(StyleBox.Margin.Horizontal, 8);
+        box.SetContentMarginOverride(StyleBox.Margin.Vertical, 4);
         return box;
     }
 

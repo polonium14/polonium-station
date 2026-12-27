@@ -1,0 +1,18 @@
+<PanelContainer
+    xmlns="https://spacestation14.io"
+    xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    xmlns:ui="clr-namespace:Content.Client._Polonium.GunDeathmatch.UI"
+    MouseFilter="Ignore">
+    <PanelContainer.PanelOverride>
+        <graphics:StyleBoxFlat BackgroundColor="#14161AE6" BorderColor="#8E2A2A" BorderThickness="1 2 1 1" />
+    </PanelContainer.PanelOverride>
+    <BoxContainer Orientation="Horizontal" Margin="16 12" SeparationOverride="16" MouseFilter="Ignore">
+        <ui:GunDeathmatchWeaponView Name="WeaponView" SetSize="96 72" Scale="3 3" Stretch="None" VerticalAlignment="Center" MouseFilter="Ignore" />
+        <BoxContainer Orientation="Vertical" VerticalAlignment="Center" MinWidth="240" SeparationOverride="2" MouseFilter="Ignore">
+            <Label Name="KillerLabel" StyleClasses="LabelHeading" />
+            <Label Name="WeaponLabel" />
+            <Label Name="HealthLabel" FontColorOverride="#FF9B7A" />
+            <Label Name="RespawnLabel" StyleClasses="LabelSubText" Margin="0 6 0 0" />
+        </BoxContainer>
+    </BoxContainer>
+</PanelContainer>

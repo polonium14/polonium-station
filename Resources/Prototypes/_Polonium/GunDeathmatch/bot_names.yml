@@ -1,0 +1,5 @@
+- type: localizedDataset
+  id: GunDeathmatchBotNames
+  values:
+    prefix: gun-deathmatch-bot-names-
+    count: 40

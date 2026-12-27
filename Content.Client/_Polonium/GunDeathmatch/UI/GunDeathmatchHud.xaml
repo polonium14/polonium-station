@@ -1,0 +1,30 @@
+<BoxContainer
+    xmlns="https://spacestation14.io"
+    xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    xmlns:ui="clr-namespace:Content.Client._Polonium.GunDeathmatch.UI"
+    Orientation="Vertical"
+    SeparationOverride="4"
+    MouseFilter="Ignore">
+    <PanelContainer Name="Panel" Access="Public" HorizontalAlignment="Center" MouseFilter="Ignore">
+        <BoxContainer Orientation="Horizontal" Margin="10 6" SeparationOverride="12" MouseFilter="Ignore">
+            <ui:GunDeathmatchWeaponView Name="WeaponView" SetSize="72 56" Scale="2 2" Stretch="None" VerticalAlignment="Center" MouseFilter="Ignore" />
+            <BoxContainer Orientation="Vertical" MinWidth="200" VerticalAlignment="Center" SeparationOverride="2" MouseFilter="Ignore">
+                <BoxContainer Orientation="Horizontal" MouseFilter="Ignore">
+                    <Label Name="LevelLabel" StyleClasses="LabelHeading" HorizontalExpand="True" />
+                    <Label Name="TimeLabel" StyleClasses="LabelHeading" Margin="16 0 0 0" />
+                </BoxContainer>
+                <Label Name="WeaponLabel" ClipText="True" MaxWidth="240" />
+                <ui:GunDeathmatchProgress Name="Progress" MinHeight="8" HorizontalExpand="True" Margin="0 2" />
+                <Label Name="PointsLabel" StyleClasses="LabelSubText" />
+            </BoxContainer>
+            <BoxContainer Name="NextBox" Orientation="Vertical" VerticalAlignment="Center" MinWidth="90" MouseFilter="Ignore">
+                <ui:GunDeathmatchWeaponView Name="NextView" SetSize="48 32" Scale="1 1" Stretch="None" HorizontalAlignment="Center" MouseFilter="Ignore" />
+                <Label Name="NextLabel" StyleClasses="LabelSubText" HorizontalAlignment="Center" />
+            </BoxContainer>
+        </BoxContainer>
+    </PanelContainer>
+    <BoxContainer Name="TeamsBox" Orientation="Vertical" HorizontalAlignment="Center" SeparationOverride="2" MouseFilter="Ignore" />
+    <Label Name="StandingLabel" HorizontalAlignment="Center" FontColorShadowOverride="#000000" ShadowOffsetXOverride="1" ShadowOffsetYOverride="1" />
+    <Label Name="BannerLabel" StyleClasses="LabelHeadingBigger" HorizontalAlignment="Center" Align="Center" FontColorShadowOverride="#000000" ShadowOffsetXOverride="2" ShadowOffsetYOverride="2" Visible="False" />
+    <Label Name="NoteLabel" StyleClasses="LabelHeading" HorizontalAlignment="Center" FontColorShadowOverride="#000000" ShadowOffsetXOverride="1" ShadowOffsetYOverride="1" Visible="False" />
+</BoxContainer>

@@ -2,3 +2,8 @@
   license: "CC-BY-NC-SA-4.0"
   copyright: "Made for Polonium Station by nikitosych"
   source: "https://github.com/polonium14/polonium-station"
+
+- files: ["blood_edge.swsl", "kill_feed_weapon.swsl"]
+  license: "CC-BY-SA-4.0"
+  copyright: "Made for Polonium Station by nikitosych"
+  source: "https://github.com/polonium14/polonium-station"

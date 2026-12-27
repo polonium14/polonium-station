@@ -368,6 +368,10 @@ public sealed partial class BodyDamageBridgeSystem : EntitySystem
         if (!TryComp<OrganComponent>(uid, out var organ) || organ.Body is not { } body)
             return;
 
+        // Polonium: some bodies carry the marker for good, and a second one cannot be added
+        if (HasComp<SkipDamageBridgeComponent>(body))
+            return;
+
         // try/finally because the marker suppresses all bridged damage while it's present - if
         // TryChangeDamage throws, a plain sequential RemComp would be skipped and this body would
         // silently stop receiving organ->mob damage for the rest of the round.

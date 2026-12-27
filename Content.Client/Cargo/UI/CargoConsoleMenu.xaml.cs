@@ -3,6 +3,8 @@ using Content.Client.Cargo.Systems;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Access.Systems; // Polonium
 using Content.Shared._Polonium.Cargo; // Polonium
+using Content.Client._Polonium.Economy; // Polonium
+using Content.Shared._Polonium.Economy; // Polonium
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
@@ -38,6 +40,7 @@ namespace Content.Client.Cargo.UI
         private readonly CargoPriceMultiplierSystem _priceMultiplier; // Polonium: per-round cargo price multipliers
         private readonly AccessReaderSystem _accessReader; // Polonium
         private readonly CargoAccountActionSystem _accountAction; // Polonium
+        private readonly AccountingConsoleSystem _accounting; // Polonium
         private EntityUid _console;
         private EntityUid? _station;
 
@@ -51,6 +54,25 @@ namespace Content.Client.Cargo.UI
         public event Action<ProtoId<CargoAccountPrototype>?, int>? OnAccountAction;
 
         public event Action<ButtonEventArgs>? OnToggleUnboundedLimit;
+
+        // Polonium: the accounts tab
+        /// <summary>
+        /// The user may now see the accounts tab, so they need its current state.
+        /// </summary>
+        public event Action? OnAccountsRefresh;
+
+        private bool _canUseAccounts;
+
+        /// <summary>
+        /// The cards the user carried when the last accounts state came.
+        /// </summary>
+        private readonly HashSet<EntityUid> _stateAccess = new();
+
+        /// <summary>
+        /// Seconds since the last access check, starting full so the first frame checks.
+        /// </summary>
+        private float _sinceAccessCheck = SharedAccountingConsoleSystem.AccessCheckInterval;
+        // Polonium end
 
         private readonly List<string> _categoryStrings = new();
         private string? _category;
@@ -67,6 +89,7 @@ namespace Content.Client.Cargo.UI
             _priceMultiplier = _entityManager.System<CargoPriceMultiplierSystem>(); // Polonium
             _accessReader = _entityManager.System<AccessReaderSystem>(); // Polonium
             _accountAction = _entityManager.System<CargoAccountActionSystem>(); // Polonium
+            _accounting = _entityManager.System<AccountingConsoleSystem>(); // Polonium
 
             _orderConsoleQuery = _entityManager.GetEntityQuery<CargoOrderConsoleComponent>();
             _bankQuery = _entityManager.GetEntityQuery<StationBankAccountComponent>();
@@ -76,6 +99,10 @@ namespace Content.Client.Cargo.UI
 
             TabContainer.SetTabTitle(0, Loc.GetString("cargo-console-menu-tab-title-orders"));
             TabContainer.SetTabTitle(1, Loc.GetString("cargo-console-menu-tab-title-funds"));
+            TabContainer.SetTabTitle(2, Loc.GetString("accounting-console-tab-title")); // Polonium
+            TabContainer.SetTabVisible(2, false); // Polonium
+            TabContainer.SetTabTitle(3, Loc.GetString("department-contracts-tab-title")); // Polonium
+            TabContainer.SetTabVisible(3, false); // Polonium
 
             ActionOptions.OnItemSelected += idx =>
             {
@@ -343,15 +370,68 @@ namespace Content.Client.Cargo.UI
             RightPart.Visible = orderConsole.Mode != CargoOrderConsoleMode.PrintSlip;
 
             // Polonium: the funds tab only for whoever may withdraw or transfer, the limit toggle only if someone may use it
+            AccountLimitToggleButton.Visible = orderConsole.RemoveLimitAccess.Count > 0;
+
+            _sinceAccessCheck += args.DeltaSeconds;
+            if (_sinceAccessCheck < SharedAccountingConsoleSystem.AccessCheckInterval)
+                return;
+
+            _sinceAccessCheck = 0;
+
             var canUseAccountActions = _player.LocalEntity is { } user
                                        && _accessReader.IsAllowed(user, _console)
                                        && _accountAction.CanUseAccountActions(user, (_console, orderConsole));
-            TabContainer.SetTabVisible(1, canUseAccountActions);
-            if (!canUseAccountActions && TabContainer.CurrentTab == 1)
-                TabContainer.CurrentTab = 0;
+            SetTabShown(1, canUseAccountActions);
 
-            AccountLimitToggleButton.Visible = orderConsole.RemoveLimitAccess.Count > 0;
+            // The accounts and contracts tabs for whoever manages the department's people: its head, the Head
+            // of Personnel and the Captain. The server sends the state only to them and checks every change.
+            var canUseAccounts = _player.LocalEntity is { } accountsUser
+                                 && _entityManager.TryGetComponent<AccountingConsoleComponent>(_console, out var accounting)
+                                 && accounting.Department != null
+                                 && _accounting.TryGetScope((_console, accounting), accountsUser, out _, out _);
+            // What they manage, which accounts are their own and which contracts they took follow the cards they
+            // carry, so another card needs a new state even when the tabs stay.
+            var refresh = _accounting.CarriedAccessDiffers(_player.LocalEntity, _stateAccess);
+            if (canUseAccounts != _canUseAccounts)
+            {
+                _canUseAccounts = canUseAccounts;
+                SetTabShown(2, canUseAccounts);
+                SetTabShown(3, canUseAccounts);
+                refresh = true;
+            }
+
+            if (canUseAccounts && refresh)
+                OnAccountsRefresh?.Invoke();
             // Polonium end
         }
+
+        // Polonium
+        /// <summary>
+        /// Shows a new state of the accounts and contracts tabs and remembers the cards it came with.
+        /// </summary>
+        public void UpdateAccountsState(AccountingConsoleUiState state)
+        {
+            _accounting.GetCarriedAccess(_player.LocalEntity, _stateAccess);
+            AccountsPanel.UpdateState(state);
+            ContractsPanel.UpdateState(state);
+        }
+
+        // Polonium
+        /// <summary>
+        /// Shows or hides a tab while the window is open. The tab bar is laid out only on measure, which changing
+        /// a tab's visibility doesn't trigger, so a tab that became visible stayed hidden until the window was reopened.
+        /// </summary>
+        private void SetTabShown(int tab, bool shown)
+        {
+            if (TabContainer.GetTabVisible(tab) == shown)
+                return;
+
+            TabContainer.SetTabVisible(tab, shown);
+            if (!shown && TabContainer.CurrentTab == tab)
+                TabContainer.CurrentTab = 0;
+
+            TabContainer.InvalidateMeasure();
+        }
+        // Polonium end
     }
 }

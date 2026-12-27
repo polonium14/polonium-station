@@ -1,0 +1,10 @@
+ent-ClothingUniformJumpsuitCentcomInspector = mundur Inspektora CD
+    .desc = Czarno-zielony mundur ze złotymi naramiennikami. Przed lotem wypolerowano na nim każdy guzik.
+ent-ClothingLongcoatCentComm = długi płaszcz CD
+    .desc = Dwurzędowy płaszcz w królewskiej zieleni ze złotymi zdobieniami, zaprojektowany dla przedstawicieli Centralnego Dowództwa. Jest dość solidny i trochę chroni przed żywiołami.
+ent-ClothingHandsGlovesCentComm = rękawiczki CD
+    .desc = Szmaragdowozielone rękawiczki z ładnym złotym wykończeniem.
+ent-ClothingHeadHelmetHardsuitCentcomm = hełm skafandra CD
+    .desc = Hełm skafandra ze złotą przyłbicą, wykonany dla urzędników Centralnego Dowództwa.
+ent-ClothingOuterHardsuitCentcomm = skafander CD
+    .desc = Ciemnozielony skafander ze złotymi naramiennikami. Dla urzędników, którzy często podróżują i nigdy nie walczą.

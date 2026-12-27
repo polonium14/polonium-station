@@ -35,6 +35,7 @@ public sealed partial class ChannelFilterPopup : Popup
         ChatChannel.Radio,
         ChatChannel.Notifications,
         ChatChannel.Popup, // WD EDIT - Log actions in chat: expose the Popup channel filter so the toggle renders and IsActive(Popup) works.
+        ChatChannel.Kills, // Polonium
         ChatChannel.LOOC,
         ChatChannel.OOC,
         ChatChannel.Dead,

@@ -1,0 +1,9 @@
+ent-CentcomInspectorPDA = PDA Inspektora CD
+    .desc = Ciemnozielone ze złotymi wykończeniami. Na jego widok cała załoga staje na baczność.
+ent-CentcomBodyguardPDA = { ent-ERTSecurityPDA }
+    .desc = { ent-ERTSecurityPDA.desc }
+    .suffix = Ochroniarz CD
+ent-CentcomInspectorIDCard = karta ID Inspektora CD
+    .desc = { ent-IDCardStandard.desc }
+ent-CentcomBodyguardIDCard = karta ID ochroniarza CD
+    .desc = { ent-IDCardStandard.desc }

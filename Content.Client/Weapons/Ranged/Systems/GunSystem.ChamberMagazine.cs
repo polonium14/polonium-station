@@ -42,6 +42,9 @@ public sealed partial class GunSystem
     {
         base.OnMagazineSlotChange(uid, component, args);
 
+        if (ChamberSlot == args.Container.ID) // Polonium
+            UpdateAmmoCount(uid, prediction: true);
+
         if (ChamberSlot != args.Container.ID || args is not EntRemovedFromContainerMessage removedArgs)
             return;
 

@@ -7,8 +7,10 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq; // Polonium
 using System.Numerics;
 using Content.Shared._Polonium.Projectiles;
+using Content.Shared._Polonium.Weapons.Hitscan;
 using Content.Shared._RMC14.Weapons.Ranged.Prediction;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Damage.Components;
@@ -50,7 +52,8 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
         var shooter = args.Shooter ?? args.Gun;
         var mapCords = _transform.ToMapCoordinates(args.FromCoordinates);
         var ray = new CollisionRay(mapCords.Position, args.ShotDirection, (int) ent.Comp.CollisionMask);
-        var rayCastResults = _physics.IntersectRay(mapCords.MapId, ray, ent.Comp.MaxDistance, shooter, false);
+        var rayCastResults = _physics.IntersectRay(mapCords.MapId, ray, ent.Comp.MaxDistance, shooter, false)
+            .Where(hit => !PassesThrough(hit.HitEntity, shooter)); // Polonium: some targets let the shooter's rays through
 
         var target = args.Target;
         var shotDirection = args.ShotDirection; // Polonium
@@ -102,6 +105,14 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
             var strikeEvent = new HitscanRaycastStrikeEvent { Data = data };
             RaiseLocalEvent(data.HitEntity.Value, ref strikeEvent);
         }
+    }
+
+    // Polonium
+    private bool PassesThrough(EntityUid target, EntityUid shooter)
+    {
+        var ev = new HitscanPassAttemptEvent(shooter);
+        RaiseLocalEvent(target, ref ev);
+        return ev.Passes;
     }
 
     /// <summary>

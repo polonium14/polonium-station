@@ -2,7 +2,7 @@
   id: GetmoreChocolateCorpInventory
   startingInventory:
     FoodSnackRaisins: 3
-    FoodSnackChocolate: 3
+    FoodSnackChocolateVended: 3 # Polonium: copy with a fixed cargo price, the cooked one sells for its reagents
     FoodSnackCnDs: 3
     FoodSnackPistachios: 3
     FoodSnackSus: 3

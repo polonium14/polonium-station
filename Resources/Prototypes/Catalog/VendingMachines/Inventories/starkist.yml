@@ -12,7 +12,7 @@
     # 🇵🇱 Polonium
     DrinkOranzadaFull: 2
   contrabandInventory:
-    FoodBurgerCarp: 2
+    FoodBurgerCarpVended: 2 # Polonium: copy with a fixed cargo price, the cooked one sells for its reagents
     DrinkChangelingStingCan: 2
   emaggedInventory:
     DrinkNukieCan: 2

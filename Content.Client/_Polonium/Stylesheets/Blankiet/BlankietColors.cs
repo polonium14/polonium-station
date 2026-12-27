@@ -50,7 +50,7 @@ public static class BlankietColors
 
     // Bank accents, for NanoBank: the same desk with deep blue in place of paper.
 
-    /// <summary>The bank's main buttons, section rules and the focused field.</summary>
+    /// <summary>The bank's main buttons, the open tab and the focused field.</summary>
     public static readonly Color Bank = Color.FromHex("#2753c4");
 
     public static readonly Color BankHovered = Color.FromHex("#3463da");
@@ -59,7 +59,16 @@ public static class BlankietColors
     /// <summary>Text on a deep blue button.</summary>
     public static readonly Color BankText = Color.FromHex("#f3f6ff");
 
-    /// <summary>The balance and money coming in.</summary>
+    /// <summary>The Nanotrasen bank card: the one rich surface of the bank screens.</summary>
+    public static readonly Color BankCard = Color.FromHex("#1c2b55");
+
+    /// <summary>Hairline around the bank card.</summary>
+    public static readonly Color BankCardBorder = Color.FromHex("#2f4378");
+
+    /// <summary>Captions and the account number on the bank card.</summary>
+    public static readonly Color BankCardMuted = Color.FromHex("#a9b6d8");
+
+    /// <summary>Money coming in.</summary>
     public static readonly Color MoneyIn = Color.FromHex("#4fd187");
 
     /// <summary>Money going out.</summary>

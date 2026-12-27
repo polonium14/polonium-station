@@ -1,0 +1,9 @@
+ent-BulletMagnumRubber = kula (.45 magnum gumowa)
+    .desc = { ent-BaseBullet.desc }
+ent-CartridgeMagnumRubber = nabój (.45 magnum gumowy)
+    .desc = Ciężki nabój magnum, używany głównie w rewolwerach. Gumowa kula zostawia siniaki i wyczerpuje cel, zamiast go zabić.
+ent-MagazineMagnumRubber = magazynek pistoletowy (.45 magnum gumowe)
+    .desc = Jednorzędowy magazynek na 7 nabojów do pistoletów dużego kalibru. Przeznaczony na gumową amunicję.
+ent-WeaponPistolN1984Rubber = { ent-WeaponPistolN1984 }
+    .desc = { ent-WeaponPistolN1984.desc }
+    .suffix = Gumowe

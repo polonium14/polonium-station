@@ -1,0 +1,162 @@
+- type: startingGear
+  id: GunDeathmatchGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitOperative
+    shoes: ClothingShoesBootsCombat
+    gloves: ClothingHandsGlovesCombat
+    belt: ClothingBeltGunDeathmatchSyndicate
+    id: GunDeathmatchSyndicatePDA
+
+- type: entity
+  parent: SyndiOperativePDA
+  id: GunDeathmatchSyndicatePDA
+  categories: [ HideSpawnMenu ]
+  suffix: Gun Deathmatch
+  components:
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingBeltBase
+  id: ClothingBeltGunDeathmatchSyndicate
+  categories: [ HideSpawnMenu ]
+  name: chest rig
+  description: A set of tactical webbing of the Syndicate. The pockets are sewn shut.
+  suffix: Gun Deathmatch
+  components:
+  - type: Sprite
+    sprite: Clothing/Belt/militarywebbing.rsi
+  - type: Clothing
+    sprite: Clothing/Belt/militarywebbing.rsi
+  - type: Unremoveable
+
+- type: startingGear
+  id: GunDeathmatchJsrGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitERTLeader
+    outerClothing: ClothingOuterGunDeathmatchJsr
+    head: ClothingHeadGunDeathmatchJsr
+    shoes: ClothingShoesBootsCombat
+    gloves: ClothingHandsGlovesCombat
+    belt: ClothingBeltGunDeathmatchJsr
+    id: GunDeathmatchJsrPDA
+
+- type: entity
+  parent: ERTLeaderPDA
+  id: GunDeathmatchJsrPDA
+  categories: [ HideSpawnMenu ]
+  suffix: Gun Deathmatch
+  components:
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingBeltBase
+  id: ClothingBeltGunDeathmatchJsr
+  categories: [ HideSpawnMenu ]
+  name: ERT chest rig
+  description: A set of tactical webbing of an Emergency Response Team. The pockets are sewn shut.
+  suffix: Gun Deathmatch
+  components:
+  - type: Sprite
+    sprite: Clothing/Belt/militarywebbingert.rsi
+  - type: Clothing
+    sprite: Clothing/Belt/militarywebbingert.rsi
+  - type: Unremoveable
+
+# Only the looks of the real suit, so that both teams are equally tough and fast.
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterGunDeathmatchJsr
+  categories: [ HideSpawnMenu ]
+  name: ERT training suit
+  description: Looks like the hardsuit of an ERT leader, but there is no armour inside.
+  suffix: Gun Deathmatch
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Hardsuits/ERTSuits/ertleader.rsi
+  - type: Clothing
+    sprite: Clothing/OuterClothing/Hardsuits/ERTSuits/ertleader.rsi
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadGunDeathmatchJsr
+  categories: [ HideSpawnMenu ]
+  name: ERT training helmet
+  description: Looks like the helmet of an ERT leader, but it would not stop a thing.
+  suffix: Gun Deathmatch
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Hardsuits/ERThelmets/ertleader.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: Clothing/Head/Hardsuits/ERThelmets/ertleader.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-head
+      - state: equipped-head-unshaded
+        shader: unshaded
+  - type: HideLayerClothing
+    slots:
+    - Hair
+    - Snout
+    - HeadTop
+    - HeadSide
+    - FacialHair
+  - type: Unremoveable
+
+- type: entity
+  parent: Clothing
+  id: ClothingNeckGunDeathmatchVest
+  categories: [ HideSpawnMenu ]
+  name: heavy vest
+  description: Thick plates that stop part of every bullet and beam. Anti-materiel rounds and knives do not care.
+  suffix: Gun Deathmatch
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Vests/mercwebvest.rsi
+    state: icon
+  - type: Clothing
+    sprite: Clothing/OuterClothing/Vests/mercwebvest.rsi
+    slots:
+    - neck
+    clothingVisuals:
+      neck:
+      - state: equipped-OUTERCLOTHING
+    equipSound: /Audio/Items/belt_equip.ogg
+  - type: Armor
+    modifiers:
+      # On top of what everyone has: 45% of bullets and 35% of heat in total.
+      coefficients:
+        Piercing: 0.786
+        Heat: 0.8125
+  - type: Unremoveable
+
+- type: entity
+  id: PickupGunDeathmatchVest
+  categories: [ HideSpawnMenu ]
+  name: heavy vest
+  description: Touch it to put it on. It stays on until death, and nobody can wear two.
+  components:
+  - type: GunDeathmatchPickup
+    clothing: ClothingNeckGunDeathmatchVest
+    slot: neck
+  - type: Clickable
+  - type: Sprite
+    sprite: _Polonium/Objects/Misc/gun_deathmatch_pickup.rsi
+    drawdepth: Items
+    layers:
+    - state: vest
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      pickup:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        hard: false
+        mask:
+        - MobLayer

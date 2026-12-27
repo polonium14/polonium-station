@@ -30,7 +30,7 @@ Możesz ustawić preferencje pracy w lobby. Nie [color=#e8c878]gwarantuje[/color
 Najpierw masz szansę na pracę o wysokim priorytecie, potem średnim, a na końcu niskim.
 Możesz także wybrać opcję automatycznego dołączenia do rundy jako pasażer lub powrotu do lobby, jeśli nie zostaniesz wybrany do żadnej z preferowanych prac.
 
-  Wszystkie stanowiska dowódcze są losowane najpierw, niezależnie od priorytetu. Na przykład, jeśli wybierzesz Chemika na wysokim i Kapitana na niskim, Kapitan zostanie wylosowany najpierw. Jeśli nie chcesz grać w dowództwie, ustaw wszystkie role dowódcze na "Brak"!
+  Stanowiska dowódcze mają pierwszeństwo tylko wśród prac o tym samym priorytecie. Na przykład, jeśli wybierzesz Chemika na wysokim i Kapitana na niskim, zostaniesz Chemikiem, o ile wystarczy miejsc. Jeśli Chemika i Kapitana ustawisz na średnim, Kapitan zostanie wylosowany najpierw. Jeśli w ogóle nie chcesz grać w dowództwie, ustaw wszystkie role dowódcze na "Brak"!
 
   Antagoniści są wybierani przed dowództwem. Jeśli zostaniesz wybrany jako antagonista, ale masz Kapitana na wysokim priorytecie, pojawisz się jako asystent z rolą antagonisty.
 

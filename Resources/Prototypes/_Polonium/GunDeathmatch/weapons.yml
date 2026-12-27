@@ -1,0 +1,182 @@
+- type: entity
+  parent: WeaponLauncherChinaLake
+  id: WeaponLauncherChinaLakeGunDeathmatch
+  categories: [ HideSpawnMenu ]
+  suffix: Gun Deathmatch
+  components:
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - Grenade
+    capacity: 3
+    proto: GrenadeGunDeathmatch
+    soundInsert:
+      path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+
+- type: entity
+  parent: WeaponLauncherHydraLethal
+  id: WeaponLauncherHydraGunDeathmatch
+  categories: [ HideSpawnMenu ]
+  suffix: Gun Deathmatch
+  components:
+  - type: RevolverAmmoProvider
+    proto: GrenadeGunDeathmatch
+
+- type: entity
+  parent: GrenadeFrag
+  id: GrenadeGunDeathmatch
+  categories: [ HideSpawnMenu ]
+  suffix: Gun Deathmatch
+  components:
+  - type: CartridgeAmmo
+    proto: BulletGrenadeGunDeathmatch
+
+- type: entity
+  parent: BaseBulletTrigger
+  id: BulletGrenadeGunDeathmatch
+  categories: [ HideSpawnMenu ]
+  name: frag grenade
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+    - state: grenade
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: Transparent
+    totalIntensity: 120
+    intensitySlope: 5
+    maxIntensity: 9
+    maxTileBreak: 0
+    canCreateVacuum: false
+  - type: ExplosionEffect
+
+- type: entity
+  parent: WeaponLauncherRocket
+  id: WeaponLauncherRocketGunDeathmatch
+  categories: [ HideSpawnMenu ]
+  suffix: Gun Deathmatch
+  components:
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - CartridgeRocket
+    proto: CartridgeRocketGunDeathmatch
+    capacity: 1
+    soundInsert:
+      path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+
+- type: entity
+  parent: CartridgeRocket
+  id: CartridgeRocketGunDeathmatch
+  categories: [ HideSpawnMenu ]
+  suffix: Gun Deathmatch
+  components:
+  - type: CartridgeAmmo
+    proto: BulletRocketGunDeathmatch
+    deleteOnSpawn: true
+
+- type: entity
+  parent: BulletRocket
+  id: BulletRocketGunDeathmatch
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Explosive
+    explosionType: Transparent
+    maxIntensity: 40
+    intensitySlope: 6
+    totalIntensity: 200
+    maxTileBreak: 0
+    canCreateVacuum: false
+
+- type: entity
+  parent: WeaponSniperHristov
+  id: WeaponSniperHristovGunDeathmatch
+  categories: [ HideSpawnMenu ]
+  suffix: Gun Deathmatch
+  components:
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - CartridgeAntiMateriel
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/sf_rifle_cock.ogg
+      params:
+        variation: 0.075
+    capacity: 5
+    proto: CartridgeAntiMaterielGunDeathmatch
+  - type: SpeedModifiedOnWield
+    walkModifier: 0.6
+    sprintModifier: 0.6
+
+- type: entity
+  parent: WeaponAMRShenzhen
+  id: WeaponAMRShenzhenGunDeathmatch
+  categories: [ HideSpawnMenu ]
+  suffix: Gun Deathmatch
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeAntiMaterielGunDeathmatch
+  - type: SpeedModifiedOnWield
+    walkModifier: 0.6
+    sprintModifier: 0.6
+
+- type: entity
+  parent: WeaponPistolFlintlock
+  id: WeaponPistolFlintlockGunDeathmatch
+  categories: [ HideSpawnMenu ]
+  suffix: Gun Deathmatch
+  components:
+  - type: UseDelay
+    delay: 4
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - CartridgeAntiMateriel
+    proto: CartridgeAntiMaterielGunDeathmatch
+
+- type: entity
+  parent: Musket
+  id: MusketGunDeathmatch
+  categories: [ HideSpawnMenu ]
+  suffix: Gun Deathmatch
+  components:
+  - type: Wieldable
+    unwieldOnUse: false
+    useDelayOnWield: false
+  - type: UseDelay
+    delay: 4
+  - type: BallisticAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/MagOut/revolver_magout.ogg
+      params:
+        variation: 0.075
+    whitelist:
+      tags:
+      - CartridgeAntiMateriel
+    capacity: 1
+    proto: CartridgeAntiMaterielGunDeathmatch
+
+- type: entity
+  parent: CartridgeAntiMateriel
+  id: CartridgeAntiMaterielGunDeathmatch
+  categories: [ HideSpawnMenu ]
+  suffix: Gun Deathmatch
+  components:
+  - type: CartridgeAmmo
+    proto: BulletAntiMaterielGunDeathmatch
+
+- type: entity
+  parent: BaseBullet
+  id: BulletAntiMaterielGunDeathmatch
+  categories: [ HideSpawnMenu ]
+  name: bullet (.60 anti-materiel)
+  components:
+  - type: ProjectileTracer
+    length: 4
+    width: 0.1
+  - type: Projectile
+    ignoreResistances: true
+    damage:
+      types:
+        Piercing: 75
