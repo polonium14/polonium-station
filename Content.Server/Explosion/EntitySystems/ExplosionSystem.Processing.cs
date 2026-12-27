@@ -456,6 +456,10 @@ public sealed partial class ExplosionSystem
                 if (!_damageableQuery.TryComp(entity, out var damageable))
                     continue;
 
+                // Polonium: names the cause before the damage can kill, for the Gun Deathmatch scoring
+                var explosionHitting = new Content.Server._Polonium.Explosion.ExplosionHittingEvent(cause);
+                RaiseLocalEvent(entity, ref explosionHitting);
+
                 // TODO EXPLOSIONS turn explosions into entities, and pass the the entity in as the damage origin.
                 // Polonium: the damage dealt is reported, so an explosion can tear a limb off; see ExplosionDismembermentSystem
                 var explosionHit = new Content.Server._Polonium.Body.ExplosionHitEvent(_damageableSystem.ChangeDamage((entity, damageable), damage));

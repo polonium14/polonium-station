@@ -369,7 +369,8 @@ namespace Content.Server.Voting.Managers
                 var ticker = _entityManager.EntitySysManager.GetEntitySystem<ServerGameTicker>();
                 if (ticker.CanUpdateMap())
                 {
-                    if (_gameMapManager.TrySelectMap(picked.ID))
+                    // Polonium: a mode with maps of its own may have been chosen since the vote started
+                    if (ticker.IsMapEligible(picked) && _gameMapManager.TrySelectMap(picked.ID))
                     {
                         ticker.UpdateInfoText();
                     }

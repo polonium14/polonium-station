@@ -1,0 +1,59 @@
+// Blood that comes in from the edges of the view, in the pixels of the game. The middle always stays clear.
+
+light_mode unshaded;
+
+uniform highp float strength;
+// Size of a pixel of the game on the screen.
+uniform highp float pixel;
+
+const highp float TONES = 8.0;
+
+highp float hash(highp vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+highp float noise(highp vec2 p) {
+    // Turned, so that its cells do not line up with the screen.
+    p = vec2(p.x * 0.8 + p.y * 0.6, p.y * 0.8 - p.x * 0.6);
+    highp vec2 cell = floor(p);
+    highp vec2 f = fract(p);
+    f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+    highp float top = mix(hash(cell), hash(cell + vec2(1.0, 0.0)), f.x);
+    highp float bottom = mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0, 1.0)), f.x);
+    return mix(top, bottom, f.y);
+}
+
+highp float bayer(highp vec2 p) {
+    p = floor(p);
+    return fract(p.x * 0.5 + p.y * p.y * 0.75);
+}
+
+highp float tone(highp float value, highp float dither) {
+    return clamp(floor(value * TONES + dither + 0.5), 0.0, TONES) / TONES;
+}
+
+void fragment() {
+    highp float size = max(pixel, 1.0);
+    highp vec2 spot = floor(FRAGCOORD.xy / size);
+    highp vec2 uv = (spot + 0.5) * size * SCREEN_PIXEL_SIZE;
+    highp float dither = bayer(spot * 0.5) * 0.25 + bayer(spot) - 0.47;
+
+    highp vec2 side = abs(uv * 2.0 - 1.0);
+    highp vec2 power = side * side;
+    power *= power;
+    // A rounded rectangle follows a wide screen better than a circle.
+    highp float reach = sqrt(sqrt(power.x + power.y));
+
+    highp vec2 p = vec2(uv.x * SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x, uv.y);
+    highp float ragged = noise(p * 7.0) * 0.5 + noise(p * 17.0 + vec2(9.0, 4.0)) * 0.32 + noise(p * 41.0 + vec2(3.0, 8.0)) * 0.18 - 0.5;
+    highp float depth = clamp((reach + ragged * 0.3 - mix(0.96, 0.7, strength)) / 0.34, 0.0, 1.0);
+    highp float blood = tone(depth, dither);
+
+    // The view may end before the screen does, so the blood runs into the black around it.
+    highp float fade = tone(clamp((max(side.x, side.y) - 0.76) / 0.2, 0.0, 1.0), dither);
+    highp float shade = fade * min(depth * 3.0, 1.0) * min(strength * 1.4, 1.0);
+
+    highp vec3 color = mix(vec3(0.50, 0.03, 0.04), vec3(0.14, 0.0, 0.01), blood) * (1.0 - fade);
+    COLOR = zFromSrgb(vec4(color, 1.0));
+    COLOR.a = max(blood * min(strength * 3.0, 0.45 + 0.45 * strength), shade);
+}

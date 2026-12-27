@@ -7,6 +7,7 @@ using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Client._ES.PainFlash;
@@ -17,6 +18,9 @@ public sealed partial class ESPainFlashSystem : ESSharedPainFlashSystem
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IOverlayManager _overlayManager = default!;
+    [Dependency] private IPrototypeManager _proto = default!; // Polonium
+
+    private static readonly ProtoId<ShaderPrototype> Shader = "PoloniumBloodEdge"; // Polonium
 
     private ESPainFlashOverlay _overlay = default!;
 
@@ -38,7 +42,7 @@ public sealed partial class ESPainFlashSystem : ESSharedPainFlashSystem
 
         _config.OnValueChanged(CCVars.ReducedMotion, b => { _reducedMotion = b; }, invokeImmediately: true);
 
-        _overlay = new();
+        _overlay = new(_proto.Index(Shader).InstanceUnique()); // Polonium: shader
     }
 
     private void OnPlayerAttached(Entity<ESPainFlashComponent> ent, ref LocalPlayerAttachedEvent args)
