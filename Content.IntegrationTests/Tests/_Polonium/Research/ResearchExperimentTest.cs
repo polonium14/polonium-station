@@ -36,6 +36,8 @@ public sealed class ResearchExperimentTest : GameTest
     private static readonly EntProtoId HumanCorpseProto = "SalvageHumanCorpse";
     private static readonly EntProtoId SupermatterProto = "Supermatter";
     private static readonly EntProtoId TableProto = "Table";
+    private static readonly ProtoId<ResearchExperimentPrototype> Guns = "Guns";
+    private static readonly ProtoId<ResearchExperimentPrototype> SecurityGear = "SecurityGear";
     private const int PlentyOfPoints = 10_000_000;
     private const int MaxAttempts = 100; // Experiments are random, so some tests try servers until one has what they need
 
@@ -451,8 +453,8 @@ public sealed class ResearchExperimentTest : GameTest
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
-            var guns = SProtoMan.Index<ResearchExperimentPrototype>("Guns");
-            var gear = SProtoMan.Index<ResearchExperimentPrototype>("SecurityGear");
+            var guns = SProtoMan.Index(Guns);
+            var gear = SProtoMan.Index(SecurityGear);
             Assert.Multiple(() =>
             {
                 Assert.That(Fits(guns, "WeaponWaterPistol"), Is.False);
