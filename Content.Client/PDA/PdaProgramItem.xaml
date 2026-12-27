@@ -1,5 +1,6 @@
 ﻿<ContainerButton HorizontalExpand="True" MinHeight="60" Margin="4"
                  xmlns:pda="clr-namespace:Content.Client.PDA"
+                 xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                  xmlns="https://spacestation14.io">
     <PanelContainer Name="Panel"/>
     <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True">
@@ -9,7 +10,10 @@
         <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True">
             <Label Name="ProgramName" VerticalExpand="True" />
             <BoxContainer HorizontalExpand="True" SetHeight="28" Margin="0 0 4 4">
-                <BoxContainer HorizontalExpand="True" />
+                <!-- Polonium: program size, and uninstalling asks for confirmation because it deletes the program's data -->
+                <Label Name="SizeLabel" HorizontalExpand="True" StyleClasses="LabelSubText"/>
+                <controls:ConfirmButton Name="UninstallButton" Visible="False" SetWidth="90" HorizontalAlignment="Right" VerticalExpand="True"/>
+                <!-- Polonium end -->
                 <Button Name="InstallButton" Visible="False" SetWidth="90" HorizontalAlignment="Right" VerticalExpand="True"></Button>
             </BoxContainer>
         </BoxContainer>

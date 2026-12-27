@@ -1,4 +1,5 @@
 using Content.Client.CartridgeLoader;
+using Content.Shared._Polonium.PdaApps;
 using Content.Shared._Polonium.Tutorial.Components;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.Containers.ItemSlots;
@@ -57,6 +58,13 @@ namespace Content.Client.PDA
             {
                 SendPredictedMessage(new ItemSlotButtonPressedEvent(PdaComponent.PdaPaiSlotId));
             };
+
+            // Polonium: memory cards
+            _menu.EjectMemoryButton.OnPressed += _ =>
+            {
+                SendPredictedMessage(new ItemSlotButtonPressedEvent(PdaMemorySlotComponent.SlotId, tryInsert: false));
+            };
+            // Polonium end
 
             _menu.ActivateMusicButton.OnPressed += _ =>
             {
@@ -139,7 +147,25 @@ namespace Content.Client.PDA
         protected override void UpdateAvailablePrograms(List<(EntityUid, CartridgeComponent)> programs)
         {
             _menu?.UpdateAvailablePrograms(programs);
+            UpdateMemory(); // Polonium
         }
+
+        // Polonium: PDA memory
+        private void UpdateMemory()
+        {
+            if (_menu == null)
+                return;
+
+            var loader = EntMan.System<CartridgeLoaderSystem>();
+            var memory = EntMan.System<PdaMemorySystem>();
+            var hasCard = memory.HasCard(Owner);
+            var canRemove = memory.CanRemoveCard(Owner);
+            _menu.MemoryBar.SetMemory(loader.UsedDiskSpace(Owner), loader.GetDiskSpace(Owner));
+            _menu.EjectMemoryButton.Visible = hasCard;
+            _menu.EjectMemoryButton.Disabled = !canRemove;
+            _menu.EjectMemoryButton.ToolTip = hasCard && !canRemove ? Loc.GetString("pda-memory-eject-blocked") : null;
+        }
+        // Polonium end
 
         private PdaBorderColorComponent? GetBorderColorComponent()
         {

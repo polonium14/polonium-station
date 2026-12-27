@@ -1,6 +1,7 @@
 <pda:PdaWindow  xmlns="https://spacestation14.io"
                 xmlns:pda="clr-namespace:Content.Client.PDA"
                 xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                xmlns:apps="clr-namespace:Content.Client._Polonium.PdaApps"
                 MinSize="576 450"
                 SetSize="576 450">
     <!-- This: (Margin="1 1 3 0") is necessary so the navigation bar doesn't sticks into the black content border. -->
@@ -47,14 +48,22 @@
                 <RichTextLabel Name="StationAlertLevelInstructions" Access="Public"/>
             </ContainerButton>
         </BoxContainer>
-        <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="True">
-            <GridContainer VerticalExpand="True"
-                           HorizontalExpand="True"
-                           MinSize="50 50"
-                           Name="ProgramList"
-                           Margin="4"
-                           Columns="2" />
-        </ScrollContainer>
+        <!-- Polonium: PDA memory above the program list -->
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="8 4 8 0">
+                <apps:PdaMemoryBar Name="MemoryBar" Access="Public"/>
+                <Button Name="EjectMemoryButton" Access="Public" Text="{Loc 'pda-memory-eject-button'}" Margin="8 0 0 0"/>
+            </BoxContainer>
+            <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="True">
+                <GridContainer VerticalExpand="True"
+                               HorizontalExpand="True"
+                               MinSize="50 50"
+                               Name="ProgramList"
+                               Margin="4"
+                               Columns="2" />
+            </ScrollContainer>
+        </BoxContainer>
+        <!-- Polonium end -->
         <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="True">
             <BoxContainer Orientation="Vertical"
                           VerticalExpand="True"

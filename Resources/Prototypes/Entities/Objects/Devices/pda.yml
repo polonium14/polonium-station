@@ -146,6 +146,17 @@
       whitelist:
         components:
         - IdCard
+  # Polonium: memory card
+  - type: PdaMemorySlot
+    slot:
+      name: pda-memory-slot
+      ejectSound: /Audio/Machines/id_swipe.ogg
+      insertSound: /Audio/Machines/id_insert.ogg
+      insertOnInteract: false # swapping needs its own checks
+      whitelist:
+        components:
+        - PdaMemoryCard
+  # Polonium end
   - type: PdaVisuals
   - type: Item
     size: Small
@@ -154,6 +165,7 @@
       PDA-id: !type:ContainerSlot {}
       PDA-pen: !type:ContainerSlot {}
       PDA-pai: !type:ContainerSlot {}
+      PDA-memory: !type:ContainerSlot {} # Polonium: memory card
       Cartridge-Slot: !type:ContainerSlot {}
       preinstalled-program-container: !type:Container
       removable-program-container: !type:Container
@@ -194,11 +206,8 @@
       preinstalled-program-container: !type:AllSelector
         children:
         - id: CrewManifestCartridge
-        - id: NotekeeperCartridge
-        - id: NanoTaskCartridge
-        - id: NewsReaderCartridge
-        - id: LogiAppCartridge # Polonium: parcel notifications
         - id: NanoBankCartridge # Polonium: personal bank account
+        - id: AppStoreCartridge # Polonium: downloads the other programs
   - type: ActivatableUI
     key: enum.PdaUiKey.Key
     singleUser: true
@@ -263,12 +272,11 @@
       preinstalled-program-container: !type:AllSelector
         children:
         - id: CrewManifestCartridge
-        - id: NotekeeperCartridge
-        - id: NanoTaskCartridge
-        - id: NewsReaderCartridge
-        - id: WantedListCartridge
-        - id: LogiAppCartridge # Polonium: parcel notifications
         - id: NanoBankCartridge # Polonium: personal bank account
+        - id: AppStoreCartridge # Polonium: downloads the other programs
+      removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
+        children:
+        - id: WantedListCartridge
         - id: FinesCartridge # Polonium: Security issues fines
 
 - type: entity
@@ -281,12 +289,11 @@
       preinstalled-program-container: !type:AllSelector
         children:
         - id: CrewManifestCartridge
-        - id: NotekeeperCartridge
-        - id: NanoTaskCartridge
-        - id: NewsReaderCartridge
-        - id: MedTekCartridge
-        - id: LogiAppCartridge # Polonium: parcel notifications
         - id: NanoBankCartridge # Polonium: personal bank account
+        - id: AppStoreCartridge # Polonium: downloads the other programs
+      removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
+        children:
+        - id: MedTekCartridge
 
 - type: entity
   parent: BasePDA
@@ -547,9 +554,8 @@
       preinstalled-program-container: !type:AllSelector
         children:
         - id: CrewManifestCartridge
-        - id: NewsReaderCartridge
-        - id: LogiAppCartridge # Polonium: parcel notifications
         - id: NanoBankCartridge # Polonium: personal bank account
+        - id: AppStoreCartridge # Polonium: downloads the other programs
   - type: PermanentStatusEffects # for random sentience event
     statusEffects:
     - TraitStatusEffectMuted
@@ -589,6 +595,8 @@
   id: QuartermasterPDA
   description: PDA for the guy that orders the guns.
   components:
+  - type: CartridgeLoader
+    diskSpace: 200 # Polonium: more memory for command and roles with more programs
   - type: Pda
     id: QuartermasterIDCard
     penSlot:
@@ -612,12 +620,11 @@
       preinstalled-program-container: !type:AllSelector
         children:
         - id: CrewManifestCartridge
-        - id: NotekeeperCartridge
-        - id: NanoTaskCartridge
-        - id: NewsReaderCartridge
-        - id: AstroNavCartridge
-        - id: LogiAppCartridge # Polonium: parcel notifications
         - id: NanoBankCartridge # Polonium: personal bank account
+        - id: AppStoreCartridge # Polonium: downloads the other programs
+      removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
+        children:
+        - id: AstroNavCartridge
 
 - type: entity
   parent: BasePDA
@@ -660,12 +667,11 @@
       preinstalled-program-container: !type:AllSelector
         children:
         - id: CrewManifestCartridge
-        - id: NotekeeperCartridge
-        - id: NanoTaskCartridge
-        - id: NewsReaderCartridge
-        - id: AstroNavCartridge
-        - id: LogiAppCartridge # Polonium: parcel notifications
         - id: NanoBankCartridge # Polonium: personal bank account
+        - id: AppStoreCartridge # Polonium: downloads the other programs
+      removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
+        children:
+        - id: AstroNavCartridge
 
 - type: entity
   parent: BasePDA
@@ -779,6 +785,8 @@
   name: captain PDA
   description: Surprisingly no different from your PDA.
   components:
+  - type: CartridgeLoader
+    diskSpace: 200 # Polonium: more memory for command and roles with more programs
   - type: Pda
     id: CaptainIDCard
     penSlot:
@@ -803,6 +811,8 @@
   name: head of personnel PDA
   description: Looks like it's been chewed on.
   components:
+  - type: CartridgeLoader
+    diskSpace: 200 # Polonium: more memory for command and roles with more programs
   - type: Pda
     id: HoPIDCard
     penSlot:
@@ -828,6 +838,8 @@
   name: chief engineer PDA
   description: Looks like it's barely been used.
   components:
+  - type: CartridgeLoader
+    diskSpace: 200 # Polonium: more memory for command and roles with more programs
   - type: Pda
     id: CEIDCard
     penSlot:
@@ -872,6 +884,8 @@
   name: chief medical officer PDA
   description: Extraordinarily shiny and sterile.
   components:
+  - type: CartridgeLoader
+    diskSpace: 200 # Polonium: more memory for command and roles with more programs
   - type: Pda
     id: CMOIDCard
     penSlot:
@@ -969,6 +983,8 @@
   name: research director PDA
   description: It appears surprisingly ordinary.
   components:
+  - type: CartridgeLoader
+    diskSpace: 200 # Polonium: more memory for command and roles with more programs
   - type: Pda
     id: RDIDCard
     penSlot:
@@ -1033,6 +1049,8 @@
   name: head of security PDA
   description: Whosoever bears this PDA is the law.
   components:
+  - type: CartridgeLoader
+    diskSpace: 200 # Polonium: more memory for command and roles with more programs
   - type: Pda
     id: HoSIDCard
     penSlot:
@@ -1056,13 +1074,12 @@
       preinstalled-program-container: !type:AllSelector
         children:
         - id: CrewManifestCartridge
-        - id: NotekeeperCartridge
-        - id: NanoTaskCartridge
-        - id: NewsReaderCartridge
+        - id: NanoBankCartridge # Polonium: personal bank account
+        - id: AppStoreCartridge # Polonium: downloads the other programs
+      removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
+        children:
         - id: WantedListCartridge
         - id: LogProbeCartridge
-        - id: LogiAppCartridge # Polonium: parcel notifications
-        - id: NanoBankCartridge # Polonium: personal bank account
         - id: FinesCartridge # Polonium: Security issues fines
 
 - type: entity
@@ -1108,6 +1125,8 @@
   name: CentComm PDA
   description: Light green sign of walking bureaucracy.
   components:
+  - type: CartridgeLoader
+    diskSpace: null # Polonium: unlimited memory
   - type: Pda
     id: CentcomIDCard
     penSlot:
@@ -1140,6 +1159,7 @@
         - id: PlantScanCartridge # Mira Sector
         - id: LogiAppCartridge # Polonium: parcel notifications
         - id: NanoBankCartridge # Polonium: personal bank account
+        - id: AppStoreCartridge # Polonium: downloads the other programs
 
 - type: entity
   parent: CentcomPDA
@@ -1172,6 +1192,7 @@
         - id: PlantScanCartridge # Mira Sector
         - id: LogiAppCartridge # Polonium: parcel notifications
         - id: NanoBankCartridge # Polonium: personal bank account
+        - id: AppStoreCartridge # Polonium: downloads the other programs
   - type: Tag #  Ignore Chameleon tags
     tags:
     - DoorBumpOpener
@@ -1298,10 +1319,13 @@
     containers:
       preinstalled-program-container: !type:AllSelector
         children:
+        - id: NanoBankCartridge # Polonium: personal bank account
+        - id: AppStoreCartridge # Polonium: downloads the other programs
+      removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
+        children:
         - id: NotekeeperCartridge
         - id: NanoTaskCartridge
         - id: LogiAppCartridge # Polonium: parcel notifications
-        - id: NanoBankCartridge # Polonium: personal bank account
 
 - type: entity
   parent: [ SyndiPDA, BaseSyndicateContraband ]
@@ -1338,11 +1362,14 @@
     containers:
       preinstalled-program-container: !type:AllSelector
         children:
+        - id: NanoBankCartridge # Polonium: personal bank account
+        - id: AppStoreCartridge # Polonium: downloads the other programs
+      removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
+        children:
         - id: NotekeeperCartridge
         - id: NanoTaskCartridge
         - id: MedTekCartridge
         - id: LogiAppCartridge # Polonium: parcel notifications
-        - id: NanoBankCartridge # Polonium: personal bank account
 
 - type: entity
   parent: [ SyndiOperativePDA, BaseSyndicateContraband ]
@@ -1367,6 +1394,8 @@
   suffix: Leader
   description: Red for firepower.
   components:
+  - type: CartridgeLoader
+    diskSpace: null # Polonium: unlimited memory
   - type: Pda
     id: ERTLeaderIDCard
   - type: Appearance
@@ -1395,6 +1424,7 @@
         - id: PlantScanCartridge # Mira Sector
         - id: LogiAppCartridge # Polonium: parcel notifications
         - id: NanoBankCartridge # Polonium: personal bank account
+        - id: AppStoreCartridge # Polonium: downloads the other programs
 
 - type: entity
   parent: ERTLeaderPDA
@@ -1564,6 +1594,8 @@
   name: detective PDA
   description: Smells like rain... pouring down the rooftops...
   components:
+  - type: CartridgeLoader
+    diskSpace: 200 # Polonium: more memory for command and roles with more programs
   - type: Pda
     id: DetectiveIDCard
   - type: Appearance
@@ -1580,13 +1612,12 @@
       preinstalled-program-container: !type:AllSelector
         children:
         - id: CrewManifestCartridge
-        - id: NotekeeperCartridge
-        - id: NanoTaskCartridge
-        - id: NewsReaderCartridge
+        - id: NanoBankCartridge # Polonium: personal bank account
+        - id: AppStoreCartridge # Polonium: downloads the other programs
+      removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
+        children:
         - id: WantedListCartridge
         - id: LogProbeCartridge
-        - id: LogiAppCartridge # Polonium: parcel notifications
-        - id: NanoBankCartridge # Polonium: personal bank account
         - id: FinesCartridge # Polonium: Security issues fines
 
 - type: entity
@@ -1595,6 +1626,8 @@
   name: brigmedic PDA
   description: I wonder whose pulse is on the screen? I hope it doesn't stop...
   components:
+  - type: CartridgeLoader
+    diskSpace: 200 # Polonium: more memory for command and roles with more programs
   - type: Pda
     id: BrigmedicIDCard
   - type: Appearance
@@ -1613,13 +1646,12 @@
       preinstalled-program-container: !type:AllSelector
         children:
         - id: CrewManifestCartridge
-        - id: NotekeeperCartridge
-        - id: NanoTaskCartridge
-        - id: NewsReaderCartridge
+        - id: NanoBankCartridge # Polonium: personal bank account
+        - id: AppStoreCartridge # Polonium: downloads the other programs
+      removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
+        children:
         - id: WantedListCartridge
         - id: MedTekCartridge
-        - id: LogiAppCartridge # Polonium: parcel notifications
-        - id: NanoBankCartridge # Polonium: personal bank account
         - id: FinesCartridge # Polonium: Security issues fines
 
 - type: entity

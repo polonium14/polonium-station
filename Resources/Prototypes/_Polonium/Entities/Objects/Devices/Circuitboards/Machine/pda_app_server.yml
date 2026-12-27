@@ -1,0 +1,13 @@
+- type: entity
+  id: PdaAppServerMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: PDA app server machine board
+  description: A machine printed circuit board for a PDA app server.
+  components:
+  - type: Sprite
+    state: science
+  - type: MachineBoard
+    prototype: PdaAppServer
+    stackRequirements:
+      Steel: 1
+      Cable: 2

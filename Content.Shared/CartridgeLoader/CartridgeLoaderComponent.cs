@@ -23,10 +23,11 @@ public sealed partial class CartridgeLoaderComponent : Component
     public EntityUid? ActiveProgram = default;
 
     /// <summary>
-    /// The maximum amount of programs that can be installed on the cartridge loader entity
+    /// Polonium: built-in memory for installed programs in MB instead of their maximum number, null if it's unlimited.
+    /// Use <see cref="CartridgeLoaderSystem.GetDiskSpace"/> to include the memory card.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public int DiskSpace = 8;
+    public int? DiskSpace = 100;
 
     /// <summary>
     /// Controls whether the cartridge loader will play notifications if it supports it at all

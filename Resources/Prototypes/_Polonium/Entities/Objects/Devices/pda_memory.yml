@@ -1,0 +1,35 @@
+- type: entity
+  parent: BaseItem
+  id: BasePdaMemoryCard
+  abstract: true
+  name: PDA memory card
+  description: A bigger memory for a PDA, with room for more programs. Use it on a PDA to put it in.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Devices/pda_memory_card.rsi
+  - type: Item
+    size: Tiny
+  - type: GuideHelp
+    guides:
+    - PdaApps
+
+- type: entity
+  parent: BasePdaMemoryCard
+  id: PdaMemoryCard200
+  suffix: 200 MB
+  components:
+  - type: Sprite
+    state: card-200
+  - type: PdaMemoryCard
+    capacity: 200
+
+- type: entity
+  parent: BasePdaMemoryCard
+  id: PdaMemoryCard400
+  name: high-capacity PDA memory card
+  suffix: 400 MB
+  components:
+  - type: Sprite
+    state: card-400
+  - type: PdaMemoryCard
+    capacity: 400

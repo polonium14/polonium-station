@@ -1,3 +1,16 @@
+# Tier 1
+- type: technology
+  id: PdaMemory
+  name: research-technology-pda-memory
+  icon:
+    sprite: _Polonium/Objects/Devices/pda_memory_card.rsi
+    state: card-200
+  discipline: CivilianServices
+  tier: 1
+  cost: 5000
+  recipeUnlocks:
+  - PdaMemoryCard200
+
 # Tier 2
 - type: technology
   id: Autodoc
@@ -10,3 +23,17 @@
   cost: 10000
   recipeUnlocks:
   - AutodocMachineCircuitboard
+
+- type: technology
+  id: AdvancedPdaMemory
+  name: research-technology-advanced-pda-memory
+  icon:
+    sprite: _Polonium/Objects/Devices/pda_memory_card.rsi
+    state: card-400
+  discipline: CivilianServices
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - PdaMemoryCard400
+  technologyPrerequisites:
+  - PdaMemory

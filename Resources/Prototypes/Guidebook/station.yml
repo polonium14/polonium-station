@@ -43,3 +43,4 @@
   children: # Polonium: smoking page
   - Smoking
   - Economy # Polonium: personal bank accounts and salaries
+  - PdaApps # Polonium: PDA memory and app server

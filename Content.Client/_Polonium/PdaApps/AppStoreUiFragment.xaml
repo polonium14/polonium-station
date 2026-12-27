@@ -1,0 +1,13 @@
+<apps:AppStoreUiFragment xmlns:apps="clr-namespace:Content.Client._Polonium.PdaApps"
+                         xmlns="https://spacestation14.io"
+                         Margin="1 0 2 0">
+    <PanelContainer StyleClasses="BackgroundDark"/>
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="8 4">
+        <apps:PdaMemoryBar Name="MemoryBar" Margin="0 0 0 4"/>
+        <Label Name="ErrorLabel" FontColorOverride="#e06060" Visible="False" Margin="0 0 0 4"/>
+        <Label Name="EmptyLabel" HorizontalAlignment="Center" VerticalAlignment="Center" VerticalExpand="True" Visible="False"/>
+        <ScrollContainer Name="AppScroll" HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
+            <BoxContainer Name="AppContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" Margin="0 0 12 0"/>
+        </ScrollContainer>
+    </BoxContainer>
+</apps:AppStoreUiFragment>

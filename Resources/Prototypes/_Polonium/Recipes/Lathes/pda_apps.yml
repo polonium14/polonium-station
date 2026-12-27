@@ -1,0 +1,106 @@
+- type: latheRecipe
+  abstract: true
+  id: BasePdaAppRecipe
+  completetime: 5
+  materials:
+    Plastic: 100
+    Steel: 100
+    Glass: 400
+
+- type: latheRecipe
+  parent: BasePdaAppRecipe
+  id: NotekeeperCartridge
+  result: NotekeeperCartridge
+
+- type: latheRecipe
+  parent: BasePdaAppRecipe
+  id: NanoTaskCartridge
+  result: NanoTaskCartridge
+
+- type: latheRecipe
+  parent: BasePdaAppRecipe
+  id: NewsReaderCartridge
+  result: NewsReaderCartridge
+
+- type: latheRecipe
+  parent: BasePdaAppRecipe
+  id: LogiAppCartridge
+  result: LogiAppCartridge
+
+- type: latheRecipe
+  parent: BasePdaAppRecipe
+  id: NetProbeCartridge
+  result: NetProbeCartridge
+
+- type: latheRecipe
+  parent: BasePdaAppRecipe
+  id: AstroNavCartridge
+  result: AstroNavCartridge
+
+- type: latheRecipe
+  parent: BasePdaAppRecipe
+  id: WantedListCartridge
+  result: WantedListCartridge
+
+- type: latheRecipe
+  parent: BasePdaAppRecipe
+  id: FinesCartridge
+  result: FinesCartridge
+
+- type: latheRecipe
+  parent: BasePdaAppRecipe
+  id: LogProbeCartridge
+  result: LogProbeCartridge
+
+- type: latheRecipe
+  parent: BasePdaAppRecipe
+  id: MedTekCartridge
+  result: MedTekCartridge
+
+- type: latheRecipe
+  id: PdaMemoryCard200
+  result: PdaMemoryCard200
+  completetime: 5
+  materials:
+    Plastic: 200
+    Steel: 200
+    Glass: 400
+
+- type: latheRecipe
+  id: PdaMemoryCard400
+  result: PdaMemoryCard400
+  completetime: 8
+  materials:
+    Plastic: 400
+    Steel: 400
+    Glass: 800
+    Gold: 200
+
+# Programs without a department and those whose department has no lathe of its own
+- type: latheRecipePack
+  id: PdaAppsStatic
+  recipes:
+  - NotekeeperCartridge
+  - NanoTaskCartridge
+  - NewsReaderCartridge
+  - LogiAppCartridge
+  - NetProbeCartridge
+  - AstroNavCartridge
+
+- type: latheRecipePack
+  id: PdaAppsSecurityStatic
+  recipes:
+  - WantedListCartridge
+  - FinesCartridge
+  - LogProbeCartridge
+
+- type: latheRecipePack
+  id: PdaAppsMedicalStatic
+  recipes:
+  - MedTekCartridge
+
+- type: latheRecipePack
+  id: PdaMemoryCards
+  recipes:
+  - PdaMemoryCard200
+  - PdaMemoryCard400
