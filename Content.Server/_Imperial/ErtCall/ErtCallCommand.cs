@@ -61,7 +61,7 @@ public sealed partial class CallErt : LocalizedCommands
         }
         if (ertSpawnSystem.SpawnErt(proto))
         {
-            _entity.System<SharedAudioSystem>().PlayGlobal("/Audio/_Polonium/ErtCall/yesert.ogg", Filter.Broadcast(), true, AudioParams.Default.WithVolume(10f));
+            _entity.System<SharedAudioSystem>().PlayGlobal(proto.Sound, Filter.Broadcast(), true, AudioParams.Default.WithVolume(10f)); // Polonium: sound from the preset
             shell.WriteLine(Loc.GetString("callertcommand-preset-loaded", ("protoid", protoId)));
             return;
         }

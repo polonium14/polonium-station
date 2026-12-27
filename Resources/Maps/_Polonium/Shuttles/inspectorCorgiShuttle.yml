@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/26/2026 11:35:55
-  entityCount: 200
+  entityCount: 206
 maps: []
 grids:
 - 1
@@ -324,7 +324,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -4.4877944,-1.8324211
-- proto: BoxFolderCentComThreePapers
+- proto: BoxFolderCentComInspector
   entities:
   - uid: 39
     components:
@@ -713,6 +713,10 @@ entities:
     - type: Transform
       parent: 1
       pos: -4.5,-2.5
+    - type: FaxMachine
+      name: Inspektor CD
+      notifyAdmins: False
+      receiveAllStationGoals: False
 - proto: GasPassiveVentAlt1
   entities:
   - uid: 102
@@ -1064,6 +1068,35 @@ entities:
         149:
         - source: Pressed
           sink: Toggle
+- proto: LockerCentcommEventFilled
+  entities:
+  - uid: 201
+    components:
+    - type: Transform
+      parent: 1
+      pos: -4.5,-0.5
+- proto: PoweredDimSmallLight
+  entities:
+  - uid: 206
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      parent: 1
+      pos: -0.5,-2.5
+- proto: Poweredlight
+  entities:
+  - uid: 204
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      parent: 1
+      pos: -0.5,-0.5
+  - uid: 205
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      parent: 1
+      pos: -3.5,-1.5
 - proto: ShuttersRadiationOpen
   entities:
   - uid: 146
@@ -1144,6 +1177,20 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 0.5,2.5
+- proto: SpawnPointGhostCentcommBodyguard
+  entities:
+  - uid: 203
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.5,-0.5
+- proto: SpawnPointGhostCentcommInspector
+  entities:
+  - uid: 202
+    components:
+    - type: Transform
+      parent: 1
+      pos: -3.5,-2.5
 - proto: SubstationWallBasic
   entities:
   - uid: 159
@@ -1152,18 +1199,20 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 2.5,-0.5
-- proto: SuitStorageEVA
+- proto: SuitStorageCentcomm
+  entities:
+  - uid: 161
+    components:
+    - type: Transform
+      parent: 1
+      pos: -4.5,-3.5
+- proto: SuitStorageCentcommBodyguard
   entities:
   - uid: 160
     components:
     - type: Transform
       parent: 1
       pos: 0.5,-0.5
-  - uid: 161
-    components:
-    - type: Transform
-      parent: 1
-      pos: -4.5,-3.5
 - proto: TableFancyBlue
   entities:
   - uid: 162

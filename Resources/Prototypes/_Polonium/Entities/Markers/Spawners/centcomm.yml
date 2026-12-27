@@ -1,0 +1,39 @@
+- type: entity
+  parent: SpawnPointGhostRoleJob
+  id: SpawnPointGhostCentcommInspector
+  categories: [ Spawner ]
+  name: ghost role spawn point
+  suffix: CentComm inspector
+  components:
+  - type: GhostRole
+    name: ghost-role-information-centcomm-inspector-name
+    description: ghost-role-information-centcomm-inspector-description
+    rules: ghost-role-information-centcomm-inspector-rules
+    raffle:
+      settings: default
+  - type: SpawnPoint
+    job_id: CentralCommandInspector
+  - type: Sprite
+    layers:
+    - state: green
+    - state: centcom
+
+- type: entity
+  parent: SpawnPointGhostRoleJob
+  id: SpawnPointGhostCentcommBodyguard
+  categories: [ Spawner ]
+  name: ghost role spawn point
+  suffix: CentComm bodyguard
+  components:
+  - type: GhostRole
+    name: ghost-role-information-centcomm-bodyguard-name
+    description: ghost-role-information-centcomm-bodyguard-description
+    rules: ghost-role-information-centcomm-bodyguard-rules
+    raffle:
+      settings: default
+  - type: SpawnPoint
+    job_id: CentralCommandBodyguard
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ertsecurity
