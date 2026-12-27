@@ -76,9 +76,9 @@ public sealed partial class ServerStationJobsSystem
     /// <remarks>
     /// You probably shouldn't use useRoundStartJobs mid-round if the station has been available to join,
     /// as there may end up being more round-start slots than available slots, which can cause weird behavior.
-    /// Round-start allocation attempts each station's minimum roles first, ordered by the station's job weights.
-    /// Unpreferred minimum roles can use an eligible random player when configured to do so.
-    /// It then considers remaining players in random order and gives each their highest available preference.
+    /// Polonium: jobs are given out one preference priority at a time, from high to low. Within a priority the
+    /// stations' minimum roles go first, ordered by job weight, then any other free slot.
+    /// Minimum roles nobody prefers can use an eligible player who is still without a job when configured to do so.
     /// </remarks>
     public Dictionary<NetUserId, (ProtoId<JobPrototype>?, EntityUid)> AssignJobs(
         Dictionary<NetUserId, HumanoidCharacterProfile> profiles,
@@ -114,50 +114,63 @@ public sealed partial class ServerStationJobsSystem
         var jobCandidates = GetJobCandidates(profiles);
         var playerCandidates = GetPlayerCandidates(jobCandidates);
 
-        // Phase one: complete every required role on a station before considering the next station.
-        // Within a station, job priority win over player preference; player preference breaks ties between candidates.
-        var jobFallback = _configurationManager.GetCVar(CCVars.GameMinimumJobFallback);
-
+        // Polonium: player priority goes before job weights and minimums, so a required slot never takes
+        // someone away from a job they want more (issue 1365).
+        var requiredSlots = new List<(EntityUid Station, ProtoId<JobPrototype> Job)>();
         foreach (var station in stations)
         {
-            var requiredJobs = stationMinimumJobs[station]
+            var slots = stationMinimumJobs[station]
                 .Where(x => x.Value is > 0)
-                .OrderByDescending(x => GetJobWeight(station, ProtoMan.Index(x.Key)))
-                .ThenBy(x => x.Key.Id)
+                .SelectMany(x => Enumerable.Repeat(x.Key, x.Value!.Value))
                 .ToList();
+            _random.Shuffle(slots);
 
-            foreach (var (job, minimum) in requiredJobs)
+            requiredSlots.AddRange(slots
+                .OrderByDescending(job => GetJobWeight(station, ProtoMan.Index(job)))
+                .Select(job => (station, job)));
+        }
+
+        for (var priority = JobPriority.High; priority > JobPriority.Never; priority--)
+        {
+            for (var i = 0; i < requiredSlots.Count;)
             {
-                for (var assignedToJob = 0; assignedToJob < minimum!.Value && profiles.Count > 0; assignedToJob++)
+                var (station, job) = requiredSlots[i];
+                if (stationJobs[station][job] is <= 0 ||
+                    !TryPickCandidate(job, priority, jobCandidates, out var player))
                 {
-                    if (stationJobs[station][job] is <= 0)
-                        break;
+                    i++;
+                    continue;
+                }
 
-                    if (!TryPickCandidate(job, jobCandidates, out var player) &&
-                        !TryPickMinimumJobFallbackCandidate(
-                            job, profiles, jobFallback, out player))
-                    {
-                        break;
-                    }
+                AssignPlayer(player, job, station, stationJobs, jobCandidates, playerCandidates, profiles, assigned);
+                requiredSlots.RemoveAt(i);
+            }
 
-                    AssignPlayer(player, job, station, stationJobs, jobCandidates, playerCandidates, profiles, assigned);
+            foreach (var station in stations)
+            {
+                var players = profiles.Keys.ToList();
+                _random.Shuffle(players);
+
+                foreach (var player in players)
+                {
+                    if (TryPickJob(player, priority, station, stationJobs, playerCandidates, out var job))
+                        AssignPlayer(player, job, station, stationJobs, jobCandidates, playerCandidates, profiles, assigned);
                 }
             }
         }
 
-        // Phase two: each remaining player gets their highest available preference. Shuffle the player order and
-        // equal-priority jobs so contention is still fair, while preserving station-by-station allocation.
-        foreach (var station in stations)
+        var jobFallback = _configurationManager.GetCVar(CCVars.GameMinimumJobFallback);
+        foreach (var (station, job) in requiredSlots)
         {
-            var players = profiles.Keys.ToList();
-            _random.Shuffle(players);
-
-            foreach (var player in players)
+            if (stationJobs[station][job] is <= 0 ||
+                !TryPickMinimumJobFallbackCandidate(job, profiles, jobFallback, out var player))
             {
-                if (TryPickJob(player, station, stationJobs, playerCandidates, out var job))
-                    AssignPlayer(player, job, station, stationJobs, jobCandidates, playerCandidates, profiles, assigned);
+                continue;
             }
+
+            AssignPlayer(player, job, station, stationJobs, jobCandidates, playerCandidates, profiles, assigned);
         }
+        // Polonium end
 
         return assigned;
     }
@@ -180,58 +193,50 @@ public sealed partial class ServerStationJobsSystem
 
     private bool TryPickCandidate(
         ProtoId<JobPrototype> job,
+        JobPriority priority, // Polonium
         Dictionary<ProtoId<JobPrototype>, Dictionary<JobPriority, HashSet<NetUserId>>> jobCandidates,
         out NetUserId player)
     {
-        if (!jobCandidates.TryGetValue(job, out var candidates))
+        // Polonium: one priority at a time
+        if (!jobCandidates.TryGetValue(job, out var candidates) ||
+            !candidates.TryGetValue(priority, out var players) ||
+            players.Count == 0)
         {
             player = default;
             return false;
         }
 
-        for (var priority = JobPriority.High; priority > JobPriority.Never; priority--)
-        {
-            if (!candidates.TryGetValue(priority, out var players) || players.Count == 0)
-                continue;
-
-            player = _random.Pick(players);
-            return true;
-        }
-
-        player = default;
-        return false;
+        player = _random.Pick(players);
+        return true;
     }
 
     private bool TryPickJob(
         NetUserId player,
+        JobPriority priority, // Polonium
         EntityUid station,
         Dictionary<EntityUid, Dictionary<ProtoId<JobPrototype>, int?>> stationJobs,
         Dictionary<NetUserId, Dictionary<JobPriority, List<ProtoId<JobPrototype>>>> playerCandidates,
         out ProtoId<JobPrototype> job)
     {
-        if (!playerCandidates.TryGetValue(player, out var candidates))
+        // Polonium: one priority at a time
+        if (!playerCandidates.TryGetValue(player, out var candidates) ||
+            !candidates.TryGetValue(priority, out var jobs))
         {
             job = default;
             return false;
         }
 
-        for (var priority = JobPriority.High; priority > JobPriority.Never; priority--)
+        var availableJobs = jobs
+            .Where(jobId => stationJobs[station].TryGetValue(jobId, out var slots) && slots is null or > 0)
+            .ToList();
+        if (availableJobs.Count == 0)
         {
-            if (!candidates.TryGetValue(priority, out var jobs))
-                continue;
-
-            var availableJobs = jobs
-                .Where(jobId => stationJobs[station].TryGetValue(jobId, out var slots) && slots is null or > 0)
-                .ToList();
-            if (availableJobs.Count == 0)
-                continue;
-
-            job = _random.Pick(availableJobs);
-            return true;
+            job = default;
+            return false;
         }
 
-        job = default;
-        return false;
+        job = _random.Pick(availableJobs);
+        return true;
     }
 
     private void AssignPlayer(

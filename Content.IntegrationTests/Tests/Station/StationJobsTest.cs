@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
@@ -161,21 +162,21 @@ public sealed class StationJobsTest : GameTest
         {
             var fakePlayers = new Dictionary<NetUserId, HumanoidCharacterProfile>
             {
-                // The first station's captain minimum wins despite a lower player preference and the second station's
-                // mime having the highest weight. This verifies both role weighting and station-by-station allocation.
+                // Polonium: weights only order jobs of equal player priority, so the captain minimum wins over the
+                // chaplain one here, and the second station's heavier mime does not matter.
                 [dummies[0].UserId] = HumanoidCharacterProfile.Random()
-                    .WithJobPriority("TCaptain", JobPriority.Low)
-                    .WithJobPriority("TChaplain", JobPriority.High)
+                    .WithJobPriority("TCaptain", JobPriority.Medium) // Polonium
+                    .WithJobPriority("TChaplain", JobPriority.Medium) // Polonium
                     .WithJobPriority("TMime", JobPriority.Medium),
                 [dummies[1].UserId] = HumanoidCharacterProfile.Random()
-                    .WithJobPriority("TChaplain", JobPriority.High),
+                    .WithJobPriority("TChaplain", JobPriority.Medium), // Polonium
                 // The second station's minimum must be assigned before the first station's optional assistant slot.
                 [dummies[2].UserId] = HumanoidCharacterProfile.Random()
-                    .WithJobPriority("TAssistant", JobPriority.High)
+                    .WithJobPriority("TAssistant", JobPriority.Medium) // Polonium
                     .WithJobPriority("TClown", JobPriority.Low),
                 [dummies[3].UserId] = HumanoidCharacterProfile.Random()
-                    .WithJobPriority("TAssistant", JobPriority.High)
-                    .WithJobPriority("TMime", JobPriority.Low),
+                    .WithJobPriority("TAssistant", JobPriority.Medium) // Polonium
+                    .WithJobPriority("TMime", JobPriority.Medium), // Polonium
                 [dummies[4].UserId] = HumanoidCharacterProfile.Random()
                     .WithJobPriorities(Array.Empty<KeyValuePair<ProtoId<JobPrototype>, JobPriority>>()),
             };
@@ -214,12 +215,15 @@ public sealed class StationJobsTest : GameTest
                 barStationProto.Stations["First"], null, "First", barStationProto);
         });
 
-        var dummies = await server.AddDummySessions(2);
+        var dummies = await server.AddDummySessions(3); // Polonium
         var sameDepartmentDummy = dummies[0];
         var noPreferenceDummy = dummies[1];
         var sameDepartmentProfiles = new Dictionary<NetUserId, HumanoidCharacterProfile>
         {
             [sameDepartmentDummy.UserId] = new HumanoidCharacterProfile()
+                .WithJobPriority("TChaplain", JobPriority.Low),
+            // Polonium: the fallback only takes players left without a job, so two of them compete for one slot
+            [dummies[2].UserId] = new HumanoidCharacterProfile()
                 .WithJobPriority("TChaplain", JobPriority.Low),
         };
 
@@ -242,12 +246,14 @@ public sealed class StationJobsTest : GameTest
             {
                 configuration.SetCVar(CCVars.GameMinimumJobFallback, MinimumJobFallback.SameDepartment);
                 var sameDepartmentAssignments = stationJobs.AssignJobs(sameDepartmentProfiles, [station]);
-                Assert.That(sameDepartmentAssignments[sameDepartmentDummy.UserId].Item1, Is.EqualTo((ProtoId<JobPrototype>?) "TCaptain"));
+                // Polonium
+                Assert.That(sameDepartmentAssignments.Values.Select(x => x.Item1!.Value.Id), Is.EquivalentTo(new[] { "TCaptain", "TChaplain" }));
 
                 configuration.SetCVar(CCVars.GameMinimumJobFallback, MinimumJobFallback.AnyEligiblePlayer);
                 var anyEligibleAssignments = stationJobs.AssignJobs(anyEligibleProfiles, [station]);
-                Assert.That(anyEligibleAssignments[sameDepartmentDummy.UserId].Item1, Is.EqualTo((ProtoId<JobPrototype>?) "TCaptain"));
-                Assert.That(anyEligibleAssignments[noPreferenceDummy.UserId].Item1, Is.EqualTo((ProtoId<JobPrototype>?) "TChaplain"));
+                // Polonium: the preferred job goes first, the fallback fills what is left
+                Assert.That(anyEligibleAssignments[sameDepartmentDummy.UserId].Item1, Is.EqualTo((ProtoId<JobPrototype>?) "TChaplain"));
+                Assert.That(anyEligibleAssignments[noPreferenceDummy.UserId].Item1, Is.EqualTo((ProtoId<JobPrototype>?) "TCaptain"));
 
                 configuration.SetCVar(CCVars.GameMinimumJobFallback, MinimumJobFallback.None);
                 var noFallbackAssignments = stationJobs.AssignJobs(noPreferenceProfiles, [station]);

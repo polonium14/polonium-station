@@ -160,8 +160,7 @@ public sealed class JobTest : GameTest
     }
 
     /// <summary>
-    /// Check high priority jobs (e.g., captain) are selected before other roles, even if it means a player does not
-    /// get their preferred job.
+    /// Polonium: check high weight jobs (e.g., captain) are selected before other roles the player wants just as much.
     /// </summary>
     [Test]
     public async Task JobWeightTest()
@@ -183,7 +182,7 @@ public sealed class JobTest : GameTest
         Assert.That(captainWeight, Is.GreaterThan(engineerWeight));
         Assert.That(engineerWeight, Is.EqualTo(passengerWeight));
 
-        await pair.SetJobPriorities((Passenger, JobPriority.Medium), (Engineer, JobPriority.High), (Captain, JobPriority.Low));
+        await pair.SetJobPriorities((Passenger, JobPriority.Low), (Engineer, JobPriority.Medium), (Captain, JobPriority.Medium)); // Polonium
         ticker.ToggleReadyAll(true);
         await pair.Server.WaitPost(() => ticker.StartRound());
         await pair.RunTicksSync(10);
@@ -226,8 +225,8 @@ public sealed class JobTest : GameTest
         var players = pair.Server.PlayerMan.Sessions.Select(x => x.UserId).ToArray();
         Assert.That(players, Has.Length.EqualTo(3));
 
-        await pair.SetJobPriorities(players[0], (Passenger, JobPriority.Medium), (Captain, JobPriority.High));
-        await pair.SetJobPriorities(players[1], (Passenger, JobPriority.Never), (Engineer, JobPriority.High), (Captain, JobPriority.Medium));
+        await pair.SetJobPriorities(players[0], (Passenger, JobPriority.Medium), (Captain, JobPriority.Medium)); // Polonium
+        await pair.SetJobPriorities(players[1], (Passenger, JobPriority.Never), (Engineer, JobPriority.Medium), (Captain, JobPriority.Medium)); // Polonium
         await pair.SetJobPriorities(players[2], (Passenger, JobPriority.Never), (Engineer, JobPriority.High));
 
         ticker.ToggleReadyAll(true);
@@ -238,7 +237,7 @@ public sealed class JobTest : GameTest
         Assert.That(stationData.JobWeights, Is.EqualTo(map.JobWeights));
 
         // Passenger's map weight of 30 takes precedence over the captain's default weight of 20,
-        // even though this player prefers captain. Engineer has no map override and keeps its default weight.
+        // when the player wants both equally (Polonium). Engineer has no map override and keeps its default weight.
         AssertJob(pair, Passenger, players[0]);
         AssertJob(pair, Captain, players[1]);
         AssertJob(pair, Engineer, players[2]);
