@@ -1,0 +1,10 @@
+ent-ClothingUniformJumpsuitCentcomInspector = CentComm inspector uniform
+    .desc = A black and green uniform with golden shoulders. Every button on it has been polished before the flight.
+ent-ClothingLongcoatCentComm = CentComm longcoat
+    .desc = A royal green double-breasted longcoat with gold embellishments, specifically designed for a central command agent. Longcoats are fairly robust, offering some protection from the elements.
+ent-ClothingHandsGlovesCentComm = CentComm gloves
+    .desc = Emerald green gloves, with a nice gold trim.
+ent-ClothingHeadHelmetHardsuitCentcomm = CentComm hardsuit helmet
+    .desc = A hardsuit helmet with a golden visor, made for Central Command officials.
+ent-ClothingOuterHardsuitCentcomm = CentComm hardsuit
+    .desc = A dark green hardsuit with golden shoulders. Made for officials who travel often and fight never.
