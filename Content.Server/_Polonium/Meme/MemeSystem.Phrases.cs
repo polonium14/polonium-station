@@ -143,7 +143,10 @@ public sealed partial class MemeSystem
                 || !_examine.InRangeUnOccluded(host, uid, ent.Comp.PhraseRange))
                 continue;
 
-            int? heard = CanHearPhrases(ent, uid) ? GetHeard(ent, uid) : null;
+            // Someone with a trace needs no phrases, so they show as open.
+            int? heard = CanReturn(ent, uid) ? ent.Comp.PhrasesToOpen
+                : CanHearPhrases(ent, uid) ? GetHeard(ent, uid)
+                : null;
             neighbours.Add(new MemeNeighbour(GetNetEntity(uid), Identity.Name(uid, EntityManager), false, heard));
         }
 
@@ -167,6 +170,11 @@ public sealed partial class MemeSystem
     private bool IsOpen(Entity<MemeComponent> ent, EntityUid uid)
     {
         return GetHeard(ent, uid) >= ent.Comp.PhrasesToOpen;
+    }
+
+    private bool CanReturn(Entity<MemeComponent> ent, EntityUid uid)
+    {
+        return GetDepth(ent, uid) != MemeDepth.None && CanEnter(ent, uid, out _);
     }
 
     private bool CanHearPhrases(Entity<MemeComponent> ent, EntityUid uid)
@@ -222,6 +230,8 @@ public sealed partial class MemeSystem
             reason = "meme-phrase-own-words";
         else if (IsMedicated(host))
             reason = "meme-silenced";
+        else if (listener != host && CanReturn(ent, listener))
+            reason = "meme-phrase-traced";
         else if (_timing.CurTime < ent.Comp.NextPhrase)
             reason = "meme-phrase-too-soon";
         else if (ent.Comp.Attention < ent.Comp.PhraseCost)

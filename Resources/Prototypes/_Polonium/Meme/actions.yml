@@ -60,8 +60,8 @@
       map: [ "enum.ActionVisuals.Icon" ]
   - type: TargetAction
     checkCanAccess: false
-    checkCanSee: true
-    range: 2
+    checkCanSee: false
+    range: 0 # the system checks it, to say why it didn't work
     interactOnMiss: false
   - type: EntityTargetAction
     canTargetSelf: false

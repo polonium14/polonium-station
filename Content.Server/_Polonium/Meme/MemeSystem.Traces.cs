@@ -1,3 +1,4 @@
+using System.Numerics;
 using Content.Shared._Polonium.Meme;
 using Content.Shared.Body.Components;
 using Content.Shared.Database;
@@ -33,7 +34,7 @@ public sealed partial class MemeSystem
             return;
 
         trace.NextReply = now + ent.Comp.ReplyInterval;
-        Grow(ent, ent.Comp.ReplyGrowth);
+        Grow(ent, ent.Comp.ReplyGrowth, "meme-growth-reply");
     }
 
     private void OnRoot(Entity<MemeComponent> ent, ref MemeRootActionEvent args)
@@ -54,19 +55,19 @@ public sealed partial class MemeSystem
         }
 
         args.Handled = true;
-        Tell(ent, "meme-root");
-        Grow(ent, ent.Comp.RootGrowth);
+        Grow(ent, ent.Comp.RootGrowth, "meme-growth-root");
         _adminLog.Add(LogType.Action, LogImpact.Low, $"{ToPrettyString(ent):meme} deepened its trace in {ToPrettyString(host):host}");
     }
 
     /// <summary>
     /// Deepens the trace in the current host, unless a mindshield stops it.
     /// </summary>
-    public void Grow(Entity<MemeComponent> ent, float amount, bool quiet = false)
+    public bool Grow(Entity<MemeComponent> ent, float amount, LocId? report = null)
     {
         if (ent.Comp.Host is not { } host || IsShielded(host) || !TryComp<MemeTraceComponent>(host, out var trace))
-            return;
+            return false;
 
+        var before = trace.Growth;
         trace.Growth = Math.Min(trace.Growth + amount, ent.Comp.DeepThreshold);
         var depth = trace.Growth >= ent.Comp.DeepThreshold ? MemeDepth.Deep
             : trace.Growth >= ent.Comp.LightThreshold ? MemeDepth.Light
@@ -78,14 +79,24 @@ public sealed partial class MemeSystem
             if (depth == MemeDepth.Deep)
                 PlayTo(host, ent.Comp.DeepSound);
 
-            if (!quiet)
-                Tell(ent, "meme-depth-reached", ("depth", Loc.GetString(DepthName(depth))));
+            // In the chat, because it stays there and the popup is taken by what raised the trace.
+            Inform(ent, depth == MemeDepth.Deep ? "meme-stage-deep" : "meme-stage-light", ("target", NameOf(host)));
 
             _adminLog.Add(LogType.Mind, LogImpact.Medium, $"{ToPrettyString(ent):meme} left a trace in {ToPrettyString(host):host}: {depth}");
         }
 
         SyncHost(ent);
         UpdateUis(ent);
+
+        if (report is not { } message || trace.Growth <= before)
+            return false;
+
+        Tell(ent, message,
+            ("target", NameOf(host)),
+            ("amount", (int) (trace.Growth - before)),
+            ("total", (int) trace.Growth),
+            ("max", (int) ent.Comp.DeepThreshold));
+        return true;
     }
 
     private void SetDepth(Entity<MemeTraceComponent> ent, MemeDepth depth)
@@ -165,6 +176,8 @@ public sealed partial class MemeSystem
         var trace = CompOrNull<MemeTraceComponent>(ent.Comp.Host);
         ent.Comp.HostGrowth = trace?.Growth ?? 0f;
         ent.Comp.HostDepth = trace?.Depth ?? MemeDepth.None;
+        ent.Comp.HostNextReply = trace?.NextReply ?? TimeSpan.Zero;
+        ent.Comp.HostNextGift = trace?.NextGift ?? TimeSpan.Zero;
         ent.Comp.Silenced = ent.Comp.Host is { } head && IsMedicated(head);
         Dirty(ent);
 
@@ -205,25 +218,71 @@ public sealed partial class MemeSystem
         }
     }
 
+    /// <summary>
+    /// Where someone is as seen from the anomaly, which the radar shows only for those with a deep trace.
+    /// </summary>
+    private Vector2? RadarOffset(Entity<MemeComponent> ent, EntityUid uid, MemeDepth depth)
+    {
+        // Whoever has the body it took over gets the state of its windows too.
+        if (depth != MemeDepth.Deep || ent.Comp.Controlling)
+            return null;
+
+        var from = _transform.GetMapCoordinates(ent.Owner);
+        var to = _transform.GetMapCoordinates(uid);
+        if (from.MapId != to.MapId)
+            return null;
+
+        var offset = to.Position - from.Position;
+        return new Vector2(MathF.Round(offset.X), MathF.Round(offset.Y));
+    }
+
     private MemePeopleState GetPeopleState(Entity<MemeComponent> ent)
     {
         var people = new List<MemePerson>();
+        var traced = new HashSet<EntityUid>();
         var query = EntityQueryEnumerator<MemeTraceComponent>();
         while (query.MoveNext(out var uid, out var trace))
         {
             var current = uid == ent.Comp.Host;
-            if (trace.Meme == ent.Owner && (current || trace.Depth != MemeDepth.None))
-                people.Add(new MemePerson(GetNetEntity(uid), Name(uid), trace.Depth, GetState(uid), current));
+            if (trace.Meme != ent.Owner || !current && trace.Growth <= 0f)
+                continue;
+
+            traced.Add(uid);
+            people.Add(new MemePerson(GetNetEntity(uid), Name(uid), trace.Depth, GetState(uid), current, RadarOffset(ent, uid, trace.Depth), GetHeard(ent, uid)));
         }
 
-        people.Sort((a, b) => a.Current != b.Current
-            ? b.Current.CompareTo(a.Current)
-            : string.Compare(a.Name, b.Name, StringComparison.CurrentCulture));
+        // Those who have only heard its phrases have no trace yet.
+        var listeners = EntityQueryEnumerator<MemeListenerComponent>();
+        while (listeners.MoveNext(out var uid, out var listener))
+        {
+            if (listener.Meme == ent.Owner && !traced.Contains(uid))
+                people.Add(new MemePerson(GetNetEntity(uid), Name(uid), MemeDepth.None, GetState(uid), false, null, listener.Heard));
+        }
+
+        people.Sort(ComparePeople);
 
         return new MemePeopleState(people,
             ent.Comp.Attention,
             ent.Comp.JumpCost,
             ent.Comp.NextJump,
-            ent.Comp.Silenced);
+            ent.Comp.Silenced,
+            ent.Comp.PhrasesToOpen);
+    }
+
+    /// <summary>
+    /// The host comes first, then those taken the furthest.
+    /// </summary>
+    private static int ComparePeople(MemePerson a, MemePerson b)
+    {
+        if (a.Current != b.Current)
+            return b.Current.CompareTo(a.Current);
+
+        if (a.Depth != b.Depth)
+            return b.Depth.CompareTo(a.Depth);
+
+        if (a.Heard != b.Heard)
+            return b.Heard.CompareTo(a.Heard);
+
+        return string.Compare(a.Name, b.Name, StringComparison.CurrentCulture);
     }
 }

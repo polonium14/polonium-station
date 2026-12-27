@@ -173,7 +173,7 @@ public sealed partial class MemeComponent : Component
     /// Price of jumping to a deep trace, however far it is.
     /// </summary>
     [DataField]
-    public float JumpCost = 30f;
+    public float JumpCost = 10f;
 
     [DataField]
     public TimeSpan JumpInterval = TimeSpan.FromMinutes(1);
@@ -203,10 +203,16 @@ public sealed partial class MemeComponent : Component
     public TimeSpan FirstChoiceTime = TimeSpan.FromMinutes(2);
 
     /// <summary>
-    /// How long before the end of <see cref="FirstChoiceTime"/> the anomaly is told to hurry.
+    /// How often a new anomaly is told how to pick its first host.
     /// </summary>
     [DataField]
-    public TimeSpan FirstChoiceWarning = TimeSpan.FromSeconds(30);
+    public TimeSpan FirstChoiceReminder = TimeSpan.FromSeconds(30);
+
+    /// <summary>
+    /// How far from the host someone can be for the anomaly to step over into them.
+    /// </summary>
+    [DataField]
+    public float TransferRange = 2f;
 
     /// <summary>
     /// How long an anomaly driven out of its host has to pick one of the heads with a deep trace.
@@ -460,6 +466,12 @@ public sealed partial class MemeComponent : Component
     [ViewVariables, AutoNetworkedField]
     public float HostGrowth;
 
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField, AutoPausedField]
+    public TimeSpan HostNextReply;
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField, AutoPausedField]
+    public TimeSpan HostNextGift;
+
     [ViewVariables, AutoNetworkedField]
     public bool Silenced;
 
@@ -523,8 +535,8 @@ public sealed partial class MemeComponent : Component
     [ViewVariables]
     public bool ChoiceAsked;
 
-    [ViewVariables]
-    public bool ChoiceWarned;
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextChoiceReminder;
 
     [ViewVariables]
     public bool Expelled;

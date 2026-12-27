@@ -17,6 +17,7 @@ using Content.Shared.Popups;
 using Content.Shared.Roles.Jobs;
 using Robust.Server.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -28,6 +29,7 @@ public sealed partial class MemeSystem
     [Dependency] private MindShieldSystem _mindShield = default!;
     [Dependency] private ServerStationSystem _station = default!;
     [Dependency] private SharedJobSystem _job = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private TransformSystem _transform = default!;
 
     private static readonly ProtoId<OrganCategoryPrototype> BrainCategory = "Brain";
@@ -126,6 +128,8 @@ public sealed partial class MemeSystem
         ent.Comp.Expelled = false;
         StopChoosing(ent);
         RemComp<InputMoverComponent>(ent);
+        // Otherwise one that got in while flying would drift on, away from its host.
+        _physics.SetLinearVelocity(ent, Vector2.Zero);
         _eye.SetDrawFov(ent, true);
         RemComp<MemeListenerComponent>(target);
 
@@ -210,7 +214,17 @@ public sealed partial class MemeSystem
     /// </summary>
     public bool TryTransfer(Entity<MemeComponent> ent, EntityUid target)
     {
-        if (!CanEnter(ent, target, out var reason))
+        if (ent.Comp.Host is not { } host)
+            return false;
+
+        // Checked here and not by the action, which can't say whether it is too far or out of sight.
+        LocId reason = default;
+        if (!_transform.InRange(host, target, ent.Comp.TransferRange))
+            reason = "meme-transfer-far";
+        else if (!_examine.InRangeUnOccluded(host, target, ent.Comp.TransferRange))
+            reason = "meme-transfer-hidden";
+
+        if (!string.IsNullOrEmpty(reason.Id) || !CanEnter(ent, target, out reason))
         {
             Warn(ent, reason, ("target", NameOf(target)));
             return false;
@@ -302,8 +316,7 @@ public sealed partial class MemeSystem
         if (!Enter(ent, target))
             return false;
 
-        // Two popups at once would cover each other.
-        Grow(ent, ent.Comp.LightThreshold, true);
+        Grow(ent, ent.Comp.LightThreshold);
         return true;
     }
 
@@ -321,6 +334,7 @@ public sealed partial class MemeSystem
         if (!ent.Comp.ChoiceAsked)
         {
             ent.Comp.ChoiceAsked = true;
+            ent.Comp.NextChoiceReminder = now;
             Inform(ent, "meme-first-host");
         }
 
@@ -330,12 +344,11 @@ public sealed partial class MemeSystem
             return;
         }
 
-        var left = ent.Comp.ChoiceEnd - now;
-        if (ent.Comp.ChoiceWarned || left > ent.Comp.FirstChoiceWarning)
+        if (now < ent.Comp.NextChoiceReminder)
             return;
 
-        ent.Comp.ChoiceWarned = true;
-        Tell(ent, "meme-first-host-hurry", ("seconds", Math.Ceiling(left.TotalSeconds)));
+        ent.Comp.NextChoiceReminder = now + ent.Comp.FirstChoiceReminder;
+        Tell(ent, "meme-first-host-reminder", ("seconds", Math.Ceiling((ent.Comp.ChoiceEnd - now).TotalSeconds)));
     }
 
     private void OfferChoice(Entity<MemeComponent> ent, List<EntityUid> heads, TimeSpan time)

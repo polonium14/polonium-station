@@ -38,6 +38,7 @@ public sealed partial class MemeSystem
 
         ent.Comp.Mind = args.Mind;
         ent.Comp.Minds.Add(args.Mind);
+        _played[args.Mind] = args.Mind.Comp.CharacterName ?? Name(ent);
         ent.Comp.AbsentSince = null;
         ent.Comp.AbandonedUntil = null;
         RemCompDeferred<GhostTakeoverAvailableComponent>(ent);
@@ -46,7 +47,6 @@ public sealed partial class MemeSystem
         if (ent.Comp is { Host: null, Expelled: false })
         {
             ent.Comp.ChoiceEnd = _timing.CurTime + ent.Comp.FirstChoiceTime;
-            ent.Comp.ChoiceWarned = false;
         }
     }
 
