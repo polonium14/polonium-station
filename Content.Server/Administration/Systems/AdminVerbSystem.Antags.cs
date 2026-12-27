@@ -1,3 +1,4 @@
+using Content.Server._Polonium.BloodCult.Components; // Polonium: blood cult antagonist
 using Content.Server.GameTicking;
 using Content.Server.Zombies;
 using Content.Shared.Administration;
@@ -46,7 +47,8 @@ public sealed partial class AdminVerbSystem
     private static readonly ProtoId<AntagSpecifierPrototype> LowpopWizardSpec = "WizardLowpop"; // POLONIUM
     private static readonly EntProtoId NinjaRule = "NinjaSpawn";
     private static readonly ProtoId<AntagSpecifierPrototype> NinjaSpec = "SpaceNinja";
-    // private static readonly EntProtoId DefaultBloodCultRule = "BloodCult"; // funkystation - disabled
+    private static readonly EntProtoId BloodCultRule = "BloodCult"; // Polonium: blood cult antagonist
+    private static readonly ProtoId<AntagSpecifierPrototype> BloodCultSpec = "BloodCultist"; // Polonium: blood cult antagonist
     private static readonly ProtoId<StartingGearPrototype> PirateGearId = "PirateGear";
 
     // All antag verbs have names so invokeverb works.
@@ -261,21 +263,21 @@ public sealed partial class AdminVerbSystem
         };
         args.Verbs.Add(ninja);
 
-        // begin funkystation
-        // var bloodCultName = Loc.GetString("admin-verb-text-make-bloodcult");
-        // Verb bloodCult = new()
-        // {
-        //     Text = bloodCultName,
-        //     Category = VerbCategory.Antag,
-        //     Icon = new SpriteSpecifier.Rsi(new("/Textures/Structures/BloodCult/bloodrune.rsi"), "offering-icon"),
-        //     Act = () =>
-        //     {
-        //         _antag.ForceMakeAntag<BloodCultRuleComponent>(targetPlayer, DefaultBloodCultRule);
-        //     },
-        //     Impact = LogImpact.High,
-        //     Message = string.Join(": ", bloodCultName, Loc.GetString("admin-verb-make-bloodcult")),
-        // };
-        // args.Verbs.Add(bloodCult);
-        // end funkystation
+        // Polonium: blood cult antagonist
+        var bloodCultName = Loc.GetString("admin-verb-text-make-bloodcult");
+        Verb bloodCult = new()
+        {
+            Text = bloodCultName,
+            Category = VerbCategory.Antag,
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Polonium/BloodCult/Entities/Runes/regular.rsi"), "offering"),
+            Act = () =>
+            {
+                _antag.ForceMakeAntag<BloodCultRuleComponent>(targetPlayer, BloodCultRule, BloodCultSpec);
+            },
+            Impact = LogImpact.High,
+            Message = string.Join(": ", bloodCultName, Loc.GetString("admin-verb-make-bloodcult")),
+        };
+        args.Verbs.Add(bloodCult);
+        // Polonium end
     }
 }

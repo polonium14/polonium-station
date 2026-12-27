@@ -1,0 +1,406 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: [ BaseStructure, BaseBloodContraband ]
+  id: CultPylon
+  name: cult pylon
+  description: A floating crystal that slowly heals those faithful to Nar'Sie.
+  components:
+  - type: Transform
+    noRot: true
+  - type: Anchorable
+  - type: Fixtures
+    fixtures:
+      pylonFix:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.1,-0.3,0.1,0.3"
+        density: 190
+        mask:
+        - TabletopMachineMask
+        layer:
+        - TabletopMachineLayer
+  - type: Sprite
+    noRot: true
+    sprite: _Polonium/BloodCult/Entities/Structures/pylon.rsi
+    layers:
+    - state: icon_off
+      map: [ "enum.CultStructureVisuals.Layer" ]
+  - type: InteractionOutline
+  - type: Damageable
+    damageModifierSet: Glass
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 1
+            max: 2
+  - type: Appearance
+  - type: CultPylon
+    active: true
+    healing:
+      types:
+        Blunt: -10
+        Slash: -10
+        Piercing: -10
+        Heat: -10
+        Cold: -10
+        Shock: -10
+        Caustic: -10
+        Poison: -10
+        Radiation: -10
+        Asphyxiation: -10
+        Bloodloss: -10
+        Cellular: -5
+    touchDamage:
+      types:
+        Heat: 5
+  - type: BloodCultConcealable
+  - type: PointLight
+    color: "#FF0000"
+    radius: 2
+    energy: 2
+  - type: GenericVisualizer
+    visuals:
+      enum.CultStructureVisuals.Active:
+        enum.CultStructureVisuals.Layer:
+          True: { state: icon }
+          False: { state: icon_off }
+  - type: Construction
+    graph: CultPylon
+    node: pylon
+
+- type: entity
+  abstract: true
+  parent: [ BaseStructure, BaseBloodContraband ]
+  id: BaseCultFactory
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      map: [ "enum.CultStructureVisuals.Layer" ]
+  - type: Transform
+    noRot: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.1,-0.3,0.1,0.3"
+        density: 55
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+  - type: InteractionOutline
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: Appearance
+  - type: BloodCultConcealable
+  - type: UserInterface
+    interfaces:
+      enum.BloodCultUiKey.Pick:
+        type: BloodCultPickBoundUserInterface
+  - type: GenericVisualizer
+    visuals:
+      enum.CultStructureVisuals.Active:
+        enum.CultStructureVisuals.Layer:
+          True: { state: icon }
+          False: { state: icon_off }
+
+- type: entity
+  parent: BaseCultFactory
+  id: CultFactoryAltar
+  name: altar
+  description: A bloodstained altar dedicated to Nar'Sie.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Structures/altar.rsi
+  - type: CultFactory
+    items:
+    - ConstructShell
+    - WhetstoneCult
+    - CultBola
+  - type: Construction
+    graph: CultFactoryAltar
+    node: altar
+
+- type: entity
+  parent: BaseCultFactory
+  id: CultFactoryForge
+  name: daemon forge
+  description: A forge used in crafting the unholy weapons used by the armies of Nar'Sie.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Structures/forge.rsi
+  - type: CultFactory
+    items:
+    - MirrorShieldCult
+    - EldritchLongsword
+    - ClothingOuterCultArmor
+    - ClothingOuterRobesCultTrue
+  - type: Construction
+    graph: CultFactoryForge
+    node: forge
+
+- type: entity
+  parent: BaseCultFactory
+  id: CultFactoryArchives
+  name: archives
+  description: A desk covered in arcane manuscripts and tomes in unknown languages. Looking at the text makes your skin crawl.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Structures/archives.rsi
+  - type: CultFactory
+    items:
+    - ShuttleCurse
+    - ClothingEyeCultBlindfold
+    - VeilShifter
+  - type: Construction
+    graph: CultFactoryArchives
+    node: archives
+
+- type: entity
+  parent: [ BaseMaterialDoor, BaseBloodContraband ]
+  id: CultDoor
+  name: runed door
+  description: It opens, it closes, and maybe crushes you. This one has a strange glowing rune on it.
+  components:
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: Door
+    occludes: false
+    crushDamage:
+      types:
+        Blunt: 15
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Structures/cult_airlock.rsi
+    layers:
+    - state: closed
+      map: [ "enum.DoorVisualLayers.Base" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.CultStructureVisuals.Concealed:
+        enum.DoorVisualLayers.Base:
+          True: { sprite: _Polonium/BloodCult/Entities/Structures/Concealed/cult_airlock.rsi }
+          False: { sprite: _Polonium/BloodCult/Entities/Structures/cult_airlock.rsi }
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        collection: GlassSmash
+  - type: Physics
+    bodyType: Static
+  - type: Occluder
+    enabled: false
+  - type: RadiationBlocker
+    resistance: 2
+  - type: RCDDeconstructable
+    deconstructable: false
+  - type: RunedDoor
+    repelSound:
+      path: /Audio/Effects/sizzle.ogg
+  - type: BloodCultConcealable
+    disguise: AirlockGlass
+  - type: Construction
+    graph: CultDoor
+    node: door
+
+- type: entity
+  parent: [ Girder, BaseBloodContraband ]
+  id: CultGirder
+  name: runed girder
+  description: Framework made of a strange and shockingly cold metal. It doesn't seem to have any bolts.
+  components:
+  - type: Construction
+    graph: CultGirder
+    node: girder
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Structures/cult_girder.rsi
+    layers:
+    - state: icon
+      map: [ "enum.CultStructureVisuals.Layer" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CultStructureVisuals.Concealed:
+        enum.CultStructureVisuals.Layer:
+          True: { sprite: _Polonium/BloodCult/Entities/Structures/Concealed/cult_girder.rsi, state: cultgirder }
+          False: { sprite: _Polonium/BloodCult/Entities/Structures/cult_girder.rsi, state: icon }
+  - type: BloodCultConcealable
+    disguise: Girder
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors: # Excess damage, don't spawn anything
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+
+- type: entity
+  parent: [ BaseWall, BaseBloodContraband ]
+  id: BloodCultWall
+  name: cult wall
+  description: Keeps the cult in and the crew out.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Structures/wall.rsi
+  - type: Icon
+    sprite: _Polonium/BloodCult/Entities/Structures/wall.rsi
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CultGirder:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: IconSmooth
+    key: walls-material
+    states:
+    - !type:CornerSpriteSmoothing
+      mask:
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
+      base: cult
+
+- type: entity
+  parent: [ BaseStructure, BaseBloodContraband ]
+  id: BloodCultBarrier
+  name: cult barrier
+  description: An eldritch barrier.
+  components:
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    layers:
+    - sprite: _Polonium/BloodCult/Entities/Structures/barrier.rsi
+      state: barrier
+      shader: unshaded
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 75
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: PointLight
+    radius: 3
+    color: red
+  - type: BloodCultExamine
+    text: blood-cult-barrier-desc
+  - type: CultDispel
+  - type: Airtight
+    noAirWhenFullyAirBlocked: false
+  - type: CultPassable
+
+- type: entity
+  parent: [ WallForce, BaseBloodContraband ]
+  id: WallForceCult
+  name: glowing wall
+  description: An unholy shield that blocks all attacks.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Structures/cult_shield.rsi
+    layers:
+    - state: icon
+  - type: Icon
+    sprite: _Polonium/BloodCult/Entities/Structures/cult_shield.rsi
+    state: icon

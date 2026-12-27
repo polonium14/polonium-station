@@ -14,7 +14,7 @@
   <Box>
     <GuideEntityEmbed Entity="ClothingOuterHardsuitSyndie" Caption="Hardsuit Syndykatu"/>
     <GuideEntityEmbed Entity="WeaponWandFireball" Caption="Różdżka"/>
-    <GuideEntityEmbed Entity="CultDaggerStraight" Caption="Sztylet kultu"/>
+    <GuideEntityEmbed Entity="BloodCultRitualDagger" Caption="Sztylet kultu"/>
     <GuideEntityEmbed Entity="CloakingDevice" Caption="Maskowanie"/>
   </Box>
 

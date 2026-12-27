@@ -1,0 +1,455 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  abstract: true
+  parent: BaseAction
+  id: BaseActionBloodCult
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/actions.rsi
+  - type: Action
+    itemIconStyle: NoItem
+
+- type: entity
+  parent: BaseActionBloodCult
+  id: ActionBloodCultSpells
+  name: Prepare Blood Magic
+  description: Carve a spell into your flesh. It can be used until it runs out of charges. Pick a prepared spell to forget it.
+  components:
+  - type: Sprite
+    layers:
+    - state: blood_spells
+  - type: InstantAction
+    event: !type:BloodCultSpellMenuEvent
+
+#region Spells
+- type: entity
+  abstract: true
+  parent: BaseActionBloodCult
+  id: BaseBloodCultSpell
+  components:
+  - type: Action
+    raiseOnAction: true
+  - type: LimitedCharges
+    maxCharges: 1
+  - type: BloodCultSpell
+
+- type: entity
+  abstract: true
+  parent: BaseBloodCultSpell
+  id: BaseBloodCultTargetSpell
+  components:
+  - type: TargetAction
+    range: 1.5
+  - type: EntityTargetAction
+    canTargetSelf: false
+
+- type: entity
+  parent: BaseBloodCultTargetSpell
+  id: ActionBloodCultStun
+  name: Stun
+  description: Knocks down and mutes the victim you touch. Strike them with a cult weapon soon after to exhaust them completely.
+  components:
+  - type: Sprite
+    layers:
+    - state: stun
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - MobState
+    event: !type:BloodCultStunEvent
+  - type: BloodCultSpell
+    incantation: blood-cult-incantation-stun
+    cost:
+      types:
+        Slash: 10
+
+- type: entity
+  parent: BaseBloodCultTargetSpell
+  id: ActionBloodCultTeleport
+  name: Teleport
+  description: Teleports you or another cultist to a teleport rune of your choice.
+  components:
+  - type: Sprite
+    layers:
+    - state: teleport
+  - type: EntityTargetAction
+    canTargetSelf: true
+    whitelist:
+      components:
+      - MobState
+    event: !type:BloodCultTeleportEvent
+  - type: BloodCultSpell
+    incantation: blood-cult-incantation-teleport
+    cost:
+      types:
+        Slash: 7
+
+- type: entity
+  parent: BaseBloodCultSpell
+  id: ActionBloodCultEmp
+  name: Electromagnetic Pulse
+  description: Disables all electronics around you, cameras included.
+  components:
+  - type: Sprite
+    layers:
+    - state: create_emp
+  - type: InstantAction
+    event: !type:BloodCultEmpEvent
+  - type: BloodCultSpell
+    incantation: blood-cult-incantation-emp
+    cost:
+      types:
+        Slash: 10
+
+- type: entity
+  parent: BaseBloodCultTargetSpell
+  id: ActionBloodCultShadowShackles
+  name: Shadow Shackles
+  description: Shackles and mutes a victim who is already lying on the floor.
+  components:
+  - type: Sprite
+    layers:
+    - state: shackles
+  - type: LimitedCharges
+    maxCharges: 4
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - Cuffable
+    event: !type:BloodCultShacklesEvent
+  - type: BloodCultSpell
+    incantation: blood-cult-incantation-shackles
+
+- type: entity
+  parent: BaseBloodCultTargetSpell
+  id: ActionBloodCultHallucinations
+  name: Hallucinations
+  description: Secretly clouds the mind of somebody you can see.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/actionsTG.rsi
+    layers:
+    - state: abyssal_gaze
+  - type: LimitedCharges
+    maxCharges: 4
+  - type: TargetAction
+    range: 7
+    checkCanAccess: false
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - MobState
+    event: !type:BloodCultHallucinationsEvent
+      effects:
+      - StatusEffectSeeingRainbow
+      - StatusEffectWoozy
+
+- type: entity
+  parent: BaseBloodCultTargetSpell
+  id: ActionBloodCultTwistedConstruction
+  name: Twisted Construction
+  description: Turns plasteel into runed metal, 25 sheets of steel into a construct shell, and an airlock into a runed door.
+  components:
+  - type: Sprite
+    layers:
+    - state: transmute
+  - type: EntityTargetAction
+    event: !type:BloodCultTransmuteEvent
+  - type: BloodCultSpell
+    incantation: blood-cult-incantation-construction
+    cost:
+      types:
+        Slash: 12
+  - type: BloodCultTransmute
+    entries:
+    - stack: Plasteel
+      result: RunedMetal1
+    - stack: Steel
+      count: 25
+      result: ConstructShell
+    - whitelist:
+        components:
+        - Airlock
+      result: CultDoor
+      time: 5
+
+- type: entity
+  parent: BaseBloodCultSpell
+  id: ActionBloodCultConceal
+  name: Conceal Presence
+  description: Hides runes, structures and floors of the cult around you. Cast it again to bring them back.
+  components:
+  - type: Sprite
+    layers:
+    - state: veiling
+  - type: LimitedCharges
+    maxCharges: 10
+  - type: InstantAction
+    event: !type:BloodCultConcealEvent
+  - type: BloodCultSpell
+    incantation: blood-cult-incantation-conceal
+
+- type: entity
+  parent: BaseBloodCultSpell
+  id: ActionBloodCultSummonRitualDagger
+  name: Summon Ritual Dagger
+  description: Creates a new ritual dagger in case you have lost yours.
+  components:
+  - type: Sprite
+    layers:
+    - state: summon_dagger
+  - type: InstantAction
+    event: !type:BloodCultSummonItemEvent
+      item: BloodCultRitualDagger
+  - type: BloodCultSpell
+    incantation: blood-cult-incantation-equipment
+
+- type: entity
+  parent: BaseBloodCultSpell
+  id: ActionBloodCultBloodRites
+  name: Blood Rites
+  description: Fills your hand with a power that drains blood, heals cultists and turns blood into items. Use it in hand to create them. Cast the spell again to put it away.
+  components:
+  - type: Sprite
+    layers:
+    - state: blood_rites
+  - type: LimitedCharges
+    maxCharges: 5
+  - type: InstantAction
+    event: !type:BloodCultSummonItemEvent
+      item: BloodRitesAura
+      requireHand: true
+  - type: BloodCultSpell
+    incantation: blood-cult-incantation-rites
+#endregion
+
+- type: entity
+  parent: BaseActionBloodCult
+  id: ActionBloodSpearRecall
+  name: Bloody Bond
+  description: Calls your blood spear back to your hand.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Items/Weapons/cult_spear.rsi
+    layers:
+    - state: icon
+  - type: Action
+    useDelay: 30
+  - type: InstantAction
+    event: !type:BloodSpearRecallEvent
+
+- type: entity
+  parent: BaseActionBloodCult
+  id: ActionSoulShardForm
+  name: Choose Form
+  description: Choose what the shell will become.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Items/construct_shell.rsi
+    layers:
+    - state: icon
+  - type: Action
+    checkCanInteract: false
+    checkConsciousness: false
+  - type: InstantAction
+    event: !type:BloodCultSpellMenuEvent
+
+#region Constructs
+- type: entity
+  abstract: true
+  parent: BaseActionBloodCult
+  id: BaseActionBloodCultConjure
+  components:
+  - type: Action
+    useDelay: 180
+    startDelay: true
+    checkCanInteract: false
+
+- type: entity
+  parent: BaseActionBloodCultConjure
+  id: ActionArtificerSummonReviveRune
+  name: Summon Revive Rune
+  description: Creates a rune of rejuvenation under you, as if it had always been there.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Runes/regular.rsi
+    layers:
+    - state: revive
+  - type: InstantAction
+    event: !type:BloodCultConjureEvent
+      rune: CultRuneRevive
+
+- type: entity
+  parent: BaseActionBloodCultConjure
+  id: ActionArtificerSummonCultFloor
+  name: Summon Cult Floor
+  description: Turns the floor under you into a cult floor.
+  components:
+  - type: Sprite
+    layers:
+    - state: create_cult_floor
+  - type: Action
+    useDelay: 5
+    startDelay: false
+  - type: InstantAction
+    event: !type:BloodCultConjureEvent
+      tile: CultFloor
+
+- type: entity
+  parent: BaseActionBloodCult
+  id: ActionArtificerSummonCultWall
+  name: Summon Cult Wall
+  description: Raises a cult wall in front of you.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Structures/wall.rsi
+    layers:
+    - state: full
+  - type: Action
+    useDelay: 30
+    checkCanInteract: false
+  - type: InstantAction
+    event: !type:InstantSpawnSpellEvent
+      prototype: BloodCultWall
+      preventCollideWithCaster: false
+      posData: !type:TargetInFrontSingle
+
+- type: entity
+  parent: BaseActionBloodCultConjure
+  id: ActionArtificerGreaterConjuration
+  name: Greater Conjuration
+  description: Creates a construct shell. A soul shard with a soul will turn it into another construct.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/actionsTG.rsi
+    layers:
+    - state: artificer
+  - type: InstantAction
+    event: !type:BloodCultConjureEvent
+      entity: ConstructShell
+
+- type: entity
+  parent: BaseActionBloodCultConjure
+  id: ActionArtificerSummonSoulstone
+  name: Summon Soul Shard
+  description: Reaches into Nar'Sie's realm for an empty soul shard. A wandering soul can settle in it.
+  components:
+  - type: Sprite
+    layers:
+    - state: create_soul_stone
+  - type: InstantAction
+    event: !type:BloodCultConjureEvent
+      entity: SoulShard
+
+- type: entity
+  abstract: true
+  parent: BaseActionBloodCult
+  id: BaseActionBloodCultProjectile
+  components:
+  - type: Action
+    checkCanInteract: false
+    raiseOnUser: true
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Magic/staff_animation.ogg
+  - type: TargetAction
+    range: 60
+    checkCanAccess: false
+
+- type: entity
+  parent: BaseActionBloodCultProjectile
+  id: ActionArtificerLesserMagicMissile
+  name: Lesser Magic Missile
+  description: Fires a slow projectile that knocks down whoever it hits.
+  components:
+  - type: Sprite
+    layers:
+    - state: blood_barrage
+  - type: Action
+    useDelay: 15
+  - type: WorldTargetAction
+    event: !type:ProjectileSpellEvent
+      prototype: ProjectileCultMissile
+      projectileSpeed: 6
+
+- type: entity
+  parent: BaseActionBloodCult
+  id: ActionWraithJaunt
+  name: Phase Shift
+  description: Leaves this world for a moment and lets you pass through walls.
+  components:
+  - type: Sprite
+    layers:
+    - state: phase_shift
+  - type: Action
+    useDelay: 41 # 35 seconds after coming back
+    checkCanInteract: false
+  - type: InstantAction
+    event: !type:PolymorphActionEvent
+      protoId: WraithJaunt
+
+- type: entity
+  parent: BaseActionBloodCultConjure
+  id: ActionWraithSummonTeleportRune
+  name: Summon Teleport Rune
+  description: Creates a teleport rune under you, as if it had always been there.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Runes/regular.rsi
+    layers:
+    - state: teleport
+  - type: InstantAction
+    event: !type:BloodCultConjureEvent
+      rune: CultRuneTeleport
+
+- type: entity
+  parent: BaseActionBloodCultConjure
+  id: ActionJuggernautSummonBarrierRune
+  name: Summon Barrier Rune
+  description: Creates a barrier rune under you, as if it had always been there.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Runes/regular.rsi
+    layers:
+    - state: barrier
+  - type: InstantAction
+    event: !type:BloodCultConjureEvent
+      rune: CultRuneBarrier
+
+- type: entity
+  parent: BaseActionBloodCult
+  id: ActionJuggernautShield
+  name: Shield
+  description: Creates a wall of force in front of you that stops everything for a while.
+  components:
+  - type: Sprite
+    layers:
+    - state: summon_force_wall
+  - type: Action
+    useDelay: 40
+    checkCanInteract: false
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Magic/forcewall.ogg
+  - type: InstantAction
+    event: !type:InstantSpawnSpellEvent
+      prototype: WallForceCult
+      preventCollideWithCaster: false
+      posData: !type:TargetInFront
+
+- type: entity
+  parent: BaseActionBloodCultProjectile
+  id: ActionJuggernautGauntletEcho
+  name: Gauntlet Echo
+  description: Sends the force of your fist forward. It is slow, but devastating.
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/actionsTG.rsi
+    layers:
+    - state: cult_fist
+  - type: Action
+    useDelay: 35
+  - type: WorldTargetAction
+    event: !type:ProjectileSpellEvent
+      prototype: ProjectileGauntletEcho
+      projectileSpeed: 6
+#endregion

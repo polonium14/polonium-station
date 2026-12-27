@@ -13,6 +13,7 @@ using Content.Shared.Actions.Events;
 using Content.Shared.Chat;
 using Content.Shared.Implants;
 using Content.Shared.Mind;
+using Content.Shared.Radio;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
@@ -28,6 +29,11 @@ namespace Content.IntegrationTests.Tests._Polonium;
 public abstract class PeopleTestBase : GameTest
 {
     public override PoolSettings PoolSettings => new() { Connected = true, Dirty = true, DummyTicker = false, InLobby = true };
+
+    /// <summary>
+    /// Shared by all tests, because only one system can listen to an event on a test listener.
+    /// </summary>
+    protected sealed class RadioListenerSystem : TestListenerSystem<RadioReceiveEvent>;
 
     protected EntityUid Grid;
 

@@ -6,3 +6,12 @@
   color: "#e455c4"
   longRange: true
   silent: true
+
+- type: radioChannel
+  id: BloodCult
+  name: chat-radio-blood-cult
+  keycode: 'k'
+  frequency: 208
+  color: "#dc143c"
+  longRange: true
+  silent: true

@@ -1,0 +1,143 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  id: CultTileSpawnEffect
+  name: cult tile effect
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: TimedDespawn
+    lifetime: 0.5
+  - type: Transform
+    noRot: true
+    anchored: true
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Effects/tiles_spawn.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: floorglow
+      shader: unshaded
+  - type: PointLight
+    color: "#FF0000"
+
+- type: entity
+  id: CultTeleportInEffect
+  name: teleport in
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.8
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Effects/cult_in_out.rsi
+    drawdepth: Effects
+    layers:
+    - state: cult_in
+      shader: unshaded
+  - type: PointLight
+    color: "#FF0000"
+  - type: EmitSoundOnSpawn
+    sound:
+      path: /Audio/Effects/teleport_arrival.ogg
+
+- type: entity
+  parent: CultTeleportInEffect
+  id: CultTeleportOutEffect
+  name: teleport out
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - state: cult_out
+      shader: unshaded
+  - type: EmitSoundOnSpawn
+    sound:
+      path: /Audio/Effects/teleport_departure.ogg
+
+- type: polymorph
+  id: WraithJaunt
+  configuration:
+    entity: WraithJaunt
+    transferName: true
+    inventory: None
+    forced: true
+    revertOnDeath: true
+    revertOnCrit: true
+    allowRepeatedMorphs: false
+    polymorphSound: /Audio/Magic/ethereal_enter.ogg
+    exitPolymorphSound: /Audio/Magic/ethereal_exit.ogg
+    duration: 6
+
+- type: entity
+  parent: BaseMobJaunt
+  id: WraithJaunt
+  suffix: Blood Cult
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/mobs.rsi
+    layers:
+    - state: phase_shift_cult
+      shader: unshaded
+    noRot: true
+    overrideContainerOcclusion: true
+    drawdepth: Ghosts
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 5
+    baseWalkSpeed: 5
+
+- type: entity
+  parent: BaseBullet
+  id: ProjectileCultMissile
+  name: lesser magic missile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Items/arcane_barrage.rsi
+  - type: Reflective
+    reflective: None
+  - type: Projectile
+    damage:
+      types:
+        Heat: 5
+  - type: StunOnCollide
+    stunAmount: 2
+    knockdownAmount: 2
+
+- type: entity
+  parent: BaseBullet
+  id: BloodBoltProjectile
+  name: blood bolt
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Items/arcane_barrage.rsi
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 16
+  - type: CultPassable
+
+- type: entity
+  parent: BaseBullet
+  id: ProjectileGauntletEcho
+  name: gauntlet echo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/projectiles.rsi
+    layers:
+    - state: cult_fist
+      shader: unshaded
+  - type: Reflective
+    reflective: None
+  - type: Projectile
+    soundHit:
+      path: /Audio/Weapons/smash.ogg
+    damage:
+      types:
+        Blunt: 30
+  - type: StunOnCollide
+    knockdownAmount: 2

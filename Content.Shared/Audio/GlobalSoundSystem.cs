@@ -120,7 +120,6 @@ public sealed class GameGlobalSoundEvent(ResolvedSoundSpecifier specifier, Audio
 public enum StationEventMusicType : byte
 {
     Nuke,
-    BloodCult,
     EvacScenario, // Polonium
     ReplicatorBeacon, // Polonium
 }

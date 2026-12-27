@@ -168,7 +168,6 @@
   - !type:AddComponentSpecial
     components:
     - type: BibleUser #Lets them heal with bibles and transform null rods.
-    - type: CultResistant # Funky cult
   # funky - ghostjobs
     - type: RandomMetadata
       nameSegments:

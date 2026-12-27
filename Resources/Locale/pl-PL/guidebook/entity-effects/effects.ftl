@@ -558,16 +558,6 @@ entity-effect-disarm =
         [1] Disarms
        *[other] disarms
     } the entity
-entity-effect-guidebook-bleed-unholy-blood =
-    { $chance ->
-        [1] Przemienia
-       *[other] przemienić
-    } wypływającą krew w nieświętą krew
-entity-effect-guidebook-de-cultify =
-    { $chance ->
-        [1] Zmniejsza
-       *[other] zmniejszyć
-    } zepsucie kultem o { $amount }
 entity-effect-guidebook-make-trap-in-container =
     { $chance ->
         [1] Traps

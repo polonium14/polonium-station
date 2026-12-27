@@ -1,0 +1,274 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+#region Blood on the floor
+- type: entity
+  abstract: true
+  id: BaseCultBlood
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Runes/regular.rsi
+    drawdepth: FloorObjects
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      rune:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        hard: false
+        mask:
+        - ItemMask
+        layer:
+        - SlipLayer
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: CultBlood
+  - type: BloodCultConcealable
+  - type: GuideHelp
+    guides:
+    - BloodCult
+
+- type: entity
+  parent: BaseCultBlood
+  id: CultRuneUnfinishedRegular
+  name: blood ring
+  description: A sizeable smearing of blood. It definitely isn't red crayon.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    state: unfinished
+
+- type: entity
+  parent: BaseCultBlood
+  id: CultRuneUnfinishedLarge
+  name: large blood ring
+  description: A huge smearing of blood in a circle. It feels evil and unnatural.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Runes/large.rsi
+    state: unfinished
+
+- type: entity
+  abstract: true
+  parent: BaseCultBlood
+  id: BaseCultRune
+  description: An intricate, eldritch smearing and carving of blood. Who knows what it could be for?
+  components:
+  - type: UseDelay
+    delay: 5
+  # Holy water washes a rune away. Unfinished ones are left out, because that would stop any drawing at once.
+  - type: Reactive
+    reactions:
+    - reagents: [ Holywater ]
+      methods: [ Touch ]
+      effects:
+      - !type:DeleteEntity
+#endregion
+
+#region Runes
+- type: entity
+  parent: BaseCultRune
+  id: CultRuneOffering
+  name: rune of offering
+  components:
+  - type: Sprite
+    state: offering
+  - type: CultRune
+    incantation: blood-cult-incantation-offering
+  - type: CultRuneOffering
+    convertGift: BloodCultRitualDagger
+    unconvertibleJobs:
+    - Chaplain
+    sound:
+      path: /Audio/Magic/disintegrate.ogg
+  - type: BloodCultExamine
+    text: blood-cult-rune-offering-desc
+
+- type: entity
+  parent: BaseCultRune
+  id: CultRuneEmpower
+  name: rune of empowerment
+  components:
+  - type: Sprite
+    state: strength
+  - type: CultRune
+    incantation: blood-cult-incantation-empower
+  - type: CultRuneEmpower
+  - type: BloodCultExamine
+    text: blood-cult-rune-empower-desc
+
+- type: entity
+  parent: BaseCultRune
+  id: CultRuneTeleport
+  name: rune of teleportation
+  components:
+  - type: Sprite
+    state: teleport
+  - type: CultRune
+    incantation: blood-cult-incantation-teleport
+  - type: CultRuneTeleport
+  - type: UserInterface
+    interfaces:
+      enum.BloodCultUiKey.Destination:
+        type: BloodCultDestinationBoundUserInterface
+      enum.BloodCultUiKey.Name:
+        type: BloodCultNameBoundUserInterface
+  - type: BloodCultExamine
+    text: blood-cult-rune-teleport-desc
+
+- type: entity
+  parent: BaseCultRune
+  id: CultRuneRevive
+  name: rune of rejuvenation
+  components:
+  - type: Sprite
+    state: revive
+  - type: CultRune
+    incantation: blood-cult-incantation-revive
+  - type: CultRuneRevive
+  - type: BloodCultExamine
+    text: blood-cult-rune-revive-desc
+
+- type: entity
+  parent: BaseCultRune
+  id: CultRuneBarrier
+  name: rune of barrier
+  components:
+  - type: Sprite
+    state: barrier
+  - type: CultRune
+    incantation: blood-cult-incantation-barrier
+    invokeDamage:
+      types:
+        Slash: 5
+  - type: CultRuneBarrier
+  - type: BloodCultExamine
+    text: blood-cult-rune-barrier-desc
+
+- type: entity
+  parent: BaseCultRune
+  id: CultRuneSummoning
+  name: rune of summoning
+  components:
+  - type: Sprite
+    state: summon
+  - type: CultRune
+    incantation: blood-cult-incantation-summon
+    requiredInvokers: 2
+  - type: CultRuneSummon
+  - type: UserInterface
+    interfaces:
+      enum.BloodCultUiKey.Destination:
+        type: BloodCultDestinationBoundUserInterface
+  - type: BloodCultExamine
+    text: blood-cult-rune-summon-desc
+
+- type: entity
+  parent: BaseCultRune
+  id: CultRuneBloodBoil
+  name: rune of boiling blood
+  components:
+  - type: Sprite
+    state: blood_boil
+  - type: CultRune
+    incantation: blood-cult-incantation-boil
+    requiredInvokers: 3
+    invokeDamage:
+      types:
+        Slash: 35
+  - type: CultRuneBloodBoil
+    damage:
+      types:
+        Blunt: 15
+        Heat: 30
+    sound:
+      path: /Audio/Magic/fireball.ogg
+  - type: BloodCultExamine
+    text: blood-cult-rune-boil-desc
+
+- type: entity
+  parent: BaseCultRune
+  id: CultRuneDimensionalRending
+  name: rune of dimensional rending
+  components:
+  - type: Sprite
+    sprite: _Polonium/BloodCult/Entities/Runes/large.rsi
+    layers:
+    - state: rending
+      map: [ "enum.CultStructureVisuals.Layer" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.CultStructureVisuals.Active:
+        enum.CultStructureVisuals.Layer:
+          True: { state: rending_animated }
+          False: { state: rending }
+  - type: CultBlood
+    extraEraseTime: 5
+  - type: CultRune
+    incantation: blood-cult-incantation-narsie
+    chatType: Speak
+    requiredInvokers: 3
+  - type: CultRuneRending
+    startSound:
+      path: /Audio/Ambience/Antag/dimensional_rend.ogg
+  - type: BloodCultExamine
+    text: blood-cult-rune-rending-desc
+#endregion
+
+#region What a ritual dagger can draw
+- type: bloodRune
+  id: CultRuneOffering
+  rune: CultRuneOffering
+  order: 0
+
+- type: bloodRune
+  id: CultRuneEmpower
+  rune: CultRuneEmpower
+  order: 1
+
+- type: bloodRune
+  id: CultRuneTeleport
+  rune: CultRuneTeleport
+  order: 2
+
+- type: bloodRune
+  id: CultRuneRevive
+  rune: CultRuneRevive
+  order: 3
+
+- type: bloodRune
+  id: CultRuneBarrier
+  rune: CultRuneBarrier
+  order: 4
+
+- type: bloodRune
+  id: CultRuneSummoning
+  rune: CultRuneSummoning
+  order: 5
+
+- type: bloodRune
+  id: CultRuneBloodBoil
+  rune: CultRuneBloodBoil
+  order: 6
+
+- type: bloodRune
+  id: CultRuneDimensionalRending
+  rune: CultRuneDimensionalRending
+  unfinished: CultRuneUnfinishedLarge
+  order: 7
+  drawTime: 50
+  size: 3
+  drawDamage:
+    types:
+      Slash: 40
+  requiredPower: 100
+  limit: 1
+  announce: true
+#endregion

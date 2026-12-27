@@ -1,0 +1,9 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="{Loc 'blood-cult-name-title'}"
+                      MinSize="320 110">
+    <BoxContainer Orientation="Horizontal" Margin="8" VerticalAlignment="Center">
+        <LineEdit Name="NameEdit" HorizontalExpand="True" PlaceHolder="{Loc 'blood-cult-name-placeholder'}" />
+        <Button Name="Confirm" Text="{Loc 'blood-cult-name-confirm'}" Margin="6 0 0 0" />
+    </BoxContainer>
+</controls:FancyWindow>
