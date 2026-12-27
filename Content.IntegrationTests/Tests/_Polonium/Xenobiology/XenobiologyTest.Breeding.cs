@@ -1,4 +1,3 @@
-#nullable enable
 #pragma warning disable RA0002 // The tests shorten waiting times and take chance out of the picture.
 using System.Linq;
 using System.Numerics;
@@ -16,6 +15,7 @@ using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._Polonium.Xenobiology;
 
@@ -25,6 +25,7 @@ namespace Content.IntegrationTests.Tests._Polonium.Xenobiology;
 public sealed partial class XenobiologyTest
 {
     private const string Person = "MobSlimePerson";
+    private static readonly ProtoId<DamageTypePrototype> Heat = "Heat";
 
     [SidedDependency(Side.Server)] private readonly XenoSlimeAgeingSystem _ageing = default!;
     [SidedDependency(Side.Server)] private readonly SlimeFeederSystem _feeder = default!;
@@ -247,7 +248,7 @@ public sealed partial class XenobiologyTest
 
     private void Hurt(EntityUid uid, int heat)
     {
-        var damage = new DamageSpecifier(SProtoMan.Index<DamageTypePrototype>("Heat"), heat);
+        var damage = new DamageSpecifier(SProtoMan.Index(Heat), heat);
         SEntMan.System<DamageableSystem>().TryChangeDamage(uid, damage, true);
     }
 

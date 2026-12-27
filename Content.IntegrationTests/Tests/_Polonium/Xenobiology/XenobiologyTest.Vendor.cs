@@ -1,4 +1,3 @@
-#nullable enable
 using System.Numerics;
 using Content.Server._Polonium.Economy;
 using Content.Server._Polonium.Xenobiology;
