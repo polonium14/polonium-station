@@ -51,6 +51,20 @@ public sealed partial class CargoSystem
     [SubscribeLocalEvent]
     private void OnEmagged(Entity<CargoOrderConsoleComponent> ent, ref GotEmaggedEvent args)
     {
+        // Polonium: an access breaker suspends the head's access for withdrawing and transfers too, until the reader is set up again.
+        // Only with an access reader: without one (the QM's clipboard) nothing could ever set it up again.
+        if (_emag.CompareFlag(args.Type, EmagType.Access)
+            && ent.Comp.AccountActionAccess.Count > 0
+            && !ent.Comp.AccountActionAccessBroken
+            && HasComp<Content.Shared.Access.Components.AccessReaderComponent>(ent))
+        {
+            ent.Comp.AccountActionAccessBroken = true;
+            Dirty(ent);
+            args.Handled = true;
+            args.Repeatable = true;
+        }
+        // Polonium end
+
         if (!_emag.CompareFlag(args.Type, EmagType.Interaction))
             return;
 

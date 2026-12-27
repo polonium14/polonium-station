@@ -1,0 +1,23 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+              Orientation="Vertical" Margin="10" SeparationOverride="6">
+    <RichTextLabel Name="HintLabel"/>
+    <Label Name="ErrorLabel" StyleClasses="negative"/>
+
+    <Label Text="{Loc 'department-contracts-section-post'}" StyleClasses="LabelHeading" Margin="0 4 0 0"/>
+    <controls:Separator StyleClasses="LowDivider"/>
+    <LineEdit Name="TitleEdit" PlaceHolder="{Loc 'nanobank-contract-title-placeholder'}" HorizontalExpand="True"/>
+    <LineEdit Name="DescriptionEdit" PlaceHolder="{Loc 'nanobank-contract-description-placeholder'}" HorizontalExpand="True"/>
+    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+        <LineEdit Name="RewardEdit" PlaceHolder="{Loc 'nanobank-contract-reward-placeholder'}" HorizontalExpand="True"/>
+        <Button Name="PostButton" StyleClasses="positive"/>
+    </BoxContainer>
+
+    <Label Text="{Loc 'department-contracts-section-list'}" StyleClasses="LabelHeading" Margin="0 4 0 0"/>
+    <controls:Separator StyleClasses="LowDivider"/>
+    <PanelContainer StyleClasses="PanelInsetDark" VerticalExpand="True" MinHeight="100">
+        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+            <BoxContainer Name="ContractsContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" Margin="4"/>
+        </ScrollContainer>
+    </PanelContainer>
+</BoxContainer>

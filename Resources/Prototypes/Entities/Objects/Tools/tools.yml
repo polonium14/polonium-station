@@ -49,7 +49,7 @@
     materialComposition:
       Steel: 100
   - type: StaticPrice
-    price: 30
+    price: 16 # Polonium: was 30, cheaper so the paid YouTool can sell tools cheap without arbitrage
   - type: BotanySampleTaker
 
 - type: entity
@@ -99,7 +99,7 @@
     materialComposition:
       Steel: 100
   - type: StaticPrice
-    price: 30
+    price: 16 # Polonium: was 30, cheaper so the paid YouTool can sell tools cheap without arbitrage
 
 - type: entity
   name: wrench
@@ -138,7 +138,7 @@
     materialComposition:
       Steel: 100
   - type: StaticPrice
-    price: 22
+    price: 16 # Polonium: was 22, cheaper so the paid YouTool can sell tools cheap without arbitrage
   - type: GuideHelp
     guides:
     - Construction
@@ -189,7 +189,7 @@
       Steel: 100
       Plastic: 100
   - type: StaticPrice
-    price: 56
+    price: 40 # Polonium: was 56, cheaper so the paid YouTool can sell tools cheap without arbitrage
   - type: GuideHelp
     guides:
     - Networking
@@ -243,7 +243,7 @@
         enum.NetworkConfiguratorUiKey.Link:
           type: NetworkConfiguratorLinkBoundUserInterface
     - type: StaticPrice
-      price: 56
+      price: 16 # Polonium: was 56, cheaper so the paid YouTool can sell tools cheap without arbitrage
     - type: GuideHelp
       guides:
       - Networking

@@ -134,8 +134,7 @@ public sealed partial class AtmWindow : FancyWindow
         }
 
         _balance = state.Balance;
-        OwnerLabel.Text = state.OwnerName;
-        NumberLabel.Text = Loc.GetString("atm-account-number", ("number", state.AccountNumber));
+        Balance.SetAccount(state.OwnerName, state.AccountNumber);
         Balance.SetBalance(state.Balance);
         FrozenLabel.Visible = state.Frozen;
 

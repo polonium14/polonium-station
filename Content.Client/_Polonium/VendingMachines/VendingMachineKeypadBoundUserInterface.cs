@@ -38,6 +38,7 @@ public sealed partial class VendingMachineKeypadBoundUserInterface(EntityUid own
         _menu.Title = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
         _menu.OnCodeEntered += OnCodeEntered;
         _menu.OnAudioPlayed += OnAudioPlayed;
+        _menu.OnEjectCash += OnEjectCash;
         Refresh();
 
         _menu.SetSearchText(EntMan.System<VendingMachineSearchMemorySystem>().GetQuery(Owner));
@@ -62,6 +63,11 @@ public sealed partial class VendingMachineKeypadBoundUserInterface(EntityUid own
         var system = EntMan.System<VendingMachineSystem>();
         _cachedInventory = system.GetAllInventory(Owner);
         _menu?.UpdateAmounts(_cachedInventory);
+    }
+
+    private void OnEjectCash()
+    {
+        SendMessage(new PaidVendEjectCashMessage());
     }
 
     private void OnAudioPlayed(VendingMachineKeypadSound type, float pitch)
@@ -135,6 +141,7 @@ public sealed partial class VendingMachineKeypadBoundUserInterface(EntityUid own
         _menu.OnCodeEntered -= OnCodeEntered;
         _menu.OnAudioPlayed -= OnAudioPlayed;
         _menu.OnSearchChanged -= OnSearchChanged;
+        _menu.OnEjectCash -= OnEjectCash;
         _menu.OnClose -= Close;
         _menu.Close();
     }

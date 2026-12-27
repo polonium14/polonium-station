@@ -5,7 +5,7 @@
     FoodSnackChips: 3
     FoodSnackBoritos: 3
     DrinkEnergyDrinkCan: 4
-    FoodSnackPopcorn: 3
+    FoodSnackPopcornVended: 3 # Polonium: copy with a fixed cargo price, the cooked one sells for its reagents
     FoodSnackEnergy: 3
     CigPackMixed: 2
     # 🇵🇱 Polonium

@@ -3,6 +3,7 @@ using System.Numerics;
 using Content.Server.Cargo.Systems;
 using Content.Server.VendingMachines.Components;
 using Content.Server.Vocalization.Systems;
+using Content.Shared._Polonium.VendingMachines; // Polonium
 using Content.Shared.Cargo;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Emp;
@@ -130,6 +131,13 @@ public sealed partial class VendingMachineSystem : SharedVendingMachineSystem
 
         if (!(args.DamageIncreased && args.DamageDelta.GetTotal() >= dispenseOnHit.Threshold) ||
             !_random.Prob(dispenseOnHit.Chance)) return;
+
+        // Polonium: paid machines keep their items, so they can't be beaten out for free
+        var ejectAttempt = new VendingMachineDamageEjectAttemptEvent();
+        RaiseLocalEvent(entity, ref ejectAttempt);
+        if (ejectAttempt.Cancelled)
+            return;
+        // Polonium end
 
         if (dispenseOnHit.NextDispenseDelay != null)
         {
