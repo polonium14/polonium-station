@@ -15,7 +15,6 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
-using Content.Shared.Storage;
 using Content.Shared.Tag;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
@@ -62,6 +61,7 @@ public sealed partial class XenobiologyConsoleSystem : EntitySystem
     [Dependency] private SlimePotionSystem _potion = default!;
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private XenobiologyStockSystem _stock = default!;
     [Dependency] private XenoSlimeLatchSystem _latch = default!;
     [Dependency] private XenoSlimeSystem _slime = default!;
 
@@ -186,14 +186,9 @@ public sealed partial class XenobiologyConsoleSystem : EntitySystem
 
     private void OnTerminating(Entity<XenobiologyConsoleComponent> ent, ref EntityTerminatingEvent args)
     {
-        // Nothing has to be saved when the whole grid or map goes away.
-        var xform = Transform(ent);
-        if (TerminatingOrDeleted(xform.ParentUid))
-            return;
-
         foreach (var id in Containers)
         {
-            _container.EmptyContainer(_container.GetContainer(ent, id), true, xform.Coordinates);
+            _stock.DropContents(_container.GetContainer(ent, id));
         }
     }
 
@@ -241,43 +236,24 @@ public sealed partial class XenobiologyConsoleSystem : EntitySystem
         if (args.Handled)
             return;
 
-        if (_tag.HasTag(args.Used, ent.Comp.CubeTag))
-        {
-            args.Handled = true;
-            if (!TryStore(ent, XenobiologyConsoleComponent.CubeContainer, ent.Comp.MaxCubes, args.Used))
-                _popup.PopupEntity(Loc.GetString("xenobiology-console-cubes-full"), ent, args.User);
-        }
-        else if (HasComp<SlimeStatPotionComponent>(args.Used))
+        if (HasComp<SlimeStatPotionComponent>(args.Used))
         {
             args.Handled = true;
             if (!TryStore(ent, XenobiologyConsoleComponent.PotionContainer, ent.Comp.MaxPotions, args.Used))
                 _popup.PopupEntity(Loc.GetString("xenobiology-console-potions-full"), ent, args.User);
-        }
-        else if (TryComp<StorageComponent>(args.Used, out var storage))
-        {
-            args.Handled = StoreCubes(ent, storage, args.User);
-        }
-    }
-
-    private bool StoreCubes(Entity<XenobiologyConsoleComponent> ent, StorageComponent storage, EntityUid user)
-    {
-        var stored = 0;
-        var contents = storage.Container.ContainedEntities;
-        for (var i = contents.Count - 1; i >= 0; i--)
-        {
-            if (!_tag.HasTag(contents[i], ent.Comp.CubeTag))
-                continue;
-
-            if (!TryStore(ent, XenobiologyConsoleComponent.CubeContainer, ent.Comp.MaxCubes, contents[i]))
-                break;
-
-            stored++;
+            return;
         }
 
-        if (stored > 0)
-            _popup.PopupEntity(Loc.GetString("xenobiology-console-cubes-stored", ("count", stored)), ent, user);
+        var tag = ent.Comp.CubeTag;
+        var cubes = _container.GetContainer(ent, XenobiologyConsoleComponent.CubeContainer);
+        if (!_stock.TryLoad(args.Used, cubes, ent.Comp.MaxCubes, item => _tag.HasTag(item, tag), out var stored))
+            return;
 
-        return stored > 0;
+        args.Handled = true;
+        var message = stored == 0
+            ? Loc.GetString("xenobiology-cubes-full")
+            : Loc.GetString("xenobiology-cubes-stored", ("count", stored));
+        _popup.PopupEntity(message, ent, args.User);
     }
 
     private bool TryStore(EntityUid console, string containerId, int max, EntityUid item)
@@ -406,7 +382,7 @@ public sealed partial class XenobiologyConsoleSystem : EntitySystem
 
         args.Handled = true;
         _latch.SetThinking(slime, false);
-        _audio.PlayPvs(ent.Comp.TakeSound, eye.Comp.Coordinates);
+        ShowTube(ent, eye, slime, true);
         _adminLog.Add(LogType.Action, LogImpact.Low, $"{ToPrettyString(args.Performer):user} took {ToPrettyString(slime):target} with {ToPrettyString(ent):entity}");
     }
 
@@ -433,7 +409,7 @@ public sealed partial class XenobiologyConsoleSystem : EntitySystem
             return;
 
         args.Handled = true;
-        _audio.PlayPvs(ent.Comp.PutSound, eye.Comp.Coordinates);
+        ShowTube(ent, eye, slime, false);
         _adminLog.Add(LogType.Action, LogImpact.Low, $"{ToPrettyString(args.Performer):user} released {ToPrettyString(slime):target} with {ToPrettyString(ent):entity} at {eye.Comp.Coordinates:coordinates}");
     }
 
@@ -459,8 +435,8 @@ public sealed partial class XenobiologyConsoleSystem : EntitySystem
         var cube = container.ContainedEntities[0];
         _container.Remove(cube, container);
         QueueDel(cube);
-        SpawnAtPosition(ent.Comp.MonkeyPrototype, eye.Comp.Coordinates);
-        _audio.PlayPvs(ent.Comp.PutSound, eye.Comp.Coordinates);
+        var monkey = SpawnAtPosition(ent.Comp.MonkeyPrototype, eye.Comp.Coordinates);
+        ShowTube(ent, eye, monkey, false);
     }
 
     private void OnRecycleMonkey(Entity<XenobiologyConsoleComponent> ent, ref XenobiologyRecycleMonkeyActionEvent args)
@@ -483,6 +459,7 @@ public sealed partial class XenobiologyConsoleSystem : EntitySystem
 
             // Without room in the console the cube is left at the recycler.
             args.Handled = true;
+            ShowTube(ent, eye, null, true);
             TryStore(ent, XenobiologyConsoleComponent.CubeContainer, ent.Comp.MaxCubes, cube.Value);
             return;
         }
@@ -554,6 +531,26 @@ public sealed partial class XenobiologyConsoleSystem : EntitySystem
         }
 
         args.Handled = _potion.TryApply(container.ContainedEntities[^1], slime, args.Performer);
+        if (args.Handled)
+            ShowTube(ent, eye, null, false);
+    }
+
+    /// <summary>
+    /// Shows a tube coming down from the ceiling for whatever the console has just moved.
+    /// </summary>
+    /// <param name="cargo">What to show in the tube, if it still exists.</param>
+    /// <param name="sucking">Whether the cargo goes up or comes down.</param>
+    private void ShowTube(
+        Entity<XenobiologyConsoleComponent> ent,
+        Entity<TransformComponent> eye,
+        EntityUid? cargo,
+        bool sucking)
+    {
+        var coordinates = eye.Comp.Coordinates;
+        RaiseNetworkEvent(
+            new XenobiologyTubeEvent(GetNetCoordinates(coordinates), GetNetEntity(cargo), sucking),
+            Filter.Pvs(coordinates, entityMan: EntityManager));
+        _audio.PlayPvs(sucking ? ent.Comp.TakeSound : ent.Comp.PutSound, coordinates);
     }
 
     #endregion

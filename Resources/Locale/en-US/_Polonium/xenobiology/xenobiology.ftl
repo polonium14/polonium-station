@@ -61,9 +61,9 @@ xeno-vac-no-tank = You need a xenovac tank on your back.
 
 xenobiology-console-no-access = Access denied.
 xenobiology-console-in-use = Someone is already using the console.
-xenobiology-console-cubes-full = There is no room for more monkey cubes.
+xenobiology-cubes-full = There is no room for more monkey cubes.
 xenobiology-console-potions-full = There is no room for more potions.
-xenobiology-console-cubes-stored = { $count ->
+xenobiology-cubes-stored = { $count ->
     [one] You load a monkey cube.
     *[other] You load { $count } monkey cubes.
 }
@@ -72,7 +72,7 @@ xenobiology-console-no-slime = There is no slime here.
 xenobiology-console-slimes-full = There is no room for more slimes.
 xenobiology-console-slimes-empty = There are no slimes stored.
 xenobiology-console-blocked = Something is in the way.
-xenobiology-console-cubes-empty = There are no monkey cubes left.
+xenobiology-cubes-empty = There are no monkey cubes left.
 xenobiology-console-no-recycler = There is no working monkey recycler nearby.
 xenobiology-console-no-monkey = There is no dead monkey here.
 xenobiology-console-potions-empty = There are no potions left.
@@ -212,3 +212,28 @@ tiles-xeno-sepia = sepia floor
 research-technology-xenobiology = Xenobiology
 guide-entry-xenobiology = Xenobiology
 guide-entry-xenobiology-extracts = Slime Extracts
+
+slime-feeder-examine-cubes = Monkey cubes: [color=yellow]{ $count }/{ $max }[/color].
+slime-feeder-examine-maintain = It keeps slimes fed, but not enough for them to split.
+slime-feeder-examine-breed = It feeds slimes until they split, as long as there are fewer than { $limit } nearby.
+slime-feeder-verb-maintain = Only maintain
+slime-feeder-verb-breed = Breed
+slime-feeder-mode-maintain = The feeder will only maintain the slimes.
+slime-feeder-mode-breed = The feeder will breed the slimes.
+slime-feeder-fed = { CAPITALIZE(THE($slime)) } slurps up some feed.
+
+slime-extract-vendor-title = Slime Extract Vendor
+slime-extract-vendor-empty = The machine is empty.
+slime-extract-vendor-offer = { $extract } (x{ NATURALFIXED($count, 0) })
+slime-extract-vendor-buy = Buy for { NATURALFIXED($price, 0) } cr
+slime-extract-vendor-set-price = Set Price
+slime-extract-vendor-take = Take Out
+slime-extract-vendor-no-access = Only the science department can stock this.
+slime-extract-vendor-full = The machine is full.
+slime-extract-vendor-stocked = { $count ->
+    [one] You put in { $count } extract.
+    *[other] You put in { $count } extracts.
+}
+slime-extract-vendor-sold-out = There are none left.
+slime-extract-vendor-price-changed = The price has just changed.
+slime-extract-vendor-examine = Extracts inside: [color=yellow]{ $count }[/color].

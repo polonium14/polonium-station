@@ -10,6 +10,8 @@
   recipeUnlocks:
   - SlimeGrinderMachineCircuitboard
   - MonkeyRecyclerMachineCircuitboard
+  - SlimeExtractVendorMachineCircuitboard
+  - SlimeFeederMachineCircuitboard
   - XenobiologyComputerCircuitboard
   - SlimeScanner
   - ClothingBackpackXenoVac
@@ -23,6 +25,16 @@
   parent: [ BaseCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
   id: MonkeyRecyclerMachineCircuitboard
   result: MonkeyRecyclerMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: SlimeExtractVendorMachineCircuitboard
+  result: SlimeExtractVendorMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: SlimeFeederMachineCircuitboard
+  result: SlimeFeederMachineCircuitboard
 
 - type: latheRecipe
   parent: [ BaseCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
@@ -52,6 +64,8 @@
   recipes:
   - SlimeGrinderMachineCircuitboard
   - MonkeyRecyclerMachineCircuitboard
+  - SlimeExtractVendorMachineCircuitboard
+  - SlimeFeederMachineCircuitboard
   - XenobiologyComputerCircuitboard
 
 - type: latheRecipePack

@@ -1,0 +1,13 @@
+<controls:FancyWindow
+    xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    Title="{Loc 'slime-extract-vendor-title'}"
+    MinSize="420 300"
+    SetSize="520 560">
+    <BoxContainer Orientation="Vertical" Margin="8">
+        <Label Name="Empty" Text="{Loc 'slime-extract-vendor-empty'}" HorizontalAlignment="Center" Margin="0 8" />
+        <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+            <BoxContainer Name="Offers" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="8" />
+        </ScrollContainer>
+    </BoxContainer>
+</controls:FancyWindow>

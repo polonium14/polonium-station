@@ -61,9 +61,9 @@ xeno-vac-no-tank = Musisz mieć na sobie zbiornik ksenoodkurzacza.
 
 xenobiology-console-no-access = Brak dostępu.
 xenobiology-console-in-use = Ktoś już korzysta z tej konsoli.
-xenobiology-console-cubes-full = Nie zmieści się już więcej kostek z małpami.
+xenobiology-cubes-full = Nie zmieści się już więcej kostek z małpami.
 xenobiology-console-potions-full = Nie zmieści się już więcej mikstur.
-xenobiology-console-cubes-stored = { $count ->
+xenobiology-cubes-stored = { $count ->
     [one] Wkładasz { $count } kostkę z małpami.
     [few] Wkładasz { $count } kostki z małpami.
     *[other] Wkładasz { $count } kostek z małpami.
@@ -73,7 +73,7 @@ xenobiology-console-no-slime = Nie ma tu szlamu.
 xenobiology-console-slimes-full = Nie zmieści się już więcej szlamów.
 xenobiology-console-slimes-empty = W konsoli nie ma żadnych szlamów.
 xenobiology-console-blocked = Coś stoi na przeszkodzie.
-xenobiology-console-cubes-empty = Skończyły się kostki z małpami.
+xenobiology-cubes-empty = Skończyły się kostki z małpami.
 xenobiology-console-no-recycler = W pobliżu nie ma działającego przetwarzacza małp.
 xenobiology-console-no-monkey = Nie ma tu martwej małpy.
 xenobiology-console-potions-empty = Skończyły się mikstury.
@@ -213,3 +213,29 @@ tiles-xeno-sepia = podłoga w kolorze sepii
 research-technology-xenobiology = Ksenobiologia
 guide-entry-xenobiology = Ksenobiologia
 guide-entry-xenobiology-extracts = Ekstrakty Szlamów
+
+slime-feeder-examine-cubes = Kostki z małpami: [color=yellow]{ $count }/{ $max }[/color].
+slime-feeder-examine-maintain = Pilnuje, żeby szlamy nie były głodne, ale się nie dzieliły.
+slime-feeder-examine-breed = Karmi szlamy aż do podziału, dopóki w pobliżu jest ich mniej niż { $limit }.
+slime-feeder-verb-maintain = Tylko podtrzymuj
+slime-feeder-verb-breed = Rozmnażaj
+slime-feeder-mode-maintain = Karmnik będzie tylko podtrzymywał szlamy.
+slime-feeder-mode-breed = Karmnik będzie rozmnażał szlamy.
+slime-feeder-fed = { CAPITALIZE(THE($slime)) } wciąga porcję karmy.
+
+slime-extract-vendor-title = Automat z Ekstraktami
+slime-extract-vendor-empty = Automat jest pusty.
+slime-extract-vendor-offer = { $extract } ({ NATURALFIXED($count, 0) } szt.)
+slime-extract-vendor-buy = Kup za { NATURALFIXED($price, 0) } kr.
+slime-extract-vendor-set-price = Ustaw Cenę
+slime-extract-vendor-take = Wyjmij
+slime-extract-vendor-no-access = Towar może tu wkładać tylko dział naukowy.
+slime-extract-vendor-full = Automat jest pełny.
+slime-extract-vendor-stocked = { $count ->
+    [one] Wkładasz { $count } ekstrakt.
+    [few] Wkładasz { $count } ekstrakty.
+    *[other] Wkładasz { $count } ekstraktów.
+}
+slime-extract-vendor-sold-out = Tego już nie ma.
+slime-extract-vendor-price-changed = Cena właśnie się zmieniła.
+slime-extract-vendor-examine = Ekstrakty w środku: [color=yellow]{ $count }[/color].

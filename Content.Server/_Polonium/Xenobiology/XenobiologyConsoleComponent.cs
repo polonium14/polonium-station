@@ -54,10 +54,10 @@ public sealed partial class XenobiologyConsoleComponent : Component
     public int MaxPotions = 10;
 
     [DataField]
-    public SoundSpecifier TakeSound = new SoundPathSpecifier("/Audio/Effects/zzzt.ogg");
+    public SoundSpecifier TakeSound = new SoundPathSpecifier("/Audio/_Polonium/Effects/Xenobiology/air_suck.ogg");
 
     [DataField]
-    public SoundSpecifier PutSound = new SoundPathSpecifier("/Audio/Weapons/click.ogg");
+    public SoundSpecifier PutSound = new SoundPathSpecifier("/Audio/_Polonium/Effects/Xenobiology/air_shoot.ogg");
 
     [ViewVariables]
     public EntityUid? User;

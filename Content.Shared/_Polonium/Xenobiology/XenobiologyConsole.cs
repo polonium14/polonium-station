@@ -2,6 +2,7 @@ using System.Numerics;
 using Content.Shared.Actions;
 using Robust.Shared.GameStates;
 using Robust.Shared.Map;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared._Polonium.Xenobiology;
 
@@ -18,6 +19,17 @@ public sealed partial class XenobiologyScanSlimeActionEvent : InstantActionEvent
 public sealed partial class XenobiologyApplyPotionActionEvent : InstantActionEvent;
 
 public sealed partial class XenobiologyExitActionEvent : InstantActionEvent;
+
+/// <summary>
+/// Shows a tube moving something in or out of a console. Only for looks.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class XenobiologyTubeEvent(NetCoordinates coordinates, NetEntity? cargo, bool sucking) : EntityEventArgs
+{
+    public readonly NetCoordinates Coordinates = coordinates;
+    public readonly NetEntity? Cargo = cargo;
+    public readonly bool Sucking = sucking;
+}
 
 /// <summary>
 /// Someone looking at the pens through a xenobiology console, with what they need to know about its stock.

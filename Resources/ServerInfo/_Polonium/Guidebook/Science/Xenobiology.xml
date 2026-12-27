@@ -49,6 +49,20 @@
 
   Najczęściej potrzebna jest zwykła krew. Ma ją większość gatunków i małpy, ale nie szlamoludy ani inne gatunki o krwi innego rodzaju.
 
+  ## Karmnik
+  <Box>
+    <GuideEntityEmbed Entity="SlimeFeeder"/>
+  </Box>
+  Karmnik co 10 sekund karmi kostką z małpą najgłodniejszego szlama w odległości do 3 kratek, o ile nie dzieli ich ściana. Mieści 20 kostek, które można wsypać prosto z pudełka. Tryb zmienisz w menu pod prawym przyciskiem:
+  - [color=#a3be8c]Podtrzymywanie[/color]: szlamy nie głodują, ale też nie dorastają i się nie dzielą.
+  - [color=#a3be8c]Rozmnażanie[/color]: szlamy jedzą aż do podziału. Karmnik przestaje, gdy w pobliżu jest już 8 szlamów.
+
+  ## Automat z ekstraktami
+  <Box>
+    <GuideEntityEmbed Entity="SlimeExtractVendor"/>
+  </Box>
+  Włóż do automatu ekstrakty, a załoga kupi je sobie sama, płacąc kartą. Pieniądze trafiają na konto działu naukowego. Wkładać i wyjmować towar oraz zmieniać ceny może tylko ktoś z dostępem działu naukowego.
+
   ## Ksenoodkurzacz
   <Box>
     <GuideEntityEmbed Entity="ClothingBackpackXenoVac"/>

@@ -273,6 +273,135 @@
         defaultPrototype: KitchenKnife
 
 - type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  id: SlimeExtractVendor
+  name: slime extract vendor
+  description: Sells slime extracts to anyone with money on their card. The science department stocks it and sets the prices.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Machines/extract_vendor.rsi
+    layers:
+    - state: vendor
+    - state: panel
+      map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      visible: false
+  - type: SlimeExtractVendor
+  - type: ContainerContainer
+    containers:
+      slime_extract_stock: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: AccessReader
+    access: [ [ "Research" ] ]
+  - type: ActivatableUI
+    key: enum.SlimeExtractVendorUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.SlimeExtractVendorUiKey.Key:
+        type: SlimeExtractVendorBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Machine
+    board: SlimeExtractVendorMachineCircuitboard
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  id: EffectSlimeExtractVendorSell
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.825
+  - type: Sprite
+    drawdepth: Effects
+    noRot: true
+    sprite: _Polonium/Xenobiology/Machines/extract_vendor.rsi
+    layers:
+    - state: vend
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: EffectXenobiologyTube
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.65
+  - type: Sprite
+    drawdepth: Effects
+    noRot: true
+    sprite: _Polonium/Xenobiology/Effects/tube.rsi
+    layers:
+    - state: back
+    - state: fore
+  - type: AnimationPlayer
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  id: SlimeFeeder
+  name: slime feeder
+  description: Feeds the hungriest slime around with monkey cubes. It can keep the slimes from splitting or make them multiply.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Machines/slime_grinder.rsi
+    layers:
+    - state: processor
+      color: "#9fe0a0"
+    - state: processor_open
+      map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      visible: false
+  - type: Rotatable
+  - type: SlimeFeeder
+  - type: ContainerContainer
+    containers:
+      slime_feeder_cubes: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: Machine
+    board: SlimeFeederMachineCircuitboard
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: SlimeExtractVendorMachineCircuitboard
+  name: slime extract vendor machine board
+  description: A machine printed circuit board for a slime extract vendor.
+  components:
+  - type: Sprite
+    state: science
+  - type: MachineBoard
+    prototype: SlimeExtractVendor
+    stackRequirements:
+      Manipulator: 2
+      Glass: 1
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: SlimeFeederMachineCircuitboard
+  name: slime feeder machine board
+  description: A machine printed circuit board for a slime feeder.
+  components:
+  - type: Sprite
+    state: science
+  - type: MachineBoard
+    prototype: SlimeFeeder
+    stackRequirements:
+      MatterBin: 1
+      Manipulator: 1
+
+- type: entity
   parent: BaseItem
   id: SlimeScanner
   name: slime scanner
