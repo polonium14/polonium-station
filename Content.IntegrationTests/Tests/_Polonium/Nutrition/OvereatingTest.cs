@@ -1,7 +1,9 @@
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Tests._Polonium.Medical;
+using Content.Server.Abilities.Felinid;
 using Content.Shared._Polonium.Nutrition;
+using Content.Shared.Actions.Events;
 using Content.Shared.Alert;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
@@ -110,14 +112,18 @@ public sealed class OvereatingTest : GameTest
     public async Task ReachingTheMaximumEmptiesTheStomachAndRefusesFood()
     {
         var body = await Spawn("MobHuman");
+        var stomach = EntityUid.Invalid;
         await Server.WaitAssertion(() =>
         {
             Assert.That(CanConsume(body, Food), "Eating is allowed before overeating.");
 
-            var stomach = Stomach(body);
+            stomach = Stomach(body);
             Assert.That(SEntMan.System<StomachSystem>().TryTransferSolution(stomach, new Solution("Nutriment", 50)));
             SetHunger(body, 400);
-
+        });
+        await Pair.RunTicksSync(2);
+        await Server.WaitAssertion(() =>
+        {
             Assert.Multiple(() =>
             {
                 Assert.That(Hunger(body), Is.EqualTo(300).Within(0.1));
@@ -139,8 +145,9 @@ public sealed class OvereatingTest : GameTest
         await Server.WaitAssertion(() =>
         {
             SetHunger(body, 400);
-            Assert.That(CanConsume(body, Food), Is.False);
         });
+        await Pair.RunTicksSync(2);
+        await Server.WaitAssertion(() => Assert.That(CanConsume(body, Food), Is.False));
         await Pair.RunSeconds(3);
         await Server.WaitAssertion(() => Assert.That(CanConsume(body, Food)));
     }
@@ -173,11 +180,81 @@ public sealed class OvereatingTest : GameTest
         {
             SetHunger(body, 400);
             SEntMan.EventBus.RaiseLocalEvent(body, new RejuvenateEvent());
+        });
+        await Pair.RunTicksSync(2);
+        await Server.WaitAssertion(() =>
+        {
             Assert.Multiple(() =>
             {
                 Assert.That(Hunger(body), Is.EqualTo(200).Within(0.1));
                 Assert.That(CanConsume(body, Food));
             });
+        });
+    }
+
+    /// <summary>
+    /// Reagents digested together with the one that caused the vomiting must not feed the mob afterwards.
+    /// </summary>
+    [Test]
+    public async Task VomitedFoodDoesNotFeed()
+    {
+        var body = await Spawn("MobHuman");
+        await Server.WaitAssertion(() =>
+        {
+            SetHunger(body, 399);
+            var food = new Solution("Nutriment", 20);
+            food.AddReagent("Protein", 20);
+            food.AddReagent("Vitamin", 20);
+            Assert.That(SEntMan.System<StomachSystem>().TryTransferSolution(Stomach(body), food));
+        });
+        await Pair.RunSeconds(3);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.Multiple(() =>
+            {
+                Assert.That(CanConsume(body, Food), Is.False, "The mob should have vomited.");
+                Assert.That(Hunger(body), Is.LessThanOrEqualTo(300));
+                Assert.That(StomachVolume(Stomach(body)), Is.Zero);
+            });
+        });
+    }
+
+    [Test]
+    public async Task FelinidRefusesMouseAfterVomiting()
+    {
+        var body = await Spawn("MobFelinid");
+        var mouse = EntityUid.Invalid;
+        await Server.WaitPost(() => SetHunger(body, 400));
+        await Pair.RunTicksSync(2);
+        await Server.WaitAssertion(() =>
+        {
+            // Hunger alone no longer stops the felinid.
+            SetHunger(body, 150);
+            mouse = SEntMan.SpawnAtPosition("MobMouse", SEntMan.GetComponent<TransformComponent>(body).Coordinates);
+            SEntMan.GetComponent<FelinidComponent>(body).EatActionTarget = mouse;
+
+            SEntMan.EventBus.RaiseLocalEvent(body, new EatMouseActionEvent());
+            Assert.That(SEntMan.EntityExists(mouse), "The mouse should be refused.");
+
+            SEntMan.EventBus.RaiseLocalEvent(body, new RejuvenateEvent());
+            SetHunger(body, 150);
+            SEntMan.EventBus.RaiseLocalEvent(body, new EatMouseActionEvent());
+            Assert.That(SEntMan.EntityExists(mouse), Is.False, "The mouse should be eaten without the refusal.");
+        });
+    }
+
+    /// <summary>
+    /// Animals can't overeat, so nothing keeps them from the maximum.
+    /// </summary>
+    [Test]
+    public async Task RejuvenatingFillsAnimals()
+    {
+        var mouse = await Spawn("MobMouse");
+        await Server.WaitAssertion(() =>
+        {
+            SetHunger(mouse, 10);
+            SEntMan.EventBus.RaiseLocalEvent(mouse, new RejuvenateEvent());
+            Assert.That(Hunger(mouse), Is.EqualTo(35).Within(0.1));
         });
     }
 

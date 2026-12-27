@@ -45,7 +45,9 @@
     Starving: 10
   baseChangeRate: -0.00925925925926 # it is okay for animals to eat and drink less than humans, but more frequently
   maximumValue: 100
-  # Polonium: animals can't overeat, so they keep the icon that players only get when overeating
+  # Polonium: animals can't overeat, so they are rejuvenated to the maximum
+  # and keep the icon that players only get when overeating
+  rejuvenateValue: null
   icons:
     Overfed: HungerIconOverfed
     Okay: null

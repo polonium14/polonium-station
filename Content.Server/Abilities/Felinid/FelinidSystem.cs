@@ -4,6 +4,7 @@
 
 using Content.Server.Chemistry.EntitySystems;
 using Content.Server.Popups;
+using Content.Shared._Polonium.Nutrition; // Polonium
 using Content.Shared.Actions;
 using Content.Shared.Actions.Events;
 using Content.Shared.Audio;
@@ -31,6 +32,7 @@ public sealed partial class FelinidSystem : EntitySystem
     [Dependency] private SharedActionsSystem _actionsSystem = default!;
     [Dependency] private SharedChargesSystem _charges = default!;
     [Dependency] private SatiationSystem _satiation = default!;
+    [Dependency] private OvereatingSystem _overeating = default!; // Polonium
 
     private static readonly SatiationValue OverfedThreshold = "Overfed";
     [Dependency] private VomitSystem _vomitSystem = default!;
@@ -146,6 +148,13 @@ public sealed partial class FelinidSystem : EntitySystem
         if (_satiation.IsValueInRange((uid, satiation), SatiationSystem.Hunger, above: OverfedThreshold))
         {
             _popupSystem.PopupEntity(Loc.GetString("food-system-you-cannot-eat-any-more"), uid, uid, PopupType.SmallCaution);
+            return;
+        }
+
+        // Polonium: mice are food too, so they are refused after vomiting from overeating
+        if (_overeating.RefusesFood(uid))
+        {
+            _popupSystem.PopupEntity(Loc.GetString("overeating-popup-refuse"), uid, uid, PopupType.SmallCaution);
             return;
         }
 

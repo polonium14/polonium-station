@@ -30,6 +30,28 @@ public sealed partial class OvereatingSystem : EntitySystem
     private static readonly SatiationValue OverfedThreshold = "Overfed";
     private static readonly SatiationValue OvereatenThreshold = "Overeaten";
 
+    /// <summary>
+    /// Those who reached the maximum this tick. Hunger usually rises in the middle of digestion, which works on
+    /// a copy of the stomach contents, so the stomach can only be emptied after it ends.
+    /// </summary>
+    private readonly HashSet<EntityUid> _aboutToVomit = new();
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        if (_aboutToVomit.Count == 0)
+            return;
+
+        foreach (var uid in _aboutToVomit)
+        {
+            if (TryComp<OvereatingComponent>(uid, out var overeating) && TryComp<SatiationComponent>(uid, out var satiation))
+                VomitFromOvereating((uid, overeating), (uid, satiation));
+        }
+
+        _aboutToVomit.Clear();
+    }
+
     [SubscribeLocalEvent]
     private void OnSatiationUpdate(Entity<OvereatingComponent> ent, ref SatiationUpdateEvent args)
     {
@@ -43,7 +65,9 @@ public sealed partial class OvereatingSystem : EntitySystem
         if (_satiation.GetValueOrNull(eater, SatiationSystem.Hunger) >=
             _satiation.GetMaximumValue(eater, SatiationSystem.Hunger))
         {
-            VomitFromOvereating(ent, eater);
+            // Warning about the last stage makes no sense anymore.
+            ent.Comp.Stage = OvereatingStage.Overstuffed;
+            _aboutToVomit.Add(ent);
             return;
         }
 
@@ -63,7 +87,7 @@ public sealed partial class OvereatingSystem : EntitySystem
     private void OnConsumeAttempt(Entity<OvereatingComponent> ent, ref ConsumeAttemptEvent args)
     {
         if (args.Cancelled ||
-            _timing.CurTime >= ent.Comp.RefusesFoodUntil ||
+            !RefusesFood(ent.AsNullable()) ||
             !IsNutritious(args.Solution))
             return;
 
@@ -78,8 +102,17 @@ public sealed partial class OvereatingSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnRejuvenate(Entity<OvereatingComponent> ent, ref RejuvenateEvent args)
     {
+        _aboutToVomit.Remove(ent);
         ent.Comp.RefusesFoodUntil = TimeSpan.Zero;
         Dirty(ent);
+    }
+
+    /// <summary>
+    /// Whether the entity can't eat anything nutritious yet after vomiting from overeating.
+    /// </summary>
+    public bool RefusesFood(Entity<OvereatingComponent?> ent)
+    {
+        return Resolve(ent, ref ent.Comp, false) && _timing.CurTime < ent.Comp.RefusesFoodUntil;
     }
 
     private void VomitFromOvereating(Entity<OvereatingComponent> ent, Entity<SatiationComponent> eater)
@@ -87,8 +120,6 @@ public sealed partial class OvereatingSystem : EntitySystem
         if (_mobState.IsDead(ent))
             return;
 
-        // Changing hunger below raises further satiation updates, which must not warn about this stage again.
-        ent.Comp.Stage = OvereatingStage.Overstuffed;
         ent.Comp.RefusesFoodUntil = _timing.CurTime + ent.Comp.RefusalDuration;
         Dirty(ent);
 
