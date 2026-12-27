@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: TPgameing
-  changes:
-  - message: Fire axe now fits in suit storage.
-    type: Add
-  id: 9702
-  time: '2026-05-21T17:36:37.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/37708
 - author: themias
   changes:
   - message: Prisoner IDs with permanent sentences show the correct message upon early
@@ -5437,3 +5430,28 @@
   id: 10196
   time: '2026-12-27T15:31:35.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1411
+- author: Nikita
+  changes:
+  - message: "Anomalia memetyczna widzi w oknie \"Twoi ludzie\" radar z kierunkiem\
+      \ i odleg\u0142o\u015Bci\u0105 do os\xF3b, w kt\xF3rych si\u0119 zakorzeni\u0142\
+      a, a pod nim list\u0119 wszystkich swoich ludzi."
+    type: Add
+  - message: "Skok anomalii memetycznej do innej g\u0142owy kosztuje 10 NW zamiast\
+      \ 30."
+    type: Tweak
+  - message: "Gra t\u0142umaczy teraz anomalii memetycznej, jak wybra\u0107 pierwszego\
+      \ nosiciela, dlaczego nie uda\u0142o si\u0119 przej\u015Bcie, co powi\u0119\
+      ksza \u015Blad i co daje ka\u017Cde stadium."
+    type: Tweak
+  - message: "Nad osob\u0105 ze \u015Bladem anomalii wszystkie kreski s\u0105 od razu\
+      \ pe\u0142ne i nie da si\u0119 ju\u017C zmarnowa\u0107 na ni\u0105 zdania."
+    type: Tweak
+  - message: "Anomalia memetyczna, kt\xF3ra wesz\u0142a do g\u0142owy w locie, nie\
+      \ odp\u0142ywa ju\u017C od nosiciela."
+    type: Fix
+  - message: "Anomalia memetyczna dodana przez administracj\u0119 pojawia si\u0119\
+      \ w podsumowaniu rundy."
+    type: Fix
+  id: 10197
+  time: '2026-12-27T21:45:36.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1413
