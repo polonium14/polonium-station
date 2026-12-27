@@ -1,0 +1,10 @@
+ent-XenoSlimeLight = glowing slime core
+    .desc = A piece of a yellow slime that keeps glowing on its own.
+ent-PowerCellXenoSlime = charged slime core
+    .desc = A pulsating mass of slime that charges itself, slowly but endlessly.
+ent-XenoGooBall = goo ball
+    .desc = Swells into an airtight wall of goo wherever it lands. Throw it at a breach.
+ent-XenoGooWall = goo wall
+    .desc = A quivering mass of goo that lets no air through. You can wade through it.
+ent-XenoAdamantineBar = adamantine bar
+    .desc = Nobody on the station knows how to work it, but Cargo knows how to sell it.

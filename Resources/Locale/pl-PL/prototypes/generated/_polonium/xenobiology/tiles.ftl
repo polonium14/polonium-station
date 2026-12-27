@@ -1,0 +1,10 @@
+ent-FloorTileItemXenoBluespace = płytka bluespace
+    .desc = { ent-FloorTileItemBase.desc }
+ent-FloorTileItemXenoBluespace30 = { ent-FloorTileItemXenoBluespace }
+    .suffix = 30
+    .desc = { ent-FloorTileItemXenoBluespace.desc }
+ent-FloorTileItemXenoSepia = płytka w kolorze sepii
+    .desc = { ent-FloorTileItemBase.desc }
+ent-FloorTileItemXenoSepia30 = { ent-FloorTileItemXenoSepia }
+    .suffix = 30
+    .desc = { ent-FloorTileItemXenoSepia.desc }

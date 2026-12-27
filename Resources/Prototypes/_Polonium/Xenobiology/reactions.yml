@@ -1,0 +1,778 @@
+- type: slimeReaction
+  id: GreyWater
+  description: slime-reaction-grey-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:AddReagentToSolution
+      reagent: Epinephrine
+      solution: extract
+    scale: 5
+    scalePerExtra: 5
+
+- type: slimeReaction
+  id: GreyPlasma
+  description: slime-reaction-grey-plasma
+  reagents:
+    Plasma: 5
+  delay: 3
+  slimes: 3
+  effects:
+  - effect: !type:SpawnEntity
+      entity: MobXenoSlime
+      predicted: false
+      number: 3
+
+- type: slimeReaction
+  id: GreyBlood
+  description: slime-reaction-grey-blood
+  reagents:
+    Blood: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: MonkeyCube
+      predicted: false
+      number: 3
+
+- type: slimeReaction
+  id: OrangeWater
+  description: slime-reaction-orange-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:ReagentCloud
+      entity: Smoke
+      solution:
+        reagents:
+        - ReagentId: TearGas
+          Quantity: 20
+      spread: 30
+      duration: 10
+
+- type: slimeReaction
+  id: OrangePlasma
+  description: slime-reaction-orange-plasma
+  reagents:
+    Plasma: 5
+  delay: 3
+  effects:
+  - effect: !type:NearbyEffects
+      radius: 3
+      effects:
+      - !type:Flammable
+        multiplier: 5
+      - !type:Ignite
+  - effect: !type:Flash
+      rangePerUnit: 7
+
+- type: slimeReaction
+  id: OrangeBlood
+  description: slime-reaction-orange-blood
+  reagents:
+    Blood: 5
+  effects:
+  - effect: !type:AddReagentToSolution
+      reagent: CapsaicinOil
+      solution: extract
+    scale: 10
+    scalePerExtra: 10
+
+- type: slimeReaction
+  id: PurpleWater
+  description: slime-reaction-purple-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: ArtifactFragment1
+      predicted: false
+    scalePerExtra: 1
+
+- type: slimeReaction
+  id: PurplePlasma
+  description: slime-reaction-purple-plasma
+  reagents:
+    Plasma: 15
+  effects:
+  - effect: !type:SpawnEntity
+      entity: SlimePotionSteroid
+      predicted: false
+
+- type: slimeReaction
+  id: PurpleBlood
+  description: slime-reaction-purple-blood
+  reagents:
+    Blood: 5
+  effects:
+  - effect: !type:AddReagentToSolution
+      reagent: XenoRegenerativeJelly
+      solution: extract
+    scale: 10
+    scalePerExtra: 10
+
+- type: slimeReaction
+  id: BlueWater
+  description: slime-reaction-blue-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:ReagentCloud
+      entity: Foam
+      solution:
+        reagents:
+        - ReagentId: Water
+          Quantity: 20
+      spread: 20
+      duration: 10
+
+- type: slimeReaction
+  id: BluePlasma
+  description: slime-reaction-blue-plasma
+  reagents:
+    Plasma: 5
+  effects:
+  - effect: !type:AddReagentToSolution
+      reagent: FrostOil
+      solution: extract
+    scale: 10
+    scalePerExtra: 10
+
+- type: slimeReaction
+  id: BlueBlood
+  description: slime-reaction-blue-blood
+  reagents:
+    Blood: 15
+  effects:
+  - effect: !type:SpawnEntity
+      entity: SlimePotionStabilizer
+      predicted: false
+
+- type: slimeReaction
+  id: MetalWater
+  description: slime-reaction-metal-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: SheetGlass10
+      predicted: false
+  - effect: !type:SpawnEntity
+      entity: SheetRGlass1
+      predicted: false
+      number: 5
+
+- type: slimeReaction
+  id: MetalPlasma
+  description: slime-reaction-metal-plasma
+  reagents:
+    Plasma: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: SheetSteel10
+      predicted: false
+  - effect: !type:SpawnEntity
+      entity: SheetPlasteel1
+      predicted: false
+      number: 5
+
+- type: slimeReaction
+  id: MetalBlood
+  description: slime-reaction-metal-blood
+  reagents:
+    Blood: 5
+  effects:
+  - effect: !type:SpawnEntityTable
+      predicted: false
+      table: !type:NestedSelector
+        tableId: XenoSlimeDrinks
+  - effect: !type:SpawnEntityTable
+      predicted: false
+      table: !type:NestedSelector
+        tableId: XenoSlimeMeals
+
+- type: slimeReaction
+  id: YellowWater
+  description: slime-reaction-yellow-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: XenoSlimeLight
+      predicted: false
+
+- type: slimeReaction
+  id: YellowPlasma
+  description: slime-reaction-yellow-plasma
+  reagents:
+    Plasma: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: PowerCellXenoSlime
+      predicted: false
+
+- type: slimeReaction
+  id: YellowBlood
+  description: slime-reaction-yellow-blood
+  reagents:
+    Blood: 5
+  delay: 3
+  effects:
+  - effect: !type:Emp
+      rangeModifier: 4
+
+- type: slimeReaction
+  id: DarkPurpleWater
+  description: slime-reaction-dark-purple-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: SheetPlastic10
+      predicted: false
+      number: 3
+
+- type: slimeReaction
+  id: DarkPurplePlasma
+  description: slime-reaction-dark-purple-plasma
+  reagents:
+    Plasma: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: SheetPlasma1
+      predicted: false
+      number: 3
+
+- type: slimeReaction
+  id: DarkBlueWater
+  description: slime-reaction-dark-blue-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: SlimePotionFireproof
+      predicted: false
+
+- type: slimeReaction
+  id: DarkBluePlasma
+  description: slime-reaction-dark-blue-plasma
+  reagents:
+    Plasma: 5
+  delay: 3
+  effects:
+  - effect: !type:NearbyEffects
+      radius: 4
+      effects:
+      - !type:AdjustTemperature
+        amount: -50000
+      - !type:Extinguish
+
+- type: slimeReaction
+  id: DarkBlueBlood
+  description: slime-reaction-dark-blue-blood
+  reagents:
+    Blood: 5
+  effects:
+  - effect: !type:AddReagentToSolution
+      reagent: Leporazine
+      solution: extract
+    scale: 10
+    scalePerExtra: 10
+
+- type: slimeReaction
+  id: SilverWater
+  description: slime-reaction-silver-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:ReagentCloud
+      entity: AluminiumMetalFoam
+      solution:
+        reagents:
+        - ReagentId: Aluminium
+          Quantity: 10
+      spread: 20
+      duration: 10
+
+- type: slimeReaction
+  id: SilverPlasma
+  description: slime-reaction-silver-plasma
+  reagents:
+    Plasma: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: IngotSilver1
+      predicted: false
+      number: 2
+
+- type: slimeReaction
+  id: SilverBlood
+  description: slime-reaction-silver-blood
+  reagents:
+    Blood: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: XenoGooBall
+      predicted: false
+      number: 3
+
+- type: slimeReaction
+  id: BluespaceWater
+  description: slime-reaction-bluespace-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: FloorTileItemXenoBluespace30
+      predicted: false
+  - effect: !type:SpawnEntity
+      entity: SlimePotionRadio
+      predicted: false
+
+- type: slimeReaction
+  id: BluespacePlasma
+  description: slime-reaction-bluespace-plasma
+  reagents:
+    Plasma: 15
+  effects:
+  - effect: !type:SpawnEntity
+      entity: BluespaceBeaker
+      predicted: false
+
+- type: slimeReaction
+  id: BluespaceBlood
+  description: slime-reaction-bluespace-blood
+  reagents:
+    Blood: 5
+  delay: 3
+  effects:
+  - effect: !type:NearbyEffects
+      radius: 3
+      whitelist:
+        components:
+        - MobState
+      effects:
+      - !type:RandomTeleport
+
+- type: slimeReaction
+  id: SepiaWater
+  description: slime-reaction-sepia-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:NearbyEffects
+      radius: 10
+      whitelist:
+        components:
+        - HTN
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectXenoRage
+        time: 30
+
+- type: slimeReaction
+  id: SepiaPlasma
+  description: slime-reaction-sepia-plasma
+  reagents:
+    Plasma: 5
+  delay: 3
+  effects:
+  - effect: !type:NearbyEffects
+      radius: 3
+      effects:
+      - !type:ModifyParalysis
+        time: 4
+
+- type: slimeReaction
+  id: SepiaBlood
+  description: slime-reaction-sepia-blood
+  reagents:
+    Blood: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: FloorTileItemXenoSepia30
+      predicted: false
+
+- type: slimeReaction
+  id: CeruleanPlasma
+  description: slime-reaction-cerulean-plasma
+  reagents:
+    Plasma: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: SlimePotionEnhancer
+      predicted: false
+
+- type: slimeReaction
+  id: CeruleanBlood
+  description: slime-reaction-cerulean-blood
+  reagents:
+    Blood: 5
+  effects:
+  - effect: !type:ReagentCloud
+      entity: Foam
+      solution:
+        reagents:
+        - ReagentId: SpaceCleaner
+          Quantity: 20
+      spread: 20
+      duration: 10
+
+- type: slimeReaction
+  id: PyriteWater
+  description: slime-reaction-pyrite-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:NearbyEffects
+      radius: 2
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectXenoStealth
+        time: 60
+
+- type: slimeReaction
+  id: PyritePlasma
+  description: slime-reaction-pyrite-plasma
+  reagents:
+    Plasma: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: SprayPainter
+      predicted: false
+  - effect: !type:SpawnEntity
+      entity: SprayPainterAmmo
+      predicted: false
+
+- type: slimeReaction
+  id: PyriteBlood
+  description: slime-reaction-pyrite-blood
+  reagents:
+    Blood: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: CrayonBox
+      predicted: false
+  - effect: !type:SpawnEntity
+      entity: CrayonRainbow
+      predicted: false
+
+- type: slimeReaction
+  id: RedWater
+  description: slime-reaction-red-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: SlimePotionSpeed
+      predicted: false
+
+- type: slimeReaction
+  id: RedPlasma
+  description: slime-reaction-red-plasma
+  reagents:
+    Plasma: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: SlimePotionMutation
+      predicted: false
+
+- type: slimeReaction
+  id: RedBlood
+  description: slime-reaction-red-blood
+  reagents:
+    Blood: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: SlimePotionMech
+      predicted: false
+
+- type: slimeReaction
+  id: GreenPlasma
+  description: slime-reaction-green-plasma
+  reagents:
+    Plasma: 5
+  effects:
+  - effect: !type:AddReagentToSolution
+      reagent: XenoSlimeJelly
+      solution: extract
+    scale: 10
+    scalePerExtra: 10
+
+- type: slimeReaction
+  id: GreenBlood
+  description: slime-reaction-green-blood
+  reagents:
+    Blood: 5
+  effects:
+  - effect: !type:AddReagentToSolution
+      reagent: XenoHumanToxin
+      solution: extract
+    scale: 10
+    scalePerExtra: 10
+
+- type: slimeReaction
+  id: GreenRadium
+  description: slime-reaction-green-radium
+  reagents:
+    Radium: 5
+  effects:
+  - effect: !type:AddReagentToSolution
+      reagent: XenoUnstableToxin
+      solution: extract
+    scale: 10
+    scalePerExtra: 10
+
+- type: slimeReaction
+  id: PinkWater
+  description: slime-reaction-pink-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:NearbyEffects
+      radius: 5
+      whitelist:
+        components:
+        - Plant
+      effects:
+      - !type:PlantAdjustMutationLevel
+        amount: 10
+        mutationTable: RandomPlantMutations
+
+- type: slimeReaction
+  id: PinkPlasma
+  description: slime-reaction-pink-plasma
+  reagents:
+    Plasma: 15
+  effects:
+  - effect: !type:SpawnEntity
+      entity: SlimePotionDocility
+      predicted: false
+
+- type: slimeReaction
+  id: PinkBlood
+  description: slime-reaction-pink-blood
+  reagents:
+    Blood: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: SlimePotionSex
+      predicted: false
+
+- type: slimeReaction
+  id: PinkRadium
+  description: slime-reaction-pink-radium
+  reagents:
+    Radium: 5
+  delay: 2
+  effects:
+  - effect: !type:NearbyEffects
+      radius: 3
+      whitelist:
+        components:
+        - MobState
+      effects:
+      - !type:EvenHealthChange
+        damage:
+          Brute: -20
+          Burn: -20
+          Toxin: -10
+
+- type: slimeReaction
+  id: GoldWater
+  description: slime-reaction-gold-water
+  reagents:
+    Water: 5
+  delay: 3
+  effects:
+  - effect: !type:SpawnEntityTable
+      predicted: false
+      table: !type:NestedSelector
+        tableId: XenoSlimeFriendlyMobs
+        rolls: 3
+
+- type: slimeReaction
+  id: GoldBlood
+  description: slime-reaction-gold-blood
+  reagents:
+    Blood: 5
+  delay: 3
+  effects:
+  - effect: !type:SpawnEntityTable
+      predicted: false
+      table: !type:NestedSelector
+        tableId: XenoSlimeNeutralMobs
+        rolls: 3
+
+- type: slimeReaction
+  id: GoldPlasma
+  description: slime-reaction-gold-plasma
+  reagents:
+    Plasma: 5
+  delay: 5
+  effects:
+  - effect: !type:SpawnEntityTable
+      predicted: false
+      table: !type:NestedSelector
+        tableId: XenoSlimeHostileMobs
+        rolls: 3
+
+- type: slimeReaction
+  id: OilWater
+  description: slime-reaction-oil-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:AddReagentToSolution
+      reagent: SpaceLube
+      solution: extract
+    scale: 10
+    scalePerExtra: 10
+
+- type: slimeReaction
+  id: OilPlasma
+  description: slime-reaction-oil-plasma
+  reagents:
+    Plasma: 5
+  delay: 5
+  effects:
+  - effect: !type:Explosion
+      explosionType: FireBomb
+      maxIntensity: 10
+      intensitySlope: 4
+      maxTotalIntensity: 525
+      intensityPerUnit: 70
+    scale: 5
+    scalePerExtra: 2.5
+
+- type: slimeReaction
+  id: OilBlood
+  description: slime-reaction-oil-blood
+  reagents:
+    Blood: 5
+  effects:
+  - effect: !type:AddReagentToSolution
+      reagent: Cornoil
+      solution: extract
+    scale: 10
+    scalePerExtra: 10
+
+- type: slimeReaction
+  id: LightPinkWater
+  description: slime-reaction-light-pink-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:ReagentCloud
+      entity: Foam
+      solution:
+        reagents:
+        - ReagentId: Pax
+          Quantity: 30
+      spread: 20
+      duration: 15
+  - effect: !type:SpawnEntity
+      entity: SlimePotionName
+      predicted: false
+
+- type: slimeReaction
+  id: LightPinkPlasma
+  description: slime-reaction-light-pink-plasma
+  reagents:
+    Plasma: 5
+  effects:
+  - effect: !type:AddReagentToSolution
+      reagent: Cognizine
+      solution: extract
+    scale: 5
+    scalePerExtra: 5
+  - effect: !type:SpawnEntity
+      entity: SlimePotionSentience
+      predicted: false
+
+- type: slimeReaction
+  id: BlackWater
+  description: slime-reaction-black-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:AddReagentToSolution
+      reagent: XenoBlackJelly
+      solution: extract
+    scale: 10
+    scalePerExtra: 10
+
+- type: slimeReaction
+  id: BlackPlasma
+  description: slime-reaction-black-plasma
+  reagents:
+    Plasma: 5
+  effects:
+  - effect: !type:AddReagentToSolution
+      reagent: XenoAdvancedToxin
+      solution: extract
+    scale: 10
+    scalePerExtra: 10
+
+- type: slimeReaction
+  id: BlackBlood
+  description: slime-reaction-black-blood
+  reagents:
+    Blood: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: PowerCellHyper
+      predicted: false
+
+- type: slimeReaction
+  id: AdamantineWater
+  description: slime-reaction-adamantine-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: SheetPlasteel10
+      predicted: false
+
+- type: slimeReaction
+  id: AdamantinePlasma
+  description: slime-reaction-adamantine-plasma
+  reagents:
+    Plasma: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: XenoAdamantineBar
+      predicted: false
+
+- type: slimeReaction
+  id: RainbowPlasma
+  description: slime-reaction-rainbow-plasma
+  reagents:
+    Plasma: 5
+  effects:
+  - effect: !type:SpawnEntityTable
+      predicted: false
+      table: !type:NestedSelector
+        tableId: XenoSlimeExtracts
+
+- type: slimeReaction
+  id: RainbowRadium
+  description: slime-reaction-rainbow-radium
+  reagents:
+    Radium: 5
+  delay: 3
+  slimes: 1
+  effects:
+  - effect: !type:SpawnEntityTable
+      predicted: false
+      table: !type:NestedSelector
+        tableId: XenoSlimeRandomSlimes
+
+- type: slimeReaction
+  id: RainbowBlood
+  description: slime-reaction-rainbow-blood
+  reagents:
+    Blood: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: SlimePotionMind
+      predicted: false

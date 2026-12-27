@@ -1,0 +1,222 @@
+- type: slimeBreed
+  id: Grey
+  name: slime-breed-grey
+  color: "#828282"
+  extract: SlimeExtractGrey
+  tier: 0
+  mutations:
+  - Orange
+  - Purple
+  - Blue
+  - Metal
+
+- type: slimeBreed
+  id: Orange
+  name: slime-breed-orange
+  color: "#ff9f1a"
+  extract: SlimeExtractOrange
+  tier: 1
+  mutations:
+  - Grey
+  - Yellow
+  - DarkPurple
+  - Red
+
+- type: slimeBreed
+  id: Purple
+  name: slime-breed-purple
+  color: "#bf77f6"
+  extract: SlimeExtractPurple
+  tier: 1
+  mutations:
+  - Grey
+  - DarkPurple
+  - DarkBlue
+  - Green
+
+- type: slimeBreed
+  id: Blue
+  name: slime-breed-blue
+  color: "#79f6fc"
+  extract: SlimeExtractBlue
+  tier: 1
+  mutations:
+  - Grey
+  - DarkBlue
+  - Silver
+  - Pink
+
+- type: slimeBreed
+  id: Metal
+  name: slime-breed-metal
+  color: "#595959"
+  extract: SlimeExtractMetal
+  tier: 1
+  mutations:
+  - Grey
+  - Silver
+  - Yellow
+  - Gold
+  shader: XenoMetallic
+
+- type: slimeBreed
+  id: Yellow
+  name: slime-breed-yellow
+  color: "#ffff1a"
+  extract: SlimeExtractYellow
+  tier: 2
+  mutations:
+  - Orange
+  - Metal
+  - Bluespace
+
+- type: slimeBreed
+  id: DarkPurple
+  name: slime-breed-dark-purple
+  color: "#8e0ff0"
+  extract: SlimeExtractDarkPurple
+  tier: 2
+  mutations:
+  - Purple
+  - Orange
+  - Sepia
+
+- type: slimeBreed
+  id: DarkBlue
+  name: slime-breed-dark-blue
+  color: "#1e8cfa"
+  extract: SlimeExtractDarkBlue
+  tier: 2
+  mutations:
+  - Blue
+  - Purple
+  - Cerulean
+
+- type: slimeBreed
+  id: Silver
+  name: slime-breed-silver
+  color: "#c4c4c4"
+  extract: SlimeExtractSilver
+  tier: 2
+  mutations:
+  - Blue
+  - Metal
+  - Pyrite
+  shader: XenoMetallic
+
+- type: slimeBreed
+  id: Red
+  name: slime-breed-red
+  color: "#ff3333"
+  extract: SlimeExtractRed
+  tier: 3
+  mutations:
+  - Red
+  - Oil
+
+- type: slimeBreed
+  id: Green
+  name: slime-breed-green
+  color: "#4dff4d"
+  extract: SlimeExtractGreen
+  tier: 3
+  mutations:
+  - Green
+  - Black
+
+- type: slimeBreed
+  id: Pink
+  name: slime-breed-pink
+  color: "#ff33cc"
+  extract: SlimeExtractPink
+  tier: 3
+  mutations:
+  - Pink
+  - LightPink
+
+- type: slimeBreed
+  id: Gold
+  name: slime-breed-gold
+  color: "#e8b923"
+  extract: SlimeExtractGold
+  tier: 3
+  mutations:
+  - Gold
+  - Adamantine
+  shader: XenoMetallic
+
+- type: slimeBreed
+  id: Bluespace
+  name: slime-breed-bluespace
+  color: "#f0f8ff"
+  extract: SlimeExtractBluespace
+  tier: 3
+  mutationChance: 0
+
+- type: slimeBreed
+  id: Sepia
+  name: slime-breed-sepia
+  color: "#704214"
+  extract: SlimeExtractSepia
+  tier: 3
+  mutationChance: 0
+  shader: XenoSepia
+
+- type: slimeBreed
+  id: Cerulean
+  name: slime-breed-cerulean
+  color: "#2a52be"
+  extract: SlimeExtractCerulean
+  tier: 3
+  mutationChance: 0
+
+- type: slimeBreed
+  id: Pyrite
+  name: slime-breed-pyrite
+  color: "#dcaa4f"
+  extract: SlimeExtractPyrite
+  tier: 3
+  mutationChance: 0
+  shader: XenoMetallic
+
+- type: slimeBreed
+  id: Oil
+  name: slime-breed-oil
+  color: "#383936"
+  extract: SlimeExtractOil
+  tier: 4
+  mutationChance: 0
+
+- type: slimeBreed
+  id: LightPink
+  name: slime-breed-light-pink
+  color: "#ffb3ec"
+  extract: SlimeExtractLightPink
+  tier: 4
+  mutationChance: 0
+
+- type: slimeBreed
+  id: Black
+  name: slime-breed-black
+  color: "#1a1a1a"
+  extract: SlimeExtractBlack
+  tier: 4
+  mutationChance: 0
+
+- type: slimeBreed
+  id: Adamantine
+  name: slime-breed-adamantine
+  color: "#005c33"
+  extract: SlimeExtractAdamantine
+  tier: 4
+  mutationChance: 0
+  shader: XenoMetallic
+
+- type: slimeBreed
+  id: Rainbow
+  name: slime-breed-rainbow
+  color: "#ffffff"
+  extract: SlimeExtractRainbow
+  tier: 5
+  mutationChance: 0
+  shader: XenoRainbow

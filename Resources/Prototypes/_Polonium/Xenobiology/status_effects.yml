@@ -1,0 +1,16 @@
+- type: entity
+  parent: MobStatusEffectDebuff
+  id: StatusEffectXenoRage
+  name: rage
+  components:
+  - type: FactionStatusEffect
+    factions:
+    - AllHostile
+
+- type: entity
+  parent: MobStatusEffectBase
+  id: StatusEffectXenoStealth
+  name: slime camouflage
+  components:
+  - type: Stealth
+    innate: false
