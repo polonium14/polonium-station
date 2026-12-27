@@ -1,4 +1,3 @@
-#nullable enable
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -24,6 +23,7 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Power.EntitySystems;
+using Content.Shared.Research.Prototypes;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
@@ -41,6 +41,7 @@ public sealed partial class XenobiologyTest : GameTest
     private const string Slime = "MobXenoSlime";
     private const string Monkey = "MobMonkey";
     private const string Human = "MobHuman";
+    private static readonly ProtoId<TechnologyPrototype> Technology = "Xenobiology";
 
     [SidedDependency(Side.Server)] private readonly SatiationSystem _satiation = default!;
     [SidedDependency(Side.Server)] private readonly XenoSlimeSystem _slimes = default!;
@@ -657,7 +658,7 @@ public sealed partial class XenobiologyTest : GameTest
     {
         await Server.WaitAssertion(() =>
         {
-            var unlocked = SProtoMan.Index<Content.Shared.Research.Prototypes.TechnologyPrototype>("Xenobiology").RecipeUnlocks;
+            var unlocked = SProtoMan.Index(Technology).RecipeUnlocks;
             foreach (var packId in new[] { "XenobiologyBoards", "XenobiologyEquipment" })
             {
                 foreach (var recipe in SProtoMan.Index<Content.Shared.Lathe.Prototypes.LatheRecipePackPrototype>(packId).Recipes)
