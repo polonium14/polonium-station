@@ -1,0 +1,67 @@
+<Document>
+  # Wędrowiec pustki
+
+  [color=#9b7bff][italic]Za szybą nic nie było. Potem to nic się poruszyło.[/italic][/color]
+
+  <Box>
+    <GuideEntityEmbed Entity="MobVoidwalker" Caption="wędrowiec pustki"/>
+  </Box>
+
+  Wędrowiec pustki to istota z żywego szkła, którą zwabiły sygnały radiowe stacji. Porywa ludzi do pustki i odsyła ich odmienionych. Nie zależy mu na trupach, bo martwi nie poznają prawdy, którą chce pokazać.
+
+  Nie mówi, ale słyszy kanały radiowe stacji i potrafi przesłać komuś myśl. Widzi przez ściany. Nie potrzebuje powietrza i nie boi się próżni.
+
+  ## Kosmos i szkło
+  W kosmosie wędrowiec jest niewidzialny i leczy rany. Kosmosem jest dla niego także dziura w kadłubie i sama kratownica. Atak albo rana pokazują go na 5 sekund. Kamuflaż można wyłączyć, żeby kogoś postraszyć.
+
+  Przechodzi przez okna i kraty, a szkło, przez które przeszedł, przez 5 sekund przepuszcza każdego. Trzyma przy tym powietrze, więc nic się nie rozszczelnia. Tak właśnie wyciąga ludzi na zewnątrz. [bold]Kraty pod napięciem nie przejdzie[/bold], nawet jeśli przed kratą stoi szyba.
+
+  Zdolność [bold]Przemiana w szkło[/bold] zamienia zwykłą ścianę i ściany wokół niej w okna. Na początku ma dwa użycia, a każde porwanie dodaje jedno. Wzmocnione ściany się opierają.
+
+  ## Nurkowanie
+  Z kosmosu albo z mgławicy wędrowiec może zanurkować pod pokład. Jest wtedy szybszy, nikt go nie widzi i nikt go nie zrani, ale on też nikogo nie dosięgnie. Wynurzy się tylko w kosmosie albo w mgławicy. Nurkowanie z kosmosu trwa 3 sekundy, a z mgławicy sekundę i zużywa ją.
+
+  ## Polowanie
+  [bold]Lekki atak[/bold] odbiera oddech, [bold]ciężki[/bold] (prawy przycisk myszy) zostawia siniaki i uderza wszystko, co nie oddycha. Nieprzytomnych wędrowiec już nie rani, tylko ogłusza, a jego dotyk przez 15 sekund nie daje im umrzeć.
+
+  [bold]Niepokojące spojrzenie[/bold] działa też przez szybę. Po 6 sekundach ofiara upada, krzyczy i bełkocze. Wystarczy zejść wędrowcowi z oczu, żeby je przerwać. [bold]Doskok[/bold] przenosi go w kosmosie i przewraca każdego na drodze.
+
+  ## Porwanie
+  Wędrowiec zabiera tylko osobę nieprzytomną, w stanie krytycznym albo śpiącą, która leży w kosmosie lub przy mgławicy. Trwa to 6 sekund i przerywa je każda rana.
+
+  W pustce ofiara budzi się prawie zdrowa, jako ognik. Może latać i zbierać ciepłe światła, które leczą resztę obrażeń. Nic jej tam nie zagraża. [bold]Po minucie zawsze wraca[/bold] w losowe bezpieczne miejsce na stacji.
+
+  ## Oświeceni
+  Kto wrócił z pustki, ma gwiazdy pod skórą i kilka nowych kłopotów:
+  - nie potrafi nikogo skrzywdzić,
+  - kosmos go odrzuca i odstawia na ostatnie bezpieczne miejsce,
+  - obrażenia fizyczne ranią go o 10% mocniej,
+  - co jakiś czas wymiotuje mgławicą, a mgławica to dla wędrowca drzwi w środku stacji.
+
+  Oświecony nie staje się antagonistą i nie musi pomagać wędrowcowi. Wędrowiec go nie porwie drugi raz, najwyżej uśpi ciosem na 30 sekund.
+
+  <Box>
+    <GuideEntityEmbed Entity="PoloniumNebulaVomit" Caption="mgławica"/>
+  </Box>
+
+  ## Jak się bronić
+  [bold]Prąd.[/bold] Podłącz kraty pod oknami. To jedyne szkło, którego wędrowiec nie przejdzie.
+
+  [bold]Mop, mydło i woda.[/bold] Zmywaj mgławice od razu. Bez nich wędrowiec nie wynurzy się w środku stacji.
+
+  [bold]Ściana.[/bold] Trzymaj się z dala od okien i zejdź mu z oczu, gdy patrzy. W środku stacji nie ma kamuflażu i nie leczy się, więc tam najłatwiej go pokonać. Słabiej działa na niego ogień, prąd i kwas, a tępa broń, ostrza i kule ranią normalnie.
+
+  [bold]Operacja.[/bold] Oświecenie leczy chirurg: otwiera głowę pacjenta i wycina z niej pustkę.
+
+  ## Co po nim zostaje
+  <Box>
+    <GuideEntityEmbed Entity="PoloniumCosmicSkull" Caption="kosmiczna czaszka"/>
+    <GuideEntityEmbed Entity="PoloniumVoidEater" Caption="pożeracz pustki"/>
+  </Box>
+  Pokonany wędrowiec rozpada się na odłamki szkła i zostawia kosmiczną czaszkę. Działa tylko raz. Kto wpatruje się w nią przez 10 sekund, tego pustka przyjmuje: ciśnienie i mróz kosmosu mu nie szkodzą, a po 2 sekundach napierania przechodzi przez szkło, o ile krata nie jest pod napięciem. Nadal potrzebuje tlenu. Znika też klątwa, jeśli ją miał.
+
+  Kto był już przyjęty i spojrzy w drugą czaszkę, dostanie pożeracza pustki. To ramię, którego nie da się odłożyć. Mocno rani, kopie skały i na 10 sekund rozbija okna oraz kraty bez prądu.
+
+  ## Co wie załoga
+  Załoga zna tylko opowieści o ludziach, którzy zapatrzyli się w okno i zniknęli. Reszta tej strony to wiedza gracza. Postać korzysta z niej dopiero wtedy, gdy sama coś zobaczy w trakcie rundy albo usłyszy o tym od innych.
+</Document>

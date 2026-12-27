@@ -12,3 +12,8 @@
   id: Meme
   name: guide-entry-meme
   text: "/ServerInfo/_Polonium/Guidebook/Antagonist/Meme.xml"
+
+- type: guideEntry
+  id: Voidwalker
+  name: guide-entry-voidwalker
+  text: "/ServerInfo/_Polonium/Guidebook/Antagonist/Voidwalker.xml"

@@ -1,0 +1,40 @@
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepRemoveVoid
+  name: Cut out the void
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Tweezers
+    duration: 8
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/hemostat.rsi
+    state: hemostat
+  - type: VoidRemovalStep
+  - type: SurgeryStepEmoteEffect
+  - type: SurgeryStepPainInflicter
+    amount: 90
+    painDuration: 60
+
+- type: entity
+  parent: SurgeryBase
+  id: SurgeryRemoveVoid
+  name: Remove the Void
+  description: Cut the piece of the void out of the patient's brain.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenIncision
+    steps:
+    - SurgeryStepSawBones
+    - SurgeryStepClampInternalBleeders
+    - SurgeryStepRemoveVoid
+  - type: SurgeryPartCondition
+    categories: [ Head ]
+  - type: SurgeryBodyComponentCondition
+    components:
+    - type: Voided
+  - type: SurgeryPartComponentCondition
+    components:
+    - type: SkinRetracted

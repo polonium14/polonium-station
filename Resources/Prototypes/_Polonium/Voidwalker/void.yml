@@ -1,0 +1,194 @@
+# Added to the map kidnapped people are kept on.
+- type: entity
+  categories: [ HideSpawnMenu ]
+  id: PoloniumVoidRealm
+  name: void
+  components:
+  - type: VoidRealm
+  - type: Parallax
+    parallax: PoloniumVoid
+  - type: MapLight
+    ambientLightColor: "#4a3a78"
+
+- type: parallax
+  id: PoloniumVoid
+  layers:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/Parallaxes/KettleParallaxBG.png"
+    slowness: 0.95
+    scale: "1, 1"
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/Parallaxes/KettleParallaxNeb.png"
+    slowness: 0.8
+    scale: "1, 1"
+  - texture:
+      !type:GeneratedParallaxTextureSource
+      id: "hq_wizard_stars"
+      configPath: "/Prototypes/Parallaxes/parallax_config_stars.toml"
+    slowness: 0.6
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  id: PoloniumVoidWisp
+  name: wisp
+  description: A small light that remembers being somebody.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Mobs/Voidwalker/wisp.rsi
+    layers:
+    - state: wisp
+      shader: unshaded
+  - type: PointLight
+    radius: 4
+    energy: 1.5
+    color: "#b79cff"
+  - type: Physics
+    bodyType: KinematicController
+    bodyStatus: InAir
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 10
+        hard: false
+  - type: InputMover
+  - type: MovementAlwaysTouching
+  - type: CanMoveInAir
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 2
+  - type: ContainerContainer
+    containers:
+      void_wisp: !type:Container
+        showEnts: false
+        occludes: true
+  - type: VoidWisp
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  id: PoloniumVoidOrb
+  name: warm light
+  description: The only thing here that is not cold.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Mobs/Voidwalker/wisp.rsi
+    layers:
+    - state: wisp
+      color: "#ffcf70"
+      shader: unshaded
+  - type: PointLight
+    radius: 5
+    energy: 2
+    color: "#ffcf70"
+  - type: VoidOrb
+
+- type: entity
+  id: PoloniumNebulaVomit
+  name: nebula
+  description: Somebody has coughed up a piece of the sky. Better clean it up before something looks out of it.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Transform
+    noRot: true
+    anchored: true
+  - type: Sprite
+    drawdepth: Puddles
+    layers:
+    - map: [ "nebula" ]
+      sprite: _Polonium/Effects/nebula_vomit.rsi
+      state: nebula_1
+      shader: unshaded
+  - type: RandomSprite
+    available:
+    - nebula:
+        nebula_1: ""
+        nebula_2: ""
+        nebula_3: ""
+        nebula_4: ""
+  - type: PointLight
+    radius: 1.8
+    energy: 0.7
+    color: "#8f6bff"
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        hard: false
+        layer:
+        - SlipLayer
+  - type: Reactive
+    reactions:
+    - reagents: [ Water, SpaceCleaner ]
+      methods: [ Touch ]
+      effects: []
+  - type: NebulaVomit
+
+- type: entity
+  parent: BaseItem
+  id: PoloniumCosmicSkull
+  name: cosmic skull
+  description: You can see the night sky in the eye sockets. The longer you look, the more of it there is.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Voidwalker/cosmic_skull.rsi
+    layers:
+    - state: charged
+      map: [ "skull" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CosmicSkullVisuals.Drained:
+        skull:
+          True: { state: drained }
+          False: { state: charged }
+  - type: Item
+    size: Normal
+  - type: PointLight
+    radius: 3
+    energy: 1
+    color: "#cc00cc"
+  - type: StaticPrice
+    price: 2000
+  - type: GuideHelp
+    guides:
+    - Voidwalker
+  - type: CosmicSkull
+    useSound:
+      path: /Audio/Magic/ethereal_exit.ogg
+
+- type: entity
+  parent: BaseItem
+  id: PoloniumVoidEater
+  name: void eater
+  description: Your arm ends in a piece of the void. It is always hungry, for glass most of all.
+  components:
+  - type: Tag
+    tags:
+    - Pickaxe
+  - type: Sprite
+    sprite: _Polonium/Objects/Voidwalker/void_eater.rsi
+    state: icon
+  - type: Item
+    size: Ginormous
+  - type: Unremoveable
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+    damage:
+      types:
+        Slash: 25
+        Structural: 10
+  - type: VoidEater
+    shatterSound:
+      collection: GlassBreak
