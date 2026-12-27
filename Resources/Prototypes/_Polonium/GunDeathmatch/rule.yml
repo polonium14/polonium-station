@@ -32,6 +32,7 @@
       damageCoefficient: 0.72
     fighters:
       dm01-entryway: 10
+      Poligon: 12
     botNames: GunDeathmatchBotNames
     botComponents:
     - type: InputMover
@@ -94,6 +95,7 @@
   id: GunDeathmatchMapPool
   maps:
   - dm01-entryway
+  - Poligon
 
 - type: damageModifierSet
   id: GunDeathmatch
