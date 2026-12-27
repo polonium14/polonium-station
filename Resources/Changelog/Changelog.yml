@@ -1,19 +1,4 @@
 ﻿Entries:
-- author: SlamBamActionman
-  changes:
-  - message: Exo now has a Psychologist's office and job slot.
-    type: Add
-  - message: Exo now features 5 Security Officer job slots (was 4) and 3 Cadet job
-      slots (was 4).
-    type: Tweak
-  - message: Exo Botany has an additional scrubber to prevent gas leakage.
-    type: Tweak
-  - message: Exo Security's mini-armory is now Sec access, and there has been a temporary
-      holding cell added.
-    type: Tweak
-  id: 9699
-  time: '2026-05-20T07:22:18.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43533
 - author: mqole
   changes:
   - message: A toggle in the Accessibility menu will now allow you to turn off the
@@ -5395,3 +5380,23 @@
   id: 10193
   time: '2026-12-27T08:30:43.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1405
+- author: Oxtailime, nikitosych
+  changes:
+  - message: "Dodano statek \"Korgi\", kt\xF3rym Centralne Dow\xF3dztwo mo\u017Ce\
+      \ przys\u0142a\u0107 na stacj\u0119 inspekcj\u0119"
+    type: Add
+  - message: "Dodano role ducha Inspektora CD i jego Ochroniarza. Inspektor ocenia\
+      \ prac\u0119 wszystkich dzia\u0142\xF3w i wysy\u0142a raport do Centralnego\
+      \ Dow\xF3dztwa, Ochroniarz pilnuje jego bezpiecze\u0144stwa"
+    type: Add
+  - message: "Dodano formularz raportu z inspekcji, instrukta\u017C oraz wytyczne\
+      \ dla Inspektora"
+    type: Add
+  - message: "Dodano mundury, skafandry i PDA dla Inspektora i Ochroniarza oraz pistolet\
+      \ N1984 z gumow\u0105 amunicj\u0105 w szafce CD"
+    type: Add
+  - message: "Dodano og\u0142oszenie g\u0142osowe o wys\u0142aniu inspekcji na stacj\u0119"
+    type: Add
+  id: 10194
+  time: '2026-12-27T11:54:01.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1386
