@@ -1,15 +1,4 @@
 ﻿Entries:
-- author: ScarKy0
-  changes:
-  - message: Vulpkanin can now use more saturated colors in the red-orange-yellow
-      range.
-    type: Tweak
-  - message: Vox are no longer hue restricted, but have decreased allowed saturation
-      in the red-pink colors.
-    type: Tweak
-  id: 9701
-  time: '2026-05-20T21:35:56.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43889
 - author: TPgameing
   changes:
   - message: Fire axe now fits in suit storage.
@@ -5423,3 +5412,28 @@
   id: 10195
   time: '2026-12-27T13:19:43.0000000+00:00'
   url: https://github.com/polonium14/polonium-station/pull/1394
+- author: Nikita
+  changes:
+  - message: "\u015Arodek ga\u015Bniczy z ga\u015Bnic skuteczniej gasi p\u0142on\u0105\
+      ce ka\u0142u\u017Ce."
+    type: Tweak
+  - message: "Ka\u0142u\u017Ce \u0142atwopalnych p\u0142yn\xF3w wypalaj\u0105 si\u0119\
+      \ znacznie szybciej, na przyk\u0142ad paliwo spawalnicze w oko\u0142o 2,5 minuty\
+      \ zamiast 6,5."
+    type: Tweak
+  - message: "Ogie\u0144 z ka\u0142u\u017C uwzgl\u0119dnia wytrzyma\u0142o\u015B\u0107\
+      \ konstrukcji i przedmiot\xF3w, wi\u0119c wolniej niszczy \u015Bluzy, okna i\
+      \ maszyny."
+    type: Tweak
+  - message: "P\u0142on\u0105ca ka\u0142u\u017Ca nie rozgrzewa ju\u017C bezpo\u015B\
+      rednio s\u0105siednich p\xF3l, ciep\u0142o rozchodzi si\u0119 tylko przez powietrze."
+    type: Tweak
+  - message: "Rozerwanie linii przesy\u0142owej rozlewa 400u zamiast 1000u, nie u\u017C\
+      ywa ju\u017C flogistonu i wymaga co najmniej 15 graczy."
+    type: Tweak
+  - message: "P\u0142on\u0105ce ka\u0142u\u017Ce nie podpalaj\u0105 ju\u017C innych\
+      \ ka\u0142u\u017C przez zamkni\u0119te drzwi i okna."
+    type: Fix
+  id: 10196
+  time: '2026-12-27T15:31:35.0000000+00:00'
+  url: https://github.com/polonium14/polonium-station/pull/1411
