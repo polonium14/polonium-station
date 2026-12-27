@@ -160,7 +160,7 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
 
         if (ent.Comp.Layer.Equals(HumanoidVisualLayers.Eyes))
             SetOrganColor(ent, ent.Comp.Profile.EyeColor);
-        else
+        else if (!ent.Comp.IgnoreSkinColor) // Polonium: bare metal is not tinted
             SetOrganColor(ent, ent.Comp.Profile.SkinColor);
 
         if (ent.Comp.SexStateOverrides is { } overrides && overrides.TryGetValue(data.Sex, out var state))

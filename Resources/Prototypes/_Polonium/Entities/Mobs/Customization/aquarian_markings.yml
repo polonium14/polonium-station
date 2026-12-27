@@ -1,0 +1,418 @@
+# Every fish comes with its water and with the front of the collar, so that the three are always drawn in this order.
+
+#region Fish
+
+- type: marking
+  id: AquarianFishGoldfish
+  bodyPart: HeadTop
+  groupWhitelist: [ Aquarian ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: water
+    name: marking-aquarian-water
+    coloring:
+      type: !type:SimpleColoring
+        color: "#88f2cb"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: fish_goldfish
+    name: marking-aquarian-fish
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: glass
+    name: marking-aquarian-collar
+    forcedColoring: true
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+
+- type: marking
+  id: AquarianFishClownfish
+  bodyPart: HeadTop
+  groupWhitelist: [ Aquarian ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: water
+    name: marking-aquarian-water
+    coloring:
+      type: !type:SimpleColoring
+        color: "#88f2cb"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: fish_clownfish
+    name: marking-aquarian-fish
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: glass
+    name: marking-aquarian-collar
+    forcedColoring: true
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+
+- type: marking
+  id: AquarianFishPufferfish
+  bodyPart: HeadTop
+  groupWhitelist: [ Aquarian ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: water
+    name: marking-aquarian-water
+    coloring:
+      type: !type:SimpleColoring
+        color: "#88f2cb"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: fish_pufferfish
+    name: marking-aquarian-fish
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: glass
+    name: marking-aquarian-collar
+    forcedColoring: true
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+
+- type: marking
+  id: AquarianFishAngelfish
+  bodyPart: HeadTop
+  groupWhitelist: [ Aquarian ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: water
+    name: marking-aquarian-water
+    coloring:
+      type: !type:SimpleColoring
+        color: "#88f2cb"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: fish_angelfish
+    name: marking-aquarian-fish
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: glass
+    name: marking-aquarian-collar
+    forcedColoring: true
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+
+- type: marking
+  id: AquarianFishGuppy
+  bodyPart: HeadTop
+  groupWhitelist: [ Aquarian ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: water
+    name: marking-aquarian-water
+    coloring:
+      type: !type:SimpleColoring
+        color: "#88f2cb"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: fish_guppy
+    name: marking-aquarian-fish
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: glass
+    name: marking-aquarian-collar
+    forcedColoring: true
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+
+- type: marking
+  id: AquarianFishFirefish
+  bodyPart: HeadTop
+  groupWhitelist: [ Aquarian ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: water
+    name: marking-aquarian-water
+    coloring:
+      type: !type:SimpleColoring
+        color: "#88f2cb"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: fish_firefish
+    name: marking-aquarian-fish
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: glass
+    name: marking-aquarian-collar
+    forcedColoring: true
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+
+- type: marking
+  id: AquarianFishCardinalfish
+  bodyPart: HeadTop
+  groupWhitelist: [ Aquarian ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: water
+    name: marking-aquarian-water
+    coloring:
+      type: !type:SimpleColoring
+        color: "#88f2cb"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: fish_cardinalfish
+    name: marking-aquarian-fish
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: glass
+    name: marking-aquarian-collar
+    forcedColoring: true
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+
+- type: marking
+  id: AquarianFishLanternfish
+  bodyPart: HeadTop
+  groupWhitelist: [ Aquarian ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: water
+    name: marking-aquarian-water
+    coloring:
+      type: !type:SimpleColoring
+        color: "#88f2cb"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: fish_lanternfish
+    name: marking-aquarian-fish
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: glass
+    name: marking-aquarian-collar
+    forcedColoring: true
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+
+- type: marking
+  id: AquarianFishDwarfMoonfish
+  bodyPart: HeadTop
+  groupWhitelist: [ Aquarian ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: water
+    name: marking-aquarian-water
+    coloring:
+      type: !type:SimpleColoring
+        color: "#88f2cb"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: fish_dwarf_moonfish
+    name: marking-aquarian-fish
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: glass
+    name: marking-aquarian-collar
+    forcedColoring: true
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+
+- type: marking
+  id: AquarianFishGreenchromis
+  bodyPart: HeadTop
+  groupWhitelist: [ Aquarian ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: water
+    name: marking-aquarian-water
+    coloring:
+      type: !type:SimpleColoring
+        color: "#88f2cb"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: fish_greenchromis
+    name: marking-aquarian-fish
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: glass
+    name: marking-aquarian-collar
+    forcedColoring: true
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+
+- type: marking
+  id: AquarianFishBleak
+  bodyPart: HeadTop
+  groupWhitelist: [ Aquarian ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: water
+    name: marking-aquarian-water
+    coloring:
+      type: !type:SimpleColoring
+        color: "#88f2cb"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: fish_bleak
+    name: marking-aquarian-fish
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+  - sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    state: glass
+    name: marking-aquarian-collar
+    forcedColoring: true
+    coloring:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+
+#endregion
+
+#region Chassis
+
+- type: marking
+  id: AquarianPlatingChest
+  bodyPart: Chest
+  groupWhitelist: [ Aquarian ]
+  coloring:
+    default:
+      type: !type:SkinColoring {}
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/parts.rsi
+    state: torso_plating
+
+- type: marking
+  id: AquarianPlatingLArm
+  bodyPart: LArm
+  groupWhitelist: [ Aquarian ]
+  coloring:
+    default:
+      type: !type:SkinColoring {}
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/parts.rsi
+    state: l_arm_plating
+
+- type: marking
+  id: AquarianPlatingRArm
+  bodyPart: RArm
+  groupWhitelist: [ Aquarian ]
+  coloring:
+    default:
+      type: !type:SkinColoring {}
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/parts.rsi
+    state: r_arm_plating
+
+- type: marking
+  id: AquarianPlatingLLeg
+  bodyPart: LLeg
+  groupWhitelist: [ Aquarian ]
+  coloring:
+    default:
+      type: !type:SkinColoring {}
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/parts.rsi
+    state: l_leg_plating
+
+- type: marking
+  id: AquarianPlatingRLeg
+  bodyPart: RLeg
+  groupWhitelist: [ Aquarian ]
+  coloring:
+    default:
+      type: !type:SkinColoring {}
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/parts.rsi
+    state: r_leg_plating
+
+- type: marking
+  id: AquarianGloveLHand
+  bodyPart: LHand
+  groupWhitelist: [ Aquarian ]
+  coloring:
+    default:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/parts.rsi
+    state: l_hand_glove
+
+- type: marking
+  id: AquarianGloveRHand
+  bodyPart: RHand
+  groupWhitelist: [ Aquarian ]
+  coloring:
+    default:
+      type: !type:SimpleColoring
+        color: "#ffffff"
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/parts.rsi
+    state: r_hand_glove
+
+- type: marking
+  id: AquarianSleevesLArm
+  bodyPart: LArm
+  groupWhitelist: [ Aquarian ]
+  coloring:
+    default:
+      type: !type:SkinColoring {}
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/parts.rsi
+    state: l_arm_sleeves
+
+- type: marking
+  id: AquarianSleevesRArm
+  bodyPart: RArm
+  groupWhitelist: [ Aquarian ]
+  coloring:
+    default:
+      type: !type:SkinColoring {}
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/parts.rsi
+    state: r_arm_sleeves
+
+- type: marking
+  id: AquarianStripesLArm
+  bodyPart: LArm
+  groupWhitelist: [ Aquarian ]
+  coloring:
+    default:
+      type: !type:SkinColoring {}
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/parts.rsi
+    state: l_arm_stripes
+
+- type: marking
+  id: AquarianStripesRArm
+  bodyPart: RArm
+  groupWhitelist: [ Aquarian ]
+  coloring:
+    default:
+      type: !type:SkinColoring {}
+  sprites:
+  - sprite: _Polonium/Mobs/Species/Aquarian/parts.rsi
+    state: r_arm_stripes
+
+#endregion

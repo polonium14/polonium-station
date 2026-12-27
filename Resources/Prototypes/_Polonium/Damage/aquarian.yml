@@ -1,0 +1,20 @@
+# The mechanical chassis takes brute and burn, the fish inside suffocates and gets poisoned.
+- type: damageContainer
+  id: Aquarian
+  supportedGroups:
+  - Brute
+  - Burn
+  supportedTypes:
+  - Asphyxiation
+  - Poison
+
+- type: damageContainer
+  id: AquarianLimb
+  supportedGroups:
+  - Brute
+  - Burn
+
+- type: damageModifierSet
+  id: Aquarian
+  coefficients:
+    Shock: 2 # Water conducts

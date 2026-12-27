@@ -482,6 +482,7 @@
     - BorgModulesStatic
     - BorgLimbsStatic
     - RIGStatic # Polonium: R.I.G. modules available from the start
+    - AquarianStatic # Polonium: chassis and domes of aquarians
     - PowerCellsStatic
     dynamicPacks:
     - Robotics

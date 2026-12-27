@@ -15,6 +15,7 @@ using Content.Shared._Shitmed.Body;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Shared.Body;
+using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
@@ -53,6 +54,12 @@ public sealed partial class EvenHealthChangeEntityEffectSystem : EntityEffectSys
             _damageable.HealEvenly(entity.AsNullable(), amount, group);
             return;
         }
+
+        // Polonium: the limbs are healed directly below, so a body that refuses this healing has to be asked here
+        var attempt = new BeforeDamageChangedEvent(new DamageSpecifier(groupProto, amount));
+        RaiseLocalEvent(entity, ref attempt);
+        if (attempt.Cancelled)
+            return;
 
         var buckets = new List<(EntityUid Target, FixedPoint2 Damage)>();
         foreach (var organ in body.Organs.ContainedEntities)
