@@ -2,6 +2,7 @@ using System.Linq;
 using Content.Server.Maps;
 using Content.Server.NPC.HTN;
 using Content.Shared._Polonium.GunDeathmatch;
+using Content.Shared.CCVar;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Preferences;
 using Content.Shared.SSDIndicator;
@@ -42,13 +43,14 @@ public sealed partial class GunDeathmatchSystem
         var players = CountPlayers(rule, null);
 
         // They have no reason to fight on an arena without players.
+        var wanted = players > 0 && _cfg.GetCVar(CCVars.GundmBots);
         if (rule.Sides.Count == 0)
         {
-            SetBots(match, null, players == 0 ? 0 : Math.Max(rule.Places - players, 0));
+            SetBots(match, null, wanted ? Math.Max(rule.Places - players, 0) : 0);
             return;
         }
 
-        var strength = players == 0 ? 0 : Math.Max(rule.Places / rule.Sides.Count, rule.Sides.Max(side => CountPlayers(rule, side)));
+        var strength = wanted ? Math.Max(rule.Places / rule.Sides.Count, rule.Sides.Max(side => CountPlayers(rule, side))) : 0;
         foreach (var side in rule.Sides)
         {
             SetBots(match, side, strength - CountPlayers(rule, side));
