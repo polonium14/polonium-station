@@ -33,6 +33,17 @@
     components:
     - Gun
     - Item # Emitters, turrets and some creatures shoot too
+  excluded: # Toys and practice guns
+  - FoamCrossbow
+  - RevolverCapGun
+  - RevolverCapGunFake # Scanning it must not reveal that it is real
+  - WeaponRifleFoam
+  - WeaponStickyHand
+  - WeaponWaterPistol
+  - WeaponWaterBlaster
+  - WeaponWaterBlasterSuper
+  - WeaponLaserCarbinePractice
+  - WeaponDisablerPractice
 
 - type: researchExperiment
   id: Anomalies
@@ -99,6 +110,13 @@
     - HandGrenade
     - Handcuffs
     - Stunbaton
+  excluded: # Crafted by hand
+  - Cablecuffs
+  - ModularGrenade
+  - PipeBomb
+  - Stunprod
+  kindTags:
+  - Handcuffs
 
 - type: researchExperiment
   id: WreckCreatures

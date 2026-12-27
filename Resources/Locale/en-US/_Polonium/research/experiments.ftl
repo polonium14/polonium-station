@@ -9,7 +9,7 @@ research-experiment-species = Scan people of { $amount } different species
 research-experiment-ores = Scan { $amount } different kinds of ore
 research-experiment-power-sources = Scan { $amount } different kinds of power sources
 research-experiment-security-gear = Scan { $amount } different kinds of batons, handcuffs or grenades
-research-experiment-wreck-creatures = Scan { $amount } different kinds of creatures from salvage wrecks
+research-experiment-wreck-creatures = Scan { $amount } different kinds of creatures from salvage wrecks, after bringing their bodies to the station
 
 research-experiment-console-title = Experiment Console
 research-experiment-console-empty = No experiments available

@@ -8,6 +8,7 @@ using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Research.Components;
 using Content.Shared.Research.Prototypes;
+using Content.Shared.Tag;
 using Content.Shared.UserInterface;
 using Content.Shared.Whitelist;
 using Robust.Server.GameObjects;
@@ -27,6 +28,7 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
     [Dependency] private ResearchSystem _research = default!;
     [Dependency] private ResearchTreeSystem _tree = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private TagSystem _tag = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
 
     public override void Initialize()
@@ -61,7 +63,13 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
 
         foreach (var server in _research.GetServers(ent))
         {
-            args.Handled |= TryScan(server.Owner, target, args.User);
+            if (!TryComp<ResearchExperimentsComponent>(server.Owner, out var experiments)
+                || !experiments.Scanned.Contains(target) && GetFitting((server.Owner, experiments), target).Count == 0)
+                continue;
+
+            // Also when the scan is rejected, because a supermatter would destroy the scanner.
+            args.Handled = true;
+            TryScan((server.Owner, experiments), target, args.User);
         }
     }
 
@@ -72,8 +80,6 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
             return;
 
         var servers = _research.GetServers(ent);
-        if (servers.Any(server => GetFitting(server.Owner, target).Count > 0))
-            return; // TryScan already gave the reason
 
         // Tables and disposal units only take the scanner after this event, so let the target react before calling the scan useless.
         var targetEvent = new AfterInteractUsingEvent(args.User, ent, target, args.ClickLocation, args.CanReach);
@@ -203,19 +209,17 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
         if (!Resolve(server, ref server.Comp, false))
             return false;
 
-        var fitting = GetFitting(server, target);
-        if (fitting.Count == 0)
-            return false;
-
         if (server.Comp.Scanned.Contains(target))
         {
             _popup.PopupEntity(Loc.GetString("research-experiment-popup-already-scanned"), target, user);
             return false;
         }
 
-        // One species can have several prototypes, for example a human and a human corpse from a wreck.
-        var kind = CompOrNull<HumanoidProfileComponent>(target)?.Species.Id ?? Prototype(target)?.ID ?? string.Empty;
-        fitting.RemoveAll(a => !a.Kinds.TryAdd(kind, target));
+        var fitting = GetFitting(server, target);
+        if (fitting.Count == 0)
+            return false;
+
+        fitting.RemoveAll(a => !a.Kinds.TryAdd(GetKind(a.Experiment, target), target));
         if (fitting.Count == 0)
         {
             _popup.PopupEntity(Loc.GetString("research-experiment-popup-same-kind"), target, user);
@@ -241,10 +245,34 @@ public sealed partial class ResearchExperimentSystem : EntitySystem
         return true;
     }
 
+    /// <summary>
+    /// Whether an object counts towards an experiment.
+    /// </summary>
+    public bool Fits(ResearchExperimentPrototype experiment, EntityUid target)
+    {
+        return _whitelist.IsWhitelistPass(experiment.Whitelist, target)
+            && (Prototype(target) is not { } proto || !experiment.Excluded.Contains(proto.ID));
+    }
+
+    /// <summary>
+    /// What an object counts as. An experiment needs a different kind each time.
+    /// </summary>
+    public string GetKind(ResearchExperimentPrototype experiment, EntityUid target)
+    {
+        foreach (var tag in experiment.KindTags)
+        {
+            if (_tag.HasTag(target, tag))
+                return tag;
+        }
+
+        // One species can have several prototypes, for example a human and a human corpse from a wreck.
+        return CompOrNull<HumanoidProfileComponent>(target)?.Species.Id ?? Prototype(target)?.ID ?? string.Empty;
+    }
+
     private List<ActiveResearchExperiment> GetFitting(Entity<ResearchExperimentsComponent?> server, EntityUid target)
     {
         return Resolve(server, ref server.Comp, false)
-            ? server.Comp.Active.Where(a => _whitelist.IsWhitelistPass(a.Experiment.Whitelist, target)).ToList()
+            ? server.Comp.Active.Where(a => Fits(a.Experiment, target)).ToList()
             : [];
     }
 

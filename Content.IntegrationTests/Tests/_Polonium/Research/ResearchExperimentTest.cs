@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
@@ -11,6 +12,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Research.Components;
 using Content.Shared.Research.Prototypes;
+using Content.Shared.Tag;
 using Content.Shared.Whitelist;
 using Robust.Server.GameObjects;
 using Robust.Shared.GameObjects;
@@ -28,26 +30,14 @@ public sealed class ResearchExperimentTest : GameTest
     private static readonly EntProtoId ConsoleProto = "ComputerResearchExperiments";
     private static readonly ProtoId<TechDisciplinePrototype> Arsenal = "Arsenal";
 
-    private static readonly Dictionary<string, EntProtoId[]> Samples = new()
-    {
-        ["Produce"] = ["FoodBanana", "FoodCarrot", "FoodTomato", "FoodCorn", "FoodPotato"],
-        ["Mech"] = ["MechRipley"],
-        ["Cyborg"] = ["BorgChassisGeneric"],
-        ["Guns"] = ["WeaponPistolMk58", "WeaponRevolverInspector", "WeaponLaserGun"],
-        ["Anomalies"] = ["AnomalyPyroclastic", "AnomalyGravity"],
-        ["Artifact"] = ["ComplexXenoArtifact"],
-        ["Meals"] = ["FoodBakedBrownie", "FoodBakedBunHoney", "FoodBakedCannoli"],
-        ["Species"] = ["MobHuman", "MobVox"],
-        ["Ores"] = ["GoldOre", "SteelOre", "PlasmaOre"],
-        ["PowerSources"] = ["AmeController", "Supermatter"],
-        ["SecurityGear"] = ["Stunbaton", "Handcuffs", "GrenadeFlashBang"],
-        ["WreckCreatures"] = ["MobCarpSalvage", "MobTickSalvage"],
-    };
-
     private static readonly EntProtoId ScannerProto = "ExperimentScanner";
+    private static readonly EntProtoId HumanProto = "MobHuman";
+    private static readonly EntProtoId VoxProto = "MobVox";
     private static readonly EntProtoId HumanCorpseProto = "SalvageHumanCorpse";
+    private static readonly EntProtoId SupermatterProto = "Supermatter";
     private static readonly EntProtoId TableProto = "Table";
     private const int PlentyOfPoints = 10_000_000;
+    private const int MaxAttempts = 100; // Experiments are random, so some tests try servers until one has what they need
 
     private ResearchExperimentSystem Experiments => SEntMan.System<ResearchExperimentSystem>();
     private ResearchSystem Research => SEntMan.System<ResearchSystem>();
@@ -92,7 +82,7 @@ public sealed class ResearchExperimentTest : GameTest
             var database = SEntMan.GetComponent<TechnologyDatabaseComponent>(server);
             Research.ModifyServerPoints(server, PlentyOfPoints);
             var arsenal = GetArsenal(console)!;
-            Assert.That(Experiments.TryScan(server, SEntMan.SpawnAtPosition(Samples[arsenal.Experiment][0], map.GridCoords), server));
+            Assert.That(Experiments.TryScan(server, SpawnSamples(arsenal.Experiment, map.GridCoords)[0], server));
 
             for (var i = 0; i < 5; i++)
             {
@@ -164,13 +154,58 @@ public sealed class ResearchExperimentTest : GameTest
         {
             var (_, _, console) = Spawn(map.GridCoords);
             var scanner = SEntMan.SpawnAtPosition(ScannerProto, map.GridCoords);
-            var target = SEntMan.SpawnAtPosition(Samples[GetArsenal(console)!.Experiment][0], map.GridCoords);
+            var target = SpawnSamples(GetArsenal(console)!.Experiment, map.GridCoords)[0];
 
-            var scan = new BeforeRangedInteractEvent(scanner, scanner, target, map.GridCoords, true);
-            SEntMan.EventBus.RaiseLocalEvent(scanner, scan);
+            for (var i = 0; i < 2; i++)
+            {
+                var scan = new BeforeRangedInteractEvent(scanner, scanner, target, map.GridCoords, true);
+                SEntMan.EventBus.RaiseLocalEvent(scanner, scan);
 
-            Assert.That(scan.Handled);
-            Assert.That(GetArsenal(console)!.Progress, Is.EqualTo(1));
+                Assert.That(scan.Handled, "The object can still react to the scanner.");
+                Assert.That(GetArsenal(console)!.Progress, Is.EqualTo(1));
+            }
+        });
+    }
+
+    /// <summary>
+    /// A supermatter destroys items that touch it, and a rejected scan must not count as touching.
+    /// </summary>
+    [Test]
+    public async Task SupermatterDoesNotDestroyScanner()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            for (var i = 0; i < MaxAttempts; i++)
+            {
+                var spawned = Spawn(map.GridCoords);
+                if (GetEntries(spawned.Console).All(e => e.Experiment != "PowerSources"))
+                {
+                    Delete(spawned);
+                    continue;
+                }
+
+                var user = SEntMan.SpawnAtPosition(HumanProto, map.GridCoords);
+                var scanner = SEntMan.SpawnAtPosition(ScannerProto, map.GridCoords);
+                var supermatter = SEntMan.SpawnAtPosition(SupermatterProto, map.GridCoords);
+                Assert.That(SEntMan.System<SharedHandsSystem>().TryPickupAnyHand(user, scanner));
+
+                for (var click = 0; click < 2; click++)
+                {
+                    var interaction = SEntMan.System<SharedInteractionSystem>();
+                    if (!interaction.RangedInteractDoBefore(user, scanner, supermatter, map.GridCoords, true))
+                        interaction.InteractUsing(user, scanner, supermatter, map.GridCoords);
+
+                    Assert.That(GetEntries(spawned.Console).Single(e => e.Experiment == "PowerSources").Progress, Is.EqualTo(1));
+                    Assert.That(SEntMan.IsQueuedForDeletion(scanner), Is.False, "The supermatter destroyed the scanner.");
+                }
+
+                // It would destroy everything around it in the next tick
+                SEntMan.DeleteEntity(supermatter);
+                return;
+            }
+
+            Assert.Fail("No server asked for power sources.");
         });
     }
 
@@ -180,29 +215,40 @@ public sealed class ResearchExperimentTest : GameTest
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
-            var (server, _, console) = Spawn(map.GridCoords);
-            var experiment = GetArsenal(console)!.Experiment;
-            var samples = Samples[experiment];
-            var first = SEntMan.SpawnAtPosition(samples[0], map.GridCoords);
-            var sameKind = SEntMan.SpawnAtPosition(samples[0], map.GridCoords);
-
-            Assert.That(Experiments.TryScan(server, first, server));
-            Assert.That(Experiments.TryScan(server, first, server), Is.False);
-            Assert.That(Experiments.TryScan(server, sameKind, server), Is.False);
-            Assert.That(GetArsenal(console)!.Progress, Is.EqualTo(1));
-
-            foreach (var sample in samples.Skip(1))
+            for (var i = 0; i < MaxAttempts; i++)
             {
-                Assert.That(Experiments.TryScan(server, SEntMan.SpawnAtPosition(sample, map.GridCoords), server));
+                var spawned = Spawn(map.GridCoords);
+                var (server, _, console) = spawned;
+                var experiment = GetArsenal(console)!.Experiment;
+                var samples = SpawnSamples(experiment, map.GridCoords);
+                var first = samples[0];
+                var sameKind = SEntMan.SpawnAtPosition(SEntMan.GetComponent<MetaDataComponent>(first).EntityPrototype!.ID, map.GridCoords);
+
+                Assert.That(Experiments.TryScan(server, first, server));
+                Assert.That(Experiments.TryScan(server, first, server), Is.False);
+                Assert.That(Experiments.TryScan(server, sameKind, server), Is.False);
+                Assert.That(GetArsenal(console)!.Progress, Is.EqualTo(1));
+
+                foreach (var sample in samples.Skip(1))
+                {
+                    Assert.That(Experiments.TryScan(server, sample, server));
+                }
+
+                Assert.That(GetArsenal(console)!.Experiment, Is.Not.EqualTo(experiment), "The same experiment came twice in a row.");
+                ScanArsenal(server, console, map.GridCoords);
+
+                if (GetArsenal(console)?.Experiment != experiment)
+                {
+                    Delete(spawned);
+                    continue;
+                }
+
+                Assert.That(Experiments.TryScan(server, first, server), Is.False, "An object counted in two experiments.");
+                Assert.That(Experiments.TryScan(server, sameKind, server), "A new object of a known kind did not count in the next experiment.");
+                return;
             }
 
-            Assert.That(GetArsenal(console)!.Experiment, Is.Not.EqualTo(experiment), "The same experiment came twice in a row.");
-            ScanArsenal(server, console, map.GridCoords);
-
-            // Arsenal has two experiments, so the first one is back.
-            Assert.That(GetArsenal(console)!.Experiment, Is.EqualTo(experiment));
-            Assert.That(Experiments.TryScan(server, first, server), Is.False, "An object counted in two experiments.");
-            Assert.That(Experiments.TryScan(server, sameKind, server), "A new object of a known kind did not count in the next experiment.");
+            Assert.Fail("The first experiment never came back.");
         });
     }
 
@@ -241,27 +287,39 @@ public sealed class ResearchExperimentTest : GameTest
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
-            var (server, _, console) = Spawn(map.GridCoords);
-            var experiment = GetArsenal(console)!.Experiment;
-            var first = SEntMan.SpawnAtPosition(Samples[experiment][0], map.GridCoords);
-            Assert.That(Experiments.TryScan(server, first, server));
+            for (var i = 0; i < MaxAttempts; i++)
+            {
+                var spawned = Spawn(map.GridCoords);
+                var (server, _, console) = spawned;
+                var experiment = GetArsenal(console)!.Experiment;
+                var first = SpawnSamples(experiment, map.GridCoords)[0];
+                Assert.That(Experiments.TryScan(server, first, server));
 
-            // An empty database supports no disciplines, so an outdated card must not keep the experiment.
-            var technology = GetArsenal(console)!.Technology;
-            SEntMan.RemoveComponent<TechnologyDatabaseComponent>(server);
+                // An empty database supports no disciplines, so an outdated card must not keep the experiment.
+                var technology = GetArsenal(console)!.Technology;
+                SEntMan.RemoveComponent<TechnologyDatabaseComponent>(server);
 #pragma warning disable RA0002 // Nothing else can leave an outdated card
-            SEntMan.AddComponent<TechnologyDatabaseComponent>(server).CurrentTechnologyCards.Add(technology);
+                SEntMan.AddComponent<TechnologyDatabaseComponent>(server).CurrentTechnologyCards.Add(technology);
 #pragma warning restore RA0002
-            Experiments.Refresh(server);
-            Assert.That(GetEntries(console), Is.Empty);
+                Experiments.Refresh(server);
+                Assert.That(GetEntries(console), Is.Empty);
 
-            SEntMan.AddComponents(server, new ComponentRegistry { ["TechnologyDatabase"] = SProtoMan.Index(ServerProto).Components["TechnologyDatabase"] });
-            Experiments.Refresh(server);
+                SEntMan.AddComponents(server, new ComponentRegistry { ["TechnologyDatabase"] = SProtoMan.Index(ServerProto).Components["TechnologyDatabase"] });
+                Experiments.Refresh(server);
 
-            // Arsenal has two experiments, so the first one comes back after the other.
-            ScanArsenal(server, console, map.GridCoords);
-            Assert.That(GetArsenal(console)!.Experiment, Is.EqualTo(experiment));
-            Assert.That(Experiments.TryScan(server, first, server), "An object of the dropped experiment did not count again.");
+                // It cannot come twice in a row, so finish another one first.
+                ScanArsenal(server, console, map.GridCoords);
+                if (GetArsenal(console)?.Experiment != experiment)
+                {
+                    Delete(spawned);
+                    continue;
+                }
+
+                Assert.That(Experiments.TryScan(server, first, server), "An object of the dropped experiment did not count again.");
+                return;
+            }
+
+            Assert.Fail("The dropped experiment never came back.");
         });
     }
 
@@ -276,7 +334,7 @@ public sealed class ResearchExperimentTest : GameTest
         {
             var interaction = SEntMan.System<SharedInteractionSystem>();
             var hands = SEntMan.System<SharedHandsSystem>();
-            var user = SEntMan.SpawnAtPosition(Samples["Species"][0], map.GridCoords);
+            var user = SEntMan.SpawnAtPosition(HumanProto, map.GridCoords);
             var scanner = SEntMan.SpawnAtPosition(ScannerProto, map.GridCoords);
             Assert.That(hands.TryPickupAnyHand(user, scanner));
 
@@ -295,21 +353,19 @@ public sealed class ResearchExperimentTest : GameTest
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
-            // Experiments are random, so try servers until one asks for species.
-            for (var i = 0; i < 100; i++)
+            for (var i = 0; i < MaxAttempts; i++)
             {
-                var (server, treeConsole, console) = Spawn(map.GridCoords);
+                var spawned = Spawn(map.GridCoords);
+                var (server, _, console) = spawned;
                 if (GetEntries(console).Any(e => e.Experiment == "Species"))
                 {
-                    Assert.That(Experiments.TryScan(server, SEntMan.SpawnAtPosition(Samples["Species"][0], map.GridCoords), server));
+                    Assert.That(Experiments.TryScan(server, SEntMan.SpawnAtPosition(HumanProto, map.GridCoords), server));
                     Assert.That(Experiments.TryScan(server, SEntMan.SpawnAtPosition(HumanCorpseProto, map.GridCoords), server), Is.False, "Two humans counted as two species.");
-                    Assert.That(Experiments.TryScan(server, SEntMan.SpawnAtPosition(Samples["Species"][1], map.GridCoords), server));
+                    Assert.That(Experiments.TryScan(server, SEntMan.SpawnAtPosition(VoxProto, map.GridCoords), server));
                     return;
                 }
 
-                SEntMan.DeleteEntity(console);
-                SEntMan.DeleteEntity(treeConsole);
-                SEntMan.DeleteEntity(server);
+                Delete(spawned);
             }
 
             Assert.Fail("No server asked for species.");
@@ -372,20 +428,50 @@ public sealed class ResearchExperimentTest : GameTest
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
-            var whitelist = SEntMan.System<EntityWhitelistSystem>();
             var experiments = SProtoMan.EnumeratePrototypes<ResearchExperimentPrototype>().ToList();
             Assert.That(experiments.Select(e => e.Discipline.Id).Distinct(),
                 Is.EquivalentTo(SProtoMan.EnumeratePrototypes<TechDisciplinePrototype>().Select(d => d.ID)));
 
             foreach (var experiment in experiments)
             {
-                Assert.That(Samples[experiment.ID], Has.Length.EqualTo(experiment.Amount));
-                foreach (var sample in Samples[experiment.ID])
+                foreach (var sample in SpawnSamples(experiment.ID, map.GridCoords))
                 {
-                    var entity = SEntMan.SpawnAtPosition(sample, map.GridCoords);
-                    Assert.That(whitelist.IsWhitelistPass(experiment.Whitelist, entity), $"{sample} does not fit {experiment.ID}.");
-                    SEntMan.DeleteEntity(entity);
+                    SEntMan.DeleteEntity(sample);
                 }
+            }
+        });
+    }
+
+    /// <summary>
+    /// Toys and crafted gear are too easy to get, and all handcuffs are one kind.
+    /// </summary>
+    [Test]
+    public async Task EasyObjectsDoNotCount()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var guns = SProtoMan.Index<ResearchExperimentPrototype>("Guns");
+            var gear = SProtoMan.Index<ResearchExperimentPrototype>("SecurityGear");
+            Assert.Multiple(() =>
+            {
+                Assert.That(Fits(guns, "WeaponWaterPistol"), Is.False);
+                Assert.That(Fits(guns, "WeaponDisablerPractice"), Is.False);
+                Assert.That(Fits(guns, "WeaponDisabler"), "The real disabler inherits from the practice one, but has to count.");
+                Assert.That(Fits(gear, "Stunprod"), Is.False);
+                Assert.That(Fits(gear, "Cablecuffs"), Is.False);
+                Assert.That(Kind(gear, "Zipties"), Is.EqualTo(Kind(gear, "Handcuffs")));
+                Assert.That(Kind(gear, "Stunbaton"), Is.Not.EqualTo(Kind(gear, "Handcuffs")));
+            });
+
+            bool Fits(ResearchExperimentPrototype experiment, EntProtoId proto)
+            {
+                return Experiments.Fits(experiment, SEntMan.SpawnAtPosition(proto, map.GridCoords));
+            }
+
+            string Kind(ResearchExperimentPrototype experiment, EntProtoId proto)
+            {
+                return Experiments.GetKind(experiment, SEntMan.SpawnAtPosition(proto, map.GridCoords));
             }
         });
     }
@@ -401,10 +487,56 @@ public sealed class ResearchExperimentTest : GameTest
 
     private void ScanArsenal(EntityUid server, EntityUid console, EntityCoordinates coordinates)
     {
-        foreach (var proto in Samples[GetArsenal(console)!.Experiment])
+        foreach (var sample in SpawnSamples(GetArsenal(console)!.Experiment, coordinates))
         {
-            Assert.That(Experiments.TryScan(server, SEntMan.SpawnAtPosition(proto, coordinates), server), $"{proto} did not count.");
+            Assert.That(Experiments.TryScan(server, sample, server), $"{SEntMan.ToPrettyString(sample)} did not count.");
         }
+    }
+
+    private void Delete((EntityUid Server, EntityUid TreeConsole, EntityUid Console) spawned)
+    {
+        SEntMan.DeleteEntity(spawned.Console);
+        SEntMan.DeleteEntity(spawned.TreeConsole);
+        SEntMan.DeleteEntity(spawned.Server);
+    }
+
+    /// <summary>
+    /// Spawns enough objects of different kinds to finish an experiment. Finds them by its whitelist, so new experiments need no changes here.
+    /// </summary>
+    private List<EntityUid> SpawnSamples(ProtoId<ResearchExperimentPrototype> id, EntityCoordinates coordinates)
+    {
+        var experiment = SProtoMan.Index(id);
+        var kinds = new HashSet<string>();
+        var samples = new List<EntityUid>();
+        foreach (var proto in SProtoMan.EnumeratePrototypes<EntityPrototype>().OrderBy(p => p.ID, StringComparer.Ordinal))
+        {
+            if (samples.Count == experiment.Amount)
+                break;
+
+            if (proto.Abstract || proto.HideSpawnMenu || Pair.IsTestPrototype(proto) || !MayFit(proto, experiment.Whitelist))
+                continue;
+
+            var sample = SEntMan.SpawnAtPosition(proto.ID, coordinates);
+            if (Experiments.Fits(experiment, sample) && kinds.Add(Experiments.GetKind(experiment, sample)))
+                samples.Add(sample);
+            else
+                SEntMan.DeleteEntity(sample);
+        }
+
+        Assert.That(samples, Has.Count.EqualTo(experiment.Amount), $"Not enough different objects fit the experiment {id}.");
+        return samples;
+    }
+
+    /// <summary>
+    /// Checks a whitelist without spawning, because spawning every prototype would take too long.
+    /// </summary>
+    private bool MayFit(EntityPrototype proto, EntityWhitelist whitelist)
+    {
+        var tagSystem = SEntMan.System<TagSystem>();
+        proto.TryGetComponent<TagComponent>(out var tags, SEntMan.ComponentFactory);
+        var checks = (whitelist.Components ?? []).Select(c => proto.Components.ContainsKey(c))
+            .Concat((whitelist.Tags ?? []).Select(t => tags != null && tagSystem.HasTag(tags, t)));
+        return whitelist.Sizes != null || (whitelist.RequireAll ? checks.All(c => c) : checks.Any(c => c));
     }
 
     private int? GetShownCost(EntityUid console, TechnologyPrototype technology, ResearchTreeMode mode)

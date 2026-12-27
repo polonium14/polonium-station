@@ -1,4 +1,5 @@
 using Content.Shared.Research.Prototypes;
+using Content.Shared.Tag;
 using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
 
@@ -31,6 +32,18 @@ public sealed partial class ResearchExperimentPrototype : IPrototype
     /// </summary>
     [DataField(required: true)]
     public EntityWhitelist Whitelist = default!;
+
+    /// <summary>
+    /// Objects that do not count, even if they fit the whitelist. Prototypes that inherit from these still count.
+    /// </summary>
+    [DataField]
+    public HashSet<EntProtoId> Excluded = new();
+
+    /// <summary>
+    /// Objects with the same one of these tags are one kind, even if their prototypes differ.
+    /// </summary>
+    [DataField]
+    public List<ProtoId<TagPrototype>> KindTags = new();
 
     /// <summary>
     /// How many objects of different kinds have to be scanned.
