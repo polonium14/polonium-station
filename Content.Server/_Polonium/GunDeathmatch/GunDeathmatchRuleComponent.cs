@@ -50,7 +50,7 @@ public sealed partial class GunDeathmatchRuleComponent : Component
     /// A team needs this share of the points a single player does, for each of its members.
     /// </summary>
     [DataField]
-    public float TeamCostShare = 0.5f;
+    public float TeamCostShare = 1f;
 
     /// <summary>
     /// What a kill with a knife brings to the team and takes from the other one, instead of a whole level.
