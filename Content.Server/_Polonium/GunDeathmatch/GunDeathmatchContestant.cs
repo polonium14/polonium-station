@@ -6,21 +6,40 @@ namespace Content.Server._Polonium.GunDeathmatch;
 /// <summary>
 /// What a player has achieved in a match. Outlives their bodies and their connection.
 /// </summary>
-public sealed class GunDeathmatchContestant(NetUserId id, string name, int level, HumanoidCharacterProfile? bot)
+public sealed class GunDeathmatchContestant(NetUserId id, string name, GunDeathmatchSide side, HumanoidCharacterProfile? bot)
 {
     public readonly NetUserId Id = id;
     public string Name = name;
-    public int Level = level;
+
+    /// <summary>
+    /// The team, or the player alone.
+    /// </summary>
+    public readonly GunDeathmatchSide Side = side;
+
+    public int Level
+    {
+        get => Side.Level;
+        set => Side.Level = value;
+    }
+
+    /// <summary>
+    /// Points towards the next level.
+    /// </summary>
+    public int Points
+    {
+        get => Side.Points;
+        set => Side.Points = value;
+    }
+
+    /// <summary>
+    /// Points brought to the team during the match.
+    /// </summary>
+    public int Earned;
 
     /// <summary>
     /// What a bot looks like in every life. Null for a player.
     /// </summary>
     public readonly HumanoidCharacterProfile? Bot = bot;
-
-    /// <summary>
-    /// Points towards the next level.
-    /// </summary>
-    public int Points;
 
     public int Kills;
     public int KnifeKills;

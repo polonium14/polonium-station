@@ -81,6 +81,8 @@ public sealed partial class GunDeathmatchSystem
         var own = contestant == reader;
         if (own)
             color = OwnColor;
+        else if (contestant.Side.Team is { } team)
+            color = team.Color.ToHex();
         else if (contestant.Place > 0)
             color = KillFeedMarkup.MedalColors[contestant.Place - 1];
 

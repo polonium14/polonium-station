@@ -23,6 +23,7 @@
             </BoxContainer>
         </BoxContainer>
     </PanelContainer>
+    <BoxContainer Name="TeamsBox" Orientation="Vertical" HorizontalAlignment="Center" SeparationOverride="2" MouseFilter="Ignore" />
     <Label Name="StandingLabel" HorizontalAlignment="Center" FontColorShadowOverride="#000000" ShadowOffsetXOverride="1" ShadowOffsetYOverride="1" />
     <Label Name="BannerLabel" StyleClasses="LabelHeadingBigger" HorizontalAlignment="Center" Align="Center" FontColorShadowOverride="#000000" ShadowOffsetXOverride="2" ShadowOffsetYOverride="2" Visible="False" />
     <Label Name="NoteLabel" StyleClasses="LabelHeading" HorizontalAlignment="Center" FontColorShadowOverride="#000000" ShadowOffsetXOverride="1" ShadowOffsetYOverride="1" Visible="False" />

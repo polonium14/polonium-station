@@ -27,8 +27,14 @@ public sealed partial class GunDeathmatchSystem
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private StationSpawningSystem _stationSpawning = default!;
 
-    private readonly List<(EntityCoordinates Point, bool Seen, float Distance)> _spawns = [];
+    private readonly List<(EntityCoordinates Point, bool Seen, bool Taken, float Distance)> _spawns = [];
     private readonly List<MapCoordinates> _enemies = [];
+    private readonly List<MapCoordinates> _friends = [];
+
+    /// <summary>
+    /// A teammate closer than this to a spawn point stands on it.
+    /// </summary>
+    private const float FriendClearance = 0.8f;
 
     private void InitializeSpawning()
     {
@@ -38,10 +44,13 @@ public sealed partial class GunDeathmatchSystem
 
     private void OnBeforeSpawn(PlayerBeforeSpawnEvent args)
     {
-        if (args.Handled || !TryGetMatch(out var match) || PickSpawn(match.Value.Comp1) is not { } point)
+        if (args.Handled || !TryGetMatch(out var match))
             return;
 
         var contestant = EnsureContestant(match.Value, args.Player.UserId, args.Profile.Name);
+        if (PickSpawn(match.Value.Comp1, contestant.Side) is not { } point)
+            return;
+
         if (contestant.Body is { } old && IsFighting(old))
             QueueDel(old);
 
@@ -61,7 +70,9 @@ public sealed partial class GunDeathmatchSystem
             return;
 
         contestant.Greeted = true;
-        var rules = Loc.GetString("gun-deathmatch-hint");
+        var rules = contestant.Side.Team is { } team
+            ? Loc.GetString("gun-deathmatch-hint-team", ("team", Loc.GetString(team.Name)))
+            : Loc.GetString("gun-deathmatch-hint");
         SendTo(contestant.Id, new GunDeathmatchAnnouncementEvent(rules));
         _chat.DispatchServerMessage(args.Player, rules);
     }
@@ -70,6 +81,7 @@ public sealed partial class GunDeathmatchSystem
         Entity<GunDeathmatchRuleComponent, GunDeathmatchMatchComponent> match,
         NetUserId player,
         string name,
+        GunDeathmatchSide? side = null,
         HumanoidCharacterProfile? bot = null)
     {
         if (match.Comp1.Contestants.TryGetValue(player, out var contestant))
@@ -78,11 +90,16 @@ public sealed partial class GunDeathmatchSystem
             return contestant;
         }
 
-        var present = match.Comp1.Contestants.Values.Where(IsPresent).ToList();
-        contestant = new GunDeathmatchContestant(player, name, present.Count == 0 ? 1 : present.Min(other => other.Level), bot);
+        side ??= match.Comp1.Sides.Count > 0 ? PickSide(match.Comp1) : new GunDeathmatchSide(GetLowestLevel(match.Comp1));
+        contestant = new GunDeathmatchContestant(player, name, side, bot);
         match.Comp1.Contestants.Add(player, contestant);
         UpdateLeader(match);
         return contestant;
+    }
+
+    private int GetLowestLevel(GunDeathmatchRuleComponent rule)
+    {
+        return rule.Contestants.Values.Where(IsPresent).Select(contestant => contestant.Level).DefaultIfEmpty(1).Min();
     }
 
     private void PrepareBody(Entity<GunDeathmatchRuleComponent, GunDeathmatchMatchComponent> match, EntityUid body, GunDeathmatchContestant contestant)
@@ -103,7 +120,7 @@ public sealed partial class GunDeathmatchSystem
         // Blood is only for looks here.
         _bloodstream.SetBloodLossThreshold(body, 0f);
 
-        _stationSpawning.EquipStartingGear(body, match.Comp1.Gear);
+        _stationSpawning.EquipStartingGear(body, contestant.Side.Team?.Gear ?? match.Comp1.Gear);
 
         contestant.Body = body;
         contestant.RespawnAt = null;
@@ -118,52 +135,82 @@ public sealed partial class GunDeathmatchSystem
         ShowStanding(match, contestant);
 
         _actions.AddAction(body, ref state.ReloadAction, ReloadAction);
-        GiveStep((body, state), match.Comp2, contestant.Level);
+        GiveStep((body, state), match.Comp2, contestant);
     }
 
     /// <summary>
     /// One of the spawn points that are the furthest from living enemies and out of their sight.
+    /// A team appears in its own base, if the arena has any.
     /// </summary>
-    private EntityCoordinates? PickSpawn(GunDeathmatchRuleComponent rule)
+    private EntityCoordinates? PickSpawn(GunDeathmatchRuleComponent rule, GunDeathmatchSide side)
     {
         _enemies.Clear();
+        _friends.Clear();
         var fighters = EntityQueryEnumerator<GunDeathmatchFighterComponent, TransformComponent>();
-        while (fighters.MoveNext(out var uid, out _, out var xform))
+        while (fighters.MoveNext(out var uid, out var fighter, out var xform))
         {
             if (IsFighting(uid))
-                _enemies.Add(_transform.GetMapCoordinates(uid, xform));
+                (side.Team != null && fighter.Team == side.Team.ID ? _friends : _enemies).Add(_transform.GetMapCoordinates(uid, xform));
         }
 
         _spawns.Clear();
+        if (side.Team != null)
+        {
+            var bases = EntityQueryEnumerator<GunDeathmatchBasePointComponent, TransformComponent>();
+            while (bases.MoveNext(out var uid, out var place, out var xform))
+            {
+                if (xform.MapID == rule.Arena && place.Base == side.Base)
+                    AddSpawn(rule, uid, xform);
+            }
+        }
+
+        if (_spawns.Count > 0)
+            return PickSpawn(rule);
+
         var points = EntityQueryEnumerator<SpawnPointComponent, TransformComponent>();
         while (points.MoveNext(out var uid, out var spawn, out var xform))
         {
             if (xform.MapID != rule.Arena || spawn.SpawnType is not (SpawnPointType.LateJoin or SpawnPointType.Job))
                 continue;
 
-            var position = _transform.GetMapCoordinates(uid, xform);
-            var distance = float.MaxValue;
-            var seen = false;
-            foreach (var enemy in _enemies)
-            {
-                if (enemy.MapId != position.MapId)
-                    continue;
-
-                distance = MathF.Min(distance, (enemy.Position - position.Position).Length());
-                seen |= _examine.InRangeUnOccluded(position, enemy, rule.SpawnSightRange, null);
-            }
-
-            _spawns.Add((xform.Coordinates, seen, distance));
+            AddSpawn(rule, uid, xform);
         }
 
-        if (_spawns.Count == 0)
+        if (_spawns.Count > 0)
+            return PickSpawn(rule);
+
+        Log.Error("The arena has no spawn points");
+        return null;
+    }
+
+    private void AddSpawn(GunDeathmatchRuleComponent rule, EntityUid uid, TransformComponent xform)
+    {
+        var position = _transform.GetMapCoordinates(uid, xform);
+        var distance = float.MaxValue;
+        var seen = false;
+        foreach (var enemy in _enemies)
         {
-            Log.Error("The arena has no spawn points");
-            return null;
+            if (enemy.MapId != position.MapId)
+                continue;
+
+            distance = MathF.Min(distance, (enemy.Position - position.Position).Length());
+            seen |= _examine.InRangeUnOccluded(position, enemy, rule.SpawnSightRange, null);
         }
 
+        // Whoever appears on a vest would get it for free.
+        var taken = _friends.Any(friend => friend.InRange(position, FriendClearance)) || HasPickup(xform.Coordinates);
+        _spawns.Add((xform.Coordinates, seen, taken, distance));
+    }
+
+    private EntityCoordinates PickSpawn(GunDeathmatchRuleComponent rule)
+    {
         _random.Shuffle(_spawns);
-        var best = _spawns.OrderBy(spawn => spawn.Seen).ThenByDescending(spawn => spawn.Distance).Take(rule.SpawnChoices).ToList();
+        var best = _spawns
+            .OrderBy(spawn => spawn.Seen)
+            .ThenBy(spawn => spawn.Taken)
+            .ThenByDescending(spawn => spawn.Distance)
+            .Take(rule.SpawnChoices)
+            .ToList();
         return _random.Pick(best).Point;
     }
 

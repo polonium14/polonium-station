@@ -7,16 +7,18 @@ using Content.Shared.StatusIcon.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Player;
 using Robust.Client.UserInterface;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Client._Polonium.GunDeathmatch;
 
 /// <summary>
-/// Shows the level over every fighter in sight, lets the remains fade out and passes the news on to <see cref="GunDeathmatchUIController"/>.
+/// Shows the level or the mark of the team over every fighter in sight, lets the remains fade out and passes the news on to <see cref="GunDeathmatchUIController"/>.
 /// </summary>
 public sealed partial class GunDeathmatchSystem : SharedGunDeathmatchSystem
 {
     [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IUserInterfaceManager _ui = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SpriteSystem _sprite = default!;
@@ -38,6 +40,7 @@ public sealed partial class GunDeathmatchSystem : SharedGunDeathmatchSystem
     private static readonly string[] Medals = ["", "-gold", "-silver", "-bronze"];
 
     private readonly Dictionary<(int Level, int Place), StatusIconData> _levels = [];
+    private readonly Dictionary<ProtoId<GunDeathmatchTeamPrototype>, StatusIconData> _teams = [];
 
     public override void Initialize()
     {
@@ -75,8 +78,15 @@ public sealed partial class GunDeathmatchSystem : SharedGunDeathmatchSystem
         if (_mobState.IsDead(ent))
             return;
 
-        // The player reads their own level at the top of the screen.
-        if (ent.Owner != _player.LocalEntity)
+        // The player reads the level of their own and of their team at the top of the screen.
+        if (ent.Comp.Team is { } team && AreTeammates(ent, _player.LocalEntity))
+        {
+            if (!_teams.TryGetValue(team, out var mark))
+                _teams[team] = mark = CreateIcon(_proto.Index(team).Mark, 0);
+
+            args.StatusIcons.Add(mark);
+        }
+        else if (ent.Owner != _player.LocalEntity)
         {
             var shown = (ent.Comp.Level, ent.Comp.Place);
             if (!_levels.TryGetValue(shown, out var level))

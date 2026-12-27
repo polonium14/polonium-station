@@ -85,6 +85,7 @@ public sealed partial class GunDeathmatchSystem : SharedGunDeathmatchSystem
         InitializeSpawning();
         InitializeDamage();
         InitializeArsenal();
+        InitializeVests();
     }
 
     private void OnMatchStartup(Entity<GunDeathmatchMatchComponent> ent, ref ComponentStartup args)
@@ -109,8 +110,10 @@ public sealed partial class GunDeathmatchSystem : SharedGunDeathmatchSystem
             return;
 
         match.EndTime = Timing.CurTime + ent.Comp.Duration;
-        DrawWeapons(match);
+        StartTeams(ent.Comp);
+        DrawWeapons(ent.Comp, match);
         Dirty(ent, match);
+        ShowTeams((ent, ent.Comp, match));
 
         foreach (var station in _station.GetStations())
         {
@@ -126,14 +129,28 @@ public sealed partial class GunDeathmatchSystem : SharedGunDeathmatchSystem
     /// <summary>
     /// Draws a weapon for every level. Those of the last match stay out where there is something else to choose.
     /// </summary>
-    private void DrawWeapons(GunDeathmatchMatchComponent match)
+    private void DrawWeapons(GunDeathmatchRuleComponent rule, GunDeathmatchMatchComponent match)
     {
-        match.Weapons = GetLadder(match).Steps
-            .Select(step => step.Weapons.Except(_lastWeapons).ToList() is { Count: > 0 } fresh ? _random.Pick(fresh) : _random.Pick(step.Weapons))
-            .ToList();
+        var steps = GetLadder(match).Steps;
+        match.Weapons = steps.Select(step => Draw(step.Weapons, weapon => _lastWeapons.Contains(weapon))).ToList();
+
+        for (var i = 0; i < steps.Count && rule.Sides.Count > 0; i++)
+        {
+            var set = steps[i].TeamWeapons.Count > 0 ? Draw(steps[i].TeamWeapons, weapons => weapons.Values.Any(_lastWeapons.Contains)) : null;
+            foreach (var side in rule.Sides)
+            {
+                side.Weapons.Add(set?.GetValueOrDefault(side.Team!.ID, match.Weapons[i]) ?? match.Weapons[i]);
+            }
+        }
 
         _lastWeapons.Clear();
-        _lastWeapons.UnionWith(match.Weapons);
+        _lastWeapons.UnionWith(rule.Sides.Count > 0 ? rule.Sides.SelectMany(side => side.Weapons) : match.Weapons);
+    }
+
+    private T Draw<T>(List<T> choices, Func<T, bool> stale)
+    {
+        var fresh = choices.Where(choice => !stale(choice)).ToList();
+        return _random.Pick(fresh.Count > 0 ? fresh : choices);
     }
 
     /// <summary>
@@ -144,6 +161,12 @@ public sealed partial class GunDeathmatchSystem : SharedGunDeathmatchSystem
         RemComp<GunDeathmatchMatchComponent>(ent);
         RemoveAll<GunDeathmatchFighterComponent>();
         RemoveAll<GunDeathmatchLitterComponent>();
+
+        var pickups = EntityQueryEnumerator<GunDeathmatchPickupComponent>();
+        while (pickups.MoveNext(out var uid, out _))
+        {
+            QueueDel(uid);
+        }
     }
 
     private void RemoveAll<T>() where T : IComponent
@@ -220,10 +243,12 @@ public sealed partial class GunDeathmatchSystem : SharedGunDeathmatchSystem
 
         UpdateBots(match.Value);
         UpdatePresence(match.Value);
+        UpdateTeams(match.Value);
+        UpdateVests(match.Value.Comp1);
 
         if (Timing.CurTime >= match.Value.Comp2.EndTime
             && GetStandings(match.Value).OrderByDescending(IsPresent).FirstOrDefault() is { } best)
-            Win(match.Value, best);
+            Win(match.Value, best.Side);
     }
 
     private static IOrderedEnumerable<GunDeathmatchContestant> GetStandings(GunDeathmatchRuleComponent rule)
@@ -234,13 +259,18 @@ public sealed partial class GunDeathmatchSystem : SharedGunDeathmatchSystem
             .ThenByDescending(contestant => contestant.Kills);
     }
 
-    private void Win(Entity<GunDeathmatchRuleComponent, GunDeathmatchMatchComponent> match, GunDeathmatchContestant winner)
+    private string GetName(GunDeathmatchRuleComponent rule, GunDeathmatchSide side)
+    {
+        return side.Team != null ? Loc.GetString(side.Team.Name) : rule.Contestants.Values.First(contestant => contestant.Side == side).Name;
+    }
+
+    private void Win(Entity<GunDeathmatchRuleComponent, GunDeathmatchMatchComponent> match, GunDeathmatchSide winner)
     {
         if (match.Comp1.Winner != null)
             return;
 
         match.Comp1.Winner = winner;
-        Announce(Loc.GetString("gun-deathmatch-announce-winner", ("player", winner.Name)), match.Comp1.VictorySound);
+        Announce(Loc.GetString("gun-deathmatch-announce-winner", ("player", GetName(match.Comp1, winner))), match.Comp1.VictorySound);
         _roundEnd.EndRound(match.Comp1.RestartDelay);
         AskForRematch(match.Comp1.RestartDelay - VoteMargin);
     }
@@ -329,15 +359,23 @@ public sealed partial class GunDeathmatchSystem : SharedGunDeathmatchSystem
 
         if (rule.Winner is { } winner)
         {
-            args.AddLine(Loc.GetString("gun-deathmatch-results-winner", ("player", Escape(winner.Name))));
+            args.AddLine(Loc.GetString("gun-deathmatch-results-winner", ("player", Escape(GetName(rule, winner)))));
             args.AddLine("");
         }
 
+        if (rule.Sides.Count > 0)
+        {
+            AppendTeams(rule, ref args);
+            AppendTitle(rule, "gun-deathmatch-results-title-knife-team", contestant => contestant.KnifeKills, ref args);
+            AppendTitle(rule, "gun-deathmatch-results-title-assists", contestant => contestant.Assists, ref args);
+            return;
+        }
+
         var place = 0;
-        foreach (var contestant in GetStandings(rule).OrderByDescending(contestant => contestant == rule.Winner))
+        foreach (var contestant in GetStandings(rule).OrderByDescending(contestant => contestant.Side == rule.Winner))
         {
             place++;
-            args.AddLine(Loc.GetString(contestant == rule.Winner ? "gun-deathmatch-results-first" : "gun-deathmatch-results-line",
+            args.AddLine(Loc.GetString(contestant.Side == rule.Winner ? "gun-deathmatch-results-first" : "gun-deathmatch-results-line",
                 ("place", place),
                 ("player", Escape(contestant.Name)),
                 ("level", contestant.Level),

@@ -33,13 +33,16 @@
     fighters:
       dm01-entryway: 10
       Poligon: 12
+    vest: PickupGunDeathmatchVest
+    vestSound:
+      path: /Audio/Effects/teleport_arrival.ogg
     botNames: GunDeathmatchBotNames
     botComponents:
     - type: InputMover
     - type: MobMover
     - type: HTN
       rootTask:
-        task: SimpleHumanoidHostileCompound
+        task: GunDeathmatchBotCompound
       blackboard:
         NavInteract: !type:Bool
           true
@@ -90,6 +93,50 @@
   supportedMaps: GunDeathmatchMapPool
   rules:
   - GunDeathmatch
+
+- type: entity
+  parent: GunDeathmatch
+  id: GunDeathmatchTeams
+  components:
+  - type: GunDeathmatchRule
+    teams:
+    - GunDeathmatchSyndicate
+    - GunDeathmatchJsr
+    fighters:
+      Poligon: 12
+
+- type: gunDeathmatchTeam
+  id: GunDeathmatchSyndicate
+  name: gun-deathmatch-team-syndicate
+  color: "#E8636F"
+  mark: team-syndicate
+
+- type: gunDeathmatchTeam
+  id: GunDeathmatchJsr
+  name: gun-deathmatch-team-jsr
+  color: "#6FA0F0"
+  mark: team-jsr
+  gear: GunDeathmatchJsrGear
+
+- type: gamePreset
+  id: GunDeathmatchTeams
+  alias:
+  - gundeathmatchteams
+  - gundmteams
+  - teamgungame
+  name: gun-deathmatch-teams-title
+  description: gun-deathmatch-teams-description
+  minPlayers: 1
+  maxPlayers: 26
+  showInVote: false
+  supportedMaps: GunDeathmatchTeamsMapPool
+  rules:
+  - GunDeathmatchTeams
+
+- type: gameMapPool
+  id: GunDeathmatchTeamsMapPool
+  maps:
+  - Poligon
 
 - type: gameMapPool
   id: GunDeathmatchMapPool

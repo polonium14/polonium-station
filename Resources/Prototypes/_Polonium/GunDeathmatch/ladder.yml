@@ -20,12 +20,22 @@
     - WeaponPistolEchis
     - WeaponPistolMk58
     - WeaponVisMPSPistol
+    teamWeapons:
+    - GunDeathmatchSyndicate: WeaponPistolCobra
+      GunDeathmatchJsr: WeaponVisMPSPistol
+    - GunDeathmatchSyndicate: WeaponPistolCobra
+      GunDeathmatchJsr: WeaponPistolMk58
     reloadTime: 1.5
   - weapons:
     - WeaponRifleEstoc
     - WeaponRifleWSPR
     - WeaponRifleMR8C
     - WeaponBORSniperGun
+    teamWeapons:
+    - GunDeathmatchSyndicate: WeaponRifleEstoc
+      GunDeathmatchJsr: WeaponRifleLecter
+    - GunDeathmatchSyndicate: WeaponRifleEstoc
+      GunDeathmatchJsr: WeaponRifleWSPR
     reloadTime: 2
   - weapons:
     - WeaponRifleAk
@@ -33,6 +43,11 @@
     - WeaponRifleBeryl
     - WeaponRifleXlr556
     - WeaponRifleNtsfLtr
+    teamWeapons:
+    - GunDeathmatchSyndicate: WeaponRifleAk
+      GunDeathmatchJsr: WeaponRifleXlr556
+    - GunDeathmatchSyndicate: WeaponRifleAk
+      GunDeathmatchJsr: WeaponRifleBeryl
     cost: 5
     reloadTime: 2
   - weapons:
@@ -41,6 +56,11 @@
     - WeaponSubMachineGunC20r
     - WeaponSubMachineGunAtreides
     - WeaponSubMachineGunWt550
+    teamWeapons:
+    - GunDeathmatchSyndicate: WeaponSubMachineGunMalandro
+      GunDeathmatchJsr: WeaponSubMachineGunDrozd
+    - GunDeathmatchSyndicate: WeaponSubMachineGunC20r
+      GunDeathmatchJsr: WeaponRifleNtsfLtr
     cost: 6
     reloadTime: 1.8
   - weapons:
@@ -49,6 +69,11 @@
     - WeaponShotgunEnforcer
     - WeaponShotgunFlagbearer
     - WeaponShotgunHushpup
+    teamWeapons:
+    - GunDeathmatchSyndicate: WeaponShotgunBulldog
+      GunDeathmatchJsr: WeaponShotgunFlagbearer
+    - GunDeathmatchSyndicate: WeaponShotgunHushpup
+      GunDeathmatchJsr: WeaponShotgunEnforcer
     cost: 7
     reloadTime: 2.5
   - weapons:
@@ -79,6 +104,9 @@
     - WeaponRevolverDeckard
     - WeaponRevolverMateba
     - WeaponRevolverInspector
+    teamWeapons:
+    - GunDeathmatchSyndicate: WeaponRevolverPython
+      GunDeathmatchJsr: WeaponRevolverDeckard
     reloadTime: 2.5
   - weapons:
     - WeaponShotgunSawn
@@ -89,6 +117,9 @@
   - weapons:
     - WeaponSniperHristovGunDeathmatch
     - WeaponAMRShenzhenGunDeathmatch
+    teamWeapons:
+    - GunDeathmatchSyndicate: WeaponSniperHristovGunDeathmatch
+      GunDeathmatchJsr: WeaponAMRShenzhenGunDeathmatch
     reloadTime: 3
   - weapons:
     - MusketGunDeathmatch

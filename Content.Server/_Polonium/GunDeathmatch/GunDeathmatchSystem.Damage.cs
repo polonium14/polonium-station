@@ -57,6 +57,9 @@ public sealed partial class GunDeathmatchSystem
         if (TryComp<GunDeathmatchFighterComponent>(args.User, out var fighter))
             EndProtection((args.User, fighter));
 
+        if (TryComp<GunDeathmatchBodyComponent>(args.User, out var attacker))
+            attacker.FoughtAt = Timing.CurTime;
+
         if (!TryComp<GunDeathmatchWeaponComponent>(args.Used, out var weapon))
             return;
 
@@ -66,7 +69,16 @@ public sealed partial class GunDeathmatchSystem
 
     private void OnDamageModify(Entity<GunDeathmatchBodyComponent> ent, ref DamageModifyEvent args)
     {
-        if (args.Origin != null || GetBlastShooter(ent) != ent.Owner || !TryGetMatch(out var match))
+        if (args.Origin != null || GetBlastShooter(ent) is not { } shooter || !TryGetMatch(out var match))
+            return;
+
+        if (AreTeammates(ent, shooter))
+        {
+            args.Damage *= 0;
+            return;
+        }
+
+        if (shooter != ent.Owner)
             return;
 
         var total = args.Damage.GetTotal().Float();
@@ -84,6 +96,7 @@ public sealed partial class GunDeathmatchSystem
         if (!args.AnyPositive || !TryGetMatch(out var match))
             return;
 
+        ent.Comp.FoughtAt = Timing.CurTime;
         ForgetHits(ent, match.Value.Comp1);
 
         var origin = args.Origin ?? GetBlastShooter(ent);

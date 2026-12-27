@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/26/2026 23:59:00
-  entityCount: 3348
+  entityCount: 3376
 maps:
 - 1
 grids:
@@ -8635,58 +8635,6 @@ entities:
             id: grasssnowb1
           decals:
             1: 48,24
-- proto: ClothingOuterArmorBasicSlim
-  entities:
-  - uid: 1520
-    components:
-    - type: Transform
-      pos: 2.5,-1.5
-      parent: 2
-  - uid: 1521
-    components:
-    - type: Transform
-      pos: 2.5,-5.5
-      parent: 2
-  - uid: 1522
-    components:
-    - type: Transform
-      pos: 2.5,11.5
-      parent: 2
-  - uid: 1523
-    components:
-    - type: Transform
-      pos: 2.5,-18.5
-      parent: 2
-  - uid: 1524
-    components:
-    - type: Transform
-      pos: -11.5,-3.5
-      parent: 2
-  - uid: 1525
-    components:
-    - type: Transform
-      pos: 16.5,-3.5
-      parent: 2
-  - uid: 1526
-    components:
-    - type: Transform
-      pos: -10.5,7.5
-      parent: 2
-  - uid: 1527
-    components:
-    - type: Transform
-      pos: 15.5,7.5
-      parent: 2
-  - uid: 1528
-    components:
-    - type: Transform
-      pos: -10.5,-14.5
-      parent: 2
-  - uid: 1529
-    components:
-    - type: Transform
-      pos: 15.5,-14.5
-      parent: 2
 - proto: CrateSyndicate
   entities:
   - uid: 1417
@@ -14350,6 +14298,204 @@ entities:
       pos: 20.5,19.5
       parent: 2
     - type: Godmode
+- proto: SpawnPointGunDeathmatchBaseA
+  entities:
+  - uid: 3357
+    components:
+    - type: Transform
+      pos: -25.5,-5.5
+      parent: 2
+  - uid: 3358
+    components:
+    - type: Transform
+      pos: -25.5,-3.5
+      parent: 2
+  - uid: 3359
+    components:
+    - type: Transform
+      pos: -25.5,-1.5
+      parent: 2
+  - uid: 3360
+    components:
+    - type: Transform
+      pos: -24.5,-7.5
+      parent: 2
+  - uid: 3361
+    components:
+    - type: Transform
+      pos: -24.5,-4.5
+      parent: 2
+  - uid: 3362
+    components:
+    - type: Transform
+      pos: -24.5,-0.5
+      parent: 2
+  - uid: 3363
+    components:
+    - type: Transform
+      pos: -23.5,-5.5
+      parent: 2
+  - uid: 3364
+    components:
+    - type: Transform
+      pos: -23.5,-2.5
+      parent: 2
+  - uid: 3365
+    components:
+    - type: Transform
+      pos: -23.5,1.5
+      parent: 2
+  - uid: 3366
+    components:
+    - type: Transform
+      pos: -22.5,-7.5
+      parent: 2
+  - uid: 3367
+    components:
+    - type: Transform
+      pos: -22.5,-4.5
+      parent: 2
+  - uid: 3368
+    components:
+    - type: Transform
+      pos: -22.5,-0.5
+      parent: 2
+  - uid: 3369
+    components:
+    - type: Transform
+      pos: -21.5,1.5
+      parent: 2
+  - uid: 3370
+    components:
+    - type: Transform
+      pos: -20.5,-7.5
+      parent: 2
+- proto: SpawnPointGunDeathmatchBaseB
+  entities:
+  - uid: 3371
+    components:
+    - type: Transform
+      pos: 25.5,-7.5
+      parent: 2
+  - uid: 3372
+    components:
+    - type: Transform
+      pos: 26.5,1.5
+      parent: 2
+  - uid: 3373
+    components:
+    - type: Transform
+      pos: 27.5,-7.5
+      parent: 2
+  - uid: 3374
+    components:
+    - type: Transform
+      pos: 27.5,-4.5
+      parent: 2
+  - uid: 3375
+    components:
+    - type: Transform
+      pos: 27.5,-0.5
+      parent: 2
+  - uid: 3376
+    components:
+    - type: Transform
+      pos: 28.5,-5.5
+      parent: 2
+  - uid: 3377
+    components:
+    - type: Transform
+      pos: 28.5,-2.5
+      parent: 2
+  - uid: 3378
+    components:
+    - type: Transform
+      pos: 28.5,1.5
+      parent: 2
+  - uid: 3379
+    components:
+    - type: Transform
+      pos: 29.5,-7.5
+      parent: 2
+  - uid: 3380
+    components:
+    - type: Transform
+      pos: 29.5,-4.5
+      parent: 2
+  - uid: 3381
+    components:
+    - type: Transform
+      pos: 29.5,-0.5
+      parent: 2
+  - uid: 3382
+    components:
+    - type: Transform
+      pos: 30.5,-5.5
+      parent: 2
+  - uid: 3383
+    components:
+    - type: Transform
+      pos: 30.5,-3.5
+      parent: 2
+  - uid: 3384
+    components:
+    - type: Transform
+      pos: 30.5,-1.5
+      parent: 2
+- proto: SpawnPointGunDeathmatchVest
+  entities:
+  - uid: 1524
+    components:
+    - type: Transform
+      pos: -11.5,-3.5
+      parent: 2
+  - uid: 1525
+    components:
+    - type: Transform
+      pos: 16.5,-3.5
+      parent: 2
+  - uid: 1526
+    components:
+    - type: Transform
+      pos: -10.5,7.5
+      parent: 2
+  - uid: 1527
+    components:
+    - type: Transform
+      pos: 15.5,7.5
+      parent: 2
+  - uid: 1528
+    components:
+    - type: Transform
+      pos: -10.5,-14.5
+      parent: 2
+  - uid: 1529
+    components:
+    - type: Transform
+      pos: 15.5,-14.5
+      parent: 2
+- proto: SpawnPointGunDeathmatchVestMiddle
+  entities:
+  - uid: 1520
+    components:
+    - type: Transform
+      pos: 2.5,-1.5
+      parent: 2
+  - uid: 1521
+    components:
+    - type: Transform
+      pos: 2.5,-5.5
+      parent: 2
+  - uid: 1522
+    components:
+    - type: Transform
+      pos: 2.5,11.5
+      parent: 2
+  - uid: 1523
+    components:
+    - type: Transform
+      pos: 2.5,-18.5
+      parent: 2
 - proto: SpawnPointLatejoin
   entities:
   - uid: 1530

@@ -5,14 +5,16 @@ using Robust.Client.UserInterface;
 namespace Content.Client._Polonium.GunDeathmatch.UI;
 
 /// <summary>
-/// The points towards the next level, one cell for each.
+/// The points towards the next level, one cell for each as long as they fit.
 /// </summary>
 public sealed class GunDeathmatchProgress : Control
 {
     private const float Gap = 3f;
+    private const float MinCell = 4f;
 
-    private static readonly Color FilledColor = Color.FromHex("#D8483C");
     private static readonly Color EmptyColor = Color.FromHex("#3A3F47");
+
+    public Color FilledColor = Color.FromHex("#D8483C");
 
     private int _points;
     private int _cost;
@@ -31,9 +33,13 @@ public sealed class GunDeathmatchProgress : Control
         var gap = Gap * UIScale;
         var width = (PixelWidth - gap * (_cost - 1)) / _cost;
 
-        // The first frame is drawn before the control has a size.
-        if (width <= 0)
+        // A team needs more points than there is room for.
+        if (width < MinCell * UIScale)
+        {
+            handle.DrawRect(PixelSizeBox, EmptyColor);
+            handle.DrawRect(UIBox2.FromDimensions(Vector2.Zero, new Vector2(PixelWidth * MathF.Min((float) _points / _cost, 1), PixelHeight)), FilledColor);
             return;
+        }
 
         for (var i = 0; i < _cost; i++)
         {

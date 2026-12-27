@@ -28,7 +28,7 @@ public sealed partial class GunDeathmatchSystem
         if (killer != null)
         {
             var last = hits.Last(hit => hit.Attacker == killer.Id);
-            var weapon = last.Weapon ?? GetWeapon(match.Comp2, killer.Level);
+            var weapon = last.Weapon ?? GetWeapon(match.Comp2, killer);
             card = new GunDeathmatchKillerInfo(killer.Name, killer.Level, weapon, last.Kind == GunDeathmatchHitKind.Knife, GetHealthLeft(killer));
         }
 
@@ -81,23 +81,27 @@ public sealed partial class GunDeathmatchSystem
 
         Reward(killer, rule.KillHeal);
 
-        var points = leader ? rule.LeaderKillPoints : rule.KillPoints;
+        var team = killer.Side.Team != null;
+        var points = leader ? rule.LeaderKillPoints : team && stolen ? rule.TeamKnifePoints : rule.KillPoints;
         SendTo(killer.Id, new GunDeathmatchScoredEvent(victim.Name, killer.Level == ladder.LastLevel ? 0 : points, true, stolen), rule.KillSound);
 
         if (killer.Level == ladder.LastLevel && hits.Last(hit => hit.Attacker == killer.Id).Kind == GunDeathmatchHitKind.Finale)
         {
-            Win(match, killer);
+            Win(match, killer.Side);
             return;
         }
 
-        if (!stolen)
+        if (team && stolen)
+            AddPoints(match, victim.Side, -rule.TeamKnifePoints);
+
+        if (team || !stolen)
         {
             AddPoints(match, killer, points);
             return;
         }
 
-        SetLevel(match, victim, victim.Level - 1, victim.Points);
-        SetLevel(match, killer, killer.Level + 1, killer.Points);
+        SetLevel(match, victim.Side, victim.Level - 1, victim.Points);
+        SetLevel(match, killer.Side, killer.Level + 1, killer.Points);
     }
 
     private void ScoreAssists(
@@ -161,56 +165,93 @@ public sealed partial class GunDeathmatchSystem
             .FirstOrDefault();
     }
 
-    /// <summary>
-    /// Changes the points of a player. They can bring one level at most and never take one away.
-    /// </summary>
     private void AddPoints(Entity<GunDeathmatchRuleComponent, GunDeathmatchMatchComponent> match, GunDeathmatchContestant contestant, int points)
     {
-        var ladder = GetLadder(match.Comp2);
-        if (contestant.Level >= ladder.LastLevel)
+        if (contestant.Level < GetLadder(match.Comp2).LastLevel)
+            contestant.Earned = Math.Max(contestant.Earned + points, 0);
+
+        AddPoints(match, contestant.Side, points);
+    }
+
+    /// <summary>
+    /// Changes the points of a side. They can bring one level at most and never take one away.
+    /// </summary>
+    private void AddPoints(Entity<GunDeathmatchRuleComponent, GunDeathmatchMatchComponent> match, GunDeathmatchSide side, int points)
+    {
+        if (side.Level >= GetLadder(match.Comp2).LastLevel)
             return;
 
-        var sum = Math.Max(contestant.Points + points, 0);
-        var cost = ladder.GetStep(contestant.Level).Cost;
+        var sum = Math.Max(side.Points + points, 0);
+        var cost = GetCost(match, side);
         if (sum >= cost)
         {
-            SetLevel(match, contestant, contestant.Level + 1, sum - cost);
+            SetLevel(match, side, side.Level + 1, sum - cost);
             return;
         }
 
-        contestant.Points = sum;
-        ShowStanding(match, contestant);
+        side.Points = sum;
+        ShowStanding(match, side);
     }
 
-    private void SetLevel(Entity<GunDeathmatchRuleComponent, GunDeathmatchMatchComponent> match, GunDeathmatchContestant contestant, int level, int points)
+    private void SetLevel(Entity<GunDeathmatchRuleComponent, GunDeathmatchMatchComponent> match, GunDeathmatchSide side, int level, int points)
     {
         var ladder = GetLadder(match.Comp2);
         level = Math.Clamp(level, 1, ladder.LastLevel);
-        if (level == contestant.Level)
+        if (level == side.Level)
             return;
 
-        var up = level > contestant.Level;
-        contestant.Level = level;
-        contestant.Points = level == ladder.LastLevel ? 0 : Math.Clamp(points, 0, ladder.GetStep(level).Cost - 1);
-        ShowStanding(match, contestant);
+        var up = level > side.Level;
+        side.Level = level;
+        side.Points = level == ladder.LastLevel ? 0 : Math.Clamp(points, 0, GetCost(match, side) - 1);
+        ShowStanding(match, side);
 
-        if (contestant.Body is { } body && IsFighting(body) && TryComp<GunDeathmatchBodyComponent>(body, out var state))
-            state.NeedsWeapon = true;
+        foreach (var contestant in match.Comp1.Contestants.Values)
+        {
+            if (contestant.Side != side)
+                continue;
 
-        SendTo(contestant.Id, new GunDeathmatchLevelChangedEvent(level, up), up ? match.Comp1.LevelUpSound : match.Comp1.LevelLostSound);
+            QueueWeapon(match.Comp1, contestant);
+            SendTo(contestant.Id, new GunDeathmatchLevelChangedEvent(level, up), up ? match.Comp1.LevelUpSound : match.Comp1.LevelLostSound);
+        }
 
         if (up && ladder.GetStep(level).Announced)
-            Announce(Loc.GetString("gun-deathmatch-announce-level", ("player", contestant.Name), ("level", level)), match.Comp1.AnnouncementSound);
+            Announce(Loc.GetString("gun-deathmatch-announce-level", ("player", GetName(match.Comp1, side)), ("level", level)), match.Comp1.AnnouncementSound);
     }
 
     /// <summary>
-    /// Brings the numbers everyone sees in line with the score.
+    /// Points the side needs to leave its level.
     /// </summary>
+    private int GetCost(Entity<GunDeathmatchRuleComponent, GunDeathmatchMatchComponent> match, GunDeathmatchSide side)
+    {
+        var cost = GetLadder(match.Comp2).GetStep(side.Level).Cost;
+        if (side.Team == null)
+            return cost;
+
+        var members = match.Comp1.Contestants.Values.Count(contestant => contestant.Side == side && IsPresent(contestant));
+        return Math.Max((int) MathF.Ceiling(cost * match.Comp1.TeamCostShare * members), 1);
+    }
+
+    /// <summary>
+    /// Brings the numbers everyone sees in line with the score of a side.
+    /// </summary>
+    private void ShowStanding(Entity<GunDeathmatchRuleComponent, GunDeathmatchMatchComponent> match, GunDeathmatchSide side)
+    {
+        foreach (var contestant in match.Comp1.Contestants.Values)
+        {
+            if (contestant.Side == side)
+                ShowStanding(match, contestant);
+        }
+
+        ShowTeams(match);
+    }
+
     private void ShowStanding(Entity<GunDeathmatchRuleComponent, GunDeathmatchMatchComponent> match, GunDeathmatchContestant contestant)
     {
         if (!TryComp<GunDeathmatchFighterComponent>(contestant.Body, out var fighter))
             return;
 
+        fighter.Team = contestant.Side.Team?.ID;
+        fighter.Earned = contestant.Earned;
         fighter.Level = contestant.Level;
         fighter.Points = contestant.Points;
         fighter.Leader = match.Comp1.Leader == contestant;
@@ -241,7 +282,8 @@ public sealed partial class GunDeathmatchSystem
 
     private void UpdateLeader(Entity<GunDeathmatchRuleComponent, GunDeathmatchMatchComponent> match)
     {
-        if (match.Comp1.Winner != null)
+        // A team climbs together, so nobody in it can be ahead of the others.
+        if (match.Comp1.Winner != null || match.Comp1.Sides.Count > 0)
             return;
 
         GunDeathmatchContestant? leader = null;

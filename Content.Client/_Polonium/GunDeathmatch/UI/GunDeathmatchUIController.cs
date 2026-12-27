@@ -83,8 +83,10 @@ public sealed partial class GunDeathmatchUIController : UIController, IOnStateEx
 
         var fighting = EntityManager.TryGetComponent<GunDeathmatchFighterComponent>(_player.LocalEntity, out var fighter);
         _hud.Panel.Visible = fighting;
+        var ladder = _proto.Index(match.Ladder);
         if (fighting)
-            _hud.SetFighter(_proto.Index(match.Ladder), match, fighter!);
+            _hud.SetFighter(ladder, match, fighter!);
+        _hud.SetTeams(ladder, match, fighter?.Team);
     }
 
     private static void Attach(Control control, UIScreen screen)
@@ -106,9 +108,15 @@ public sealed partial class GunDeathmatchUIController : UIController, IOnStateEx
     public void OnScored(GunDeathmatchScoredEvent ev)
     {
         var text = ev.Stolen
-            ? "gun-deathmatch-hud-scored-knife"
+            ? IsTeamMatch() ? "gun-deathmatch-hud-scored-knife-team" : "gun-deathmatch-hud-scored-knife"
             : ev.Killed ? "gun-deathmatch-hud-scored-kill" : "gun-deathmatch-hud-scored-assist";
         _hud?.Note(Loc.GetString(text, ("victim", ev.Victim), ("points", ev.Points)), GainColor, ev.Killed);
+    }
+
+    private bool IsTeamMatch()
+    {
+        var query = EntityManager.EntityQueryEnumerator<GunDeathmatchMatchComponent>();
+        return query.MoveNext(out var match) && match.Teams.Count > 0;
     }
 
     public void OnLevelChanged(GunDeathmatchLevelChangedEvent ev)
@@ -117,7 +125,8 @@ public sealed partial class GunDeathmatchUIController : UIController, IOnStateEx
         if (!query.MoveNext(out var match))
             return;
 
-        var weapon = _proto.Index(SharedGunDeathmatchSystem.GetWeapon(match, ev.Level)).Name;
+        var team = EntityManager.GetComponentOrNull<GunDeathmatchFighterComponent>(_player.LocalEntity)?.Team;
+        var weapon = _proto.Index(SharedGunDeathmatchSystem.GetWeapon(match, ev.Level, team)).Name;
         _hud?.Note(
             Loc.GetString(ev.Up ? "gun-deathmatch-hud-level-up" : "gun-deathmatch-hud-level-lost", ("level", ev.Level), ("weapon", weapon)),
             ev.Up ? GainColor : LossColor,

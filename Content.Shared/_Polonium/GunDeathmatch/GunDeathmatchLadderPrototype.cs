@@ -43,7 +43,14 @@ public sealed partial class GunDeathmatchStep
     public List<EntProtoId> Weapons = [];
 
     /// <summary>
-    /// Points needed to leave the step.
+    /// Weapons of equal strength, one for each team. A match between teams draws one of these sets.
+    /// If there are none, both sides get the same weapon.
+    /// </summary>
+    [DataField]
+    public List<Dictionary<ProtoId<GunDeathmatchTeamPrototype>, EntProtoId>> TeamWeapons = [];
+
+    /// <summary>
+    /// Points a single player needs to leave the step.
     /// </summary>
     [DataField]
     public int Cost = 4;

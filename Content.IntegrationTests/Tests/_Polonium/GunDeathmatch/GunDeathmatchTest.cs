@@ -53,14 +53,14 @@ public sealed class GunDeathmatchTest : GameTest
     private SharedGunSystem Gun => SEntMan.System<SharedGunSystem>();
     private SharedHandsSystem Hands => SEntMan.System<SharedHandsSystem>();
 
-    private async Task StartMatch(bool bots = false)
+    private async Task StartMatch(bool bots = false, string preset = "GunDeathmatch")
     {
         await Server.AddDummySessions(Players - 1);
         await Pair.RunTicksSync(10);
 
         var ticker = SEntMan.System<ServerGameTicker>();
         ticker.ToggleReadyAll(true);
-        await Pair.WaitCommand("forcepreset GunDeathmatch");
+        await Pair.WaitCommand($"forcepreset {preset}");
         await Pair.RunTicksSync(10);
         Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.InRound));
 
@@ -342,6 +342,46 @@ public sealed class GunDeathmatchTest : GameTest
     }
 
     [Test]
+    public async Task TeamsClimbTogether()
+    {
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(CCVars.GameMap, "Poligon"));
+        await StartMatch(bots: true, preset: "GunDeathmatchTeams");
+
+        Assert.That(_rule.Sides, Has.Count.EqualTo(2));
+        foreach (var side in _rule.Sides)
+        {
+            Assert.That(_contestants.Count(contestant => contestant.Side == side), Is.EqualTo(Players / 2), "Players are split evenly");
+            Assert.That(_rule.Contestants.Values.Count(contestant => contestant.Side == side), Is.EqualTo(_rule.Places / 2), "Bots fill both teams up");
+        }
+
+        var killer = _contestants[0];
+        var friend = _contestants.First(contestant => contestant != killer && contestant.Side == killer.Side);
+        var enemy = _contestants.First(contestant => contestant.Side != killer.Side);
+
+        await Server.WaitAssertion(() =>
+        {
+            Hurt(friend, killer, 100);
+            Assert.That(MobState.IsAlive(friend.Body!.Value), "Teammates do not hurt each other");
+
+            var status = _match.Teams.Single(team => team.Team == killer.Side.Team!.ID);
+            Assert.That(status.Cost, Is.EqualTo((int) MathF.Ceiling(_ladder.GetStep(1).Cost * _rule.TeamCostShare * _rule.Places / 2)));
+
+            killer.Side.Points = status.Cost - _rule.KillPoints;
+            Hurt(enemy, killer, 100);
+            Assert.That(friend.Level, Is.EqualTo(2), "A kill takes the whole team up");
+            Assert.That(killer.Earned, Is.EqualTo(_rule.KillPoints));
+            Assert.That(enemy.Level, Is.EqualTo(1));
+        });
+
+        await Pair.RunSeconds((float) _rule.WeaponPatience.TotalSeconds + 0.5f);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.GetComponent<GunDeathmatchBodyComponent>(killer.Body!.Value).StepWeapon,
+                Is.EqualTo(killer.Side.Weapons[killer.Level - 1]), "The new weapon comes without a death");
+        });
+    }
+
+    [Test]
     public async Task DaggerKillEndsTheMatch()
     {
         await StartMatch();
@@ -361,7 +401,7 @@ public sealed class GunDeathmatchTest : GameTest
         await Server.WaitAssertion(() =>
         {
             Stab(victim, killer, 100);
-            Assert.That(_rule.Winner, Is.EqualTo(killer));
+            Assert.That(_rule.Winner, Is.EqualTo(killer.Side));
             Assert.That(SEntMan.System<ServerGameTicker>().RunLevel, Is.EqualTo(GameRunLevel.PostRound));
         });
     }

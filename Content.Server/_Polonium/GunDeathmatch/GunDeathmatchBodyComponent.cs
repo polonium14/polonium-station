@@ -48,6 +48,18 @@ public sealed partial class GunDeathmatchBodyComponent : Component
     [ViewVariables]
     public bool NeedsWeapon;
 
+    /// <summary>
+    /// In a match between teams the new weapon waits for a break in the fight, but no longer than until this moment.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan WeaponDeadline;
+
+    /// <summary>
+    /// When the fighter last attacked or was hurt.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan FoughtAt;
+
     [ViewVariables]
     public EntityUid? Weapon;
 

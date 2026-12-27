@@ -1,5 +1,6 @@
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._Polonium.GunDeathmatch;
@@ -37,4 +38,20 @@ public sealed partial class GunDeathmatchMatchComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public string? LeaderName;
+
+    /// <summary>
+    /// How the teams are doing. Empty when everyone fights everyone.
+    /// </summary>
+    [ViewVariables, AutoNetworkedField]
+    public List<GunDeathmatchTeamStatus> Teams = [];
 }
+
+/// <param name="Cost">Points the team needs to leave the level.</param>
+/// <param name="Weapons">The weapon drawn for every level, from the first one.</param>
+[Serializable, NetSerializable]
+public readonly record struct GunDeathmatchTeamStatus(
+    ProtoId<GunDeathmatchTeamPrototype> Team,
+    int Level,
+    int Points,
+    int Cost,
+    List<EntProtoId> Weapons);

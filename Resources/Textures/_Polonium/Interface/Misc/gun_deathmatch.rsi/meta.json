@@ -192,6 +192,12 @@
     },
     {
       "name": "protected"
+    },
+    {
+      "name": "team-syndicate"
+    },
+    {
+      "name": "team-jsr"
     }
   ]
 }

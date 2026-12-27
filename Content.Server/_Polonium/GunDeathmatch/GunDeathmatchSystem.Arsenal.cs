@@ -46,8 +46,8 @@ public sealed partial class GunDeathmatchSystem
             if (contestant.Body is not { } uid || !IsFighting(uid) || !TryComp<GunDeathmatchBodyComponent>(uid, out var body))
                 continue;
 
-            if (body.NeedsWeapon)
-                GiveStep((uid, body), match.Comp2, contestant.Level);
+            if (body.NeedsWeapon && (Timing.CurTime >= body.WeaponDeadline || Timing.CurTime >= body.FoughtAt + match.Comp1.WeaponCalm))
+                GiveStep((uid, body), match.Comp2, contestant);
             else if (body.NextThrown is { } time && time <= Timing.CurTime)
                 GiveThrown((uid, body), GetLadder(match.Comp2));
         }
@@ -56,8 +56,9 @@ public sealed partial class GunDeathmatchSystem
     /// <summary>
     /// Takes the weapons of the previous step away and puts those of the current one into the hands, ready to use.
     /// </summary>
-    private void GiveStep(Entity<GunDeathmatchBodyComponent> body, GunDeathmatchMatchComponent match, int level)
+    private void GiveStep(Entity<GunDeathmatchBodyComponent> body, GunDeathmatchMatchComponent match, GunDeathmatchContestant contestant)
     {
+        var level = contestant.Level;
         var ladder = GetLadder(match);
         body.Comp.NeedsWeapon = false;
         _doAfter.Cancel(body.Comp.Reload);
@@ -74,7 +75,7 @@ public sealed partial class GunDeathmatchSystem
 
         var step = ladder.GetStep(level);
         body.Comp.Step = step;
-        body.Comp.StepWeapon = GetWeapon(match, level);
+        body.Comp.StepWeapon = GetWeapon(match, contestant);
         body.Comp.Weapon = null;
         body.Comp.ThrownLeft = step.Thrown?.Count;
         body.Comp.NextThrown = null;
@@ -84,6 +85,23 @@ public sealed partial class GunDeathmatchSystem
             GiveWeapon(body, level == ladder.LastLevel ? null : ladder.KnifeComponents);
 
         GiveThrown(body, ladder);
+    }
+
+    private static EntProtoId GetWeapon(GunDeathmatchMatchComponent match, GunDeathmatchContestant contestant)
+    {
+        return GetWeapon(match, contestant.Level, contestant.Side.Team?.ID);
+    }
+
+    /// <summary>
+    /// The level has changed. A lone fighter gets the new weapon at once, a member of a team as soon as it does not interrupt a fight.
+    /// </summary>
+    private void QueueWeapon(GunDeathmatchRuleComponent rule, GunDeathmatchContestant contestant)
+    {
+        if (contestant.Body is not { } uid || !IsFighting(uid) || !TryComp<GunDeathmatchBodyComponent>(uid, out var body) || body.NeedsWeapon)
+            return;
+
+        body.NeedsWeapon = true;
+        body.WeaponDeadline = contestant.Side.Team == null ? TimeSpan.Zero : Timing.CurTime + rule.WeaponPatience;
     }
 
     private void GiveWeapon(Entity<GunDeathmatchBodyComponent> body, ComponentRegistry? knife)
@@ -142,6 +160,7 @@ public sealed partial class GunDeathmatchSystem
         if (!TryComp<GunDeathmatchBodyComponent>(ent.Comp.Fighter, out var body) || body.Step?.Thrown is not { } thrown)
             return;
 
+        body.FoughtAt = Timing.CurTime;
         if (TryComp<GunDeathmatchFighterComponent>(ent.Comp.Fighter, out var fighter))
             EndProtection((ent.Comp.Fighter.Value, fighter));
 
@@ -153,6 +172,8 @@ public sealed partial class GunDeathmatchSystem
     {
         if (!TryComp<GunDeathmatchBodyComponent>(ent.Comp.Fighter, out var body))
             return;
+
+        body.FoughtAt = Timing.CurTime;
 
         // Shooting goes before reloading, otherwise a reload could be started ahead of time and never lose a shot.
         _doAfter.Cancel(body.Reload);
@@ -179,6 +200,13 @@ public sealed partial class GunDeathmatchSystem
 
     private void StartReload(Entity<GunDeathmatchBodyComponent> body)
     {
+        // There is no point in filling up a weapon that is about to be replaced.
+        if (body.Comp.NeedsWeapon)
+        {
+            body.Comp.WeaponDeadline = TimeSpan.Zero;
+            return;
+        }
+
         if (body.Comp.Weapon is not { } weapon
             || body.Comp.Step is not { } step
             || !IsFighting(body)
@@ -243,6 +271,7 @@ public sealed partial class GunDeathmatchSystem
             _gun.EmptyRevolver((weapon, revolver));
             _audio.PlayPvs(revolver.SoundInsert, body);
             body.Comp.NeedsWeapon = true;
+            body.Comp.WeaponDeadline = TimeSpan.Zero;
         }
     }
 
