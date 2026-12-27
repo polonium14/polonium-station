@@ -23,6 +23,10 @@
   Pojawia się tylko przy podziale szlama, którego szansa na mutację wynosi 100%.
   <GuideSlimeBreedsEmbed Tier="5"/>
 
+  ## Szlamy specjalne
+  Tych ras nie da się dostać zwykłą mutacją. Gdy spełnisz warunek opisany przy rasie, całe potomstwo z najbliższego podziału będzie specjalne. Skaner pokazuje, czy szlam jest już gotowy.
+  <GuideSlimeBreedsEmbed Tier="6"/>
+
   ## Uważaj
-  [color=#ff6666]Złoty ekstrakt z plazmą[/color] przywołuje niebezpieczne stworzenia, [color=#ff6666]oleisty z plazmą[/color] wybucha, a [color=#ff6666]sepiowy z wodą[/color] sprawia, że szlamy i zwierzęta w pobliżu rzucają się na wszystko.
+  [color=#ff6666]Złoty ekstrakt z plazmą[/color] przywołuje niebezpieczne stworzenia, [color=#ff6666]oleisty z plazmą[/color] wybucha, [color=#ff6666]ciemnoszary z krwią[/color] sprowadza pomiot hivelorda, a [color=#ff6666]sepiowy z wodą[/color] sprawia, że szlamy i zwierzęta w pobliżu rzucają się na wszystko.
 </Document>

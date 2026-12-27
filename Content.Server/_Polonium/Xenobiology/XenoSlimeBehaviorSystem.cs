@@ -164,7 +164,7 @@ public sealed partial class XenoSlimeBehaviorSystem : EntitySystem
 
     private void OnMeleeHit(Entity<XenoSlimeComponent> ent, ref MeleeHitEvent args)
     {
-        if (!args.IsHit || args.User != ent.Owner || ent.Comp.Stage != XenoSlimeStage.Adult)
+        if (!args.IsHit || args.User != ent.Owner || ent.Comp.Stage == XenoSlimeStage.Baby)
             return;
 
         foreach (var hit in args.HitEntities)

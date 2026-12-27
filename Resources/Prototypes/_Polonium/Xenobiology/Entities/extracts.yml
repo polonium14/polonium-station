@@ -432,3 +432,71 @@
     - RainbowBlood
   - type: StaticPrice
     price: 500
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractDarkGreen
+  name: dark green slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#1f7a3a"
+  - type: SlimeExtract
+    reactions:
+    - DarkGreenWater
+    - DarkGreenOmnizine
+  - type: StaticPrice
+    price: 220
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractCobalt
+  name: cobalt slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#5252c4"
+  - type: SlimeExtract
+    reactions:
+    - CobaltPlasma
+    - CobaltBlood
+  - type: StaticPrice
+    price: 220
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractDarkGrey
+  name: dark grey slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#575757"
+  - type: SlimeExtract
+    reactions:
+    - DarkGreyPlasma
+    - DarkGreyBlood
+  - type: StaticPrice
+    price: 220
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractCrimson
+  name: crimson slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#8c2a2a"
+  - type: SlimeExtract
+    reactions:
+    - CrimsonPlasma
+    - CrimsonSulfur
+  - type: StaticPrice
+    price: 220

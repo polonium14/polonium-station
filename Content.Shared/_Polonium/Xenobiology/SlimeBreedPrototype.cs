@@ -1,4 +1,5 @@
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Polonium.Xenobiology;
 
@@ -43,6 +44,19 @@ public sealed partial class SlimeBreedPrototype : IPrototype
 
     [DataField]
     public List<ProtoId<SlimeBreedPrototype>> Mutations = new();
+
+    [DataField]
+    public SlimeSpecialMutation? Special;
+
+    /// <summary>
+    /// Used instead of the usual sprite and colour of a baby and of an adult.
+    /// </summary>
+    [DataField]
+    public ResPath? BabySprite;
+
+    /// <inheritdoc cref="BabySprite"/>
+    [DataField]
+    public ResPath? AdultSprite;
 
     /// <summary>
     /// The ID of a shader drawn over the slime. Shader prototypes only exist on the client.

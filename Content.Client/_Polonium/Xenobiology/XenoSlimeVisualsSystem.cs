@@ -52,8 +52,11 @@ public sealed partial class XenoSlimeVisualsSystem : SharedXenoSlimeSystem
             return;
         }
 
-        _sprite.LayerSetRsi((ent, sprite), layer, ent.Comp.Stage == XenoSlimeStage.Baby ? BabySprite : AdultSprite);
-        _sprite.LayerSetColor((ent, sprite), layer, breed.Color);
+        var custom = ent.Comp.Stage == XenoSlimeStage.Baby ? breed.BabySprite : breed.AdultSprite;
+        var usual = ent.Comp.Stage == XenoSlimeStage.Baby ? BabySprite : AdultSprite;
+        _sprite.LayerSetRsi((ent, sprite), layer, custom ?? usual);
+        _sprite.LayerSetColor((ent, sprite), layer, custom == null ? breed.Color : Color.White);
+        _sprite.LayerSetScale((ent, sprite), layer, new Vector2(ent.Comp.StageScale.GetValueOrDefault(ent.Comp.Stage, 1f)));
         if (breed.Shader is { } shader)
             sprite.LayerSetShader(layer, shader);
         else

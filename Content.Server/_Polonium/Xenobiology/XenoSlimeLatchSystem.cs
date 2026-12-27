@@ -311,6 +311,9 @@ public sealed partial class XenoSlimeLatchSystem : EntitySystem
 
         if (HasComp<HumanoidProfileComponent>(target))
             _adminLog.Add(LogType.Action, LogImpact.Medium, $"{ToPrettyString(ent):entity} started feeding on {ToPrettyString(target):target}");
+
+        var ev = new XenoSlimeLatchedEvent(target);
+        RaiseLocalEvent(ent, ref ev);
     }
 
     /// <summary>

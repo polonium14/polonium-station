@@ -20,9 +20,15 @@ slime-breed-light-pink = jasnoróżowy
 slime-breed-black = czarny
 slime-breed-adamantine = adamantowy
 slime-breed-rainbow = tęczowy
+slime-breed-dark-green = ciemnozielony
+slime-breed-cobalt = kobaltowy
+slime-breed-dark-grey = ciemnoszary
+slime-breed-crimson = karmazynowy
 
 xeno-slime-name-baby = młody { $breed } szlam
 xeno-slime-name-adult = { $breed } szlam
+xeno-slime-name-old = stary { $breed } szlam
+xeno-slime-name-elder = prastary { $breed } szlam
 xeno-slime-examine-tamer = [color=green]Na twój widok radośnie się trzęsie.[/color]
 xeno-slime-examine-friend = [color=green]Chyba nic do ciebie nie ma.[/color]
 xeno-slime-tame-taken = Ufa już komuś innemu.
@@ -73,7 +79,7 @@ xenobiology-console-no-slime = Nie ma tu szlamu.
 xenobiology-console-slimes-full = Nie zmieści się już więcej szlamów.
 xenobiology-console-slimes-empty = W konsoli nie ma żadnych szlamów.
 xenobiology-console-blocked = Coś stoi na przeszkodzie.
-xenobiology-cubes-empty = Skończyły się kostki z małpami.
+xenobiology-console-cubes-empty = Skończyły się kostki z małpami.
 xenobiology-console-no-recycler = W pobliżu nie ma działającego przetwarzacza małp.
 xenobiology-console-no-monkey = Nie ma tu martwej małpy.
 xenobiology-console-potions-empty = Skończyły się mikstury.
@@ -90,6 +96,7 @@ slime-scanner-hunger-adult = Najedzenie: [color=yellow]{ NATURALFIXED($hunger, 0
 slime-scanner-mutation = Szansa na mutację: [color=yellow]{ $chance }%[/color]
 slime-scanner-mutations = Możliwe mutacje: { $breeds }
 slime-scanner-extracts = Ekstrakty z młynka: [color=yellow]{ $count }[/color]
+slime-scanner-special = Całe potomstwo będzie inne: [color=yellow]{ $breed }[/color]
 slime-scanner-population = Szlamy na stacji: [color=yellow]{ $count }/{ $max }[/color]
 slime-scanner-uses = Pozostałe reakcje: [color=yellow]{ $count }[/color]
 
@@ -97,6 +104,7 @@ slime-reaction-reagent = { $reagent } { $amount }u
 slime-reaction-line = [color=yellow]{ $reagents }[/color]: { $effect }
 slime-guide-mutations = Możliwe mutacje: { $breeds }.
 slime-guide-no-mutations = Dalej już nie mutuje.
+slime-guide-special = Rodzi go { $breed } szlam: { $hint }.
 
 slime-potion-invalid = Mikstura na to nie działa.
 slime-potion-no-effect = Mikstura niczego by tu nie zmieniła.
@@ -190,6 +198,14 @@ slime-reaction-adamantine-plasma = powstaje cenna sztabka adamantu
 slime-reaction-rainbow-plasma = powstaje losowy ekstrakt
 slime-reaction-rainbow-radium = pojawia się losowy szlam
 slime-reaction-rainbow-blood = powstaje mikstura przeniesienia umysłu
+slime-reaction-dark-green-water = w ekstrakcie powstaje nawóz „Robust Harvest”
+slime-reaction-dark-green-omnizine = powstają losowe nasiona
+slime-reaction-cobalt-plasma = po 3 sekundach odrzuca wszystko w pobliżu
+slime-reaction-cobalt-blood = po 3 sekundach przyciąga wszystko w pobliżu
+slime-reaction-dark-grey-plasma = powstają trzy losowe bryły rudy
+slime-reaction-dark-grey-blood = po 5 sekundach pojawia się agresywny pomiot hivelorda
+slime-reaction-crimson-plasma = w ekstrakcie powstaje doksarubiksadon
+slime-reaction-crimson-sulfur = powstaje losowy specjalny nabój do strzelby
 
 reagent-name-xeno-slime-toxin = toksyna szlamów
 reagent-desc-xeno-slime-toxin = Szlamy wstrzykują ją ofiarom. Tamuje krwawienie i usypia czujność.
@@ -213,6 +229,23 @@ tiles-xeno-sepia = podłoga w kolorze sepii
 research-technology-xenobiology = Ksenobiologia
 guide-entry-xenobiology = Ksenobiologia
 guide-entry-xenobiology-extracts = Ekstrakty Szlamów
+
+xeno-slime-grows-older = { CAPITALIZE(THE($slime)) } rozrasta się, zamiast się podzielić.
+xeno-slime-elder-changes = { CAPITALIZE(THE($slime)) } zaczyna przybierać ludzki kształt...
+xeno-slime-becomes-person = { CAPITALIZE(THE($slime)) } wstaje na nogi!
+xeno-slime-person-greeting = Masz teraz ręce, nogi i własny rozum.
+ghost-role-information-xeno-slime-person-name = Szlamolud z zagrody
+ghost-role-information-xeno-slime-person-description = Prastary szlam dojrzał na tyle, żeby stać się szlamoludem. Zaczynasz w zagrodzie ksenobiologów.
+ghost-role-information-xeno-slime-person-rules = Jesteś [color=green][bold]neutralny[/bold][/color]. Nie pamiętasz niczego sprzed przemiany, a stacja jest dla ciebie zupełnie nowa.
+
+slime-special-hint-dark-green = zacznij go karmić na trawie
+slime-special-hint-cobalt = trzymaj go do trzech kratek od działającego generatora grawitacji albo grawitacyjnej anomalii
+slime-special-hint-dark-grey = daj mu szczątki hivelorda
+slime-special-hint-crimson = porządnie go przypal w ciągu dwóch sekund, ale nie zabij
+slime-special-popup-dark-green = { CAPITALIZE(THE($slime)) } nasiąka sokiem z trawy.
+slime-special-popup-cobalt = { CAPITALIZE(THE($slime)) } wygina się pod wpływem grawitacji.
+slime-special-popup-dark-grey = { CAPITALIZE(THE($slime)) } wchłania szczątki.
+slime-special-popup-crimson = { CAPITALIZE(THE($slime)) } hartuje się w ogniu.
 
 slime-feeder-examine-cubes = Kostki z małpami: [color=yellow]{ $count }/{ $max }[/color].
 slime-feeder-examine-maintain = Pilnuje, żeby szlamy nie były głodne, ale się nie dzieliły.

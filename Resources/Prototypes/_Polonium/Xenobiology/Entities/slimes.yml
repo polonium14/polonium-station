@@ -9,6 +9,27 @@
     feedDamage:
       types:
         Caustic: 2.5
+    stageScale:
+      Old: 1.25
+      Elder: 1.75
+  - type: XenoSlimeAgeing
+    stages:
+      Old:
+        health: 150
+        extracts: 3
+        offspring: 2
+      Elder:
+        health: 200
+        extracts: 4
+        offspring: 2
+    personRole:
+    - type: GhostRole
+      name: ghost-role-information-xeno-slime-person-name
+      description: ghost-role-information-xeno-slime-person-description
+      rules: ghost-role-information-xeno-slime-person-rules
+      raffle:
+        settings: short
+    - type: GhostTakeoverAvailable
   - type: Satiation
     satiations:
       Hunger:
@@ -405,6 +426,58 @@
     - map: [ "enum.DamageStateVisualLayers.Base" ]
       state: base
       color: "#ffffff"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeDarkGreen
+  suffix: Xenobiology, Dark Green
+  components:
+  - type: XenoSlime
+    breed: DarkGreen
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#1f7a3a"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeCobalt
+  suffix: Xenobiology, Cobalt
+  components:
+  - type: XenoSlime
+    breed: Cobalt
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#5252c4"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeDarkGrey
+  suffix: Xenobiology, Dark Grey
+  components:
+  - type: XenoSlime
+    breed: DarkGrey
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#575757"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeCrimson
+  suffix: Xenobiology, Crimson
+  components:
+  - type: XenoSlime
+    breed: Crimson
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#8c2a2a"
 
 - type: satiation
   id: XenoSlimeHunger

@@ -18,5 +18,11 @@ public sealed partial class XenoSlimeLatchDoAfterEvent : SimpleDoAfterEvent;
 [ByRefEvent]
 public readonly record struct XenoSlimeSplitEvent(List<EntityUid> Offspring);
 
+/// <summary>
+/// Raised on a slime that has just started to feed.
+/// </summary>
+[ByRefEvent]
+public readonly record struct XenoSlimeLatchedEvent(EntityUid Victim);
+
 [Serializable, NetSerializable]
 public sealed partial class SlimeScannerDoAfterEvent : SimpleDoAfterEvent;

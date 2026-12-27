@@ -38,6 +38,9 @@ public sealed partial class SlimeScannerWindow : FancyWindow
             AddLine("slime-scanner-mutations", ("breeds", string.Join(", ", names)));
         }
 
+        if (state.SpecialMutation is { } special)
+            AddLine("slime-scanner-special", ("breed", Loc.GetString(_prototype.Index(special).Name)));
+
         AddLine("slime-scanner-extracts", ("count", state.Extracts));
         AddLine("slime-scanner-population", ("count", state.Population), ("max", state.MaxPopulation));
     }

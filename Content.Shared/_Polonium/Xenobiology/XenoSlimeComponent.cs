@@ -13,6 +13,8 @@ public enum XenoSlimeStage : byte
 {
     Baby,
     Adult,
+    Old,
+    Elder,
 }
 
 /// <summary>
@@ -44,6 +46,30 @@ public sealed partial class XenoSlimeComponent : Component
     /// <inheritdoc cref="MutationChance"/>
     [DataField]
     public int MaxOffspring;
+
+    /// <summary>
+    /// Offspring that the slime has on top of the usual number, because of its age.
+    /// </summary>
+    [ViewVariables]
+    public int BonusOffspring;
+
+    /// <summary>
+    /// The breed of all the offspring, set once a <see cref="SlimeSpecialMutation"/> has been triggered.
+    /// </summary>
+    [ViewVariables]
+    public ProtoId<SlimeBreedPrototype>? SpecialMutation;
+
+    /// <summary>
+    /// Heat damage taken since the last update.
+    /// </summary>
+    [ViewVariables]
+    public float RecentHeat;
+
+    /// <summary>
+    /// How large the slime is drawn at the later stages of its life.
+    /// </summary>
+    [DataField]
+    public Dictionary<XenoSlimeStage, float> StageScale = new();
 
     /// <summary>
     /// The breed that one of the offspring is sure to be once the mutation chance reaches 100%.

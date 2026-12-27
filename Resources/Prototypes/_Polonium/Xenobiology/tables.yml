@@ -126,3 +126,93 @@
     - id: MobTick
     - id: MobPurpleSnake
     - id: MobHivebot
+
+- type: entityTable
+  id: XenoSlimeSeeds
+  table: !type:GroupSelector
+    children:
+    - id: WheatSeeds
+    - id: MeatwheatSeeds
+    - id: OatSeeds
+    - id: BananaSeeds
+    - id: MimanaSeeds
+    - id: CarrotSeeds
+    - id: CabbageSeeds
+    - id: GarlicSeeds
+    - id: LaughinPeaSeeds
+    - id: LemonSeeds
+    - id: LemoonSeeds
+    - id: LimeSeeds
+    - id: OrangeSeeds
+    - id: ExtradimensionalOrangeSeeds
+    - id: PineappleSeeds
+    - id: PotatoSeeds
+    - id: SugarcaneSeeds
+    - id: TeaPlantSeeds
+    - id: PapercaneSeeds
+    - id: TowercapSeeds
+    - id: SteelcapSeeds
+    - id: TomatoSeeds
+    - id: BlueTomatoSeeds
+    - id: BloodTomatoSeeds
+    - id: EggplantSeeds
+    - id: AppleSeeds
+    - id: GoldenAppleSeeds
+    - id: CornSeeds
+    - id: ChanterelleSeeds
+    - id: EggySeeds
+    - id: TobaccoSeeds
+    - id: CannabisSeeds
+    - id: RainbowCannabisSeeds
+    - id: NettleSeeds
+    - id: ChiliSeeds
+    - id: ChillySeeds
+    - id: AloeSeeds
+    - id: PoppySeeds
+    - id: LilySeeds
+    - id: AloeIgnisSeeds
+    - id: DragonTailSeeds
+    - id: LingzhiSeeds
+    - id: AmbrosiaVulgarisSeeds
+    - id: AmbrosiaDeusSeeds
+    - id: GalaxythistleSeeds
+    - id: GlasstleSeeds
+    - id: FlyAmanitaSeeds
+    - id: OnionSeeds
+    - id: RiceSeeds
+    - id: SoybeanSeeds
+    - id: SpacemansTrumpetSeeds
+    - id: KoibeanSeeds
+    - id: OnionRedSeeds
+    - id: WatermelonSeeds
+    - id: HolymelonSeeds
+    - id: GrapeSeeds
+    - id: CocoaSeeds
+    - id: BerrySeeds
+    - id: PeaSeeds
+    - id: PumpkinSeeds
+    - id: BluePumpkinSeeds
+    - id: CottonSeeds
+    - id: CherrySeeds
+    - id: BloonionSeeds
+    - id: SunflowerSeeds
+    - id: SolarflowerSeeds
+    - id: ShadowflowerSeeds
+
+- type: entityTable
+  id: XenoSlimeOres
+  table: !type:GroupSelector
+    children:
+    - id: SteelOre1
+    - id: GoldOre1
+    - id: SilverOre1
+    - id: PlasmaOre1
+    - id: UraniumOre1
+
+- type: entityTable
+  id: XenoSlimeShells
+  table: !type:GroupSelector
+    children:
+    - id: ShellShotgunIncendiary
+    - id: ShellShotgunUranium
+    - id: ShellTranquilizer

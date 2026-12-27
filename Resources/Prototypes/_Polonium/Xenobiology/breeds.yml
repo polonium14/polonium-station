@@ -113,6 +113,11 @@
   mutations:
   - Red
   - Oil
+  special:
+    breed: Crimson
+    trigger: !type:BurnTrigger
+    hint: slime-special-hint-crimson
+    popup: slime-special-popup-crimson
 
 - type: slimeBreed
   id: Green
@@ -123,6 +128,20 @@
   mutations:
   - Green
   - Black
+  special:
+    breed: DarkGreen
+    trigger: !type:FeedOnTileTrigger
+      tiles:
+      - FloorGrass
+      - FloorGrassDark
+      - FloorGrassJungle
+      - FloorPlanetGrass
+      - FloorAstroGrass
+      - FloorDarkAstroGrass
+      - FloorJungleAstroGrass
+      - FloorMowedAstroGrass
+    hint: slime-special-hint-dark-green
+    popup: slime-special-popup-dark-green
 
 - type: slimeBreed
   id: Pink
@@ -133,6 +152,14 @@
   mutations:
   - Pink
   - LightPink
+  special:
+    breed: DarkGrey
+    trigger: !type:AbsorbItemTrigger
+      item:
+        tags:
+        - HivelordRemains
+    hint: slime-special-hint-dark-grey
+    popup: slime-special-popup-dark-grey
 
 - type: slimeBreed
   id: Gold
@@ -143,6 +170,11 @@
   mutations:
   - Gold
   - Adamantine
+  special:
+    breed: Cobalt
+    trigger: !type:StrongGravityTrigger
+    hint: slime-special-hint-cobalt
+    popup: slime-special-popup-cobalt
   shader: XenoMetallic
 
 - type: slimeBreed
@@ -220,3 +252,37 @@
   tier: 5
   mutationChance: 0
   shader: XenoRainbow
+
+- type: slimeBreed
+  id: DarkGreen
+  name: slime-breed-dark-green
+  color: "#1f7a3a"
+  extract: SlimeExtractDarkGreen
+  tier: 6
+  mutationChance: 0
+
+- type: slimeBreed
+  id: Cobalt
+  name: slime-breed-cobalt
+  color: "#5252c4"
+  extract: SlimeExtractCobalt
+  tier: 6
+  mutationChance: 0
+
+- type: slimeBreed
+  id: DarkGrey
+  name: slime-breed-dark-grey
+  color: "#575757"
+  extract: SlimeExtractDarkGrey
+  tier: 6
+  mutationChance: 0
+  babySprite: /Textures/_Polonium/Xenobiology/Mobs/slime_dark_grey_baby.rsi
+  adultSprite: /Textures/_Polonium/Xenobiology/Mobs/slime_dark_grey_adult.rsi
+
+- type: slimeBreed
+  id: Crimson
+  name: slime-breed-crimson
+  color: "#8c2a2a"
+  extract: SlimeExtractCrimson
+  tier: 6
+  mutationChance: 0

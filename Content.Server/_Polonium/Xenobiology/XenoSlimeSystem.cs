@@ -51,6 +51,8 @@ public sealed partial class XenoSlimeSystem : SharedXenoSlimeSystem
     [Dependency] private SharedJitteringSystem _jitter = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SlimeSpecialMutationSystem _special = default!;
+    [Dependency] private XenoSlimeAgeingSystem _ageing = default!;
     [Dependency] private XenoSlimeBehaviorSystem _behavior = default!;
 
     private readonly List<Entity<XenoSlimeComponent>> _splitting = new();
@@ -85,11 +87,13 @@ public sealed partial class XenoSlimeSystem : SharedXenoSlimeSystem
                 continue;
 
             slime.NextUpdate = now + slime.UpdateInterval;
-            if (_mobState.IsDead(uid))
+            var dead = _mobState.IsDead(uid);
+            var stored = _container.IsEntityInContainer(uid);
+            if (_ageing.UpdateOffer((uid, slime), !dead && !stored) || dead)
                 continue;
 
             // Slimes in tanks and consoles are on hold, or they would split or starve inside.
-            if (_container.IsEntityInContainer(uid))
+            if (stored)
             {
                 slime.HeldHunger ??= MathF.Max(GetHunger(uid), slime.MinHeldHunger);
                 _satiation.SetValue((uid, satiation), SatiationSystem.Hunger, slime.HeldHunger.Value);
@@ -99,6 +103,7 @@ public sealed partial class XenoSlimeSystem : SharedXenoSlimeSystem
             slime.HeldHunger = null;
 
             _behavior.UpdateOrders((uid, slime));
+            _special.Update((uid, slime));
 
             var hunger = _satiation.GetValueOrNull((uid, satiation), SatiationSystem.Hunger) ?? 0f;
             if (slime.Docile)
@@ -177,11 +182,13 @@ public sealed partial class XenoSlimeSystem : SharedXenoSlimeSystem
     {
         // The parent goes away, so its place is free as well.
         var room = MaxPopulation - population + 1;
-        if (room < MinOffspring || TerminatingOrDeleted(ent))
+        if (TerminatingOrDeleted(ent) || _ageing.TryAge(ent, room >= MinOffspring) || room < MinOffspring)
             return 0;
 
         var breed = _prototype.Index(ent.Comp.Breed);
-        var count = Math.Min(room, _random.Next(MinOffspring, Math.Max(MinOffspring, ent.Comp.MaxOffspring) + 1));
+        var count = Math.Min(
+            room,
+            _random.Next(MinOffspring, Math.Max(MinOffspring, ent.Comp.MaxOffspring) + 1) + ent.Comp.BonusOffspring);
         var perfect = ent.Comp.MutationChance >= 1f ? ent.Comp.PerfectMutation : null;
         var offspring = new List<EntityUid>(count);
         FindWitnesses(ent);
@@ -191,6 +198,8 @@ public sealed partial class XenoSlimeSystem : SharedXenoSlimeSystem
             var childBreed = ent.Comp.Breed;
             if (i == 0 && perfect != null)
                 childBreed = perfect.Value;
+            else if (perfect == null && ent.Comp.SpecialMutation is { } special)
+                childBreed = special;
             else if (breed.Mutations.Count > 0 && _random.Prob(Math.Clamp(ent.Comp.MutationChance, 0f, 1f)))
                 childBreed = _random.Pick(breed.Mutations);
 
@@ -242,7 +251,10 @@ public sealed partial class XenoSlimeSystem : SharedXenoSlimeSystem
             || !_examine.InRangeUnOccluded(ent.Owner, witness.Owner, ent.Comp.FriendRange));
     }
 
-    private void SetStage(Entity<XenoSlimeComponent> ent, XenoSlimeStage stage)
+    /// <summary>
+    /// Changes how far in its life the slime is, along with its name and looks.
+    /// </summary>
+    public void SetStage(Entity<XenoSlimeComponent> ent, XenoSlimeStage stage)
     {
         ent.Comp.Stage = stage;
         Dirty(ent);
@@ -256,7 +268,13 @@ public sealed partial class XenoSlimeSystem : SharedXenoSlimeSystem
             return;
 
         var name = Loc.GetString(
-            ent.Comp.Stage == XenoSlimeStage.Baby ? "xeno-slime-name-baby" : "xeno-slime-name-adult",
+            ent.Comp.Stage switch
+            {
+                XenoSlimeStage.Baby => "xeno-slime-name-baby",
+                XenoSlimeStage.Old => "xeno-slime-name-old",
+                XenoSlimeStage.Elder => "xeno-slime-name-elder",
+                _ => "xeno-slime-name-adult",
+            },
             ("breed", Loc.GetString(_prototype.Index(ent.Comp.Breed).Name)));
         ent.Comp.BreedName = name;
         _metaData.SetEntityName(ent, name);
@@ -271,6 +289,7 @@ public sealed partial class XenoSlimeSystem : SharedXenoSlimeSystem
         ent.Comp.Breed = breedId;
         ent.Comp.MutationChance = breed.MutationChance;
         ent.Comp.MaxOffspring = breed.MaxOffspring;
+        ent.Comp.SpecialMutation = null;
         Dirty(ent);
         UpdateName(ent);
     }
@@ -352,6 +371,7 @@ public sealed partial class XenoSlimeSystem : SharedXenoSlimeSystem
             (int) goal,
             ent.Comp.MutationChance,
             ent.Comp.Extracts,
+            ent.Comp.SpecialMutation,
             CountPopulation(),
             MaxPopulation);
     }

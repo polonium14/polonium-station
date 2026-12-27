@@ -776,3 +776,93 @@
   - effect: !type:SpawnEntity
       entity: SlimePotionMind
       predicted: false
+
+- type: slimeReaction
+  id: DarkGreenWater
+  description: slime-reaction-dark-green-water
+  reagents:
+    Water: 5
+  effects:
+  - effect: !type:AddReagentToSolution
+      reagent: RobustHarvest
+      solution: extract
+    scale: 10
+    scalePerExtra: 10
+
+- type: slimeReaction
+  id: DarkGreenOmnizine
+  description: slime-reaction-dark-green-omnizine
+  reagents:
+    Omnizine: 5
+  effects:
+  - effect: !type:SpawnEntityTable
+      predicted: false
+      table: !type:NestedSelector
+        tableId: XenoSlimeSeeds
+
+- type: slimeReaction
+  id: CobaltPlasma
+  description: slime-reaction-cobalt-plasma
+  reagents:
+    Plasma: 5
+  delay: 3
+  effects:
+  - effect: !type:RepulseNearby
+      speed: 10
+
+- type: slimeReaction
+  id: CobaltBlood
+  description: slime-reaction-cobalt-blood
+  reagents:
+    Blood: 5
+  delay: 3
+  effects:
+  - effect: !type:RepulseNearby
+      speed: -5
+
+- type: slimeReaction
+  id: DarkGreyPlasma
+  description: slime-reaction-dark-grey-plasma
+  reagents:
+    Plasma: 5
+  effects:
+  - effect: !type:SpawnEntityTable
+      predicted: false
+      table: !type:NestedSelector
+        tableId: XenoSlimeOres
+        rolls: 3
+
+- type: slimeReaction
+  id: DarkGreyBlood
+  description: slime-reaction-dark-grey-blood
+  reagents:
+    Blood: 5
+  delay: 5
+  effects:
+  - effect: !type:SpawnEntity
+      entity: MobHivelordBrood
+      predicted: false
+      number: 3
+
+- type: slimeReaction
+  id: CrimsonPlasma
+  description: slime-reaction-crimson-plasma
+  reagents:
+    Plasma: 5
+  effects:
+  - effect: !type:AddReagentToSolution
+      reagent: Doxarubixadone
+      solution: extract
+    scale: 5
+    scalePerExtra: 5
+
+- type: slimeReaction
+  id: CrimsonSulfur
+  description: slime-reaction-crimson-sulfur
+  reagents:
+    Sulfur: 5
+  effects:
+  - effect: !type:SpawnEntityTable
+      predicted: false
+      table: !type:NestedSelector
+        tableId: XenoSlimeShells

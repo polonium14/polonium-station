@@ -36,7 +36,7 @@ namespace Content.IntegrationTests.Tests._Polonium.Xenobiology;
 
 [TestFixture]
 [TestOf(typeof(XenoSlimeSystem))]
-public sealed class XenobiologyTest : GameTest
+public sealed partial class XenobiologyTest : GameTest
 {
     private const string Slime = "MobXenoSlime";
     private const string Monkey = "MobMonkey";
@@ -87,6 +87,8 @@ public sealed class XenobiologyTest : GameTest
         if (!thinking)
             _latch.SetThinking(uid, false);
 
+        // Otherwise it would be up to chance whether a slime splits.
+        SetAgeingChance(uid, 0f);
         return (uid, SEntMan.GetComponent<XenoSlimeComponent>(uid));
     }
 
@@ -673,11 +675,15 @@ public sealed class XenobiologyTest : GameTest
             var queue = new Queue<string>(known);
             while (queue.TryDequeue(out var id))
             {
-                foreach (var mutation in SProtoMan.Index<SlimeBreedPrototype>(id).Mutations)
+                var breed = SProtoMan.Index<SlimeBreedPrototype>(id);
+                foreach (var mutation in breed.Mutations)
                 {
                     if (known.Add(mutation))
                         queue.Enqueue(mutation);
                 }
+
+                if (breed.Special is { } special && known.Add(special.Breed))
+                    queue.Enqueue(special.Breed);
             }
 
             Assert.That(known, Is.EquivalentTo(SProtoMan.EnumeratePrototypes<SlimeBreedPrototype>().Select(breed => breed.ID)));

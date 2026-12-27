@@ -21,6 +21,7 @@ public sealed class SlimeScannerSlimeState(
     int hungerGoal,
     float mutationChance,
     int extracts,
+    ProtoId<SlimeBreedPrototype>? specialMutation,
     int population,
     int maxPopulation) : BoundUserInterfaceState
 {
@@ -31,6 +32,7 @@ public sealed class SlimeScannerSlimeState(
     public readonly int HungerGoal = hungerGoal;
     public readonly float MutationChance = mutationChance;
     public readonly int Extracts = extracts;
+    public readonly ProtoId<SlimeBreedPrototype>? SpecialMutation = specialMutation;
     public readonly int Population = population;
     public readonly int MaxPopulation = maxPopulation;
 }

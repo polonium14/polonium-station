@@ -20,9 +20,15 @@ slime-breed-light-pink = light pink
 slime-breed-black = black
 slime-breed-adamantine = adamantine
 slime-breed-rainbow = rainbow
+slime-breed-dark-green = dark green
+slime-breed-cobalt = cobalt
+slime-breed-dark-grey = dark grey
+slime-breed-crimson = crimson
 
 xeno-slime-name-baby = baby { $breed } slime
 xeno-slime-name-adult = { $breed } slime
+xeno-slime-name-old = old { $breed } slime
+xeno-slime-name-elder = elder { $breed } slime
 xeno-slime-examine-tamer = [color=green]It wobbles happily at the sight of you.[/color]
 xeno-slime-examine-friend = [color=green]It does not seem to mind you.[/color]
 xeno-slime-tame-taken = It already trusts someone else.
@@ -72,7 +78,7 @@ xenobiology-console-no-slime = There is no slime here.
 xenobiology-console-slimes-full = There is no room for more slimes.
 xenobiology-console-slimes-empty = There are no slimes stored.
 xenobiology-console-blocked = Something is in the way.
-xenobiology-cubes-empty = There are no monkey cubes left.
+xenobiology-console-cubes-empty = There are no monkey cubes left.
 xenobiology-console-no-recycler = There is no working monkey recycler nearby.
 xenobiology-console-no-monkey = There is no dead monkey here.
 xenobiology-console-potions-empty = There are no potions left.
@@ -89,6 +95,7 @@ slime-scanner-hunger-adult = Food eaten: [color=yellow]{ NATURALFIXED($hunger, 0
 slime-scanner-mutation = Mutation chance: [color=yellow]{ $chance }%[/color]
 slime-scanner-mutations = Can mutate into: { $breeds }
 slime-scanner-extracts = Extracts from the grinder: [color=yellow]{ $count }[/color]
+slime-scanner-special = All the offspring will be: [color=yellow]{ $breed }[/color]
 slime-scanner-population = Slimes on the station: [color=yellow]{ $count }/{ $max }[/color]
 slime-scanner-uses = Reactions left: [color=yellow]{ $count }[/color]
 
@@ -96,6 +103,7 @@ slime-reaction-reagent = { $reagent } { $amount }u
 slime-reaction-line = [color=yellow]{ $reagents }[/color]: { $effect }
 slime-guide-mutations = Mutates into: { $breeds }.
 slime-guide-no-mutations = Does not mutate any further.
+slime-guide-special = Born from a { $breed } slime: { $hint }.
 
 slime-potion-invalid = The potion does not work on this.
 slime-potion-no-effect = The potion would change nothing.
@@ -189,6 +197,14 @@ slime-reaction-adamantine-plasma = makes a valuable adamantine bar
 slime-reaction-rainbow-plasma = makes a random extract
 slime-reaction-rainbow-radium = spawns a random slime
 slime-reaction-rainbow-blood = makes a mind transference potion
+slime-reaction-dark-green-water = makes Robust Harvest fertilizer in the extract
+slime-reaction-dark-green-omnizine = makes a random packet of seeds
+slime-reaction-cobalt-plasma = throws everything nearby away after 3 seconds
+slime-reaction-cobalt-blood = pulls everything nearby in after 3 seconds
+slime-reaction-dark-grey-plasma = makes three random chunks of ore
+slime-reaction-dark-grey-blood = summons hostile hivelord brood after 5 seconds
+slime-reaction-crimson-plasma = makes doxarubixadone in the extract
+slime-reaction-crimson-sulfur = makes a random special shotgun shell
 
 reagent-name-xeno-slime-toxin = slime toxin
 reagent-desc-xeno-slime-toxin = Slimes inject it into their prey. It stops the bleeding and makes the prey drowsy.
@@ -212,6 +228,23 @@ tiles-xeno-sepia = sepia floor
 research-technology-xenobiology = Xenobiology
 guide-entry-xenobiology = Xenobiology
 guide-entry-xenobiology-extracts = Slime Extracts
+
+xeno-slime-grows-older = { CAPITALIZE(THE($slime)) } grows larger instead of splitting.
+xeno-slime-elder-changes = { CAPITALIZE(THE($slime)) } is starting to look like a person...
+xeno-slime-becomes-person = { CAPITALIZE(THE($slime)) } stands up!
+xeno-slime-person-greeting = You have arms, legs and a mind of your own now.
+ghost-role-information-xeno-slime-person-name = Slime person from the pens
+ghost-role-information-xeno-slime-person-description = An elder slime has matured enough to become a slime person. You start in the pens of the xenobiologists.
+ghost-role-information-xeno-slime-person-rules = You are [color=green][bold]neutral[/bold][/color]. You remember nothing from before the change, and the station is completely new to you.
+
+slime-special-hint-dark-green = let it start feeding on grass
+slime-special-hint-cobalt = keep it within three tiles of a working gravity generator or a gravitational anomaly
+slime-special-hint-dark-grey = give it the remains of a hivelord
+slime-special-hint-crimson = burn it badly within two seconds, but do not kill it
+slime-special-popup-dark-green = { CAPITALIZE(THE($slime)) } soaks up the juice of the grass.
+slime-special-popup-cobalt = { CAPITALIZE(THE($slime)) } bends under the gravity.
+slime-special-popup-dark-grey = { CAPITALIZE(THE($slime)) } absorbs the remains.
+slime-special-popup-crimson = { CAPITALIZE(THE($slime)) } is tempered by the fire.
 
 slime-feeder-examine-cubes = Monkey cubes: [color=yellow]{ $count }/{ $max }[/color].
 slime-feeder-examine-maintain = It keeps slimes fed, but not enough for them to split.

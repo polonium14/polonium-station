@@ -78,6 +78,17 @@ public sealed partial class GuideSlimeBreedsEmbed : BoxContainer, IDocumentTag
                     ("breeds", string.Join(", ", others.Select(id => Loc.GetString(prototypes.Index(id).Name)))));
             text.AddChild(MakeLine(FormattedMessage.FromMarkupPermissive(mutations)));
 
+            foreach (var parent in prototypes.EnumeratePrototypes<SlimeBreedPrototype>())
+            {
+                if (parent.Special is not { } special || special.Breed != breed.ID)
+                    continue;
+
+                text.AddChild(MakeLine(FormattedMessage.FromMarkupPermissive(Loc.GetString(
+                    "slime-guide-special",
+                    ("breed", Loc.GetString(parent.Name)),
+                    ("hint", Loc.GetString(special.Hint))))));
+            }
+
             if (!prototypes.Index(breed.Extract).TryGetComponent<SlimeExtractComponent>(out var extract, factory))
                 return;
 
