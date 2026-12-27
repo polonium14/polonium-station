@@ -1,0 +1,56 @@
+- type: entity
+  parent: CentcomPDA
+  id: CentcomInspectorPDA
+  name: CentComm inspector PDA
+  description: Dark green with golden trim. The whole crew straightens up at the sight of it.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Devices/pda.rsi
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: pda-inspector
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Pda
+    id: CentcomInspectorIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-inspector
+  - type: PdaBorderColor
+    borderColor: "#0d4a2c"
+    accentVColor: "#d9a441"
+  - type: Icon
+    sprite: _Polonium/Objects/Devices/pda.rsi
+    state: pda-inspector
+
+- type: entity
+  parent: ERTSecurityPDA
+  id: CentcomBodyguardPDA
+  suffix: CentComm Bodyguard
+  components:
+  - type: Pda
+    id: CentcomBodyguardIDCard
+
+- type: entity
+  parent: CentcomIDCard
+  id: CentcomInspectorIDCard
+  name: CentComm inspector ID card
+  components:
+  - type: PresetIdCard
+    job: CentralCommandInspector
+
+- type: entity
+  parent: ERTSecurityIDCard
+  id: CentcomBodyguardIDCard
+  name: CentComm bodyguard ID card
+  components:
+  - type: PresetIdCard
+    job: CentralCommandBodyguard

@@ -1,0 +1,5 @@
+- type: ertCall
+  id: CD-Inspection
+  path: "Maps/_Polonium/Shuttles/inspectorCorgiShuttle.yml"
+  desc: "Mały statek Centralnego Dowództwa. 1 inspektor, 1 ochroniarz."
+  sound: /Audio/_Polonium/ErtCall/inspection.ogg

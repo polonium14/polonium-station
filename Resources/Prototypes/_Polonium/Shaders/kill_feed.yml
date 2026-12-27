@@ -1,0 +1,4 @@
+- type: shader
+  id: PoloniumKillFeedWeapon
+  kind: source
+  path: "/Textures/Shaders/_Polonium/kill_feed_weapon.swsl"

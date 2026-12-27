@@ -13,3 +13,42 @@
   components:
     - type: Paper
       content: doc-text-printer-inspector-request
+
+- type: entity
+  parent: PrintedDocument
+  id: PrintedDocumentStationInspectionReport
+  name: station inspection report
+  components:
+    - type: Paper
+      content: doc-text-station-inspection-report
+
+- type: entity
+  parent: PrintedDocument
+  id: PrintedDocumentInspectorBriefing
+  name: inspector briefing
+  components:
+    - type: Paper
+      content: doc-text-inspector-briefing
+
+- type: entity
+  parent: PrintedDocument
+  id: PrintedDocumentInspectionGuidelines
+  name: inspection guidelines
+  components:
+    - type: Paper
+      content: doc-text-inspection-guidelines
+
+- type: entity
+  parent: BoxFolderCentComEmpty
+  id: BoxFolderCentComInspector
+  suffix: Inspector
+  components:
+    - type: EntityTableContainerFill
+      containers:
+        storagebase: !type:AllSelector
+          children:
+          - id: PrintedDocumentInspectorBriefing
+          - id: PrintedDocumentInspectionGuidelines
+          - id: PrintedDocumentStationInspectionReport
+          - id: Paper
+            amount: 2

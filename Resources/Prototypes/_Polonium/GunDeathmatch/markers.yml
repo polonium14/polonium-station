@@ -1,0 +1,53 @@
+- type: entity
+  parent: MarkerBase
+  id: SpawnPointGunDeathmatchVest
+  name: vest spawn point
+  suffix: Gun Deathmatch
+  components:
+  - type: GunDeathmatchVestPoint
+  - type: Sprite
+    layers:
+    - state: blue
+    - sprite: Clothing/OuterClothing/Vests/mercwebvest.rsi
+      state: icon
+
+- type: entity
+  parent: SpawnPointGunDeathmatchVest
+  id: SpawnPointGunDeathmatchVestMiddle
+  suffix: Gun Deathmatch, equally far from both bases
+  components:
+  - type: GunDeathmatchVestPoint
+    middle: true
+  - type: Sprite
+    layers:
+    - state: pink
+    - sprite: Clothing/OuterClothing/Vests/mercwebvest.rsi
+      state: icon
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnPointGunDeathmatchBaseA
+  name: team spawn point
+  suffix: Gun Deathmatch, base A
+  components:
+  - type: GunDeathmatchBasePoint
+    base: 0
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: _Polonium/Interface/Misc/gun_deathmatch.rsi
+      state: team-syndicate
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnPointGunDeathmatchBaseB
+  name: team spawn point
+  suffix: Gun Deathmatch, base B
+  components:
+  - type: GunDeathmatchBasePoint
+    base: 1
+  - type: Sprite
+    layers:
+    - state: blue
+    - sprite: _Polonium/Interface/Misc/gun_deathmatch.rsi
+      state: team-jsr

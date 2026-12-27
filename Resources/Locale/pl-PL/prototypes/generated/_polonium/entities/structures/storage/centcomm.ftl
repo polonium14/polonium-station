@@ -1,0 +1,11 @@
+ent-LockerCentcommEvent = szafka CD
+    .desc = Garderoba dla urzędników Centralnego Dowództwa, którzy wyruszyli w delegację.
+ent-LockerCentcommEventFilled = { ent-LockerCentcommEvent }
+    .desc = { ent-LockerCentcommEvent.desc }
+    .suffix = Pełny
+ent-SuitStorageCentcomm = { ent-SuitStorageBase }
+    .desc = { ent-SuitStorageBase.desc }
+    .suffix = CD
+ent-SuitStorageCentcommBodyguard = { ent-SuitStorageBase }
+    .desc = { ent-SuitStorageBase.desc }
+    .suffix = Ochroniarz CD

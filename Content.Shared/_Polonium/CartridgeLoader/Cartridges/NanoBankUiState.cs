@@ -103,6 +103,21 @@ public sealed class NanoBankUiState(NanoBankStatus status) : BoundUserInterfaceS
     /// Owner of <see cref="RecipientNumber"/>, or null if no such account exists.
     /// </summary>
     public string? RecipientName;
+
+    /// <summary>
+    /// Every unfinished contract on the station's board, newest first.
+    /// </summary>
+    public List<BankContractEntry> Contracts = new();
+
+    /// <summary>
+    /// The ID card can settle disputes over taken contracts.
+    /// </summary>
+    public bool Arbiter;
+
+    /// <summary>
+    /// Smallest reward of a new contract.
+    /// </summary>
+    public int ContractMinReward;
 }
 
 /// <summary>
@@ -147,4 +162,28 @@ public sealed class NanoBankOrderMessage(ProtoId<CargoProductPrototype> product,
 public sealed class NanoBankPayFineMessage(int fineId) : CartridgeMessageEvent
 {
     public readonly int FineId = fineId;
+}
+
+/// <summary>
+/// Posts a contract on the station's board. The reward leaves the account at once.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class NanoBankContractPostMessage(string title, string description, int reward) : CartridgeMessageEvent
+{
+    public readonly string Title = title;
+    public readonly string Description = description;
+    public readonly int Reward = reward;
+}
+
+[Serializable, NetSerializable]
+public sealed class NanoBankContractActionMessage(int contract, int revision, BankContractAction action) : CartridgeMessageEvent
+{
+    public readonly int Contract = contract;
+
+    /// <summary>
+    /// Revision of the contract the PDA showed when the button was pressed.
+    /// </summary>
+    public readonly int Revision = revision;
+
+    public readonly BankContractAction Action = action;
 }

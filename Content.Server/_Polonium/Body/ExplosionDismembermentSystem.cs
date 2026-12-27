@@ -1,3 +1,4 @@
+using Content.Server._Polonium.Spawners;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared.Body;
@@ -42,7 +43,7 @@ public sealed partial class ExplosionDismembermentSystem : EntitySystem
 
     private void OnExplosionHit(Entity<BodyComponent> ent, ref ExplosionHitEvent args)
     {
-        if (ent.Comp.Organs is not { } organs)
+        if (ent.Comp.Organs is not { } organs || CompOrNull<WholeBodyDamageComponent>(ent)?.KeepLimbs == true)
             return;
 
         var physical = args.Damage.DamageDict.GetValueOrDefault(Blunt) + args.Damage.DamageDict.GetValueOrDefault(Piercing);

@@ -1,0 +1,94 @@
+- type: entity
+  parent: LockerBase
+  id: LockerCentcommEvent
+  name: CentComm locker
+  description: A wardrobe for Central Command officials who are away on a mission.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Structures/Storage/closet.rsi
+    layers:
+    - state: centcom
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: centcom_door
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: locked
+      map: ["enum.LockVisualLayers.Lock"]
+      shader: unshaded
+    - state: welded
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      visible: false
+      sprite: Structures/Storage/closet_labels.rsi
+      offset: "-0.065,0"
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: AccessReader
+    access: [["CentralCommand"]]
+  - type: EntityStorageVisuals
+    stateBaseClosed: centcom
+    stateDoorOpen: centcom_open
+    stateDoorClosed: centcom_door
+
+- type: entity
+  parent: LockerCentcommEvent
+  id: LockerCentcommEventFilled
+  suffix: Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: LockerFillCentcommEvent
+
+- type: entityTable
+  id: LockerFillCentcommEvent
+  table: !type:AllSelector
+    children:
+    - id: ClothingUniformJumpsuitCentcomInspector
+    - id: ClothingLongcoatCentComm
+    - id: ClothingHeadCapCentcomNaval
+    - id: ClothingHandsGlovesCentComm
+    - id: ClothingShoesBootsJack
+    - id: WeaponPistolN1984Rubber
+    - id: MagazineMagnumRubber
+      amount: 2
+    - id: RubberStampCentcom
+
+- type: entity
+  parent: SuitStorageBase
+  id: SuitStorageCentcomm
+  suffix: CentComm
+  components:
+  - type: AccessReader
+    access: [["CentralCommand"]]
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: FillSuitStorageCentcomm
+
+- type: entityTable
+  id: FillSuitStorageCentcomm
+  table: !type:AllSelector
+    children:
+    - id: OxygenTankFilled
+    - id: ClothingOuterHardsuitCentcomm
+    - id: ClothingMaskBreath
+
+- type: entity
+  parent: SuitStorageBase
+  id: SuitStorageCentcommBodyguard
+  suffix: CentComm Bodyguard
+  components:
+  - type: AccessReader
+    access: [["CentralCommand"]]
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: FillSuitStorageCentcommBodyguard
+
+- type: entityTable
+  id: FillSuitStorageCentcommBodyguard
+  table: !type:AllSelector
+    children:
+    - id: OxygenTankFilled
+    - id: ClothingOuterHardsuitCentcommBodyguard
+    - id: ClothingMaskGasERT

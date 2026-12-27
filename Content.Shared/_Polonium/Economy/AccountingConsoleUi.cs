@@ -43,35 +43,46 @@ public sealed class AccountingConsoleAccount
     /// Opened by the ID card in the console, so the card holder can't change it.
     /// </summary>
     public bool Own;
+
+    /// <summary>
+    /// The department paying the salary is managed by the card in the console, so the salary and advances
+    /// can be changed here.
+    /// </summary>
+    public bool CanManageSalary;
+
+    /// <summary>
+    /// Name of the department that would pay a bonus from this console, or null if none can.
+    /// </summary>
+    public string? BonusDepartment;
+
+    /// <summary>
+    /// How much that department can still pay in bonuses and contracts in this pay cycle.
+    /// </summary>
+    public int BonusLimit;
 }
 
 [Serializable, NetSerializable]
 public sealed class AccountingConsoleUiState(bool authorized, string? cardName) : BoundUserInterfaceState
 {
     /// <summary>
-    /// Whether the ID card in the slot passes the console's access reader.
+    /// Whether the user manages anyone on the console.
     /// </summary>
     public readonly bool Authorized = authorized;
 
     /// <summary>
-    /// Name of the ID card in the slot, or null if the slot is empty.
+    /// Name on the ID card the user carries, the user's own name without one, or null on the screen without access.
     /// </summary>
     public readonly string? CardName = cardName;
 
     /// <summary>
-    /// The ID card in the slot, shown as an icon.
+    /// The ID card the user carries, shown as an icon.
     /// </summary>
     public NetEntity? Card;
 
     /// <summary>
-    /// Job title on the ID card in the slot.
+    /// Job title on the ID card the user carries.
     /// </summary>
     public string CardJob = string.Empty;
-
-    /// <summary>
-    /// An admin console that works without a card: the header shows its signature instead of a card.
-    /// </summary>
-    public bool NoCard;
 
     /// <summary>
     /// Why the last action failed, or null if it succeeded.
@@ -89,6 +100,31 @@ public sealed class AccountingConsoleUiState(bool authorized, string? cardName) 
     public float MinMultiplier;
     public float MaxMultiplier;
     public float MultiplierStep;
+
+    /// <summary>
+    /// The card or the user has full access, so accounts can be frozen, even if the console lists one department.
+    /// </summary>
+    public bool CanFreeze;
+
+    /// <summary>
+    /// Departments the card manages, as shown in the header. Empty with full access.
+    /// </summary>
+    public string Departments = string.Empty;
+
+    /// <summary>
+    /// The department's unfinished contracts, newest first. Only on a department request console.
+    /// </summary>
+    public List<BankContractEntry> Contracts = new();
+
+    /// <summary>
+    /// How much the console's department can still pay in bonuses and contracts in this pay cycle.
+    /// </summary>
+    public int DepartmentLimit;
+
+    /// <summary>
+    /// Smallest reward of a new contract.
+    /// </summary>
+    public int ContractMinReward;
 }
 
 [Serializable, NetSerializable]
@@ -117,3 +153,51 @@ public sealed class AccountingConsoleAdvanceMessage(int account, int amount) : B
     public readonly int Account = account;
     public readonly int Amount = amount;
 }
+
+/// <summary>
+/// Pays a one-off bonus from the department's money.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class AccountingConsoleBonusMessage(int account, int amount) : BoundUserInterfaceMessage
+{
+    public readonly int Account = account;
+    public readonly int Amount = amount;
+}
+
+/// <summary>
+/// Posts a contract for the console's department, paid from the department's account.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class AccountingConsoleContractPostMessage(string title, string description, int reward) : BoundUserInterfaceMessage
+{
+    public readonly string Title = title;
+    public readonly string Description = description;
+    public readonly int Reward = reward;
+}
+
+/// <summary>
+/// Withdraws an open contract of the console's department or confirms a taken one.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class AccountingConsoleContractActionMessage(int contract, int revision, BankContractAction action) : BoundUserInterfaceMessage
+{
+    public readonly int Contract = contract;
+    public readonly int Revision = revision;
+    public readonly BankContractAction Action = action;
+}
+
+/// <summary>
+/// The accounts screen for one user. Each user sees their own accounts, because the ID cards they carry decide,
+/// so it goes to each of them separately instead of as the interface's state.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class AccountingConsoleStateMessage(AccountingConsoleUiState state) : BoundUserInterfaceMessage
+{
+    public readonly AccountingConsoleUiState State = state;
+}
+
+/// <summary>
+/// Asks again for the accounts screen, when the user's access changed while it was open.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class AccountingConsoleRefreshMessage : BoundUserInterfaceMessage;

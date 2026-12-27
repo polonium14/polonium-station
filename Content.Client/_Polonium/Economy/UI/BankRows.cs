@@ -44,14 +44,16 @@ public static class BankRows
             SeparationOverride = 8,
         };
 
+        // Time and amount in figures of equal width, so both columns line up down the list.
         row.AddChild(new Label
         {
             Text = PersonalBankHistoryRow.FormatTime(entry.Time),
-            StyleClasses = { BlankietStyleClass.Muted },
+            StyleClasses = { BlankietStyleClass.BankFigure },
+            FontColorOverride = BlankietColors.TextMuted,
             VerticalAlignment = Control.VAlignment.Top,
         });
 
-        var description = new RichTextLabel { HorizontalExpand = true };
+        var description = new RichTextLabel { HorizontalExpand = true, StyleClasses = { BlankietStyleClass.Body } };
         description.SetMessage(FormattedMessage.FromMarkupOrThrow(PersonalBankHistoryRow.Describe(entry)), BlankietColors.Text);
         row.AddChild(description);
 
@@ -66,6 +68,32 @@ public static class BankRows
         }
 
         return row;
+    }
+
+    /// <summary>
+    /// An amount in a list: the figure in digits of equal width, so amounts line up, and the currency quieter after it.
+    /// </summary>
+    public static Control CreateAmount(int amount, string figureStyleClass)
+    {
+        var box = new BoxContainer
+        {
+            Orientation = BoxContainer.LayoutOrientation.Horizontal,
+            SeparationOverride = 4,
+            VerticalAlignment = Control.VAlignment.Center,
+        };
+        box.AddChild(new Label
+        {
+            Text = amount.ToString(),
+            StyleClasses = { figureStyleClass },
+            VerticalAlignment = Control.VAlignment.Center,
+        });
+        box.AddChild(new Label
+        {
+            Text = Loc.GetString("nanobank-currency"),
+            StyleClasses = { BlankietStyleClass.Muted },
+            VerticalAlignment = Control.VAlignment.Center,
+        });
+        return box;
     }
 
     /// <summary>

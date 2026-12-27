@@ -14,7 +14,7 @@ namespace Content.Client.Weapons.Ranged.Systems;
 
 public sealed partial class GunSystem
 {
-    private readonly List<EntityUid> _staleAmmoCounters = new(); // Polonium
+    private readonly HashSet<EntityUid> _staleAmmoCounters = new(); // Polonium
 
     private void OnAmmoCounterCollect(Entity<AmmoCounterComponent> ent, ref ItemStatusCollectMessage args)
     {
@@ -78,6 +78,13 @@ public sealed partial class GunSystem
 
     protected override void UpdateAmmoCount(EntityUid uid, bool prediction = true)
     {
+        // Polonium: changes made by the server were dropped below, so the counter stayed wrong until the next shot
+        if (prediction && Timing.ApplyingState)
+        {
+            _staleAmmoCounters.Add(uid);
+            return;
+        }
+
         // Don't use resolves because the method is shared and there's no compref and I'm trying to
         // share as much code as possible
         if (prediction && !Timing.IsFirstTimePredicted ||

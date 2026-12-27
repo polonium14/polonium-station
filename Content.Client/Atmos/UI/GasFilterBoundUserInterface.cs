@@ -21,6 +21,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Atmos.EntitySystems;
+using Content.Shared._Polonium.Atmos.GasFilter;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Piping.Trinary.Components;
 using Content.Shared.Localizations;
@@ -50,6 +51,7 @@ public sealed partial class GasFilterBoundUserInterface(EntityUid owner, Enum ui
         _window.ToggleStatusButtonPressed += OnToggleStatusButtonPressed;
         _window.FilterTransferRateChanged += OnFilterTransferRatePressed;
         _window.FilterGasesChanged += OnFilterGasesChanged;
+        _window.OverflowModeChanged += OnOverflowModeChanged; // Polonium
 
         Update();
     }
@@ -64,6 +66,7 @@ public sealed partial class GasFilterBoundUserInterface(EntityUid owner, Enum ui
         _window.Title = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
         _window.SetFilterStatus(filter.Enabled);
         _window.SetTransferRate(filter.TransferRate);
+        _window.SetOverflowMode(filter.OverflowMode); // Polonium
 
         if (filter.FilterGases.Count > 0)
         {
@@ -97,5 +100,11 @@ public sealed partial class GasFilterBoundUserInterface(EntityUid owner, Enum ui
     private void OnFilterGasesChanged(HashSet<Gas> gases)
     {
         SendPredictedMessage(new GasFilterChangeGasesMessage(gases));
+    }
+
+    // Polonium
+    private void OnOverflowModeChanged(GasFilterOverflowMode mode)
+    {
+        SendPredictedMessage(new GasFilterChangeOverflowModeMessage(mode));
     }
 }

@@ -1,0 +1,9 @@
+<BoxContainer
+    xmlns="https://spacestation14.io"
+    xmlns:ui="clr-namespace:Content.Client._Polonium.GunDeathmatch.UI"
+    Orientation="Horizontal"
+    SeparationOverride="8"
+    MouseFilter="Ignore">
+    <Label Name="NameLabel" MinWidth="170" Align="Right" FontColorShadowOverride="#000000" ShadowOffsetXOverride="1" ShadowOffsetYOverride="1" />
+    <ui:GunDeathmatchProgress Name="Progress" SetWidth="150" SetHeight="6" VerticalAlignment="Center" />
+</BoxContainer>

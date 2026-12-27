@@ -72,6 +72,8 @@
   color: "#0c344d"
   roles:
   - CentralCommandOfficial
+  - CentralCommandInspector # Polonium: inspector shuttle roles
+  - CentralCommandBodyguard # Polonium
   - CBURN
   - ERTLeader
   - ERTChaplain

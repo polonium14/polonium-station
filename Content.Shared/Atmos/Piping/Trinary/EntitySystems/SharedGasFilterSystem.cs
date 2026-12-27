@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._Polonium.Atmos.GasFilter;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Atmos.EntitySystems;
 using Content.Shared.Atmos.Piping.Trinary.Components;
@@ -45,6 +46,10 @@ public abstract partial class SharedGasFilterSystem : EntitySystem
         {
             args.PushMarkup(filteredGasStr);
         }
+
+        args.PushMarkup(Loc.GetString(ent.Comp.OverflowMode == GasFilterOverflowMode.StopAll // Polonium
+            ? "gas-filter-overflow-stop-all-examine"
+            : "gas-filter-overflow-pass-others-examine"));
     }
 
     [SubscribeLocalEvent]

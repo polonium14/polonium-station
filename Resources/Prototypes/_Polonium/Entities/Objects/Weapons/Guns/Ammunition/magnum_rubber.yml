@@ -1,0 +1,81 @@
+- type: entity
+  parent: BaseBullet
+  id: BulletMagnumRubber
+  categories: [ HideSpawnMenu ]
+  name: bullet (.45 magnum rubber)
+  components:
+  - type: ProjectileTracer
+    width: 0.06
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 5
+  - type: StaminaDamageOnCollide
+    damage: 30 # 4 hits to stun
+
+- type: entity
+  parent: BaseCartridgeMagnum
+  id: CartridgeMagnumRubber
+  name: cartridge (.45 magnum rubber)
+  description: Heavy magnum cartridge mostly used by revolvers. A rubber bullet bruises and exhausts the target instead of killing it.
+  components:
+  - type: CartridgeAmmo
+    proto: BulletMagnumRubber
+  - type: Sprite
+    layers:
+    - state: base
+      map: [ "enum.AmmoVisualLayers.Base" ]
+    - state: tip
+      map: [ "enum.AmmoVisualLayers.Tip" ]
+      color: "#43c4f7"
+
+- type: entity
+  parent: BaseMagazineMagnum
+  id: MagazineMagnumRubber
+  name: pistol magazine (.45 magnum rubber)
+  description: 7-round single stack magazine for large-caliber pistols. Intended to hold less-than-lethal rubber ammunition.
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeMagnumRubber
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+    - state: stripe
+      color: "#43c4f7"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      - state: inhand-left-stripe
+        color: "#43c4f7"
+      right:
+      - state: inhand-right-mag
+      - state: inhand-right-stripe
+        color: "#43c4f7"
+
+- type: entity
+  parent: WeaponPistolN1984
+  id: WeaponPistolN1984Rubber
+  suffix: Rubber
+  components:
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazineMagnumRubber
+        insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - MagazineMagnum
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+          - CartridgeMagnum

@@ -1,5 +1,4 @@
 using Content.Shared._Polonium.Economy;
-using Content.Shared.Containers.ItemSlots;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
 
@@ -16,18 +15,17 @@ public sealed partial class AccountingConsoleBoundUserInterface(EntityUid owner,
         base.Open();
 
         _window = this.CreateWindow<AccountingConsoleWindow>();
-        _window.OnCardButton += () => SendMessage(new ItemSlotButtonPressedEvent(AccountingConsoleComponent.IdSlotId));
-        _window.OnSelect += account => SendMessage(new AccountingConsoleSelectMessage(account));
-        _window.OnSetMultiplier += (account, multiplier) => SendMessage(new AccountingConsoleSetMultiplierMessage(account, multiplier));
-        _window.OnSetFrozen += (account, frozen) => SendMessage(new AccountingConsoleSetFrozenMessage(account, frozen));
-        _window.OnAdvance += (account, amount) => SendMessage(new AccountingConsoleAdvanceMessage(account, amount));
+        _window.SetOwner(Owner);
+        _window.Panel.SendMessagesWith(SendMessage);
+        _window.OnAccessChanged += () => SendMessage(new AccountingConsoleRefreshMessage());
     }
 
-    protected override void UpdateState(BoundUserInterfaceState state)
+    // Each user gets their own accounts, so they come as a message instead of the state.
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
     {
-        base.UpdateState(state);
+        base.ReceiveMessage(message);
 
-        if (state is AccountingConsoleUiState consoleState)
-            _window?.UpdateState(consoleState);
+        if (message is AccountingConsoleStateMessage accounts)
+            _window?.UpdateState(accounts.State);
     }
 }
