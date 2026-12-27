@@ -51,7 +51,7 @@ public sealed partial class SlimeFeederComponent : Component
     public float HungerPerCube = 25f;
 
     /// <summary>
-    /// The least hunger that a slime has to be missing for the machine to spend a cube on it.
+    /// The least hunger that a slime has to be missing for the machine to spend a cube on it while breeding.
     /// </summary>
     [DataField]
     public float MinHungerGain = 5f;

@@ -198,7 +198,7 @@ public sealed partial class XenoSlimeSystem : SharedXenoSlimeSystem
             var childBreed = ent.Comp.Breed;
             if (i == 0 && perfect != null)
                 childBreed = perfect.Value;
-            else if (perfect == null && ent.Comp.SpecialMutation is { } special)
+            else if (ent.Comp.SpecialMutation is { } special)
                 childBreed = special;
             else if (breed.Mutations.Count > 0 && _random.Prob(Math.Clamp(ent.Comp.MutationChance, 0f, 1f)))
                 childBreed = _random.Pick(breed.Mutations);

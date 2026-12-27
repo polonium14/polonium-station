@@ -97,7 +97,8 @@ public sealed partial class SlimeSpecialMutationSystem : EntitySystem
         }
 
         ent.Comp.RecentHeat += heat.Float();
-        if (ent.Comp.RecentHeat >= trigger.Damage)
+        // An update can fall in the middle of the burning, so what came right before it counts as well.
+        if (ent.Comp.RecentHeat + ent.Comp.PreviousHeat >= trigger.Damage)
             Mutate(ent, special);
     }
 
@@ -106,6 +107,7 @@ public sealed partial class SlimeSpecialMutationSystem : EntitySystem
     /// </summary>
     public void Update(Entity<XenoSlimeComponent> ent)
     {
+        ent.Comp.PreviousHeat = ent.Comp.RecentHeat;
         ent.Comp.RecentHeat = 0f;
         if (TryGetPending<StrongGravityTrigger>(ent, out var special, out var trigger) && IsGravityStrong(ent, trigger.Range))
             Mutate(ent, special);

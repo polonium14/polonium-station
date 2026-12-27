@@ -95,7 +95,7 @@ slime-scanner-hunger-adult = Food eaten: [color=yellow]{ NATURALFIXED($hunger, 0
 slime-scanner-mutation = Mutation chance: [color=yellow]{ $chance }%[/color]
 slime-scanner-mutations = Can mutate into: { $breeds }
 slime-scanner-extracts = Extracts from the grinder: [color=yellow]{ $count }[/color]
-slime-scanner-special = All the offspring will be: [color=yellow]{ $breed }[/color]
+slime-scanner-special = The offspring will be: [color=yellow]{ $breed }[/color]
 slime-scanner-population = Slimes on the station: [color=yellow]{ $count }/{ $max }[/color]
 slime-scanner-uses = Reactions left: [color=yellow]{ $count }[/color]
 
@@ -240,7 +240,7 @@ ghost-role-information-xeno-slime-person-rules = You are [color=green][bold]neut
 slime-special-hint-dark-green = let it start feeding on grass
 slime-special-hint-cobalt = keep it within three tiles of a working gravity generator or a gravitational anomaly
 slime-special-hint-dark-grey = give it the remains of a hivelord
-slime-special-hint-crimson = burn it badly within two seconds, but do not kill it
+slime-special-hint-crimson = burn it badly within a few seconds, but do not kill it
 slime-special-popup-dark-green = { CAPITALIZE(THE($slime)) } soaks up the juice of the grass.
 slime-special-popup-cobalt = { CAPITALIZE(THE($slime)) } bends under the gravity.
 slime-special-popup-dark-grey = { CAPITALIZE(THE($slime)) } absorbs the remains.
@@ -258,7 +258,7 @@ slime-feeder-fed = { CAPITALIZE(THE($slime)) } slurps up some feed.
 slime-extract-vendor-title = Slime Extract Vendor
 slime-extract-vendor-empty = The machine is empty.
 slime-extract-vendor-offer = { $extract } (x{ NATURALFIXED($count, 0) })
-slime-extract-vendor-buy = Buy for { NATURALFIXED($price, 0) } cr
+slime-extract-vendor-buy = Buy for { NATURALFIXED($price, 0) } sp
 slime-extract-vendor-set-price = Set Price
 slime-extract-vendor-take = Take Out
 slime-extract-vendor-no-access = Only the science department can stock this.

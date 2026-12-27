@@ -83,10 +83,10 @@ public sealed partial class XenobiologyTest
 
         await Server.WaitAssertion(() =>
         {
-            Assert.That(_slimes.GetHunger(near), Is.GreaterThan(80f), "The feeder has to feed the slime next to it.");
+            Assert.That(_slimes.GetHunger(near), Is.GreaterThan(60f), "The feeder has to feed the slime next to it.");
             Assert.That(near.Comp.Stage, Is.EqualTo(XenoSlimeStage.Baby), "Maintained slimes must not grow up.");
             Assert.That(_slimes.GetHunger(far), Is.LessThan(25f), "This slime is out of reach.");
-            Assert.That(CountCubes(feeder), Is.InRange(6, 7), "Only the hungry slime uses cubes up.");
+            Assert.That(CountCubes(feeder), Is.EqualTo(8), "Every cube has to be used in full.");
         });
     }
 
@@ -267,7 +267,10 @@ public sealed partial class XenobiologyTest
             switch (to)
             {
                 case "Crimson":
-                    Hurt(slime, 70);
+                    Hurt(slime, 30);
+                    Assert.That(slime.Comp.SpecialMutation, Is.Null);
+                    SEntMan.System<SlimeSpecialMutationSystem>().Update(slime);
+                    Hurt(slime, 30);
                     Assert.That(_mobState.IsAlive(slime));
                     break;
                 case "DarkGrey":
@@ -312,6 +315,29 @@ public sealed partial class XenobiologyTest
             var offspring = AllSlimes();
             Assert.That(offspring, Has.Count.GreaterThanOrEqualTo(2));
             Assert.That(offspring.Select(child => child.Comp.Breed.Id), Is.All.EqualTo(to));
+        });
+    }
+
+    [Test]
+    public async Task SpecialMutationIsNotLostToThePerfectOne()
+    {
+        var coords = await CreateFloor();
+        await Server.WaitAssertion(() =>
+        {
+            var slime = SpawnAdult(coords, "Red");
+            slime.Comp.MutationChance = 1f;
+            Hurt(slime, 60);
+            Assert.That(slime.Comp.SpecialMutation?.Id, Is.EqualTo("Crimson"));
+            Feed(slime, slime.Comp.SplitHunger + 5f);
+        });
+        await Pair.RunSeconds(3);
+
+        await Server.WaitAssertion(() =>
+        {
+            var breeds = AllSlimes().Select(child => child.Comp.Breed.Id).ToList();
+            Assert.That(breeds, Has.Count.GreaterThanOrEqualTo(2));
+            Assert.That(breeds, Has.Exactly(1).EqualTo("Rainbow"));
+            Assert.That(breeds, Has.Exactly(breeds.Count - 1).EqualTo("Crimson"));
         });
     }
 }

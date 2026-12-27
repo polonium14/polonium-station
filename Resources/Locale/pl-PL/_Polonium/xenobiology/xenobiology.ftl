@@ -96,7 +96,7 @@ slime-scanner-hunger-adult = Najedzenie: [color=yellow]{ NATURALFIXED($hunger, 0
 slime-scanner-mutation = Szansa na mutację: [color=yellow]{ $chance }%[/color]
 slime-scanner-mutations = Możliwe mutacje: { $breeds }
 slime-scanner-extracts = Ekstrakty z młynka: [color=yellow]{ $count }[/color]
-slime-scanner-special = Całe potomstwo będzie inne: [color=yellow]{ $breed }[/color]
+slime-scanner-special = Potomstwo będzie inne: [color=yellow]{ $breed }[/color]
 slime-scanner-population = Szlamy na stacji: [color=yellow]{ $count }/{ $max }[/color]
 slime-scanner-uses = Pozostałe reakcje: [color=yellow]{ $count }[/color]
 
@@ -241,7 +241,7 @@ ghost-role-information-xeno-slime-person-rules = Jesteś [color=green][bold]neut
 slime-special-hint-dark-green = zacznij go karmić na trawie
 slime-special-hint-cobalt = trzymaj go do trzech kratek od działającego generatora grawitacji albo grawitacyjnej anomalii
 slime-special-hint-dark-grey = daj mu szczątki hivelorda
-slime-special-hint-crimson = porządnie go przypal w ciągu dwóch sekund, ale nie zabij
+slime-special-hint-crimson = porządnie go przypal w ciągu kilku sekund, ale nie zabij
 slime-special-popup-dark-green = { CAPITALIZE(THE($slime)) } nasiąka sokiem z trawy.
 slime-special-popup-cobalt = { CAPITALIZE(THE($slime)) } wygina się pod wpływem grawitacji.
 slime-special-popup-dark-grey = { CAPITALIZE(THE($slime)) } wchłania szczątki.
@@ -259,7 +259,7 @@ slime-feeder-fed = { CAPITALIZE(THE($slime)) } wciąga porcję karmy.
 slime-extract-vendor-title = Automat z Ekstraktami
 slime-extract-vendor-empty = Automat jest pusty.
 slime-extract-vendor-offer = { $extract } ({ NATURALFIXED($count, 0) } szt.)
-slime-extract-vendor-buy = Kup za { NATURALFIXED($price, 0) } kr.
+slime-extract-vendor-buy = Kup za { NATURALFIXED($price, 0) } sp
 slime-extract-vendor-set-price = Ustaw Cenę
 slime-extract-vendor-take = Wyjmij
 slime-extract-vendor-no-access = Towar może tu wkładać tylko dział naukowy.

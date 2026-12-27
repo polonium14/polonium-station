@@ -65,7 +65,7 @@ public sealed partial class AbsorbItemTrigger : SlimeMutationTrigger
 public sealed partial class BurnTrigger : SlimeMutationTrigger
 {
     /// <summary>
-    /// Heat damage between two updates of the slime.
+    /// Heat damage within a few seconds, that is during the current and the previous update of the slime.
     /// </summary>
     [DataField]
     public float Damage = 50f;

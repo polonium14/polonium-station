@@ -143,6 +143,9 @@ public sealed partial class SlimeFeederSystem : EntitySystem
         _nearby.Clear();
         _lookup.GetEntitiesInRange(Transform(ent).Coordinates, ent.Comp.Range, _nearby, LookupFlags.Uncontained);
 
+        // Maintained slimes wait until a whole cube fits, or most of the feed would go to waste.
+        // Those that are meant to grow up get the last bit of what they need as well.
+        var minGain = ent.Comp.Mode == SlimeFeederMode.Breed ? ent.Comp.MinHungerGain : ent.Comp.HungerPerCube;
         var count = 0;
         Entity<XenoSlimeComponent>? hungriest = null;
         var lowest = float.MaxValue;
@@ -153,7 +156,7 @@ public sealed partial class SlimeFeederSystem : EntitySystem
 
             count++;
             var hunger = _slime.GetHunger(slime);
-            if (hunger >= lowest || !WantsFood(slime) || hunger + ent.Comp.MinHungerGain > GetLimit(slime, ent.Comp.Mode))
+            if (hunger >= lowest || !WantsFood(slime) || hunger + minGain > GetLimit(slime, ent.Comp.Mode))
                 continue;
 
             hungriest = slime;

@@ -54,7 +54,8 @@ public sealed partial class XenoSlimeComponent : Component
     public int BonusOffspring;
 
     /// <summary>
-    /// The breed of all the offspring, set once a <see cref="SlimeSpecialMutation"/> has been triggered.
+    /// The breed of all the offspring but the <see cref="PerfectMutation"/>, set once a <see cref="SlimeSpecialMutation"/>
+    /// has been triggered.
     /// </summary>
     [ViewVariables]
     public ProtoId<SlimeBreedPrototype>? SpecialMutation;
@@ -64,6 +65,12 @@ public sealed partial class XenoSlimeComponent : Component
     /// </summary>
     [ViewVariables]
     public float RecentHeat;
+
+    /// <summary>
+    /// Heat damage taken between the last two updates.
+    /// </summary>
+    [ViewVariables]
+    public float PreviousHeat;
 
     /// <summary>
     /// How large the slime is drawn at the later stages of its life.
