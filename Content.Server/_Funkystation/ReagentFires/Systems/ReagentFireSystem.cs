@@ -394,7 +394,7 @@ namespace Content.Server._Funkystation.ReagentFires.Systems
                     continue;
                 }
 
-                var burnFraction = 0.05f / MathF.Pow(MathF.Max(1f, fireComp.Flammability), 3f);
+                var burnFraction = 0.05f / MathF.Pow(MathF.Max(1f, fireComp.Flammability), 2f); // Polonium: 3 -> 2, fires lasted too long for our small online
 
                 var currentVolume = solution.Volume.Float();
                 if (currentVolume > 0f && currentVolume < _smallPuddleBurnThreshold)
@@ -501,32 +501,15 @@ namespace Content.Server._Funkystation.ReagentFires.Systems
                     }
                 }
 
-                var directions = new[] { new Vector2i(0, 1), new Vector2i(0, -1), new Vector2i(1, 0), new Vector2i(-1, 0) };
-                foreach (var offset in directions)
+                // Polonium: Closed doors and windows stop the spread, and heat only reaches neighbours through the air.
+                for (var i = 0; i < Atmospherics.Directions; i++)
                 {
-                    var adjacentPos = tilePos + offset;
-                    var adjMix = _atmos.GetTileMixture(gridUid.Value, null, adjacentPos, excite: true);
+                    var direction = (AtmosDirection)(1 << i);
+                    var adjacentPos = tilePos.Offset(direction);
 
-                    var isBlocked = false;
-                    var adjacentEntities = new HashSet<EntityUid>();
-                    _lookup.GetLocalEntitiesIntersecting(gridUid.Value, adjacentPos, adjacentEntities, 0f);
-                    foreach (var ent in adjacentEntities)
-                    {
-                        if (TryComp<AirtightComponent>(ent, out var airtight) && airtight.AirBlocked)
-                        {
-                            isBlocked = true;
-                            break;
-                        }
-                    }
-
-                    if (!isBlocked && adjMix != null && tileMix is { Temperature: > Atmospherics.FireMinimumTemperatureToSpread })
-                    {
-                        var radiatedTemp = tileMix.Temperature * Atmospherics.FireSpreadRadiosityScale;
-                        if (adjMix.Temperature < radiatedTemp)
-                        {
-                            adjMix.Temperature = MathF.Max(adjMix.Temperature, radiatedTemp);
-                        }
-                    }
+                    if (_atmos.IsTileAirBlockedCached(gridUid.Value, tilePos, direction) ||
+                        _atmos.IsTileAirBlockedCached(gridUid.Value, adjacentPos, direction.GetOpposite()))
+                        continue;
 
                     foreach (var adjPuddle in GetPuddlesOnTile(gridUid.Value, adjacentPos))
                     {
@@ -572,16 +555,14 @@ namespace Content.Server._Funkystation.ReagentFires.Systems
 
                     if (HasComp<DamageableComponent>(ent))
                     {
-                        var ignoreResistances = !HasComp<MobStateComponent>(ent);
-
                         var appliedDamage = totalDamage;
-                        if (!ignoreResistances)
+                        if (HasComp<MobStateComponent>(ent))
                         {
                             var reduction = Math.Clamp(GetFireProtectionReduction(ent) * _fireProtectionEffectiveness, 0f, 1f);
                             appliedDamage = totalDamage * (1f - reduction);
                         }
 
-                        _damageable.TryChangeDamage(ent, appliedDamage, ignoreResistances: ignoreResistances);
+                        _damageable.TryChangeDamage(ent, appliedDamage); // Polonium: structures keep their resistances
                     }
 
                     if (Deleted(ent))
