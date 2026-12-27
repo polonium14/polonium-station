@@ -101,6 +101,13 @@
   parent: NormalSatiationHunger
   id: RodentiaHunger
   baseChangeRate: -0.02216 # 33% faster than usual
+  changeModifiers: # Polonium: overeating wears off as fast as for other species despite the faster hunger
+    Overstuffed: 7.5
+    Overeaten: 7.5
+    Overfed: 1.2
+    Okay: 1.0
+    Peckish: 0.8
+    Starving: 0.6
 
 - type: entity
   parent:

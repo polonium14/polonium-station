@@ -1,26 +1,36 @@
 - type: satiation
   id: NormalSatiationHunger
   baseChangeRate: -0.01666666666
-  maximumValue: 200
+  maximumValue: 400 # Polonium: was 200, going past Overfed is overeating and reaching the maximum causes vomiting
   thresholds:
+    Overstuffed: 400 # Polonium
+    Overeaten: 300 # Polonium
     Overfed: 200
     Okay: 150
     Peckish: 100
     Starving: 50
     Dead: 0
+  rejuvenateValue: Overfed # Polonium: the maximum would make rejuvenated players vomit
   startingValueMinimum: Peckish
   startingValueMaximum: Okay
   changeModifiers:
+    Overstuffed: 10 # Polonium: the excess goes away at about 10 per minute
+    Overeaten: 10 # Polonium
     Overfed: 1.2
     Okay: 1.0
     Peckish: 0.8
     Starving: 0.6
   alertCategory: Hunger
   alerts:
+    Overstuffed: Overstuffed # Polonium
+    Overeaten: Overeaten # Polonium
+    Overfed: null # Polonium
     Peckish: Peckish
     Starving: Starving
   icons:
-    Overfed: HungerIconOverfed
+    Overstuffed: HungerIconOverfed # Polonium
+    Overeaten: HungerIconOverfed # Polonium
+    Overfed: null # Polonium: was HungerIconOverfed, now shown only when overeating
     Okay: null
     Peckish: HungerIconPeckish
     Starving: HungerIconStarving
@@ -35,6 +45,13 @@
     Starving: 10
   baseChangeRate: -0.00925925925926 # it is okay for animals to eat and drink less than humans, but more frequently
   maximumValue: 100
+  # Polonium: animals can't overeat, so they keep the icon that players only get when overeating
+  icons:
+    Overfed: HungerIconOverfed
+    Okay: null
+    Peckish: HungerIconPeckish
+    Starving: HungerIconStarving
+  # Polonium end
 
 - type: satiation
   id: SnailHunger
@@ -93,3 +110,12 @@
   id: DionaHunger
   parent: NormalSatiationHunger
   baseChangeRate: -0.0083
+  # Polonium: overeating wears off as fast as for other species despite the slower hunger
+  changeModifiers:
+    Overstuffed: 20
+    Overeaten: 20
+    Overfed: 1.2
+    Okay: 1.0
+    Peckish: 0.8
+    Starving: 0.6
+  # Polonium end

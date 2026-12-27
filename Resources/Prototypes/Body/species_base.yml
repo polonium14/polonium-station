@@ -170,6 +170,27 @@
         prototype: NormalSatiationHunger
       Thirst:
         prototype: NormalSatiationThirst
+  # Polonium: overeating
+  - type: Overeating
+  - type: SatiationSpeedModifier
+    satiations:
+      Hunger:
+        thresholds:
+          Overstuffed: 0.75
+          Overeaten: 0.9
+          Overfed: 1
+          Starving: 0.75
+      Thirst:
+        thresholds:
+          Parched: 0.75
+  - type: ExaminableSatiation
+    satiations:
+      Hunger:
+        thresholds:
+          Overstuffed: overeating-examine-overstuffed
+          Overeaten: overeating-examine-overeaten
+          Overfed: null
+  # Polonium end
   - type: Barotrauma
     damage:
       types:

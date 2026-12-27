@@ -7,6 +7,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.Prototypes;
 using Content.Shared.Verbs;
+using Content.Shared._Polonium.Nutrition; // Polonium
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Nutrition.EntitySystems;
@@ -144,7 +145,14 @@ public sealed partial class IngestionSystem
             return false;
 
         // If we don't have the tools to eat we can't eat.
-        return CanAccessSolution(ingested, user, out solution, out time);
+        // Polonium: let the target refuse what it is about to consume
+        if (!CanAccessSolution(ingested, user, out solution, out time))
+            return false;
+
+        var consumeEv = new ConsumeAttemptEvent(user, solution.Value.Comp.Solution);
+        RaiseLocalEvent(target, ref consumeEv);
+        return !consumeEv.Cancelled;
+        // Polonium end
     }
 
     #endregion

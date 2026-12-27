@@ -87,7 +87,8 @@ public abstract partial class SatiationSystem : EntitySystem
     {
         foreach (var type in entity.Comp.Satiations.Keys)
         {
-            SetValue(entity, type, satiationValue: int.MaxValue);
+            // Polonium: the prototype may pick a value below the maximum
+            SetValue(entity, type, GetAndResolveSatiationOfType(entity, type)?.Proto.RejuvenateValue ?? int.MaxValue);
         }
     }
 
