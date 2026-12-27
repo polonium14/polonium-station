@@ -3,14 +3,14 @@
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:meme="clr-namespace:Content.Client._Polonium.Meme"
     Title="{Loc 'meme-people-window-title'}"
-    MinSize="420 520"
-    SetSize="460 580">
+    MinSize="440 540"
+    SetSize="480 620">
     <BoxContainer Orientation="Vertical" Margin="8">
         <Label Name="AttentionLabel" />
-        <meme:MemeRadar Name="Radar" VerticalExpand="True" HorizontalExpand="True" MinSize="300 300" Margin="0 6" />
-        <RichTextLabel Name="ChosenLabel" />
-        <ScrollContainer HScrollEnabled="False" MinHeight="90" Margin="0 6">
-            <BoxContainer Name="OtherList" Orientation="Vertical" HorizontalExpand="True" />
+        <meme:MemeRadar Name="Radar" VerticalExpand="True" HorizontalExpand="True" MinSize="260 260" Margin="0 6" />
+        <RichTextLabel Name="EmptyLabel" />
+        <ScrollContainer HScrollEnabled="False" VerticalExpand="True" MinHeight="150" Margin="0 4">
+            <BoxContainer Name="PersonList" Orientation="Vertical" HorizontalExpand="True" />
         </ScrollContainer>
         <Button Name="JumpButton" />
     </BoxContainer>

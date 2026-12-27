@@ -239,22 +239,50 @@ public sealed partial class MemeSystem
     private MemePeopleState GetPeopleState(Entity<MemeComponent> ent)
     {
         var people = new List<MemePerson>();
+        var traced = new HashSet<EntityUid>();
         var query = EntityQueryEnumerator<MemeTraceComponent>();
         while (query.MoveNext(out var uid, out var trace))
         {
             var current = uid == ent.Comp.Host;
-            if (trace.Meme == ent.Owner && (current || trace.Depth != MemeDepth.None))
-                people.Add(new MemePerson(GetNetEntity(uid), Name(uid), trace.Depth, GetState(uid), current, RadarOffset(ent, uid, trace.Depth)));
+            if (trace.Meme != ent.Owner || !current && trace.Growth <= 0f)
+                continue;
+
+            traced.Add(uid);
+            people.Add(new MemePerson(GetNetEntity(uid), Name(uid), trace.Depth, GetState(uid), current, RadarOffset(ent, uid, trace.Depth), GetHeard(ent, uid)));
         }
 
-        people.Sort((a, b) => a.Current != b.Current
-            ? b.Current.CompareTo(a.Current)
-            : string.Compare(a.Name, b.Name, StringComparison.CurrentCulture));
+        // Those who have only heard its phrases have no trace yet.
+        var listeners = EntityQueryEnumerator<MemeListenerComponent>();
+        while (listeners.MoveNext(out var uid, out var listener))
+        {
+            if (listener.Meme == ent.Owner && !traced.Contains(uid))
+                people.Add(new MemePerson(GetNetEntity(uid), Name(uid), MemeDepth.None, GetState(uid), false, null, listener.Heard));
+        }
+
+        people.Sort(ComparePeople);
 
         return new MemePeopleState(people,
             ent.Comp.Attention,
             ent.Comp.JumpCost,
             ent.Comp.NextJump,
-            ent.Comp.Silenced);
+            ent.Comp.Silenced,
+            ent.Comp.PhrasesToOpen);
+    }
+
+    /// <summary>
+    /// The host comes first, then those taken the furthest.
+    /// </summary>
+    private static int ComparePeople(MemePerson a, MemePerson b)
+    {
+        if (a.Current != b.Current)
+            return b.Current.CompareTo(a.Current);
+
+        if (a.Depth != b.Depth)
+            return b.Depth.CompareTo(a.Depth);
+
+        if (a.Heard != b.Heard)
+            return b.Heard.CompareTo(a.Heard);
+
+        return string.Compare(a.Name, b.Name, StringComparison.CurrentCulture);
     }
 }

@@ -28,9 +28,9 @@ public sealed partial class MemeRadar : Control
 
     private readonly Font _font;
     private readonly List<MemePerson> _people = new List<MemePerson>();
+    private readonly List<UIBox2> _names = new List<UIBox2>();
 
     public NetEntity? Chosen;
-    public string? Center;
 
     public event Action<NetEntity>? OnPick;
 
@@ -65,12 +65,15 @@ public sealed partial class MemeRadar : Control
 
     private Vector2 Place(Vector2 offset, float range)
     {
-        // Someone farther than the radar reaches stays on its rim, in the right direction.
         var turned = _eye.CurrentEye.Rotation.RotateVec(offset);
-        if (turned.Length() > range)
-            turned = Vector2.Normalize(turned) * range;
+        var length = turned.Length();
+        if (length <= 0f)
+            return Middle;
 
-        return Middle + new Vector2(turned.X, -turned.Y) / range * Radius;
+        // The square root keeps those near from being crammed into the middle by one who is far.
+        // Someone farther than the radar reaches stays on its rim.
+        var share = MathF.Sqrt(MathF.Min(length / range, 1f));
+        return Middle + new Vector2(turned.X, -turned.Y) / length * share * Radius;
     }
 
     protected override void Draw(DrawingHandleScreen handle)
@@ -84,7 +87,7 @@ public sealed partial class MemeRadar : Control
         {
             var ring = radius * i / Rings;
             handle.DrawCircle(middle, ring, Grid, false);
-            var label = Loc.GetString("meme-people-window-ring", ("distance", (int) MathF.Round(range * i / Rings)));
+            var label = Loc.GetString("meme-people-window-ring", ("distance", (int) MathF.Round(range * i * i / (Rings * Rings))));
             handle.DrawString(_font, middle + new Vector2(3f * UIScale, -ring), label, UIScale, Grid);
         }
 
@@ -92,12 +95,10 @@ public sealed partial class MemeRadar : Control
         handle.DrawLine(middle - new Vector2(0f, radius), middle + new Vector2(0f, radius), Grid.WithAlpha(0.5f));
 
         handle.DrawCircle(middle, Dot * UIScale, Color.White);
-        if (Center != null)
-            handle.DrawString(_font, middle + new Vector2(Dot, Dot) * UIScale, Center, UIScale, Color.White);
 
-        for (var i = 0; i < _people.Count; i++)
+        _names.Clear();
+        foreach (var person in _people)
         {
-            var person = _people[i];
             if (person.Offset is not { } offset)
                 continue;
 
@@ -107,16 +108,37 @@ public sealed partial class MemeRadar : Control
             if (person.Entity == Chosen)
                 handle.DrawCircle(place, (Dot + 3f) * UIScale, Color.White, false);
 
-            // Names of people in one spot go one under another.
-            var above = 0;
-            for (var j = 0; j < i; j++)
-            {
-                if (_people[j].Offset == person.Offset)
-                    above++;
-            }
-
-            handle.DrawString(_font, place + new Vector2(Dot + 3f, above * LineHeight - Dot - 3f) * UIScale, person.Name, UIScale, color);
+            var beside = (Dot + 3f) * UIScale;
+            var width = handle.GetDimensions(_font, person.Name, UIScale).X;
+            // On the side away from the middle, unless the name doesn't fit there.
+            var outer = place.X < middle.X ? -beside - width : beside;
+            var left = place.X + outer >= 0f && place.X + outer + width <= PixelSize.X
+                ? outer
+                : place.X < middle.X ? beside : -beside - width;
+            var name = Free(place + new Vector2(left, -(Dot + 3f) * UIScale), width);
+            handle.DrawString(_font, name, person.Name, UIScale, color);
         }
+    }
+
+    /// <summary>
+    /// Names of people close to each other go one under another.
+    /// </summary>
+    private Vector2 Free(Vector2 corner, float width)
+    {
+        var size = new Vector2(width, LineHeight * UIScale);
+        var box = UIBox2.FromDimensions(corner, size);
+        for (var i = 0; i < _names.Count; i++)
+        {
+            if (!_names[i].Intersects(box))
+                continue;
+
+            // Touching counts as intersecting, hence the gap.
+            box = UIBox2.FromDimensions(new Vector2(box.Left, _names[i].Bottom + 1f), size);
+            i = -1;
+        }
+
+        _names.Add(box);
+        return box.TopLeft;
     }
 
     public static bool CanBeJumpedTo(MemePerson person)

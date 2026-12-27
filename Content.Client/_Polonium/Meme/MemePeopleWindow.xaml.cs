@@ -15,6 +15,7 @@ public sealed partial class MemePeopleWindow : FancyWindow
 
     public event Action<NetEntity>? OnJump;
 
+    private readonly Dictionary<NetEntity, (Button Button, Label Distance)> _rows = new Dictionary<NetEntity, (Button, Label)>();
     private MemePeopleState? _state;
     private NetEntity? _chosen;
 
@@ -33,92 +34,123 @@ public sealed partial class MemePeopleWindow : FancyWindow
 
     public void UpdateState(MemePeopleState state)
     {
-        var others = _state == null || !_state.People.Select(Listed).SequenceEqual(state.People.Select(Listed));
+        var rebuild = _state == null || !_state.People.Select(Listed).SequenceEqual(state.People.Select(Listed));
         _state = state;
         AttentionLabel.Text = Loc.GetString("meme-window-attention", ("amount", (int) state.Attention));
 
-        if (Chosen() is not { Current: false, Depth: MemeDepth.Deep })
-            _chosen = state.People.FirstOrDefault(person => !person.Current && person.Depth == MemeDepth.Deep)?.Entity;
+        // After a jump the chosen one is the host, with nowhere left to jump to.
+        if (Chosen() is null or { Current: true })
+        {
+            _chosen = state.People.Where(person => !person.Current && person.Depth == MemeDepth.Deep)
+                .OrderByDescending(MemeRadar.CanBeJumpedTo)
+                .FirstOrDefault()?.Entity;
+        }
 
-        Radar.Center = state.People.FirstOrDefault(person => person.Current)?.Name;
-        Radar.SetPeople(state.People.Where(person => !person.Current && person.Depth == MemeDepth.Deep));
+        var deep = state.People.Where(person => !person.Current && person.Depth == MemeDepth.Deep).ToList();
+        Radar.SetPeople(deep);
         Radar.Chosen = _chosen;
+        EmptyLabel.Visible = deep.Count == 0;
+        EmptyLabel.SetMessage(Loc.GetString("meme-people-window-radar-empty"));
 
-        if (others)
-            RebuildOthers();
+        if (rebuild)
+            RebuildPeople();
 
-        UpdateChosen();
+        foreach (var person in state.People)
+        {
+            if (!_rows.TryGetValue(person.Entity, out var row))
+                continue;
+
+            row.Button.Pressed = person.Entity == _chosen;
+            row.Distance.Text = Distance(person);
+        }
+
         UpdateButtons();
     }
 
     /// <summary>
-    /// What the list under the radar is made of. It isn't rebuilt while people only walk around.
+    /// What a row is made of. Walking around only changes the distance, which doesn't rebuild the list.
     /// </summary>
-    private static (NetEntity, string, MemeDepth, MemePersonState, bool, bool) Listed(MemePerson person)
+    private static (NetEntity, string, MemeDepth, MemePersonState, bool, int) Listed(MemePerson person)
     {
-        return (person.Entity, person.Name, person.Depth, person.State, person.Current, person.Offset != null);
+        return (person.Entity, person.Name, person.Depth, person.State, person.Current, person.Heard);
     }
 
-    private void RebuildOthers()
+    private void RebuildPeople()
     {
-        OtherList.RemoveAllChildren();
+        PersonList.RemoveAllChildren();
+        _rows.Clear();
+
         foreach (var person in _state!.People)
         {
-            if (person.Current)
+            var distance = new Label { StyleClasses = { "LabelSubText" }, MinWidth = 40, Align = Label.AlignMode.Right };
+            var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, HorizontalExpand = true };
+            row.AddChild(new Label { Text = person.Name, HorizontalExpand = true, ClipText = true });
+            row.AddChild(new Label { Text = Describe(person), StyleClasses = { "LabelSubText" }, Margin = new Thickness(6, 0) });
+            row.AddChild(distance);
+
+            var button = new Button
             {
-                AddLine("meme-people-window-host", person);
-            }
-            else if (person.Depth != MemeDepth.Deep)
-            {
-                AddLine("meme-people-window-shallow", person);
-            }
-            else if (person.Offset == null)
-            {
-                // Somewhere the radar doesn't reach, but still a head to jump to.
-                var button = new Button
-                {
-                    Text = Loc.GetString("meme-people-window-off-radar", ("name", person.Name), ("description", Describe(person))),
-                };
-                button.OnPressed += _ => Choose(person.Entity);
-                OtherList.AddChild(button);
-            }
+                ToggleMode = true,
+                HorizontalExpand = true,
+                StyleClasses = { "ButtonSquare" },
+                Children = { row },
+            };
+            button.OnPressed += _ => Choose(person.Entity);
+            PersonList.AddChild(button);
+            _rows[person.Entity] = (button, distance);
         }
     }
 
-    private void AddLine(string message, MemePerson person)
+    private string Describe(MemePerson person)
     {
-        var line = new RichTextLabel();
-        line.SetMessage(Loc.GetString(message, ("name", person.Name), ("description", Describe(person))));
-        OtherList.AddChild(line);
+        string stage;
+        if (person.Depth == MemeDepth.Deep)
+            stage = Loc.GetString("meme-people-stage-deep");
+        else if (person.Depth == MemeDepth.Light)
+            stage = Loc.GetString("meme-people-stage-light");
+        else if (person.Heard >= _state!.PhrasesToOpen)
+            stage = Loc.GetString("meme-people-stage-open");
+        else if (person.Heard > 0)
+            stage = Loc.GetString("meme-people-stage-heard", ("heard", person.Heard), ("phrases", _state.PhrasesToOpen));
+        else
+            stage = Loc.GetString("meme-people-stage-weak");
+
+        if (person.Current)
+            stage = Loc.GetString("meme-people-stage-host", ("stage", stage));
+
+        return person.State == MemePersonState.Awake
+            ? stage
+            : Loc.GetString("meme-people-stage-with-state",
+                ("stage", stage),
+                ("state", Loc.GetString($"meme-person-{person.State.ToString().ToLowerInvariant()}")));
+    }
+
+    private static string Distance(MemePerson person)
+    {
+        if (person.Current)
+            return string.Empty;
+
+        if (person.Offset is { } offset)
+            return Loc.GetString("meme-people-window-distance", ("distance", (int) MathF.Round(offset.Length())));
+
+        return person.Depth == MemeDepth.Deep
+            ? Loc.GetString("meme-people-window-off-radar")
+            : string.Empty;
     }
 
     private void Choose(NetEntity person)
     {
-        _chosen = person;
-        Radar.Chosen = person;
-        UpdateChosen();
+        // The row of the host is only there to be read.
+        if (_state?.People.Any(other => other.Entity == person && other.Current) != true)
+            _chosen = person;
+
+        Radar.Chosen = _chosen;
+        foreach (var (entity, row) in _rows)
+        {
+            row.Button.Pressed = entity == _chosen;
+        }
+
         UpdateButtons();
-    }
-
-    private void UpdateChosen()
-    {
-        string text;
-        if (Chosen() is not { } person)
-            text = Loc.GetString("meme-people-window-radar-empty");
-        else if (person.Offset is { } offset)
-            text = Loc.GetString("meme-people-window-distance", ("name", person.Name), ("description", Describe(person)), ("distance", (int) MathF.Round(offset.Length())));
-        else
-            text = Loc.GetString("meme-people-window-no-distance", ("name", person.Name), ("description", Describe(person)));
-
-        ChosenLabel.SetMessage(text);
-    }
-
-    private static string Describe(MemePerson person)
-    {
-        var depth = Loc.GetString(SharedMemeSystem.DepthName(person.Depth));
-        return person.State == MemePersonState.Awake
-            ? depth
-            : $"{depth}, {Loc.GetString($"meme-person-{person.State.ToString().ToLowerInvariant()}")}";
     }
 
     private MemePerson? Chosen()

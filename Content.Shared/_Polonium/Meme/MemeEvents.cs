@@ -181,16 +181,18 @@ public enum MemePersonState : byte
 }
 
 [Serializable, NetSerializable]
-public sealed record MemePerson(NetEntity Entity, string Name, MemeDepth Depth, MemePersonState State, bool Current, Vector2? Offset);
+public sealed record MemePerson(NetEntity Entity, string Name, MemeDepth Depth, MemePersonState State, bool Current, Vector2? Offset, int Heard);
 
 [Serializable, NetSerializable]
 public sealed class MemePeopleState(List<MemePerson> people,
     float attention,
     float jumpCost,
     TimeSpan nextJump,
-    bool silenced) : BoundUserInterfaceState
+    bool silenced,
+    int phrasesToOpen) : BoundUserInterfaceState
 {
     public readonly List<MemePerson> People = people;
+    public readonly int PhrasesToOpen = phrasesToOpen;
     public readonly float Attention = attention;
     public readonly float JumpCost = jumpCost;
     public readonly TimeSpan NextJump = nextJump;

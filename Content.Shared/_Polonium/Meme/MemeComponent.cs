@@ -173,7 +173,7 @@ public sealed partial class MemeComponent : Component
     /// Price of jumping to a deep trace, however far it is.
     /// </summary>
     [DataField]
-    public float JumpCost = 30f;
+    public float JumpCost = 10f;
 
     [DataField]
     public TimeSpan JumpInterval = TimeSpan.FromMinutes(1);

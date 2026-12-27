@@ -218,16 +218,15 @@ meme-mishear-bubble-enter = Enter, { $amount } NW
 meme-people-window-title = Twoi ludzie
 meme-people-window-ring = { $distance }
 meme-people-window-radar-empty = Poza nosicielem nie masz nikogo z zakorzenieniem, więc radar jest pusty.
-meme-people-window-host = Nosiciel: { $name }, { $description }.
-meme-people-window-distance =
-    { $name }: { $description }. Odległość: { $distance } { $distance ->
-        [one] kratka
-        [few] kratki
-       *[many] kratek
-    }.
-meme-people-window-no-distance = { $name }: { $description }. Poza zasięgiem radaru.
-meme-people-window-off-radar = { $name }, { $description }, poza radarem
-meme-people-window-shallow = { $name }: { $description }. Radar pokazuje dopiero zakorzenienie.
+meme-people-window-distance = { $distance } kr.
+meme-people-window-off-radar = daleko
+meme-people-stage-deep = zakorzenienie
+meme-people-stage-light = zmącenie
+meme-people-stage-weak = słaby ślad
+meme-people-stage-open = umysł otwarty
+meme-people-stage-heard = zdania { $heard }/{ $phrases }
+meme-people-stage-host = nosiciel, { $stage }
+meme-people-stage-with-state = { $stage }, { $state }
 meme-people-window-jump = Skocz do tej głowy ({ $cost } NW)
 meme-person-absent = nieobecny umysł
 meme-person-asleep = nieprzytomny umysł
