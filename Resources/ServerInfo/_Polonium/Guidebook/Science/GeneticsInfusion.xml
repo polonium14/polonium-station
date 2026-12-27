@@ -1,0 +1,30 @@
+<Document>
+# Infuzja genetyczna
+
+<Box>
+<GuideEntityEmbed Entity="DnaInfuser"/>
+</Box>
+
+Infuzer DNA zastępuje organ człowieka organem z cechami zwierzęcia. Zwierzę musi być martwe i znika podczas zabiegu. Płytkę maszyny odblokowuje technologia [bold]Infuzja genetyczna[/bold] (usługi cywilne, poziom 2).
+
+1. Przeciągnij na infuzer martwe zwierzę. Małe zwierzęta możesz włożyć z ręki.
+2. Przeciągnij osobę albo wejdź do środka sam (alternatywne kliknięcie).
+3. Uruchom maszynę. Zabieg trwa 4 sekundy i uszkadza komórki.
+
+Za każdym razem wymieniany jest jeden losowy organ z zestawu. Protez maszyna nie ruszy. Organ można wyciąć operacyjnie i przeszczepić komuś innemu, a jego cechy znikają razem z nim.
+
+## Zestawy
+
+Kilka organów tego samego rodzaju w jednym ciele daje premię.
+
+- [bold]Karp[/bold] (4 organy). Serce chroni przed zimnem, kły wzmacniają ciosy, a płuca działają bez powietrza, ale tlen powoli je zatruwa. Premia: pływanie w kosmosie i odporność na próżnię.
+- [bold]Szczur[/bold] (mysz lub szczurzy sługa, 4 organy). Oczy widzą w ciemności, serce przyspiesza, ale osłabia ciało, a żołądek jest ciągle głodny. Premia: przechodzenie przez stoły i inne przeszkody, na które da się wspiąć.
+- [bold]Karaluch[/bold] (4 organy). Pancerz chroni przed ciosami w plecy, wyrostek przed promieniowaniem, ale wątroba źle znosi trucizny. Premia: odporność na promieniowanie i prawie pełna na wybuchy.
+- [bold]Leniwiec[/bold] (poziom 2, 3 organy). Serce nie pozwala nikogo skrzywdzić, język milczy, a wątroba dobrze filtruje trucizny. Premia: brak potrzeby oddychania, odporność na próżnię, zimno i częściowo na gorąco.
+- [bold]Kot, pies, lis, jaszczurka i ćma[/bold]. Zmieniają tylko sposób mówienia.
+
+Infuzer zaczyna od poziomu 1. Na poziom 2 wchodzi, gdy ktoś w środku skompletuje zestaw poziomu 1.
+
+Nieznane albo zbyt dziwne DNA daje organy [bold]muchy[/bold]. Same są do niczego, ale cztery z nich chronią przed truciznami.
+
+</Document>

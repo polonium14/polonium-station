@@ -11,6 +11,8 @@
   recipes:
   - GeneticsConsoleCircuitboard
   - MedicalScannerMachineCircuitboard
+  - SmartFridgeGeneticsCircuitboard
+  - DnaInfuserMachineCircuitboard
 
 - type: latheRecipe
   id: GeneticsDisk
@@ -40,3 +42,13 @@
   parent: [ BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
   id: MedicalScannerMachineCircuitboard
   result: MedicalScannerMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
+  id: SmartFridgeGeneticsCircuitboard
+  result: SmartFridgeGeneticsCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
+  id: DnaInfuserMachineCircuitboard
+  result: DnaInfuserMachineCircuitboard

@@ -1,0 +1,119 @@
+- type: infusion
+  id: Carp
+  name: infusion-carp
+  sources:
+  - BaseMobCarp
+  organs:
+  - OrganInfusedCarpHeart
+  - OrganInfusedCarpLungLeft
+  - OrganInfusedCarpLungRight
+  - OrganInfusedCarpTongue
+  bonusOrgans: 4
+  bonusMessage: infusion-carp-bonus
+  effects:
+  - StatusEffectInfusionPressure
+  components:
+  - type: MovementAlwaysTouching
+
+- type: infusion
+  id: Rat
+  name: infusion-rat
+  sources:
+  - MobMouse
+  - MobRatServant
+  organs:
+  - OrganInfusedRatEyes
+  - OrganInfusedRatHeart
+  - OrganInfusedRatStomach
+  - OrganInfusedRatTongue
+  bonusOrgans: 4
+  bonusMessage: infusion-rat-bonus
+  components:
+  - type: IgnoreClimbables
+
+- type: infusion
+  id: Roach
+  name: infusion-roach
+  sources:
+  - MobCockroach
+  organs:
+  - OrganInfusedRoachHeart
+  - OrganInfusedRoachStomach
+  - OrganInfusedRoachLiver
+  - OrganInfusedRoachAppendix
+  bonusOrgans: 4
+  bonusMessage: infusion-roach-bonus
+  effects:
+  - StatusEffectInfusionRoachBonus
+  components:
+  - type: ExplosionResistance
+    damageCoefficient: 0.1
+
+- type: infusion
+  id: Sloth
+  name: infusion-sloth
+  sources:
+  - MobSloth
+  tier: 2
+  organs:
+  - OrganInfusedSlothHeart
+  - OrganInfusedSlothTongue
+  - OrganInfusedSlothLiver
+  bonusOrgans: 3
+  bonusMessage: infusion-sloth-bonus
+  effects:
+  - StatusEffectInfusionPressure
+  - StatusEffectInfusionSlothBonus
+  components:
+  - type: OxygenIntolerant
+
+- type: infusion
+  id: Fly
+  name: infusion-fly
+  organs:
+  - OrganInfusedFlyHeart
+  - OrganInfusedFlyStomach
+  - OrganInfusedFlyLiver
+  - OrganInfusedFlyTongue
+  bonusOrgans: 4
+  bonusMessage: infusion-fly-bonus
+  effects:
+  - StatusEffectInfusionFlyBonus
+
+- type: infusion
+  id: Cat
+  name: infusion-cat
+  sources:
+  - MobCat
+  tier: 0
+  organs:
+  - OrganInfusedCatTongue
+
+- type: infusion
+  id: Dog
+  name: infusion-dog
+  sources:
+  - MobCorgiBase
+  - MobCorgi
+  - MobFox
+  tier: 0
+  organs:
+  - OrganInfusedDogTongue
+
+- type: infusion
+  id: Lizard
+  name: infusion-lizard
+  sources:
+  - MobLizard
+  tier: 0
+  organs:
+  - OrganInfusedLizardTongue
+
+- type: infusion
+  id: Moth
+  name: infusion-moth
+  sources:
+  - MobMothroach
+  tier: 0
+  organs:
+  - OrganInfusedMothTongue

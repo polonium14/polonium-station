@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/blob/master/icons/obj/medical/organs/infuser_organs.dmi, added by tralezab in https://github.com/tgstation/tgstation/pull/71351, appendix by MrMelbert in https://github.com/tgstation/tgstation/pull/76393, eyes by SmArtKar in https://github.com/tgstation/tgstation/pull/89841",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "stomach"
+    },
+    {
+      "name": "tongue"
+    },
+    {
+      "name": "lungs"
+    },
+    {
+      "name": "lungs_meat"
+    },
+    {
+      "name": "eyes"
+    },
+    {
+      "name": "eyes_pupil"
+    },
+    {
+      "name": "eyes_sclera"
+    },
+    {
+      "name": "eyes_meat"
+    },
+    {
+      "name": "heart"
+    },
+    {
+      "name": "heart_meat"
+    },
+    {
+      "name": "liver"
+    },
+    {
+      "name": "liver_meat"
+    },
+    {
+      "name": "appendix"
+    },
+    {
+      "name": "appendix_insides"
+    }
+  ]
+}

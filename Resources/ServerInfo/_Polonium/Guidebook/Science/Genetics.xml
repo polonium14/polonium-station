@@ -43,6 +43,12 @@ Odkrytą mutację zapisz na dysku. Dysk mieści jedną, a jej nazwa pojawia się
 - [bold]aktywator[/bold], który budzi mutację uśpioną w DNA tej osoby i nie zwiększa niestabilności,
 - [bold]oczyszczacz[/bold], który usuwa mutację.
 
+Wstrzykiwacze i dyski można trzymać w lodówce genów, która sortuje je według mutacji.
+
+<Box>
+<GuideEntityEmbed Entity="SmartFridgeGenetics"/>
+</Box>
+
 ## Niestabilność
 
 Każda obca mutacja zmienia niestabilność. Silne moce ją podnoszą, a wady obniżają, więc na przykład ślepota zrobi miejsce na telekinezę. Mutacje z własnego DNA nic nie kosztują.
