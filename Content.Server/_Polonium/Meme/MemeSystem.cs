@@ -1,4 +1,5 @@
 using Content.Server._Polonium.Body;
+using Content.Server._Polonium.Objectives;
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
 using Content.Server.Singularity.Events;
@@ -80,6 +81,7 @@ public sealed partial class MemeSystem : SharedMemeSystem
         SubscribeLocalEvent<MemeActionComponent, MapInitEvent>(OnActionMapInit);
         SubscribeLocalEvent<MemeActionComponent, ActionPerformedEvent>(OnActionPerformed);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+        SubscribeLocalEvent<UnlistedAntagsEvent>(OnUnlistedAntags);
 
         InitializeHeads();
         InitializeBrain();
@@ -112,8 +114,13 @@ public sealed partial class MemeSystem : SharedMemeSystem
         if (session?.AttachedEntity is not { } uid || !TryComp<MemeComponent>(uid, out var comp))
             return false;
 
-        if (HasComp<HumanoidProfileComponent>(target) && _transform.InRange(uid, target, comp.PickRange))
+        if (!HasComp<HumanoidProfileComponent>(target))
+            return true;
+
+        if (_transform.InRange(uid, target, comp.PickRange))
             Click((uid, comp), target);
+        else if (comp.Host == null)
+            Warn(uid, "meme-first-host-far");
 
         return true;
     }
@@ -163,6 +170,7 @@ public sealed partial class MemeSystem : SharedMemeSystem
     /// </summary>
     private void OnRoundRestart(RoundRestartCleanupEvent args)
     {
+        _played.Clear();
         var query = AllEntityQuery<MemeComponent>();
         while (query.MoveNext(out var uid, out _))
         {

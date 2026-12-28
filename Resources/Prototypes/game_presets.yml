@@ -183,7 +183,7 @@
   name: death-match-title
   description: death-match-description
   maxPlayers: 15
-  showInVote: true
+  showInVote: false # Polonium: replaced by GunDeathmatch
   supportedMaps: DeathMatchMapPool
   rules:
     - DeathMatch31

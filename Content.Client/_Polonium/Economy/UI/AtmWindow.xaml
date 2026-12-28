@@ -48,10 +48,6 @@
 
             <!-- After the PIN -->
             <BoxContainer Name="AccountPanel" Orientation="Vertical" VerticalExpand="True" SeparationOverride="8">
-                <BoxContainer Orientation="Vertical">
-                    <Label Name="OwnerLabel" StyleClasses="BlankietHeading" ClipText="True"/>
-                    <Label Name="NumberLabel" StyleClasses="BlankietMuted"/>
-                </BoxContainer>
                 <economy:BankBalanceCard Name="Balance"/>
                 <Label Name="FrozenLabel" Text="{Loc 'atm-frozen'}" StyleClasses="BlankietNegative"/>
 

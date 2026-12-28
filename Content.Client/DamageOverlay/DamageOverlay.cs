@@ -15,6 +15,7 @@ namespace Content.Client.DamageOverlay;
 public sealed partial class DamageOverlay : Overlay
 {
     private static readonly ProtoId<ShaderPrototype> CircleMaskShader = "GradientCircleMask";
+    private static readonly ProtoId<ShaderPrototype> BloodEdgeShader = "PoloniumBloodEdge"; // Polonium
 
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
@@ -58,7 +59,7 @@ public sealed partial class DamageOverlay : Overlay
         IoCManager.InjectDependencies(this);
         _oxygenShader = _prototypeManager.Index(CircleMaskShader).InstanceUnique();
         _critShader = _prototypeManager.Index(CircleMaskShader).InstanceUnique();
-        _bruteShader = _prototypeManager.Index(CircleMaskShader).InstanceUnique();
+        _bruteShader = _prototypeManager.Index(BloodEdgeShader).InstanceUnique(); // Polonium: was a bright red circle
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -155,26 +156,9 @@ public sealed partial class DamageOverlay : Overlay
         // TODO: Lerping
         if (level > 0f && _oldCritLevel <= 0f)
         {
-            var pulseRate = 3f;
-            var adjustedTime = time * pulseRate;
-            float outerMaxLevel = 2.0f * distance;
-            float outerMinLevel = 0.8f * distance;
-            float innerMaxLevel = 0.6f * distance;
-            float innerMinLevel = 0.2f * distance;
-
-            var outerRadius = outerMaxLevel - level * (outerMaxLevel - outerMinLevel);
-            var innerRadius = innerMaxLevel - level * (innerMaxLevel - innerMinLevel);
-
-            var pulse = MathF.Max(0f, MathF.Sin(adjustedTime));
-
-            _bruteShader.SetParameter("time", pulse);
-            _bruteShader.SetParameter("color", new Vector3(1f, 0f, 0f));
-            _bruteShader.SetParameter("darknessAlphaOuter", 0.8f);
-
-            _bruteShader.SetParameter("outerCircleRadius", outerRadius);
-            _bruteShader.SetParameter("outerCircleMaxRadius", outerRadius + 0.2f * distance);
-            _bruteShader.SetParameter("innerCircleRadius", innerRadius);
-            _bruteShader.SetParameter("innerCircleMaxRadius", innerRadius + 0.02f * distance);
+            // Polonium: breathes slowly and only at the edges
+            _bruteShader.SetParameter("strength", level * (0.68f + 0.1f * MathF.Sin(time * 2.2f)));
+            _bruteShader.SetParameter("pixel", args.Viewport.RenderScale.X);
             handle.UseShader(_bruteShader);
             handle.DrawRect(viewport, Color.White);
         }

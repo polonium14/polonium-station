@@ -498,10 +498,13 @@ public sealed partial class PathfindingSystem
 
                                 // Do an AABB check first as it's probably faster, then do an actual point check.
                                 var intersects = false;
+                                var thin = false; // Polonium
 
                                 foreach (var proxy in fixture.Proxies)
                                 {
-                                    if (!proxy.AABB.Contains(localPos))
+                                    // Polonium: a fence in the middle of a tile fits between the points, so the paths went straight through it
+                                    thin = MathF.Min(proxy.AABB.Width, proxy.AABB.Height) < 1f / SubStep;
+                                    if (!(thin ? proxy.AABB.Enlarged(StepOffset) : proxy.AABB).Contains(localPos)) // Polonium: thin
                                         continue;
 
                                     intersects = true;
@@ -513,7 +516,7 @@ public sealed partial class PathfindingSystem
                                     continue;
                                 }
 
-                                if (!_fixtures.TestPoint(fixture.Shape, new Transform(xform.LocalPosition, xform.LocalRotation), localPos))
+                                if (!thin && !_fixtures.TestPoint(fixture.Shape, new Transform(xform.LocalPosition, xform.LocalRotation), localPos))
                                 {
                                     continue;
                                 }

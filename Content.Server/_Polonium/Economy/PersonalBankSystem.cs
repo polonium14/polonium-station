@@ -31,6 +31,7 @@ namespace Content.Server._Polonium.Economy;
 /// </summary>
 public sealed partial class PersonalBankSystem : EntitySystem
 {
+    [Dependency] private AccessReaderSystem _accessReader = default!;
     [Dependency] private BankCardSystem _bankCard = default!;
     [Dependency] private CargoSystem _cargo = default!;
     [Dependency] private GameTicker _gameTicker = default!;
@@ -52,6 +53,7 @@ public sealed partial class PersonalBankSystem : EntitySystem
     private readonly Dictionary<ProtoId<JobPrototype>, (int Amount, ProtoId<CargoAccountPrototype>? Account)> _salaries = new();
 
     private float _salaryMultiplier;
+    private int _minStartingBalance;
     private TimeSpan _pinLockout;
 
     /// <summary>
@@ -70,8 +72,10 @@ public sealed partial class PersonalBankSystem : EntitySystem
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
 
         Subs.CVar(_cfg, CCVars.EconomySalaryMultiplier, value => _salaryMultiplier = value, true);
+        Subs.CVar(_cfg, CCVars.EconomyMinStartingBalance, value => _minStartingBalance = value, true);
         Subs.CVar(_cfg, CCVars.EconomyPinLockout, value => _pinLockout = TimeSpan.FromMinutes(value), true);
 
+        InitializeDepartments();
         LoadSalaries();
     }
 
@@ -136,7 +140,8 @@ public sealed partial class PersonalBankSystem : EntitySystem
     }
 
     /// <summary>
-    /// Opens a new account with one salary as the starting balance and links it to the card.
+    /// Opens a new account with one salary as the starting balance, but no less than
+    /// <c>economy.min_starting_balance</c>, and links it to the card.
     /// </summary>
     /// <param name="station">Station whose bank keeps the account.</param>
     /// <param name="ownerName">Character name shown to people sending transfers.</param>
@@ -164,7 +169,7 @@ public sealed partial class PersonalBankSystem : EntitySystem
         };
 
         station.Comp.Accounts[account.Number] = account;
-        account.Balance = GetSalary(account).Amount;
+        account.Balance = Math.Max(GetSalary(account).Amount, (int) Math.Round(_minStartingBalance * _salaryMultiplier));
         AddHistory(station, account, PersonalBankTransactionKind.Opened, account.Balance);
 
         if (card is { } cardUid)
@@ -241,6 +246,22 @@ public sealed partial class PersonalBankSystem : EntitySystem
         return TryComp<BankCardComponent>(card, out var bankCard)
                && TryGetAccount(bankCard.AccountNumber, out station, out account)
                && account.Card == card;
+    }
+
+    /// <summary>
+    /// Accounts of every ID card the user carries. Any of them counts as their own, so nobody pays themselves
+    /// with a second card in their pocket.
+    /// </summary>
+    public HashSet<int> GetCarriedAccounts(EntityUid holder)
+    {
+        var own = new HashSet<int>();
+        foreach (var item in _accessReader.FindPotentialAccessItems(holder))
+        {
+            if (_idCard.TryGetIdCard(item, out var card) && TryGetCardAccount(card.Value, out _, out var account))
+                own.Add(account.Number);
+        }
+
+        return own;
     }
 
     /// <summary>
@@ -566,15 +587,20 @@ public sealed partial class PersonalBankSystem : EntitySystem
         string? counterparty = null,
         int percent = 100)
     {
-        account.History.Add(new PersonalBankTransaction(_gameTicker.RoundDuration(), kind, amount, counterparty, percent));
+        var transaction = new PersonalBankTransaction(_gameTicker.RoundDuration(), kind, amount, counterparty, percent);
+        account.History.Add(transaction);
         if (account.History.Count > station.Comp.HistoryLength)
             account.History.RemoveRange(0, account.History.Count - station.Comp.HistoryLength);
 
         _changedAccounts.Add(account.Number);
+
+        var ev = new PersonalBankTransactionAddedEvent(account, transaction);
+        RaiseLocalEvent(ref ev);
     }
 
     /// <summary>
-    /// Sets the multiplier of the owner's salary. Salaries paid by Central Command, and jobs without one, are fixed.
+    /// Sets the multiplier of the owner's salary. Jobs without a salary are fixed. A salary Central Command pays
+    /// itself, such as the Captain's, is changed only on an admin console, which the console checks.
     /// </summary>
     /// <param name="changedBy">Name of whoever changed it, for the account's history.</param>
     public PersonalBankResult TrySetSalaryMultiplier(Entity<PersonalBankComponent> station,
@@ -583,7 +609,7 @@ public sealed partial class PersonalBankSystem : EntitySystem
         string changedBy,
         EntityUid user)
     {
-        if (GetSalary(account).Account == null)
+        if (GetBaseSalary(account).Amount <= 0)
             return PersonalBankResult.FixedSalary;
 
         account.SalaryMultiplier = multiplier;
@@ -686,6 +712,8 @@ public sealed partial class PersonalBankSystem : EntitySystem
             PersonalBankResult.FixedSalary => "nanobank-error-fixed-salary",
             PersonalBankResult.AdvanceOutstanding => "nanobank-error-advance-outstanding",
             PersonalBankResult.DepartmentShort => "nanobank-error-department-short",
+            PersonalBankResult.BonusLimit => "nanobank-error-bonus-limit",
+            PersonalBankResult.NotInDepartment => "nanobank-error-not-in-department",
             _ => "nanobank-error-unknown",
         };
     }
@@ -750,6 +778,16 @@ public enum PersonalBankResult : byte
     /// The department has too little money for the advance.
     /// </summary>
     DepartmentShort,
+
+    /// <summary>
+    /// The department already paid as much in bonuses and contracts as it may in this pay cycle.
+    /// </summary>
+    BonusLimit,
+
+    /// <summary>
+    /// The account doesn't belong to the department.
+    /// </summary>
+    NotInDepartment,
 }
 
 /// <summary>
@@ -764,3 +802,9 @@ public readonly record struct PersonalBankAccountsChangedEvent(IReadOnlySet<int>
 /// </summary>
 [ByRefEvent]
 public readonly record struct PersonalBankPinResetEvent(int AccountNumber);
+
+/// <summary>
+/// Raised broadcast right after an entry is added to an account's history, so the owner can be told about it.
+/// </summary>
+[ByRefEvent]
+public readonly record struct PersonalBankTransactionAddedEvent(PersonalBankAccount Account, PersonalBankTransaction Transaction);

@@ -45,8 +45,8 @@ public sealed partial class StatusIconSystem : SharedStatusIconSystem
 
     private void UpdateOverlayVisible()
     {
-        if (_overlay.RemoveOverlay<StatusIconOverlay>())
-            return;
+        // Polonium: no return here, a replay sets the same values again while it loads and that hid the icons
+        _overlay.RemoveOverlay<StatusIconOverlay>();
 
         if (_globalEnabled && _localEnabled)
             _overlay.AddOverlay(new StatusIconOverlay());

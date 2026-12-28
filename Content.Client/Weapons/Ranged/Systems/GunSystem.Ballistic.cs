@@ -10,7 +10,16 @@ public sealed partial class GunSystem
     {
         base.InitializeBallistic();
         SubscribeLocalEvent<BallisticAmmoProviderComponent, UpdateAmmoCounterEvent>(OnBallisticAmmoCount);
+        SubscribeLocalEvent<BallisticAmmoProviderComponent, AfterAutoHandleStateEvent>(OnBallisticState); // Polonium
     }
+
+    // Polonium start
+    private void OnBallisticState(Entity<BallisticAmmoProviderComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        UpdateAmmoCount(ent, prediction: true);
+        UpdateAmmoCount(Transform(ent).ParentUid, prediction: true); // the gun, if this is its magazine
+    }
+    // Polonium end
 
     private void OnBallisticAmmoCount(Entity<BallisticAmmoProviderComponent> ent, ref UpdateAmmoCounterEvent args)
     {

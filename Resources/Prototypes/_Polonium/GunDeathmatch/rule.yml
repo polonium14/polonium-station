@@ -1,0 +1,173 @@
+- type: entity
+  parent: BaseGameRule
+  id: GunDeathmatch
+  components:
+  - type: GunDeathmatchMatch
+    ladder: GunDeathmatchRange
+  - type: GunDeathmatchRule
+    gear: GunDeathmatchGear
+    damageModifiers: GunDeathmatch
+    removedComponents:
+    - Barotrauma
+    - Respirator
+    - Strippable
+    - Satiation
+    - Flight
+    - IgniteOnHeatDamage
+    - JumpAbility
+    - PassiveDamage
+    bodyComponents:
+    - type: MobThresholds
+      thresholds:
+        0: Alive
+        100: Dead
+    - type: MovementSpeedModifier
+    - type: Sprinter
+    - type: Stamina
+    - type: SlowOnDamage
+      speedModifierThresholds:
+        60: 0.7
+        80: 0.5
+    - type: ExplosionResistance
+      damageCoefficient: 0.72
+    fighters:
+      dm01-entryway: 10
+      Poligon: 12
+    vest: PickupGunDeathmatchVest
+    vestSound:
+      path: /Audio/Effects/teleport_arrival.ogg
+    botNames: GunDeathmatchBotNames
+    botComponents:
+    - type: InputMover
+    - type: MobMover
+    - type: HTN
+      rootTask:
+        task: GunDeathmatchBotCompound
+      blackboard:
+        NavInteract: !type:Bool
+          true
+        NavClimb: !type:Bool
+          true
+        VisionRadius: !type:Single
+          14
+        AggroVisionRadius: !type:Single
+          14
+        IdleRange: !type:Single
+          25
+        MinimumIdleTime: !type:Single
+          0.05
+        MaximumIdleTime: !type:Single
+          0.3
+    killSound:
+      path: /Audio/Effects/Cargo/ping.ogg
+      params:
+        volume: -6
+    levelUpSound:
+      path: /Audio/Machines/high_tech_confirm.ogg
+      params:
+        volume: -8
+    levelLostSound:
+      path: /Audio/Machines/buzz-two.ogg
+      params:
+        volume: -10
+    announcementSound:
+      path: /Audio/Misc/notice1.ogg
+      params:
+        volume: -6
+    victorySound:
+      path: /Audio/Weapons/boxingbell.ogg
+      params:
+        volume: -6
+
+- type: gamePreset
+  id: GunDeathmatch
+  alias:
+  - gundeathmatch
+  - gundm
+  - gungame
+  name: gun-deathmatch-title
+  description: gun-deathmatch-description
+  minPlayers: 1
+  maxPlayers: 14
+  showInVote: false
+  supportedMaps: GunDeathmatchMapPool
+  rules:
+  - GunDeathmatch
+
+- type: entity
+  parent: GunDeathmatch
+  id: GunDeathmatchTeams
+  components:
+  - type: GunDeathmatchRule
+    teams:
+    - GunDeathmatchSyndicate
+    - GunDeathmatchJsr
+    fighters:
+      Poligon: 12
+
+- type: gunDeathmatchTeam
+  id: GunDeathmatchSyndicate
+  name: gun-deathmatch-team-syndicate
+  color: "#E8636F"
+  mark: team-syndicate
+
+- type: gunDeathmatchTeam
+  id: GunDeathmatchJsr
+  name: gun-deathmatch-team-jsr
+  color: "#6FA0F0"
+  mark: team-jsr
+  gear: GunDeathmatchJsrGear
+
+- type: gamePreset
+  id: GunDeathmatchTeams
+  alias:
+  - gundeathmatchteams
+  - gundmteams
+  - teamgungame
+  name: gun-deathmatch-teams-title
+  description: gun-deathmatch-teams-description
+  minPlayers: 1
+  maxPlayers: 26
+  showInVote: false
+  supportedMaps: GunDeathmatchTeamsMapPool
+  rules:
+  - GunDeathmatchTeams
+
+- type: gameMapPool
+  id: GunDeathmatchTeamsMapPool
+  maps:
+  - Poligon
+
+- type: gameMapPool
+  id: GunDeathmatchMapPool
+  maps:
+  - dm01-entryway
+  - Poligon
+
+- type: damageModifierSet
+  id: GunDeathmatch
+  coefficients:
+    Piercing: 0.7
+    Heat: 0.8
+
+- type: entity
+  parent: BaseAction
+  id: ActionGunDeathmatchReload
+  name: Reload
+  description: Fill the weapon up again. It also happens by itself once the weapon is empty.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    useDelay: 0.5
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/gun_deathmatch.rsi
+    layers:
+    - state: reload
+  - type: InstantAction
+    event: !type:GunDeathmatchReloadActionEvent
+
+- type: entity
+  parent: ActionJumpBoost
+  id: ActionGunDeathmatchDash
+  name: Dash
+  description: Leap four tiles in the direction you are facing.

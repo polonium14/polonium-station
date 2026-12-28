@@ -1,0 +1,10 @@
+- type: entity
+  parent: [ ClothingHeadBase, BaseCentcommContraband ]
+  id: ClothingHeadCapCentcomNaval
+  name: CentComm peaked cap
+  description: A cap worn by the higher ranks of Central Command.
+  components:
+  - type: Sprite
+    sprite: _Corvax/Clothing/Head/Hats/centcom_naval_cap.rsi
+  - type: Clothing
+    sprite: _Corvax/Clothing/Head/Hats/centcom_naval_cap.rsi

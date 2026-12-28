@@ -20,6 +20,7 @@ public sealed partial class GunSystem
     private const float TailMsPerTile = BeamMsPerTile / 2f;
     private const float FlashFadeMs = 100f;
     private const float BeamWidth = 1f;
+    private const float MinBeamLength = 0.05f; // Polonium: the engine refuses shorter ones, point blank the flashes cover the path
     private const float LightRiseMs = 20f;
     private const float LightFadeMs = 250f;
 
@@ -42,7 +43,7 @@ public sealed partial class GunSystem
             if (ev.MuzzleFlash != null)
                 RenderFlash(origin.Offset(direction / 2), ev.Angle, ev.MuzzleFlash, 1f, false, false, length, 0f);
 
-            if (ev.TravelFlash != null)
+            if (ev.TravelFlash != null && travelDistance >= MinBeamLength)
                 RenderFlash(travel, ev.Angle, ev.TravelFlash, travelDistance, true, false, length, 0f);
         }
 
@@ -208,7 +209,7 @@ public sealed partial class GunSystem
     /// </summary>
     private float RenderTail(EntityCoordinates coords, Angle angle, SpriteSpecifier sprite, float distance)
     {
-        if (distance <= 0f || sprite is not SpriteSpecifier.Rsi rsi || !TrySpawnBeamEffect(coords, angle, rsi, out var ent))
+        if (distance < MinBeamLength || sprite is not SpriteSpecifier.Rsi rsi || !TrySpawnBeamEffect(coords, angle, rsi, out var ent))
             return 0f;
 
         var time = distance * TailMsPerTile;

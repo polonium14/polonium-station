@@ -3,6 +3,8 @@
   id: BaseAntagSpecifier
   jobBlacklist:
   - CentralCommandOfficial
+  - CentralCommandInspector # Polonium: inspector shuttle roles
+  - CentralCommandBodyguard # Polonium
   - DeathSquad
   - ERTLeader
   - ERTChaplain

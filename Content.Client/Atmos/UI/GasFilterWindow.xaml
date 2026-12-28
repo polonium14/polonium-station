@@ -12,6 +12,13 @@
             <LineEdit Name="FilterTransferRateInput" MinSize="70 0" />
             <Button Name="SetFilterRate" Text="{Loc comp-gas-filter-ui-filter-set-rate}" Disabled="True"/>
         </BoxContainer>
+        <!-- Polonium start -->
+        <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+            <Label Text="{Loc gas-filter-overflow-label}" Margin="0 0 5 0"/>
+            <Button Name="PassOthersButton" Text="{Loc gas-filter-overflow-pass-others}" ToolTip="{Loc gas-filter-overflow-pass-others-tooltip}" ToggleMode="True" StyleClasses="OpenRight"/>
+            <Button Name="StopAllButton" Text="{Loc gas-filter-overflow-stop-all}" ToolTip="{Loc gas-filter-overflow-stop-all-tooltip}" ToggleMode="True" StyleClasses="OpenLeft"/>
+        </BoxContainer>
+        <!-- Polonium end -->
         <BoxContainer Orientation="Vertical" VerticalExpand="True">
             <Label Text="{Loc comp-gas-filter-ui-filter-gas-select}" />
             <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 0 0 5">

@@ -37,6 +37,12 @@ public sealed partial class VotingOnEventsSystem : EntitySystem
         if (!_cfg.GetCVar(enabledCVar))
             return;
 
+        // Polonium: a mode may have asked the players about the next round already
+        var attempt = new Content.Server._Polonium.Voting.AutomaticVoteAttemptEvent(type);
+        RaiseLocalEvent(ref attempt);
+        if (attempt.Cancelled)
+            return;
+
         if (_voteManager.ActiveVotes.All(v => !v.Type.Equals(type)))
         {
             _voteManager.CreateStandardVote(null, type);

@@ -15,6 +15,7 @@ public sealed partial class MemePeopleWindow : FancyWindow
 
     public event Action<NetEntity>? OnJump;
 
+    private readonly Dictionary<NetEntity, (Button Button, Label Distance)> _rows = new Dictionary<NetEntity, (Button, Label)>();
     private MemePeopleState? _state;
     private NetEntity? _chosen;
 
@@ -23,6 +24,7 @@ public sealed partial class MemePeopleWindow : FancyWindow
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
 
+        Radar.OnPick += Choose;
         JumpButton.OnPressed += _ =>
         {
             if (_chosen is { } person)
@@ -32,58 +34,123 @@ public sealed partial class MemePeopleWindow : FancyWindow
 
     public void UpdateState(MemePeopleState state)
     {
-        var people = _state == null || !_state.People.SequenceEqual(state.People);
+        var rebuild = _state == null || !_state.People.Select(Listed).SequenceEqual(state.People.Select(Listed));
         _state = state;
         AttentionLabel.Text = Loc.GetString("meme-window-attention", ("amount", (int) state.Attention));
 
-        if (people)
+        // After a jump the chosen one is the host, with nowhere left to jump to.
+        if (Chosen() is null or { Current: true })
+        {
+            _chosen = state.People.Where(person => !person.Current && person.Depth == MemeDepth.Deep)
+                .OrderByDescending(MemeRadar.CanBeJumpedTo)
+                .FirstOrDefault()?.Entity;
+        }
+
+        var deep = state.People.Where(person => !person.Current && person.Depth == MemeDepth.Deep).ToList();
+        Radar.SetPeople(deep);
+        Radar.Chosen = _chosen;
+        EmptyLabel.Visible = deep.Count == 0;
+        EmptyLabel.SetMessage(Loc.GetString("meme-people-window-radar-empty"));
+
+        if (rebuild)
             RebuildPeople();
 
+        foreach (var person in state.People)
+        {
+            if (!_rows.TryGetValue(person.Entity, out var row))
+                continue;
+
+            row.Button.Pressed = person.Entity == _chosen;
+            row.Distance.Text = Distance(person);
+        }
+
         UpdateButtons();
+    }
+
+    /// <summary>
+    /// What a row is made of. Walking around only changes the distance, which doesn't rebuild the list.
+    /// </summary>
+    private static (NetEntity, string, MemeDepth, MemePersonState, bool, int) Listed(MemePerson person)
+    {
+        return (person.Entity, person.Name, person.Depth, person.State, person.Current, person.Heard);
     }
 
     private void RebuildPeople()
     {
         PersonList.RemoveAllChildren();
-        if (Chosen() == null)
-            _chosen = _state!.People.FirstOrDefault()?.Entity;
+        _rows.Clear();
 
-        var group = new ButtonGroup();
         foreach (var person in _state!.People)
         {
+            var distance = new Label { StyleClasses = { "LabelSubText" }, MinWidth = 40, Align = Label.AlignMode.Right };
             var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, HorizontalExpand = true };
             row.AddChild(new Label { Text = person.Name, HorizontalExpand = true, ClipText = true });
-            row.AddChild(new Label { Text = Describe(person), StyleClasses = { "LabelSubText" } });
+            row.AddChild(new Label { Text = Describe(person), StyleClasses = { "LabelSubText" }, Margin = new Thickness(6, 0) });
+            row.AddChild(distance);
 
             var button = new Button
             {
                 ToggleMode = true,
-                Group = group,
-                Pressed = person.Entity == _chosen,
                 HorizontalExpand = true,
                 StyleClasses = { "ButtonSquare" },
                 Children = { row },
             };
-            button.OnPressed += _ =>
-            {
-                _chosen = person.Entity;
-                UpdateButtons();
-            };
+            button.OnPressed += _ => Choose(person.Entity);
             PersonList.AddChild(button);
+            _rows[person.Entity] = (button, distance);
         }
     }
 
-    private static string Describe(MemePerson person)
+    private string Describe(MemePerson person)
     {
-        var parts = new List<string>();
+        string stage;
+        if (person.Depth == MemeDepth.Deep)
+            stage = Loc.GetString("meme-people-stage-deep");
+        else if (person.Depth == MemeDepth.Light)
+            stage = Loc.GetString("meme-people-stage-light");
+        else if (person.Heard >= _state!.PhrasesToOpen)
+            stage = Loc.GetString("meme-people-stage-open");
+        else if (person.Heard > 0)
+            stage = Loc.GetString("meme-people-stage-heard", ("heard", person.Heard), ("phrases", _state.PhrasesToOpen));
+        else
+            stage = Loc.GetString("meme-people-stage-weak");
+
         if (person.Current)
-            parts.Add(Loc.GetString("meme-people-window-current"));
+            stage = Loc.GetString("meme-people-stage-host", ("stage", stage));
 
-        parts.Add(Loc.GetString(SharedMemeSystem.DepthName(person.Depth)));
-        if (person.State != MemePersonState.Awake)
-            parts.Add(Loc.GetString($"meme-person-{person.State.ToString().ToLowerInvariant()}"));
+        return person.State == MemePersonState.Awake
+            ? stage
+            : Loc.GetString("meme-people-stage-with-state",
+                ("stage", stage),
+                ("state", Loc.GetString($"meme-person-{person.State.ToString().ToLowerInvariant()}")));
+    }
 
-        return string.Join(", ", parts);
+    private static string Distance(MemePerson person)
+    {
+        if (person.Current)
+            return string.Empty;
+
+        if (person.Offset is { } offset)
+            return Loc.GetString("meme-people-window-distance", ("distance", (int) MathF.Round(offset.Length())));
+
+        return person.Depth == MemeDepth.Deep
+            ? Loc.GetString("meme-people-window-off-radar")
+            : string.Empty;
+    }
+
+    private void Choose(NetEntity person)
+    {
+        // The row of the host is only there to be read.
+        if (_state?.People.Any(other => other.Entity == person && other.Current) != true)
+            _chosen = person;
+
+        Radar.Chosen = _chosen;
+        foreach (var (entity, row) in _rows)
+        {
+            row.Button.Pressed = entity == _chosen;
+        }
+
+        UpdateButtons();
     }
 
     private MemePerson? Chosen()
@@ -111,6 +178,6 @@ public sealed partial class MemePeopleWindow : FancyWindow
                               || _state.Silenced
                               || _state.Attention < _state.JumpCost
                               || chosen is not { Current: false, Depth: MemeDepth.Deep }
-                              || chosen.State is MemePersonState.Dead or MemePersonState.Bodiless or MemePersonState.Shielded or MemePersonState.Medicated;
+                              || !MemeRadar.CanBeJumpedTo(chosen);
     }
 }

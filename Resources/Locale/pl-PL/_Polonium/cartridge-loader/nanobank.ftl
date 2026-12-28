@@ -9,8 +9,6 @@ nanobank-transfer-button = Wyślij
 nanobank-tab-account = Konto
 nanobank-tab-shop = Zakupy
 
-nanobank-login-header = Logowanie
-nanobank-login-account = Konto { $number }
 nanobank-login-button = Zaloguj się
 nanobank-login-attempts = Pozostałe próby do blokady: { $attempts }
 nanobank-login-locked = Zablokowane do { $time }.
@@ -41,7 +39,7 @@ nanobank-cash-hint = Gotówkę wypłacasz i wpłacasz w bankomacie.
 nanobank-shop-hint = Skrzynię przywiezie Cargo. Bez zwrotów.
 nanobank-shop-search-placeholder = Szukaj
 nanobank-shop-category-all = Wszystkie
-nanobank-shop-price = { $price } spesos
+nanobank-currency = spesos
 nanobank-shop-empty = Nic nie pasuje do wyszukiwania.
 nanobank-shop-reason-placeholder = Powód (opcjonalnie)
 nanobank-shop-pay-button = Zapłać { $price } spesos
@@ -103,3 +101,12 @@ nanobank-error-fixed-salary = Tę pensję ustala Centralne Dowództwo.
 nanobank-error-advance-outstanding = Poprzednia zaliczka nie jest jeszcze spłacona.
 nanobank-error-department-short = Dział ma na to za mało pieniędzy.
 nanobank-error-unknown = Operacja się nie powiodła.
+
+nanobank-notification-transfer-in = Przelew przychodzący: +{ $amount } spesos od { $counterparty }.
+nanobank-notification-salary = { $percent ->
+    [100] Wypłata: +{ $amount } spesos ({ $counterparty }).
+    *[other] Wypłata: +{ $amount } spesos ({ $counterparty }, { $percent }% pensji).
+}
+nanobank-notification-bonus = Premia: +{ $amount } spesos od { $counterparty }.
+nanobank-notification-contract-reward = Nagroda za zlecenie „{ $counterparty }”: +{ $amount } spesos.
+nanobank-notification-card-sale = Płatność kartą: +{ $amount } spesos od { $counterparty }.

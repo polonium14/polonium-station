@@ -9,6 +9,6 @@
     FoodSnackDanDanNoodles: 3
     PairedChopsticks: 3
   contrabandInventory:
-    FoodBakedDumplings: 2
-    FoodSoupMiso: 2
+    FoodBakedDumplingsVended: 2 # Polonium: copy with a fixed cargo price, the cooked one sells for its reagents
+    FoodSoupMisoVended: 2 # Polonium: copy with a fixed cargo price, the cooked one sells for its reagents
 # rice?

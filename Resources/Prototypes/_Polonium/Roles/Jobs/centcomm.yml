@@ -1,0 +1,110 @@
+- type: playTimeTracker
+  id: JobCentralCommandInspector
+
+- type: playTimeTracker
+  id: JobCentralCommandBodyguard
+
+- type: job
+  id: CentralCommandInspector
+  name: job-name-centcomm-inspector
+  description: job-description-centcomm-inspector
+  playTimeTracker: JobCentralCommandInspector
+  setPreference: false
+  startingGear: CentralCommandInspectorGear
+  icon: JobIconNanotrasen
+  supervisors: job-supervisors-central-commanders
+  accessGroups:
+  - AllAccess
+  access:
+  - CentralCommand
+  special:
+  - !type:AddImplantSpecial
+    implants: [ MindShieldImplant, DeathRattleImplantCentcomm ]
+
+- type: startingGear
+  id: CentralCommandInspectorGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorGrey
+    shoes: ClothingShoesColorBlack
+    ears: ClothingHeadsetAltCentCom
+    id: CentcomInspectorPDA
+
+# A loadout and not starting gear: the survival kit of the species is equipped before the starting gear and needs a place.
+- type: loadout
+  id: CentralCommandInspectorBase
+  equipment:
+    back: ClothingBackpackCentComm
+
+- type: loadoutGroup
+  id: CentralCommandInspectorBase
+  name: loadout-group-centcomm-base
+  hidden: true
+  loadouts:
+  - CentralCommandInspectorBase
+
+- type: roleLoadout
+  id: JobCentralCommandInspector
+  groups:
+  - CentralCommandInspectorBase
+  - Survival
+  - GroupSpeciesBreathTool
+  - GroupTankHarness
+  - GroupBreathToolDecapoid
+
+- type: job
+  id: CentralCommandBodyguard
+  name: job-name-centcomm-bodyguard
+  description: job-description-centcomm-bodyguard
+  playTimeTracker: JobCentralCommandBodyguard
+  setPreference: false
+  startingGear: CentralCommandBodyguardGear
+  icon: JobIconERTSecurity
+  supervisors: job-supervisors-centcomm-inspector
+  accessGroups:
+  - AllAccess
+  access:
+  - CentralCommand
+  special:
+  - !type:AddImplantSpecial
+    implants: [ MindShieldImplant, DeathRattleImplantCentcomm ]
+
+- type: startingGear
+  id: CentralCommandBodyguardGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCentcomBodyguard
+    head: ClothingHeadHatCentcomBodyguard
+    eyes: ClothingEyesGlassesSecurity
+    gloves: ClothingHandsGlovesCombat
+    shoes: ClothingShoesBootsCombatFilled
+    ears: ClothingHeadsetAltCentCom
+    belt: ClothingBeltSecurityFilled
+    id: CentcomBodyguardPDA
+  inhand:
+  - WeaponSubMachineGunGlauberyt
+  storage:
+    back:
+    - MagazinePistolSubMachineGun
+    - MagazinePistolSubMachineGun
+    - MedkitFilled
+    - FlashlightSeclite
+
+- type: loadout
+  id: CentralCommandBodyguardBase
+  equipment:
+    back: ClothingBackpackERTLeader
+    outerClothing: ClothingOuterArmorCentcomBodyguard
+
+- type: loadoutGroup
+  id: CentralCommandBodyguardBase
+  name: loadout-group-centcomm-base
+  hidden: true
+  loadouts:
+  - CentralCommandBodyguardBase
+
+- type: roleLoadout
+  id: JobCentralCommandBodyguard
+  groups:
+  - CentralCommandBodyguardBase
+  - SurvivalSecurity
+  - GroupSpeciesBreathTool
+  - GroupBreathToolDecapoid

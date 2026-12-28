@@ -144,6 +144,8 @@
   id: FoodBakedBunHoney
   description: A sticky pastry bun glazed with honey.
   components:
+  - type: FixedCargoPrice # Polonium: contraband in the paid Discount Dan machine for 10, cargo would pay 20 for its nutriment
+    price: 8
   - type: Sprite
     state: bun-honey
   - type: Tag
