@@ -39,11 +39,6 @@
 
 - type: latheRecipe
   parent: BasePdaAppRecipe
-  id: WantedListCartridge
-  result: WantedListCartridge
-
-- type: latheRecipe
-  parent: BasePdaAppRecipe
   id: FinesCartridge
   result: FinesCartridge
 
@@ -89,8 +84,7 @@
 
 - type: latheRecipePack
   id: PdaAppsSecurityStatic
-  recipes:
-  - WantedListCartridge
+  recipes: # no WantedListCartridge, because stealing it is a thief objective
   - FinesCartridge
   - LogProbeCartridge
 
