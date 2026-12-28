@@ -33,7 +33,7 @@ Sklep udostępnia to, co ma w środku serwer aplikacji na stacji. Bez prądu alb
 - Kartridż do serwera może włożyć każdy.
 - Kierownik Badań i Kierownik Personelu ustawiają w serwerze, jakie dostępy pozwalają pobrać aplikację, i wyjmują kartridże. Wystarczy jeden z zaznaczonych dostępów.
 - Wyjęcie kartridża usuwa aplikację ze sklepu, ale nie z PDA, które już ją mają.
-- Zniszczony serwer wyrzuca kartridże na podłogę. Nowy budujesz z płytki i jest on pusty.
+- Zniszczony serwer wyrzuca kartridże na podłogę. Płytkę do nowego zamówisz w Logistyce. Zbudowany serwer jest pusty, więc trzeba włożyć do niego kartridże.
 
 ## Kartridże
 Kartridż włożony do PDA działa od razu, a jego aplikację można też zainstalować. Nie wymaga to dostępu ani serwera.
