@@ -10,6 +10,8 @@ namespace Content.Client.PDA
     [GenerateTypedNameReferences]
     public sealed partial class PdaMenu : PdaWindow
     {
+        // Polonium: the clipboard, clock and alert level moved to PdaHomeScreen
+
         public const int HomeView = 0;
         public const int ProgramListView = 1;
         public const int SettingsView = 2;
@@ -74,7 +76,7 @@ namespace Content.Client.PDA
                 ToHomeScreen();
             };
 
-            HomeScreen.OnProgramPressed += uid => OnProgramItemPressed?.Invoke(uid); // Polonium
+            HomeScreen.OnProgramPressed += uid => OnProgramItemPressed?.Invoke(uid); // Polonium: replaces the labels that copied their text
 
             HideAllViews();
             ToHomeScreen();

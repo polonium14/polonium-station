@@ -22,7 +22,7 @@ namespace Content.Server._Polonium.PdaApps;
 /// <summary>
 /// Handles the machine that PDAs download programs from: its cartridges and the access they need.
 /// </summary>
-public sealed partial class PdaAppServerSystem : EntitySystem
+public sealed partial class PdaAppServerSystem : SharedPdaAppServerSystem
 {
     [Dependency] private AccessReaderSystem _accessReader = default!;
     [Dependency] private IPrototypeManager _proto = default!;

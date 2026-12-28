@@ -7,7 +7,7 @@ namespace Content.Shared._Polonium.PdaApps;
 /// A cartridge whose program takes up PDA memory and can be offered by a PDA app server.
 /// Programs without this component take no memory and can't be put into the server.
 /// </summary>
-[RegisterComponent]
+[RegisterComponent, Access(typeof(SharedPdaAppServerSystem))]
 public sealed partial class PdaAppComponent : Component
 {
     /// <summary>

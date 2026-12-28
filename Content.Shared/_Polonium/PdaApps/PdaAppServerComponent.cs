@@ -9,7 +9,7 @@ namespace Content.Shared._Polonium.PdaApps;
 /// A machine that holds program cartridges and lets every PDA on its station download their programs.
 /// Its access reader decides who can take cartridges out and change who can download what.
 /// </summary>
-[RegisterComponent]
+[RegisterComponent, Access(typeof(SharedPdaAppServerSystem))]
 public sealed partial class PdaAppServerComponent : Component
 {
     public const string ContainerId = "app-cartridges";

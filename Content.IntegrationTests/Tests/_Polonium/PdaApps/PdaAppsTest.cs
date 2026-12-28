@@ -136,7 +136,8 @@ public sealed class PdaAppsTest : GameTest
 
             // Access changed in the server applies to new downloads.
             Assert.That(servers.TryGetApp(appServer, MedTek, out var medTek));
-            medTek!.Value.Comp.CustomAccess = new();
+            var hop = SpawnWithCard(entMan, entMan.GetComponent<TransformComponent>(appServer).Coordinates, HopCard);
+            SendToServer(entMan, appServer, hop, new PdaAppServerSetAccessMessage(entMan.GetNetEntity(medTek!.Value), [Medical], false));
             Send(entMan, passenger, new AppStoreDownloadMessage(MedTek));
             Assert.That(GetStore(entMan, passenger).Comp.Error, Is.Null);
             SetPower(entMan, appServer, false);
@@ -159,8 +160,6 @@ public sealed class PdaAppsTest : GameTest
             Assert.That(loaders.IsInstalled(passenger, MedTek));
 
             // 60 MB are used, so 40 MB more fit exactly and nothing else does.
-            Assert.That(servers.TryGetApp(appServer, LogProbe, out var logProbe));
-            logProbe!.Value.Comp.CustomAccess = new();
             Assert.That(loaders.InstallProgram((passenger, entMan.GetComponent<CartridgeLoaderComponent>(passenger)), LogProbe));
             Send(entMan, passenger, new AppStoreDownloadMessage("NanoTaskCartridge"));
             Assert.That(GetStore(entMan, passenger).Comp.Error, Is.EqualTo(new LocId("app-store-error-space")));
