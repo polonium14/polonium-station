@@ -13,7 +13,7 @@ public sealed partial class AppStoreCartridgeComponent : Component
     /// Download speed in MB per second.
     /// </summary>
     [DataField]
-    public float DownloadSpeed = 10f;
+    public float DownloadSpeed = 4f;
 
     /// <summary>
     /// Why the last download failed, if it did.

@@ -1,0 +1,6 @@
+<ContainerButton xmlns="https://spacestation14.io"
+                 xmlns:apps="clr-namespace:Content.Client._Polonium.PdaApps"
+                 SetSize="54 54">
+    <apps:PdaCutPanel Name="Panel"/>
+    <AnimatedTextureRect Name="Icon" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+</ContainerButton>

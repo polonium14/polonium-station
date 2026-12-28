@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
@@ -118,7 +119,7 @@ public sealed class PdaAppsTest : GameTest
             Assert.That(GetStore(entMan, passenger).Comp.Error, Is.Null);
             Assert.That(loaders.IsInstalled(passenger, Notekeeper), Is.False, "Downloading takes time.");
         });
-        await Pair.RunSeconds(2);
+        await Pair.RunSeconds(DownloadSeconds(entMan, passenger, Notekeeper));
 
         await server.WaitAssertion(() =>
         {
@@ -133,7 +134,7 @@ public sealed class PdaAppsTest : GameTest
             Assert.That(GetStore(entMan, passenger).Comp.Error, Is.Null);
             SetPower(entMan, appServer, false);
         });
-        await Pair.RunSeconds(6);
+        await Pair.RunSeconds(DownloadSeconds(entMan, passenger, MedTek));
 
         await server.WaitAssertion(() =>
         {
@@ -144,7 +145,7 @@ public sealed class PdaAppsTest : GameTest
         await Pair.RunSeconds(1);
 
         await server.WaitAssertion(() => Send(entMan, passenger, new AppStoreDownloadMessage(MedTek)));
-        await Pair.RunSeconds(6);
+        await Pair.RunSeconds(DownloadSeconds(entMan, passenger, MedTek));
 
         await server.WaitAssertion(() =>
         {
@@ -318,6 +319,52 @@ public sealed class PdaAppsTest : GameTest
     }
 
     /// <summary>
+    /// The home screen starts with the programs the PDA comes with, and only takes installed programs.
+    /// </summary>
+    [Test]
+    public async Task HomeScreen()
+    {
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+        var loaders = entMan.System<CartridgeLoaderSystem>();
+        var home = entMan.System<PdaHomeScreenSystem>();
+        var (_, pda) = await Setup(DoctorPda);
+
+        await server.WaitAssertion(() =>
+        {
+            var shown = new List<EntityUid>();
+            home.GetHomePrograms(pda, shown);
+            Assert.That(shown, Is.EquivalentTo(loaders.GetDiskPrograms(pda)), "The starting programs aren't on the home screen.");
+
+            var program = shown[0];
+            SetHome(entMan.GetNetEntity(program), false);
+            Assert.That(shown, Does.Not.Contain(program));
+
+            // Adding twice mustn't show it twice.
+            SetHome(entMan.GetNetEntity(program), true);
+            SetHome(entMan.GetNetEntity(program), true);
+            Assert.That(shown.Count(p => p == program), Is.EqualTo(1));
+            Assert.That(shown[^1], Is.EqualTo(program), "A new program should go to the end.");
+
+            // The client can send anything.
+            var count = shown.Count;
+            SetHome(NetEntity.Invalid, true);
+            SetHome(entMan.GetNetEntity(pda), true);
+            Assert.That(shown, Has.Count.EqualTo(count));
+
+            Assert.That(loaders.InstallProgram((pda, entMan.GetComponent<CartridgeLoaderComponent>(pda)), Notekeeper));
+            home.GetHomePrograms(pda, shown);
+            Assert.That(shown, Has.Count.EqualTo(count), "A new program is only added by the player.");
+
+            void SetHome(NetEntity target, bool onHome)
+            {
+                entMan.EventBus.RaiseLocalEvent(pda, new PdaSetHomeAppMessage(target, onHome) { Actor = pda });
+                home.GetHomePrograms(pda, shown);
+            }
+        });
+    }
+
+    /// <summary>
     /// Spawns a powered, filled app server and a PDA on the same station.
     /// </summary>
     private async Task<(EntityUid Server, EntityUid Pda)> Setup(EntProtoId pdaProto)
@@ -359,6 +406,14 @@ public sealed class PdaAppsTest : GameTest
     private static Entity<AppStoreCartridgeComponent> GetStore(IEntityManager entMan, EntityUid pda)
     {
         return entMan.System<CartridgeLoaderSystem>().TryGetProgram<AppStoreCartridgeComponent>(pda)!.Value;
+    }
+
+    /// <summary>
+    /// How long to wait for a download, with a second to spare.
+    /// </summary>
+    private static float DownloadSeconds(IEntityManager entMan, EntityUid pda, EntProtoId app)
+    {
+        return entMan.System<CartridgeLoaderSystem>().GetProgramSize(app) / GetStore(entMan, pda).Comp.DownloadSpeed + 1;
     }
 
     private static void Send(IEntityManager entMan, EntityUid pda, CartridgeMessageEvent message)

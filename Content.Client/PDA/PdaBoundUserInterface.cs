@@ -1,6 +1,7 @@
 using Content.Client.CartridgeLoader;
 using Content.Shared._Polonium.PdaApps;
 using Content.Shared._Polonium.Tutorial.Components;
+using Content.Shared.Access.Components;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.PDA;
@@ -18,6 +19,8 @@ namespace Content.Client.PDA
 
         [ViewVariables]
         private PdaMenu? _menu;
+
+        private readonly List<EntityUid> _homePrograms = new(); // Polonium
 
         public PdaBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
         {
@@ -89,6 +92,10 @@ namespace Content.Client.PDA
             _menu.OnProgramItemPressed += ActivateCartridge;
             _menu.OnInstallButtonPressed += InstallCartridge;
             _menu.OnUninstallButtonPressed += UninstallCartridge;
+            // Polonium: home screen
+            _menu.OnSetHomeProgram += (program, onHome) =>
+                SendPredictedMessage(new PdaSetHomeAppMessage(EntMan.GetNetEntity(program), onHome));
+            // Polonium end
             _menu.ProgramCloseButton.OnPressed += _ => DeactivateActiveCartridge();
 
             var borderColorComponent = GetBorderColorComponent();
@@ -150,7 +157,19 @@ namespace Content.Client.PDA
             UpdateMemory(); // Polonium
         }
 
-        // Polonium: PDA memory
+        // Polonium: PDA memory and home screen
+        /// <summary>
+        /// Shows the programs that are on the home screen according to the component, and the job icon of the ID card.
+        /// </summary>
+        public void SyncHomeScreen()
+        {
+            var id = EntMan.System<ItemSlotsSystem>().GetItemOrNull(Owner, PdaComponent.PdaIdSlotId);
+            _menu?.HomeScreen.SetJobIcon(EntMan.GetComponentOrNull<IdCardComponent>(id)?.JobIcon);
+
+            EntMan.System<PdaHomeScreenSystem>().GetHomePrograms(Owner, _homePrograms);
+            _menu?.SetHomePrograms(_homePrograms);
+        }
+
         private void UpdateMemory()
         {
             if (_menu == null)

@@ -17,8 +17,9 @@ app-store-notification-failed = Downloading { $app } failed.
 
 pda-memory-slot = Memory card
 pda-memory-size = { $size } MB
-pda-memory-usage = Memory: { $used } / { $capacity } MB
-pda-memory-usage-unlimited = Memory: { $used } MB, no limit
+pda-memory-title = Memory
+pda-memory-usage = { $used } / { $capacity } MB
+pda-memory-usage-unlimited = { $used } MB, unlimited
 pda-memory-eject-button = Remove Card
 pda-memory-eject-blocked = The installed programs wouldn't fit without the card. Uninstall some first.
 pda-memory-uninstall-confirm = Sure?
@@ -28,6 +29,17 @@ pda-memory-popup-inserted = The PDA now has { $capacity } MB of memory.
 pda-memory-popup-no-space = Not enough memory for this program.
 pda-memory-popup-installed = This program is already installed.
 pda-memory-card-examine = It holds [color=lightblue]{ $capacity } MB[/color].
+
+pda-home-no-id = No ID card
+pda-home-owner = PDA owner: { $owner }
+pda-home-alert = Alert level:
+pda-home-instructions = Instructions:
+pda-home-empty = Add apps in the Programs tab.
+pda-home-copy-tooltip = Click to copy
+pda-home-add = Add to home screen
+pda-home-remove = Remove from home screen
+pda-app-uninstall = Uninstall
+pda-app-builtin = This app comes with the PDA and can't be uninstalled
 
 pda-app-server-window-title = PDA App Server
 pda-app-server-read-only = Changing access and taking cartridges out needs Research Director or Head of Personnel access.

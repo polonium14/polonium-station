@@ -157,6 +157,7 @@
         components:
         - PdaMemoryCard
   # Polonium end
+  - type: PdaHomeScreen # Polonium: programs pinned to the home screen
   - type: PdaVisuals
   - type: Item
     size: Small

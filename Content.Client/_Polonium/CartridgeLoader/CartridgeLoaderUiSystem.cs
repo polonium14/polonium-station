@@ -1,12 +1,13 @@
 using Content.Client.CartridgeLoader;
+using Content.Client.PDA;
 using Robust.Client.GameObjects;
 using Robust.Client.Player;
 
 namespace Content.Client._Polonium.CartridgeLoader;
 
 /// <summary>
-/// Keeps open PDAs showing the program that is really active. Done once per frame, after prediction has settled,
-/// because the active program goes back and forth while predicted ticks are reset and replayed.
+/// Keeps open PDAs showing the program that is really active and the right home screen. Done once per frame,
+/// after prediction has settled, because both go back and forth while predicted ticks are reset and replayed.
 /// </summary>
 public sealed partial class CartridgeLoaderUiSystem : EntitySystem
 {
@@ -33,6 +34,8 @@ public sealed partial class CartridgeLoaderUiSystem : EntitySystem
         foreach (var bui in _open)
         {
             bui.SyncActiveProgram();
+            if (bui is PdaBoundUserInterface pda)
+                pda.SyncHomeScreen();
         }
     }
 }
