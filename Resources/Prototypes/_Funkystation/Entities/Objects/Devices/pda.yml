@@ -62,6 +62,7 @@
         - id: AppStoreCartridge # Polonium: downloads the other programs
       removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
         children:
+        - id: NewsReaderCartridge
         - id: WantedListCartridge
 
 - type: entity

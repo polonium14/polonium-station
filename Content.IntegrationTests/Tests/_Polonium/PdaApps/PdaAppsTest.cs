@@ -109,6 +109,13 @@ public sealed class PdaAppsTest : GameTest
 
         await server.WaitAssertion(() =>
         {
+            // Programs that aren't built in can be uninstalled, even if the PDA starts with them.
+            foreach (var program in loaders.GetRemovablePrograms(passenger).ToArray())
+            {
+                var message = new CartridgeLoaderUiMessage(entMan.GetNetEntity(program), CartridgeUiMessageAction.Uninstall) { Actor = passenger };
+                entMan.EventBus.RaiseLocalEvent(passenger, message);
+            }
+
             Send(entMan, passenger, new AppStoreDownloadMessage(MedTek));
             Assert.That(GetStore(entMan, passenger).Comp.Error, Is.EqualTo(new LocId("app-store-error-access")));
 
@@ -185,8 +192,8 @@ public sealed class PdaAppsTest : GameTest
             Assert.That(slot.Item, Is.EqualTo(small));
             Assert.That(loaders.GetDiskSpace(pda), Is.EqualTo(200));
 
-            // 50 MB of MedTek and 150 MB more fill the card.
-            foreach (var app in new[] { "LogProbeCartridge", "AstroNavCartridge", "FinesCartridge", "WantedListCartridge", "NanoTaskCartridge" })
+            // 70 MB of starting programs and 130 MB more fill the card.
+            foreach (var app in new[] { "LogProbeCartridge", "AstroNavCartridge", "FinesCartridge", "NetProbeCartridge" })
             {
                 Assert.That(loaders.InstallProgram(loader, app), app);
             }

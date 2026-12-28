@@ -1,6 +1,6 @@
 <Document>
 # Aplikacje PDA
-Każda aplikacja zajmuje miejsce w pamięci PDA. Na start masz listę załogi, NanoBank i sklep z aplikacjami, które nie zajmują pamięci i których nie da się usunąć. Część działów ma też wgrane swoje aplikacje. Resztę pobierasz sam.
+Każda aplikacja zajmuje miejsce w pamięci PDA. Na start masz listę załogi, NanoBank i sklep z aplikacjami, które nie zajmują pamięci i których nie da się usunąć. Większość PDA ma też Wiadomości Stacyjne, a część działów swoje aplikacje. Te zajmują pamięć i można je odinstalować. Resztę pobierasz sam.
 
 ## Ekran główny
 Ekran główny pokazuje ikony wybranych aplikacji, a po najechaniu także ich nazwy. Na start są tam wszystkie aplikacje, z którymi dostajesz PDA. Pobraną aplikację dodasz w zakładce „Programy” przyciskiem z domkiem. Ten sam przycisk usuwa ją z ekranu głównego, ale jej nie odinstalowuje. Do odinstalowania służy kosz.

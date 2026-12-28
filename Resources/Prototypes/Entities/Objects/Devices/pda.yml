@@ -209,6 +209,9 @@
         - id: CrewManifestCartridge
         - id: NanoBankCartridge # Polonium: personal bank account
         - id: AppStoreCartridge # Polonium: downloads the other programs
+      removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
+        children:
+        - id: NewsReaderCartridge
   - type: ActivatableUI
     key: enum.PdaUiKey.Key
     singleUser: true
@@ -277,6 +280,7 @@
         - id: AppStoreCartridge # Polonium: downloads the other programs
       removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
         children:
+        - id: NewsReaderCartridge
         - id: WantedListCartridge
         - id: FinesCartridge # Polonium: Security issues fines
 
@@ -294,6 +298,7 @@
         - id: AppStoreCartridge # Polonium: downloads the other programs
       removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
         children:
+        - id: NewsReaderCartridge
         - id: MedTekCartridge
 
 - type: entity
@@ -557,6 +562,9 @@
         - id: CrewManifestCartridge
         - id: NanoBankCartridge # Polonium: personal bank account
         - id: AppStoreCartridge # Polonium: downloads the other programs
+      removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
+        children:
+        - id: NewsReaderCartridge
   - type: PermanentStatusEffects # for random sentience event
     statusEffects:
     - TraitStatusEffectMuted
@@ -625,6 +633,7 @@
         - id: AppStoreCartridge # Polonium: downloads the other programs
       removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
         children:
+        - id: NewsReaderCartridge
         - id: AstroNavCartridge
 
 - type: entity
@@ -672,6 +681,7 @@
         - id: AppStoreCartridge # Polonium: downloads the other programs
       removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
         children:
+        - id: NewsReaderCartridge
         - id: AstroNavCartridge
 
 - type: entity
@@ -1079,6 +1089,7 @@
         - id: AppStoreCartridge # Polonium: downloads the other programs
       removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
         children:
+        - id: NewsReaderCartridge
         - id: WantedListCartridge
         - id: LogProbeCartridge
         - id: FinesCartridge # Polonium: Security issues fines
@@ -1617,6 +1628,7 @@
         - id: AppStoreCartridge # Polonium: downloads the other programs
       removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
         children:
+        - id: NewsReaderCartridge
         - id: WantedListCartridge
         - id: LogProbeCartridge
         - id: FinesCartridge # Polonium: Security issues fines
@@ -1651,6 +1663,7 @@
         - id: AppStoreCartridge # Polonium: downloads the other programs
       removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
         children:
+        - id: NewsReaderCartridge
         - id: WantedListCartridge
         - id: MedTekCartridge
         - id: FinesCartridge # Polonium: Security issues fines
