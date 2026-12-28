@@ -26,7 +26,8 @@
             ToolTip="{Loc 'news-read-ui-next-tooltip'}"/>
     </BoxContainer>
     <controls:StripeBack Name="ArticleNameContainer">
-        <PanelContainer>
+        <!-- Polonium: MinHeight, because without a title yet StripeBack fails an assert at some UI scales -->
+        <PanelContainer MinHeight="16">
             <Label Name="PageNum" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="4,0,0,0"/>
             <Label Name="PageName" Align="Center"/>
         </PanelContainer>
