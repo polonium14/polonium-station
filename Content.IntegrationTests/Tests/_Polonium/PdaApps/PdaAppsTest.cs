@@ -167,6 +167,34 @@ public sealed class PdaAppsTest : GameTest
     }
 
     /// <summary>
+    /// An outage interrupts the download even if the power is back before the next regular check.
+    /// </summary>
+    [Test]
+    public async Task ShortOutageInterruptsDownload()
+    {
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+        var loaders = entMan.System<CartridgeLoaderSystem>();
+        var (appServer, pda) = await Setup(DoctorPda);
+
+        await server.WaitAssertion(() =>
+        {
+            Send(entMan, pda, new AppStoreDownloadMessage(Notekeeper));
+            Assert.That(GetStore(entMan, pda).Comp.Error, Is.Null);
+            SetPower(entMan, appServer, false);
+        });
+        await Pair.RunTicksSync(3);
+        await server.WaitPost(() => SetPower(entMan, appServer, true));
+        await Pair.RunSeconds(DownloadSeconds(entMan, pda, Notekeeper));
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(loaders.IsInstalled(pda, Notekeeper), Is.False);
+            Assert.That(GetStore(entMan, pda).Comp.Error, Is.EqualTo(new LocId("app-store-error-connection-lost")));
+        });
+    }
+
+    /// <summary>
     /// A bigger card adds memory, and no card can be removed or swapped for one the programs don't fit on.
     /// </summary>
     [Test]

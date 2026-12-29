@@ -16,7 +16,9 @@
                 </BoxContainer>
             </BoxContainer>
         </ContainerButton>
-        <Label Name="OwnerLabel" FontColorOverride="#e0a050" ClipText="True" Visible="False" Margin="4 0 0 0"/>
+        <ContainerButton Name="OwnerButton" HorizontalExpand="True" ToolTip="{Loc 'pda-home-copy-tooltip'}" Visible="False" Margin="4 0 0 0">
+            <Label Name="OwnerLabel" FontColorOverride="#e0a050" ClipText="True" HorizontalExpand="True"/>
+        </ContainerButton>
         <Control VerticalExpand="True">
             <RichTextLabel Name="EmptyLabel" HorizontalExpand="True" VerticalAlignment="Center" Margin="4 0" Visible="False"/>
         </Control>
@@ -32,7 +34,9 @@
                     </BoxContainer>
                 </ContainerButton>
                 <Label Name="InstructionsHeader" Text="{Loc 'pda-home-instructions'}"/>
-                <RichTextLabel Name="InstructionsLabel" HorizontalExpand="True"/>
+                <ContainerButton Name="InstructionsButton" HorizontalExpand="True" ToolTip="{Loc 'pda-home-copy-tooltip'}">
+                    <RichTextLabel Name="InstructionsLabel" HorizontalExpand="True"/>
+                </ContainerButton>
             </BoxContainer>
         </Control>
     </BoxContainer>

@@ -97,6 +97,13 @@ public sealed partial class AppStoreCartridgeSystem : EntitySystem
             if (cartridge.LoaderUid is { } loader)
                 QueueRefresh(loader);
         }
+
+        // Check downloads right away, or an outage shorter than the check interval would go unnoticed.
+        var downloads = EntityQueryEnumerator<AppStoreDownloadComponent>();
+        while (downloads.MoveNext(out _, out var download))
+        {
+            download.NextCheck = _timing.CurTime;
+        }
     }
 
     public override void Update(float frameTime)

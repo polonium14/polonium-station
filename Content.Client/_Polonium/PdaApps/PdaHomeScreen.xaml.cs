@@ -42,6 +42,8 @@ public sealed partial class PdaHomeScreen : Control
     private readonly List<EntityUid> _programs = new();
     private ProtoId<JobIconPrototype>? _jobIcon;
     private int _shownSeconds = -1;
+    private string _owner = string.Empty;
+    private string _instructions = string.Empty;
 
     public event Action<EntityUid>? OnProgramPressed;
 
@@ -65,6 +67,8 @@ public sealed partial class PdaHomeScreen : Control
             : $"{NameLabel.Text}, {JobLabel.Text}");
         TimeButton.OnPressed += _ => _clipboard.SetText(TimeLabel.Text ?? string.Empty);
         AlertButton.OnPressed += _ => _clipboard.SetText(AlertLabel.Text ?? string.Empty);
+        OwnerButton.OnPressed += _ => _clipboard.SetText(_owner);
+        InstructionsButton.OnPressed += _ => _clipboard.SetText(_instructions);
     }
 
     public void UpdateState(PdaUpdateState state)
@@ -76,11 +80,12 @@ public sealed partial class PdaHomeScreen : Control
         JobLabel.Text = hasId ? info.JobTitle ?? Loc.GetString("comp-pda-ui-unassigned") : string.Empty;
 
         // Only worth mentioning when it isn't obvious from the ID card.
-        OwnerLabel.Visible = info.ActualOwnerName != null && info.ActualOwnerName != info.IdOwner;
-        if (info.ActualOwnerName is { } owner)
-            OwnerLabel.Text = Loc.GetString("pda-home-owner", ("owner", owner));
+        OwnerButton.Visible = info.ActualOwnerName != null && info.ActualOwnerName != info.IdOwner;
+        _owner = info.ActualOwnerName ?? string.Empty;
+        OwnerLabel.Text = Loc.GetString("pda-home-owner", ("owner", _owner));
 
         var (level, _, instructions) = _alert.AlertLevelData(info.StationAlertLevel);
+        _instructions = instructions;
         AlertLabel.Text = level;
         InstructionsLabel.SetMarkup($"[color=#a8a8b3]{FormattedMessage.EscapeText(instructions)}[/color]");
 
