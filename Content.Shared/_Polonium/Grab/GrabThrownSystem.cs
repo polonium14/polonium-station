@@ -98,6 +98,8 @@ public sealed partial class GrabThrownSystem : EntitySystem
         comp.LandDamage = landDamage;
 
         _stun.TryCrawling(uid, drop: dropItems);
-        _throwing.TryThrow(uid, direction, speed, thrower, animated: false);
+        // Without a throw nothing would end it, and the next unrelated throw would hurt.
+        if (!_throwing.TryThrow(uid, direction, speed, thrower, animated: false))
+            RemComp<GrabThrownComponent>(uid);
     }
 }

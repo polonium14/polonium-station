@@ -171,6 +171,9 @@
   categories:
   - UplinkWeaponry
   conditions:
+  - !type:BuyerJobCondition
+    blacklist:
+    - Chef # already knows CQC, so the scroll would teach nothing
   - !type:StoreWhitelistCondition
     blacklist:
       tags:

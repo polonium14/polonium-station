@@ -128,7 +128,8 @@ public sealed partial class GrabSystem : EntitySystem
         if (ent.Comp.Stage == GrabStage.No)
             return;
 
-        if (_timing.CurTime < ent.Comp.NextEscapeAttempt)
+        // The state of a moving mob raises its input again on the client, but the server has already rolled.
+        if (_timing.ApplyingState || _timing.CurTime < ent.Comp.NextEscapeAttempt)
         {
             args.Cancelled = true;
             return;

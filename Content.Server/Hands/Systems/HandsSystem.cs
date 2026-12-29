@@ -8,6 +8,7 @@ using Content.Shared.Explosion;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Input;
+using Content.Shared.Inventory.VirtualItem; // Polonium
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Stacks;
@@ -110,7 +111,14 @@ namespace Content.Server.Hands.Systems
 
             // Break any pulls
             if (TryComp(uid, out PullerComponent? puller) && TryComp(puller.Pulling, out PullableComponent? pullable))
-                _pullingSystem.TryStopPull(puller.Pulling.Value, pullable);
+            {
+                // Polonium: somebody who is grabbed has to break free, a shove does not skip that
+                var pulled = puller.Pulling.Value;
+                if (!_pullingSystem.TryStopPull(pulled, pullable, args.Source == pulled ? pulled : null)
+                    && HasComp<VirtualItemComponent>(GetActiveItem((uid, component))))
+                    return; // throwing the hand that still holds them would throw them
+                // Polonium end
+            }
 
             var offsetRandomCoordinates = _transformSystem.GetMoverCoordinates(args.Target).Offset(_random.NextVector2(1f, 1.5f));
             if (!ThrowHeldItem(args.Target, offsetRandomCoordinates))

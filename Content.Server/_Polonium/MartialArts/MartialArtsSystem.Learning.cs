@@ -76,11 +76,16 @@ public sealed partial class MartialArtsSystem
 
     private void OnClothingEquipped(Entity<ClothingMartialArtComponent> ent, ref ClothingGotEquippedEvent args)
     {
-        if (!CanLearn(args.Wearer, ent))
+        GiveClothingStyle(ent, args.Wearer);
+    }
+
+    private void GiveClothingStyle(Entity<ClothingMartialArtComponent> ent, EntityUid wearer)
+    {
+        if (!CanLearn(wearer, ent))
             return;
 
-        Teach(args.Wearer, ent.Comp.Style);
-        ent.Comp.Student = args.Wearer;
+        Teach(wearer, ent.Comp.Style);
+        ent.Comp.Student = wearer;
     }
 
     private void OnClothingUnequipped(Entity<ClothingMartialArtComponent> ent, ref ClothingGotUnequippedEvent args)
@@ -90,7 +95,7 @@ public sealed partial class MartialArtsSystem
 
         ent.Comp.Student = null;
         RemComp<MartialArtsKnowledgeComponent>(args.Wearer);
-        GiveImplantedKravMaga(args.Wearer);
+        GiveCarriedStyles(args.Wearer);
     }
 
     private void Teach(EntityUid user, ProtoId<MartialArtPrototype> style)

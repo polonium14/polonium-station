@@ -4,8 +4,10 @@
 using Content.Shared._Polonium.Body;
 using Content.Shared._Polonium.MartialArts;
 using Content.Shared.Clothing;
+using Content.Shared.Clothing.Components;
 using Content.Shared.Implants;
 using Content.Shared.Implants.Components;
+using Content.Shared.Inventory;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Prototypes;
@@ -70,10 +72,28 @@ public sealed partial class MartialArtsSystem
     }
 
     /// <summary>
-    /// An implant can be forced on somebody who knows another style. It starts to work once that style is gone.
+    /// Clothing and implants refused because of another style start to work once that style is gone.
     /// </summary>
-    private void GiveImplantedKravMaga(EntityUid user)
+    private void GiveCarriedStyles(EntityUid user)
     {
+        if (TerminatingOrDeleted(user))
+            return;
+
+        if (_inventory.TryGetContainerSlotEnumerator(user, out var slots))
+        {
+            while (slots.NextItem(out var item, out var slot))
+            {
+                // Clothing carried in a pocket is not worn.
+                if (!TryComp<ClothingComponent>(item, out var clothing) || (clothing.Slots & slot.SlotFlags) == SlotFlags.NONE)
+                    continue;
+
+                if (TryComp<ClothingMartialArtComponent>(item, out var art))
+                    GiveClothingStyle((item, art), user);
+                if (TryComp<KravMagaSourceComponent>(item, out var gloves))
+                    GiveKravMaga((item, gloves), user);
+            }
+        }
+
         if (!TryComp<ImplantedComponent>(user, out var implanted))
             return;
 
@@ -87,7 +107,10 @@ public sealed partial class MartialArtsSystem
     private void TakeKravMaga(Entity<KravMagaSourceComponent> ent, EntityUid user)
     {
         if (TryComp<KravMagaComponent>(user, out var krav) && krav.Sources.Remove(ent) && krav.Sources.Count == 0)
+        {
             RemComp<KravMagaComponent>(user);
+            GiveCarriedStyles(user);
+        }
     }
 
     private void OnKravMagaShutdown(Entity<KravMagaComponent> ent, ref ComponentShutdown args)

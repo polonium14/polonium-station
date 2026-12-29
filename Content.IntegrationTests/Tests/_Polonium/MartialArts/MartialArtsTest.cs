@@ -325,6 +325,34 @@ public sealed class MartialArtsTest : GameTest
         });
     }
 
+    /// <summary>
+    /// Shoving the holder does not skip the roll to break free, but anybody else can still end the grab with a shove.
+    /// </summary>
+    [Test]
+    public async Task ShoveDoesNotSkipEscapeTest()
+    {
+        await Setup();
+        await Server.WaitAssertion(() =>
+        {
+            Grab(GrabStage.Suffocate);
+            SEntMan.GetComponent<GrabIntentComponent>(_user).EscapeChances[GrabStage.Suffocate] = 0f;
+
+            var shove = new DisarmedEvent(_user, _target, 0f);
+            SEntMan.EventBus.RaiseLocalEvent(_user, ref shove);
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(Pulling.GetPulling(_user), Is.EqualTo(_target));
+                Assert.That(Stage, Is.EqualTo(GrabStage.Suffocate));
+                Assert.That(SEntMan.HasComponent<ThrownItemComponent>(_target), Is.False);
+            }
+
+            var friend = SEntMan.SpawnAtPosition("MobHuman", _origin);
+            shove = new DisarmedEvent(_user, friend, 0f);
+            SEntMan.EventBus.RaiseLocalEvent(_user, ref shove);
+            Assert.That(Pulling.GetPulling(_user), Is.Null);
+        });
+    }
+
     [Test]
     public async Task ThrowGrabbedTest()
     {
@@ -662,6 +690,33 @@ public sealed class MartialArtsTest : GameTest
 
             implants.ForceRemove(_user, implant!.Value);
             Assert.That(SEntMan.HasComponent<KravMagaComponent>(_user), Is.False);
+        });
+    }
+
+    /// <summary>
+    /// Worn clothing refused because of another style starts to work once that style is gone.
+    /// </summary>
+    [Test]
+    public async Task WornStylesReplaceEachOtherTest()
+    {
+        await Setup();
+        await Server.WaitAssertion(() =>
+        {
+            var belt = SEntMan.SpawnAtPosition("ClothingBeltCorporateJudo", _origin);
+            var gloves = SEntMan.SpawnAtPosition("ClothingHandsGlovesKravMaga", _origin);
+            Assert.That(Inventory.TryEquip(_user, belt, "belt", force: true));
+            Assert.That(Inventory.TryEquip(_user, gloves, "gloves", force: true));
+            Assert.That(SEntMan.HasComponent<KravMagaComponent>(_user), Is.False);
+
+            Assert.That(Inventory.TryUnequip(_user, "belt", force: true));
+            Assert.That(SEntMan.GetComponent<KravMagaComponent>(_user).Actions, Has.Count.EqualTo(3));
+
+            Assert.That(Inventory.TryEquip(_user, belt, "belt", force: true));
+            Assert.That(SEntMan.HasComponent<MartialArtsKnowledgeComponent>(_user), Is.False);
+
+            Assert.That(Inventory.TryUnequip(_user, "gloves", force: true));
+            Assert.That(SEntMan.HasComponent<KravMagaComponent>(_user), Is.False);
+            Assert.That(SEntMan.GetComponent<MartialArtsKnowledgeComponent>(_user).Style.Id, Is.EqualTo("CorporateJudo"));
         });
     }
 
