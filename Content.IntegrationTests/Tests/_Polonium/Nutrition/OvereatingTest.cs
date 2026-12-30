@@ -10,6 +10,7 @@ using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Rejuvenate;
@@ -28,6 +29,9 @@ public sealed class OvereatingTest : GameTest
 {
     private static readonly EntProtoId Food = "FoodBurgerCheese";
     private static readonly EntProtoId Water = "DrinkWaterBottleFull";
+    private static readonly ProtoId<ReagentPrototype> Nutriment = "Nutriment";
+    private static readonly ProtoId<ReagentPrototype> Protein = "Protein";
+    private static readonly ProtoId<ReagentPrototype> Vitamin = "Vitamin";
     private const string QuickRefusalHuman = "OvereatingTestQuickRefusalHuman";
 
     [TestPrototypes]
@@ -118,7 +122,7 @@ public sealed class OvereatingTest : GameTest
             Assert.That(CanConsume(body, Food), "Eating is allowed before overeating.");
 
             stomach = Stomach(body);
-            Assert.That(SEntMan.System<StomachSystem>().TryTransferSolution(stomach, new Solution("Nutriment", 50)));
+            Assert.That(SEntMan.System<StomachSystem>().TryTransferSolution(stomach, new Solution(Nutriment, 50)));
             SetHunger(body, 400);
         });
         await Pair.RunTicksSync(2);
@@ -159,7 +163,7 @@ public sealed class OvereatingTest : GameTest
         await Server.WaitAssertion(() =>
         {
             SetHunger(body, 350);
-            Assert.That(SEntMan.System<StomachSystem>().TryTransferSolution(Stomach(body), new Solution("Nutriment", 50)));
+            Assert.That(SEntMan.System<StomachSystem>().TryTransferSolution(Stomach(body), new Solution(Nutriment, 50)));
         });
         await Pair.RunSeconds(25);
         await Server.WaitAssertion(() =>
@@ -202,9 +206,9 @@ public sealed class OvereatingTest : GameTest
         await Server.WaitAssertion(() =>
         {
             SetHunger(body, 399);
-            var food = new Solution("Nutriment", 20);
-            food.AddReagent("Protein", 20);
-            food.AddReagent("Vitamin", 20);
+            var food = new Solution(Nutriment, 20);
+            food.AddReagent(Protein, 20);
+            food.AddReagent(Vitamin, 20);
             Assert.That(SEntMan.System<StomachSystem>().TryTransferSolution(Stomach(body), food));
         });
         await Pair.RunSeconds(3);
