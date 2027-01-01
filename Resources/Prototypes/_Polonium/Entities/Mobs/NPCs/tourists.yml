@@ -1,0 +1,449 @@
+- type: entity
+  abstract: true
+  save: false
+  parent: [ MobRobotic, MobCombat ]
+  id: MobTouristBase
+  name: tourist robot
+  description: A robot tourist from a faraway sector. It came here to eat, not to work.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Mobs/Silicon/tourists.rsi
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 3
+  - type: NpcFactionMember
+    factions:
+    - SimpleNeutral
+  - type: HTN
+    rootTask:
+      task: TouristCompound
+    blackboard:
+      RestaurantWalkRange: !type:Single
+        0.4
+  - type: Buckle
+  - type: Stamina
+    critThreshold: 150
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Dead
+    showOverlays: false
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MeleeWeapon
+    hidden: true
+    soundHit:
+      path: /Audio/Weapons/punch3.ogg
+    angle: 0
+    animation: WeaponArcPunch
+    damage:
+      types:
+        Blunt: 8
+  # No DoorBumpOpener: the guests stay in the venue's room.
+  - type: Tag
+    tags:
+    - SiliconEmotes
+    - Unimplantable
+  - type: GuideHelp
+    guides:
+    - RobotTourists
+
+- type: entity
+  parent: MobTouristBase
+  id: MobTouristAmerican
+  name: american tourist robot
+  description: A big robot on a big trip, looking for a big meal.
+  components:
+  - type: Sprite
+    layers:
+    - state: amerifat
+      map: [ "base" ]
+    - state: amerifat_features
+    - state: amerifat_clothes
+      map: [ "clothes" ]
+    - state: thought_bubble
+      sprite: _Polonium/Structures/Machines/restaurant_portal.rsi
+      map: [ "enum.RestaurantCustomerVisualLayers.Bubble" ]
+      offset: 0.55, 0.65
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.Order" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.OrderFill" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+  - type: RandomSprite
+    available:
+    - base:
+        amerifat: Rainbow
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: TouristTalk
+
+- type: entity
+  parent: MobTouristBase
+  id: MobTouristItalian
+  name: italian tourist robot
+  description: It judges every noodle.
+  components:
+  - type: Sprite
+    layers:
+    - state: italian
+      map: [ "base" ]
+    - state: italian_features
+    - state: italian_pison
+      map: [ "clothes" ]
+    - state: thought_bubble
+      sprite: _Polonium/Structures/Machines/restaurant_portal.rsi
+      map: [ "enum.RestaurantCustomerVisualLayers.Bubble" ]
+      offset: 0.55, 0.65
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.Order" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.OrderFill" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+  - type: RandomSprite
+    available:
+    - base:
+        italian: Rainbow
+      clothes:
+        italian_pison: ""
+        italian_godfather: ""
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: TouristTalk
+
+- type: entity
+  parent: MobTouristBase
+  id: MobTouristFrench
+  name: french tourist robot
+  description: It expects a lot, starting with the bread.
+  components:
+  - type: Sprite
+    layers:
+    - state: french
+      map: [ "base" ]
+    - state: french_features
+    - state: french_fit
+      map: [ "clothes" ]
+    - state: french_flag
+      map: [ "flag" ]
+      visible: false
+    - state: thought_bubble
+      sprite: _Polonium/Structures/Machines/restaurant_portal.rsi
+      map: [ "enum.RestaurantCustomerVisualLayers.Bubble" ]
+      offset: 0.55, 0.65
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.Order" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.OrderFill" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+  - type: RandomSprite
+    available:
+    - base:
+        french: Rainbow
+  - type: GenericVisualizer
+    visuals:
+      enum.RestaurantCustomerVisuals.Leaving:
+        flag:
+          True: { visible: true }
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: TouristTalkFrench
+
+- type: entity
+  parent: MobTouristBase
+  id: MobTouristJapanese
+  name: japanese tourist robot
+  description: It takes a photo of every meal before eating it.
+  components:
+  - type: Sprite
+    layers:
+    - state: japanese
+      map: [ "base" ]
+    - state: japanese_features
+    - state: japanese_animes
+      map: [ "clothes" ]
+    - state: thought_bubble
+      sprite: _Polonium/Structures/Machines/restaurant_portal.rsi
+      map: [ "enum.RestaurantCustomerVisualLayers.Bubble" ]
+      offset: 0.55, 0.65
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.Order" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.OrderFill" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+  - type: RandomSprite
+    available:
+    - base:
+        japanese: Rainbow
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: TouristTalkJapanese
+
+- type: entity
+  parent: MobTouristBase
+  id: MobTouristSalaryman
+  name: office worker robot
+  description: It came here straight from a meeting and is late for the next one.
+  components:
+  - type: Sprite
+    layers:
+    - state: japanese
+      map: [ "base" ]
+    - state: japanese_features
+    - state: japanese_salary
+      map: [ "clothes" ]
+    - state: thought_bubble
+      sprite: _Polonium/Structures/Machines/restaurant_portal.rsi
+      map: [ "enum.RestaurantCustomerVisualLayers.Bubble" ]
+      offset: 0.55, 0.65
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.Order" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.OrderFill" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+  - type: RandomSprite
+    available:
+    - base:
+        japanese: Rainbow
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: TouristTalkSalaryman
+
+- type: entity
+  parent: MobTouristBase
+  id: MobTouristMexican
+  name: mexican tourist robot
+  description: It brought the good mood along. Now it needs a meal to match.
+  components:
+  - type: Sprite
+    layers:
+    - state: mexican
+      map: [ "base" ]
+    - state: mexican_features
+    - state: mexican_poncho
+      map: [ "clothes" ]
+    - state: thought_bubble
+      sprite: _Polonium/Structures/Machines/restaurant_portal.rsi
+      map: [ "enum.RestaurantCustomerVisualLayers.Bubble" ]
+      offset: 0.55, 0.65
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.Order" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.OrderFill" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+  - type: RandomSprite
+    available:
+    - base:
+        mexican: Rainbow
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: TouristTalkMexican
+
+- type: entity
+  parent: MobTouristBase
+  id: MobTouristGentleman
+  name: gentleman robot
+  description: It would rather rust than complain out loud.
+  components:
+  - type: Sprite
+    layers:
+    - state: british
+      map: [ "base" ]
+    - state: british_features
+    - state: british_gentleman
+      map: [ "clothes" ]
+    - state: thought_bubble
+      sprite: _Polonium/Structures/Machines/restaurant_portal.rsi
+      map: [ "enum.RestaurantCustomerVisualLayers.Bubble" ]
+      offset: 0.55, 0.65
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.Order" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.OrderFill" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+  - type: RandomSprite
+    available:
+    - base:
+        british: Rainbow
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: TouristTalkBritish
+
+- type: entity
+  parent: MobTouristBase
+  id: MobTouristBobby
+  name: constable robot
+  description: On its lunch break, but still on duty.
+  components:
+  - type: Sprite
+    layers:
+    - state: british
+      map: [ "base" ]
+    - state: british_features
+    - state: british_bobby
+      map: [ "clothes" ]
+    - state: thought_bubble
+      sprite: _Polonium/Structures/Machines/restaurant_portal.rsi
+      map: [ "enum.RestaurantCustomerVisualLayers.Bubble" ]
+      offset: 0.55, 0.65
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.Order" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.OrderFill" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+  - type: RandomSprite
+    available:
+    - base:
+        british: Rainbow
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: TouristTalkBritish
+
+- type: entity
+  parent: MobTouristBase
+  id: MobTouristPolish
+  name: robot on a business trip
+  description: Its travel allowance won't last long.
+  components:
+  - type: Sprite
+    layers:
+    - state: british
+      map: [ "base" ]
+    - state: british_features
+    - state: japanese_salary
+      map: [ "clothes" ]
+    - state: thought_bubble
+      sprite: _Polonium/Structures/Machines/restaurant_portal.rsi
+      map: [ "enum.RestaurantCustomerVisualLayers.Bubble" ]
+      offset: 0.55, 0.65
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.Order" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.OrderFill" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+  - type: RandomSprite
+    available:
+    - base:
+        british: Rainbow
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: TouristTalkBritish
+
+- type: entity
+  parent: MobTouristBase
+  id: MobTouristMoth
+  name: mothbot
+  description: A fluffy robot with wings and a jetpack. It's looking at your clothes.
+  components:
+  - type: Sprite
+    layers:
+    - state: mothbot
+      map: [ "base" ]
+    - state: mothbot_features
+    - state: mothbot_clothes
+      map: [ "clothes" ]
+    - sprite: Mobs/Customization/Moth/moth_wings.rsi
+      state: default
+    - state: mothbot_jetpack
+    - state: thought_bubble
+      sprite: _Polonium/Structures/Machines/restaurant_portal.rsi
+      map: [ "enum.RestaurantCustomerVisualLayers.Bubble" ]
+      offset: 0.55, 0.65
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.Order" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.OrderFill" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+  - type: RandomSprite
+    available:
+    - base:
+        mothbot: Rainbow
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: TouristTalkMoth
+
+- type: entity
+  parent: MobTouristBase
+  id: MobTouristMalfunction
+  name: malfunctioning robot
+  description: Something is wrong with this one. It still wants to order.
+  components:
+  - type: Sprite
+    layers:
+    - state: defect
+      map: [ "base" ]
+    - state: defect_features
+    - state: defect_wires
+      map: [ "clothes" ]
+    - state: thought_bubble
+      sprite: _Polonium/Structures/Machines/restaurant_portal.rsi
+      map: [ "enum.RestaurantCustomerVisualLayers.Bubble" ]
+      offset: 0.55, 0.65
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.Order" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+    - map: [ "enum.RestaurantCustomerVisualLayers.OrderFill" ]
+      offset: 0.53, 0.68
+      scale: 0.6, 0.6
+      visible: false
+  - type: RandomSprite
+    available:
+    - base:
+        defect: Rainbow
+      clothes:
+        defect_wires: ""
+        defect_bad_takes: ""
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: TouristTalkMalfunction

@@ -6,3 +6,7 @@ ent-CratePaymentTerminal = payment terminal crate
     .desc = Two payment terminals for selling food, drinks or services to the crew.
 ent-CrateAtm = ATM crate
     .desc = A crate with an ATM inside, so the crew can get cash.
+ent-CrateTouristRestaurant = robot tourist restaurant crate
+    .desc = A portal and a terminal for serving meals to robot tourists. Tables and chairs not included.
+ent-CrateTouristBar = robot tourist bar crate
+    .desc = A portal and a terminal for serving drinks to robot tourists. Tables and chairs not included.

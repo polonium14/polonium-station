@@ -1,0 +1,329 @@
+- type: restaurantCustomer
+  id: TouristAmerican
+  entity: MobTouristAmerican
+  names: TouristAmericanNames
+  foundSeatLines: TouristAmericanFoundSeat
+  noSeatLines: TouristAmericanNoSeat
+  waitingLines: TouristAmericanWaiting
+  happyLines: TouristAmericanHappy
+  madLines: TouristAmericanMad
+  wrongItemLine: tourist-american-wrong
+  friendlyPullLine: tourist-american-pull
+  firstWarningLine: tourist-american-first
+  secondWarningLine: tourist-american-second
+  selfDefenseLine: tourist-american-defense
+  orders:
+    Restaurant:
+      TouristFoodBurgerPlain: 25
+      TouristFoodBurgerCheese: 15
+      TouristFoodBurgerBacon: 10
+      TouristFoodMealFries: 10
+      TouristFoodHotDog: 8
+      TouristFoodMealFriesCheesy: 6
+      TouristFoodPieApple: 4
+      TouristFoodBreakfastAmerican: 8
+      TouristFoodPiePumpkin: 2
+      TouristFoodPizzaPineapple: 1
+      TouristFoodBurgerSuper: 1
+    Bar:
+      TouristDrinkBeer: 25
+      TouristDrinkWhiskeyCola: 8
+      TouristDrinkB52: 6
+      TouristDrinkManhattan: 3
+      TouristDrinkAtomicBomb: 1
+
+- type: restaurantCustomer
+  id: TouristItalian
+  entity: MobTouristItalian
+  names: TouristItalianNames
+  foundSeatLines: TouristItalianFoundSeat
+  noSeatLines: TouristItalianNoSeat
+  waitingLines: TouristItalianWaiting
+  happyLines: TouristItalianHappy
+  madLines: TouristItalianMad
+  wrongItemLine: tourist-italian-wrong
+  friendlyPullLine: tourist-italian-pull
+  firstWarningLine: tourist-italian-first
+  secondWarningLine: tourist-italian-second
+  selfDefenseLine: tourist-italian-defense
+  orders:
+    Restaurant:
+      TouristFoodNoodles: 20
+      TouristFoodNoodlesCopy: 3
+      TouristFoodNoodlesMeatball: 6
+      TouristFoodNoodlesButter: 6
+      TouristFoodPizzaMargherita: 4
+      TouristFoodPizzaVegetable: 2
+      TouristFoodPizzaMushroom: 3
+      TouristFoodPizzaMeat: 2
+      TouristFoodSoupTomato: 4
+    Bar:
+      TouristDrinkLemonade: 8
+      TouristDrinkBrancaMenta: 4
+      TouristDrinkBeer: 5
+      TouristDrinkWine: 8
+      TouristDrinkCoffee: 5
+
+- type: restaurantCustomer
+  id: TouristFrench
+  entity: MobTouristFrench
+  names: TouristFrenchNames
+  foundSeatLines: TouristFrenchFoundSeat
+  noSeatLines: TouristFrenchNoSeat
+  waitingLines: TouristFrenchWaiting
+  happyLines: TouristFrenchHappy
+  madLines: TouristFrenchMad
+  wrongItemLine: tourist-french-wrong
+  friendlyPullLine: tourist-french-pull
+  firstWarningLine: tourist-french-first
+  secondWarningLine: tourist-french-second
+  selfDefenseLine: tourist-french-defense
+  orders:
+    Restaurant:
+      TouristFoodBreadBaguette: 20
+      TouristFoodBakedCroissant: 15
+      TouristFoodBakedMuffinBerry: 6
+      TouristFoodBreadGarlicSlice: 5
+      TouristFoodSoupOnion: 5
+      TouristFoodSoupBisque: 3
+      TouristFoodPieClafoutis: 3
+      TouristFoodSoupEscargot: 2
+    Bar:
+      TouristDrinkChampagne: 10
+      TouristDrinkWine: 8
+      TouristDrinkCognac: 5
+      TouristDrinkMojito: 5
+      TouristDrinkBetweenTheSheets: 3
+      TouristDrinkBeer: 3
+
+- type: restaurantCustomer
+  id: TouristJapanese
+  entity: MobTouristJapanese
+  names: TouristJapaneseNames
+  foundSeatLines: TouristJapaneseFoundSeat
+  noSeatLines: TouristJapaneseNoSeat
+  waitingLines: TouristJapaneseWaiting
+  happyLines: TouristJapaneseHappy
+  madLines: TouristJapaneseMad
+  wrongItemLine: tourist-japanese-wrong
+  friendlyPullLine: tourist-japanese-pull
+  firstWarningLine: tourist-japanese-first
+  secondWarningLine: tourist-japanese-second
+  selfDefenseLine: tourist-japanese-defense
+  orders:
+    Restaurant:
+      TouristFoodTofuSlice: 5
+      TouristFoodBreadPlainSlice: 5
+      TouristFoodRiceEgg: 8
+      TouristFoodMealSashimi: 6
+      TouristFoodSoupVegetable: 4
+      TouristFoodNoodlesChowmein: 4
+      TouristFoodBakedMuffinBerry: 3
+    Bar:
+      TouristDrinkSake: 8
+      TouristDrinkCafeLatte: 6
+      TouristDrinkGreenTea: 6
+      TouristDrinkTea: 4
+      TouristDrinkSoyLatte: 2
+
+- type: restaurantCustomer
+  id: TouristSalaryman
+  entity: MobTouristSalaryman
+  names: TouristSalarymanNames
+  foundSeatLines: TouristSalarymanFoundSeat
+  noSeatLines: TouristSalarymanNoSeat
+  waitingLines: TouristSalarymanWaiting
+  happyLines: TouristSalarymanHappy
+  madLines: TouristSalarymanMad
+  wrongItemLine: tourist-salaryman-wrong
+  friendlyPullLine: tourist-salaryman-pull
+  firstWarningLine: tourist-salaryman-first
+  secondWarningLine: tourist-salaryman-second
+  selfDefenseLine: tourist-salaryman-defense
+  orders:
+    Restaurant:
+      TouristFoodTofuSlice: 5
+      TouristFoodSoupMushroom: 5
+      TouristFoodSoupVegetable: 4
+      TouristFoodMealSashimi: 6
+      TouristFoodRicePork: 5
+      TouristFoodBakedDumplings: 6
+    Bar:
+      TouristDrinkBeer: 14
+      TouristDrinkSake: 9
+      TouristDrinkCafeLatte: 3
+      TouristDrinkCoffee: 5
+      TouristDrinkSoyLatte: 3
+      TouristDrinkAtomicBomb: 1
+
+- type: restaurantCustomer
+  id: TouristMexican
+  entity: MobTouristMexican
+  names: TouristMexicanNames
+  foundSeatLines: TouristMexicanFoundSeat
+  noSeatLines: TouristMexicanNoSeat
+  waitingLines: TouristMexicanWaiting
+  happyLines: TouristMexicanHappy
+  madLines: TouristMexicanMad
+  wrongItemLine: tourist-mexican-wrong
+  friendlyPullLine: tourist-mexican-pull
+  firstWarningLine: tourist-mexican-first
+  secondWarningLine: tourist-mexican-second
+  selfDefenseLine: tourist-mexican-defense
+  orders:
+    Restaurant:
+      TouristFoodTacoBeef: 25
+      TouristFoodTacoChicken: 15
+      TouristFoodMealNachos: 10
+      TouristFoodMealEnchiladas: 8
+      TouristFoodMealNachosCheesy: 6
+      TouristFoodTacoBeefSupreme: 4
+      TouristFoodMealQueso: 4
+      TouristFoodMealNachosCuban: 3
+      TouristFoodMealCubancarp: 2
+      TouristFoodTacoFish: 2
+    Bar:
+      TouristDrinkTequila: 20
+      TouristDrinkBeer: 15
+      TouristDrinkMargarita: 8
+      TouristDrinkWhiskey: 6
+      TouristDrinkBraveBull: 5
+      TouristDrinkPatron: 4
+      TouristDrinkTequilaSunrise: 5
+
+- type: restaurantCustomer
+  id: TouristGentleman
+  entity: MobTouristGentleman
+  names: TouristGentlemanNames
+  foundSeatLines: TouristGentlemanFoundSeat
+  noSeatLines: TouristGentlemanNoSeat
+  waitingLines: TouristGentlemanWaiting
+  happyLines: TouristGentlemanHappy
+  madLines: TouristGentlemanMad
+  wrongItemLine: tourist-gentleman-wrong
+  friendlyPullLine: tourist-gentleman-pull
+  firstWarningLine: tourist-gentleman-first
+  secondWarningLine: tourist-gentleman-second
+  selfDefenseLine: tourist-gentleman-defense
+  orders:
+    Restaurant:
+      TouristFoodMealFries: 8
+      TouristFoodSoupStew: 5
+      TouristFoodRicePudding: 5
+      TouristFoodBakedGrilledCheeseSandwich: 8
+      TouristFoodPieMeat: 6
+      TouristFoodBreakfastEnglish: 8
+    Bar:
+      TouristDrinkAle: 10
+      TouristDrinkBeer: 10
+      TouristDrinkGin: 5
+      TouristDrinkTea: 10
+      TouristDrinkGinTonic: 5
+      TouristDrinkMartini: 5
+      TouristDrinkAlliesCocktail: 4
+
+- type: restaurantCustomer
+  id: TouristBobby
+  entity: MobTouristBobby
+  names: TouristBobbyNames
+  foundSeatLines: TouristBobbyFoundSeat
+  noSeatLines: TouristBobbyNoSeat
+  waitingLines: TouristBobbyWaiting
+  happyLines: TouristBobbyHappy
+  madLines: TouristBobbyMad
+  wrongItemLine: tourist-bobby-wrong
+  friendlyPullLine: tourist-bobby-pull
+  firstWarningLine: tourist-bobby-first
+  secondWarningLine: tourist-bobby-second
+  selfDefenseLine: tourist-bobby-defense
+  orders:
+    Restaurant:
+      TouristFoodMealFries: 8
+      TouristFoodSoupStew: 5
+      TouristFoodRicePudding: 5
+      TouristFoodBakedGrilledCheeseSandwich: 8
+      TouristFoodPieMeat: 6
+      TouristFoodBreakfastEnglish: 8
+    Bar:
+      TouristDrinkAle: 10
+      TouristDrinkBeer: 10
+      TouristDrinkGin: 5
+      TouristDrinkTea: 10
+      TouristDrinkGinTonic: 5
+      TouristDrinkMartini: 5
+      TouristDrinkAlliesCocktail: 4
+
+- type: restaurantCustomer
+  id: TouristPolish
+  entity: MobTouristPolish
+  names: TouristPolishNames
+  foundSeatLines: TouristPolishFoundSeat
+  noSeatLines: TouristPolishNoSeat
+  waitingLines: TouristPolishWaiting
+  happyLines: TouristPolishHappy
+  madLines: TouristPolishMad
+  wrongItemLine: tourist-polish-wrong
+  friendlyPullLine: tourist-polish-pull
+  firstWarningLine: tourist-polish-first
+  secondWarningLine: tourist-polish-second
+  selfDefenseLine: tourist-polish-defense
+  orders:
+    Restaurant:
+      TouristFoodGolabki: 15
+      TouristFoodSoupZurek: 15
+      TouristFoodPieKremowka: 8
+      TouristFoodSoupMushroom: 6
+      TouristFoodSoupTomato: 8
+      TouristFoodSnackPtasieMleczko: 4
+    Bar:
+      TouristDrinkVodka: 20
+      TouristDrinkBeer: 15
+      TouristDrinkTea: 6
+      TouristDrinkCoffee: 4
+
+- type: restaurantCustomer
+  id: TouristMoth
+  entity: MobTouristMoth
+  unique: true
+  names: TouristMothNames
+  foundSeatLines: TouristMothFoundSeat
+  noSeatLines: TouristMothNoSeat
+  waitingLines: TouristMothWaiting
+  happyLines: TouristMothHappy
+  madLines: TouristMothMad
+  wrongItemLine: tourist-moth-wrong
+  friendlyPullLine: tourist-moth-pull
+  firstWarningLine: tourist-moth-first
+  secondWarningLine: tourist-moth-second
+  selfDefenseLine: tourist-moth-defense
+  orders:
+    Restaurant:
+      TouristOpenerClothing: 1
+
+- type: restaurantCustomer
+  id: TouristMalfunction
+  entity: MobTouristMalfunction
+  unique: true
+  names: TouristMalfunctionNames
+  foundSeatLines: TouristMalfunctionFoundSeat
+  noSeatLines: TouristMalfunctionNoSeat
+  waitingLines: TouristMalfunctionWaiting
+  happyLines: TouristMalfunctionHappy
+  madLines: TouristMalfunctionMad
+  wrongItemLine: tourist-malfunction-wrong
+  friendlyPullLine: tourist-malfunction-pull
+  firstWarningLine: tourist-malfunction-first
+  secondWarningLine: tourist-malfunction-second
+  selfDefenseLine: tourist-malfunction-defense
+  orders:
+    Restaurant:
+      TouristCrayonRed: 1
+      TouristCrayonOrange: 1
+      TouristCrayonYellow: 1
+      TouristCrayonGreen: 1
+      TouristCrayonBlue: 1
+      TouristCrayonPurple: 1
+      TouristFoodTinPeachesMaint: 6
+    Bar:
+      TouristDrinkKetchup: 1
+      TouristDrinkSpaceLube: 1

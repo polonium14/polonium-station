@@ -85,6 +85,7 @@ public sealed partial class EconomySummarySystem : EntitySystem
         args.AddLine(Loc.GetString("economy-round-end-slot-machines",
             ("stakes", Get(EconomyTotal.SlotMachineStakes)),
             ("payouts", Get(EconomyTotal.SlotMachinePayouts))));
+        args.AddLine(Loc.GetString("economy-round-end-tourists", ("amount", Get(EconomyTotal.Tourists))));
 
         if (richest.Count > 0)
             args.AddLine(Loc.GetString("economy-round-end-richest-header"));

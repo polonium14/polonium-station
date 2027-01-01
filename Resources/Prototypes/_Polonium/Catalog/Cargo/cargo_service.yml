@@ -37,3 +37,23 @@
   cost: 1000
   category: cargoproduct-category-name-service
   group: market
+
+- type: cargoProduct
+  id: ServiceTouristRestaurant
+  icon:
+    sprite: _Polonium/Structures/Machines/restaurant_portal.rsi
+    state: restaurant
+  product: CrateTouristRestaurant
+  cost: 1000
+  category: cargoproduct-category-name-service
+  group: market
+
+- type: cargoProduct
+  id: ServiceTouristBar
+  icon:
+    sprite: _Polonium/Structures/Machines/restaurant_portal.rsi
+    state: bar
+  product: CrateTouristBar
+  cost: 1000
+  category: cargoproduct-category-name-service
+  group: market

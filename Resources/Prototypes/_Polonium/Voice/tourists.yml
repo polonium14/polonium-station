@@ -1,0 +1,71 @@
+- type: speechSounds
+  id: TouristTalk
+  saySound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk.ogg
+  askSound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk.ogg
+  exclaimSound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk.ogg
+
+- type: speechSounds
+  id: TouristTalkFrench
+  saySound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk_french.ogg
+  askSound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk_french.ogg
+  exclaimSound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk_french.ogg
+
+- type: speechSounds
+  id: TouristTalkJapanese
+  saySound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk_japanese1.ogg
+  askSound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk_japanese1.ogg
+  exclaimSound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk_japanese1.ogg
+
+- type: speechSounds
+  id: TouristTalkSalaryman
+  saySound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk_japanese2.ogg
+  askSound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk_japanese2.ogg
+  exclaimSound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk_japanese2.ogg
+
+- type: speechSounds
+  id: TouristTalkMexican
+  saySound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk_mexican.ogg
+  askSound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk_mexican.ogg
+  exclaimSound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk_mexican.ogg
+
+- type: speechSounds
+  id: TouristTalkBritish
+  saySound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk_british.ogg
+  askSound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk_british.ogg
+  exclaimSound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk_british.ogg
+
+- type: speechSounds
+  id: TouristTalkMoth
+  saySound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk_moth.ogg
+  askSound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk_moth.ogg
+  exclaimSound:
+    path: /Audio/_Polonium/Voice/Tourist/tourist_talk_moth.ogg
+
+- type: speechSounds
+  id: TouristTalkMalfunction
+  saySound:
+    path: /Audio/Effects/clang.ogg
+  askSound:
+    path: /Audio/Effects/clang.ogg
+  exclaimSound:
+    path: /Audio/Effects/clang.ogg

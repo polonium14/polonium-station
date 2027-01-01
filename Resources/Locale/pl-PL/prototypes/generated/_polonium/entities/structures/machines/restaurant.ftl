@@ -1,0 +1,14 @@
+ent-BaseTouristPortal = portal turystyczny
+    .desc = Bluespace'owe drzwi dla robotów turystów. Wymaga zasilania i przykręcenia do podłogi.
+ent-TouristPortalRestaurant = portal turystyczny restauracji
+    .desc = Przychodzą przez niego roboty turyści, żeby zjeść w restauracji. Wymaga zasilania i przykręcenia do podłogi. Otwiera go terminal restauracji.
+ent-TouristPortalBar = portal turystyczny baru
+    .desc = Przychodzą przez niego roboty turyści, żeby napić się w barze. Wymaga zasilania i przykręcenia do podłogi. Otwiera go terminal baru.
+ent-BaseTouristTerminal = terminal turystyczny
+    .desc = Otwiera i zamyka lokal dla robotów turystów oraz pokazuje ich zamówienia.
+ent-TouristTerminalRestaurant = terminal restauracji
+    .desc = Otwiera restaurację dla robotów turystów i pokazuje ich zamówienia. Łączy się z najbliższym portalem restauracji. Wymaga dostępu do kuchni.
+ent-TouristTerminalBar = terminal baru
+    .desc = Otwiera bar dla robotów turystów i pokazuje ich zamówienia. Łączy się z najbliższym portalem baru. Wymaga dostępu do baru.
+ent-RestaurantSeat = oznaczenie miejsca
+    .desc = Holograficzne oznaczenie miejsca dla robota turysty.

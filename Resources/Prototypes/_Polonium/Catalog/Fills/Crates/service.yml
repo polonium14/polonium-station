@@ -42,3 +42,29 @@
     containers:
       entity_storage:
         id: AtmFlatpack
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateTouristRestaurant
+  name: robot tourist restaurant crate
+  description: A portal and a terminal for serving meals to robot tourists. Tables and chairs not included.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: TouristPortalRestaurantFlatpack
+        - id: TouristTerminalRestaurantFlatpack
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateTouristBar
+  name: robot tourist bar crate
+  description: A portal and a terminal for serving drinks to robot tourists. Tables and chairs not included.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: TouristPortalBarFlatpack
+        - id: TouristTerminalBarFlatpack

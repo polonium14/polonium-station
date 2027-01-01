@@ -1,0 +1,198 @@
+- type: entity
+  abstract: true
+  parent: [ BaseMachinePowered, StructureHealthMachineMassive ]
+  id: BaseTouristPortal
+  name: tourist portal
+  description: A bluespace doorway for robot tourists. It needs power and has to be bolted to the floor.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Structures/Machines/restaurant_portal.rsi
+    snapCardinals: true
+    layers:
+    - state: portal
+    - state: portal_door
+      map: [ "door" ]
+  - type: Appearance
+  - type: Fixtures
+    fixtures:
+      fix1:
+        # The guests walk out of the portal, so it doesn't block the tile.
+        hard: false
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Damageable
+    damageModifierSet: SteelMod
+  - type: Repairable
+    doAfterDelay: 4
+  - type: ApcPowerReceiver
+    powerLoad: 500
+  - type: PointLight
+    enabled: false
+    castShadows: false
+    radius: 1.5
+    energy: 1.2
+    color: "#5ac8dc"
+  - type: LitOnPowered
+  - type: StaticPrice
+    price: 100
+  - type: GuideHelp
+    guides:
+    - RobotTourists
+
+- type: entity
+  parent: BaseTouristPortal
+  id: TouristPortalRestaurant
+  name: restaurant tourist portal
+  description: Robot tourists come through it to eat in the restaurant. It needs power and has to be bolted to the floor. The restaurant terminal opens it.
+  components:
+  - type: Sprite
+    layers:
+    - state: portal
+    - state: portal_door
+      map: [ "door" ]
+    - state: restaurant
+      shader: unshaded
+      map: [ "sign" ]
+      offset: 0, 0.95
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.RestaurantPortalVisuals.Open:
+        door:
+          True: { visible: false }
+          False: { visible: true }
+        sign:
+          True: { visible: true }
+          False: { visible: false }
+  - type: RestaurantPortal
+    venue: Restaurant
+  # Whoever has this access is the staff to the guests.
+  - type: AccessReader
+    access: [ [ "Kitchen" ] ]
+
+- type: entity
+  parent: BaseTouristPortal
+  id: TouristPortalBar
+  name: bar tourist portal
+  description: Robot tourists come through it to drink in the bar. It needs power and has to be bolted to the floor. The bar terminal opens it.
+  components:
+  - type: Sprite
+    layers:
+    - state: portal
+    - state: portal_door
+      map: [ "door" ]
+    - state: bar
+      shader: unshaded
+      map: [ "sign" ]
+      offset: 0, 0.95
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.RestaurantPortalVisuals.Open:
+        door:
+          True: { visible: false }
+          False: { visible: true }
+        sign:
+          True: { visible: true }
+          False: { visible: false }
+  - type: RestaurantPortal
+    venue: Bar
+  - type: AccessReader
+    access: [ [ "Bar" ] ]
+
+- type: entity
+  abstract: true
+  parent: [ BaseMachinePowered, StructureHealthMachineMassive ]
+  id: BaseTouristTerminal
+  name: tourist terminal
+  description: Opens and closes a venue for robot tourists and shows what they ordered.
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/computers.rsi
+    layers:
+    - state: computer
+    - state: generic_keyboard
+    - state: comm_service
+      shader: unshaded
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+    - state: service_keys
+      shader: unshaded
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Damageable
+    damageModifierSet: SteelMod
+  - type: Repairable
+    doAfterDelay: 4
+  - type: ApcPowerReceiver
+    powerLoad: 100
+  - type: PointLight
+    enabled: false
+    castShadows: false
+    radius: 1.5
+    energy: 1.6
+    color: "#9fed58"
+  - type: LitOnPowered
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: Vending
+  - type: ActivatableUI
+    key: enum.RestaurantTerminalUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.RestaurantTerminalUiKey.Key:
+        type: RestaurantTerminalBoundUserInterface
+  - type: StaticPrice
+    price: 100
+  - type: GuideHelp
+    guides:
+    - RobotTourists
+
+- type: entity
+  parent: BaseTouristTerminal
+  id: TouristTerminalRestaurant
+  name: restaurant terminal
+  description: Opens the restaurant for robot tourists and shows what they ordered. Works with the nearest restaurant portal. Needs kitchen access.
+  components:
+  - type: RestaurantTerminal
+    venue: Restaurant
+  - type: AccessReader
+    access: [ [ "Kitchen" ] ]
+
+- type: entity
+  parent: BaseTouristTerminal
+  id: TouristTerminalBar
+  name: bar terminal
+  description: Opens the bar for robot tourists and shows what they ordered. Works with the nearest bar portal. Needs bar access.
+  components:
+  - type: RestaurantTerminal
+    venue: Bar
+  - type: AccessReader
+    access: [ [ "Bar" ] ]
+
+# Marks a seat on the floor. Can't be clicked, so it never gets in the way of the chair on it.
+- type: entity
+  save: false
+  id: RestaurantSeat
+  name: seat mark
+  description: A holographic mark of a seat for a robot tourist.
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Polonium/Structures/Machines/restaurant_portal.rsi
+    state: eating_zone
+    drawdepth: FloorObjects

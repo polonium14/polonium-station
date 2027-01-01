@@ -1,0 +1,18 @@
+- type: htnCompound
+  id: TouristCompound
+  branches:
+  # Only whoever bothered the guest too many times is hostile to it.
+  - tasks:
+    - !type:HTNCompoundTask
+      task: MeleeCombatCompound
+  # RestaurantSystem sets and clears the target.
+  - preconditions:
+    - !type:KeyExistsPrecondition
+      key: RestaurantWalkTarget
+    tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:MoveToOperator
+        targetKey: RestaurantWalkTarget
+        rangeKey: RestaurantWalkRange
+        pathfindInPlanning: false
+        removeKeyOnFinish: false

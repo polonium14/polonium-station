@@ -1,0 +1,37 @@
+<Document>
+# Roboty turyści
+Kucharz i barman mogą otworzyć lokal dla robotów turystów. Goście przychodzą przez portal, siadają przy stołach, zamawiają i płacą gotówką.
+
+<Box>
+  <GuideEntityEmbed Entity="TouristPortalRestaurant"/>
+  <GuideEntityEmbed Entity="TouristTerminalRestaurant"/>
+  <GuideEntityEmbed Entity="TouristPortalBar"/>
+  <GuideEntityEmbed Entity="TouristTerminalBar"/>
+</Box>
+
+## Przygotowanie lokalu
+- Zamów w logistyce skrzynię z restauracją albo barem dla robotów turystów. Kosztuje 1000 spesos i jest w katalogu Serwisu. Możesz ją też kupić prywatnie w NanoBanku.
+- Rozłóż portal i terminal multitoolem w tym samym pomieszczeniu. Oba potrzebują zasilania, a portal musi być przykręcony do podłogi.
+- Postaw przy portalu stoły i krzesła, najlepiej zwrócone do stołów. Liczą się tylko miejsca w tym samym pomieszczeniu, najwyżej 7 kratek od portalu.
+- Otwórz lokal na terminalu. Restauracja wymaga dostępu do kuchni, a bar dostępu do baru. Terminal sam oznaczy na podłodze najwyżej 10 miejsc.
+
+Gdy przestawisz stoły lub krzesła, naciśnij na terminalu „Rozstaw miejsca”. Na stacji może działać naraz jedna restauracja i jeden bar.
+
+## Obsługa gości
+Nowy gość przychodzi do restauracji co 80–100 sekund, a do baru co 40–60 sekund. Naraz w lokalu jest najwyżej 6 gości. Gość siada i zamawia, a terminal ogłasza zamówienie na głos. Zobaczysz je też w dymku nad robotem, w jego opisie i na liście w terminalu.
+
+- [bold]Restauracja:[/bold] połóż zamówione danie na stole przed gościem albo podaj mu je do ręki. Danie nie może być nadjedzone.
+- [bold]Bar:[/bold] w otwartym naczyniu musi być co najmniej 10u zamówionego napoju i musi on stanowić co najmniej połowę zawartości.
+
+Gość zostawia na stole od 5 do 60 spesos, zależnie od zamówienia. Puste naczynie wraca do ciebie. Jeśli podasz coś innego, robot tylko się poskarży i dalej będzie czekał. Każdy gość czeka łącznie 10 minut, potem wychodzi bez płacenia.
+
+## Nietypowi goście
+Każdy gość lubi inne dania i napoje. Dwa rzadkie roboty przychodzą do danego lokalu najwyżej raz:
+- Robot ćma chce zjeść ubranie takie jak to, które ma na sobie osoba otwierająca restaurację: czapkę, rękawice albo buty.
+- Zepsuty robot zamawia rzeczy, których nikt inny by nie zjadł.
+
+## Porządek w lokalu
+Obsługa może ciągnąć gości i przesadzać ich w inne miejsce. Kogoś bez dostępu robot ostrzeże i się nie da. Każde uderzenie to też ostrzeżenie, a za trzecim razem robot zacznie się bronić.
+
+Po zamknięciu lokalu goście wracają do portalu. Gdy portal straci zasilanie albo ktoś go odkręci lub zniszczy, goście od razu znikają, a lokal trzeba otworzyć od nowa.
+</Document>
