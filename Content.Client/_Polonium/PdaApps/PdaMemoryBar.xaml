@@ -1,0 +1,7 @@
+<BoxContainer xmlns="https://spacestation14.io" Orientation="Vertical" HorizontalExpand="True">
+    <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+        <Label Text="{Loc 'pda-memory-title'}" HorizontalExpand="True"/>
+        <Label Name="MemoryLabel" FontColorOverride="#a8a8b3"/>
+    </BoxContainer>
+    <ProgressBar Name="Bar" MinValue="0" MaxValue="1" SetHeight="8" HorizontalExpand="True" Margin="0 2 0 0"/>
+</BoxContainer>

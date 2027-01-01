@@ -60,10 +60,10 @@ public sealed partial class CartridgeLoaderSystem
         var ret = 0;
 
         if (_container.TryGetContainer(uid, CartridgeLoaderComponent.RemovableContainerId, out var removable))
-            ret += removable.Count;
+            ret += SumProgramSizes(removable.ContainedEntities); // Polonium: programs have sizes
 
         if (_container.TryGetContainer(uid, CartridgeLoaderComponent.UnremovableContainerId, out var unremovable))
-            ret += unremovable.Count;
+            ret += SumProgramSizes(unremovable.ContainedEntities); // Polonium: programs have sizes
 
         return ret;
     }
@@ -109,7 +109,7 @@ public sealed partial class CartridgeLoaderSystem
     /// <returns>Whether installing the cartridge was successful.</returns>
     public bool InstallProgram(Entity<CartridgeLoaderComponent> ent, EntProtoId prototype, bool deinstallable = true)
     {
-        if (UsedDiskSpace(ent) >= ent.Comp.DiskSpace)
+        if (!HasDiskSpaceFor(ent.AsNullable(), prototype)) // Polonium: programs have sizes
             return false;
 
         var ev = new ProgramInstallationAttempt(ent, prototype);

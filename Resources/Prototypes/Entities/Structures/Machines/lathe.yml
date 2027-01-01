@@ -365,7 +365,9 @@
     staticPacks:
     - ChemistryStatic
     - SurgeryStatic
+    - PdaAppsStatic # Polonium: PDA programs
     dynamicPacks:
+    - PdaMemoryCards # Polonium: PDA memory
     - AdvancedTools
     - ScienceEquipment
     - ScienceExplosives
@@ -567,6 +569,7 @@
     - SecurityPracticeStatic
     - SecurityAmmoStatic
     - SecurityWeaponsStatic
+    - PdaAppsSecurityStatic # Polonium: PDA programs
     dynamicPacks:
     - SalvageSecurityBoards
     - SalvageSecurityWeapons
@@ -652,6 +655,7 @@
     - MedicalClothingStatic
     - EmptyMedkitsStatic
     - SurgeryStatic
+    - PdaAppsMedicalStatic # Polonium: PDA programs
     dynamicPacks:
     - Chemistry
   - type: Machine

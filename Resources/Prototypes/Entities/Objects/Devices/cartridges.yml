@@ -43,6 +43,8 @@
       sprite:  Objects/Misc/books.rsi
       state: book_icon
   - type: NotekeeperCartridge
+  - type: PdaApp # Polonium: PDA memory and app server
+    size: 10
 
 - type: entity
   parent: BasePDACartridge
@@ -60,6 +62,8 @@
   - type: UIFragment
     ui: !type:NanoTaskUi
   - type: NanoTaskCartridge
+  - type: PdaApp # Polonium: PDA memory and app server
+    size: 15
 
 - type: entity
   parent: BasePDACartridge
@@ -77,6 +81,8 @@
       sprite: Interface/Misc/program_icons.rsi
       state: news_read
   - type: NewsReaderCartridge
+  - type: PdaApp # Polonium: PDA memory and app server
+    size: 20
 
 - type: entity
   parent: BasePDACartridge
@@ -111,6 +117,9 @@
         sprite: Structures/Machines/server.rsi
         state: server
     - type: NetProbeCartridge
+    - type: PdaApp # Polonium: PDA memory and app server
+      size: 25
+      defaultAccess: [Engineering, Research]
 
 - type: entity
   parent: [BasePDACartridge, BaseSecurityContraband]
@@ -131,6 +140,9 @@
         sprite: Structures/Doors/Airlocks/Standard/security-base.rsi
         state: closed
     - type: LogProbeCartridge
+    - type: PdaApp # Polonium: PDA memory and app server
+      size: 40
+      defaultAccess: [Detective, HeadOfSecurity]
     - type: GuideHelp
       guides:
       - Forensics
@@ -154,6 +166,9 @@
       sprite: Objects/Misc/books.rsi
       state: icon_magnifier
   - type: WantedListCartridge
+  - type: PdaApp # Polonium: PDA memory and app server
+    size: 30
+    defaultAccess: [Security]
   - type: StealTarget
     stealGroup:
     - WantedListCartridge
@@ -175,6 +190,9 @@
         sprite: Objects/Specific/Medical/healthanalyzer.rsi
         state: icon
     - type: MedTekCartridge
+    - type: PdaApp # Polonium: PDA memory and app server
+      size: 50
+      defaultAccess: [Medical]
 
 - type: entity
   parent: [BasePDACartridge, BaseCommandContraband]
@@ -193,6 +211,9 @@
         sprite: Objects/Devices/gps.rsi
         state: icon
     - type: AstroNavCartridge
+    - type: PdaApp # Polonium: PDA memory and app server
+      size: 35
+      defaultAccess: [Salvage, Quartermaster]
 
 - type: entity
   parent: BaseItem
@@ -212,4 +233,7 @@
         sprite: Objects/Specific/Hydroponics/plant_analyzer.rsi
         state: icon
     - type: PlantScanCartridge
+    - type: PdaApp # Polonium: PDA memory and app server
+      size: 30
+      defaultAccess: [Hydroponics]
 

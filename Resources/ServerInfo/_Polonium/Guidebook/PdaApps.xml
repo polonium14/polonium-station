@@ -1,0 +1,42 @@
+<Document>
+# Aplikacje PDA
+Każda aplikacja zajmuje miejsce w pamięci PDA. Na start masz listę załogi, NanoBank i sklep z aplikacjami, które nie zajmują pamięci i których nie da się usunąć. Większość PDA ma też Wiadomości Stacyjne, a część działów swoje aplikacje. Te zajmują pamięć i można je odinstalować. Resztę pobierasz sam.
+
+## Ekran główny
+Ekran główny pokazuje ikony wybranych aplikacji, a po najechaniu także ich nazwy. Na start są tam wszystkie aplikacje, z którymi dostajesz PDA. Pobraną aplikację dodasz w zakładce „Programy” przyciskiem z domkiem. Ten sam przycisk usuwa ją z ekranu głównego, ale jej nie odinstalowuje. Do odinstalowania służy kosz.
+
+## Pamięć
+Zwykłe PDA mieści 100 MB. PDA szefów, Detektywa i kilku innych ról mieści 200 MB. Ile pamięci zostało, pokazuje pasek pod listą programów w PDA.
+
+Gdy brakuje miejsca:
+- odinstaluj aplikację na liście programów. Usuwa to jej dane, na przykład notatki,
+- poproś dział naukowy o kartę pamięci. Protolat drukuje karty 200 MB po zbadaniu technologii „Pamięć PDA”, a karty 400 MB po zbadaniu „Zaawansowanej Pamięci PDA”.
+
+Kartę wkładasz, używając jej na PDA. Zastępuje ona wbudowaną pamięć, a poprzednia karta wypada. Karty nie wyjmiesz, jeśli bez niej aplikacje się nie zmieszczą.
+
+<Box>
+  <GuideEntityEmbed Entity="PdaMemoryCard200"/>
+  <GuideEntityEmbed Entity="PdaMemoryCard400"/>
+</Box>
+
+## Pobieranie
+Otwórz w PDA „Sklep z aplikacjami” i kliknij „Pobierz”. Im większa aplikacja, tym dłużej trwa pobieranie. Możesz w tym czasie zamknąć PDA, a gdy pobieranie się skończy, dostaniesz powiadomienie.
+
+Część aplikacji wymaga dostępu. Liczy się karta ID włożona do PDA i tylko w chwili pobierania: pobrana aplikacja działa dalej, także bez serwera i poza stacją.
+
+## Serwer aplikacji
+<Box>
+  <GuideEntityEmbed Entity="PdaAppServer"/>
+</Box>
+Sklep udostępnia to, co ma w środku serwer aplikacji na stacji. Bez prądu albo bez serwera nikt niczego nie pobierze.
+
+- Kartridż do serwera może włożyć każdy.
+- Kierownik Badań i Kierownik Personelu ustawiają w serwerze, jakie dostępy pozwalają pobrać aplikację, i wyjmują kartridże. Wystarczy jeden z zaznaczonych dostępów.
+- Wyjęcie kartridża usuwa aplikację ze sklepu, ale nie z PDA, które już ją mają.
+- Zniszczony serwer wyrzuca kartridże na podłogę. Płytkę do nowego zamówisz w Logistyce. Zbudowany serwer jest pusty, więc trzeba włożyć do niego kartridże.
+
+## Kartridże
+Kartridż włożony do PDA działa od razu, a jego aplikację można też zainstalować. Nie wymaga to dostępu ani serwera.
+
+Zwykłe kartridże drukuje protolat, kartridże Ochrony drukarka Ochrony, a MedTek drukarka medyczna. Listy poszukiwanych nie da się wydrukować: jej kartridż jest w szafce Szefa Ochrony.
+</Document>

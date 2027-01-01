@@ -1,5 +1,7 @@
 using Content.Client.CartridgeLoader;
+using Content.Shared._Polonium.PdaApps;
 using Content.Shared._Polonium.Tutorial.Components;
+using Content.Shared.Access.Components;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.PDA;
@@ -17,6 +19,8 @@ namespace Content.Client.PDA
 
         [ViewVariables]
         private PdaMenu? _menu;
+
+        private readonly List<EntityUid> _homePrograms = new(); // Polonium
 
         public PdaBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
         {
@@ -58,6 +62,13 @@ namespace Content.Client.PDA
                 SendPredictedMessage(new ItemSlotButtonPressedEvent(PdaComponent.PdaPaiSlotId));
             };
 
+            // Polonium: memory cards
+            _menu.EjectMemoryButton.OnPressed += _ =>
+            {
+                SendPredictedMessage(new ItemSlotButtonPressedEvent(PdaMemorySlotComponent.SlotId, tryInsert: false));
+            };
+            // Polonium end
+
             _menu.ActivateMusicButton.OnPressed += _ =>
             {
                 SendMessage(new PdaShowMusicMessage());
@@ -81,6 +92,10 @@ namespace Content.Client.PDA
             _menu.OnProgramItemPressed += ActivateCartridge;
             _menu.OnInstallButtonPressed += InstallCartridge;
             _menu.OnUninstallButtonPressed += UninstallCartridge;
+            // Polonium: home screen
+            _menu.OnSetHomeProgram += (program, onHome) =>
+                SendPredictedMessage(new PdaSetHomeAppMessage(EntMan.GetNetEntity(program), onHome));
+            // Polonium end
             _menu.ProgramCloseButton.OnPressed += _ => DeactivateActiveCartridge();
 
             var borderColorComponent = GetBorderColorComponent();
@@ -139,7 +154,37 @@ namespace Content.Client.PDA
         protected override void UpdateAvailablePrograms(List<(EntityUid, CartridgeComponent)> programs)
         {
             _menu?.UpdateAvailablePrograms(programs);
+            UpdateMemory(); // Polonium
         }
+
+        // Polonium: PDA memory and home screen
+        /// <summary>
+        /// Shows the programs that are on the home screen according to the component, and the job icon of the ID card.
+        /// </summary>
+        public void SyncHomeScreen()
+        {
+            var id = EntMan.System<ItemSlotsSystem>().GetItemOrNull(Owner, PdaComponent.PdaIdSlotId);
+            _menu?.HomeScreen.SetJobIcon(EntMan.GetComponentOrNull<IdCardComponent>(id)?.JobIcon);
+
+            EntMan.System<PdaHomeScreenSystem>().GetHomePrograms(Owner, _homePrograms);
+            _menu?.SetHomePrograms(_homePrograms);
+        }
+
+        private void UpdateMemory()
+        {
+            if (_menu == null)
+                return;
+
+            var loader = EntMan.System<CartridgeLoaderSystem>();
+            var memory = EntMan.System<PdaMemorySystem>();
+            var hasCard = memory.HasCard(Owner);
+            var canRemove = memory.CanRemoveCard(Owner);
+            _menu.MemoryBar.SetMemory(loader.UsedDiskSpace(Owner), loader.GetDiskSpace(Owner));
+            _menu.EjectMemoryButton.Visible = hasCard;
+            _menu.EjectMemoryButton.Disabled = !canRemove;
+            _menu.EjectMemoryButton.ToolTip = hasCard && !canRemove ? Loc.GetString("pda-memory-eject-blocked") : null;
+        }
+        // Polonium end
 
         private PdaBorderColorComponent? GetBorderColorComponent()
         {

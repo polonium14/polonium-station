@@ -22,10 +22,15 @@ public sealed partial class CartridgeLoaderSystem
                 DeactivateProgram(ent, cartridge);
                 break;
             case CartridgeUiMessageAction.Install:
+                // Polonium: tell why nothing happened
+                PopupInstallProblem(ent, cartridge, message.Actor);
+                // Polonium end
                 InstallCartridge(ent, cartridge);
                 break;
             case CartridgeUiMessageAction.Uninstall:
-                UninstallProgram(ent, cartridge);
+                // Polonium: clients can't remove the preinstalled programs
+                if (GetRemovablePrograms(ent).Contains(cartridge))
+                    UninstallProgram(ent, cartridge);
                 break;
             case CartridgeUiMessageAction.UIReady:
                 if (!_timing.IsFirstTimePredicted)

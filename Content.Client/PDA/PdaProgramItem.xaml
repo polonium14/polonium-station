@@ -1,17 +1,21 @@
-﻿<ContainerButton HorizontalExpand="True" MinHeight="60" Margin="4"
-                 xmlns:pda="clr-namespace:Content.Client.PDA"
+﻿<ContainerButton HorizontalExpand="True" MinHeight="44"
+                 xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                  xmlns="https://spacestation14.io">
+    <!-- Polonium: a compact row with the program's size and buttons for the home screen and uninstalling -->
     <PanelContainer Name="Panel"/>
-    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True">
-        <BoxContainer Orientation="Vertical" VerticalExpand="True" MinWidth="60">
-            <AnimatedTextureRect HorizontalAlignment="Center" VerticalAlignment="Center" VerticalExpand="True" Name="Icon" />
-        </BoxContainer>
-        <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True">
-            <Label Name="ProgramName" VerticalExpand="True" />
-            <BoxContainer HorizontalExpand="True" SetHeight="28" Margin="0 0 4 4">
-                <BoxContainer HorizontalExpand="True" />
-                <Button Name="InstallButton" Visible="False" SetWidth="90" HorizontalAlignment="Right" VerticalExpand="True"></Button>
-            </BoxContainer>
-        </BoxContainer>
+    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True" Margin="4 4 6 4" SeparationOverride="4">
+        <AnimatedTextureRect Name="Icon" MinWidth="44" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <Label Name="ProgramName" HorizontalExpand="True" ClipText="True" VerticalAlignment="Center"/>
+        <Label Name="SizeLabel" StyleClasses="LabelSubText" VerticalAlignment="Center" Margin="8 0"/>
+        <Button Name="InstallButton" Visible="False" MinWidth="90" VerticalAlignment="Center"/>
+        <Button Name="HomeButton" SetHeight="32" MinWidth="36" VerticalAlignment="Center">
+            <TextureRect Name="HomeIcon" TexturePath="/Textures/Interface/home.png" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Button>
+        <!-- Asks for confirmation because it deletes the program's data -->
+        <controls:ConfirmButton Name="UninstallButton" SetHeight="32" MinWidth="36" VerticalAlignment="Center">
+            <TextureRect Name="UninstallIcon" TexturePath="/Textures/Interface/VerbIcons/delete_transparent.svg.192dpi.png"
+                         Stretch="KeepAspectCentered" SetSize="20 20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </controls:ConfirmButton>
     </BoxContainer>
+    <!-- Polonium end -->
 </ContainerButton>

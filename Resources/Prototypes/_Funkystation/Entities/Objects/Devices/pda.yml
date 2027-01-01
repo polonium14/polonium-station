@@ -31,6 +31,8 @@
   name: magistrate PDA
   description: For the fortunate ones.
   components:
+  - type: CartridgeLoader
+    diskSpace: 200 # Polonium: more memory for command and roles with more programs
   - type: Sprite
     sprite: _Funkystation/Objects/Devices/pda.rsi
   - type: Pda
@@ -56,12 +58,12 @@
       preinstalled-program-container: !type:AllSelector
         children:
         - id: CrewManifestCartridge
-        - id: NotekeeperCartridge
-        - id: NanoTaskCartridge
+        - id: NanoBankCartridge # Polonium: personal bank account
+        - id: AppStoreCartridge # Polonium: downloads the other programs
+      removable-program-container: !type:AllSelector # Polonium: takes up memory, can be uninstalled
+        children:
         - id: NewsReaderCartridge
         - id: WantedListCartridge
-        - id: LogiAppCartridge # Polonium: parcel notifications
-        - id: NanoBankCartridge # Polonium: personal bank account
 
 - type: entity
   parent: [BasePDA, BaseCommandContraband]
@@ -69,6 +71,8 @@
   name: nanotrasen representative PDA
   description: Make everyone anxious with your presense.
   components:
+  - type: CartridgeLoader
+    diskSpace: 200 # Polonium: more memory for command and roles with more programs
   - type: Sprite
     sprite: _Funkystation/Objects/Devices/pda.rsi
   - type: Pda
@@ -149,6 +153,8 @@
   name: blueshield officer PDA
   description: Remember, you are NOT security.
   components:
+  - type: CartridgeLoader
+    diskSpace: 200 # Polonium: more memory for command and roles with more programs
   - type: Sprite
     sprite: _Funkystation/Objects/Devices/pda.rsi
   - type: Pda

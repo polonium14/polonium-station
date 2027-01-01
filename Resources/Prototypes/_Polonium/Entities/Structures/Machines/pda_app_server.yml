@@ -1,0 +1,113 @@
+- type: entity
+  id: PdaAppServer
+  parent: [ BaseMachinePowered, ConstructibleMachine, StructureHealthMachineStrong ]
+  name: PDA app server
+  description: Holds program cartridges that every PDA on the station can download from. The Research Director and the Head of Personnel decide who gets what.
+  suffix: Empty
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/server.rsi
+    snapCardinals: true
+    layers:
+    - state: server-off
+    - state: server-on
+      visible: false
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+    - sprite: _Polonium/Structures/Machines/pda_app_server.rsi
+      state: variant-apps
+    - state: server_o
+      map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+  - type: PdaAppServer
+    accessGroups:
+    - Cargo
+    - Command
+    - Engineering
+    - Medical
+    - Research
+    - Security
+    - Service
+  - type: AccessReader
+    access: [["ResearchDirector"], ["HeadOfPersonnel"]]
+    breakOnAccessBreaker: false
+  - type: Construction
+    graph: Machine
+    node: machine
+    containers:
+    - machine_board
+    - machine_parts
+  - type: Machine
+    board: PdaAppServerMachineCircuitboard
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      app-cartridges: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - app-cartridges
+  - type: ActivatableUI
+    key: enum.PdaAppServerUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.PdaAppServerUiKey.Key:
+        type: PdaAppServerBoundUserInterface
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: ExtensionCableReceiver
+  - type: WiresPanel
+  - type: WiresVisuals
+  - type: Damageable
+    damageModifierSet: SteelMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 275
+      behaviors:
+      - !type:EmptyContainersBehaviour
+        containers:
+        - app-cartridges
+      - !type:ChangeConstructionNodeBehavior
+        node: machineFrame
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: AmbientOnPowered
+  - type: AmbientSound
+    volume: -9
+    range: 5
+    enabled: false
+    sound:
+      collection: ServerFans
+  - type: GuideHelp
+    guides:
+    - PdaApps
+
+- type: entity
+  parent: PdaAppServer
+  id: PdaAppServerFilled
+  suffix: Filled, for mapping
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      app-cartridges: !type:AllSelector
+        children:
+        - id: AstroNavCartridge
+        - id: FinesCartridge
+        - id: LogiAppCartridge
+        - id: LogProbeCartridge
+        - id: MedTekCartridge
+        - id: NanoTaskCartridge
+        - id: NetProbeCartridge
+        - id: NewsReaderCartridge
+        - id: NotekeeperCartridge
+        - id: PlantScanCartridge
+        - id: WantedListCartridge

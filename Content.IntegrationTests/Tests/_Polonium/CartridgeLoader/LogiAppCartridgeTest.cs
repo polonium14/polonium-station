@@ -20,6 +20,7 @@ namespace Content.IntegrationTests.Tests._Polonium.CartridgeLoader;
 public sealed class LogiAppCartridgeTest : GameTest
 {
     private static readonly EntProtoId Pda = "PassengerPDA";
+    private static readonly EntProtoId LogiApp = "LogiAppCartridge";
     private static readonly EntProtoId Teleporter = "CargoMailTeleporter";
     private static readonly EntProtoId Letter = "LetterDelivery";
     private const string Owner = "Jan Kowalski";
@@ -49,8 +50,8 @@ public sealed class LogiAppCartridgeTest : GameTest
         await server.WaitPost(() =>
         {
             var coords = new MapCoordinates(Vector2.Zero, map.MapId);
-            pda = entMan.Spawn(Pda, coords);
-            otherPda = entMan.Spawn(Pda, coords);
+            pda = SpawnPda(entMan, coords);
+            otherPda = SpawnPda(entMan, coords);
             pdaSystem.SetOwner(pda, entMan.GetComponent<PdaComponent>(pda), pda, Owner);
             pdaSystem.SetOwner(otherPda, entMan.GetComponent<PdaComponent>(otherPda), otherPda, OtherOwner);
 
@@ -65,7 +66,7 @@ public sealed class LogiAppCartridgeTest : GameTest
 
         await server.WaitAssertion(() =>
         {
-            Assert.That(loaderSystem.HasProgram<LogiAppCartridgeComponent>(pda), "Every PDA gets the program installed.");
+            Assert.That(loaderSystem.HasProgram<LogiAppCartridgeComponent>(pda), "The program is installed.");
 
             var app = GetApp(entMan, loaderSystem, pda);
             Assert.That(app.Comp.Parcels, Has.Count.EqualTo(1));
@@ -122,7 +123,7 @@ public sealed class LogiAppCartridgeTest : GameTest
         await server.WaitPost(() =>
         {
             var coords = new MapCoordinates(Vector2.Zero, map.MapId);
-            pda = entMan.Spawn(Pda, coords);
+            pda = SpawnPda(entMan, coords);
             pdaSystem.SetOwner(pda, entMan.GetComponent<PdaComponent>(pda), pda, Owner);
             var teleporter = entMan.Spawn(Teleporter, coords);
 
@@ -167,7 +168,7 @@ public sealed class LogiAppCartridgeTest : GameTest
         await server.WaitPost(() =>
         {
             var coords = new MapCoordinates(Vector2.Zero, map.MapId);
-            pda = entMan.Spawn(Pda, coords);
+            pda = SpawnPda(entMan, coords);
             pdaSystem.SetOwner(pda, entMan.GetComponent<PdaComponent>(pda), pda, Owner);
             var teleporter = entMan.Spawn(Teleporter, coords);
 
@@ -203,9 +204,17 @@ public sealed class LogiAppCartridgeTest : GameTest
         return parcel;
     }
 
+    private static EntityUid SpawnPda(IEntityManager entMan, MapCoordinates coords)
+    {
+        var pda = entMan.Spawn(Pda, coords);
+        var loader = entMan.GetComponent<CartridgeLoaderComponent>(pda);
+        Assert.That(entMan.System<CartridgeLoaderSystem>().InstallProgram((pda, loader), LogiApp));
+        return pda;
+    }
+
     private static Entity<LogiAppCartridgeComponent> GetApp(IEntityManager entMan, CartridgeLoaderSystem loaderSystem, EntityUid pda)
     {
-        foreach (var program in loaderSystem.GetPreinstalledPrograms(pda))
+        foreach (var program in loaderSystem.GetDiskPrograms(pda))
         {
             if (entMan.TryGetComponent<LogiAppCartridgeComponent>(program, out var app))
                 return (program, app);

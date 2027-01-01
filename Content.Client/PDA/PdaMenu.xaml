@@ -1,6 +1,8 @@
 <pda:PdaWindow  xmlns="https://spacestation14.io"
                 xmlns:pda="clr-namespace:Content.Client.PDA"
                 xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                xmlns:apps="clr-namespace:Content.Client._Polonium.PdaApps"
+                xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                 MinSize="576 450"
                 SetSize="576 450">
     <!-- This: (Margin="1 1 3 0") is necessary so the navigation bar doesn't sticks into the black content border. -->
@@ -23,38 +25,27 @@
         <pda:PdaNavigationButton Name="EjectPaiButton" Access="Public" SetWidth="32"/>
     </BoxContainer>
     <BoxContainer Name="ViewContainer" HorizontalExpand="True" VerticalExpand="True" Access="Public">
-        <BoxContainer Orientation="Vertical"
-                      VerticalExpand="True"
-                      HorizontalExpand="True"
-                      MinSize="50 50"
-                      Margin="8">
-            <ContainerButton Name="PdaOwnerButton">
-                <RichTextLabel Name="PdaOwnerLabel" Access="Public"/>
-            </ContainerButton>
-            <ContainerButton Name="IdInfoButton">
-                <RichTextLabel Name="IdInfoLabel" Access="Public"/>
-            </ContainerButton>
-            <ContainerButton Name="StationNameButton">
-                <RichTextLabel Name="StationNameLabel" Access="Public"/>
-            </ContainerButton>
-            <ContainerButton Name="StationAlertLevelButton">
-                <RichTextLabel Name="StationAlertLevelLabel" Access="Public"/>
-            </ContainerButton>
-            <ContainerButton Name="StationTimeButton">
-                <RichTextLabel Name="StationTimeLabel" Access="Public"/>
-            </ContainerButton>
-            <ContainerButton Name="StationAlertLevelInstructionsButton">
-                <RichTextLabel Name="StationAlertLevelInstructions" Access="Public"/>
-            </ContainerButton>
+        <!-- Polonium: our own home screen, and programs in one column with memory usage below them -->
+        <apps:PdaHomeScreen Name="HomeScreen" Access="Public"/>
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+            <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
+                <BoxContainer Orientation="Vertical"
+                              HorizontalExpand="True"
+                              Name="ProgramList"
+                              SeparationOverride="4"
+                              Margin="8" />
+            </ScrollContainer>
+            <PanelContainer HorizontalExpand="True">
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BackgroundColor="#202023" BorderColor="#5a5a5a" BorderThickness="0 2 0 0"/>
+                </PanelContainer.PanelOverride>
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="10 6 10 8">
+                    <apps:PdaMemoryBar Name="MemoryBar" Access="Public"/>
+                    <Button Name="EjectMemoryButton" Access="Public" Text="{Loc 'pda-memory-eject-button'}" Margin="12 0 0 0" VerticalAlignment="Center"/>
+                </BoxContainer>
+            </PanelContainer>
         </BoxContainer>
-        <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="True">
-            <GridContainer VerticalExpand="True"
-                           HorizontalExpand="True"
-                           MinSize="50 50"
-                           Name="ProgramList"
-                           Margin="4"
-                           Columns="2" />
-        </ScrollContainer>
+        <!-- Polonium end -->
         <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="True">
             <BoxContainer Orientation="Vertical"
                           VerticalExpand="True"
@@ -92,7 +83,14 @@
     <BoxContainer Name="ContentFooter" HorizontalExpand="True" SetHeight="28" Margin="1 0 2 1">
         <controls:StripeBack HasBottomEdge="False" HasMargins="False" HorizontalExpand="True">
             <Label Text="Robust#OS ™" VerticalAlignment="Center" Margin="6 0" StyleClasses="PdaContentFooterText"/>
-            <Label Name="AddressLabel" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="6 0" StyleClasses="PdaContentFooterText"/>
+            <!-- Polonium: the station name moved here from the home screen -->
+            <BoxContainer Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="6 0">
+                <ContainerButton Name="StationNameButton" ToolTip="{Loc 'pda-home-copy-tooltip'}">
+                    <Label Name="StationNameLabel" StyleClasses="PdaContentFooterText"/>
+                </ContainerButton>
+                <Label Name="AddressLabel" StyleClasses="PdaContentFooterText"/>
+            </BoxContainer>
+            <!-- Polonium end -->
         </controls:StripeBack>
     </BoxContainer>
 </pda:PdaWindow>

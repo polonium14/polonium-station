@@ -1,0 +1,19 @@
+<PanelContainer xmlns="https://spacestation14.io"
+                xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                HorizontalExpand="True">
+    <PanelContainer.PanelOverride>
+        <gfx:StyleBoxFlat BackgroundColor="#313138"/>
+    </PanelContainer.PanelOverride>
+    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="6">
+        <AnimatedTextureRect Name="Icon" MinWidth="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="6 0 0 0">
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                <Label Name="NameLabel" HorizontalExpand="True" ClipText="True"/>
+                <Label Name="SizeLabel" StyleClasses="LabelSubText" Margin="8 0"/>
+                <Button Name="ActionButton" SetWidth="130"/>
+            </BoxContainer>
+            <RichTextLabel Name="DescriptionLabel" HorizontalExpand="True"/>
+            <ProgressBar Name="Progress" MinValue="0" MaxValue="1" SetHeight="8" HorizontalExpand="True" Margin="0 4 0 0" Visible="False"/>
+        </BoxContainer>
+    </BoxContainer>
+</PanelContainer>

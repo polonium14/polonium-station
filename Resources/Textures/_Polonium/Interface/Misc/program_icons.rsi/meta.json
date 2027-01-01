@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "logiapp by pinkscreen",
+    "copyright": "logiapp by pinkscreen, app_store modified from cart-nav by ArchRBX (github) in Objects/Devices/cartridge.rsi",
     "size": {
       "x": 32,
       "y": 32
@@ -9,6 +9,9 @@
     "states": [
       {
         "name": "logiapp"
+      },
+      {
+        "name": "app_store"
       }
     ]
 }

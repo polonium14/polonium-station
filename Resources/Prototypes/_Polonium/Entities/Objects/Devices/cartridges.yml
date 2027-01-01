@@ -14,6 +14,8 @@
       sprite: _Polonium/Interface/Misc/program_icons.rsi
       state: logiapp
   - type: LogiAppCartridge
+  - type: PdaApp
+    size: 20
 
 - type: entity
   parent: BasePDACartridge
@@ -54,8 +56,31 @@
       sprite: Objects/Misc/bureaucracy.rsi
       state: paper_receipt_words
   - type: FinesCartridge
+  - type: PdaApp
+    size: 30
+    defaultAccess: [Security]
   - type: AccessReader
     access: [["Security"]]
   - type: GuideHelp
     guides:
     - Economy
+
+- type: entity
+  parent: BasePDACartridge
+  id: AppStoreCartridge
+  name: app store cartridge
+  description: A program that downloads other programs from the station's app server.
+  components:
+  - type: Sprite
+    state: cart-nav
+  - type: UIFragment
+    ui: !type:AppStoreUi
+  - type: Cartridge
+    programName: app-store-program-name
+    icon:
+      sprite: _Polonium/Interface/Misc/program_icons.rsi
+      state: app_store
+  - type: AppStoreCartridge
+  - type: GuideHelp
+    guides:
+    - PdaApps

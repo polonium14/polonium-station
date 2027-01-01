@@ -47,8 +47,29 @@ public abstract partial class CartridgeLoaderBoundUserInterface(EntityUid owner,
         var programs = GetCartridgeComponents(EntMan.GetEntityList(loaderUiState.Programs));
         UpdateAvailablePrograms(programs);
 
-        var activeUI = EntMan.GetEntity(loaderUiState.ActiveUI);
+        SetActiveProgram(EntMan.GetEntity(loaderUiState.ActiveUI)); // Polonium: split off, see SyncActiveProgram
+    }
 
+    // Polonium: the loader and its programs share one UI state, and only the last one set in a tick reaches the client.
+    // A program that opens sends its own state right away, so the loader's state that names it as active gets lost,
+    // and resetting the prediction closes the program again.
+    /// <summary>
+    /// Shows the program that's active according to the component, if the UI state didn't tell about it.
+    /// </summary>
+    public void SyncActiveProgram()
+    {
+        if (!EntMan.TryGetComponent<CartridgeLoaderComponent>(Owner, out var loader) || loader.ActiveProgram == _activeProgram)
+            return;
+
+        SetActiveProgram(loader.ActiveProgram);
+
+        if (State is { } state and not CartridgeLoaderUiState)
+            _activeCartridgeUI?.UpdateState(state);
+    }
+
+    private void SetActiveProgram(EntityUid? activeUI)
+    {
+        // Polonium end
         // Prevent the active program's UI from getting rebuilt and attached multiple times.
         if (_activeProgram == activeUI && _activeUiFragment is not null)
             return;
