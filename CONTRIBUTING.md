@@ -12,6 +12,8 @@ Jak patrzysz na jakiś fragment kodu i myślisz sobie "Chcę, żeby mój kod rob
 
 Są jednak sytuacje, w których nie da się uniknąć kopiowania. Na przykład: niektóre zależności, blok `override void Initialize()`, czy konstrukcja bazowa przy tworzeniu tzw. `EntitySystem`, która zawsze jest definicją klasy.
 
+To samo dotyczy całych mechanik. Zanim napiszesz nowy system, poszukaj w grze czegoś, co działa podobnie, także w folderach innych forków. Szukaj po zachowaniu, bo nazwa może być zupełnie inna. Rozszerzenie istniejącego systemu o jedno pole albo event jest prawie zawsze lepsze niż drugi system obok.
+
 #### 3. Trzymaj się określonego stylu kodowania
 
 - `PascalCase` dla klas, struktur, interfejsów, zdarzeń, metod, właściwości, stałych, pól publicznych i pól `static readonly` (także prywatnych)
@@ -21,8 +23,8 @@ Są jednak sytuacje, w których nie da się uniknąć kopiowania. Na przykład: 
 ```csharp
 public abstract partial class SharedStaminaSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private INetManager _net = default!;
     // ...
 }
 ```
@@ -40,6 +42,8 @@ W przypadkach klas, struktur, metod, pól/właściwości i członków klasy korz
 Są to wartości, które są wpisane na sztywno w kodzie i które muszą zgadzać się z identycznymi wartościami w innych jego miejscach. Jeśli zmienisz tę wartość w jednym miejscu, ale zapomnisz o innych - program może działać niepoprawnie.
 
 Zamiast tego, w prostych sytuacjach należy wydzielać takie wartości do stałych oznaczonych modyfikatorami `const` lub `static readonly`. W bardziej złożonych sytuacjach należy zadbać o to, by te wartości nie mogły się różnić - można to osiągnąć np. poprzez wyjątki, testy jednostkowe lub inne mechanizmy sprawdzające. Najważniejsze jest, aby ewentualny błąd był natychmiast zauważalny.
+
+Liczby, które ktoś może chcieć zmienić po teście w grze (czas, szansa, obrażenia, zasięg, cena), nie należą do stałych. Wynieś je do pól `[DataField]` w prototypie albo do CVara.
 
 #### 6. Prawidłowo porządkuj elementy w typie
 
@@ -122,7 +126,7 @@ Więcej o samym tłumaczeniu znajdziesz w [FAQ](#3-jak-tłumaczyć-grę).
 
 Polonium bazuje na kodzie Wizard's Den i innych forków, a ich zmiany trafiają do nas przy aktualizacjach. Każda nasza zmiana w cudzym pliku może wtedy wywołać konflikt, dlatego:
 
-- **Nowy kod i zasoby umieszczaj w folderach `_Polonium`** (np. `Content.Shared/_Polonium/`, `Resources/Prototypes/_Polonium/`, `Resources/Textures/_Polonium/`). Od razu widać, co jest nasze, a aktualizacje tych folderów nie dotykają.
+- **Nowy kod i zasoby umieszczaj w folderach `_Polonium`** (np. `Content.Shared/_Polonium/`, `Resources/Prototypes/_Polonium/`, `Resources/Textures/_Polonium/`). Od razu widać, co jest nasze, a aktualizacje tych folderów nie dotykają. Kod z innego forka ma własne miejsce, opisane niżej.
 - **Pliki spoza `_Polonium` zmieniaj tylko wtedy, gdy nie da się inaczej.** Najpierw sprawdź, czy nie wystarczy event, nowy komponent, `partial class` albo własny prototyp dziedziczący po oryginalnym (`parent`).
 - **Każdą zmianę w cudzym pliku oznacz komentarzem ze słowem `Polonium` i powodem**, np. `// Polonium: longer time, because we have a small online`. Dłuższy blok zamknij komentarzem `// Polonium end`. Przy aktualizacji od razu widać, co zmieniliśmy i dlaczego.
 - **Nie poprawiaj stylu ani nie porządkuj kodu z upstreamu**, nawet jeśli da się go napisać ładniej. Graczom nic to nie daje, a konflikty wracają przy każdej aktualizacji.
@@ -131,8 +135,10 @@ Polonium bazuje na kodzie Wizard's Den i innych forków, a ich zmiany trafiają 
 Przenosząc funkcję z innego forka:
 
 - **Sprawdź licencję** i upewnij się, że pozwala na przeniesienie. W razie wątpliwości zapytaj na Discordzie.
+- **Umieść ją w folderze tego forka**, np. `Content.Shared/_Goobstation/` albo `Resources/Prototypes/_Goobstation/`, w takim samym układzie jak w źródle. W `_Polonium` trzymamy tylko to, co napisaliśmy sami.
 - **Podaj źródło**: w opisie PR link do repozytorium i oryginalnego PR lub commita, a przy grafikach i dźwiękach prawdziwych autorów w `meta.json` lub `attributions.yml`. Zachowaj nagłówki licencyjne przenoszonych plików. Port bez atrybucji narusza licencję i nie zostanie przyjęty.
 - **Przenieś wszystko, czego funkcja potrzebuje, i nic ponad to**: zależności, prototypy i teksty (przeniesione do `.ftl` w `en-US` i `pl-PL`), ale bez nieużywanych plików i resztek obcego forka.
+- **Przeczytaj każdą linię.** Usuń cudze żarty, `TODO` i zakomentowany kod, przestarzałe API zamień na aktualne. Od tej chwili odpowiadasz za ten kod tak samo jak za własny.
 - **Dostosuj funkcję do naszego serwera.** Liczby z innego forka często zakładają inną populację i inny balans.
 
 #### 10. Opisuj nowości w podręczniku
@@ -145,6 +151,20 @@ Podręcznik (guidebook) to dla graczy główne źródło wiedzy o grze. Jeśli d
 - **Komponent `GuideHelp`** na encji pozwala graczowi otworzyć właściwą stronę prosto z gry.
 
 Nie wiesz, gdzie opisać swoją zmianę? Zapytaj na Discordzie.
+
+#### 11. Zaprojektuj, zanim napiszesz
+
+Zanim zaczniesz większą zmianę, odpowiedz sobie na kilka pytań:
+
+- **Gdzie jest zapisana każda informacja?** Powinna być w jednym miejscu. Dwa pola, które zawsze zmieniają się razem, prędzej czy później przestaną się zgadzać.
+- **Za co odpowiada każdy komponent i system?** Za jedną rzecz. Ustawienia zdolności należą do zdolności, a nie do wspólnego komponentu z kilkudziesięcioma polami.
+- **Jak dodać kolejny wariant?** Najlepiej w samym YAML, bez dopisywania kolejnego `case` w `switch`.
+- **Co działa na kliencie, a co na serwerze?** Interakcje gracza są przewidywane w `Content.Shared`, a logika, której klient nie może znać, leży w `Content.Server`.
+- **Skąd UI wie o zmianie?** Od kodu, który zmienił dane. Wysyłanie całego stanu co sekundę obciąża serwer i sieć.
+- **Co się stanie, gdy coś pójdzie nie tak?** Gracz zginie w trakcie akcji, encja zniknie, zabraknie prądu, dwie osoby klikną naraz. Recenzent prawdopodobnie to sprawdzi.
+- **Jak gracz zdobędzie to w rundzie?** Jeśli potrzebne jest mapowanie, ustal wcześniej, kto je zrobi.
+
+Przed oddaniem PR usuń wszystko, czego zmiana nie potrzebuje: nieużywane pola, klucze, `using`, kod do debugowania i opcje dodane "na zapas".
 
 # Wytyczne dotyczące pull requestów
 
@@ -172,6 +192,7 @@ Nie jest to konieczne, ale ułatwia to przeglądanie zmian, zmniejsza liczbę ko
 - **Zmiany treści i poprawki błędów** powinny znajdować się w osobnych pull requestach.
 - **Czyszczenie i refaktoryzacja** - w tym zmiany nazw zmiennych, poprawki wcięć i inne modyfikacje formatowania (np. spacje w nazwach plików) - muszą być zgłaszane w osobnym PR.
 - **Refaktoryzacje obejmujące znaczną liczbę interfejsów publicznych** (np. pól, metod itp.), które wymagają modyfikacji w wielu systemach, **również muszą być wydzielone do osobnego pull requesta**. Nie należy łączyć ich ze zmianami treści lub poprawkami błędów.
+- **Duże funkcje dziel na części**, z których każda działa i daje się sprawdzić osobno. PR na kilkanaście tysięcy linii długo czeka na przegląd i nikt nie sprawdzi go dokładnie.
 - **Jeśli przenosisz plik do innego folderu lub przestrzeni nazw**, umieść tę zmianę w osobnym commicie (jeśli to możliwe), aby łatwiej było odróżnić, co zostało zmodyfikowane w samym pliku, a co jedynie przeniesione.
 - **Zmiany w mapowaniu** powinny być zgłaszane w osobnym PR dla **każdej** edytowanej mapy - nawet jeśli zmiana jest niewielka. W jednym PR możesz za to zebrać kilka zmian na tej samej mapie.
 
@@ -219,9 +240,10 @@ dotnet test --configuration DebugOpt Content.Tests/Content.Tests.csproj -- NUnit
 dotnet test --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj -- NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed
 ```
 
-- **Po zmianach w prototypach YAML** uruchom linter: `dotnet run --project Content.YAMLLinter/Content.YAMLLinter.csproj`.
+- **Po zmianach w prototypach YAML** uruchom linter: `dotnet run --project Content.YAMLLinter/Content.YAMLLinter.csproj`. Poza konfiguracją `Release` zgłasza on cztery fałszywe błędy `non-zero time offsets` w `screen.yml` i `timer.yml`, te możesz pominąć.
+- **Po zmianach w `Content.Client`** uruchom grę. Klient działa w sandboxie, a niedozwolone API wykrywa dopiero start prawdziwego klienta.
 - **Po zmianach w plikach `.ftl`** sprawdź lokalizację: `python Tools/translationTools/check_locales.py --ignore "**/tutorial" --ignore "**/datasets"` i `python Tools/check_locale_bom.py` (na Linuksie i macOS `python3`).
-- **Nowy system powinien mieć testy integracyjne** logiki po stronie serwera (w `Content.IntegrationTests/Tests/_Polonium/`). Dzięki nim nikt nie zepsuje go przypadkiem przy kolejnych zmianach albo aktualizacji z upstreamu.
+- **Nowy test pisz wtedy, gdy chroni przed konkretnym ryzykiem**: pilnuje reguły dla wszystkich prototypów, zamyka exploit, zabezpiecza przed powrotem prawdziwego błędu albo dotyczy wspólnego systemu. Testy liczb z prototypów, wyglądu i prostych metod tylko utrudniają kolejne zmiany. Nowa funkcja bez testów integracyjnych jest w porządku, jeśli sprawdziłeś ją w grze.
 - **Ostrzeżenia w testach i błędy lokalizacji w konsoli gry traktuj jak błędy**, nawet jeśli wszystko pozornie działa.
 
 #### 4. Wypełnij opis PR najważniejszymi informacjami
@@ -267,19 +289,15 @@ Opis PR to pierwsze, co zobaczy recenzent, a po latach często jedyne źródło 
 - fix: Naprawiono coś.
 ```
 
-#### 5. Duże funkcjonalności? Najpierw pogadajmy na Discordzie
+#### 5. Nowy antagonista albo tryb gry? Najpierw pogadajmy na Discordzie
 
-Masz pomysł na nowego antagonistę, tryb gry albo cały nowy system? Zanim jednak usiądziesz do kodu, **przedstaw swoją koncepcję maintainerom na naszym [Discordzie](https://discord.ss14.pl) i poczekaj na ich zgodę.**
-
-Dotyczy to w szczególności:
-
-- nowych antagonistów i ról,
-- nowych trybów gry,
-- nowych systemów i mechanik oraz dużych przeróbek istniejących (wszystkiego, co można uznać za osobny podsystem).
+Masz pomysł na nowego antagonistę albo tryb gry? Zanim usiądziesz do kodu, **przedstaw swoją koncepcję maintainerom na naszym [Discordzie](https://discord.ss14.pl) i poczekaj na ich zgodę.**
 
 Wystarczy krótki opis: co chcesz dodać, dlaczego to dobry pomysł i jak wpłynie to na rozgrywkę. Nie potrzebujesz od razu szczegółowej dokumentacji ani dokładnych liczb, chodzi o ogólną koncepcję.
 
 Po co to wszystko? Żeby oszczędzić Twój czas. Nawet świetnie napisany kod może nie zostać przyjęty, jeśli pomysł nie pasuje do wizji serwera albo ktoś już pracuje nad czymś podobnym. Kilka wiadomości na starcie może oszczędzić Ci wielu godzin pracy i rozczarowania przy przeglądzie. W opisie PR podlinkuj wiadomość lub wątek, w którym koncepcja została zaakceptowana.
+
+Pozostałe nowości (systemy, mechaniki, maszyny, role) **nie wymagają wcześniejszej zgody**. Przy większej warto mimo to dać znać, nad czym pracujesz, żeby dwie osoby nie robiły tego samego.
 
 #### 6. Naprawiaj prawdziwe problemy
 
@@ -301,11 +319,16 @@ Możesz korzystać z narzędzi AI (np. Claude Code, Copilota czy Cursora) i nie 
 
 - **Rozumiesz każdą linię zmian** i potrafisz wyjaśnić, dlaczego działa. "Tak napisało AI" nie jest odpowiedzią na pytanie recenzenta.
 - **Sprawdzasz zmiany w grze**, a nie tylko to, czy kod się kompiluje.
+- **Decyzje należą do ciebie.** Agent powinien pytać o pomysł, nazwy, liczby i zachowanie w spornych sytuacjach. Jeśli coś wymyślił sam, sprawdź, czy tego właśnie chciałeś.
+- **Czytasz kod i usuwasz to, co zbędne.** AI chętnie buduje od zera rzeczy, które już są w grze, i dopisuje opcje oraz testy, których nikt nie potrzebuje.
 - **Opis PR piszesz samodzielnie.** AI może pomóc zebrać fakty, ale opis ma oddawać twoją wiedzę o zmianie i zgadzać się z kodem.
 - **Tłumaczenia od AI czytasz tak samo uważnie jak własne**: sprawdź terminy z glosariusza, odmianę i zmienne.
 - **Nie dodajemy grafik, dźwięków ani muzyki wygenerowanych przez AI.** Każdy asset musi mieć autora i licencję, a przy treściach z AI nie da się ich rzetelnie ustalić.
 
-Instrukcje dla agentów AI są w pliku [AGENTS.md](AGENTS.md) i w plikach o tej samej nazwie w podkatalogach. Większość narzędzi wczytuje je automatycznie.
+Instrukcje dla agentów AI są w pliku [AGENTS.md](AGENTS.md) i w plikach o tej samej nazwie w podkatalogach. Większość narzędzi wczytuje je automatycznie. W folderze [.claude/skills](.claude/skills) są instrukcje krok po kroku do większych zadań: [nowa funkcja](.claude/skills/nowa-funkcja/SKILL.md), [port z innego forka](.claude/skills/port-z-forka/SKILL.md) i [testy](.claude/skills/testy-i-klient/SKILL.md).
+
+> [!WARNING]
+> Nasze zasady dotyczą tylko ten repozytorium.
 
 Każdy PR przeglądają też automatycznie boty (CodeRabbit i Copilot). Zanim poprosisz o przegląd maintainera:
 
