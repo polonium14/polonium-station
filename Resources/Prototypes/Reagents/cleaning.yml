@@ -31,6 +31,7 @@
     cleanCost: 0.01
   - !type:CleanDecalsReaction
     cleanCost: 0.01
+  - !type:EraseLatentBloodReaction # Polonium: the only thing that beats luminol
 
 - type: reagent
   id: SpaceCleaner

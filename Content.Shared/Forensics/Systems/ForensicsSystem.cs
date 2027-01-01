@@ -1,3 +1,4 @@
+using Content.Shared._Polonium.Forensics;
 using Content.Shared.BloodCult.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
@@ -51,7 +52,8 @@ public sealed partial class ForensicsSystem : EntitySystem
         var comp = EnsureComp<ForensicsComponent>(ent.Owner);
         foreach (var dna in soln)
         {
-            comp.DNAs.Add(dna);
+            if (comp.DNAs.Add(dna)) // Polonium: trace ages
+                MarkEvidence(ent.Owner, dna);
         }
         Dirty(ent);
     }
@@ -111,7 +113,10 @@ public sealed partial class ForensicsSystem : EntitySystem
         foreach (var hitEntity in args.HitEntities)
         {
             if (_dnaQuery.TryComp(hitEntity, out var hitEntityComp) && hitEntityComp.DNA != null)
+            {
                 weapon.Comp.DNAs.Add(hitEntityComp.DNA);
+                MarkEvidence(weapon, hitEntityComp.DNA); // Polonium: trace ages
+            }
         }
         Dirty(weapon);
     }
@@ -290,6 +295,11 @@ public sealed partial class ForensicsSystem : EntitySystem
         if (!_forensicsQuery.TryComp(args.Target, out var targetComp))
             return;
 
+        // Polonium: washed blood stays latent, raised before the DNA is gone
+        var cleanedEv = new ForensicsCleanedEvent(targetComp.CanDnaBeCleaned ? targetComp.DNAs : []);
+        RaiseLocalEvent(args.Target.Value, ref cleanedEv);
+        // Polonium end
+
         targetComp.Fibers = [];
         targetComp.Fingerprints = [];
 
@@ -301,7 +311,21 @@ public sealed partial class ForensicsSystem : EntitySystem
             targetComp.Fibers.Add(string.IsNullOrEmpty(fiber.FiberColor) ? Loc.GetString("forensic-fibers", ("material", fiber.FiberMaterial)) : Loc.GetString("forensic-fibers-colored", ("color", fiber.FiberColor), ("material", fiber.FiberMaterial)));
 
         if (_residueQuery.TryComp(args.Used, out var residue))
-            targetComp.Residues.Add(string.IsNullOrEmpty(residue.ResidueColor) ? Loc.GetString("forensic-residue", ("adjective", residue.ResidueAdjective)) : Loc.GetString("forensic-residue-colored", ("color", residue.ResidueColor), ("adjective", residue.ResidueAdjective)));
+        {
+            // Polonium: trace ages
+            var residueText = string.IsNullOrEmpty(residue.ResidueColor) ? Loc.GetString("forensic-residue", ("adjective", residue.ResidueAdjective)) : Loc.GetString("forensic-residue-colored", ("color", residue.ResidueColor), ("adjective", residue.ResidueAdjective));
+            targetComp.Residues.Add(residueText);
+            MarkEvidence(args.Target.Value, residueText);
+            // Polonium end
+        }
+
+        // Polonium: trace ages
+        foreach (var trace in targetComp.Fibers)
+        {
+            MarkEvidence(args.Target.Value, trace);
+        }
+
+        // Polonium end
 
         Dirty(args.Target.Value, targetComp);
     }
@@ -353,14 +377,31 @@ public sealed partial class ForensicsSystem : EntitySystem
         if (_inventory.TryGetSlotEntity(user, "gloves", out var gloves))
         {
             if (_fiberQuery.TryComp(gloves, out var fiber) && !string.IsNullOrEmpty(fiber.FiberMaterial))
-                component.Fibers.Add(string.IsNullOrEmpty(fiber.FiberColor) ? Loc.GetString("forensic-fibers", ("material", fiber.FiberMaterial)) : Loc.GetString("forensic-fibers-colored", ("color", fiber.FiberColor), ("material", fiber.FiberMaterial)));
+            {
+                // Polonium: trace ages
+                var fiberText = string.IsNullOrEmpty(fiber.FiberColor) ? Loc.GetString("forensic-fibers", ("material", fiber.FiberMaterial)) : Loc.GetString("forensic-fibers-colored", ("color", fiber.FiberColor), ("material", fiber.FiberMaterial));
+                component.Fibers.Add(fiberText);
+                MarkEvidence(target, fiberText);
+                // Polonium end
+            }
         }
 
         if (_fingerprintQuery.TryComp(user, out var fingerprint) && CanAccessFingerprint(user, out _))
+        {
             component.Fingerprints.Add(fingerprint.Fingerprint ?? "");
+            MarkEvidence(target, fingerprint.Fingerprint ?? ""); // Polonium: trace ages
+        }
 
         Dirty(target, component);
     }
+
+    // Polonium: trace ages
+    private void MarkEvidence(EntityUid target, string evidence)
+    {
+        var ev = new ForensicEvidenceLeftEvent(evidence);
+        RaiseLocalEvent(target, ref ev);
+    }
+    // Polonium end
 
     #region PublicAPI
 
@@ -398,6 +439,7 @@ public sealed partial class ForensicsSystem : EntitySystem
 
         EnsureComp<ForensicsComponent>(recipient, out var recipientComp);
         recipientComp.DNAs.Add(donorComp.DNA);
+        MarkEvidence(recipient, donorComp.DNA); // Polonium: trace ages
         recipientComp.CanDnaBeCleaned = canDnaBeCleaned;
 
         Dirty(recipient, recipientComp);

@@ -60,6 +60,7 @@
     ClothingBeltMedicalFilled: 2
     # Shared Essential
     HandheldHealthAnalyzer: 3
+    AutopsyScanner: 2 # Polonium: autopsies
     JetInjector: 3
     # Paramed Essential Gear
     ClothingBeltMedicalEMTFilled: 1

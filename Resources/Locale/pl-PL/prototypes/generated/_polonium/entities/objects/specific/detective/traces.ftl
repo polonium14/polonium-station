@@ -1,0 +1,10 @@
+ent-LatentBloodGlow = świecąca plama
+    .desc = Krew, którą ktoś zmył. Nie dość dokładnie.
+ent-LatentBloodGlowItem = świecące ślady
+    .desc = Krew, którą ktoś zmył.
+ent-GunshotResidue = osad prochowy
+    .desc = Drobny szary pył. Ktoś tu strzelał.
+ent-BulletFragment = odłamek pocisku
+    .desc = Zniekształcony kawałek pocisku. Wciąż widać na nim ślady lufy.
+ent-WarningTapeScrap = zerwana taśma ochrony
+    .desc = Kto ją zerwał, musiał złapać ją rękami.

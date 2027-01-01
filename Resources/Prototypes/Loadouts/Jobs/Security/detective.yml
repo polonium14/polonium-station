@@ -1,12 +1,12 @@
 - type: loadout
   id: DetectiveFedora
   equipment:
-    head: ClothingHeadHatFedoraBrown
+    head: ClothingHeadHatFedoraDetective # Polonium: fedora with noir vision
 
 - type: loadout
   id: DetectiveFedoraGrey
   equipment:
-    head: ClothingHeadHatFedoraGrey
+    head: ClothingHeadHatFedoraDetectiveGrey # Polonium: fedora with noir vision
 
 # Neck
 - type: loadout
@@ -52,6 +52,16 @@
     outerClothing: ClothingOuterCoatDetectiveLoadoutGrey
 
 # Detective service weapon - Polonium
+- type: loadout
+  id: DetectiveSpecialRevolver
+  dummyEntity: WeaponRevolverDetective
+  equipment:
+    belt: ClothingBeltHolster
+  storage:
+    belt:
+    - WeaponRevolverDetective
+    - SpeedLoader38SpecialRubber
+
 - type: loadout
   id: DetectiveInspectorRevolver
   dummyEntity: WeaponRevolverInspector

@@ -176,6 +176,7 @@
   - type: HolosignProjector
     signProto: HolosignSecurity
     chargeUse: 60
+  - type: CrimeZoneProjector # Polonium: marks a crime scene
   - type: Sprite
     sprite: Objects/Devices/Holoprojectors/security.rsi
     state: icon

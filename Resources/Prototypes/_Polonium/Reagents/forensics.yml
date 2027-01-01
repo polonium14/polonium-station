@@ -1,0 +1,46 @@
+- type: reagent
+  id: Luminol
+  name: reagent-name-luminol
+  desc: reagent-desc-luminol
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: bitter
+  color: "#8fd8e8"
+  tileReactions:
+  - !type:RevealLatentBloodReaction
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 1
+
+- type: reagent
+  id: SilverNitrate
+  name: reagent-name-silver-nitrate
+  desc: reagent-desc-silver-nitrate
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#d0d0d8"
+  tileReactions:
+  - !type:RevealFingerprintsReaction
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 1
+
+- type: reagent
+  id: FingerprintNanites
+  name: reagent-name-fingerprint-nanites
+  group: Special
+  desc: reagent-desc-fingerprint-nanites
+  physicalDesc: reagent-physical-desc-thick-and-grainy
+  flavor: metallic
+  color: "#535e66"
+  metabolisms:
+    Digestion:
+      effects:
+      - !type:RewriteFingerprints

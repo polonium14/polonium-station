@@ -1,3 +1,5 @@
+using Content.Client._Polonium.Forensics;
+using Content.Shared._Polonium.Forensics;
 using Content.Shared.Access.Systems;
 using Content.Shared.CriminalRecords;
 using Content.Shared.CriminalRecords.Components;
@@ -18,6 +20,7 @@ public sealed partial class CriminalRecordsConsoleBoundUserInterface : BoundUser
 
     private CriminalRecordsConsoleWindow? _window;
     private CrimeHistoryWindow? _historyWindow;
+    private GunRegistryWindow? _registryWindow; // Polonium: gun registry
 
     public CriminalRecordsConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
@@ -50,7 +53,24 @@ public sealed partial class CriminalRecordsConsoleBoundUserInterface : BoundUser
         _historyWindow.OnDeleteHistory += index => SendMessage(new CriminalRecordDeleteHistory(index));
 
         _historyWindow.Close(); // leave closed until user opens it
+
+        _window.GunRegistryButton.OnPressed += _ => SendMessage(new GunRegistryRequestMessage()); // Polonium: gun registry
     }
+
+    // Polonium: gun registry
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
+    {
+        base.ReceiveMessage(message);
+
+        if (message is not GunRegistryMessage registry)
+            return;
+
+        _registryWindow ??= new GunRegistryWindow();
+        _registryWindow.SetEntries(registry.Entries);
+        if (!_registryWindow.IsOpen)
+            _registryWindow.OpenCentered();
+    }
+    // Polonium end
 
     /// <summary>
     /// Updates or opens a new history window.
@@ -79,5 +99,6 @@ public sealed partial class CriminalRecordsConsoleBoundUserInterface : BoundUser
 
         _window?.Close();
         _historyWindow?.Close();
+        _registryWindow?.Close(); // Polonium: gun registry
     }
 }

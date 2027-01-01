@@ -1,0 +1,36 @@
+- type: reaction
+  id: Luminol
+  reactants:
+    SpaceCleaner:
+      amount: 1
+    Ammonia:
+      amount: 1
+    Carbon:
+      amount: 1
+  products:
+    Luminol: 3
+
+- type: reaction
+  id: SilverNitrate
+  reactants:
+    Silver:
+      amount: 1
+    Nitrogen:
+      amount: 1
+    Oxygen:
+      amount: 1
+  products:
+    SilverNitrate: 2
+
+- type: reaction
+  id: FingerprintNanites
+  impact: Medium
+  reactants:
+    SilverNitrate:
+      amount: 1
+    Bicaridine:
+      amount: 1
+    UnstableMutagen:
+      amount: 1
+  products:
+    FingerprintNanites: 2

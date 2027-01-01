@@ -117,3 +117,14 @@
     whitelist:
       tags:
       - NukeOpsUplink
+
+- type: listing
+  id: UplinkSpyCigPack
+  name: uplink-spy-cig-pack-name
+  description: uplink-spy-cig-pack-desc
+  icon: { sprite: Objects/Consumable/Smokeables/Cigarettes/Packs/green.rsi, state: closed }
+  productEntity: BoxSpyCigPack
+  cost:
+    Telecrystal: 1
+  categories:
+  - UplinkDeception

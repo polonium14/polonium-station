@@ -1,0 +1,35 @@
+- type: entity
+  parent: BaseAction
+  id: ActionToggleNoirVision
+  name: Noir
+  description: The world turns black and white, and evidence nearby turns red.
+  components:
+  - type: Action
+    useDelay: 1
+    itemIconStyle: BigItem
+  - type: InstantAction
+    event: !type:ToggleNoirVisionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionSpyBugView
+  name: Bug camera
+  description: Look through the camera of the bug you are tuned to, or stop looking.
+  components:
+  - type: Action
+    useDelay: 1
+    itemIconStyle: BigItem
+  - type: InstantAction
+    event: !type:ToggleSpyBugViewEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionCrimeZone
+  name: Crime scene
+  description: Mark the area around you as a crime scene and tell the security, or end it.
+  components:
+  - type: Action
+    useDelay: 1
+    itemIconStyle: BigItem
+  - type: InstantAction
+    event: !type:ToggleCrimeZoneEvent

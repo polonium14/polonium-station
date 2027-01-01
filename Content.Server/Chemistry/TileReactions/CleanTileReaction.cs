@@ -1,3 +1,4 @@
+using Content.Shared._Polonium.Forensics;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reaction;
@@ -54,6 +55,11 @@ public sealed partial class CleanTileReaction : ITileReaction
             var purgeable = solutionContainerSystem.SplitSolutionWithout(puddleSolution.Value, purgeAmount, ReplacementReagent, reagent.ID);
 
             purgeAmount -= purgeable.Volume;
+
+            // Polonium: washed blood stays latent
+            var washedEv = new PuddleWashedEvent(purgeable);
+            entityManager.EventBus.RaiseLocalEvent(entity, ref washedEv);
+            // Polonium end
 
             solutionContainerSystem.TryAddSolution(puddleSolution.Value, new Solution(ReplacementReagent, purgeable.Volume));
 

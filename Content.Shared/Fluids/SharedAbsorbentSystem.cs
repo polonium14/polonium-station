@@ -1,9 +1,11 @@
 using System.Numerics;
+using Content.Shared._Polonium.Forensics;
 using Content.Shared._Funkystation.Footprints;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Fluids.Components;
+using Content.Shared.Forensics.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Item;
 using Content.Shared.Popups;
@@ -54,6 +56,16 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
     {
         if (!args.CanReach || args.Handled || args.Target is not { } target)
             return;
+
+        // Polonium: with nothing to soak up or wring out, the rag wipes evidence instead, see ForensicsSystem.
+        // Mops get CleansForensics for scrubbing runes, but only things meant for wiping evidence leave a residue.
+        if (HasComp<CleansForensicsComponent>(ent)
+            && HasComp<ResidueComponent>(ent)
+            && HasComp<ForensicsComponent>(target)
+            && !HasComp<PuddleComponent>(target)
+            && !HasComp<RefillableSolutionComponent>(target))
+            return;
+        // Polonium end
 
         Mop(ent, args.User, target);
         args.Handled = true;
@@ -350,6 +362,11 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
                 isRemoved = true;
             }
         }
+
+        // Polonium: washed blood stays latent
+        var washedEv = new PuddleWashedEvent(puddleSplit);
+        RaiseLocalEvent(target, ref washedEv);
+        // Polonium end
 
         SolutionContainer.AddSolution(absorberSoln, puddleSplit);
 

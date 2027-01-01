@@ -1382,6 +1382,7 @@
   loadouts:
   - DetectiveInspectorRevolver
   - DetectiveEnergyRevolver
+  - DetectiveSpecialRevolver
 
 - type: loadoutGroup
   id: DetectiveHead

@@ -1,0 +1,57 @@
+- type: entity
+  abstract: true
+  id: BaseDetectiveFedora
+  components:
+  - type: DetectiveHat
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.75
+        Heat: 0.9
+  - type: Storage
+    grid:
+    - 0,0,1,1
+    maxItemSize: Small
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: DrinkDetFlask
+  - type: GuideHelp
+    guides:
+    - Forensics
+
+- type: entity
+  parent: [ BaseDetectiveFedora, ClothingHeadHatFedoraBrown ]
+  id: ClothingHeadHatFedoraDetective
+  name: detective's fedora
+  description: Under this brim everything turns black and white, except for the evidence. There is room for a flask inside.
+
+- type: entity
+  parent: [ BaseDetectiveFedora, ClothingHeadHatFedoraGrey ]
+  id: ClothingHeadHatFedoraDetectiveGrey
+  name: detective's grey fedora
+  description: Under this brim everything turns black and white, except for the evidence. There is room for a flask inside.
+
+- type: entity
+  parent: [ ClothingEyesSunglassesBase, ShowSecurityIcons, BaseSecurityContraband ]
+  id: ClothingEyesGlassesInvestigation
+  name: investigation glasses
+  description: Security glasses that follow the gaze of others. They tell you who looks at whom, and who looks into what.
+  components:
+  - type: Sprite
+    sprite: Clothing/Eyes/Glasses/secglasses.rsi
+  - type: Clothing
+    sprite: Clothing/Eyes/Glasses/secglasses.rsi
+  - type: GazeGlasses
+  - type: GuideHelp
+    guides:
+    - Forensics

@@ -1,0 +1,4 @@
+- files: ["crime_zone_alarm.ogg"]
+  license: "Custom"
+  copyright: "AGPL-3.0, from BeeStation (crimesign holobarrier), taken via AquilaStation"
+  source: "https://github.com/aq33/AquilaStation/blob/8d02b087/aquila/sound/effects/crimesignalarm.ogg"

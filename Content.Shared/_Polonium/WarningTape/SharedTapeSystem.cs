@@ -1,5 +1,6 @@
 using Content.Shared._Polonium.WarningTape.Components;
 using Content.Shared.DoAfter;
+using Content.Shared.Forensics.Systems;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Tools;
@@ -15,7 +16,9 @@ public sealed partial class SharedTapeSystem : EntitySystem
     private static readonly ProtoId<ToolQualityPrototype> QualityCutting = "Cutting";
     private static readonly ProtoId<ToolQualityPrototype> QualitySlicing = "Slicing";
 
+    [Dependency] private ForensicsSystem _forensics = null!;
     [Dependency] private SharedDoAfterSystem _doAfter = null!;
+    [Dependency] private SharedInteractionSystem _interaction = null!;
     [Dependency] private SharedPopupSystem _popup = null!;
     [Dependency] private SharedAudioSystem _audio = null!;
     [Dependency] private SharedToolSystem _tool = null!;
@@ -52,7 +55,19 @@ public sealed partial class SharedTapeSystem : EntitySystem
         _audio.PlayPredicted(ent.Comp.RemoveSound, args.User, args.User);
 
         if (_net.IsServer)
-            QueueDel(ent.Owner);
+            TakeDown(ent, args.User);
+    }
+
+    private void TakeDown(Entity<TapeComponent> ent, EntityUid user)
+    {
+        if (ent.Comp.Scrap is { } scrapId)
+        {
+            var scrap = Spawn(scrapId, Transform(user).Coordinates);
+            _forensics.CopyForensicsFrom(ent.Owner, scrap);
+            _interaction.DoContactInteraction(user, scrap);
+        }
+
+        QueueDel(ent.Owner);
     }
 
     private void StartDoAfter(Entity<TapeComponent> ent, EntityUid user, TimeSpan delay)
@@ -85,6 +100,6 @@ public sealed partial class SharedTapeSystem : EntitySystem
         _audio.PlayPredicted(ent.Comp.RemoveSound, args.User, args.User);
 
         if (_net.IsServer)
-            QueueDel(ent.Owner);
+            TakeDown(ent, args.User);
     }
 }

@@ -226,6 +226,15 @@
     - id: PlushieLizardJobDetective
       prob: 0.02
     - id: WarningTapeRollSecurity # Polonium: warning tape from forky-station
+    # Polonium: our forensic tools
+    - id: BoxCrimeSceneKit
+    - id: BoxEvidenceBags
+    - id: BoxSpyKit
+    - id: BloodTrak
+    - id: ClothingEyesGlassesInvestigation
+    - id: DetectiveBoardFrame
+    - id: Binoculars
+    # Polonium end
 
 - type: entity
   id: ClosetBombFilled

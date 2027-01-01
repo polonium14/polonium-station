@@ -1,0 +1,13 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="{Loc 'gun-registry-title'}"
+                      MinSize="560 300"
+                      SetSize="720 460">
+    <BoxContainer Orientation="Vertical" Margin="8">
+        <LineEdit Name="Search" PlaceHolder="{Loc 'gun-registry-search'}" Margin="0 0 0 6" />
+        <Label Name="Empty" Text="{Loc 'gun-registry-empty'}" HorizontalAlignment="Center" Visible="False" />
+        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+            <BoxContainer Name="Entries" Orientation="Vertical" HorizontalExpand="True" />
+        </ScrollContainer>
+    </BoxContainer>
+</controls:FancyWindow>

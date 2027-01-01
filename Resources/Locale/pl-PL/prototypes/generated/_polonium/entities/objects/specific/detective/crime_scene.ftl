@@ -1,0 +1,16 @@
+ent-EvidenceBag = woreczek na dowody
+    .desc = Przechowuje jeden przedmiot razem ze wszystkimi śladami. Kto dotyka woreczka, nie dotyka dowodu.
+ent-BoxEvidenceBags = pudełko woreczków na dowody
+    .desc = Pudełko z woreczkami na dowody.
+ent-DetectiveChalk = kreda detektywa
+    .desc = Biała kreda do obrysowywania ciał. Użyta na zwłokach rysuje ich kontur.
+ent-CrimeBarrierProjector = projektor miejsca zbrodni
+    .desc = Stawia holograficzne bariery, które rażą prądem każdego, kto ich dotknie. Użyty w ręce wyłącza je wszystkie.
+ent-CrimeSceneBarrier = bariera miejsca zbrodni
+    .desc = Twarde światło z ostrzeżeniem. Cicho brzęczy.
+ent-CrimeZoneCorner = miejsce zbrodni
+    .desc = Holograficzna linia na podłodze. Za nią jest miejsce zbrodni, nie wchodzić.
+ent-CrimeZoneSide = miejsce zbrodni
+    .desc = Holograficzna linia na podłodze. Za nią jest miejsce zbrodni, nie wchodzić.
+ent-BoxCrimeSceneKit = zestaw na miejsce zbrodni
+    .desc = Kreda, lampa, luminol, dyktafon i bariery. Wszystko, czego wymaga świeże miejsce zbrodni.

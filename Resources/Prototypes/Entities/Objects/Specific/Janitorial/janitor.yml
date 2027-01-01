@@ -338,6 +338,11 @@
     - type: Construction
       graph: Rag
       node: rag
+    # Polonium: a rag wipes evidence off like soap does, and leaves its own traces
+    - type: CleansForensics
+    - type: Residue
+      residueAdjective: residue-wiped
+    # Polonium end
     - type: UseDelay
       delay: 1.5
     - type: Tag
@@ -345,6 +350,7 @@
         - Mop
         - Rag
     - type: Fiber
+      fiberMaterial: fibers-rag # Polonium: fibers of a rag, not of any white cloth
       fiberColor: fibers-white
     - type: DnaSubstanceTrace
 

@@ -1,0 +1,55 @@
+- type: entity
+  parent: BaseItem
+  id: DetectiveBoardFrame
+  name: detective's board
+  description: A cork board with a ball of red string. Click a wall with it to hang it up.
+  components:
+  - type: Sprite
+    sprite: Structures/Wallmounts/noticeboard.rsi
+    layers:
+    - state: noticeboard
+  - type: Item
+    size: Large
+  - type: WallHangable
+    structure: DetectiveBoard
+  - type: GuideHelp
+    guides:
+    - Forensics
+
+- type: entity
+  parent: BaseWallmountBoard
+  id: DetectiveBoard
+  name: detective's board
+  description: Photos and papers from every case, joined with red string.
+  components:
+  - type: WallMount
+    arc: 360
+  - type: Sprite
+    sprite: Structures/Wallmounts/noticeboard.rsi
+    layers:
+    - state: noticeboard
+    - state: notice-0
+      map: [ "notices" ]
+  - type: DetectiveBoard
+  - type: ContainerContainer
+    containers:
+      detective_board: !type:Container
+  - type: ActivatableUI
+    key: enum.DetectiveBoardUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.DetectiveBoardUiKey.Key:
+        type: DetectiveBoardBoundUserInterface
+  - type: GenericVisualizer
+    visuals:
+      enum.DetectiveBoardVisuals.Notices:
+        notices:
+          0: { state: notice-0 }
+          1: { state: notice-1 }
+          2: { state: notice-2 }
+          3: { state: notice-3 }
+          4: { state: notice-4 }
+          5: { state: notice-5 }
+  - type: GuideHelp
+    guides:
+    - Forensics

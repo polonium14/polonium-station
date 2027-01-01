@@ -1,7 +1,9 @@
 using System.Linq;
 using System.Text;
+using Content.Shared._Polonium.Forensics;
 using Content.Shared.UserInterface;
 using Content.Shared.DoAfter;
+using Content.Shared.Examine;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Paper;
@@ -30,6 +32,7 @@ public sealed partial class SharedForensicScannerSystem : EntitySystem
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private ForensicsSystem _forensicsSystem = default!;
     [Dependency] private TagSystem _tag = default!;
+    [Dependency] private ExamineSystemShared _examine = default!; // Polonium: scanning from afar
 
     private static readonly ProtoId<TagPrototype> DNASolutionScannableTag = "DNASolutionScannable";
 
@@ -77,12 +80,21 @@ public sealed partial class SharedForensicScannerSystem : EntitySystem
 
             scanner.Comp.LastScannedName = Identity.Name(args.Args.Target.Value, EntityManager, args.Args.User);
 
+            // Polonium: extra findings, the traces behind them are known only to the server
+            var scanEv = new ForensicScanEvent(args.Args.Target.Value, scanner, [], []);
+            RaiseLocalEvent(args.Args.Target.Value, ref scanEv, true);
+            scanner.Comp.TraceAges = scanEv.Ages;
+            scanner.Comp.ExtraSections = scanEv.Sections;
+            // Polonium end
+
             DirtyFields(scanner.AsNullable(),
                 null,
                 nameof(ForensicScannerComponent.Fingerprints),
                 nameof(ForensicScannerComponent.Fibers),
                 nameof(ForensicScannerComponent.DNAs),
                 nameof(ForensicScannerComponent.Residues),
+                nameof(ForensicScannerComponent.TraceAges), // Polonium
+                nameof(ForensicScannerComponent.ExtraSections), // Polonium
                 nameof(ForensicScannerComponent.LastScannedName));
         }
 
@@ -98,6 +110,7 @@ public sealed partial class SharedForensicScannerSystem : EntitySystem
         {
             BreakOnMove = true,
             NeedHand = true,
+            DistanceThreshold = scanner.Comp.ScanRange, // Polonium: scanning from afar
         });
     }
 
@@ -125,7 +138,8 @@ public sealed partial class SharedForensicScannerSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnAfterInteract(Entity<ForensicScannerComponent> scanner, ref AfterInteractEvent args)
     {
-        if (args.Target == null || !args.CanReach)
+        // Polonium: anything in plain sight can be scanned, not only what is within reach
+        if (args.Target == null || !args.CanReach && !_examine.InRangeUnOccluded(args.User, args.Target.Value, scanner.Comp.ScanRange))
                 return;
 
         StartScan(scanner, args.User, args.Target.Value);
@@ -207,26 +221,32 @@ public sealed partial class SharedForensicScannerSystem : EntitySystem
         text.AppendLine(Loc.GetString("forensic-scanner-interface-fingerprints"));
         foreach (var fingerprint in scanner.Comp.Fingerprints)
         {
-            text.AppendLine(fingerprint);
+            text.AppendLine(ForensicReport.WithAge(scanner.Comp, fingerprint)); // Polonium: trace ages
         }
         text.AppendLine();
         text.AppendLine(Loc.GetString("forensic-scanner-interface-fibers"));
         foreach (var fiber in scanner.Comp.Fibers)
         {
-            text.AppendLine(fiber);
+            text.AppendLine(ForensicReport.WithAge(scanner.Comp, fiber)); // Polonium: trace ages
         }
         text.AppendLine();
         text.AppendLine(Loc.GetString("forensic-scanner-interface-dnas"));
         foreach (var dna in scanner.Comp.DNAs)
         {
-            text.AppendLine(dna);
+            text.AppendLine(ForensicReport.WithAge(scanner.Comp, dna)); // Polonium: trace ages
         }
         text.AppendLine();
         text.AppendLine(Loc.GetString("forensic-scanner-interface-residues"));
         foreach (var residue in scanner.Comp.Residues)
         {
-            text.AppendLine(residue);
+            text.AppendLine(ForensicReport.WithAge(scanner.Comp, residue)); // Polonium: trace ages
         }
+
+        // Polonium: extra findings and room for the detective's own notes
+        ForensicReport.AppendExtraSections(scanner.Comp, text, escape: true);
+        text.AppendLine();
+        text.AppendLine(Loc.GetString("forensic-report-notes"));
+        // Polonium end
 
         _paperSystem.SetContent((printed, paperComp), text.ToString());
         var audioParams = scanner.Comp.SoundPrint?.Params ?? AudioParams.Default;
@@ -246,6 +266,8 @@ public sealed partial class SharedForensicScannerSystem : EntitySystem
         scanner.Comp.Fingerprints = [];
         scanner.Comp.Fibers = [];
         scanner.Comp.DNAs = [];
+        scanner.Comp.TraceAges = []; // Polonium
+        scanner.Comp.ExtraSections = []; // Polonium
         scanner.Comp.LastScannedName = string.Empty;
 
         DirtyFields(scanner.AsNullable(),
@@ -253,6 +275,8 @@ public sealed partial class SharedForensicScannerSystem : EntitySystem
             nameof(ForensicScannerComponent.Fingerprints),
             nameof(ForensicScannerComponent.Fibers),
             nameof(ForensicScannerComponent.DNAs),
+            nameof(ForensicScannerComponent.TraceAges), // Polonium
+            nameof(ForensicScannerComponent.ExtraSections), // Polonium
             nameof(ForensicScannerComponent.LastScannedName));
 
         UpdateUi(scanner);

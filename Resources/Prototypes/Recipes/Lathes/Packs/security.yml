@@ -10,6 +10,11 @@
   - Zipties
   - SurveillanceWirelessCameraBodySecurity
   - SecurityBola
+  # Polonium: our forensic tools
+  - AutopsyScanner
+  - CassetteTape
+  - EvidenceBag
+  # Polonium end
 
 # Practice ammo/mags and practice weapons
 - type: latheRecipePack
@@ -54,6 +59,12 @@
   - MagazineRifleEmpty
   - SpeedLoaderMagnum
   - SpeedLoaderMagnumEmpty
+  # Polonium: the detective's .38 revolver
+  - MagazineBox38Special
+  - MagazineBox38SpecialRubber
+  - SpeedLoader38Special
+  - SpeedLoader38SpecialRubber
+  # Polonium end
   - WeaponVisMPSPistolMagazineEmpty
   - WeaponVisMPSPistolMagazine
   - PMMMachineGunMagazineEmpty

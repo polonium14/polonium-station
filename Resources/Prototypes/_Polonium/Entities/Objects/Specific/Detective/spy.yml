@@ -1,0 +1,94 @@
+- type: entity
+  parent: BaseStorageItem
+  id: SpyPenCase
+  name: pen case
+  description: A plastic case for the breast pocket, to keep ink off the shirt.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Objects/Specific/Detective/pen_case.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: Storage
+    grid:
+    - 0,0,2,0
+    whitelist:
+      tags:
+      - Write
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: Pen
+        amount: 3
+  - type: SpyBug
+    camera: true
+    disguised: true
+
+- type: entity
+  parent: ClothingEyesGlassesSunglasses
+  id: ClothingEyesGlassesSpy
+  name: spy glasses
+  description: Sunglasses with an earpiece and a tiny screen in the lens. Touch a bug with them to tune in.
+  components:
+  - type: SpyReceiver
+    viewAction: ActionSpyBugView
+  - type: GuideHelp
+    guides:
+    - Forensics
+
+- type: entity
+  parent: BoxCardboard
+  id: BoxSpyKit
+  name: spy kit
+  description: A bug in a pen case, together with glasses that receive it.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: SpyPenCase
+        - id: ClothingEyesGlassesSpy
+  - type: Sprite
+    layers:
+    - state: box_security
+    - state: glasses
+
+# Syndicate version
+- type: entity
+  parent: CigPackGreen
+  id: SpyCigPack
+  suffix: Bug
+  components:
+  - type: SpyBug
+    disguised: true
+
+- type: entity
+  parent: [ BaseItem, BaseSyndicateContraband ]
+  id: SpyReceiver
+  name: bug receiver
+  description: A small receiver with an earpiece. Touch a bug with it to tune in.
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/encryption_keys.rsi
+    layers:
+    - state: crypt_red
+  - type: Item
+    size: Tiny
+  - type: SpyReceiver
+
+- type: entity
+  parent: [ BoxCardboard, BaseSyndicateContraband ]
+  id: BoxSpyCigPack
+  name: bug box
+  description: A bug hidden in a cigarette pack, and its receiver.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: SpyCigPack
+        - id: SpyReceiver
+  - type: Sprite
+    layers:
+    - state: box_of_doom
+    - state: headset
