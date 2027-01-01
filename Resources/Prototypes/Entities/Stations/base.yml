@@ -81,7 +81,7 @@
           addComponents: # Polonium: target of the R.I.G. navigation module
             - type: MiningShuttle
           paths:
-          - /Maps/_Funkystation/Shuttles/mining.yml #funky
+          - /Maps/_Polonium/Shuttles/SalvageShuttles/SalvageScarab.yml # Polonium
         # Spawn last
         ruins: !type:GridSpawnGroup
           hide: true
