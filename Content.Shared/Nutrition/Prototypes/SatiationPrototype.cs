@@ -70,6 +70,14 @@ public sealed partial class SatiationPrototype : IPrototype, IInheritingPrototyp
     /// <inheritdoc cref="_startingValueMaximum" />
     public int StartingValueMaximum => GetValueOrNull(_startingValueMaximum) ?? MaximumValue;
 
+    // Polonium: being at the maximum is harmful for overeating players
+    /// <summary>
+    /// The value this satiation is set to by a rejuvenation. If null, <see cref="MaximumValue"/> is used.
+    /// </summary>
+    [DataField]
+    public SatiationValue? RejuvenateValue;
+    // Polonium end
+
     /// <summary>
     /// Modifiers to <see cref="BaseChangeRate"/> based on the current threshold.
     /// </summary>

@@ -1,0 +1,17 @@
+- type: alert
+  id: Overeaten
+  category: Hunger
+  icons:
+  - sprite: /Textures/_Polonium/Interface/Alerts/overeating.rsi
+    state: overeaten
+  name: alerts-overeaten-name
+  description: alerts-overeaten-desc
+
+- type: alert
+  id: Overstuffed
+  category: Hunger
+  icons:
+  - sprite: /Textures/_Polonium/Interface/Alerts/overeating.rsi
+    state: overstuffed
+  name: alerts-overstuffed-name
+  description: alerts-overstuffed-desc

@@ -45,6 +45,18 @@ W przypadku poważnego zagrożenia, jest kilka rzeczy, które możesz zrobić, a
   <GuideEntityEmbed Entity="MaterialCloth"/>
 </Box>
 
+## Przejedzenie
+Jedzenie ponad potrzebę szkodzi. Sytość rośnie w trakcie trawienia, więc skutki poczujesz dopiero chwilę po posiłku.
+- [bold]Przejedzenie[/bold] lekko cię spowalnia.
+- [bold]Skrajne przejedzenie[/bold] spowalnia cię tak mocno jak głodowanie.
+- Jeśli mimo to jesz dalej, zwymiotujesz i przez 5 minut nie zjesz niczego, co syci. Woda i zwykłe leki nadal działają.
+
+Przejedzenie mija samo, zwykle w ciągu 10-20 minut. Szybciej pomoże ekstraktor lipidów.
+
+<Box>
+  <GuideEntityEmbed Entity="FatExtractor"/>
+</Box>
+
 ## Inne różne wskazówki
 - Zamiast faktycznego analizatora zdrowia, po prostu zbadanie siebie i użycie szczegółowego opisu (examine) jest dobrą metodą, aby dowiedzieć się, jakie masz rany.
 - Jeśli tracisz wzrok, marchewki są kolejnym sposobem na leczenie tego problemu (ponieważ zawierają Oculine, lek chemiczny używany do leczenia ślepoty), o ile są dostępne.
