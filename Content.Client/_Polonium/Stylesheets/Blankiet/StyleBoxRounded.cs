@@ -79,17 +79,7 @@ public sealed class StyleBoxRounded : StyleBox
         AddCorner(vertices, ref i, new Vector2(box.Left + radius, box.Bottom - radius), radius, MathF.PI * 0.5f);
         vertices[i] = vertices[1];
 
-        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, vertices, PrimitiveColor(color));
-    }
-
-    /// <summary>
-    /// <see cref="DrawingHandleBase.DrawPrimitives(DrawPrimitiveTopology, ReadOnlySpan{Vector2}, Color)"/> converts
-    /// its color from sRGB to linear, while <see cref="DrawingHandleBase.DrawRect(UIBox2, Color, bool)"/> uses it as given.
-    /// Undo the conversion so rounded boxes match flat ones, instead of coming out darker.
-    /// </summary>
-    public static Color PrimitiveColor(Color color)
-    {
-        return Color.ToSrgb(color);
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, vertices, color);
     }
 
     private static void AddCorner(Vector2[] vertices, ref int i, Vector2 center, float radius, float startAngle)
