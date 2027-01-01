@@ -1,6 +1,6 @@
-using Content.Server.Destructible;
 using Content.Shared._Impstation.Replicator;
 using Content.Shared._Polonium.Replicator;
+using Content.Shared._Polonium.Replicator.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
@@ -10,46 +10,33 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Content.Shared.Stacks;
-using Content.Shared.Tag;
-using Content.Shared.Wall;
-using Robust.Shared.Audio;
-using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._Polonium.Replicator;
 
+/// <summary>
+/// Lets replicators place structures on the floor of the hive.
+/// </summary>
 public sealed partial class ReplicatorConstructionSystem : EntitySystem
 {
-    private static readonly ProtoId<TagPrototype> DiagonalTag = "Diagonal";
+    private const float MobSearchRange = 0.45f;
 
-    private const CollisionGroup SolidBlockers = CollisionGroup.Impassable | CollisionGroup.MidImpassable
-                                                 | CollisionGroup.HighImpassable | CollisionGroup.LowImpassable;
+    private static readonly Direction[] HatchDirections = [Direction.South, Direction.East, Direction.West, Direction.North];
 
-    private const float MobSearchHalfSize = 0.45f;
-
-    private static readonly Vector2i[] SpreadOffsets = { new(1, 0), new(-1, 0), new(0, 1), new(0, -1) };
-
-    private static readonly SoundSpecifier ConvertSound = new SoundPathSpecifier("/Audio/_Polonium/Effects/Replicators/convert.ogg");
-
-    [Dependency] private IPrototypeManager _prototype = default!;
-    [Dependency] private ITileDefinitionManager _tileDefinitions = default!;
-    [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private DestructibleSystem _destructible = default!;
-    [Dependency] private SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
-    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private ReplicatorConversionSystem _conversion = default!;
     [Dependency] private ReplicatorHiveSystem _hive = default!;
     [Dependency] private ReplicatorModuleSystem _modules = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedStackSystem _stack = default!;
-    [Dependency] private TagSystem _tag = default!;
-    [Dependency] private TileSystem _tile = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private TurfSystem _turf = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private TurfSystem _turf = default!;
 
     private readonly List<EntityUid> _anchored = new();
     private readonly HashSet<Entity<MobStateComponent>> _mobs = new();
@@ -58,12 +45,6 @@ public sealed partial class ReplicatorConstructionSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<ReplicatorComponent, ReplicatorConvertFloorActionEvent>(OnConvertFloor);
-        SubscribeLocalEvent<ReplicatorComponent, ReplicatorConvertFloorDoAfterEvent>(OnConvertFloorDoAfter);
-        SubscribeLocalEvent<ReplicatorComponent, ReplicatorConvertWallActionEvent>(OnConvertWall);
-        SubscribeLocalEvent<ReplicatorComponent, ReplicatorConvertDoAfterEvent>(OnConvertDoAfter);
-        SubscribeLocalEvent<ReplicatorComponent, ReplicatorReinforceWallActionEvent>(OnReinforceWall);
-        SubscribeLocalEvent<ReplicatorComponent, ReplicatorReinforceDoAfterEvent>(OnReinforceDoAfter);
         SubscribeLocalEvent<ReplicatorComponent, ReplicatorBuildActionEvent>(OnBuild);
         SubscribeLocalEvent<ReplicatorComponent, ReplicatorBuildDoAfterEvent>(OnBuildDoAfter);
         SubscribeLocalEvent<ReplicatorComponent, ReplicatorHolowallActionEvent>(OnHolowall);
@@ -73,382 +54,37 @@ public sealed partial class ReplicatorConstructionSystem : EntitySystem
         SubscribeLocalEvent<ReplicatorBuildMenuComponent, AfterInteractEvent>(OnMenuAfterInteract);
     }
 
-    #region Conversion
-
-    private void OnConvertFloor(Entity<ReplicatorComponent> ent, ref ReplicatorConvertFloorActionEvent args)
-    {
-        if (args.Handled || !TryGetHive(ent, out var hive))
-            return;
-
-        if (!TryGetFloor(Transform(ent).Coordinates, out var grid, out var tile))
-        {
-            Fail(ent, "replicator-construction-fail-no-floor");
-            return;
-        }
-
-        var floor = (ContentTileDefinition) _tileDefinitions[args.Tile];
-        if (tile.Tile.TypeId == floor.TileId)
-        {
-            Fail(ent, "replicator-construction-fail-already-ours");
-            return;
-        }
-
-        if (!_hive.CanAfford(hive, args.Cost))
-        {
-            Fail(ent, "replicator-construction-fail-budget", args.Cost);
-            return;
-        }
-
-        var location = _map.GridTileToLocal(grid, grid, tile.GridIndices);
-        var ev = new ReplicatorConvertFloorDoAfterEvent(GetNetCoordinates(location), args.Tile, args.Cost, args.Effect);
-        var doAfter = new DoAfterArgs(EntityManager, ent, args.Delay * GetBuildTimeMultiplier(ent), ev, ent)
-        {
-            BreakOnMove = true,
-            BreakOnDamage = true,
-            NeedHand = false,
-        };
-
-        if (_doAfter.TryStartDoAfter(doAfter))
-            args.Handled = true;
-    }
-
-    private void OnConvertFloorDoAfter(Entity<ReplicatorComponent> ent, ref ReplicatorConvertFloorDoAfterEvent args)
-    {
-        if (args.Handled || args.Cancelled)
-            return;
-
-        args.Handled = true;
-
-        if (!TryGetHive(ent, out var hive))
-            return;
-
-        var floor = (ContentTileDefinition) _tileDefinitions[args.Tile];
-        if (!TryGetFloor(GetCoordinates(args.Location), out var grid, out var tile) || tile.Tile.TypeId == floor.TileId)
-            return;
-
-        if (!_hive.TrySpend(hive, args.Cost))
-        {
-            Fail(ent, "replicator-construction-fail-budget", args.Cost);
-            return;
-        }
-
-        _tile.ReplaceTile(tile, floor);
-        PlayConvert(_map.GridTileToLocal(grid, grid, tile.GridIndices), args.Effect);
-
-        if (!_modules.HasFloorSpread(ent))
-            return;
-
-        foreach (var offset in SpreadOffsets)
-        {
-            if (!_map.TryGetTileRef(grid, grid, tile.GridIndices + offset, out var neighbour)
-                || _turf.IsSpace(neighbour)
-                || neighbour.Tile.TypeId == floor.TileId
-                || !_hive.TrySpend(hive, args.Cost))
-                continue;
-
-            _tile.ReplaceTile(neighbour, floor);
-            if (args.Effect != null)
-                Spawn(args.Effect, _map.GridTileToLocal(grid, grid, neighbour.GridIndices));
-        }
-    }
-
-    private void OnConvertWall(Entity<ReplicatorComponent> ent, ref ReplicatorConvertWallActionEvent args)
-    {
-        if (args.Handled || !TryGetHive(ent, out var hive))
-            return;
-
-        if (!TryGetFloor(args.Target, out var grid, out var tile) || FindWall(grid, tile.GridIndices) is not { } wall)
-        {
-            Fail(ent, "replicator-construction-fail-no-wall");
-            return;
-        }
-
-        if (!CanConvertWall(wall, out var reason))
-        {
-            Fail(ent, reason);
-            return;
-        }
-
-        if (!_hive.CanAfford(hive, args.Cost))
-        {
-            Fail(ent, "replicator-construction-fail-budget", args.Cost);
-            return;
-        }
-
-        var replacement = _destructible.DestroyedAt(wall).Float() >= args.ReinforcedThreshold ? args.ReinforcedWall : args.Wall;
-        var location = _map.GridTileToLocal(grid, grid, tile.GridIndices);
-        var ev = new ReplicatorConvertDoAfterEvent(GetNetCoordinates(location), GetNetEntity(wall), replacement, args.Cost, args.Effect);
-        var doAfter = new DoAfterArgs(EntityManager, ent, args.Delay * GetBuildTimeMultiplier(ent), ev, ent, target: wall)
-        {
-            BreakOnMove = true,
-            BreakOnDamage = true,
-            NeedHand = false,
-        };
-
-        if (_doAfter.TryStartDoAfter(doAfter))
-            args.Handled = true;
-    }
-
-    private void OnConvertDoAfter(Entity<ReplicatorComponent> ent, ref ReplicatorConvertDoAfterEvent args)
-    {
-        if (args.Handled || args.Cancelled)
-            return;
-
-        args.Handled = true;
-
-        if (!TryGetHive(ent, out var hive))
-            return;
-
-        var location = GetCoordinates(args.Location);
-        var wall = GetEntity(args.Wall);
-        if (!TryGetFloor(location, out var grid, out var tile)
-            || FindWall(grid, tile.GridIndices) != wall
-            || !CanConvertWall(wall, out _))
-            return;
-
-        if (!_hive.TrySpend(hive, args.Cost))
-        {
-            Fail(ent, "replicator-construction-fail-budget", args.Cost);
-            return;
-        }
-
-        QueueDel(wall);
-        Spawn(args.Replacement, location);
-        PlayConvert(location, args.Effect);
-    }
-
-    private void OnReinforceWall(Entity<ReplicatorComponent> ent, ref ReplicatorReinforceWallActionEvent args)
-    {
-        if (args.Handled || !TryGetHive(ent, out var hive))
-            return;
-
-        if (!TryGetFloor(args.Target, out var grid, out var tile) || FindWall(grid, tile.GridIndices) is not { } wall)
-        {
-            Fail(ent, "replicator-construction-fail-no-wall");
-            return;
-        }
-
-        if (!CanReinforceWall(wall, args.Wall, out var reason))
-        {
-            Fail(ent, reason);
-            return;
-        }
-
-        if (!_hive.CanAfford(hive, args.Cost))
-        {
-            Fail(ent, "replicator-construction-fail-budget", args.Cost);
-            return;
-        }
-
-        var location = _map.GridTileToLocal(grid, grid, tile.GridIndices);
-        var ev = new ReplicatorReinforceDoAfterEvent(GetNetCoordinates(location), GetNetEntity(wall), args.ReinforcedWall, args.Cost, args.Effect);
-        var doAfter = new DoAfterArgs(EntityManager, ent, args.Delay, ev, ent, target: wall)
-        {
-            BreakOnMove = true,
-            BreakOnDamage = true,
-            NeedHand = false,
-        };
-
-        if (_doAfter.TryStartDoAfter(doAfter))
-            args.Handled = true;
-    }
-
-    private void OnReinforceDoAfter(Entity<ReplicatorComponent> ent, ref ReplicatorReinforceDoAfterEvent args)
-    {
-        if (args.Handled || args.Cancelled)
-            return;
-
-        args.Handled = true;
-
-        if (!TryGetHive(ent, out var hive))
-            return;
-
-        var location = GetCoordinates(args.Location);
-        var wall = GetEntity(args.Wall);
-        if (!TryGetFloor(location, out var grid, out var tile)
-            || FindWall(grid, tile.GridIndices) != wall
-            || !CanReinforceWall(wall, null, out _))
-            return;
-
-        if (!_hive.TrySpend(hive, args.Cost))
-        {
-            Fail(ent, "replicator-construction-fail-budget", args.Cost);
-            return;
-        }
-
-        QueueDel(wall);
-        Spawn(args.Replacement, location);
-        PlayConvert(location, args.Effect);
-    }
-
-    private bool CanReinforceWall(EntityUid wall, EntProtoId? required, out string reason)
-    {
-        reason = string.Empty;
-
-        if (!_tag.HasTag(wall, ReplicatorHiveSystem.StructureTag))
-        {
-            reason = "replicator-construction-fail-reinforce-foreign";
-            return false;
-        }
-
-        if (required != null && MetaData(wall).EntityPrototype?.ID != required.Value.Id)
-        {
-            reason = "replicator-construction-fail-reinforce-done";
-            return false;
-        }
-
-        return true;
-    }
-
-    private void PlayConvert(EntityCoordinates location, EntProtoId? effect)
-    {
-        if (effect != null)
-            Spawn(effect, location);
-
-        _audio.PlayPvs(ConvertSound, location, AudioParams.Default.WithVolume(-7f).WithVariation(0.1f));
-    }
-
-    public EntityUid? FindWall(Entity<MapGridComponent> grid, Vector2i indices)
-    {
-        _anchored.Clear();
-        _map.GetAnchoredEntities(grid, indices, _anchored);
-
-        foreach (var uid in _anchored)
-        {
-            if (HasComp<WallComponent>(uid))
-                return uid;
-        }
-
-        return null;
-    }
-
-    public bool CanConvertWall(EntityUid wall, out string reason)
-    {
-        if (_tag.HasTag(wall, ReplicatorHiveSystem.StructureTag))
-        {
-            reason = "replicator-construction-fail-already-ours";
-            return false;
-        }
-
-        if (_tag.HasTag(wall, DiagonalTag) || !HasComp<DestructibleComponent>(wall))
-        {
-            reason = "replicator-construction-fail-wall";
-            return false;
-        }
-
-        reason = string.Empty;
-        return true;
-    }
-
-    #endregion
-
-    #region Building
-
     private void OnBuild(Entity<ReplicatorComponent> ent, ref ReplicatorBuildActionEvent args)
     {
-        if (args.Handled || !TryGetHive(ent, out var hive))
+        if (args.Handled
+            || !_hive.TryGetHive(ent.AsNullable(), out var hive, popup: true)
+            || !CanPlace(ent, args.Prototype, args.Target, out var location)
+            || !_hive.CanAfford(hive, args.Cost, ent))
             return;
 
-        if (!CanPlace(ent, args.Prototype, args.Target, out var location))
-            return;
-
-        if (!_hive.CanAfford(hive, args.Cost))
+        var delay = args.Delay * _modules.GetModifiers(ent.Owner).BuildTimeMultiplier;
+        if (delay > TimeSpan.Zero)
         {
-            Fail(ent, "replicator-construction-fail-budget", args.Cost);
+            args.Handled = TryStartBuild(ent, args.Prototype, args.Cost, delay, args.Effect, location);
             return;
         }
-
-        var delay = args.Delay * GetBuildTimeMultiplier(ent);
-        if (delay <= TimeSpan.Zero)
-        {
-            if (_hive.TrySpend(hive, args.Cost))
-                Spawn(args.Prototype, location);
-
-            args.Handled = true;
-            return;
-        }
-
-        var ev = new ReplicatorBuildDoAfterEvent(default, args.Prototype, args.Cost, null);
-        if (StartBuild(ent, ev, location, delay, args.Effect, null))
-            args.Handled = true;
-    }
-
-    private bool StartBuild(EntityUid user, ReplicatorBuildDoAfterEvent ev, EntityCoordinates location, TimeSpan delay,
-        EntProtoId? effectProto, EntityUid? used)
-    {
-        EntityUid? effect = effectProto != null ? Spawn(effectProto, location) : null;
-        ev.Location = GetNetCoordinates(location);
-        ev.Effect = GetNetEntity(effect);
-
-        var doAfter = new DoAfterArgs(EntityManager, user, delay, ev, user, used: used)
-        {
-            BreakOnMove = true,
-            BreakOnDamage = true,
-            NeedHand = used != null,
-            BreakOnDropItem = used != null,
-        };
-
-        if (_doAfter.TryStartDoAfter(doAfter))
-            return true;
-
-        if (effect != null)
-            QueueDel(effect.Value);
-
-        return false;
-    }
-
-    private void OnBuildDoAfter(Entity<ReplicatorComponent> ent, ref ReplicatorBuildDoAfterEvent args)
-    {
-        if (args.Handled)
-            return;
 
         args.Handled = true;
 
-        if (GetEntity(args.Effect) is { } effect)
-            QueueDel(effect);
-
-        if (args.Cancelled || !TryGetHive(ent, out var hive))
-            return;
-
-        if (!CanPlace(ent, args.Prototype, GetCoordinates(args.Location), out var location))
-            return;
-
-        if (args.Structure is not { } structureId)
-        {
-            if (!_hive.TrySpend(hive, args.Cost))
-            {
-                Fail(ent, "replicator-construction-fail-budget", args.Cost);
-                return;
-            }
-
-            Spawn(args.Prototype, location);
-            return;
-        }
-
-        var cost = GetCost(_prototype.Index(structureId));
-        if (args.Used is not { } sheets || !_hands.IsHolding(ent.Owner, sheets) || !TryPay(hive, sheets, cost))
-        {
-            FailSheets(ent, cost);
-            return;
-        }
-
-        var built = Spawn(args.Prototype, location);
-        EnsureComp<ReplicatorHiveStructureComponent>(built).Structure = structureId;
-
-        if (TryComp<ReplicatorBuilderComponent>(ent, out var builder) && builder.Selected == structureId)
-            builder.Selected = null;
+        if (_hive.TrySpend(hive, args.Cost))
+            SpawnAttachedTo(args.Prototype, location);
     }
 
     private void OnHolowall(Entity<ReplicatorComponent> ent, ref ReplicatorHolowallActionEvent args)
     {
-        if (args.Handled || !TryGetHive(ent, out var hive))
+        if (args.Handled || !_hive.TryGetHive(ent.AsNullable(), out var hive, popup: true))
             return;
 
         if (!_turf.TryGetTileRef(Transform(ent).Coordinates, out var tile)
             || tile.Value.Tile.IsEmpty
             || !TryComp<MapGridComponent>(tile.Value.GridUid, out var grid))
         {
-            Fail(ent, "replicator-construction-fail-no-floor");
+            Fail(ent, Loc.GetString("replicator-construction-fail-no-floor"));
             return;
         }
 
@@ -456,20 +92,17 @@ public sealed partial class ReplicatorConstructionSystem : EntitySystem
         _map.GetAnchoredEntities((tile.Value.GridUid, grid), tile.Value.GridIndices, _anchored);
         foreach (var uid in _anchored)
         {
-            if (MetaData(uid).EntityPrototype?.ID != args.Prototype.Id)
+            if (Prototype(uid)?.ID != args.Prototype.Id)
                 continue;
 
-            Fail(ent, "replicator-construction-fail-occupied");
+            Fail(ent, Loc.GetString("replicator-construction-fail-occupied"));
             return;
         }
 
-        if (!_hive.TrySpend(hive, args.Cost))
-        {
-            Fail(ent, "replicator-construction-fail-budget", args.Cost);
+        if (!_hive.TrySpend(hive, args.Cost, ent))
             return;
-        }
 
-        Spawn(args.Prototype, _map.GridTileToLocal(tile.Value.GridUid, grid, tile.Value.GridIndices));
+        SpawnAttachedTo(args.Prototype, _turf.GetTileCenter(tile.Value));
         args.Handled = true;
     }
 
@@ -480,11 +113,11 @@ public sealed partial class ReplicatorConstructionSystem : EntitySystem
 
         args.Handled = true;
 
-        if (!TryGetHive(args.User, out var hive))
+        if (!_hive.TryGetHive(args.User, out var hive, popup: true))
             return;
 
         var entries = new List<ReplicatorBuildMenuEntry>();
-        foreach (var structure in _prototype.EnumeratePrototypes<ReplicatorStructurePrototype>())
+        foreach (var structure in ProtoMan.EnumeratePrototypes<ReplicatorStructurePrototype>())
         {
             entries.Add(new ReplicatorBuildMenuEntry(structure.ID, GetCost(structure), hive.Comp2.CurrentLevel >= structure.MinNestLevel));
         }
@@ -496,12 +129,12 @@ public sealed partial class ReplicatorConstructionSystem : EntitySystem
     private void OnMenuSelect(Entity<ReplicatorBuildMenuComponent> ent, ref ReplicatorBuildSelectMessage args)
     {
         if (!TryComp<ReplicatorBuilderComponent>(args.Actor, out var builder)
-            || !_prototype.TryIndex(args.Structure, out var structure))
+            || !ProtoMan.TryIndex(args.Structure, out var structure))
             return;
 
         builder.Selected = structure.ID;
         _ui.CloseUi(ent.Owner, ReplicatorBuildUiKey.Key, args.Actor);
-        _popup.PopupEntity(Loc.GetString("replicator-build-selected", ("structure", _prototype.Index(structure.Entity).Name)),
+        _popup.PopupEntity(Loc.GetString("replicator-build-selected", ("structure", ProtoMan.Index(structure.Entity).Name)),
             args.Actor, args.Actor);
     }
 
@@ -509,25 +142,23 @@ public sealed partial class ReplicatorConstructionSystem : EntitySystem
     {
         if (args.Handled
             || !TryComp<ReplicatorBuilderComponent>(args.User, out var builder)
-            || builder.Selected is not { } selected
-            || !_prototype.TryIndex(selected, out var structure))
+            || !ProtoMan.TryIndex(builder.Selected, out var structure))
             return;
 
         args.Handled = true;
 
-        if (!TryGetHive(args.User, out var hive))
+        if (!_hive.TryGetHive(args.User, out var hive, popup: true))
             return;
 
         if (!_transform.InRange(Transform(args.User).Coordinates, args.ClickLocation, structure.Range))
         {
-            Fail(args.User, "replicator-build-fail-range");
+            Fail(args.User, Loc.GetString("replicator-build-fail-range"));
             return;
         }
 
         if (hive.Comp2.CurrentLevel < structure.MinNestLevel)
         {
-            _popup.PopupEntity(Loc.GetString("replicator-build-fail-level", ("level", structure.MinNestLevel)),
-                args.User, args.User, PopupType.SmallCaution);
+            Fail(args.User, Loc.GetString("replicator-build-fail-level", ("level", structure.MinNestLevel)));
             return;
         }
 
@@ -535,16 +166,80 @@ public sealed partial class ReplicatorConstructionSystem : EntitySystem
             return;
 
         var cost = GetCost(structure);
-        if (!_hive.CanAfford(hive, GetShortfall(ent.Owner, cost)))
+        if (!_hive.CanAfford(hive, GetShortfall(ent, cost)))
         {
-            FailSheets(args.User, cost);
+            Fail(args.User, Loc.GetString("replicator-build-fail-sheets", ("cost", cost)));
             return;
         }
 
-        var ev = new ReplicatorBuildDoAfterEvent(default, structure.Entity, cost, null, structure.ID);
-        StartBuild(args.User, ev, location, structure.Delay * GetBuildTimeMultiplier(args.User), structure.Effect, ent.Owner);
+        var delay = structure.Delay * _modules.GetModifiers(args.User).BuildTimeMultiplier;
+        TryStartBuild(args.User, structure.Entity, cost, delay, structure.Effect, location, ent, structure.ID);
     }
 
+    private bool TryStartBuild(EntityUid user,
+        EntProtoId prototype,
+        int cost,
+        TimeSpan delay,
+        EntProtoId? effectProto,
+        EntityCoordinates location,
+        EntityUid? sheets = null,
+        ProtoId<ReplicatorStructurePrototype>? structure = null)
+    {
+        EntityUid? effect = effectProto != null ? SpawnAttachedTo(effectProto, location) : null;
+        var ev = new ReplicatorBuildDoAfterEvent(GetNetCoordinates(location), prototype, cost, GetNetEntity(effect), structure);
+        var doAfter = new DoAfterArgs(EntityManager, user, delay, ev, user, used: sheets)
+        {
+            BreakOnMove = true,
+            BreakOnDamage = true,
+            NeedHand = sheets != null,
+            BreakOnDropItem = sheets != null,
+        };
+
+        if (_doAfter.TryStartDoAfter(doAfter))
+            return true;
+
+        QueueDel(effect);
+        return false;
+    }
+
+    private void OnBuildDoAfter(Entity<ReplicatorComponent> ent, ref ReplicatorBuildDoAfterEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        args.Handled = true;
+        QueueDel(GetEntity(args.Effect));
+
+        if (args.Cancelled
+            || !_hive.TryGetHive(ent.AsNullable(), out var hive, popup: true)
+            || !CanPlace(ent, args.Prototype, GetCoordinates(args.Location), out var location))
+            return;
+
+        if (args.Structure is not { } structure)
+        {
+            if (_hive.TrySpend(hive, args.Cost, ent))
+                SpawnAttachedTo(args.Prototype, location);
+
+            return;
+        }
+
+        var cost = GetCost(ProtoMan.Index(structure));
+        if (args.Used is not { } sheets || !_hands.IsHolding(ent.Owner, sheets) || !TryPay(hive, sheets, cost))
+        {
+            Fail(ent, Loc.GetString("replicator-build-fail-sheets", ("cost", cost)));
+            return;
+        }
+
+        var built = SpawnAttachedTo(args.Prototype, location);
+        EnsureComp<ReplicatorHiveStructureComponent>(built).Structure = structure;
+
+        if (TryComp<ReplicatorBuilderComponent>(ent, out var builder) && builder.Selected == structure)
+            builder.Selected = null;
+    }
+
+    /// <summary>
+    /// The price of the next structure of this kind, in whole sheets.
+    /// </summary>
     public int GetCost(ReplicatorStructurePrototype structure)
     {
         if (structure.CostGrowth == 1f)
@@ -552,19 +247,21 @@ public sealed partial class ReplicatorConstructionSystem : EntitySystem
 
         var standing = 0;
         var query = EntityQueryEnumerator<ReplicatorHiveStructureComponent>();
-        while (query.MoveNext(out _, out var built))
+        while (query.MoveNext(out var built))
         {
-            if (built.Structure?.Id == structure.ID)
+            if (built.Structure == structure.ID)
                 standing++;
         }
 
         return (int) MathF.Round(structure.Cost * MathF.Pow(structure.CostGrowth, standing));
     }
 
-    // Whatever the held stack cannot cover comes out of the nest's stock.
+    /// <summary>
+    /// What the held stack cannot cover comes out of the nest's stock.
+    /// </summary>
     private int GetShortfall(EntityUid sheets, int cost)
     {
-        return Math.Max(cost - _stack.GetCount(sheets), 0) * ReplicatorHiveSystem.UnitsPerSheet;
+        return Math.Max(cost - _stack.GetCount(sheets), 0) * SharedReplicatorHiveSystem.UnitsPerSheet;
     }
 
     private bool TryPay(Entity<ReplicatorHiveComponent> hive, EntityUid sheets, int cost)
@@ -573,96 +270,100 @@ public sealed partial class ReplicatorConstructionSystem : EntitySystem
         return _hive.TrySpend(hive, GetShortfall(sheets, cost)) && _stack.TryUse(sheets, held);
     }
 
-    private float GetBuildTimeMultiplier(EntityUid replicator)
-    {
-        var multiplier = _modules.GetBuildTimeMultiplier(replicator);
-        return TryComp<ReplicatorBuilderComponent>(replicator, out var builder) ? multiplier * builder.BuildTimeMultiplier : multiplier;
-    }
-
-    private bool CanPlace(EntityUid replicator, EntProtoId prototype, EntityCoordinates target, out EntityCoordinates location)
+    private bool CanPlace(EntityUid user, EntProtoId prototype, EntityCoordinates target, out EntityCoordinates location)
     {
         location = default;
 
-        if (!TryGetFloor(target, out var grid, out var tile))
+        if (!_conversion.TryGetFloor(target, out _, out var tile))
         {
-            Fail(replicator, "replicator-construction-fail-no-floor");
+            Fail(user, Loc.GetString("replicator-construction-fail-no-floor"));
             return false;
         }
 
-        if (!IsHiveFloor(replicator, tile))
+        if (!_conversion.IsHiveFloor(user, tile))
         {
-            Fail(replicator, "replicator-construction-fail-not-hive-floor");
+            Fail(user, Loc.GetString("replicator-construction-fail-not-hive-floor"));
             return false;
         }
 
-        if (IsOccupied(grid, tile))
+        location = _turf.GetTileCenter(tile);
+        if (IsOccupied(tile, location))
         {
-            Fail(replicator, "replicator-construction-fail-occupied");
+            Fail(user, Loc.GetString("replicator-construction-fail-occupied"));
             return false;
         }
 
-        location = _map.GridTileToLocal(grid, grid, tile.GridIndices);
-
-        var attempt = new ReplicatorBuildAttemptEvent(replicator, prototype, location);
+        var attempt = new ReplicatorBuildAttemptEvent(user, prototype, location);
         RaiseLocalEvent(ref attempt);
 
         if (attempt.FailReason is not { } reason)
             return true;
 
-        _popup.PopupEntity(reason, replicator, replicator, PopupType.SmallCaution);
+        Fail(user, reason);
         return false;
     }
 
-    public bool IsHiveFloor(EntityUid replicator, TileRef tile)
+    private bool IsOccupied(TileRef tile, EntityCoordinates center)
     {
-        return TryComp<ReplicatorBuilderComponent>(replicator, out var builder)
-               && ((ContentTileDefinition) _tileDefinitions[tile.Tile.TypeId]).ID == builder.Floor;
-    }
-
-    private bool IsOccupied(Entity<MapGridComponent> grid, TileRef tile)
-    {
-        if (_turf.IsTileBlocked(tile, SolidBlockers))
+        if (_turf.IsTileBlocked(tile, CollisionGroup.MobMask))
             return true;
 
         _mobs.Clear();
-        var center = _map.GridTileToLocal(grid, grid, tile.GridIndices);
-        _lookup.GetEntitiesInRange(center, MobSearchHalfSize, _mobs);
+        _lookup.GetEntitiesInRange(center, MobSearchRange, _mobs);
         return _mobs.Count > 0;
     }
 
-    #endregion
-
-    private bool TryGetHive(EntityUid replicator, out Entity<ReplicatorHiveComponent, ReplicatorNestComponent> hive)
+    /// <summary>
+    /// Finds a free tile right next to a solid machine, so that what it makes does not end up stuck inside.
+    /// </summary>
+    /// <param name="machine">The machine.</param>
+    /// <param name="footprintRadius">How many tiles the machine takes up on every side of its centre.</param>
+    /// <param name="location">The centre of the free tile.</param>
+    public bool TryGetHatch(EntityUid machine, int footprintRadius, out EntityCoordinates location)
     {
-        if (_hive.TryGetHive(replicator, out hive))
-            return true;
+        location = default;
 
-        _popup.PopupEntity(Loc.GetString("replicator-construction-fail-no-nest"), replicator, replicator, PopupType.SmallCaution);
+        var xform = Transform(machine);
+        if (!TryComp<MapGridComponent>(xform.GridUid, out var gridComp))
+            return false;
+
+        var grid = new Entity<MapGridComponent>(xform.GridUid.Value, gridComp);
+        var origin = _map.TileIndicesFor(grid, grid, xform.Coordinates);
+
+        foreach (var direction in HatchDirections)
+        {
+            if (TryGetFreeTile(grid, origin + direction.ToIntVec() * (footprintRadius + 1), out location))
+                return true;
+        }
+
+        for (var shift = 1; shift <= footprintRadius; shift++)
+        {
+            foreach (var direction in HatchDirections)
+            {
+                var reach = direction.ToIntVec() * (footprintRadius + 1);
+                var side = new Vector2i(Math.Abs(direction.ToIntVec().Y), Math.Abs(direction.ToIntVec().X)) * shift;
+                if (TryGetFreeTile(grid, origin + reach + side, out location) || TryGetFreeTile(grid, origin + reach - side, out location))
+                    return true;
+            }
+        }
+
         return false;
     }
 
-    public bool TryGetFloor(EntityCoordinates coordinates, out Entity<MapGridComponent> grid, out TileRef tile)
+    private bool TryGetFreeTile(Entity<MapGridComponent> grid, Vector2i indices, out EntityCoordinates location)
     {
-        grid = default;
-        tile = default;
-
-        if (!_turf.TryGetTileRef(coordinates, out var tileRef)
-            || _turf.IsSpace(tileRef.Value)
-            || !TryComp<MapGridComponent>(tileRef.Value.GridUid, out var gridComp))
+        location = default;
+        if (!_map.TryGetTileRef(grid, grid, indices, out var tile)
+            || _turf.IsSpace(tile)
+            || _turf.IsTileBlocked(tile, CollisionGroup.SmallMobMask))
             return false;
 
-        grid = (tileRef.Value.GridUid, gridComp);
-        tile = tileRef.Value;
+        location = _turf.GetTileCenter(tile);
         return true;
     }
 
-    private void Fail(EntityUid replicator, string message, int cost = 0)
+    private void Fail(EntityUid uid, string message)
     {
-        _popup.PopupEntity(Loc.GetString(message, ("cost", ReplicatorHiveSystem.ToSheets(cost))), replicator, replicator, PopupType.SmallCaution);
-    }
-
-    private void FailSheets(EntityUid replicator, int sheets)
-    {
-        _popup.PopupEntity(Loc.GetString("replicator-build-fail-sheets", ("cost", sheets)), replicator, replicator, PopupType.SmallCaution);
+        _popup.PopupEntity(message, uid, uid, PopupType.SmallCaution);
     }
 }

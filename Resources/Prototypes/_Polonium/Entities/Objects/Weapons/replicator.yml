@@ -16,34 +16,6 @@
     damage: 22
 
 - type: entity
-  parent: ReplicatorStunRay
-  id: ReplicatorStunRayTier2
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Gun
-    fireRate: 1.5
-  - type: RechargeBasicEntityAmmo
-    rechargeCooldown: 2.5
-  - type: BasicEntityAmmoProvider
-    proto: BulletReplicatorDisabler
-    capacity: 4
-    count: 4
-
-- type: entity
-  parent: ReplicatorStunRay
-  id: ReplicatorStunRayTier3
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Gun
-    fireRate: 1
-  - type: RechargeBasicEntityAmmo
-    rechargeCooldown: 3
-  - type: BasicEntityAmmoProvider
-    proto: BulletReplicatorDisabler
-    capacity: 6
-    count: 6
-
-- type: entity
   parent: BulletDisabler
   id: BulletReplicatorColossusDisabler
   categories: [ HideSpawnMenu ]

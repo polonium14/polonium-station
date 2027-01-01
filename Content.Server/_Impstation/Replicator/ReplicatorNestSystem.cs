@@ -4,156 +4,163 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.GameTicking;
-using Content.Shared.Pinpointer;
 using Content.Server._Polonium.Replicator; // POLONIUM
-using Content.Shared._Impstation.Replicator;
-using Content.Shared._Polonium.Replicator; // POLONIUM
-using Content.Shared.Destructible;
-using Content.Shared.Mobs.Systems;
-using Content.Shared.Movement.Events;
-using Content.Shared.Popups;
-using Content.Shared.StepTrigger.Systems;
-using Content.Shared.Stunnable;
-using Robust.Shared.Containers;
-using Robust.Shared.Timing;
-using Content.Shared.Storage.Components;
 using Content.Server.Storage.EntitySystems;
-using Content.Server.Buckle.Systems;
-using Content.Shared.Storage;
+using Content.Shared._Impstation.Replicator;
+using Content.Shared._Polonium.Replicator.Components; // POLONIUM
+using Content.Shared.Chasm;
+using Content.Shared.Construction.Components;
+using Content.Shared.Destructible;
 using Content.Shared.GameTicking;
+using Content.Shared.Humanoid;
+using Content.Shared.Item;
+using Content.Shared.Mobs.Components;
+using Content.Shared.Mobs.Systems;
+using Content.Shared.Pinpointer;
+using Content.Shared.Popups;
+using Content.Shared.Stacks;
+using Content.Shared.StepTrigger.Components;
+using Content.Shared.StepTrigger.Systems;
+using Content.Shared.Storage;
+using Content.Shared.Storage.Components;
+using Content.Shared.Whitelist;
+using Robust.Shared.Containers;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server._Impstation.Replicator;
 
 public sealed partial class ReplicatorNestSystem : SharedReplicatorNestSystem
 {
-    [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private SharedContainerSystem _containerSystem = default!;
+    private static readonly ProtoId<ItemSizePrototype> LargeSize = "Large";
+    private static readonly ProtoId<ItemSizePrototype> HugeSize = "Huge";
+    private static readonly ProtoId<ItemSizePrototype> GinormousSize = "Ginormous";
+
+    [Dependency] private EntityStorageSystem _entityStorage = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private NavMapSystem _navMap = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedItemSystem _item = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private SharedStunSystem _stun = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private StepTriggerSystem _stepTrigger = default!;
     [Dependency] private ReplicatorHiveSystem _hive = default!; // POLONIUM
     [Dependency] private ReplicatorQueenSystem _queen = default!; // POLONIUM
-    [Dependency] private EntityStorageSystem _entStorage = default!; // POLONIUM
-
-    private readonly List<EntityUid> _protectedInside = new(); // POLONIUM
 
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<ReplicatorNestComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<ReplicatorNestComponent, EntRemovedFromContainerMessage>(OnEntRemoved);
-        SubscribeLocalEvent<ReplicatorNestComponent, StepTriggerAttemptEvent>(OnStepTriggerAttempt);
-        SubscribeLocalEvent<ReplicatorNestFallingComponent, UpdateCanMoveEvent>(OnUpdateCanMove);
+        SubscribeLocalEvent<ReplicatorNestComponent, EntityCompletedFallingIntoChasmEvent>(OnCompletedFalling);
         SubscribeLocalEvent<ReplicatorNestComponent, DestructionEventArgs>(OnDestruction);
         SubscribeLocalEvent<RoundEndTextAppendEvent>(OnRoundEndTextAppend);
     }
 
-    public override void Update(float frameTime)
-    {
-        base.Update(frameTime);
-
-        var query = EntityQueryEnumerator<ReplicatorNestFallingComponent>();
-        while (query.MoveNext(out var uid, out var falling))
-        {
-            if (_timing.CurTime < falling.NextDeletionTime)
-                continue;
-
-            Digest(falling.FallingTarget, uid); // POLONIUM
-        }
-    }
-
-    // POLONIUM
-    private void Digest(Entity<ReplicatorNestComponent> nest, EntityUid uid)
-    {
-        if (TerminatingOrDeleted(nest.Owner))
-        {
-            RemCompDeferred<ReplicatorNestFallingComponent>(uid);
-            return;
-        }
-
-        if (TryComp<EntityStorageComponent>(uid, out var entStorage))
-        {
-            _entStorage.EmptyContents(uid, entStorage);
-        }
-
-        if (TryComp<StorageComponent>(uid, out var container))
-        {
-            _containerSystem.EmptyContainer(container.Container, true);
-        }
-
-        HandlePoints(nest, uid);
-
-        QueueDel(uid);
-    }
-
-    private void OnEntRemoved(Entity<ReplicatorNestComponent> ent, ref EntRemovedFromContainerMessage args)
-    {
-        RemCompDeferred<StunnedComponent>(args.Entity);
-    }
-
     private void OnMapInit(Entity<ReplicatorNestComponent> ent, ref MapInitEvent args)
     {
-        if (!Transform(ent).Coordinates.IsValid(EntityManager))
-            QueueDel(ent);
-
-        ent.Comp.Hole = _containerSystem.EnsureContainer<Container>(ent, "hole");
-
-        ent.Comp.NextSpawnAt = ent.Comp.SpawnNewAt;
         ent.Comp.NextUpgradeAt = ent.Comp.UpgradeAt;
     }
 
-    private void OnStepTriggerAttempt(Entity<ReplicatorNestComponent> ent, ref StepTriggerAttemptEvent args)
+    private void OnCompletedFalling(Entity<ReplicatorNestComponent> ent, ref EntityCompletedFallingIntoChasmEvent args)
     {
-        args.Continue = true;
+        var uid = args.Faller.Owner;
+
+        if (TryComp<EntityStorageComponent>(uid, out var entityStorage))
+            _entityStorage.EmptyContents(uid, entityStorage);
+
+        if (TryComp<StorageComponent>(uid, out var storage))
+            _container.EmptyContainer(storage.Container, true);
+
+        Digest(ent, uid);
     }
 
-    private void OnUpdateCanMove(Entity<ReplicatorNestFallingComponent> ent, ref UpdateCanMoveEvent args)
+    private void Digest(Entity<ReplicatorNestComponent> ent, EntityUid uid)
     {
-        args.Cancel();
+        if (_whitelist.IsWhitelistPass(ent.Comp.Blacklist, uid))
+            return;
+
+        var points = GetPoints(ent.Comp, uid);
+
+        // POLONIUM
+        if (TryComp<ReplicatorHiveComponent>(ent, out var hive))
+        {
+            // Replisteel only refunds the budget, or printed sheets could be fed back to grow the nest.
+            if (_hive.GetStoredBudget((ent, hive), uid) is > 0 and var refund)
+            {
+                _hive.AddBudget((ent, hive), refund);
+                return;
+            }
+
+            _hive.AddPoints((ent, hive), HasComp<ReplicatorComponent>(uid) ? points + hive.DeadReplicatorPoints : points);
+        }
+        // POLONIUM end
+
+        ent.Comp.TotalPoints += points;
+        if (ent.Comp.TotalPoints >= ent.Comp.NextUpgradeAt)
+            LevelUp(ent);
+    }
+
+    private int GetPoints(ReplicatorNestComponent nest, EntityUid uid)
+    {
+        if (TryComp<StackComponent>(uid, out var stack))
+            return stack.Count;
+
+        if (TryComp<ItemComponent>(uid, out var item))
+            return 1 + GetSizeBonus(_item.GetSizePrototype(item.Size));
+
+        if (HasComp<AnchorableComponent>(uid))
+            return 4;
+
+        if (HasComp<ReplicatorComponent>(uid) || !HasComp<MobStateComponent>(uid))
+            return 1;
+
+        var bonus = HasComp<HumanoidProfileComponent>(uid) ? nest.BonusPointsHumanoid : nest.BonusPointsAlive;
+        return 1 + bonus * nest.CurrentLevel;
+    }
+
+    private int GetSizeBonus(ItemSizePrototype size)
+    {
+        if (size >= _item.GetSizePrototype(GinormousSize))
+            return 3;
+
+        if (size == _item.GetSizePrototype(HugeSize))
+            return 2;
+
+        return size == _item.GetSizePrototype(LargeSize) ? 1 : 0;
+    }
+
+    private void LevelUp(Entity<ReplicatorNestComponent> ent)
+    {
+        ent.Comp.CurrentLevel++;
+        ent.Comp.NextUpgradeAt += ent.Comp.UpgradeAt * Math.Min(ent.Comp.CurrentLevel, ent.Comp.EndgameLevel);
+        Dirty(ent);
+
+        if (!Loc.TryGetString($"replicator-nest-level{ent.Comp.CurrentLevel}", out var message))
+            message = Loc.GetString("replicator-nest-levelup");
+
+        _popup.PopupEntity(message, ent);
+
+        if (ent.Comp.CurrentLevel == ent.Comp.EndgameLevel && TryComp<StepTriggerComponent>(ent, out var stepTrigger))
+            _stepTrigger.SetIgnoreWeightless((ent, stepTrigger), true);
+
+        // POLONIUM
+        var ev = new ReplicatorNestLevelUpEvent(ent.Comp.CurrentLevel);
+        RaiseLocalEvent(ent, ref ev);
     }
 
     private void OnDestruction(Entity<ReplicatorNestComponent> ent, ref DestructionEventArgs args)
     {
-        HandleDestruction(ent);
-    }
-
-    private void HandleDestruction(Entity<ReplicatorNestComponent> ent)
-    {
-        if (ent.Comp.Hole != null)
-        {
-            foreach (var uid in _containerSystem.EmptyContainer(ent.Comp.Hole))
-            {
-                RemCompDeferred<StunnedComponent>(uid);
-                _stun.TryKnockdown(uid, TimeSpan.FromSeconds(2), false);
-            }
-        }
-
         foreach (var spawner in ent.Comp.UnclaimedSpawners)
         {
-            ent.Comp.UnclaimedSpawners.Remove(spawner);
             QueueDel(spawner);
         }
 
-        var fallingQuery = EntityQueryEnumerator<ReplicatorNestFallingComponent>();
-        while (fallingQuery.MoveNext(out var uid, out var falling))
-        {
-            if (falling.FallingTarget == ent)
-                RemCompDeferred<ReplicatorNestFallingComponent>(uid);
-        }
+        ent.Comp.UnclaimedSpawners.Clear();
 
         foreach (var replicator in ent.Comp.SpawnedMinions)
         {
-            if (!HasComp<ReplicatorComponent>(replicator))
-                continue;
-
-            if (!_mobState.IsAlive(replicator))
-                continue;
-
-            _popup.PopupEntity(Loc.GetString("replicator-nest-destroyed"), replicator, replicator);
+            if (HasComp<ReplicatorComponent>(replicator) && _mobState.IsAlive(replicator))
+                _popup.PopupEntity(Loc.GetString("replicator-nest-destroyed"), replicator, replicator);
         }
 
         _queen.UpdateHive(ent, nestLost: true); // POLONIUM: the queen and her nest action are picked there
@@ -161,32 +168,23 @@ public sealed partial class ReplicatorNestSystem : SharedReplicatorNestSystem
 
     private void OnRoundEndTextAppend(ref RoundEndTextAppendEvent args)
     {
-        List<Entity<ReplicatorNestComponent>> nests = [];
-
+        var any = false;
         var query = AllEntityQuery<ReplicatorNestComponent>();
-        while (query.MoveNext(out var uid, out var comp))
-            nests.Add((uid, comp));
-
-        if (nests.Count == 0)
-            return;
-
-        args.AddLine("");
-
-        foreach (var ent in nests)
+        while (query.MoveNext(out var uid, out var nest))
         {
-            var location = "Unknown";
-            var mapCoords = _transform.ToMapCoordinates(Transform(ent).Coordinates);
-            if (_navMap.TryGetNearestBeacon(mapCoords, out var beacon, out _) && beacon != null && beacon.Value.Comp.Text != null)
-                location = beacon.Value.Comp.Text;
+            if (!any)
+                args.AddLine("");
 
+            any = true;
             args.AddLine(Loc.GetString(
                 "replicator-nest-end-of-round",
-                ("location", location),
-                ("level", ent.Comp.CurrentLevel),
-                ("points", ent.Comp.TotalPoints),
-                ("replicators", ent.Comp.SpawnedMinions.Count)));
+                ("location", _navMap.GetNearestBeaconString(uid, onlyName: true)),
+                ("level", nest.CurrentLevel),
+                ("points", nest.TotalPoints),
+                ("replicators", nest.SpawnedMinions.Count)));
         }
 
-        args.AddLine("");
+        if (any)
+            args.AddLine("");
     }
 }

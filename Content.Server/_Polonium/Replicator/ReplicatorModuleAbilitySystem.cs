@@ -1,6 +1,8 @@
 using System.Numerics;
 using Content.Shared._Impstation.Replicator;
 using Content.Shared._Polonium.Replicator;
+using Content.Shared._Polonium.Replicator.Colossus;
+using Content.Shared._Polonium.Replicator.Components;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
@@ -20,22 +22,25 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Polonium.Replicator;
 
+/// <summary>
+/// The actions that grown modules give to replicators, except for those the client predicts.
+/// </summary>
 public sealed partial class ReplicatorModuleAbilitySystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private PvsOverrideSystem _pvsOverride = default!;
+    [Dependency] private ReplicatorHiveSystem _hive = default!;
+    [Dependency] private ReplicatorModuleSystem _modules = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedGunSystem _gun = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
-    [Dependency] private ReplicatorHiveSystem _hive = default!;
-    [Dependency] private EntityLookupSystem _lookup = default!;
-    [Dependency] private MobStateSystem _mobState = default!;
-    [Dependency] private ReplicatorModuleSystem _modules = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private PvsOverrideSystem _pvsOverride = default!;
-    [Dependency] private TagSystem _tag = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private TagSystem _tag = default!;
 
     private readonly List<EntityUid> _cargo = new();
     private readonly HashSet<Entity<HumanoidProfileComponent>> _crew = new();
@@ -64,7 +69,7 @@ public sealed partial class ReplicatorModuleAbilitySystem : EntitySystem
         while (marks.MoveNext(out var uid, out var marked))
         {
             if (now >= marked.EndTime)
-                RemCompDeferred<ReplicatorMarkedComponent>(uid);
+                RemCompDeferred(uid, marked);
         }
 
         var trackers = EntityQueryEnumerator<ReplicatorTrackerComponent, TransformComponent>();
@@ -199,13 +204,13 @@ public sealed partial class ReplicatorModuleAbilitySystem : EntitySystem
         StopRepair(ent);
     }
 
-    private string? GetRepairBlocker(EntityUid user, EntityUid target)
+    private LocId? GetRepairBlocker(EntityUid user, EntityUid target)
     {
         if (target == user)
             return "replicator-repair-fail-self";
 
         var swarmer = HasComp<ReplicatorComponent>(target) && !HasComp<ReplicatorColossusComponent>(target) && _mobState.IsAlive(target);
-        if (!swarmer && !_tag.HasTag(target, ReplicatorHiveSystem.StructureTag))
+        if (!swarmer && !_tag.HasTag(target, SharedReplicatorHiveSystem.StructureTag))
             return "replicator-repair-fail-target";
 
         return IsDamaged(target) ? null : "replicator-repair-fail-intact";
@@ -237,11 +242,8 @@ public sealed partial class ReplicatorModuleAbilitySystem : EntitySystem
         if (args.Handled)
             return;
 
-        if (!_hive.TryGetHive(ent, out var hive))
-        {
-            _popup.PopupEntity(Loc.GetString("replicator-construction-fail-no-nest"), ent, ent, PopupType.SmallCaution);
+        if (!_hive.TryGetHive(ent.Owner, out var hive, popup: true))
             return;
-        }
 
         _cargo.Clear();
         _cargo.AddRange(_hands.EnumerateHeld(ent.Owner));
@@ -269,10 +271,10 @@ public sealed partial class ReplicatorModuleAbilitySystem : EntitySystem
         _hive.AddBudget(hive, sent);
 
         if (args.Effect is { } effect)
-            Spawn(effect, Transform(ent).Coordinates);
+            SpawnAttachedTo(effect, Transform(ent).Coordinates);
 
         _audio.PlayPvs(args.Sound, ent);
-        _popup.PopupEntity(Loc.GetString("replicator-cargo-sent", ("amount", ReplicatorHiveSystem.ToSheets(sent))), ent, ent);
+        _popup.PopupEntity(Loc.GetString("replicator-cargo-sent", ("amount", SharedReplicatorHiveSystem.ToSheets(sent))), ent, ent);
         args.Handled = true;
     }
 
@@ -317,7 +319,7 @@ public sealed partial class ReplicatorModuleAbilitySystem : EntitySystem
         }
 
         if (args.Effect is { } effect)
-            Spawn(effect, coordinates);
+            SpawnAttachedTo(effect, coordinates);
 
         _audio.PlayPvs(args.Sound, ent);
         _popup.PopupEntity(Loc.GetString("replicator-scan-result", ("count", found)), ent, ent);
@@ -326,17 +328,15 @@ public sealed partial class ReplicatorModuleAbilitySystem : EntitySystem
 
     private void Mark(EntityUid target, TimeSpan duration)
     {
-        var fresh = !HasComp<ReplicatorMarkedComponent>(target);
-        var marked = EnsureComp<ReplicatorMarkedComponent>(target);
-        var end = _timing.CurTime + duration;
-        if (end > marked.EndTime)
-        {
-            marked.EndTime = end;
-            Dirty(target, marked);
-        }
-
-        if (fresh)
+        if (!EnsureComp<ReplicatorMarkedComponent>(target, out var marked))
             _pvsOverride.AddGlobalOverride(target);
+
+        var end = _timing.CurTime + duration;
+        if (end <= marked.EndTime)
+            return;
+
+        marked.EndTime = end;
+        Dirty(target, marked);
     }
 
     private void OnMarkShutdown(Entity<ReplicatorMarkedComponent> ent, ref ComponentShutdown args)

@@ -1,0 +1,23 @@
+<PanelContainer xmlns="https://spacestation14.io"
+                xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                xmlns:ui="clr-namespace:Content.Client._Polonium.Replicator.UI"
+                HorizontalExpand="True">
+    <PanelContainer.PanelOverride>
+        <gfx:StyleBoxFlat BackgroundColor="#24121f"
+                          ContentMarginLeftOverride="8"
+                          ContentMarginRightOverride="8"
+                          ContentMarginTopOverride="6"
+                          ContentMarginBottomOverride="6" />
+    </PanelContainer.PanelOverride>
+    <ui:ReplicatorEvolutionRowContainer Orientation="Horizontal" SeparationOverride="10" HorizontalExpand="True">
+        <BoxContainer Name="Forms" Orientation="Horizontal" VerticalAlignment="Center" />
+        <BoxContainer Name="Body" Orientation="Vertical" SeparationOverride="2" HorizontalExpand="True">
+            <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+                <Label Name="NameLabel" StyleClasses="LabelKeyText" />
+                <BoxContainer Name="Pips" Orientation="Horizontal" SeparationOverride="3" VerticalAlignment="Center" />
+            </BoxContainer>
+            <RichTextLabel Name="Description" HorizontalExpand="True" />
+        </BoxContainer>
+        <Button Name="ActionButton" MinWidth="132" VerticalAlignment="Center" />
+    </ui:ReplicatorEvolutionRowContainer>
+</PanelContainer>

@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseStructure
+  parent: BaseReplicatorLathe
   id: ReplicatorColossusFoundry
   name: colossus foundry
   description: A cradle of nanite scaffolding. Piece by piece, the hive assembles something enormous inside it.
@@ -40,18 +40,6 @@
   - type: Lathe
     staticPacks:
     - ReplicatorColossusParts
-  - type: MaterialStorage
-    materialWhiteList:
-    - Replisteel
-    ignoreColor: true
-  - type: ActivatableUI
-    key: enum.LatheUiKey.Key
-    requiresComplex: false
-    requireActiveHand: false
-  - type: UserInterface
-    interfaces:
-      enum.LatheUiKey.Key:
-        type: LatheBoundUserInterface
   - type: Fixtures
     fixtures:
       fix1:
@@ -63,15 +51,10 @@
         - MachineMask
         layer:
         - MachineLayer
-  - type: InteractionOutline
   - type: PointLight
     radius: 2.5
     energy: 1.2
     color: "#d7300a"
-  - type: Damageable
-    damageModifierSet: Metallic
-  - type: Injurable
-    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -88,12 +71,6 @@
             max: 5
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-  - type: Tag
-    tags:
-    - Structure
-    - ReplicatorStructure
-  - type: StaticPrice
-    price: 0
 
 - type: entity
   id: ReplicatorColossusWreck
@@ -153,7 +130,7 @@
         doAfter: 30
 
 - type: entity
-  parent: BaseStructure
+  parent: BaseReplicatorStructure
   id: ReplicatorColossusBeacon
   name: assimilation beacon
   description: Two talons and a spire of nanites cradle a dark sphere that swells by the minute. When it is done calling, it latches onto its colossus, and the swarm answers everywhere at once.
@@ -203,15 +180,10 @@
     range: 8
     sound:
       path: /Audio/_Polonium/Effects/Replicators/beacon_hum.ogg
-  - type: InteractionOutline
   - type: PointLight
     radius: 4
     energy: 2
     color: "#d70aa0"
-  - type: Damageable
-    damageModifierSet: Metallic
-  - type: Injurable
-    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -231,12 +203,6 @@
             max: 5
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-  - type: Tag
-    tags:
-    - Structure
-    - ReplicatorStructure
-  - type: StaticPrice
-    price: 0
 
 - type: entity
   id: ReplicatorAssimilationWave
@@ -247,6 +213,7 @@
     reinforcedWall: WallReplicatorReinforced
     tile: FloorReplicator
     convertEffect: EffectReplicatorConvert
+    convertEffectChance: 0.3
     convertSound:
       path: /Audio/_Polonium/Effects/Replicators/convert.ogg
       params:

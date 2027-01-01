@@ -16,7 +16,7 @@
     launchLight: EffectReplicatorColossusLaunchLight
   - type: StatusIcon
     bounds: -1,-2.6,1,2.6
-  - type: ReplicatorColossusGait
+  - type: ReplicatorColossusGaitVisuals
     sprite: _Polonium/Mobs/Replicator/colossus.rsi
     strafeSprite: _Polonium/Mobs/Replicator/colossus_strafe.rsi
     tilesPerLoop: 1.72

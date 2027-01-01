@@ -20,7 +20,9 @@
       - Cartridge
       - CartridgeMagnum
       - Trash
-    fallingSound: # POLONIUM
+  - type: Chasm # POLONIUM
+    emote: null
+    fallingSound:
       path: /Audio/Effects/falling.ogg
       params:
         maxDistance: 10
@@ -91,7 +93,6 @@
         Blunt: -1
         Slash: -1
         Piercing: -1
-  - type: AntiRottingContainer
   # POLONIUM
   - type: PointLight
     netsync: false
@@ -99,7 +100,7 @@
     radius: 3
     energy: 0.8
     color: "#c45cff"
-  - type: ReplicatorNestGlow
+  - type: ReplicatorNestGlowVisuals
     color: "#c45cff"
     levels:
     - level: 2
@@ -108,6 +109,7 @@
     - level: 3
       radius: 6
       energy: 1.6
+  - type: ReplicatorMachine
   - type: ReplicatorHive
     withdrawReserve: 200
     heal:

@@ -1,3 +1,4 @@
+using Content.Shared._Polonium.Replicator.Components;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.UserInterface;

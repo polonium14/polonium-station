@@ -1,4 +1,4 @@
-using Content.Shared._Polonium.Replicator;
+using Content.Shared._Polonium.Replicator.Components;
 using Robust.Client.GameObjects;
 using Robust.Shared.Timing;
 

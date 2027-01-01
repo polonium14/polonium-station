@@ -6,8 +6,12 @@ using Robust.Shared.GameStates;
 
 namespace Content.Shared._Impstation.SpawnedFromTracker;
 
+/// <summary>
+/// Remembers the entity this one was spawned by.
+/// </summary>
 [RegisterComponent, NetworkedComponent]
 public sealed partial class SpawnedFromTrackerComponent : Component
 {
+    [ViewVariables]
     public EntityUid SpawnedFrom;
 }

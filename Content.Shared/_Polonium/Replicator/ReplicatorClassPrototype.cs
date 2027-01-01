@@ -20,6 +20,9 @@ public sealed partial class ReplicatorClassPrototype : IPrototype
     [DataField(required: true)]
     public ResPath Sprite;
 
+    /// <summary>
+    /// The bodies of this class, each one grown after more module stages than the last.
+    /// </summary>
     [DataField(required: true)]
     public List<ReplicatorClassForm> Forms = new();
 
@@ -43,18 +46,6 @@ public sealed partial class ReplicatorClassPrototype : IPrototype
 
     [DataField]
     public ProtoId<StatusIconPrototype>? Icon;
-
-    public ReplicatorClassForm? GetForm(int stages)
-    {
-        ReplicatorClassForm? result = null;
-        foreach (var form in Forms)
-        {
-            if (result == null || stages >= form.Stages)
-                result = form;
-        }
-
-        return result;
-    }
 }
 
 [DataDefinition]
@@ -63,6 +54,9 @@ public sealed partial class ReplicatorClassForm
     [DataField(required: true)]
     public string State = string.Empty;
 
+    /// <summary>
+    /// How many module stages the replicator has to grow to reach this form.
+    /// </summary>
     [DataField]
     public int Stages;
 

@@ -1,9 +1,5 @@
 ent-ActionReplicatorSpawnNest = Produkuj Gniazdo
     .desc = Stwórz nowe gniazdo dla swojego roju.
-ent-ActionReplicatorUpgrade2 = Ulepszenie (Poziom 2)
-    .desc = Zbierz nanity. Zyskaj możliwość manipulacji.
-ent-ActionReplicatorUpgrade3 = Ulepszenie (Poziom 3)
-    .desc = Zbierz nanity. Stań się silniejszy.
 ent-ActionReplicatorTeleportPrey = Przywołanie Roju
     .desc = Skieruj nanity, aby wyrzucić unieruchomiony cel 8–10 kafelków od siebie i z dala od każdego gniazda. Cel nie może zostać ponownie przywołany przez 25 sekund.
 ent-ToggleThermalVision = Przełącz wizję termiczną

@@ -1,3 +1,4 @@
+using Content.Shared._Polonium.Replicator.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Mobs;
@@ -33,18 +34,5 @@ public sealed partial class ReplicatorSheetHandSystem : EntitySystem
         {
             _hands.TryDrop(ent.Owner, hand, checkActionBlocker: false);
         }
-    }
-
-    public void TransferSheets(EntityUid from, EntityUid to)
-    {
-        if (!TryComp<ReplicatorSheetHandComponent>(from, out var fromHand)
-            || !_hands.TryGetHeldItem(from, fromHand.HandId, out var sheets))
-            return;
-
-        if (TryComp<ReplicatorSheetHandComponent>(to, out var toHand)
-            && _hands.TryPickup(to, sheets.Value, toHand.HandId, checkActionBlocker: false, animate: false))
-            return;
-
-        _hands.TryDrop(from, fromHand.HandId, checkActionBlocker: false);
     }
 }

@@ -137,7 +137,43 @@
         acts: [ "Destruction" ]
 
 - type: entity
+  abstract: true
   parent: BaseStructure
+  id: BaseReplicatorStructure
+  components:
+  - type: InteractionOutline
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Tag
+    tags:
+    - Structure
+    - ReplicatorStructure
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  abstract: true
+  parent: BaseReplicatorStructure
+  id: BaseReplicatorLathe
+  components:
+  - type: ReplicatorMachine
+  - type: MaterialStorage
+    materialWhiteList:
+    - Replisteel
+    ignoreColor: true
+  - type: ActivatableUI
+    key: enum.LatheUiKey.Key
+    requiresComplex: false
+    requireActiveHand: false
+  - type: UserInterface
+    interfaces:
+      enum.LatheUiKey.Key:
+        type: LatheBoundUserInterface
+
+- type: entity
+  parent: BaseReplicatorLathe
   id: ReplicatorFabricator
   name: replicator fabricator
   description: A nanite forge that assembles new replicator shells out of replisteel.
@@ -164,27 +200,10 @@
   - type: Lathe
     staticPacks:
     - ReplicatorFabricator
-  - type: MaterialStorage
-    materialWhiteList:
-    - Replisteel
-    ignoreColor: true
-  - type: ActivatableUI
-    key: enum.LatheUiKey.Key
-    requiresComplex: false
-    requireActiveHand: false
-  - type: UserInterface
-    interfaces:
-      enum.LatheUiKey.Key:
-        type: LatheBoundUserInterface
-  - type: InteractionOutline
   - type: PointLight
     radius: 1.6
     energy: 1.2
     color: "#d70aa0"
-  - type: Damageable
-    damageModifierSet: Metallic
-  - type: Injurable
-    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -196,15 +215,9 @@
           collection: MetalBreak
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-  - type: Tag
-    tags:
-    - Structure
-    - ReplicatorStructure
-  - type: StaticPrice
-    price: 0
 
 - type: entity
-  parent: BaseStructure
+  parent: BaseReplicatorLathe
   id: ReplicatorDuplicator
   name: replisteel duplicator
   description: A vat of nanites that takes a sheet of replisteel apart and grows two out of it.
@@ -223,27 +236,10 @@
     runningState: working
     staticPacks:
     - ReplicatorDuplicator
-  - type: MaterialStorage
-    materialWhiteList:
-    - Replisteel
-    ignoreColor: true
-  - type: ActivatableUI
-    key: enum.LatheUiKey.Key
-    requiresComplex: false
-    requireActiveHand: false
-  - type: UserInterface
-    interfaces:
-      enum.LatheUiKey.Key:
-        type: LatheBoundUserInterface
-  - type: InteractionOutline
   - type: PointLight
     radius: 1.6
     energy: 1.2
     color: "#e88859"
-  - type: Damageable
-    damageModifierSet: Metallic
-  - type: Injurable
-    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -255,15 +251,9 @@
           collection: MetalBreak
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-  - type: Tag
-    tags:
-    - Structure
-    - ReplicatorStructure
-  - type: StaticPrice
-    price: 0
 
 - type: entity
-  parent: BaseStructure
+  parent: BaseReplicatorStructure
   id: ReplicatorEvolutionChamber
   name: evolution chamber
   description: A cradle of probing nanite arms. A replicator that settles into it is rebuilt for one role and then grown further, stage by stage.
@@ -274,6 +264,7 @@
     - state: base
     - state: idle
       shader: unshaded
+  - type: ReplicatorMachine
   - type: ReplicatorEvolutionChamber
     installSound:
       path: /Audio/Items/rped.ogg
@@ -285,15 +276,10 @@
     interfaces:
       enum.ReplicatorEvolutionUiKey.Key:
         type: ReplicatorEvolutionBoundUserInterface
-  - type: InteractionOutline
   - type: PointLight
     radius: 1.6
     energy: 1.2
     color: "#8800a3"
-  - type: Damageable
-    damageModifierSet: Metallic
-  - type: Injurable
-    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -305,12 +291,6 @@
           collection: MetalBreak
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-  - type: Tag
-    tags:
-    - Structure
-    - ReplicatorStructure
-  - type: StaticPrice
-    price: 0
 
 - type: entity
   id: EffectReplicatorBase

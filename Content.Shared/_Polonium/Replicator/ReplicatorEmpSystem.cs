@@ -1,3 +1,4 @@
+using Content.Shared._Polonium.Replicator.Components;
 using Content.Shared.Emp;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
@@ -10,8 +11,8 @@ public sealed partial class ReplicatorEmpSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
     [Dependency] private MobStateSystem _mobState = default!;
-    [Dependency] private ReplicatorModuleSystem _modules = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedReplicatorModuleSystem _modules = default!;
     [Dependency] private SharedStunSystem _stun = default!;
 
     public override void Initialize()

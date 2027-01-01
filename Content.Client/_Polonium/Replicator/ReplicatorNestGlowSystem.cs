@@ -1,5 +1,5 @@
+using Content.Client._Polonium.Replicator.Components;
 using Content.Shared._Impstation.Replicator;
-using Content.Shared._Polonium.Replicator;
 using Robust.Client.GameObjects;
 using Robust.Shared.Timing;
 
@@ -15,7 +15,7 @@ public sealed partial class ReplicatorNestGlowSystem : EntitySystem
         base.FrameUpdate(frameTime);
 
         var seconds = (float) _timing.RealTime.TotalSeconds;
-        var query = EntityQueryEnumerator<ReplicatorNestGlowComponent, ReplicatorNestComponent, PointLightComponent>();
+        var query = EntityQueryEnumerator<ReplicatorNestGlowVisualsComponent, ReplicatorNestComponent, PointLightComponent>();
         while (query.MoveNext(out var uid, out var glow, out var nest, out var light))
         {
             ReplicatorNestGlowLevel? current = null;

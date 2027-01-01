@@ -12,6 +12,9 @@ public sealed partial class ReplicatorModulePrototype : IPrototype
     [DataField(required: true)]
     public LocId Name;
 
+    /// <summary>
+    /// What every stage brings. Only the modifiers of the highest grown stage count, the rest adds up.
+    /// </summary>
     [DataField(required: true)]
     public List<ReplicatorModuleStage> Stages = new();
 }
@@ -28,6 +31,28 @@ public sealed partial class ReplicatorModuleStage
     [DataField]
     public int MinNestLevel = 1;
 
+    [IncludeDataField]
+    public ReplicatorModuleModifiers Modifiers = new();
+
+    [DataField]
+    public ComponentRegistry Components = new();
+
+    [DataField]
+    public List<EntProtoId> Items = new();
+
+    [DataField]
+    public int SheetHands;
+
+    [DataField]
+    public List<EntProtoId> Actions = new();
+}
+
+/// <summary>
+/// What grown modules change in a replicator.
+/// </summary>
+[DataDefinition]
+public sealed partial class ReplicatorModuleModifiers
+{
     [DataField]
     public float SpeedMultiplier = 1f;
 
@@ -53,7 +78,7 @@ public sealed partial class ReplicatorModuleStage
     public float BuildTimeMultiplier = 1f;
 
     [DataField]
-    public DamageSpecifier? MeleeBonus;
+    public DamageSpecifier MeleeBonus = new();
 
     [DataField]
     public float TeleportDelayMultiplier = 1f;
@@ -72,16 +97,4 @@ public sealed partial class ReplicatorModuleStage
 
     [DataField]
     public bool FloorSpread;
-
-    [DataField]
-    public ComponentRegistry Components = new();
-
-    [DataField]
-    public List<EntProtoId> Items = new();
-
-    [DataField]
-    public int SheetHands;
-
-    [DataField]
-    public List<EntProtoId> Actions = new();
 }
