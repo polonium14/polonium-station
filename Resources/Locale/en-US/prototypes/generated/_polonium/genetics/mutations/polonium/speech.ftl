@@ -1,0 +1,10 @@
+ent-MutationLisp = Lisp
+    .desc = The tongue of the holder gets in the way.
+ent-MutationLoud = Loud
+    .desc = THE HOLDER CAN'T STOP SHOUTING.
+ent-MutationOwO = UwU Speak
+    .desc = A genetic disaster of the early 21st century.
+ent-MutationPolish = Polish
+    .desc = The holder uses one word as a comma.
+ent-MutationRural = Rural Speech
+    .desc = The holder sounds like they came straight from the field.

@@ -1,0 +1,137 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseMutation
+  id: MutationAntenna
+  name: Antenna
+  description: The affected person sprouts an antenna. This is known to allow them to access the common radio channel without a headset.
+  components:
+  - type: Mutation
+    instability: 10
+  - type: RadioMutation
+    channels:
+    - Common
+
+- type: entity
+  parent: BaseMutation
+  id: MutationMindReader
+  name: Mind Reader
+  description: The affected person can look into the recent memories of others.
+  components:
+  - type: Mutation
+    instability: 10
+  - type: RemovesMutation
+    removes:
+    - MutationAntenna
+  - type: ActionMutation
+    action: ActionMutationMindReader
+  - type: MindReadMutation
+
+- type: entity
+  parent: BaseMutationAction
+  id: ActionMutationMindReader
+  name: Read Mind
+  description: Find out what someone said recently and who they really are.
+  components:
+  - type: Action
+    useDelay: 15
+    checkCanInteract: false
+  - type: Sprite
+    sprite: _Polonium/Actions/mutations.rsi
+    layers:
+    - state: mindread
+  - type: TargetAction
+    range: 5
+    checkCanAccess: false
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - MobState
+    event: !type:MutationEntityActionEvent
+
+- type: entity
+  parent: BaseMutation
+  id: MutationTelepathy
+  name: Telepathy
+  description: A rare mutation that allows the user to telepathically communicate to others.
+  components:
+  - type: Mutation
+    instability: 10
+    difficulty: 12
+    rarity: Rare
+  - type: ActionMutation
+    action: ActionMutationTelepathy
+  - type: TelepathyMutation
+
+- type: entity
+  parent: BaseMutationAction
+  id: ActionMutationTelepathy
+  name: Telepathic Message
+  description: Send a message straight to somebody's mind. They won't know who sent it.
+  components:
+  - type: Action
+    useDelay: 5
+    checkCanInteract: false
+  - type: Sprite
+    sprite: _Polonium/Actions/mutations.rsi
+    layers:
+    - state: mindread
+  - type: TargetAction
+    range: 7
+    checkCanAccess: false
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - MindContainer
+    canTargetSelf: false
+    event: !type:MutationEntityActionEvent
+
+- type: entity
+  parent: BaseMutation
+  id: MutationTelekinesis
+  name: Telekinesis
+  description: A strange mutation that allows the holder to interact with objects through thought.
+  components:
+  - type: Mutation
+    instability: 35
+    difficulty: 18
+    rarity: Mythical
+  - type: ActionMutation
+    action: ActionMutationTelekinesis
+  - type: TelekinesisMutation
+    blacklist:
+      components:
+      - ContentEye
+
+- type: entity
+  parent: BaseMutationAction
+  id: ActionMutationTelekinesis
+  name: Telekinesis
+  description: Pull an item to yourself or use a machine from afar. Heavy objects are tiring.
+  components:
+  - type: Action
+    useDelay: 2
+  - type: Sprite
+    sprite: Mobs/Species/Human/organs.rsi
+    layers:
+    - state: brain
+  - type: TargetAction
+    range: 10
+  - type: EntityTargetAction
+    canTargetSelf: false
+    event: !type:MutationEntityActionEvent
+
+- type: entity
+  parent: BaseMutation
+  id: MutationClever
+  name: Clever
+  description: Causes the subject to feel just a little bit smarter. Most effective in specimens with low levels of intelligence.
+  components:
+  - type: Mutation
+    instability: 25
+  - type: RemovesMutation
+    removes:
+    - MutationIlliterate
+  - type: ComponentMutation
+    added:
+    - type: ComplexInteraction

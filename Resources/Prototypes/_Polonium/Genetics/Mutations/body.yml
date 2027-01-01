@@ -1,0 +1,442 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseMutation
+  id: MutationEpilepsy
+  name: Epilepsy
+  description: A genetic defect that sporadically causes seizures.
+  components:
+  - type: Mutation
+    instability: -30
+  - type: MutationSymptom
+    chance: 0.005
+    flashChance: 0.7
+  - type: EffectSymptom
+    popup: mutation-epilepsy-you
+    othersPopup: mutation-epilepsy-others
+    effects:
+    - !type:ModifyParalysis
+      time: 10
+    - !type:Jitter
+      amplitude: 20
+      time: 10
+
+- type: entity
+  parent: BaseMutation
+  id: MutationCough
+  name: Cough
+  description: A chronic cough.
+  components:
+  - type: Mutation
+    instability: -30
+  - type: MutationSymptom
+    chance: 0.025
+  - type: EmoteSymptom
+    emotes: [ Cough ]
+  - type: DropItemSymptom
+
+- type: entity
+  parent: BaseMutation
+  id: MutationParanoia
+  name: Paranoia
+  description: The subject is easily terrified and may suffer from hallucinations.
+  components:
+  - type: Mutation
+    instability: -30
+  - type: MutationSymptom
+    chance: 0.025
+  - type: EmoteSymptom
+    emotes: [ Scream, Gasp ]
+  - type: EffectSymptom
+    popup: mutation-paranoia-you
+    effects:
+    - !type:Jitter
+      time: 5
+  - type: ComponentMutation
+    added:
+    - type: Paracusia
+      minTimeBetweenIncidents: 20
+      maxTimeBetweenIncidents: 90
+      maxSoundDistance: 7
+      sounds:
+        collection: Paracusia
+
+- type: entity
+  parent: BaseMutation
+  id: MutationDwarfism
+  name: Dwarfism
+  description: A mutation believed to be the cause of dwarfism.
+  components:
+  - type: Mutation
+    instability: 10
+    difficulty: 16
+    rarity: Rare
+    conflicts:
+    - MutationAcromegaly
+    - MutationGigantism
+  - type: ScaleMutation
+    scale: 1, 0.8
+
+- type: entity
+  parent: BaseMutation
+  id: MutationAcromegaly
+  name: Acromegaly
+  description: "A mutation believed to be the cause of acromegaly, or 'being unusually tall'."
+  components:
+  - type: Mutation
+    instability: -30
+    difficulty: 16
+    conflicts:
+    - MutationDwarfism
+  - type: StatusEffectMutation
+    effects:
+    - StatusEffectMutationAcromegaly
+  - type: ScaleMutation
+    scale: 1, 1.25
+
+- type: entity
+  parent: BaseMutation
+  id: MutationGigantism
+  name: Gigantism
+  description: The cells within the subject spread out to cover more area, making the subject appear larger.
+  components:
+  - type: Mutation
+    difficulty: 12
+    conflicts:
+    - MutationDwarfism
+  - type: ScaleMutation
+    scale: 1.2, 1.2
+
+- type: entity
+  parent: BaseMutation
+  id: MutationClumsiness
+  name: Clumsiness
+  description: A genome that inhibits certain brain functions, causing the holder to appear clumsy. Honk!
+  components:
+  - type: Mutation
+    instability: -40
+  - type: StatusEffectMutation
+    effects:
+    - StatusEffectMutationClumsy
+
+- type: entity
+  parent: BaseMutation
+  id: MutationTourettes
+  name: Tourette's Syndrome
+  description: A chronic twitch that forces the user to scream bad words.
+  components:
+  - type: Mutation
+  - type: MutationSymptom
+    chance: 0.02
+  - type: SpeechSymptom
+    lines: MutationTourettes
+    radioChance: 0.25
+
+- type: entity
+  parent: BaseMutation
+  id: MutationDeafness
+  name: Deafness
+  description: The holder of this genome is completely deaf.
+  components:
+  - type: Mutation
+    instability: -40
+  - type: StatusEffectMutation
+    effects:
+    - StatusEffectMutationDeafness
+
+- type: entity
+  parent: BaseMutationLocked
+  id: MutationMonkified
+  name: Monkified
+  description: A strange genome, believed to be what differentiates monkeys from humans.
+  components:
+  - type: Mutation
+    instability: -40
+  - type: PolymorphMutation
+    default: MutationMonkey
+    species:
+      Reptilian: MutationKobold
+    reverts:
+      MobMonkey: MutationHuman
+      MobKobold: MutationReptilian
+
+- type: entity
+  parent: BaseMutation
+  id: MutationGlowy
+  name: Glowy
+  description: You permanently emit a light with a random color and intensity.
+  save: false # the light is random from the very start
+  components:
+  - type: Mutation
+    instability: 5
+    conflicts:
+    - MutationAntiGlow
+  - type: PointLight
+    radius: 3
+    softness: 5
+  - type: RandomPointLight
+    minRadius: 2
+    maxRadius: 4
+    minEnergy: 0.5
+    maxEnergy: 2
+
+- type: entity
+  parent: BaseMutation
+  id: MutationAntiGlow
+  name: Anti-Glow
+  description: Your skin seems to absorb nearby light, which makes you look like a shadow.
+  components:
+  - type: Mutation
+    instability: 10
+  - type: RemovesMutation
+    removes:
+    - MutationGlowy
+  - type: PointLight # negative energy makes the area darker
+    radius: 3
+    softness: 5
+    energy: -3
+
+- type: entity
+  parent: BaseMutation
+  id: MutationStrength
+  name: Strength
+  description: The user's muscles slightly expand, which makes their punches stronger. Commonly seen in top-ranking boxers.
+  components:
+  - type: Mutation
+    instability: 5
+    difficulty: 16
+  - type: BonusMeleeDamage
+    damageModifierSet:
+      coefficients:
+        Blunt: 1.2
+        Slash: 1.2
+        Piercing: 1.2
+
+- type: entity
+  parent: BaseMutation
+  id: MutationStimmed
+  name: Stimmed
+  description: The user's chemical balance is more robust. This mutation is known to speed up the metabolism of chemicals.
+  components:
+  - type: Mutation
+    instability: 5
+    difficulty: 16
+  - type: StatusEffectMutation
+    effects:
+    - StatusEffectMutationStimmed
+
+- type: entity
+  parent: BaseMutation
+  id: MutationInsulated
+  name: Insulated
+  description: The affected person does not conduct electricity.
+  components:
+  - type: Mutation
+    instability: 25
+    difficulty: 16
+  - type: ComponentMutation
+    added:
+    - type: Insulated
+
+- type: entity
+  parent: BaseMutation
+  id: MutationFierySweat
+  name: Fiery Sweat
+  description: The user's skin will randomly combust, but is generally a lot more resilient to burning.
+  components:
+  - type: Mutation
+    difficulty: 14
+    conflicts:
+    - MutationHeatAdaptation
+    - MutationThermalAdaptation
+  - type: MutationSymptom
+    chance: 0.0005
+    requireAwake: false
+  - type: EffectSymptom
+    popup: mutation-fiery-sweat-you
+    othersPopup: mutation-fiery-sweat-others
+    effects:
+    - !type:Flammable
+      multiplier: 3
+    - !type:Ignite
+  - type: ArmorMutation
+    modifiers:
+      coefficients:
+        Heat: 0.5
+        Cold: 0.5
+        Shock: 0.5
+        Caustic: 0.5
+
+- type: entity
+  parent: BaseMutation
+  id: MutationSpatialInstability
+  name: Spatial Instability
+  description: The victim of the mutation has a very weak link to spatial reality and may be displaced.
+  components:
+  - type: Mutation
+    instability: -30
+    difficulty: 18
+  - type: ComponentMutation
+    added:
+    - type: ChaoticJump
+      jumpMinInterval: 25
+      jumpMaxInterval: 60
+      rangeMin: 5
+      rangeMax: 12
+      effect: PuddleSparkle
+
+- type: entity
+  parent: BaseMutation
+  id: MutationAcidicFlesh
+  name: Acidic Flesh
+  description: The subject has acidic chemicals building up underneath the skin. This is often lethal.
+  components:
+  - type: Mutation
+    instability: -40
+    difficulty: 18
+  - type: MutationSymptom
+    chance: 0.02
+    requireAwake: false
+  - type: EffectSymptom
+    popup: mutation-acidic-flesh-you
+    othersPopup: mutation-acidic-flesh-others
+    effects:
+    - !type:HealthChange
+      damage:
+        types:
+          Caustic: 12
+
+- type: entity
+  parent: BaseMutation
+  id: MutationSpastic
+  name: Spastic
+  description: The subject suffers from muscle spasms.
+  components:
+  - type: Mutation
+    instability: -30
+    difficulty: 16
+  - type: MutationSymptom
+    chance: 0.05
+  - type: SpasmSymptom
+
+- type: entity
+  parent: BaseMutation
+  id: MutationTwoLeftFeet
+  name: Two Left Feet
+  description: A mutation that replaces the right foot with another left foot. Symptoms include kissing the floor when taking a step.
+  components:
+  - type: Mutation
+    instability: -30
+    difficulty: 16
+  - type: MutationSymptom
+    chance: 0.05
+    requireMoving: true
+  - type: EffectSymptom
+    popup: mutation-two-left-feet-you
+    effects:
+    - !type:ModifyKnockdown
+      time: 3
+
+- type: entity
+  parent: BaseMutation
+  id: MutationInternalMartyrdom
+  name: Internal Martyrdom
+  description: A mutation that makes the body burst when it dies. Not damaging to others, but very, VERY disorienting.
+  components:
+  - type: Mutation
+    instability: -40
+  - type: MartyrdomMutation
+    effects:
+      StatusEffectBlindness: 5
+
+- type: entity
+  parent: BaseMutation
+  id: MutationHypermetabolicBlood
+  name: Hypermetabolic Blood
+  description: The subject's body produces new blood at a much faster rate, but it also bleeds more.
+  components:
+  - type: Mutation
+    instability: 10
+    difficulty: 16
+  - type: BloodMutation
+    bleeding: 1.5
+    refresh: 6
+
+- type: entity
+  parent: BaseMutation
+  id: MutationInexorable
+  name: Inexorable
+  description: Your body can push on beyond the limits of normal human endurance. Injuries no longer slow you down.
+  components:
+  - type: Mutation
+    instability: 25
+    difficulty: 24
+  - type: StatusEffectMutation
+    effects:
+    - StatusEffectMutationInexorable
+
+- type: entity
+  parent: BaseMutation
+  id: MutationRockEater
+  name: Rock Eater
+  description: The subject's body is able to digest rocks and minerals.
+  components:
+  - type: Mutation
+    instability: 10
+    difficulty: 12
+    conflicts:
+    - MutationRockAbsorber
+  - type: ActionMutation
+    action: ActionMutationEatRock
+  - type: EatItemMutation
+    failedPopup: mutation-eat-rock-failed
+    whitelist:
+      tags:
+      - Ore
+    effects:
+    - !type:Satiate
+      satiationType: Hunger
+      factor: 3
+
+- type: entity
+  parent: BaseMutation
+  id: MutationRockAbsorber
+  name: Rock Absorber
+  description: The subject's body not only digests rocks and minerals, but also uses them to repair itself.
+  components:
+  - type: Mutation
+    instability: 35
+    difficulty: 12
+  - type: RemovesMutation
+    removes:
+    - MutationRockEater
+  - type: ActionMutation
+    action: ActionMutationEatRock
+  - type: EatItemMutation
+    failedPopup: mutation-eat-rock-failed
+    whitelist:
+      tags:
+      - Ore
+    effects:
+    - !type:Satiate
+      satiationType: Hunger
+      factor: 3
+    - !type:EvenHealthChange
+      damage:
+        Brute: -5
+        Burn: -5
+
+- type: entity
+  parent: BaseMutationAction
+  id: ActionMutationEatRock
+  name: Eat Rock
+  description: Eat the ore in your active hand.
+  components:
+  - type: Action
+    useDelay: 5
+  - type: Sprite
+    sprite: Objects/Materials/ore.rsi
+    layers:
+    - state: iron
+  - type: InstantAction
+    event: !type:MutationInstantActionEvent

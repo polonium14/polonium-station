@@ -1,0 +1,74 @@
+- type: accent
+  id: MutationWacky
+  wordReplacements:
+    accent-mutation-wacky-words-1: accent-mutation-wacky-replacement-1
+    accent-mutation-wacky-words-2: accent-mutation-wacky-replacement-2
+    accent-mutation-wacky-words-3: accent-mutation-wacky-replacement-3
+    accent-mutation-wacky-words-4: accent-mutation-wacky-replacement-4
+    accent-mutation-wacky-words-5: accent-mutation-wacky-replacement-5
+    accent-mutation-wacky-words-6: accent-mutation-wacky-replacement-6
+    accent-mutation-wacky-words-7: accent-mutation-wacky-replacement-7
+    accent-mutation-wacky-words-8: accent-mutation-wacky-replacement-8
+    accent-mutation-wacky-words-9: accent-mutation-wacky-replacement-9
+    accent-mutation-wacky-words-10: accent-mutation-wacky-replacement-10
+    accent-mutation-wacky-words-11: accent-mutation-wacky-replacement-11
+    accent-mutation-wacky-words-12: accent-mutation-wacky-replacement-12
+
+- type: accent
+  id: MutationChav
+  wordReplacements:
+    accent-mutation-chav-words-1: accent-mutation-chav-replacement-1
+    accent-mutation-chav-words-2: accent-mutation-chav-replacement-2
+    accent-mutation-chav-words-3: accent-mutation-chav-replacement-3
+    accent-mutation-chav-words-4: accent-mutation-chav-replacement-4
+    accent-mutation-chav-words-5: accent-mutation-chav-replacement-5
+    accent-mutation-chav-words-6: accent-mutation-chav-replacement-6
+    accent-mutation-chav-words-7: accent-mutation-chav-replacement-7
+    accent-mutation-chav-words-8: accent-mutation-chav-replacement-8
+    accent-mutation-chav-words-9: accent-mutation-chav-replacement-9
+    accent-mutation-chav-words-10: accent-mutation-chav-replacement-10
+    accent-mutation-chav-words-11: accent-mutation-chav-replacement-11
+    accent-mutation-chav-words-12: accent-mutation-chav-replacement-12
+    accent-mutation-chav-words-13: accent-mutation-chav-replacement-13
+    accent-mutation-chav-words-14: accent-mutation-chav-replacement-14
+
+- type: accent
+  id: MutationElvis
+  wordReplacements:
+    accent-mutation-elvis-words-1: accent-mutation-elvis-replacement-1
+    accent-mutation-elvis-words-2: accent-mutation-elvis-replacement-2
+    accent-mutation-elvis-words-3: accent-mutation-elvis-replacement-3
+    accent-mutation-elvis-words-4: accent-mutation-elvis-replacement-4
+    accent-mutation-elvis-words-5: accent-mutation-elvis-replacement-5
+    accent-mutation-elvis-words-6: accent-mutation-elvis-replacement-6
+    accent-mutation-elvis-words-7: accent-mutation-elvis-replacement-7
+    accent-mutation-elvis-words-8: accent-mutation-elvis-replacement-8
+    accent-mutation-elvis-words-9: accent-mutation-elvis-replacement-9
+    accent-mutation-elvis-words-10: accent-mutation-elvis-replacement-10
+    accent-mutation-elvis-words-11: accent-mutation-elvis-replacement-11
+    accent-mutation-elvis-words-12: accent-mutation-elvis-replacement-12
+
+- type: accent
+  id: MutationMedieval
+  wordReplacements:
+    accent-mutation-medieval-words-1: accent-mutation-medieval-replacement-1
+    accent-mutation-medieval-words-2: accent-mutation-medieval-replacement-2
+    accent-mutation-medieval-words-3: accent-mutation-medieval-replacement-3
+    accent-mutation-medieval-words-4: accent-mutation-medieval-replacement-4
+    accent-mutation-medieval-words-5: accent-mutation-medieval-replacement-5
+    accent-mutation-medieval-words-6: accent-mutation-medieval-replacement-6
+    accent-mutation-medieval-words-7: accent-mutation-medieval-replacement-7
+    accent-mutation-medieval-words-8: accent-mutation-medieval-replacement-8
+    accent-mutation-medieval-words-9: accent-mutation-medieval-replacement-9
+    accent-mutation-medieval-words-10: accent-mutation-medieval-replacement-10
+    accent-mutation-medieval-words-11: accent-mutation-medieval-replacement-11
+    accent-mutation-medieval-words-12: accent-mutation-medieval-replacement-12
+    accent-mutation-medieval-words-13: accent-mutation-medieval-replacement-13
+    accent-mutation-medieval-words-14: accent-mutation-medieval-replacement-14
+    accent-mutation-medieval-words-15: accent-mutation-medieval-replacement-15
+
+- type: localizedDataset
+  id: MutationTourettes
+  values:
+    prefix: mutation-tourettes-dataset-
+    count: 8

@@ -1,0 +1,20 @@
+- type: polymorph
+  id: MutationDissolve
+  configuration:
+    entity: EtherealJaunt
+    duration: 4
+    forced: true
+    inventory: Drop
+    allowRepeatedMorphs: true
+    polymorphSound: /Audio/Effects/Fluids/splat.ogg
+    exitPolymorphSound: /Audio/Effects/Fluids/splat.ogg
+
+- type: polymorph
+  id: MutationPhasing
+  configuration:
+    entity: EtherealJaunt
+    duration: 4
+    forced: true
+    allowRepeatedMorphs: true
+    polymorphSound: /Audio/Magic/ethereal_enter.ogg
+    exitPolymorphSound: /Audio/Magic/ethereal_exit.ogg

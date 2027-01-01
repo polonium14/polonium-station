@@ -1,0 +1,132 @@
+# Used by mutations, these last until the mutation is removed
+- type: polymorph
+  id: MutationMonkey
+  configuration:
+    entity: MobMonkey
+    forced: true
+    inventory: Drop
+    revertOnCrit: false
+    revertOnDeath: false
+    allowRepeatedMorphs: true
+    polymorphPopup: null
+    exitPolymorphPopup: null
+
+- type: polymorph
+  id: MutationKobold
+  configuration:
+    entity: MobKobold
+    forced: true
+    inventory: Drop
+    revertOnCrit: false
+    revertOnDeath: false
+    allowRepeatedMorphs: true
+    polymorphPopup: null
+    exitPolymorphPopup: null
+
+# can have mutations, so there is a way to get the old body back
+- type: entity
+  parent: MobMouse
+  id: MobMouseMutated
+  categories: [ HideSpawnMenu ]
+  suffix: Mutation
+  components:
+  - type: Mutatable
+
+- type: polymorph
+  id: MutationMouse
+  configuration:
+    entity: MobMouseMutated
+    forced: true
+    inventory: Drop
+    revertOnCrit: false
+    revertOnDeath: false
+    allowRepeatedMorphs: true
+    polymorphPopup: null
+    exitPolymorphPopup: null
+
+# Monkeys and kobolds which were never anything else turn into these when they lose the mutation
+- type: polymorph
+  id: MutationHuman
+  configuration:
+    entity: MobHuman
+    forced: true
+    inventory: Drop
+    revertOnCrit: false
+    revertOnDeath: false
+    allowRepeatedMorphs: true
+    polymorphPopup: null
+    exitPolymorphPopup: null
+
+- type: polymorph
+  id: MutationReptilian
+  configuration:
+    entity: MobReptilian
+    forced: true
+    inventory: Drop
+    revertOnCrit: false
+    revertOnDeath: false
+    allowRepeatedMorphs: true
+    polymorphPopup: null
+    exitPolymorphPopup: null
+
+- type: polymorph
+  id: MutationVoid
+  configuration:
+    entity: DesynchronizedPocket
+    duration: 10
+    effectProto: EffectDesynchronizer
+    forced: true
+    allowRepeatedMorphs: true
+    polymorphSound: /Audio/Magic/ethereal_enter.ogg
+    exitPolymorphSound: /Audio/Magic/ethereal_exit.ogg
+
+# Results of DNA melting, the original body only comes back once the animal dies
+- type: polymorph
+  id: MutationMeltMonkey
+  configuration:
+    entity: MobMonkey
+    forced: true
+    inventory: Drop
+    revertOnCrit: false
+    allowRepeatedMorphs: true
+    polymorphPopup: null
+
+- type: polymorph
+  id: MutationMeltCorgi
+  configuration:
+    entity: MobCorgi
+    forced: true
+    inventory: Drop
+    revertOnCrit: false
+    allowRepeatedMorphs: true
+    polymorphPopup: null
+
+- type: polymorph
+  id: MutationMeltSnail
+  configuration:
+    entity: MobSnail
+    forced: true
+    inventory: Drop
+    revertOnCrit: false
+    allowRepeatedMorphs: true
+    polymorphPopup: null
+
+- type: polymorph
+  id: MutationMeltCrab
+  configuration:
+    entity: MobCrab
+    forced: true
+    inventory: Drop
+    revertOnCrit: false
+    allowRepeatedMorphs: true
+    polymorphPopup: null
+
+- type: polymorph
+  id: MutationMeltSlime
+  configuration:
+    entity: MobSlimesPet
+    forced: true
+    inventory: Drop
+    revertOnCrit: false
+    allowRepeatedMorphs: true
+    polymorphPopup: null

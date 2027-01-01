@@ -1,0 +1,51 @@
+- type: entity
+  parent: BaseMutationStatusEffect
+  id: StatusEffectMutationFat
+  name: obesity
+  components:
+  - type: MovementModStatusEffect
+    walkSpeedModifier: 0.92
+    sprintSpeedModifier: 0.92
+
+- type: entity
+  parent: BaseMutationStatusEffect
+  id: StatusEffectMutationNightVision
+  name: night vision
+  components:
+  - type: NightVision
+    relayOverlay: true
+
+- type: entity
+  parent: BaseMutationStatusEffect
+  id: StatusEffectMutationUnsightly
+  name: unsightly
+  components:
+  - type: ExaminableStatusEffect
+    messageId: mutation-unsightly-examine
+
+- type: entity
+  parent: BaseMutationStatusEffect
+  id: StatusEffectMutationComely
+  name: comely
+  components:
+  - type: ExaminableStatusEffect
+    messageId: mutation-comely-examine
+
+- type: entity
+  parent: BaseMutationStatusEffect
+  id: StatusEffectMutationPseudonecrosis
+  name: pseudonecrosis
+  components:
+  - type: ExaminableStatusEffect
+    messageId: mutation-pseudonecrosis-examine
+
+- type: entity
+  parent: BaseMutationStatusEffect
+  id: StatusEffectMutationDarknessCloak
+  name: cloak of darkness
+  components:
+  - type: Stealth
+    innate: false
+    data:
+      changeOnMovement: false
+      visibility: 0.2

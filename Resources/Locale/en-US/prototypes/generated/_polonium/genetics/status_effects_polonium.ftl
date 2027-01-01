@@ -1,0 +1,12 @@
+ent-StatusEffectMutationFat = obesity
+    .desc = { "" }
+ent-StatusEffectMutationNightVision = night vision
+    .desc = { "" }
+ent-StatusEffectMutationUnsightly = unsightly
+    .desc = { "" }
+ent-StatusEffectMutationComely = comely
+    .desc = { "" }
+ent-StatusEffectMutationPseudonecrosis = pseudonecrosis
+    .desc = { "" }
+ent-StatusEffectMutationDarknessCloak = cloak of darkness
+    .desc = { "" }

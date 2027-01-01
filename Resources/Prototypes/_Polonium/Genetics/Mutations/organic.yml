@@ -1,0 +1,108 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseMutation
+  id: MutationAdrenalineRush
+  name: Adrenaline Rush
+  description: Allows the host to trigger their body's adrenaline response at will.
+  components:
+  - type: Mutation
+    instability: 25
+  - type: ActionMutation
+    action: ActionMutationAdrenalineRush
+  - type: InjectChemicalsMutation
+    popup: mutation-adrenaline-inject
+    reagents:
+      Stimulants: 5
+      Epinephrine: 5
+    comedownPopup: mutation-adrenaline-comedown
+    comedownReagents:
+      Impedrezene: 3
+
+- type: entity
+  parent: BaseMutationAction
+  id: ActionMutationAdrenalineRush
+  name: Adrenaline Rush
+  description: Get a short burst of energy. You will be tired afterwards.
+  components:
+  - type: Action
+    useDelay: 120
+    checkCanInteract: false
+  - type: Sprite
+    sprite: _Polonium/Actions/mutations.rsi
+    layers:
+    - state: adrenaline
+  - type: InstantAction
+    event: !type:MutationInstantActionEvent
+
+- type: entity
+  parent: BaseMutation
+  id: MutationAutotomy
+  name: Autotomy
+  description: Allows a creature to voluntarily discard a random appendage.
+  components:
+  - type: Mutation
+    instability: 10
+  - type: ActionMutation
+    action: ActionMutationAutotomy
+  - type: AutotomyMutation
+
+- type: entity
+  parent: BaseMutationAction
+  id: ActionMutationAutotomy
+  name: Drop Limb
+  description: Make one of your limbs fall off. You don't get to choose which one.
+  components:
+  - type: Action
+    useDelay: 10
+  - type: Sprite
+    sprite: _Polonium/Actions/mutations.rsi
+    layers:
+    - state: autotomy
+  - type: InstantAction
+    event: !type:MutationInstantActionEvent
+
+- type: entity
+  parent: BaseMutation
+  id: MutationVoidMagnet
+  name: Void Magnet
+  description: A rare genome that attracts odd forces not usually observed.
+  components:
+  - type: Mutation
+    instability: 25
+  - type: ActionMutation
+    action: ActionMutationVoidMagnet
+  - type: MutationSymptom
+    chance: 0.0025
+  - type: ActionSymptom
+  - type: PolymorphActionMutation
+    polymorph: MutationVoid
+    popup: mutation-void-magnet-popup
+
+- type: entity
+  parent: BaseMutationAction
+  id: ActionMutationVoidMagnet
+  name: Convoke Void
+  description: Step out of reality for a moment. Nothing can hurt you there, but you can't move either.
+  components:
+  - type: Action
+    useDelay: 60
+  - type: Sprite
+    sprite: _Polonium/Actions/mutations.rsi
+    layers:
+    - state: void_magnet
+  - type: InstantAction
+    event: !type:MutationInstantActionEvent
+
+- type: entity
+  parent: BaseMutation
+  id: MutationWebbingProduction
+  name: Webbing Production
+  description: Allows the user to lay webbing and travel through it.
+  components:
+  - type: Mutation
+    instability: 25
+  - type: ComponentMutation
+    added:
+    - type: Spider
+    - type: IgnoreSpiderWeb

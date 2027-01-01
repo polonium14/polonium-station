@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseMutation
+  id: MutationHulk
+  name: Hulk
+  description: A poorly understood genome that causes the holder's muscles to expand, inhibits speech and gives the person a bad skin condition. Heavy injuries make it go away.
+  components:
+  - type: Mutation
+    instability: 35
+    difficulty: 16
+    rarity: Mythical
+    conflicts:
+    - MutationOrk
+    - MutationMimicry # they both change the skin and would restore the wrong one
+  - type: MutationCost
+    biomassMultiplier: 4
+  - type: StatusEffectMutation
+    effects:
+    - StatusEffectMutationHulk
+  - type: HulkMutation
+  - type: NoGunsMutation
+    popup: mutation-hulk-gun
+  - type: AllCapsAccent
+  - type: BonusMeleeDamage
+    bonusDamage:
+      types:
+        Blunt: 12
+        Structural: 40
+
+- type: entity
+  parent: MutationHulk
+  id: MutationOrk
+  name: Ork
+  description: A mutation caused by a mixup of hulk genes, which severely impacts the speech centers of its owner's brain.
+  components:
+  - type: Mutation
+    instability: 35
+    difficulty: 16
+    rarity: Mythical
+    conflicts:
+    - MutationClumsiness
+    - MutationMimicry
+  - type: RemovesMutation
+    removes:
+    - MutationHulk
+  - type: HulkMutation
+    skinColor: "#828163"

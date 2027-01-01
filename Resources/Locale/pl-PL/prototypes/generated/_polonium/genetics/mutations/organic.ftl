@@ -1,0 +1,14 @@
+ent-MutationAdrenalineRush = Zastrzyk adrenaliny
+    .desc = Nosiciel może na zawołanie wywołać u siebie wyrzut adrenaliny.
+ent-ActionMutationAdrenalineRush = Zastrzyk adrenaliny
+    .desc = Dostajesz krótkiego zastrzyku energii, po którym przychodzi zmęczenie.
+ent-MutationAutotomy = Autotomia
+    .desc = Nosiciel może na zawołanie odrzucić losową kończynę.
+ent-ActionMutationAutotomy = Odrzuć kończynę
+    .desc = Odrzuć jedną ze swoich kończyn. Nie wybierasz którą.
+ent-MutationVoidMagnet = Magnes pustki
+    .desc = Rzadki gen, który przyciąga dziwne, zwykle niewidoczne siły.
+ent-ActionMutationVoidMagnet = Przyzwij pustkę
+    .desc = Na chwilę opuść rzeczywistość. Nic cię tam nie zrani, ale też nie możesz się ruszać.
+ent-MutationWebbingProduction = Tkanie sieci
+    .desc = Nosiciel potrafi tkać pajęczyny i swobodnie przez nie przechodzić.

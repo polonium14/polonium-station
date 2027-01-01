@@ -1,0 +1,16 @@
+ent-MutationDogNose = Psi węch
+    .desc = Węch nosiciela dorównuje psiemu. Potrafi wytropić osobę, która dotykała danego przedmiotu.
+ent-ActionMutationDogNose = Powąchaj
+    .desc = Powąchaj przedmiot, żeby ustalić, gdzie są osoby, które go dotykały.
+ent-MutationFarsight = Daleki wzrok
+    .desc = Oczy nosiciela widzą dalej niż zwykle.
+ent-MutationNearSightedness = Krótkowzroczność
+    .desc = Nosiciel tej mutacji ma słaby wzrok.
+ent-MutationBlindness = Ślepota
+    .desc = Nosiciel nic nie widzi.
+ent-MutationThermalVision = Termowizja
+    .desc = Nosiciel potrafi na chwilę zobaczyć przez ściany ciepło żywych istot.
+ent-ActionMutationThermalVision = Termowizja
+    .desc = Przez chwilę widzisz żywe istoty przez ściany.
+ent-MutationIlliterate = Analfabetyzm
+    .desc = Wywołuje ciężką agrafię, przez którą nosiciel nie umie pisać.

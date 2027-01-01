@@ -1,0 +1,10 @@
+ent-MutationLisp = Seplenienie
+    .desc = Język przeszkadza nosicielowi w mówieniu.
+ent-MutationLoud = Donośny głos
+    .desc = NOSICIEL NIE PRZESTAJE KRZYCZEĆ.
+ent-MutationOwO = Mowa UwU
+    .desc = Genetyczna katastrofa początku XXI wieku.
+ent-MutationPolish = Polskość
+    .desc = Nosiciel używa jednego słowa zamiast przecinka.
+ent-MutationRural = Wiejska gwara
+    .desc = Nosiciel mówi, jakby wrócił prosto z pola.

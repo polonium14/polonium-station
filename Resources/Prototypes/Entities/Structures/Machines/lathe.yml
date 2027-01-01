@@ -378,6 +378,7 @@
     - Chemistry
     - Janitor
     - Instruments
+    - Genetics # Polonium: genetics
     - Equipment
     - Cartridge
   - type: EmagLatheRecipes
@@ -438,6 +439,7 @@
     - MechBoards
     - ShuttleBoards
     - ReactorCircuitboards # FH edit
+    - GeneticsBoards # Polonium: genetics
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - SecurityBoards

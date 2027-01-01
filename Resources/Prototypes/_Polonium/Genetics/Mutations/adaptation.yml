@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseMutation
+  id: MutationColdAdaptation
+  name: Cold Adaptation
+  description: A strange mutation that renders the host immune to damage from low temperatures.
+  components:
+  - type: Mutation
+    instability: 25
+    difficulty: 16
+    rarity: Rare
+    conflicts:
+    - MutationThermalAdaptation
+  - type: TemperatureMutation
+    coldOffset: -300
+
+- type: entity
+  parent: BaseMutation
+  id: MutationHeatAdaptation
+  name: Heat Adaptation
+  description: A strange mutation that renders the host immune to damage from high temperatures, even when set alight.
+  components:
+  - type: Mutation
+    instability: 25
+    difficulty: 16
+    rarity: Rare
+    conflicts:
+    - MutationThermalAdaptation
+  - type: TemperatureMutation
+    heatOffset: 10000
+    fireProtection: 1
+
+- type: entity
+  parent: BaseMutation
+  id: MutationThermalAdaptation
+  name: Thermal Adaptation
+  description: A strange mutation that renders the host immune to damage from both low and high temperatures. It doesn't protect from pressure.
+  components:
+  - type: Mutation
+    instability: 35
+    difficulty: 20
+    rarity: Mythical
+    conflicts:
+    - MutationPressureAdaptation
+  - type: RemovesMutation
+    removes:
+    - MutationColdAdaptation
+    - MutationHeatAdaptation
+  - type: TemperatureMutation
+    coldOffset: -300
+    heatOffset: 10000
+    fireProtection: 1
+
+- type: entity
+  parent: BaseMutation
+  id: MutationPressureAdaptation
+  name: Pressure Adaptation
+  description: A strange mutation that renders the host immune to damage from both low and high pressure. It doesn't protect from temperature, including the cold of space.
+  components:
+  - type: Mutation
+    instability: 25
+    difficulty: 16
+    rarity: Rare
+    conflicts:
+    - MutationColdAdaptation
+    - MutationHeatAdaptation
+    - MutationThermalAdaptation
+  - type: StatusEffectMutation
+    effects:
+    - StatusEffectMutationPressureImmunity

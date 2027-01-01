@@ -1,0 +1,14 @@
+ent-MutationTongueSpike = Kolec z języka
+    .desc = Nosiciel może wystrzelić ostry fragment języka jako groźną broń.
+ent-ActionMutationTongueSpike = Wystrzel kolec z języka
+    .desc = Wystrzel ostry fragment języka. To boli, a kolec odrasta dopiero po chwili.
+ent-MutationChemSpike = Chemiczny kolec
+    .desc = Nosiciel może wystrzelić fragment języka, przez który przekaże celowi chemikalia ze swojej krwi.
+ent-ActionMutationChemSpike = Wystrzel chemiczny kolec
+    .desc = Wystrzel fragment języka, przez który przekażesz chemikalia osobie, w którą się wbije.
+ent-ActionMutationChemSpikeSend = Przekaż chemikalia
+    .desc = Prześlij przez kolec wszystkie chemikalia ze swojej krwi.
+ent-ProjectileTongueSpike = kolec z języka
+    .desc = Ostry fragment czyjegoś języka. Obrzydliwe.
+ent-ProjectileChemSpike = chemiczny kolec
+    .desc = Fragment czyjegoś języka. Chyba jest pusty w środku.

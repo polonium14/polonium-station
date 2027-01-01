@@ -23,6 +23,7 @@
   - AnomalousResearch
   - Xenoarchaeology
   - Robotics
+  - Genetics # Polonium: genetics, see _Polonium/Guidebook/genetics.yml
 
 - type: guideEntry
   id: Technologies
@@ -79,7 +80,3 @@
   name: guide-entry-analysisconsole
   text: "/ServerInfo/Guidebook/Science/AnalysisConsole.xml"
 
-# - type: guideEntry # Funkystation - Genetics
-#   id: Genetics
-#   name: guide-entry-genetics
-#   text: "/ServerInfo/_Polonium/Guidebook/Science/Genetics.xml"

@@ -1,87 +1,71 @@
-<!-- Przetłumaczono za pomocą DeepL Pro -->
-
 <Document>
 # Genetyka
 
-Genetyka to medyczno-naukowy pododział zajmujący się analizowaniem, sekwencjonowaniem i aplikowaniem mutacji genetycznych w żywych organizmach. Jest to niezwykle potężne, ale niebezpieczne narzędzie, które może przyznać nadludzkie zdolności lub spowodować katastrofalną niestabilność genetyczną i rozpad komórkowy.
+Genetycy odczytują DNA, odkrywają mutacje i przenoszą je na innych. Mutacja może dać nadludzkie zdolności, ale zbyt wiele obcych genów rozpuszcza DNA. Na stacji nie ma osobnego stanowiska genetyka, tym działem zajmują się naukowcy.
 
-## Podstawowy Sprzęt
-
-<Box>
-<GuideEntityEmbed Entity="MedicalScanner" Caption="skaner medyczny" Rotation="0"/>
-<GuideEntityEmbed Entity="ComputerDnaScanner" Caption="konsola genetyka" Rotation="0"/>
-</Box>
-
-Skaner medyczny to urządzenie przypominające kapsułę, które pomieści badany podmiot (przeciągnij i upuść lub użyj opcji "wyrzuć pasażera").
-
-Konsola genetyka (umieszczona w pobliżu) zapewnia pełny interfejs, musi być zasilana i wymaga połączenia ze skanerem.
+## Skąd wziąć sprzęt
 
 <Box>
-<GuideEntityEmbed Entity="HandheldGeneticAnalyzer" Caption="przenośny analizator genetyczny" Rotation="0"/>
+<GuideEntityEmbed Entity="ComputerGeneticsConsole"/>
+<GuideEntityEmbed Entity="MedicalScanner"/>
+<GuideEntityEmbed Entity="GeneticsDisk"/>
+<GuideEntityEmbed Entity="HandheldGeneticsScanner"/>
 </Box>
 
-Przenośny analizator genetyczny to przenośny skaner, który szybko odczytuje aktualne mutacje i niestabilność genetyczną celu. Wymaga ogniwa zasilającego i może drukować wyniki do późniejszego wykorzystania.
+Wszystko odblokowuje technologia [bold]Genetyka[/bold] (usługi cywilne, poziom 1). Płytki konsoli i skanera medycznego drukuje imprinter, a dyski i ręczny skaner protolata.
 
-## Podstawy
+1. Zbuduj konsolę i skaner medyczny najwyżej cztery pola od siebie.
+2. Połącz je multitoolem: port [bold]Skaner medyczny[/bold] w konsoli ze skanerem.
+3. Włóż do konsoli dysk i biomasę. Biomasę zrobisz z roślin w biogeneratorze i wyjmiesz z niego.
+4. W oknie konsoli wybierz serwer badań, wtedy każda nowo odkryta mutacja doda punkty badawcze.
 
-Umieść żywy podmiot w skanerze DNA.
+## Sekwencjonowanie
 
-Usiądź przy konsoli DNA i uzyskaj dostęp do interfejsu.
+Każdy ma w DNA kilka uśpionych mutacji. Połóż kogoś w skanerze medycznym (najlepiej małpę), naciśnij [bold]Skanuj[/bold] i wybierz sekwencję.
 
-Użyj sekwencera, aby odgadnąć/ujawnić poprawną sekwencję zasad (A, C, G, T) dla każdego bloku mutacji.
+Sekwencja to pary zasad: [bold]A[/bold] łączy się z [bold]T[/bold], a [bold]C[/bold] z [bold]G[/bold]. Brakujące zasady oznaczono literą X. Uzupełnij je i naciśnij [bold]Sekwencjonuj[/bold]. Dobra odpowiedź odkrywa mutację i budzi ją w badanej osobie. Zła uszkadza genom, a zbyt uszkodzonego DNA nie da się odczytać.
 
-Kliknij lewym przyciskiem zasadę, aby przełączać do przodu. Kliknij prawym, aby przełączać do tyłu.
+Jeśli brakuje całej pary, nie zgaduj. W tej samej rundzie mutacja o danym numerze ma u wszystkich tę samą sekwencję, tylko z innymi lukami. Zbadaj inne osoby ręcznym skanerem i porównaj wyniki. Skan można wydrukować.
 
-Aktywuj użyteczne mutacje i zapisz je w pamięci.
+[bold]Wymieszaj DNA[/bold] losuje nowe uśpione mutacje, ale mocno rani badaną osobę.
 
-Zbadaj zapisane mutacje, aby gromadzić punkty badawcze i odblokować drukowanie iniekcji.
-
-Wydrukuj aktywatory DNA lub mutatory DNA, aby wstrzyknąć mutacje innym.
-
-Użyj przenośnego analizatora do szybkich, nieinwazyjnych kontroli i znajdowania nieujawnionych sekcji sekwencji.
-
-## Korzystanie z Konsoli
-
-Interfejs konsoli zawiera kilka kluczowych paneli:
-
-- Informacje o Podmiocie - Wyświetla imię, całkowite obrażenia, [color=#e8c878]niestabilność genetyczną[/color] i obrażenia radiacyjne.
-- Lista Mutacji - Wyświetla wszystkie wykryte mutacje w DNA podmiotu.
-- Ujawniona Sekwencja - Pokazuje aktualnie znane zasady (X = nieznana).
-- Sekwencer - Klikaj zasady, aby je przełączać (każda zmiana zadaje 0,2 obrażeń radiacyjnych). Dopasuj ukrytą oryginalną sekwencję, aby aktywować mutację.
-- Zapisane Mutacje - Przechowuj tu odkryte mutacje do późniejszego wydrukowania.
-- Wydrukuj Aktywator / Wydrukuj Mutator - Tworzy jednorazową iniekcję z zapisanej mutacji.
-- Przemieszaj DNA - Losowo resetuje DNA podmiotu (30 s czasu odnowienia, zadaje 15 obrażeń radiacyjnych).
-
-## Iniekcje DNA
+## Dyski i wstrzykiwacze
 
 <Box>
-<GuideEntityEmbed Entity="DNAInjectorGenericActivator" Caption="aktywator DNA" Rotation="0"/>
-<GuideEntityEmbed Entity="DNAInjectorGenericMutator" Caption="mutator DNA" Rotation="0"/>
-<GuideEntityEmbed Entity="DNAInjectorEmpty" Caption="pusta iniekcja DNA" Rotation="0"/>
+<GuideEntityEmbed Entity="GeneticsMutator"/>
+<GuideEntityEmbed Entity="GeneticsActivator"/>
+<GuideEntityEmbed Entity="GeneticsCleanser"/>
 </Box>
 
-- Aktywatory - Aktywują mutację już obecną w DNA celu.
-- Mutatory - Wstawiają i natychmiast aktywują nową mutację (jeśli cel może ją przyjąć).
-- Oba są jednorazowe; po iniekcji zostawiają pustą strzykawkę. Włóż ją z powrotem do konsoli, aby wypełnić.
+Odkrytą mutację zapisz na dysku. Dysk mieści jedną, a jej nazwa pojawia się na etykiecie. Z dysku w konsoli wydrukujesz za biomasę:
 
-## Mutacje i Niestabilność Genetyczna
+- [bold]mutator[/bold], który dodaje mutację każdemu, ale zwiększa niestabilność,
+- [bold]aktywator[/bold], który budzi mutację uśpioną w DNA tej osoby i nie zwiększa niestabilności,
+- [bold]oczyszczacz[/bold], który usuwa mutację.
 
-Mutacje zajmują stałe bloki z unikalnymi sekwencjami zasad (A, C, G, T). Ujawnienie poprawnej sekwencji aktywuje mutację.
+## Niestabilność
 
-Dodawanie mutacji zwiększa [color=#e8c878]niestabilność genetyczną[/color] podmiotu o wartość niestabilności mutacji.
+Każda obca mutacja zmienia niestabilność. Silne moce ją podnoszą, a wady obniżają, więc na przykład ślepota zrobi miejsce na telekinezę. Mutacje z własnego DNA nic nie kosztują.
 
-Progi niestabilności:
-- >100 - Po 60-90 sekundach, ryzyko losowej niebezpiecznej mutacji. Efekty nie mogą zostać cofnięte.
-- >150 - Ciągłe bieżące obrażenia komórkowe.
+Przy [bold]100% niestabilności[/bold] DNA zaczyna się rozpadać. Masz 3 minuty, żeby wstrzyknąć oczyszczacz albo mutację o ujemnej niestabilności. Potem tracisz wszystkie mutacje, a do tego możesz zmienić się w zwierzę, ciężko ucierpieć albo wybuchnąć.
 
-Przemieszanie DNA resetuje większość mutacji (z wyjątkiem odpornych na przemieszanie), ale zadaje ciężkie obrażenia radiacyjne.
+Mutacje znikają też po wymieszaniu DNA. Klon dostaje te same uśpione mutacje co oryginał, ale żadnej aktywnej.
 
-## Wskazówki i Bezpieczeństwo
+## Łączenie mutacji
 
-- Sekwencjonowanie i przemieszanie zadają obrażenia radiacyjne - uważnie monitoruj zdrowie podmiotu i lecz obrażenia w razie potrzeby.
-- Mutadon usuwa większość niechcianych mutacji (niektóre potężne są odporne).
-- Narażenie na promieniowanie może losowo wywołać mutacje - zarówno dobre, jak i złe.
-- Niektóre mutacje są charakterystyczne dla gatunku lub nie mogą pojawić się naturalnie.
+Niektórych mutacji nikt nie ma w DNA od razu. Włóż dysk z jedną mutacją, połóż w skanerze osobę, która ma drugą, i użyj zakładki [bold]Łączenie[/bold]. Jeśli te dwie do siebie pasują, badana osoba od razu dostanie nową mutację. Jest obca, więc zmienia niestabilność. Zapiszesz ją na dysku dopiero po zsekwencjonowaniu.
 
-Przy ostrożnym sekwencjonowaniu i testowaniu, Genetyka może zamienić załogę w prawie nadludzi - lub przypadkowo stworzyć genetyczne horrory. Eksperymentuj odpowiedzialnie!
+Na przykład radioaktywność i siła dają Hulka, a porażający dotyk powstaje z izolacji i radioaktywności. Najsilniejsze moce, takie jak rentgenowski wzrok, laserowe oczy, ostrze z ręki czy przenikanie przez ściany, da się zdobyć tylko w ten sposób.
+
+## Unikalne enzymy
+
+Dysk zapisuje też wygląd: imię, płeć, odciski palców oraz kolor oczu i skóry. Można go wprowadzić komuś innemu w zakładce [bold]Enzymy[/bold]. Fryzury i kodu DNA się nie kopiuje.
+
+## Jak się bronić
+
+- Mutacje widać w skanerze genetycznym, a wiele z nich także gołym okiem.
+- Izolowane rękawice chronią przed porażającym dotykiem.
+- Hulk nie strzela, a po ciężkich obrażeniach wraca do normy.
+- Oczyszczacz działa na każdego, także na skutego przestępcę.
+
 </Document>
