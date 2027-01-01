@@ -24,9 +24,16 @@ public sealed partial class MiniTechnologyCardControl : Control
         Texture.Texture = spriteSys.Frame0(technology.Icon);
         NameLabel.SetMessage(Loc.GetString(technology.Name));
 
+        SetDescription(description); // Polonium: moved to a method
+        Technology = technology;
+    }
+
+    // Polonium: experiments change the price of existing cards
+    public void SetDescription(FormattedMessage description)
+    {
         var tooltip = new Tooltip();
         tooltip.SetMessage(description);
         Main.TooltipSupplier = _ => tooltip;
-        Technology = technology;
     }
+    // Polonium end
 }

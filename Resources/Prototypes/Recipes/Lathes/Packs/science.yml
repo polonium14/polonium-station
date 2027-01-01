@@ -84,6 +84,7 @@
   - ArtifactCrusherMachineCircuitboard
   - StationTeleportersControlCircuitboard
   - StationTeleporterMachineCircuitboard
+  - ResearchExperimentComputerCircuitboard # Polonium: experiments
 
 - type: latheRecipePack
   id: CameraBoards

@@ -151,7 +151,8 @@ public abstract partial class SharedResearchSystem : EntitySystem
         bool includeCost = true,
         bool includeTier = true,
         bool includePrereqs = false,
-        TechDisciplinePrototype? disciplinePrototype = null)
+        TechDisciplinePrototype? disciplinePrototype = null,
+        int? cost = null) // Polonium: experiment discounts
     {
         var description = new FormattedMessage();
         if (includeTier)
@@ -164,7 +165,7 @@ public abstract partial class SharedResearchSystem : EntitySystem
 
         if (includeCost)
         {
-            description.AddMarkupOrThrow(Loc.GetString("research-console-cost", ("amount", technology.Cost)));
+            description.AddMarkupOrThrow(Loc.GetString("research-console-cost", ("amount", cost ?? technology.Cost))); // Polonium: experiment discounts
             description.PushNewline();
         }
 

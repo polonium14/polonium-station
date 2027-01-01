@@ -18,6 +18,7 @@
     - id: ClothingOuterCoatRnd
     - id: AnomalyScanner
     - id: NodeScanner
+    - id: ExperimentScanner # Polonium: experiments
     - id: NetworkConfigurator
       prob: 0.5
     - id: PlushieLizardJobResearchassistant

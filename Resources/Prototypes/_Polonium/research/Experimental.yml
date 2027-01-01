@@ -1,0 +1,12 @@
+# Tier 1
+- type: technology
+  id: ResearchExperiments
+  name: research-technology-experiments
+  icon:
+    sprite: _Polonium/Objects/Specific/Research/experiment_scanner.rsi
+    state: icon
+  discipline: Experimental
+  tier: 1
+  cost: 5000
+  recipeUnlocks:
+  - ResearchExperimentComputerCircuitboard

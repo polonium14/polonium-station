@@ -82,8 +82,9 @@ public sealed partial class ResearchSystem
 
         AddTechnology(serverEnt.Value, prototype);
         TrySetMainDiscipline(prototype, serverEnt.Value);
-        ModifyServerPoints(serverEnt.Value, -prototype.Cost);
+        ModifyServerPoints(serverEnt.Value, -_experiments.GetCost(serverEnt.Value, prototype)); // Polonium: experiment discounts
         UpdateTechnologyCards(serverEnt.Value);
+        _experiments.Refresh(serverEnt.Value); // Polonium: research opens new technologies to experiment on
 
         _adminLog.Add(LogType.Action, LogImpact.Medium,
             $"{ToPrettyString(user):player} unlocked {prototype.ID} (discipline: {prototype.Discipline}, tier: {prototype.Tier}) at {ToPrettyString(client)}, for server {ToPrettyString(serverEnt.Value)}.");
@@ -148,7 +149,7 @@ public sealed partial class ResearchSystem
         if (!Resolve(uid, ref client, ref database, false))
             return false;
 
-        if (!TryGetClientServer(uid, out _, out var serverComp, client))
+        if (!TryGetClientServer(uid, out var server, out var serverComp, client)) // Polonium: server for the price
             return false;
 
         if (!IsTechnologyAvailable(database, technology))
@@ -159,7 +160,7 @@ public sealed partial class ResearchSystem
             return false;
         // Polonium end
 
-        if (technology.Cost > serverComp.Points)
+        if (_experiments.GetCost(server.Value, technology) > serverComp.Points) // Polonium: experiment discounts
             return false;
 
         return true;

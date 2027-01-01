@@ -62,6 +62,7 @@ public enum ResearchTreeStatus : byte
 /// </summary>
 /// <param name="Technology">Null if the console does not reveal the technology yet.</param>
 /// <param name="Prerequisites">Indices of the required nodes in <see cref="ResearchTreeBoundInterfaceState.Nodes"/>.</param>
+/// <param name="Cost">Includes experiment discounts. Null if the console does not reveal the technology yet.</param>
 [Serializable, NetSerializable]
 public sealed record ResearchTreeNode(
     ProtoId<TechnologyPrototype>? Technology,
@@ -69,7 +70,8 @@ public sealed record ResearchTreeNode(
     int Tier,
     Vector2i Position,
     ResearchTreeStatus Status,
-    int[] Prerequisites);
+    int[] Prerequisites,
+    int? Cost);
 
 /// <summary>
 /// How far a discipline is from opening its next tier.
