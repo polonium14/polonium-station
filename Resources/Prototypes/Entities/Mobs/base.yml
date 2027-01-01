@@ -171,6 +171,7 @@
     soundHit:
       path: /Audio/Effects/hit_kick.ogg
   - type: Pullable
+  - type: Grabbable # Polonium: grabs
   - type: LightningTarget
     priority: 2
     lightningExplode: false

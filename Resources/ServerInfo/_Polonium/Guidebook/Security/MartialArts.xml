@@ -1,0 +1,70 @@
+<Document>
+# Chwyty i sztuki walki
+
+## Chwyty
+Chwycić może każdy. Włącz tryb walki i zacznij ciągnąć osobę, a złapiesz ją lekko. Każde kolejne ciągnięcie tej samej osoby wzmacnia chwyt, najwyżej raz na sekundę:
+
+- [bold]lekki[/bold]: ofiara nie może chodzić, ale zwykle od razu się wyrwie, gdy spróbuje odejść. Powalona może wstać,
+- [bold]mocny[/bold]: możesz rzucić ofiarą. Stojąca osoba twojej postury wyrwie się przy pierwszej próbie, więc najpierw ją przewróć. Powalona nie wstanie, dopóki się nie wyrwie,
+- [bold]duszenie[/bold]: ofiara nie mówi i nie oddycha, a dalsze ściskanie odbiera jej siły. Potrzebujesz do tego drugiej wolnej ręki.
+
+Im mocniej trzymasz, tym wolniej chodzisz. Żeby rzucić ofiarą, wybierz rękę, którą ją trzymasz, i rzuć jak zwykłym przedmiotem. Kto oberwie rzuconą osobą, też się przewróci.
+
+[bold]Jak się wyrwać?[/bold] Kliknij ikonę ciągnięcia przy krawędzi ekranu albo bij osobę, która cię trzyma. Ciężkim jest łatwiej, a leżącym trudniej. Najlepiej pomoże kolega, który przewróci napastnika.
+
+## Jak działają sztuki walki
+Każdy styl ma kombinacje, czyli serie ataków na tę samą osobę. Atakuj gołymi rękami, a między ciosami nie rób przerwy dłuższej niż 5 sekund. W opisach:
+
+- [color=#ff5555]Cios[/color] to zwykły atak,
+- [color=#5599ff]Pchnięcie[/color] to rozbrajanie,
+- [color=#ffcc44]Chwyt[/color] to rozpoczęcie albo wzmocnienie chwytu.
+
+Można znać tylko jeden styl. Changelingi nie nauczą się żadnego.
+
+## CQC
+<Box>
+  <GuideEntityEmbed Entity="CQCManual"/>
+</Box>
+Styl agentów Syndykatu, który męczy i przewraca. Szef Kuchni też go zna, ale tylko w pobliżu swojej kuchni i bez skręcania karku. Oba ograniczenia znosi przeczytanie podręcznika. Każde pchnięcie dodatkowo męczy ofiarę.
+
+- Kopniak: [color=#ff5555]Cios, Cios[/color]. Odrzuca. Leżącą i wyczerpaną osobę usypia.
+- Powalenie: [color=#ffcc44]Chwyt[/color], [color=#ff5555]Cios[/color]. Przewraca stojącą osobę.
+- Unieruchomienie: [color=#ffcc44]Chwyt, Chwyt[/color]. Przewraca i męczy.
+- Ucisk: [color=#5599ff]Pchnięcie[/color], [color=#ffcc44]Chwyt[/color]. Męczy i zabiera przedmiot z ręki.
+- Seria: [color=#5599ff]Pchnięcie, Pchnięcie[/color], [color=#ff5555]Cios[/color]. Bardzo męczy.
+- Podcięcie: [color=#ff5555]Cios[/color] z ziemi. Przewraca stojącą osobę, a ty wstajesz.
+- Skręcenie karku: [color=#ff5555]Cios[/color] w głowę osoby, którą dusisz i która jest wyczerpana. Zabija.
+
+## Judo Korporacyjne
+<Box>
+  <GuideEntityEmbed Entity="ClothingBeltCorporateJudo"/>
+</Box>
+Działa, dopóki nosisz pas. Ochrona może go wybrać w wyposażeniu startowym, a czasem leży też w szafkach oficerów. Twoje ciosy są mocniejsze, ale nie użyjesz pałki ogłuszającej, a trzymanie jej w ręce blokuje kombinacje.
+
+- Rzut: [color=#ffcc44]Chwyt[/color], [color=#5599ff]Pchnięcie[/color]. Przewraca stojącą osobę. Musisz stać.
+- Oszołomienie: [color=#5599ff]Pchnięcie[/color], [color=#ffcc44]Chwyt[/color]. Spowalnia.
+- Palec w oko: [color=#5599ff]Pchnięcie[/color], [color=#ff5555]Cios[/color]. Oślepia na chwilę.
+- Dźwignia: [color=#5599ff]Pchnięcie, Pchnięcie[/color], [color=#ffcc44]Chwyt[/color]. Działa na leżących i od razu przechodzi w duszenie.
+- Rzut przez bark: [color=#ffcc44]Chwyt[/color], [color=#5599ff]Pchnięcie[/color], [color=#ff5555]Cios[/color]. Działa na osobę w dźwigni i zupełnie ją wyczerpuje.
+
+## Krav Maga
+<Box>
+  <GuideEntityEmbed Entity="ClothingHandsGlovesKravMaga"/>
+  <GuideEntityEmbed Entity="KravMagaImplanter"/>
+</Box>
+Działa, dopóki nosisz rękawice z szafki Nadzorcy Ochrony albo masz implant Syndykatu. Zamiast kombinacji masz trzy akcje: wybierz jedną, a zadziała przy następnym ciosie gołą ręką.
+
+- Podcięcie nóg: przewraca.
+- Cios w szyję: odbiera głos na 20 sekund.
+- Cios w płuca: męczy i nie pozwala oddychać przez 10 sekund.
+
+## Styl Śpiącego Karpia
+<Box>
+  <GuideEntityEmbed Entity="SleepingCarpScroll"/>
+</Box>
+Zwój trzeba przeczytać trzy razy, z przerwami na przemyślenie lekcji. Mistrz unika pocisków i laserów, dopóki stoi, zadaje mocne ciosy, a kosmiczne karpie są dla niego przyjazne. Nie może za to strzelać. Wybuchy, broń biała i przewrócenie działają na niego normalnie.
+
+- Zgrzyt zębów: [color=#ff5555]Cios, Cios[/color]. Tnie, a każde kolejne użycie na tej samej osobie jest mocniejsze.
+- Kolano: [color=#ff5555]Cios[/color], [color=#ffcc44]Chwyt[/color]. Przewraca i męczy. Leżącej osobie wytrąca przedmiot.
+- Fala: [color=#ff5555]Cios[/color], [color=#5599ff]Pchnięcie[/color]. Odrzuca stojącą osobę.
+</Document>

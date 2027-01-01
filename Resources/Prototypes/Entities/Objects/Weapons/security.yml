@@ -9,6 +9,8 @@
     layers:
     - state: stunbaton_off
       map: [ "enum.ToggleableVisuals.Layer" ]
+  - type: MartialArtBlocked # Polonium: a judo master relies on technique
+    style: CorporateJudo
   - type: ItemToggleExaminableStatus
   - type: ItemToggleRequiresCharge
     requiredCharge: 50

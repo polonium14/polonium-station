@@ -95,7 +95,11 @@ public sealed partial class RespiratorSystem : EntitySystem
             if (_mobState.IsIncapacitated(uid))
                 RaiseLocalEvent(uid, ref assisted);
 
-            if (!_mobState.IsIncapacitated(uid) || assisted.Assisted) // cannot breathe in crit. Polonium: unless assisted
+            // Polonium: something can stop the breath, e.g. somebody holding the neck
+            var breath = new Content.Shared._Polonium.Body.BreathAttemptEvent();
+            RaiseLocalEvent(uid, ref breath);
+
+            if (!breath.Cancelled && (!_mobState.IsIncapacitated(uid) || assisted.Assisted)) // cannot breathe in crit. Polonium: unless assisted
             {
                 switch (respirator.Status)
                 {

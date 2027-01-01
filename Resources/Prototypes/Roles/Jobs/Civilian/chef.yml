@@ -18,6 +18,12 @@
   extendedAccess:
   - Hydroponics
   - Bar
+  special: # Polonium: martial arts, only in the kitchen
+  - !type:AddComponentSpecial
+    components:
+    - type: MartialArtsKnowledge
+      style: CloseQuartersCombat
+      kitchenBound: true
 
 - type: startingGear
   id: ChefGear

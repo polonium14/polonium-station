@@ -66,6 +66,7 @@
     - id: ClothingOuterCoatWarden
     - id: ClothingOuterWinterWarden
     - id: RubberStampWarden
+    - id: ClothingHandsGlovesKravMaga # Polonium: martial arts
     - id: DoorRemoteArmory
     - id: BookSpaceLaw
     - id: ClothingBackpackElectropack
@@ -133,7 +134,11 @@
       prob: 0.3
     - id: ClothingHeadHelmetBasic
     - id: ClothingOuterArmorBasic
-    - id: ClothingBeltSecurityFilled
+    - !type:GroupSelector # Polonium: martial arts, half of the lockers have the judo belt
+      children:
+      - id: ClothingBeltSecurityFilled
+      - id: ClothingBeltCorporateJudoFilled
+    # Polonium end
     - id: Flash
       prob: 0.5
     - id: ClothingEyesGlassesSecurity

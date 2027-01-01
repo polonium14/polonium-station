@@ -126,6 +126,7 @@
       enum.SurgeryUIKey.Key:
         type: OperationBui # Polonium: our one-view surgery window
   - type: Puller
+  - type: GrabIntent # Polonium: grabs
   - type: Speech
     speechSounds: Alto
   - type: DamageForceSay

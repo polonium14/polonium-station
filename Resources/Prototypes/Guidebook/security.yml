@@ -26,6 +26,7 @@
   - CriminalRecords
   - RulesOfConduct # Funkystation
   - SpaceLaw # Goobstation
+  - MartialArts # Polonium: our page
 
 - type: guideEntry
   id: Forensics

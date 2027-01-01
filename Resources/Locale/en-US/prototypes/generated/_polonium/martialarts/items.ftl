@@ -1,0 +1,17 @@
+ent-CQCManual = old manual
+    .desc = A small, black manual. There are drawn instructions of tactical hand-to-hand combat.
+ent-SleepingCarpScroll = mysterious scroll
+    .desc = A scroll filled with strange markings. It seems to be drawings of some sort of martial art.
+ent-ClothingBeltCorporateJudo = corporate judo belt
+    .desc = Teaches the wearer NT Corporate Judo.
+ent-ClothingBeltCorporateJudoFilled = { ent-ClothingBeltCorporateJudo }
+    .suffix = Filled
+    .desc = { ent-ClothingBeltCorporateJudo.desc }
+ent-ClothingHandsGlovesKravMaga = Krav Maga gloves
+    .desc = These gloves can teach you to perform Krav Maga using nanochips for as long as you're wearing them.
+ent-KravMagaImplant = Krav Maga implant
+    .desc = This implant lets the user perform Krav Maga moves.
+ent-KravMagaImplanter = Krav Maga implanter
+    .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
+ent-MartialArtsSlowdownStatusEffect = discombobulated
+    .desc = { ent-StatusEffectSlowdown.desc }

@@ -1,3 +1,4 @@
+using Content.Shared._Polonium.Grab;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Alert;
@@ -252,6 +253,12 @@ public sealed partial class PullingSystem : EntitySystem
         if (component.Pulling != args.BlockingEntity)
             return;
 
+        // Polonium: loosening a grab frees one of the hands, the pull goes on
+        var handEv = new PullHandFreedEvent(args.BlockingEntity);
+        RaiseLocalEvent(uid, ref handEv);
+        if (handEv.KeepPull)
+            return;
+
         if (TryComp(args.BlockingEntity, out PullableComponent? comp))
         {
             TryStopPull(args.BlockingEntity, comp);
@@ -484,6 +491,12 @@ public sealed partial class PullingSystem : EntitySystem
 
         if (pullable.Comp.Puller == pullerUid)
         {
+            // Polonium: in combat mode pulling again tightens the grab
+            var grabEv = new GrabAttemptEvent(pullerUid);
+            RaiseLocalEvent(pullable, ref grabEv);
+            if (grabEv.Handled)
+                return true;
+
             return TryStopPull(pullable, pullable.Comp);
         }
 
@@ -580,8 +593,9 @@ public sealed partial class PullingSystem : EntitySystem
         // Messaging
         var message = new PullStartedMessage(pullerUid, pullableUid);
         _modifierSystem.RefreshMovementSpeedModifiers(pullerUid);
-        _alertsSystem.ShowAlert(pullerUid, pullerComp.PullingAlert);
-        _alertsSystem.ShowAlert(pullableUid, pullableComp.PulledAlert);
+        // Polonium: the severity shows the grab stage
+        _alertsSystem.ShowAlert(pullerUid, pullerComp.PullingAlert, 0);
+        _alertsSystem.ShowAlert(pullableUid, pullableComp.PulledAlert, 0);
 
         RaiseLocalEvent(pullerUid, message);
         RaiseLocalEvent(pullableUid, message);
@@ -595,6 +609,10 @@ public sealed partial class PullingSystem : EntitySystem
 
         _adminLogger.Add(LogType.Action, LogImpact.Low,
             $"{ToPrettyString(pullerUid):user} started pulling {ToPrettyString(pullableUid):target}");
+
+        // Polonium: in combat mode a pull starts as a grab
+        var grabEv = new GrabAttemptEvent(pullerUid);
+        RaiseLocalEvent(pullableUid, ref grabEv);
         return true;
     }
 
@@ -610,6 +628,15 @@ public sealed partial class PullingSystem : EntitySystem
 
         if (msg.Cancelled)
             return false;
+
+        // Polonium: somebody who is grabbed has to break free first
+        if (user == pullableUid)
+        {
+            var releaseEv = new GrabReleaseAttemptEvent(pullerUidNull.Value);
+            RaiseLocalEvent(pullableUid, ref releaseEv);
+            if (releaseEv.Cancelled)
+                return false;
+        }
 
         StopPulling(pullableUid, pullable);
         return true;

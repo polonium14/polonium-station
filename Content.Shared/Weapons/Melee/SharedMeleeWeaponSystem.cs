@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
+using Content.Shared._Polonium.MartialArts; // Polonium
 using Content.Shared._Polonium.Weapons.Melee;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions.Events;
@@ -450,7 +451,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         DirtyField(weaponUid, weapon, nameof(MeleeWeaponComponent.NextAttack));
 
         // Do this AFTER attack so it doesn't spam every tick
-        var ev = new AttemptMeleeEvent();
+        var ev = new AttemptMeleeEvent(user); // Polonium: the event did not say who attacks
         RaiseLocalEvent(weaponUid, ref ev);
 
         if (weapon.SwingBeverage)
@@ -621,6 +622,10 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             {
                 UndamagedAttack((meleeUid, component), target.Value, user);
             }
+
+            // Polonium: martial arts
+            var comboEv = new ComboAttackPerformedEvent(target.Value, meleeUid, ComboAttackType.Harm);
+            RaiseLocalEvent(user, ref comboEv);
         }
     }
 
@@ -942,6 +947,10 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         if (attemptEvent.Cancelled)
             return false;
+
+        // Polonium: martial arts
+        var comboEv = new ComboAttackPerformedEvent(target.Value, meleeUid, ComboAttackType.Disarm);
+        RaiseLocalEvent(user, ref comboEv);
 
         var chance = CalculateDisarmChance(user, target.Value, inTargetHand, combatMode);
 

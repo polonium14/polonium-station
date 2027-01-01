@@ -1,0 +1,159 @@
+# Ported from Goob Station (https://github.com/Goob-Station/Goob-Station), AGPL-3.0.
+# The numbers are the same as there.
+
+# Close Quarters Combat
+- type: martialArt
+  id: CloseQuartersCombat
+  disarmStaminaDamage: 25
+  neckSnap: true
+  legSweepTime: 5
+  combos:
+  - CqcConsecutive
+  - CqcPressure
+  - CqcRestrain
+  - CqcKick
+  - CqcSlam
+
+- type: martialArtCombo
+  id: CqcConsecutive
+  name: martial-arts-move-cqc-consecutive
+  attacks: [ Disarm, Disarm, Harm ]
+  move: CqcConsecutive
+  damage: 10
+  staminaDamage: 70
+
+- type: martialArtCombo
+  id: CqcPressure
+  name: martial-arts-move-cqc-pressure
+  attacks: [ Disarm, Grab ]
+  move: CqcPressure
+  staminaDamage: 65
+
+- type: martialArtCombo
+  id: CqcRestrain
+  name: martial-arts-move-cqc-restrain
+  attacks: [ Grab, Grab ]
+  move: CqcRestrain
+  knockdownTime: 10
+  staminaDamage: 30
+
+- type: martialArtCombo
+  id: CqcKick
+  name: martial-arts-move-cqc-kick
+  attacks: [ Harm, Harm ]
+  move: CqcKick
+  damage: 10
+  staminaDamage: 25
+
+- type: martialArtCombo
+  id: CqcSlam
+  name: martial-arts-move-cqc-slam
+  attacks: [ Grab, Harm ]
+  move: CqcSlam
+  damage: 10
+  knockdownTime: 12
+
+# Corporate Judo
+- type: martialArt
+  id: CorporateJudo
+  bonusDamage:
+    types:
+      Blunt: 5
+  combos: # the longer combos first, their endings are combos too
+  - JudoThrow
+  - JudoArmbar
+  - JudoDiscombobulate
+  - JudoWheelThrow
+  - JudoEyePoke
+
+- type: martialArtCombo
+  id: JudoThrow
+  name: martial-arts-move-judo-throw
+  attacks: [ Grab, Disarm ]
+  move: JudoThrow
+  knockdownTime: 4
+  staminaDamage: 5
+  dropItems: false
+  canDoWhileProne: false
+
+- type: martialArtCombo
+  id: JudoArmbar
+  name: martial-arts-move-judo-armbar
+  attacks: [ Disarm, Disarm, Grab ]
+  move: JudoArmbar
+  knockdownTime: 5
+  staminaDamage: 10
+
+- type: martialArtCombo
+  id: JudoDiscombobulate
+  name: martial-arts-move-judo-discombobulate
+  attacks: [ Disarm, Grab ]
+  move: JudoDiscombobulate
+
+- type: martialArtCombo
+  id: JudoWheelThrow
+  name: martial-arts-move-judo-wheel-throw
+  attacks: [ Grab, Disarm, Harm ]
+  move: JudoWheelThrow
+  staminaDamage: 120
+
+- type: martialArtCombo
+  id: JudoEyePoke
+  name: martial-arts-move-judo-eye-poke
+  attacks: [ Disarm, Harm ]
+  move: JudoEyePoke
+  damage: 5
+
+# The Way of the Sleeping Carp
+- type: martialArt
+  id: SleepingCarp
+  forbidsGuns: true
+  bonusDamage:
+    types:
+      Slash: 5
+  randomDamageType: Slash
+  maxRandomDamage: 5
+  combos:
+  - CarpGnashingTeeth
+  - CarpKneeHaul
+  - CarpCrashingWaves
+  sayings:
+  - carp-saying-huah
+  - carp-saying-hya
+  - carp-saying-choo
+  - carp-saying-wuo
+  - carp-saying-kya
+  - carp-saying-huh
+  - carp-saying-hiyoh
+  - carp-saying-strike
+  - carp-saying-bite
+  sayingsDowned:
+  - carp-saying-banzai
+  - carp-saying-kiya
+  - carp-saying-omae
+  - carp-saying-see
+  - carp-saying-time
+  - carp-saying-cowabunga
+
+- type: martialArtCombo
+  id: CarpGnashingTeeth
+  name: martial-arts-move-carp-gnashing-teeth
+  attacks: [ Harm, Harm ]
+  move: CarpGnashingTeeth
+  damageType: Slash
+  damage: 20
+
+- type: martialArtCombo
+  id: CarpKneeHaul
+  name: martial-arts-move-carp-knee-haul
+  attacks: [ Harm, Grab ]
+  move: CarpKneeHaul
+  damage: 10
+  staminaDamage: 60
+  knockdownTime: 6
+
+- type: martialArtCombo
+  id: CarpCrashingWaves
+  name: martial-arts-move-carp-crashing-waves
+  attacks: [ Harm, Disarm ]
+  move: CarpCrashingWaves

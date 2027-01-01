@@ -1,0 +1,4 @@
+- type: guideEntry
+  id: MartialArts
+  name: guide-entry-martial-arts
+  text: "/ServerInfo/_Polonium/Guidebook/Security/MartialArts.xml"

@@ -11,6 +11,7 @@ using System.Linq; // Polonium
 using System.Numerics;
 using Content.Shared._Polonium.Projectiles;
 using Content.Shared._Polonium.Weapons.Hitscan;
+using Content.Shared._Polonium.Weapons.Ranged; // Polonium
 using Content.Shared._RMC14.Weapons.Ranged.Prediction;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Damage.Components;
@@ -63,10 +64,11 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
         //  2.) Hit the first entity that doesn't require you to aim at it specifically to be hit.
         // Polonium: a ray from inside a body hits it at zero distance, only count that body if it is in front (#1204)
         var result = _container.IsEntityOrParentInContainer(shooter)
-            ? rayCastResults.FirstOrNull()
-            : rayCastResults.FirstOrNull(hit => hit.HitEntity == target
+            ? rayCastResults.FirstOrNull(hit => CanHit(hit.HitEntity)) // Polonium: CanHit
+            : rayCastResults.FirstOrNull(hit => (hit.HitEntity == target // Polonium: CanHit
                                                 || CompOrNull<RequireProjectileTargetComponent>(hit.HitEntity)?.Active != true
-                                                && (hit.Distance > 0f || _launchOverlap.InLineOfFire(mapCords.Position, shotDirection, hit.HitEntity)));
+                                                && (hit.Distance > 0f || _launchOverlap.InLineOfFire(mapCords.Position, shotDirection, hit.HitEntity)))
+                                                && CanHit(hit.HitEntity));
 
         var distanceTried = result?.Distance ?? ent.Comp.MaxDistance;
 
@@ -106,6 +108,15 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
             RaiseLocalEvent(data.HitEntity.Value, ref strikeEvent);
         }
     }
+
+    // Polonium: the target can dodge, then the shot flies on
+    private bool CanHit(EntityUid target)
+    {
+        var ev = new HitscanHitAttemptEvent();
+        RaiseLocalEvent(target, ref ev);
+        return !ev.Cancelled;
+    }
+    // Polonium end
 
     // Polonium
     private bool PassesThrough(EntityUid target, EntityUid shooter)
