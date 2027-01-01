@@ -38,8 +38,9 @@
     repeat: true
   - type: WorldTargetAction
     event: !type:ReplicatorConvertWallActionEvent
-      wall: WallReplicator
-      reinforcedWall: WallReplicatorReinforced
+      conversion:
+        wall: WallReplicator
+        reinforcedWall: WallReplicatorReinforced
       cost: 20
       effect: EffectReplicatorConvert
 

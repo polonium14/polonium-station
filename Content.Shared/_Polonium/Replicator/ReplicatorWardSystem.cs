@@ -1,4 +1,5 @@
 using Content.Shared._Impstation.Replicator;
+using Content.Shared._Polonium.Replicator.Components;
 using Content.Shared.Damage.Events;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Inventory;
@@ -19,7 +20,7 @@ public sealed partial class ReplicatorWardSystem : EntitySystem
     private void OnDamageModify(Entity<ReplicatorWardComponent> ent, ref InventoryRelayedEvent<DamageModifyEvent> args)
     {
         if (IsReplicator(args.Args.Origin))
-            args.Args.Damage = ReplicatorModuleSystem.ScaleHarm(args.Args.Damage, ent.Comp.DamageCoefficient);
+            args.Args.Damage = SharedReplicatorModuleSystem.ScaleHarm(args.Args.Damage, ent.Comp.DamageCoefficient);
     }
 
     private void OnStaminaDamage(Entity<ReplicatorWardComponent> ent, ref InventoryRelayedEvent<BeforeStaminaDamageEvent> args)

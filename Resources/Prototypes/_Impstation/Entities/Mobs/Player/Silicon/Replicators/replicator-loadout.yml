@@ -28,17 +28,6 @@
   - type: AmmoCounter # POLONIUM
   - type: Unremoveable
 
-- type: startingGear
-  id: StartingGearReplicatorTools
-  inhand:
-    - OmnitoolUnremoveable
-    - WelderExperimentalUnremoveable
-
-- type: startingGear
-  id: StartingGearReplicatorWeapon
-  inhand:
-    - ReplicatorT3Weapon
-
 - type: entity
   id: ReplicatorT3Weapon
   parent: BaseItem

@@ -1392,3 +1392,11 @@ SurgeryStepInsertKidneys: null
 
 # 2026-11-19
 ShardCrystalRandom: CrystalShardSpawner
+
+# Polonium: replicators have classes instead of levels
+MobReplicatorTier2: MobReplicator
+MobReplicatorTier3: MobReplicator
+ReplicatorStunRayTier2: ReplicatorStunRay
+ReplicatorStunRayTier3: ReplicatorStunRay
+ActionReplicatorUpgrade2: null
+ActionReplicatorUpgrade3: null

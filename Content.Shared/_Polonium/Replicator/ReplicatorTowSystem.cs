@@ -1,3 +1,4 @@
+using Content.Shared._Polonium.Replicator.Components;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Pulling.Components;
@@ -8,9 +9,9 @@ namespace Content.Shared._Polonium.Replicator;
 
 public sealed partial class ReplicatorTowSystem : EntitySystem
 {
-    [Dependency] private ReplicatorHiveSystem _hive = default!;
-    [Dependency] private ReplicatorModuleSystem _modules = default!;
     [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
+    [Dependency] private SharedReplicatorHiveSystem _hive = default!;
+    [Dependency] private SharedReplicatorModuleSystem _modules = default!;
 
     public override void Initialize()
     {
@@ -32,7 +33,7 @@ public sealed partial class ReplicatorTowSystem : EntitySystem
             || !_hive.CanDigest(ent))
             return;
 
-        args.Modifier *= tow.PulledFrictionModifier * _modules.GetTowFrictionMultiplier(puller);
+        args.Modifier *= tow.PulledFrictionModifier * _modules.GetModifiers(puller).TowFrictionMultiplier;
     }
 
     private void OnPullStarted(Entity<ReplicatorTowComponent> ent, ref PullStartedMessage args)
@@ -48,6 +49,6 @@ public sealed partial class ReplicatorTowSystem : EntitySystem
     private void OnRefreshWeightless(Entity<ReplicatorTowComponent> ent, ref RefreshWeightlessModifiersEvent args)
     {
         if (TryComp<PullerComponent>(ent, out var puller) && puller.Pulling != null)
-            args.ModifyAcceleration(ent.Comp.WeightlessAccelerationModifier * _modules.GetTowAccelerationMultiplier(ent), 1f);
+            args.ModifyAcceleration(ent.Comp.WeightlessAccelerationModifier * _modules.GetModifiers(ent.Owner).TowAccelerationMultiplier, 1f);
     }
 }

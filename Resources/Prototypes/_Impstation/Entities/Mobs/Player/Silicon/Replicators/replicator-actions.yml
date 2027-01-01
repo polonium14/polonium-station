@@ -24,38 +24,6 @@
 
 - type: entity
   parent: BaseAction
-  id: ActionReplicatorUpgrade2
-  name: Upgrade (Tier 2)
-  description: Gather nanites. Gain manipulation.
-  components:
-  - type: Action
-    itemIconStyle: NoItem
-    useDelay: 20
-  - type: Sprite
-    layers:
-    - texture: _Impstation/Interface/Actions/replicator_level2.png
-      map: ["enum.ActionVisuals.Icon"]
-  - type: InstantAction
-    event: !type:ReplicatorUpgrade2ActionEvent
-
-- type: entity
-  parent: BaseAction
-  id: ActionReplicatorUpgrade3
-  name: Upgrade (Tier 3)
-  description: Gather nanites. Become stronger.
-  components:
-  - type: Action
-    itemIconStyle: NoItem
-    useDelay: 20
-  - type: Sprite
-    layers:
-    - texture: _Impstation/Interface/Actions/replicator_level3.png
-      map: ["enum.ActionVisuals.Icon"]
-  - type: InstantAction
-    event: !type:ReplicatorUpgrade3ActionEvent
-
-- type: entity
-  parent: BaseAction
   id: ActionReplicatorTeleportPrey
   name: Hive Recall
   description: Channel nanites to throw an incapacitated target 8-10 tiles away from you and far from any nest. The target can't be recalled again for 25 seconds. # POLONIUM

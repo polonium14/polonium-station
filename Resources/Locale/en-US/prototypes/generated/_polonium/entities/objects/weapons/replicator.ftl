@@ -1,9 +1,5 @@
 ent-BulletReplicatorDisabler = replicator disabler bolt
     .desc = { ent-BulletDisabler.desc }
-ent-ReplicatorStunRayTier2 = { ent-ReplicatorStunRay }
-    .desc = { ent-ReplicatorStunRay.desc }
-ent-ReplicatorStunRayTier3 = { ent-ReplicatorStunRay }
-    .desc = { ent-ReplicatorStunRay.desc }
 ent-BulletReplicatorColossusDisabler = colossus disabler bolt
     .desc = { ent-BulletDisabler.desc }
 ent-BulletReplicatorColossusLaser = colossus laser bolt

@@ -31,16 +31,7 @@ public sealed partial class ReplicatorConvertWallActionEvent : WorldTargetAction
     public int Cost = 20;
 
     [DataField(required: true)]
-    public EntProtoId Wall;
-
-    [DataField(required: true)]
-    public EntProtoId ReinforcedWall;
-
-    /// <summary>
-    /// Walls whose destruction threshold is at least this much damage become <see cref="ReinforcedWall"/>.
-    /// </summary>
-    [DataField]
-    public float ReinforcedThreshold = 300;
+    public ReplicatorWallConversion Conversion = new();
 
     [DataField]
     public EntProtoId? Effect;
@@ -91,6 +82,9 @@ public sealed partial class ReplicatorHolowallActionEvent : InstantActionEvent
     public int Cost;
 }
 
+/// <summary>
+/// Raised before a replicator places a structure. The structure is not built when a fail reason is set.
+/// </summary>
 [ByRefEvent]
 public record struct ReplicatorBuildAttemptEvent(EntityUid User, EntProtoId Prototype, EntityCoordinates Location)
 {
@@ -127,15 +121,12 @@ public sealed partial class ReplicatorConvertFloorDoAfterEvent : DoAfterEvent
     public override DoAfterEvent Clone() => this;
 }
 
+/// <summary>
+/// The wall is the target of the do-after.
+/// </summary>
 [Serializable, NetSerializable]
-public sealed partial class ReplicatorReinforceDoAfterEvent : DoAfterEvent
+public sealed partial class ReplicatorReplaceWallDoAfterEvent : DoAfterEvent
 {
-    [DataField]
-    public NetCoordinates Location;
-
-    [DataField]
-    public NetEntity Wall;
-
     [DataField]
     public EntProtoId Replacement;
 
@@ -145,48 +136,12 @@ public sealed partial class ReplicatorReinforceDoAfterEvent : DoAfterEvent
     [DataField]
     public EntProtoId? Effect;
 
-    private ReplicatorReinforceDoAfterEvent()
+    private ReplicatorReplaceWallDoAfterEvent()
     {
     }
 
-    public ReplicatorReinforceDoAfterEvent(NetCoordinates location, NetEntity wall, EntProtoId replacement, int cost, EntProtoId? effect)
+    public ReplicatorReplaceWallDoAfterEvent(EntProtoId replacement, int cost, EntProtoId? effect)
     {
-        Location = location;
-        Wall = wall;
-        Replacement = replacement;
-        Cost = cost;
-        Effect = effect;
-    }
-
-    public override DoAfterEvent Clone() => this;
-}
-
-[Serializable, NetSerializable]
-public sealed partial class ReplicatorConvertDoAfterEvent : DoAfterEvent
-{
-    [DataField]
-    public NetCoordinates Location;
-
-    [DataField]
-    public NetEntity Wall;
-
-    [DataField]
-    public EntProtoId Replacement;
-
-    [DataField]
-    public int Cost;
-
-    [DataField]
-    public EntProtoId? Effect;
-
-    private ReplicatorConvertDoAfterEvent()
-    {
-    }
-
-    public ReplicatorConvertDoAfterEvent(NetCoordinates location, NetEntity wall, EntProtoId replacement, int cost, EntProtoId? effect)
-    {
-        Location = location;
-        Wall = wall;
         Replacement = replacement;
         Cost = cost;
         Effect = effect;

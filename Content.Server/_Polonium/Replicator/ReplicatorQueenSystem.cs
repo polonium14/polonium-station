@@ -1,9 +1,11 @@
+using Content.Server._Polonium.Replicator.Components;
 using Content.Server.Chat.Managers;
 using Content.Server.GameTicking;
 using Content.Shared._Impstation.Replicator;
-using Content.Shared._Polonium.Replicator;
+using Content.Shared._Polonium.Replicator.Colossus;
 using Content.Shared.Actions;
 using Content.Shared.Chat;
+using Content.Shared.GameTicking;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
@@ -11,7 +13,6 @@ using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
-using Content.Shared.GameTicking;
 
 namespace Content.Server._Polonium.Replicator;
 
@@ -25,11 +26,11 @@ public sealed partial class ReplicatorQueenSystem : EntitySystem
 
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private IRobustRandom _random = default!;
-    [Dependency] private SharedActionsSystem _actions = default!;
-    [Dependency] private ServerGameTicker _ticker = default!;
+    [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private ServerGameTicker _ticker = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
 
     private readonly List<Entity<ReplicatorComponent>> _hive = new();
     private readonly List<Entity<ReplicatorComponent>> _living = new();
@@ -164,8 +165,13 @@ public sealed partial class ReplicatorQueenSystem : EntitySystem
         var nestless = nestLost || !HasNest(nest);
         if (nestless)
         {
-            queen.Comp.RelatedReplicators = new HashSet<Entity<ReplicatorComponent>>(_living);
-            queen.Comp.RelatedReplicators.Remove(queen);
+            queen.Comp.RelatedReplicators.Clear();
+            foreach (var member in _living)
+            {
+                if (member.Owner != queen.Owner)
+                    queen.Comp.RelatedReplicators.Add(member);
+            }
+
             _actions.AddAction(queen, ref queen.Comp.NestAction, queen.Comp.SpawnNewNestAction);
         }
         else

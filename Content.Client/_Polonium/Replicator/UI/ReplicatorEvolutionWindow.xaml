@@ -1,0 +1,23 @@
+<DefaultWindow xmlns="https://spacestation14.io"
+               Title="{Loc replicator-evolution-title}"
+               SetSize="900 640"
+               MinSize="640 360">
+    <BoxContainer Orientation="Vertical" SeparationOverride="8">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+            <SpriteView Name="Preview" OverrideDirection="South" Scale="3 3" SetSize="112 112" />
+            <BoxContainer Orientation="Vertical" VerticalAlignment="Center" HorizontalExpand="True">
+                <Label Name="ClassLabel" StyleClasses="LabelKeyText" />
+                <Label Name="StockLabel" />
+                <Label Name="LevelLabel" />
+                <Label Name="GrownLabel" />
+            </BoxContainer>
+            <BoxContainer Name="Forms" Orientation="Horizontal" VerticalAlignment="Center" />
+        </BoxContainer>
+        <ScrollContainer VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
+            <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True">
+                <RichTextLabel Name="Hint" HorizontalExpand="True" />
+                <BoxContainer Name="Rows" Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True" />
+            </BoxContainer>
+        </ScrollContainer>
+    </BoxContainer>
+</DefaultWindow>
