@@ -1,0 +1,250 @@
+- type: entity
+  abstract: true
+  parent: BaseAction
+  id: BaseActionPulseDemon
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    checkCanInteract: false
+
+- type: entity
+  parent: ActionIntrinsicStore
+  id: ActionPulseDemonShop
+  name: Abilities
+  description: Buy and upgrade abilities, or change your own body. You pay with hijacked APCs.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    checkCanInteract: false
+    priority: -20
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    layers:
+    - state: shop
+
+- type: entity
+  parent: BaseActionPulseDemon
+  id: ActionPulseDemonToggleDrain
+  name: Toggle Draining
+  description: Drain the batteries of the machines you are in, or leave them alone. An empty APC gives you away.
+  components:
+  - type: Action
+    priority: -19
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    layers:
+    - state: drain
+  - type: InstantAction
+    event: !type:PulseDemonToggleDrainActionEvent
+
+- type: entity
+  parent: BaseActionPulseDemon
+  id: ActionPulseDemonToggleSelfSustain
+  name: Toggle Self-Sustaining
+  description: Leave the cables and crawl over the floor. You are slow, everyone can see you, and you lose health.
+  components:
+  - type: Action
+    priority: -18
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    layers:
+    - state: self_sustain
+  - type: InstantAction
+    event: !type:PulseDemonToggleSelfSustainActionEvent
+
+- type: entity
+  parent: BaseActionPulseDemon
+  id: ActionPulseDemonCamera
+  name: Next Camera
+  description: Look through the next camera powered by the hijacked APC you are in. After the last one you look around the APC again.
+  components:
+  - type: Action
+    priority: -17
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    layers:
+    - state: camera
+  - type: InstantAction
+    event: !type:PulseDemonCycleCameraActionEvent
+  - type: PulseDemonAction
+    needsHijackedApc: true
+
+- type: entity
+  parent: BaseActionPulseDemon
+  id: ActionPulseDemonWhisper
+  name: Demonic Whisper
+  description: Speak straight into the mind of someone near you.
+  components:
+  - type: Action
+    priority: -16
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    layers:
+    - state: whisper
+  - type: TargetAction
+    checkCanAccess: false
+    range: 10
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - MobState
+    event: !type:PulseDemonWhisperActionEvent
+
+- type: entity
+  parent: BaseActionPulseDemon
+  id: ActionPulseDemonCableHop
+  name: Cable Hop
+  description: Leap to another cable up to 15 tiles away. The spark shocks whoever stands in its way, and shows where you are for 5 seconds. Costs 200 kJ.
+  components:
+  - type: Action
+    useDelay: 20
+    priority: -10
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    layers:
+    - state: cable_hop
+  - type: TargetAction
+    checkCanAccess: false
+    range: 15
+  - type: WorldTargetAction
+    event: !type:PulseDemonCableHopActionEvent
+  - type: PulseDemonAction
+    cost: 200000
+    revealTime: 5
+
+- type: entity
+  parent: BaseActionPulseDemon
+  id: ActionPulseDemonEmag
+  name: Electromagnetic Tampering
+  description: Unlock the hidden functions of a machine powered by the hijacked APC you are in. Shows where you are for 10 seconds. Costs 200 kJ.
+  components:
+  - type: Action
+    useDelay: 20
+    priority: -9
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    layers:
+    - state: emag
+  - type: TargetAction
+    checkCanAccess: false
+    range: 0
+  - type: EntityTargetAction
+    canTargetSelf: false
+    event: !type:PulseDemonEmagActionEvent
+  - type: PulseDemonAction
+    cost: 200000
+    needsHijackedApc: true
+    revealTime: 10
+
+- type: entity
+  parent: BaseActionPulseDemon
+  id: ActionPulseDemonEmp
+  name: Electromagnetic Pulse
+  description: Make a small EMP near you or near the camera you look through. It hurts you too! Works in a hijacked APC and shows where you are for 10 seconds. Costs 300 kJ.
+  components:
+  - type: Action
+    useDelay: 20
+    priority: -8
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    layers:
+    - state: emp
+  - type: TargetAction
+    checkCanAccess: false
+    range: 0
+  - type: WorldTargetAction
+    event: !type:PulseDemonEmpActionEvent
+  - type: PulseDemonAction
+    cost: 300000
+    needsHijackedApc: true
+    revealTime: 10
+
+- type: entity
+  parent: BaseActionPulseDemon
+  id: ActionPulseDemonOverload
+  name: Overload Machine
+  description: A machine powered by the hijacked APC you are in explodes after 5 seconds, unless someone cuts its power. Shows where you are for 20 seconds. Costs 500 kJ.
+  components:
+  - type: Action
+    useDelay: 60
+    priority: -7
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    layers:
+    - state: overload
+  - type: TargetAction
+    checkCanAccess: false
+    range: 0
+  - type: EntityTargetAction
+    canTargetSelf: false
+    event: !type:PulseDemonOverloadActionEvent
+  - type: PulseDemonAction
+    cost: 500000
+    needsHijackedApc: true
+    revealTime: 20
+
+- type: entity
+  parent: BaseActionPulseDemon
+  id: ActionPulseDemonRemoteHijack
+  name: Remote Hijack
+  description: Start hijacking an APC up to 10 tiles away. You have to stay still until it is done. Costs 200 kJ.
+  components:
+  - type: Action
+    useDelay: 3
+    priority: -6
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    layers:
+    - state: remote_hijack
+  - type: TargetAction
+    checkCanAccess: false
+    range: 10
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - Apc
+    event: !type:PulseDemonRemoteHijackActionEvent
+  - type: PulseDemonAction
+    cost: 200000
+
+- type: entity
+  parent: BaseActionPulseDemon
+  id: ActionPulseDemonRemoteDrain
+  name: Remote Drain
+  description: Take five times more than usual at once from an APC, a SMES or a substation up to 10 tiles away. Costs 50 kJ.
+  components:
+  - type: Action
+    useDelay: 20
+    priority: -5
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    layers:
+    - state: remote_drain
+  - type: TargetAction
+    checkCanAccess: false
+    range: 10
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - PowerNetworkBattery
+    event: !type:PulseDemonRemoteDrainActionEvent
+  - type: PulseDemonAction
+    cost: 50000
+
+- type: entity
+  parent: BaseActionPulseDemon
+  id: ActionPulseDemonToggleStrongShocks
+  name: Toggle Strong Shocks
+  description: Your shocks go through insulated gloves. Each one like that costs 200 kJ.
+  components:
+  - type: Action
+    priority: -4
+  - type: Sprite
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    layers:
+    - state: strong_shocks
+  - type: InstantAction
+    event: !type:PulseDemonToggleStrongShocksActionEvent

@@ -142,6 +142,25 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   Załoga może się bronić. [color=#3cff00]Cukier[/color] zjedzony przez nosiciela albo wstrzyknięty mu do krwi odbiera pasożytowi siły. Może wtedy tylko powoli wypełznąć na oczach wszystkich. Skaner pokazuje, że w mózgu ktoś mieszka, a lekarz może [color=#3cff00]wyciągnąć pasożyta operacją[/color] po rozcięciu głowy. Wyjęty głowonóg przez kilka sekund leży ogłuszony. Jajo pęka od jednego uderzenia, a uszkodzony mózg leczy mannitol.
 
+  # Demon impulsu
+
+  <Box>
+    <GuideEntityEmbed Entity="MobPulseDemon" Scale="2"/>
+    <GuideEntityEmbed Entity="OrganPulsePacemaker" Scale="2"/>
+  </Box>
+
+  Demon impulsu to żywe [color=#ffd65c]wyładowanie[/color], które mieszka w kablach zasilających. Pojawia się w losowym kablu pod napięciem. Ma przejmować [color=#ff8a8a]APC[/color], wysysać z nich prąd i przetrwać do końca zmiany.
+  - Poruszasz się tylko po kablach: wysokiego, średniego i niskiego napięcia, także pod podłogą i w ścianach. W ukryciu nikt cię nie widzi, a rani cię tylko [bold]impuls elektromagnetyczny[/bold]. Tam, gdzie kable są [bold]odsłonięte[/bold], można cię zobaczyć i uderzyć.
+  - Żywisz się prądem. W martwym kablu słabniesz, a gdy ktoś przetnie kabel pod tobą, [bold]zginiesz w dwie sekundy[/bold]. Do pełna wyleczysz się tylko w maszynie: w APC, podstacji albo SMES-ie.
+  - Zatrzymaj się w APC, a po [bold]20 sekundach[/bold] je przejmiesz. Zmieścisz wtedy więcej energii i kupisz coś w [italic]Menu zdolności[/italic].
+  - Siedząc w przejętym APC, sterujesz maszynami, które ono zasila, tak jak [bold]SI stacji[/bold]. Otwierasz i ryglujesz drzwi, używasz konsol, patrzysz przez kamery i mówisz przez interkomy. Bez interkomu ludzie słyszą tylko trzaski, ale [italic]Demoniczny szept[/italic] trafia wprost do czyjejś głowy.
+  - Baterie maszyn wysysasz sam z siebie. Podstacje i SMES-y dają dziesięć razy więcej niż APC. Puste APC gasi światła i ściąga inżynierów, więc czasem lepiej [italic]wyłączyć wysysanie[/italic].
+  - Mocniejsze zdolności na kilka lub kilkanaście sekund cię [bold]odsłaniają[/bold], nawet w ukryciu.
+  - Kto cię dotknie, tego [bold]porazi prąd[/bold]. Chronią przed tym izolowane rękawice, dopóki nie kupisz silnych wstrząsów.
+  - [italic]Samopodtrzymanie[/italic] pozwala wyjść z kabli na podłogę. Pełzniesz wtedy powoli, na widoku i tracisz zdrowie.
+
+  Załoga może się bronić. [color=#3cff00]Skaner T-Ray[/color] pokazuje demona pod podłogą i w ścianach, a przejęte APC [bold]brzęczy i iskrzy[/bold], gdy się mu przyjrzeć. Żeby je odzyskać, trzeba je [color=#3cff00]rozebrać[/color] i postawić od nowa. Najlepszą bronią jest [color=#3cff00]impuls elektromagnetyczny[/color], bo trafia także ukrytego demona. Można też przeciąć kabel, w którym siedzi, albo odsłonić kable i go zbić, najlepiej w izolowanych rękawicach. Przeciążana maszyna nie wybuchnie, jeśli w pięć sekund straci zasilanie. Ginąc, demon wywołuje impuls, tym większy, im więcej prądu nazbierał, i zostawia [color=#ffd65c]pulsujący rozrusznik[/color]. Ktoś, komu lekarz wszczepi go zamiast serca, nie boi się prądu i sam ładuje baterie, które nosi.
+
   # Goblin
 
   <Box>

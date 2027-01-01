@@ -1,0 +1,388 @@
+- type: currency
+  id: PulseDemonApc
+  displayName: store-currency-display-pulse-demon-apc
+  canWithdraw: false
+
+- type: storeCategory
+  id: PulseDemonAbilities
+  name: store-category-pulse-demon-abilities
+  priority: 0
+
+- type: storeCategory
+  id: PulseDemonAbilityUpgrades
+  name: store-category-pulse-demon-ability-upgrades
+  priority: 1
+
+- type: storeCategory
+  id: PulseDemonBody
+  name: store-category-pulse-demon-body
+  priority: 2
+
+- type: listing
+  id: PulseDemonCableHop
+  name: store-pulse-demon-cable-hop-name
+  description: store-pulse-demon-cable-hop-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: cable_hop
+  productAction: ActionPulseDemonCableHop
+  cost:
+    PulseDemonApc: 2
+  categories:
+  - PulseDemonAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: PulseDemonEmag
+  name: store-pulse-demon-emag-name
+  description: store-pulse-demon-emag-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: emag
+  productAction: ActionPulseDemonEmag
+  cost:
+    PulseDemonApc: 2
+  categories:
+  - PulseDemonAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: PulseDemonEmp
+  name: store-pulse-demon-emp-name
+  description: store-pulse-demon-emp-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: emp
+  productAction: ActionPulseDemonEmp
+  cost:
+    PulseDemonApc: 2
+  categories:
+  - PulseDemonAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: PulseDemonOverload
+  name: store-pulse-demon-overload-name
+  description: store-pulse-demon-overload-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: overload
+  productAction: ActionPulseDemonOverload
+  cost:
+    PulseDemonApc: 4
+  categories:
+  - PulseDemonAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: PulseDemonRemoteHijack
+  name: store-pulse-demon-remote-hijack-name
+  description: store-pulse-demon-remote-hijack-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: remote_hijack
+  productAction: ActionPulseDemonRemoteHijack
+  cost:
+    PulseDemonApc: 1
+  categories:
+  - PulseDemonAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: PulseDemonRemoteDrain
+  name: store-pulse-demon-remote-drain-name
+  description: store-pulse-demon-remote-drain-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: remote_drain
+  productAction: ActionPulseDemonRemoteDrain
+  cost:
+    PulseDemonApc: 1
+  categories:
+  - PulseDemonAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: PulseDemonToggleStrongShocks
+  name: store-pulse-demon-strong-shocks-name
+  description: store-pulse-demon-strong-shocks-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: strong_shocks
+  productAction: ActionPulseDemonToggleStrongShocks
+  cost:
+    PulseDemonApc: 2
+  categories:
+  - PulseDemonAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: PulseDemonCableHopUpgrade
+  name: store-pulse-demon-cable-hop-upgrade-name
+  description: store-pulse-demon-cable-hop-upgrade-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: cable_hop
+  productEvent: !type:PulseDemonAbilityUpgradeEvent
+    action: ActionPulseDemonCableHop
+  raiseProductEventOnUser: true
+  cost:
+    PulseDemonApc: 1
+  categories:
+  - PulseDemonAbilityUpgrades
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 4
+  - !type:BuyBeforeCondition
+    whitelist:
+    - PulseDemonCableHop
+
+- type: listing
+  id: PulseDemonEmagUpgrade
+  name: store-pulse-demon-emag-upgrade-name
+  description: store-pulse-demon-emag-upgrade-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: emag
+  productEvent: !type:PulseDemonAbilityUpgradeEvent
+    action: ActionPulseDemonEmag
+  raiseProductEventOnUser: true
+  cost:
+    PulseDemonApc: 1
+  categories:
+  - PulseDemonAbilityUpgrades
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 4
+  - !type:BuyBeforeCondition
+    whitelist:
+    - PulseDemonEmag
+
+- type: listing
+  id: PulseDemonEmpUpgrade
+  name: store-pulse-demon-emp-upgrade-name
+  description: store-pulse-demon-emp-upgrade-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: emp
+  productEvent: !type:PulseDemonAbilityUpgradeEvent
+    action: ActionPulseDemonEmp
+  raiseProductEventOnUser: true
+  cost:
+    PulseDemonApc: 1
+  categories:
+  - PulseDemonAbilityUpgrades
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 4
+  - !type:BuyBeforeCondition
+    whitelist:
+    - PulseDemonEmp
+
+- type: listing
+  id: PulseDemonOverloadUpgrade
+  name: store-pulse-demon-overload-upgrade-name
+  description: store-pulse-demon-overload-upgrade-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: overload
+  productEvent: !type:PulseDemonAbilityUpgradeEvent
+    action: ActionPulseDemonOverload
+  raiseProductEventOnUser: true
+  cost:
+    PulseDemonApc: 2
+  categories:
+  - PulseDemonAbilityUpgrades
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 4
+  - !type:BuyBeforeCondition
+    whitelist:
+    - PulseDemonOverload
+
+- type: listing
+  id: PulseDemonRemoteDrainUpgrade
+  name: store-pulse-demon-remote-drain-upgrade-name
+  description: store-pulse-demon-remote-drain-upgrade-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: remote_drain
+  productEvent: !type:PulseDemonAbilityUpgradeEvent
+    action: ActionPulseDemonRemoteDrain
+  raiseProductEventOnUser: true
+  cost:
+    PulseDemonApc: 1
+  categories:
+  - PulseDemonAbilityUpgrades
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 4
+  - !type:BuyBeforeCondition
+    whitelist:
+    - PulseDemonRemoteDrain
+
+- type: listing
+  id: PulseDemonHijackSpeed
+  name: store-pulse-demon-hijack-speed-name
+  description: store-pulse-demon-hijack-speed-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: remote_hijack
+  productEvent: !type:PulseDemonBodyUpgradeEvent
+    upgrade: HijackSpeed
+    amount: 3
+  raiseProductEventOnUser: true
+  cost:
+    PulseDemonApc: 1
+  categories:
+  - PulseDemonBody
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 5
+
+- type: listing
+  id: PulseDemonDrainBody
+  name: store-pulse-demon-drain-name
+  description: store-pulse-demon-drain-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: drain
+  productEvent: !type:PulseDemonBodyUpgradeEvent
+    upgrade: Drain
+    amount: 10000
+  raiseProductEventOnUser: true
+  cost:
+    PulseDemonApc: 1
+  categories:
+  - PulseDemonBody
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 4
+
+- type: listing
+  id: PulseDemonMaxHealth
+  name: store-pulse-demon-max-health-name
+  description: store-pulse-demon-max-health-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: strong_shocks
+  productEvent: !type:PulseDemonBodyUpgradeEvent
+    upgrade: MaxHealth
+    amount: 1.5
+  raiseProductEventOnUser: true
+  cost:
+    PulseDemonApc: 1
+  categories:
+  - PulseDemonBody
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 3
+
+- type: listing
+  id: PulseDemonRegeneration
+  name: store-pulse-demon-regeneration-name
+  description: store-pulse-demon-regeneration-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: shop
+  productEvent: !type:PulseDemonBodyUpgradeEvent
+    upgrade: Regeneration
+    amount: 2
+  raiseProductEventOnUser: true
+  cost:
+    PulseDemonApc: 1
+  categories:
+  - PulseDemonBody
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 4
+
+- type: listing
+  id: PulseDemonEndurance
+  name: store-pulse-demon-endurance-name
+  description: store-pulse-demon-endurance-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: overload
+  productEvent: !type:PulseDemonBodyUpgradeEvent
+    upgrade: Endurance
+    amount: 1
+  raiseProductEventOnUser: true
+  cost:
+    PulseDemonApc: 1
+  categories:
+  - PulseDemonBody
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 5
+
+- type: listing
+  id: PulseDemonCableCharge
+  name: store-pulse-demon-cable-charge-name
+  description: store-pulse-demon-cable-charge-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: cable_hop
+  productEvent: !type:PulseDemonBodyUpgradeEvent
+    upgrade: CableCharge
+    amount: 2000
+  raiseProductEventOnUser: true
+  cost:
+    PulseDemonApc: 1
+  categories:
+  - PulseDemonBody
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 3
+
+- type: listing
+  id: PulseDemonCapacity
+  name: store-pulse-demon-capacity-name
+  description: store-pulse-demon-capacity-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: remote_drain
+  productEvent: !type:PulseDemonBodyUpgradeEvent
+    upgrade: Capacity
+    amount: 100000
+  raiseProductEventOnUser: true
+  cost:
+    PulseDemonApc: 1
+  categories:
+  - PulseDemonBody
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 5
+
+- type: listing
+  id: PulseDemonOffCableSpeed
+  name: store-pulse-demon-off-cable-speed-name
+  description: store-pulse-demon-off-cable-speed-desc
+  icon:
+    sprite: _Polonium/Interface/Actions/pulse_demon.rsi
+    state: self_sustain
+  productEvent: !type:PulseDemonBodyUpgradeEvent
+    upgrade: OffCableSpeed
+    amount: 0.8
+  raiseProductEventOnUser: true
+  cost:
+    PulseDemonApc: 1
+  categories:
+  - PulseDemonBody
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 3

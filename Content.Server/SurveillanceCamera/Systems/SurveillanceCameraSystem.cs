@@ -319,7 +319,7 @@ public sealed partial class SurveillanceCameraSystem : SharedSurveillanceCameraS
         if (!Resolve(camera, ref component))
             return;
 
-        if (Resolve(player, ref actor))
+        if (Resolve(player, ref actor, false)) // Polonium: whoever was watching may have lost its player
             _viewSubscriberSystem.RemoveViewSubscriber(camera, actor.PlayerSession);
 
         component.ActivePvsViewers.Remove(player);

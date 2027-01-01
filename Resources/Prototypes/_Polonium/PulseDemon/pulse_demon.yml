@@ -1,0 +1,136 @@
+- type: entity
+  parent: [ Incorporeal, BaseMob ]
+  id: MobPulseDemon
+  name: pulse demon
+  description: A living surge of electricity with a grinning face. The cables around it are crackling.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Mobs/PulseDemon/pulse_demon.rsi
+    layers:
+    - state: pulse_demon
+      shader: unshaded
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.3
+        density: 15
+        layer:
+        - MobLayer
+      shock:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 0
+        hard: false
+        mask:
+        - MobLayer
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 6
+  - type: PulseDemon
+    voiceSound:
+      collection: PoloniumPulseDemonVoice
+      params:
+        volume: -4
+        variation: 0.1
+    wailSound:
+      collection: PoloniumPulseDemonWail
+    zapSound:
+      path: /Audio/_Polonium/Effects/PulseDemon/zap.ogg
+      params:
+        volume: -4
+        variation: 0.1
+  - type: PowerConsumer
+    drawRate: 500 # an APC gives this at once, more would dim every room the demon passes
+  - type: Emag
+    emagType: All
+  - type: Insulated
+    coefficient: 0
+  - type: Damageable
+    damageModifierSet: PulseDemon
+  - type: Injurable
+    damageContainer: Silicon
+  - type: MobState
+    allowedStates:
+    - Alive
+    - Dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      50: Dead
+  - type: Eye
+    drawFov: false
+  - type: ContentEye
+    maxZoom: 1.2, 1.2
+  - type: Visibility
+  - type: PointLight
+    color: "#ffd65c"
+    radius: 1.5
+    softness: 1
+  - type: ComplexInteraction
+  - type: IgnoreUIRange
+  - type: Access
+    groups:
+    - AllAccess
+  - type: UserInterface
+    interfaces:
+      enum.StoreUiKey.Key:
+        type: StoreBoundUserInterface
+  - type: Store
+    categories:
+    - PulseDemonAbilities
+    - PulseDemonAbilityUpgrades
+    - PulseDemonBody
+    currencyWhitelist:
+    - PulseDemonApc
+  - type: ActionGrant
+    actions:
+    - ActionPulseDemonShop
+    - ActionPulseDemonToggleDrain
+    - ActionPulseDemonToggleSelfSustain
+    - ActionPulseDemonCamera
+    - ActionPulseDemonWhisper
+  - type: Speech
+  - type: NoSlip
+  - type: GuideHelp
+    guides:
+    - MinorAntagonists
+  - type: Tag
+    tags:
+    - SlowImmune
+    - KnockdownImmune
+
+- type: damageModifierSet
+  id: PulseDemon
+  coefficients:
+    Blunt: 0.25
+    Slash: 0.25
+    Piercing: 0.25
+    Heat: 0.5
+    Shock: 0.5
+
+- type: entity
+  parent: OrganHumanHeart
+  id: OrganPulsePacemaker
+  name: pulsing pacemaker
+  description: A heart that beats fifty times a second. Whoever carries it inside isn't shocked by electricity, and the batteries on them charge by themselves.
+  components:
+  - type: Sprite
+    color: "#ffe066"
+  - type: PulsePacemaker
+
+- type: soundCollection
+  id: PoloniumPulseDemonVoice
+  files:
+  - /Audio/_Polonium/Effects/PulseDemon/voice1.ogg
+  - /Audio/_Polonium/Effects/PulseDemon/voice2.ogg
+  - /Audio/_Polonium/Effects/PulseDemon/voice3.ogg
+
+- type: soundCollection
+  id: PoloniumPulseDemonWail
+  files:
+  - /Audio/_Polonium/Effects/PulseDemon/wail1.ogg
+  - /Audio/_Polonium/Effects/PulseDemon/wail2.ogg
+  - /Audio/_Polonium/Effects/PulseDemon/wail3.ogg

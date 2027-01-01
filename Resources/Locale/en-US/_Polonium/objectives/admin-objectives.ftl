@@ -77,3 +77,5 @@ admin-objectives-name-WizardPolymorphCountObjective = Polymorph several people
 admin-objectives-name-WizardPolymorphHeadObjective = Polymorph a head
 admin-objectives-name-WizardPolymorphTargetObjective = Polymorph a random person
 admin-objectives-name-WizardSlipperyCountObjective = Make several people slippery
+admin-objectives-name-PulseDemonHijackObjective = Hijack APCs (pulse demon)
+admin-objectives-name-PulseDemonDrainObjective = Drain energy (pulse demon)

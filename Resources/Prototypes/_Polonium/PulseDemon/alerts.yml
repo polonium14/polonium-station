@@ -1,0 +1,46 @@
+- type: alert
+  id: PulseDemonCharge
+  icons:
+  - sprite: /Textures/Interface/Alerts/battery.rsi
+    state: battery10
+  alertViewEntity: AlertPulseDemonChargeSpriteView
+  name: alerts-pulse-demon-charge-name
+  description: alerts-pulse-demon-charge-desc
+
+- type: alert
+  id: PulseDemonNoPower
+  icons:
+  - sprite: /Textures/_Polonium/Interface/Alerts/pulse_demon.rsi
+    state: no_power
+  name: alerts-pulse-demon-no-power-name
+  description: alerts-pulse-demon-no-power-desc
+
+- type: alert
+  id: PulseDemonNoRegen
+  icons:
+  - sprite: /Textures/_Polonium/Interface/Alerts/pulse_demon.rsi
+    state: no_regen
+  name: alerts-pulse-demon-no-regen-name
+  description: alerts-pulse-demon-no-regen-desc
+
+- type: entity
+  id: AlertPulseDemonChargeSpriteView
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: GenericCounterAlert
+    centerGlyph: false
+    hideLeadingZeroes: false
+  - type: Sprite
+    sprite: /Textures/Interface/Alerts/chemicals_counter.rsi
+    layers:
+    - map: [ "enum.AlertVisualLayers.Base" ]
+      sprite: /Textures/Interface/Alerts/battery.rsi
+      state: battery10
+    - map: [ "1" ]
+      offset: 0.4375, 0.59375
+    - map: [ "10" ]
+      offset: 0.3125, 0.59375
+    - map: [ "100" ]
+      offset: 0.1875, 0.59375
+    - map: [ "1000" ]
+      offset: 0.0625, 0.59375

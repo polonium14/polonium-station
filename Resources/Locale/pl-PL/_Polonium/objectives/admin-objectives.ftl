@@ -82,3 +82,5 @@ admin-objectives-name-WizardPolymorphCountObjective = Zamień kilka osób w zwie
 admin-objectives-name-WizardPolymorphHeadObjective = Zamień szefa w zwierzę
 admin-objectives-name-WizardPolymorphTargetObjective = Zamień losową osobę w zwierzę
 admin-objectives-name-WizardSlipperyCountObjective = Rzuć „Śliską sprawę” na kilka osób
+admin-objectives-name-PulseDemonHijackObjective = Przejmij APC (demon impulsu)
+admin-objectives-name-PulseDemonDrainObjective = Wyssij energię (demon impulsu)
