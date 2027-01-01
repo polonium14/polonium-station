@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Taken from tgstation (tgui adventure images by AnturK) at https://github.com/tgstation/tgstation/pull/57851",
+  "size": {
+    "x": 200,
+    "y": 100
+  },
+  "states": [
+    {
+      "name": "default"
+    },
+    {
+      "name": "signal_lost"
+    },
+    {
+      "name": "trade"
+    }
+  ]
+}

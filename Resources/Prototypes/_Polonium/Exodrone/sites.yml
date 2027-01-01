@@ -1,0 +1,171 @@
+# Ported from tgstation, Polish version from AquilaStation.
+
+- type: exodroneSite
+  id: RefuelingStation
+  name: exodrone-site-refueling-station
+  description: exodrone-site-refueling-station-description
+  traits:
+  - Ruins
+  - Technology
+  - Station
+  bands:
+    Technology: 1
+
+- type: exodroneSite
+  id: TradingStation
+  name: exodrone-site-trading-station
+  description: exodrone-site-trading-station-description
+  names: ExodroneTradingStations
+  traits:
+  - Technology
+  - Station
+  - Habitable
+  - Civilized
+  bands:
+    Technology: 1
+    Life: 1
+  fluff: ExodroneFluffTrading
+
+- type: exodroneSite
+  id: CargoWreck
+  name: exodrone-site-cargo-wreck
+  description: exodrone-site-cargo-wreck-description
+  traits:
+  - Ship
+  - Technology
+  bands:
+    Technology: 1
+    Density: 1
+
+- type: exodroneSite
+  id: AlienSpaceship
+  name: exodrone-site-alien-spaceship
+  description: exodrone-site-alien-spaceship-description
+  traits:
+  - Ship
+  - Habitable
+  - Alien
+  bands:
+    Technology: 1
+    Radiation: 1
+
+# Uncharted planets are as common as any other site when counted together.
+- type: exodroneSite
+  id: BarrenPlanet
+  name: exodrone-site-barren-planet
+  description: exodrone-site-barren-planet-description
+  traits:
+  - Surface
+  bands:
+    Life: 3
+  weight: 0.33
+
+- type: exodroneSite
+  id: JunglePlanet
+  name: exodrone-site-jungle-planet
+  description: exodrone-site-jungle-planet-description
+  traits:
+  - Surface
+  - Habitable
+  bands:
+    Life: 3
+  weight: 0.33
+
+- type: exodroneSite
+  id: RobotMoon
+  name: exodrone-site-robot-moon
+  description: exodrone-site-robot-moon-description
+  traits:
+  - Surface
+  - Habitable
+  - Civilized
+  - Technology
+  bands:
+    Life: 3
+  weight: 0.33
+
+- type: exodroneSite
+  id: AlienRuins
+  name: exodrone-site-alien-ruins
+  description: exodrone-site-alien-ruins-description
+  traits:
+  - Habitable
+  - Surface
+  - Alien
+  - Ruins
+  fluff: ExodroneFluffRuins
+
+- type: exodroneSite
+  id: AsteroidBelt
+  name: exodrone-site-asteroid-belt
+  description: exodrone-site-asteroid-belt-description
+  traits:
+  - Surface
+  fluff: ExodroneFluffSpace
+
+- type: exodroneSite
+  id: SpaceMine
+  name: exodrone-site-space-mine
+  description: exodrone-site-space-mine-description
+  traits:
+  - Ruins
+  - Habitable
+  - Surface
+  bands:
+    Plasma: 3
+  fluff: ExodroneFluffRuins
+
+- type: exodroneSite
+  id: Junkyard
+  name: exodrone-site-junkyard
+  description: exodrone-site-junkyard-description
+  traits:
+  - Technology
+  - Space
+  bands:
+    Density: 3
+  fluff: ExodroneFluffSpace
+
+# Datasets
+
+- type: localizedDataset
+  id: ExodroneNames
+  values:
+    prefix: exodrone-name-
+    count: 12
+
+- type: localizedDataset
+  id: ExodroneTradingStations
+  values:
+    prefix: exodrone-trading-station-
+    count: 7
+
+- type: localizedDataset
+  id: ExodroneFauna
+  values:
+    prefix: exodrone-fauna-
+    count: 4
+
+- type: localizedDataset
+  id: ExodroneFluffGeneric
+  values:
+    prefix: exodrone-fluff-generic-
+    count: 3
+
+- type: localizedDataset
+  id: ExodroneFluffSpace
+  values:
+    prefix: exodrone-fluff-space-
+    count: 2
+
+- type: localizedDataset
+  id: ExodroneFluffTrading
+  values:
+    prefix: exodrone-fluff-trading-
+    count: 3
+
+- type: localizedDataset
+  id: ExodroneFluffRuins
+  values:
+    prefix: exodrone-fluff-ruins-
+    count: 3

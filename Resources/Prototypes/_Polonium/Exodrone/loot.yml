@@ -1,0 +1,96 @@
+# Ported from tgstation and AquilaStation. Items missing here are replaced with similar ones.
+
+- type: entityTable
+  id: ExodroneLootMaintenance
+  table: !type:GroupSelector
+    children:
+    - !type:NestedSelector
+      tableId: MaintFluffTable
+      weight: 3
+    - !type:NestedSelector
+      tableId: MaintToolsTable
+      weight: 3
+    - !type:NestedSelector
+      tableId: MaintWeaponTable
+      weight: 1
+
+# Contracts that the station does not have yet, or cash if it has them all.
+- type: entityTable
+  id: ExodroneLootTradeContract
+  table: !type:GroupSelector
+    children:
+    - id: ExodroneTradeChipScrapyard
+      conditions:
+      - !type:ExodroneMarketCondition
+        markets: [ ExodroneScrapyard ]
+        invert: true
+    - id: ExodroneTradeChipCatering
+      conditions:
+      - !type:ExodroneMarketCondition
+        markets: [ ExodroneCatering ]
+        invert: true
+    - id: ExodroneTradeChipShrubbery
+      conditions:
+      - !type:ExodroneMarketCondition
+        markets: [ ExodroneShrubbery ]
+        invert: true
+    - !type:NestedSelector
+      tableId: ExodroneLootCash
+      conditions:
+      - !type:ExodroneMarketCondition
+        markets: [ ExodroneScrapyard, ExodroneCatering, ExodroneShrubbery ]
+
+- type: entityTable
+  id: ExodroneLootCash
+  table: !type:GroupSelector
+    children:
+    - id: ExodroneAntique
+    - id: SpaceCash1000
+      weight: 2
+    - id: SpaceCash500
+
+- type: entityTable
+  id: ExodroneLootDrugs
+  table: !type:GroupSelector
+    children:
+    - id: ExodronePillCanisterHappiness
+    - id: ExodronePillCanisterMindbreaker
+    - id: ExodronePillCanisterEphedrine
+    - id: PillCanisterHyronalin
+
+- type: entityTable
+  id: ExodroneLootWeapons
+  table: !type:GroupSelector
+    children:
+    - id: WeaponLaserGun
+    - id: Stunbaton
+
+- type: entityTable
+  id: ExodroneLootResearch
+  table: !type:GroupSelector
+    children:
+    - id: ComplexXenoArtifactItem
+
+- type: entityTable
+  id: ExodroneLootUnique
+  table: !type:GroupSelector
+    children:
+    - id: SpectralLocator
+    - id: ClothingEyesGlassesGar
+    - id: MiningDrillDiamond
+
+- type: entityTable
+  id: ExodroneLootFungi
+  table: !type:GroupSelector
+    children:
+    - id: ChanterelleSeeds
+    - id: FlyAmanitaSeeds
+    - id: TowercapSeeds
+
+- type: entityTable
+  id: ExodroneLootCards
+  table: !type:GroupSelector
+    children:
+    - id: CardBoxBlack
+    - id: CardBoxNanotrasen
+    - id: CardBoxSyndicate

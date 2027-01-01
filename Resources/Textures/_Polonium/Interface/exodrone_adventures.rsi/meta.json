@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation (strings/exoadventures) at https://github.com/tgstation/tgstation. Illustrations by the authors of the adventures: britain_replica by Armhulen, quantum_fizzics by EOBGames, space_yacht by Kinnebian, robots_wingman by Lucky Luther, space_tree by an unnamed author.",
+  "size": {
+    "x": 200,
+    "y": 100
+  },
+  "states": [
+    {
+      "name": "britain_replica_british_courtroom_start"
+    },
+    {
+      "name": "britain_replica_deciphering_transmission"
+    },
+    {
+      "name": "britain_replica_landed_kinda"
+    },
+    {
+      "name": "britain_replica_looking_at_the_surface"
+    },
+    {
+      "name": "britain_replica_not_actually_space_jail_just_normal_jail"
+    },
+    {
+      "name": "britain_replica_orbital_descent"
+    },
+    {
+      "name": "britain_replica_robo_brits"
+    },
+    {
+      "name": "britain_replica_scanning_from_orbit"
+    },
+    {
+      "name": "britain_replica_sweet_sweet_freedom"
+    },
+    {
+      "name": "britain_replica_tractor_beam"
+    },
+    {
+      "name": "quantum_fizzics_it_s_stuck"
+    },
+    {
+      "name": "quantum_fizzics_lost_wallet"
+    },
+    {
+      "name": "quantum_fizzics_start"
+    },
+    {
+      "name": "robots_wingman_date_start"
+    },
+    {
+      "name": "robots_wingman_first_contact"
+    },
+    {
+      "name": "robots_wingman_love_birds"
+    },
+    {
+      "name": "space_tree_background_analysis"
+    },
+    {
+      "name": "space_tree_its_not_you"
+    },
+    {
+      "name": "space_tree_sample_taken"
+    },
+    {
+      "name": "space_tree_the_christmas_party"
+    },
+    {
+      "name": "space_tree_tree_start"
+    },
+    {
+      "name": "space_yacht_a_yacht_in_space"
+    },
+    {
+      "name": "space_yacht_drugs_and_cash"
+    },
+    {
+      "name": "space_yacht_looks_like_the_doors_are_sealed_shut"
+    },
+    {
+      "name": "space_yacht_the_atmospherics_scan"
+    },
+    {
+      "name": "space_yacht_you_fall_down"
+    },
+    {
+      "name": "space_yacht_you_wrecked_yourself"
+    }
+  ]
+}

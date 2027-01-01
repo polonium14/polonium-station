@@ -1,0 +1,548 @@
+# Ported from tgstation, Polish version from AquilaStation.
+
+- type: exodroneEncounter
+  id: SpaceCarp
+  name: exodrone-encounter-space-carp
+  deepScan: exodrone-encounter-space-carp-deep-scan
+  requiredTraits:
+  - Space
+  excludedTraits:
+  - Civilized
+  encounter: !type:ExodroneDangerEncounter
+    tool: Laser
+    description: exodrone-encounter-space-carp-description
+    toolDescription: exodrone-encounter-space-carp-tool-description
+    noToolDescription: exodrone-encounter-space-carp-no-tool-description
+    toolAction: exodrone-encounter-space-carp-tool-action
+    noToolAction: exodrone-encounter-space-carp-no-tool-action
+    avoidedLog: exodrone-encounter-space-carp-avoided-log
+
+- type: exodroneEncounter
+  id: SurfaceCarp
+  name: exodrone-encounter-surface-carp
+  deepScan: exodrone-encounter-surface-carp-deep-scan
+  requiredTraits:
+  - Surface
+  excludedTraits:
+  - Civilized
+  encounter: !type:ExodroneDangerEncounter
+    tool: Laser
+    description: exodrone-encounter-surface-carp-description
+    toolDescription: exodrone-encounter-surface-carp-tool-description
+    noToolDescription: exodrone-encounter-surface-carp-no-tool-description
+    toolAction: exodrone-encounter-surface-carp-tool-action
+    noToolAction: exodrone-encounter-surface-carp-no-tool-action
+    avoidedLog: exodrone-encounter-surface-carp-avoided-log
+
+- type: exodroneEncounter
+  id: Assistant
+  name: exodrone-encounter-assistant
+  deepScan: exodrone-encounter-assistant-deep-scan
+  requiredTraits:
+  - Station
+  encounter: !type:ExodroneDangerEncounter
+    tool: Laser
+    description: exodrone-encounter-assistant-description
+    toolDescription: exodrone-encounter-assistant-tool-description
+    noToolDescription: exodrone-encounter-assistant-no-tool-description
+    toolAction: exodrone-encounter-assistant-tool-action
+    noToolAction: exodrone-encounter-assistant-no-tool-action
+    avoidedLog: exodrone-encounter-assistant-avoided-log
+
+- type: exodroneEncounter
+  id: Collapse
+  name: exodrone-encounter-collapse
+  deepScan: exodrone-encounter-collapse-deep-scan
+  requiredTraits:
+  - Ruins
+  encounter: !type:ExodroneDangerEncounter
+    tool: Drill
+    description: exodrone-encounter-collapse-description
+    toolDescription: exodrone-encounter-collapse-tool-description
+    noToolDescription: exodrone-encounter-collapse-no-tool-description
+    toolAction: exodrone-encounter-collapse-tool-action
+    noToolAction: exodrone-encounter-collapse-no-tool-action
+    avoidedLog: exodrone-encounter-collapse-avoided-log
+
+- type: exodroneEncounter
+  id: LooseWires
+  name: exodrone-encounter-loose-wires
+  deepScan: exodrone-encounter-loose-wires-deep-scan
+  requiredTraits:
+  - Technology
+  encounter: !type:ExodroneDangerEncounter
+    tool: Multitool
+    description: exodrone-encounter-loose-wires-description
+    toolDescription: exodrone-encounter-loose-wires-tool-description
+    noToolDescription: exodrone-encounter-loose-wires-no-tool-description
+    toolAction: exodrone-encounter-loose-wires-tool-action
+    noToolAction: exodrone-encounter-loose-wires-no-tool-action
+    avoidedLog: exodrone-encounter-loose-wires-avoided-log
+
+- type: exodroneEncounter
+  id: CosmicRays
+  name: exodrone-encounter-cosmic-rays
+  deepScan: exodrone-encounter-cosmic-rays-deep-scan
+  requiredTraits:
+  - Surface
+  encounter: !type:ExodroneDangerEncounter
+    tool: Multitool
+    description: exodrone-encounter-cosmic-rays-description
+    toolDescription: exodrone-encounter-cosmic-rays-tool-description
+    noToolDescription: exodrone-encounter-cosmic-rays-no-tool-description
+    toolAction: exodrone-encounter-cosmic-rays-tool-action
+    noToolAction: exodrone-encounter-cosmic-rays-no-tool-action
+    avoidedLog: exodrone-encounter-cosmic-rays-avoided-log
+
+- type: exodroneEncounter
+  id: AlienSentry
+  name: exodrone-encounter-alien-sentry
+  deepScan: exodrone-encounter-alien-sentry-deep-scan
+  requiredTraits:
+  - Alien
+  encounter: !type:ExodroneDangerEncounter
+    tool: Translator
+    description: exodrone-encounter-alien-sentry-description
+    toolDescription: exodrone-encounter-alien-sentry-tool-description
+    noToolDescription: exodrone-encounter-alien-sentry-no-tool-description
+    toolAction: exodrone-encounter-alien-sentry-tool-action
+    noToolAction: exodrone-encounter-alien-sentry-no-tool-action
+    avoidedLog: exodrone-encounter-alien-sentry-avoided-log
+
+- type: exodroneEncounter
+  id: Beast
+  name: exodrone-encounter-beast
+  deepScan: exodrone-encounter-beast-deep-scan
+  requiredTraits:
+  - Habitable
+  excludedTraits:
+  - Civilized
+  encounter: !type:ExodroneDangerEncounter
+    tool: Laser
+    names: ExodroneFauna
+    description: exodrone-encounter-beast-description
+    toolDescription: exodrone-encounter-beast-tool-description
+    noToolDescription: exodrone-encounter-beast-no-tool-description
+    toolAction: exodrone-encounter-beast-tool-action
+    noToolAction: exodrone-encounter-beast-no-tool-action
+    avoidedLog: exodrone-encounter-beast-avoided-log
+
+- type: exodroneEncounter
+  id: Radiation
+  name: exodrone-encounter-radiation
+  deepScan: exodrone-encounter-radiation-deep-scan
+  requiredTraits:
+  - Ship
+  encounter: !type:ExodroneDangerEncounter
+    tool: Multitool
+    description: exodrone-encounter-radiation-description
+    toolDescription: exodrone-encounter-radiation-tool-description
+    noToolDescription: exodrone-encounter-radiation-no-tool-description
+    toolAction: exodrone-encounter-radiation-tool-action
+    noToolAction: exodrone-encounter-radiation-no-tool-action
+    avoidedLog: exodrone-encounter-radiation-avoided-log
+
+- type: exodroneEncounter
+  id: ConcealedCache
+  name: exodrone-encounter-concealed-cache
+  bands:
+    Density: 1
+  encounter: !type:ExodroneResourceEncounter
+    tool: Welder
+    loot: !type:NestedSelector
+      tableId: ExodroneLootMaintenance
+    discoveryLog: exodrone-encounter-concealed-cache-discovery-log
+    description: exodrone-encounter-concealed-cache-description
+    toolDescription: exodrone-encounter-concealed-cache-tool-description
+    noToolDescription: exodrone-encounter-concealed-cache-no-tool-description
+    action: exodrone-encounter-concealed-cache-action
+    delayText: exodrone-encounter-concealed-cache-delay-text
+    successLog: exodrone-encounter-concealed-cache-success-log
+
+- type: exodroneEncounter
+  id: Remnants
+  name: exodrone-encounter-remnants
+  requiredTraits:
+  - Ruins
+  encounter: !type:ExodroneResourceEncounter
+    tool: Multitool
+    loot: !type:NestedSelector
+      tableId: ExodroneLootCash
+    discoveryLog: exodrone-encounter-remnants-discovery-log
+    description: exodrone-encounter-remnants-description
+    toolDescription: exodrone-encounter-remnants-tool-description
+    noToolDescription: exodrone-encounter-remnants-no-tool-description
+    action: exodrone-encounter-remnants-action
+    delayText: exodrone-encounter-remnants-delay-text
+    successLog: exodrone-encounter-remnants-success-log
+
+- type: exodroneEncounter
+  id: Gunfight
+  name: exodrone-encounter-gunfight
+  requiredTraits:
+  - Ruins
+  encounter: !type:ExodroneResourceEncounter
+    tool: Drill
+    loot: !type:NestedSelector
+      tableId: ExodroneLootWeapons
+    discoveryLog: exodrone-encounter-gunfight-discovery-log
+    description: exodrone-encounter-gunfight-description
+    toolDescription: exodrone-encounter-gunfight-tool-description
+    noToolDescription: exodrone-encounter-gunfight-no-tool-description
+    action: exodrone-encounter-gunfight-action
+    delayText: exodrone-encounter-gunfight-delay-text
+    successLog: exodrone-encounter-gunfight-success-log
+
+- type: exodroneEncounter
+  id: MaintenanceRoom
+  name: exodrone-encounter-maintenance-room
+  requiredTraits:
+  - Technology
+  - Station
+  encounter: !type:ExodroneResourceEncounter
+    tool: Multitool
+    loot: !type:NestedSelector
+      tableId: ExodroneLootMaintenance
+    amount: 3
+    discoveryLog: exodrone-encounter-maintenance-room-discovery-log
+    description: exodrone-encounter-maintenance-room-description
+    toolDescription: exodrone-encounter-maintenance-room-tool-description
+    noToolDescription: exodrone-encounter-maintenance-room-no-tool-description
+    action: exodrone-encounter-maintenance-room-action
+    delayText: exodrone-encounter-maintenance-room-delay-text
+    successLog: exodrone-encounter-maintenance-room-success-log
+
+- type: exodroneEncounter
+  id: StorageRoom
+  name: exodrone-encounter-storage-room
+  requiredTraits:
+  - Technology
+  - Station
+  encounter: !type:ExodroneResourceEncounter
+    tool: Translator
+    loot: !type:NestedSelector
+      tableId: ExodroneLootDrugs
+    discoveryLog: exodrone-encounter-storage-room-discovery-log
+    description: exodrone-encounter-storage-room-description
+    toolDescription: exodrone-encounter-storage-room-tool-description
+    noToolDescription: exodrone-encounter-storage-room-no-tool-description
+    action: exodrone-encounter-storage-room-action
+    delayText: exodrone-encounter-storage-room-delay-text
+    successLog: exodrone-encounter-storage-room-success-log
+
+- type: exodroneEncounter
+  id: AlienSarcophagus
+  name: exodrone-encounter-alien-sarcophagus
+  requiredTraits:
+  - Alien
+  bands:
+    Technology: 1
+    Radiation: 1
+  encounter: !type:ExodroneResourceEncounter
+    tool: Translator
+    loot:
+      id: EnergyScalpelAbductor
+    discoveryLog: exodrone-encounter-alien-sarcophagus-discovery-log
+    description: exodrone-encounter-alien-sarcophagus-description
+    toolDescription: exodrone-encounter-alien-sarcophagus-tool-description
+    noToolDescription: exodrone-encounter-alien-sarcophagus-no-tool-description
+    action: exodrone-encounter-alien-sarcophagus-action
+    delayText: exodrone-encounter-alien-sarcophagus-delay-text
+    successLog: exodrone-encounter-alien-sarcophagus-success-log
+
+- type: exodroneEncounter
+  id: AlienPod
+  name: exodrone-encounter-alien-pod
+  requiredTraits:
+  - Alien
+  bands:
+    Life: 1
+  encounter: !type:ExodroneResourceEncounter
+    tool: Laser
+    loot:
+      id: ExodronePetCarrier
+    discoveryLog: exodrone-encounter-alien-pod-discovery-log
+    description: exodrone-encounter-alien-pod-description
+    toolDescription: exodrone-encounter-alien-pod-tool-description
+    noToolDescription: exodrone-encounter-alien-pod-no-tool-description
+    action: exodrone-encounter-alien-pod-action
+    delayText: exodrone-encounter-alien-pod-delay-text
+    successLog: exodrone-encounter-alien-pod-success-log
+
+- type: exodroneEncounter
+  id: FuelStorage
+  name: exodrone-encounter-fuel-storage
+  requiredTraits:
+  - Ship
+  bands:
+    Plasma: 1
+  encounter: !type:ExodroneResourceEncounter
+    tool: Multitool
+    loot:
+      id: ExodroneFuelExotic
+    discoveryLog: exodrone-encounter-fuel-storage-discovery-log
+    description: exodrone-encounter-fuel-storage-description
+    toolDescription: exodrone-encounter-fuel-storage-tool-description
+    noToolDescription: exodrone-encounter-fuel-storage-no-tool-description
+    action: exodrone-encounter-fuel-storage-action
+    delayText: exodrone-encounter-fuel-storage-delay-text
+    successLog: exodrone-encounter-fuel-storage-success-log
+
+- type: exodroneEncounter
+  id: Navigation
+  name: exodrone-encounter-navigation
+  requiredTraits:
+  - Ship
+  encounter: !type:ExodroneResourceEncounter
+    tool: Translator
+    loot: !type:NestedSelector
+      tableId: ExodroneLootTradeContract
+    discoveryLog: exodrone-encounter-navigation-discovery-log
+    description: exodrone-encounter-navigation-description
+    toolDescription: exodrone-encounter-navigation-tool-description
+    noToolDescription: exodrone-encounter-navigation-no-tool-description
+    action: exodrone-encounter-navigation-action
+    delayText: exodrone-encounter-navigation-delay-text
+    successLog: exodrone-encounter-navigation-success-log
+
+- type: exodroneEncounter
+  id: Microbiome
+  name: exodrone-encounter-microbiome
+  requiredTraits:
+  - Habitable
+  encounter: !type:ExodroneResourceEncounter
+    tool: Laser
+    loot: !type:NestedSelector
+      tableId: ExodroneLootFungi
+    discoveryLog: exodrone-encounter-microbiome-discovery-log
+    description: exodrone-encounter-microbiome-description
+    toolDescription: exodrone-encounter-microbiome-tool-description
+    noToolDescription: exodrone-encounter-microbiome-no-tool-description
+    action: exodrone-encounter-microbiome-action
+    delayText: exodrone-encounter-microbiome-delay-text
+    successLog: exodrone-encounter-microbiome-success-log
+
+- type: exodroneEncounter
+  id: CardNerd
+  name: exodrone-encounter-card-nerd
+  requiredTraits:
+  - Habitable
+  bands:
+    Life: 1
+  encounter: !type:ExodroneResourceEncounter
+    tool: Translator
+    loot: !type:NestedSelector
+      tableId: ExodroneLootCards
+    discoveryLog: exodrone-encounter-card-nerd-discovery-log
+    description: exodrone-encounter-card-nerd-description
+    toolDescription: exodrone-encounter-card-nerd-tool-description
+    noToolDescription: exodrone-encounter-card-nerd-no-tool-description
+    action: exodrone-encounter-card-nerd-action
+    delayText: exodrone-encounter-card-nerd-delay-text
+    successLog: exodrone-encounter-card-nerd-success-log
+
+- type: exodroneEncounter
+  id: CommsSatellite
+  name: exodrone-encounter-comms-satellite
+  requiredTraits:
+  - Space
+  encounter: !type:ExodroneResourceEncounter
+    tool: Multitool
+    loot:
+      id: EncryptionKeyStationMaster
+    discoveryLog: exodrone-encounter-comms-satellite-discovery-log
+    description: exodrone-encounter-comms-satellite-description
+    toolDescription: exodrone-encounter-comms-satellite-tool-description
+    noToolDescription: exodrone-encounter-comms-satellite-no-tool-description
+    action: exodrone-encounter-comms-satellite-action
+    delayText: exodrone-encounter-comms-satellite-delay-text
+    successLog: exodrone-encounter-comms-satellite-success-log
+
+- type: exodroneEncounter
+  id: WeldedLocker
+  name: exodrone-encounter-welded-locker
+  requiredTraits:
+  - Space
+  encounter: !type:ExodroneResourceEncounter
+    tool: Welder
+    loot:
+      id: OrganSkeletonPersonHead
+    discoveryLog: exodrone-encounter-welded-locker-discovery-log
+    description: exodrone-encounter-welded-locker-description
+    toolDescription: exodrone-encounter-welded-locker-tool-description
+    noToolDescription: exodrone-encounter-welded-locker-no-tool-description
+    action: exodrone-encounter-welded-locker-action
+    delayText: exodrone-encounter-welded-locker-delay-text
+    successLog: exodrone-encounter-welded-locker-success-log
+
+- type: exodroneEncounter
+  id: PlasmaDeposit
+  name: exodrone-encounter-plasma-deposit
+  requiredTraits:
+  - Surface
+  bands:
+    Plasma: 3
+  encounter: !type:ExodroneResourceEncounter
+    tool: Drill
+    loot:
+      id: SheetPlasma
+    discoveryLog: exodrone-encounter-plasma-deposit-discovery-log
+    description: exodrone-encounter-plasma-deposit-description
+    toolDescription: exodrone-encounter-plasma-deposit-tool-description
+    noToolDescription: exodrone-encounter-plasma-deposit-no-tool-description
+    action: exodrone-encounter-plasma-deposit-action
+    delayText: exodrone-encounter-plasma-deposit-delay-text
+    successLog: exodrone-encounter-plasma-deposit-success-log
+
+- type: exodroneEncounter
+  id: SilverDeposit
+  name: exodrone-encounter-silver-deposit
+  requiredTraits:
+  - Surface
+  bands:
+    Density: 3
+  weight: 0.5
+  encounter: !type:ExodroneResourceEncounter
+    tool: Drill
+    loot:
+      id: IngotSilver
+    discoveryLog: exodrone-encounter-silver-deposit-discovery-log
+    description: exodrone-encounter-silver-deposit-description
+    toolDescription: exodrone-encounter-silver-deposit-tool-description
+    noToolDescription: exodrone-encounter-silver-deposit-no-tool-description
+    action: exodrone-encounter-silver-deposit-action
+    delayText: exodrone-encounter-silver-deposit-delay-text
+    successLog: exodrone-encounter-silver-deposit-success-log
+
+- type: exodroneEncounter
+  id: BananiumDeposit
+  name: exodrone-encounter-bananium-deposit
+  requiredTraits:
+  - Surface
+  bands:
+    Density: 3
+  weight: 0.5
+  encounter: !type:ExodroneResourceEncounter
+    tool: Drill
+    loot:
+      id: MaterialBananium
+    discoveryLog: exodrone-encounter-bananium-deposit-discovery-log
+    description: exodrone-encounter-bananium-deposit-description
+    toolDescription: exodrone-encounter-bananium-deposit-tool-description
+    noToolDescription: exodrone-encounter-bananium-deposit-no-tool-description
+    action: exodrone-encounter-bananium-deposit-action
+    delayText: exodrone-encounter-bananium-deposit-delay-text
+    successLog: exodrone-encounter-bananium-deposit-success-log
+
+- type: exodroneEncounter
+  id: DrugVendor
+  name: exodrone-encounter-drug-vendor
+  requiredTraits:
+  - Technology
+  bands:
+    Technology: 2
+  encounter: !type:ExodroneTraderEncounter
+    wants:
+    - name: exodrone-good-power-cell
+      prototype: PowerCellHigh
+    gives:
+    - ExodronePillCanisterHappiness
+    amount: 3
+
+- type: exodroneEncounter
+  id: FarmersMarket
+  name: exodrone-encounter-farmers-market
+  deepScan: exodrone-encounter-farmers-market-deep-scan
+  requiredTraits:
+  - Habitable
+  - Surface
+  bands:
+    Life: 2
+  encounter: !type:ExodroneTraderEncounter
+    tool: Translator
+    wants:
+    - name: exodrone-good-manipulator
+      prototype: MicroManipulatorStockPart
+    gives:
+    - KillerTomatoSeeds
+    - OrangeSeeds
+    - GatfruitSeeds
+
+- type: exodroneEncounter
+  id: FishTrader
+  name: exodrone-encounter-fish-trader
+  deepScan: exodrone-encounter-fish-trader-deep-scan
+  requiredTraits:
+  - Habitable
+  - Surface
+  bands:
+    Life: 2
+  encounter: !type:ExodroneTraderEncounter
+    wants:
+    - name: exodrone-good-power-cell
+      prototype: PowerCellHigh
+    gives:
+    - FoodMeatFish
+    - PlushieCarp
+    - PlushieRainbowCarp
+    amount: 3
+
+- type: exodroneEncounter
+  id: ShadyMerchant
+  name: exodrone-encounter-shady-merchant
+  requiredTraits:
+  - Habitable
+  - Civilized
+  bands:
+    Life: 1
+  encounter: !type:ExodroneTraderEncounter
+    wants:
+    - name: exodrone-good-heart
+      prototype: OrganBaseHeart
+    - name: exodrone-good-liver
+      prototype: OrganBaseLiver
+    - name: exodrone-good-stomach
+      prototype: OrganBaseStomach
+    - name: exodrone-good-eyes
+      prototype: OrganBaseEyes
+    gives:
+    - MicroBombImplanter
+
+- type: exodroneEncounter
+  id: SurplusTrader
+  name: exodrone-encounter-surplus-trader
+  deepScan: exodrone-encounter-surplus-trader-deep-scan
+  requiredTraits:
+  - Habitable
+  - Civilized
+  bands:
+    Life: 1
+  encounter: !type:ExodroneTraderEncounter
+    tool: Translator
+    wants:
+    - name: exodrone-good-armor
+      prototype: ClothingOuterArmorBase
+    - name: exodrone-good-jackboots
+      prototype: ClothingShoesBootsJack
+    gives:
+    - WeaponMakeshiftLaser
+    amount: 3
+
+- type: exodroneEncounter
+  id: IdCardArtisan
+  name: exodrone-encounter-id-card-artisan
+  deepScan: exodrone-encounter-id-card-artisan-deep-scan
+  requiredTraits:
+  - Habitable
+  - Civilized
+  bands:
+    Technology: 1
+  encounter: !type:ExodroneIdStyleEncounter
+    styles:
+    - card_flame
+    - card_carp
+    - card_rainbow
+    discoveryLog: exodrone-encounter-id-card-artisan-discovery-log
+    description: exodrone-encounter-id-card-artisan-description
+    action: exodrone-encounter-id-card-artisan-action
+    successLog: exodrone-encounter-id-card-artisan-success-log

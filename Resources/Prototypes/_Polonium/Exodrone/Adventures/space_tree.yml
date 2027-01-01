@@ -1,0 +1,195 @@
+# Ported from tgstation, Polish version from AquilaStation.
+- type: exodroneAdventure
+  id: SpaceTree
+  requiredTraits:
+  - Space
+  bands:
+    Radiation: 10
+  loot:
+  - ExodroneLootResearch
+  triggers:
+  - node: WhatIsWrongWithThisTree
+    requirements:
+    - quality: Confusion
+      min: 31
+  start: TreeStart
+  nodes:
+    TreeStart:
+      text: exodrone-adventure-space-tree-tree-start
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: space_tree_tree_start
+      choices:
+      - text: exodrone-adventure-space-tree-tree-start-choice-1
+        result: Failure
+        delay: 1
+        delayText: exodrone-adventure-space-tree-tree-start-choice-1-delay
+      - text: exodrone-adventure-space-tree-tree-start-choice-2
+        node: BiologicalScan
+        delay: 1
+        delayText: exodrone-adventure-space-tree-tree-start-choice-2-delay
+    BiologicalScan:
+      text: exodrone-adventure-space-tree-biological-scan
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: space_tree_tree_start
+      choices:
+      - text: exodrone-adventure-space-tree-biological-scan-choice-1
+        node: ItsNotYou
+        delay: 5
+        delayText: exodrone-adventure-space-tree-biological-scan-choice-1-delay
+        effects:
+        - quality: Confusion
+          min: 5
+          max: 5
+      - text: exodrone-adventure-space-tree-biological-scan-choice-2
+        node: SampleTaken
+        delay: 4
+        delayText: exodrone-adventure-space-tree-biological-scan-choice-2-delay
+        effects:
+        - quality: Confusion
+          min: 3
+          max: 3
+      - text: exodrone-adventure-space-tree-biological-scan-choice-3
+        node: ExamineRoots
+        delay: 1
+      - text: exodrone-adventure-space-tree-biological-scan-choice-4
+        node: BackgroundAnalysis
+        requirements:
+        - quality: Sample
+          min: 1
+      - text: exodrone-adventure-space-tree-biological-scan-choice-5
+        result: Failure
+    ItsNotYou:
+      text: exodrone-adventure-space-tree-its-not-you
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: space_tree_its_not_you
+      choices:
+      - text: exodrone-adventure-space-tree-its-not-you-choice-1
+        node: BiologicalScan
+        delay: 2.5
+        delayText: exodrone-adventure-space-tree-its-not-you-choice-1-delay
+    SampleTaken:
+      text: exodrone-adventure-space-tree-sample-taken
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: space_tree_sample_taken
+      choices:
+      - text: exodrone-adventure-space-tree-sample-taken-choice-1
+        node: BiologicalScan
+        effects:
+        - quality: Sample
+          min: 1
+          max: 1
+    ExamineRoots:
+      text: exodrone-adventure-space-tree-examine-roots
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: space_tree_tree_start
+      choices:
+      - text: exodrone-adventure-space-tree-examine-roots-choice-1
+        node: BiologicalScan
+        effects:
+        - quality: Confusion
+          min: 6
+          max: 10
+      - text: exodrone-adventure-space-tree-examine-roots-choice-2
+        node: SampleTaken
+        delay: 1
+        delayText: exodrone-adventure-space-tree-examine-roots-choice-2-delay
+    BackgroundAnalysis:
+      text: exodrone-adventure-space-tree-background-analysis
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: space_tree_background_analysis
+      effects:
+      - quality: Confusion
+        min: 3
+        max: 5
+      choices:
+      - text: exodrone-adventure-space-tree-background-analysis-choice-1
+        result: Failure
+        delay: 5
+        delayText: exodrone-adventure-space-tree-background-analysis-choice-1-delay
+      - text: exodrone-adventure-space-tree-background-analysis-choice-2
+        node: SampleMatchFound
+        delay: 90
+        delayText: exodrone-adventure-space-tree-background-analysis-choice-2-delay
+    SampleMatchFound:
+      text: exodrone-adventure-space-tree-sample-match-found
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: space_tree_its_not_you
+      effects:
+      - quality: Confusion
+        min: 10
+        max: 10
+      choices:
+      - text: exodrone-adventure-space-tree-sample-match-found-choice-1
+        node: ItsNotYou
+        delay: 3
+        delayText: exodrone-adventure-space-tree-sample-match-found-choice-1-delay
+        effects:
+        - quality: Confusion
+          min: 6
+          max: 10
+      - text: exodrone-adventure-space-tree-sample-match-found-choice-2
+        node: SampleTaken
+        delay: 6
+        delayText: exodrone-adventure-space-tree-sample-match-found-choice-2-delay
+      - text: exodrone-adventure-space-tree-sample-match-found-choice-3
+        node: TheChristmasParty
+        delay: 10
+        delayText: exodrone-adventure-space-tree-sample-match-found-choice-3-delay
+        requirements:
+        - quality: Confusion
+          max: 25
+    TheChristmasParty:
+      text: exodrone-adventure-space-tree-the-christmas-party
+      image:
+        sprite: _Polonium/Interface/exodrone_adventures.rsi
+        state: space_tree_the_christmas_party
+      choices:
+      - text: exodrone-adventure-space-tree-the-christmas-party-choice-1
+        node: Rod
+        delay: 10
+        delayText: exodrone-adventure-space-tree-the-christmas-party-choice-1-delay
+    Rod:
+      text: exodrone-adventure-space-tree-rod
+      image:
+        sprite: _Polonium/Interface/exodrone_scenes.rsi
+        state: default
+      choices:
+      - text: exodrone-adventure-space-tree-rod-choice-1
+        node: Epilogue
+        delay: 4
+        delayText: exodrone-adventure-space-tree-rod-choice-1-delay
+    Epilogue:
+      text: exodrone-adventure-space-tree-epilogue
+      image:
+        sprite: _Polonium/Interface/exodrone_scenes.rsi
+        state: default
+      choices:
+      - text: exodrone-adventure-space-tree-epilogue-choice-1
+        result: Success
+        delay: 1
+        delayText: exodrone-adventure-space-tree-epilogue-choice-1-delay
+    WhatIsWrongWithThisTree:
+      text: exodrone-adventure-space-tree-what-is-wrong-with-this-tree
+      image:
+        sprite: _Polonium/Interface/exodrone_scenes.rsi
+        state: default
+      choices:
+      - text: exodrone-adventure-space-tree-what-is-wrong-with-this-tree-choice-1
+        result: Death
+        delay: 6
+        delayText: exodrone-adventure-space-tree-what-is-wrong-with-this-tree-choice-1-delay
+      - text: exodrone-adventure-space-tree-what-is-wrong-with-this-tree-choice-2
+        node: BiologicalScan
+        delay: 2
+        delayText: exodrone-adventure-space-tree-what-is-wrong-with-this-tree-choice-2-delay
+        effects:
+        - quality: Confusion
+          min: -5
+          max: -3

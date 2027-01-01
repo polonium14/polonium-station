@@ -1,0 +1,38 @@
+# Ported from tgstation, Polish version from AquilaStation.
+
+- type: exoscanCondition
+  id: Nebula
+  description: exoscanner-condition-nebula
+  check: !type:ExoscanSpacingCheck
+    distance: 15
+
+- type: exoscanCondition
+  id: Pulsar
+  description: exoscanner-condition-pulsar
+  check: !type:ExoscanQuietCheck
+    range: 2
+
+- type: exoscanCondition
+  id: AsteroidBelt
+  description: exoscanner-condition-asteroid-belt
+  check: !type:ExoscanOffStationCheck
+
+- type: exoscanCondition
+  id: BlackHole
+  description: exoscanner-condition-black-hole
+  check: !type:ExoscanWallsCheck
+    walls: 7
+
+- type: exoscanCondition
+  id: Easy
+  description: exoscanner-condition-easy
+  check: !type:ExoscanPowerCheck
+    multiplier: 2
+
+# Space around the station: known sites and the scan in progress.
+- type: entity
+  id: ExodroneSector
+  name: exploration drone sector
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ExodroneSector

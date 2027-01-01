@@ -1,0 +1,88 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="{Loc 'exodrone-ui-title'}"
+                      MinSize="820 520"
+                      SetSize="940 660">
+    <Control Margin="8">
+        <!-- Shown when the drone was lost -->
+        <BoxContainer Name="LostPanel" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" SeparationOverride="8" Visible="False">
+            <TextureRect Name="LostImage" SetSize="400 200" Stretch="KeepAspectCentered"/>
+            <Label Text="{Loc 'exodrone-ui-signal-lost'}" StyleClasses="LabelHeading" HorizontalAlignment="Center"/>
+            <Button Name="ConfirmLossButton" Text="{Loc 'exodrone-ui-confirm'}"/>
+        </BoxContainer>
+
+        <!-- Shown when no drone is controlled -->
+        <BoxContainer Name="ListPanel" Orientation="Vertical" SeparationOverride="4" Visible="False">
+            <Label Text="{Loc 'exodrone-ui-drones'}" StyleClasses="LabelHeading"/>
+            <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                <BoxContainer Name="DroneList" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4"/>
+            </ScrollContainer>
+        </BoxContainer>
+
+        <BoxContainer Name="ControlPanel" Orientation="Horizontal" SeparationOverride="10" Visible="False">
+            <BoxContainer Orientation="Vertical" SetWidth="310" SeparationOverride="4">
+                <Label Name="DroneName" StyleClasses="LabelHeading" ClipText="True"/>
+                <RichTextLabel Name="StatusLabel"/>
+                <ProgressBar Name="IntegrityBar" MinHeight="22">
+                    <Label Name="IntegrityLabel" HorizontalAlignment="Center"/>
+                </ProgressBar>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                    <Button Name="ReleaseButton" Text="{Loc 'exodrone-ui-release'}" HorizontalExpand="True"/>
+                    <controls:ConfirmButton Name="SelfDestructButton" Text="{Loc 'exodrone-ui-self-destruct'}" ConfirmationText="{Loc 'exodrone-ui-self-destruct-confirm'}" StyleClasses="negative" HorizontalExpand="True"/>
+                </BoxContainer>
+
+                <controls:Separator Margin="0 4"/>
+                <Label Name="EquipmentLabel" StyleClasses="LabelHeading"/>
+                <GridContainer Name="ToolGrid" Columns="5" HSeparationOverride="4"/>
+                <Label Name="ToolsLocked" Text="{Loc 'exodrone-ui-tools-locked'}" StyleClasses="LabelSubText"/>
+                <BoxContainer Name="CargoList" Orientation="Vertical" SeparationOverride="2"/>
+
+                <controls:Separator Margin="0 4"/>
+                <Label Text="{Loc 'exodrone-ui-log'}" StyleClasses="LabelHeading"/>
+                <PanelContainer StyleClasses="PanelDark" VerticalExpand="True">
+                    <ScrollContainer HScrollEnabled="False" Margin="4">
+                        <BoxContainer Name="LogList" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4"/>
+                    </ScrollContainer>
+                </PanelContainer>
+            </BoxContainer>
+
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+                <!-- Travel and work in progress -->
+                <BoxContainer Name="BusyPanel" Orientation="Vertical" SeparationOverride="6" VerticalAlignment="Center" VerticalExpand="True">
+                    <RichTextLabel Name="BusyLabel" HorizontalAlignment="Center"/>
+                    <ProgressBar Name="BusyBar" MinHeight="24" MaxValue="1">
+                        <Label Name="BusyTime" HorizontalAlignment="Center"/>
+                    </ProgressBar>
+                </BoxContainer>
+
+                <!-- Encounters and adventures -->
+                <ScrollContainer Name="ScenePanel" HScrollEnabled="False" VerticalExpand="True">
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="8">
+                        <TextureRect Name="SceneImage" SetSize="400 200" Stretch="KeepAspectCentered" HorizontalAlignment="Center"/>
+                        <RichTextLabel Name="SceneText" HorizontalExpand="True"/>
+                        <BoxContainer Name="SceneOptions" Orientation="Vertical" SeparationOverride="4"/>
+                    </BoxContainer>
+                </ScrollContainer>
+
+                <!-- The site the drone is on -->
+                <BoxContainer Name="SitePanel" Orientation="Vertical" SeparationOverride="4">
+                    <Label Text="{Loc 'exodrone-ui-here'}" StyleClasses="LabelHeading"/>
+                    <BoxContainer Name="SiteInfo" Orientation="Vertical"/>
+                    <Button Name="ExploreButton" Text="{Loc 'exodrone-ui-explore'}"/>
+                    <Label Name="KnownLabel" Text="{Loc 'exodrone-ui-known'}"/>
+                    <GridContainer Name="KnownList" Columns="2" HSeparationOverride="4" VSeparationOverride="4"/>
+                    <controls:Separator Margin="0 4"/>
+                </BoxContainer>
+
+                <!-- Destinations -->
+                <BoxContainer Name="TravelPanel" Orientation="Vertical" SeparationOverride="4" VerticalExpand="True">
+                    <Label Text="{Loc 'exodrone-ui-travel'}" StyleClasses="LabelHeading"/>
+                    <Label Name="TravelError" StyleClasses="status-bad"/>
+                    <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+                        <BoxContainer Name="SiteList" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4"/>
+                    </ScrollContainer>
+                </BoxContainer>
+            </BoxContainer>
+        </BoxContainer>
+    </Control>
+</controls:FancyWindow>
