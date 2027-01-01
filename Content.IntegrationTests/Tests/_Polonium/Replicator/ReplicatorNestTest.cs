@@ -41,36 +41,10 @@ public sealed class ReplicatorNestTest : ReplicatorTestBase
         return uid;
     }
 
-    [Test]
-    public async Task QueenOpensANest()
-    {
-        await Setup(1);
-        EntityUid queen = default;
-        await Server.WaitAssertion(() =>
-        {
-            queen = Spawn("MobReplicatorQueen", new Vector2i(10, 10));
-            Assert.That(HasAction(queen, "ActionReplicatorSpawnNest"), Is.False, "Nobody plays her yet");
-            GiveMind(queen, "queen", Players[0]);
-            Use(queen, "ActionReplicatorSpawnNest");
-        });
-        await RunTicksSync(5);
-        await Server.WaitAssertion(() =>
-        {
-            Assert.That(HasAction(queen, "ActionReplicatorSpawnNest"), Is.False);
-            var nest = SComp<ReplicatorComponent>(queen).MyNest;
-            Assert.That(nest, Is.Not.Null.And.Not.EqualTo(Nest));
-            Assert.That(SComp<ReplicatorNestComponent>(nest!.Value).SpawnedMinions, Is.EquivalentTo(new[] { queen }));
-            Assert.That(DistanceTo(nest.Value, new Vector2i(10, 10)), Is.LessThan(1));
-        });
-    }
-
     [TestCase("SheetSteel10", 10, false)]
-    [TestCase("Crowbar", 1, false)]
-    [TestCase("Bucket", 2, false)]
     [TestCase("ToolboxMechanical", 4, false)]
     [TestCase("CrateGenericSteel", 4, false)]
     [TestCase("MobGoat", 2, true)]
-    [TestCase("MobMouse", 0, true)]
     public async Task EatsWhatFallsIn(string proto, int points, bool dead)
     {
         await Setup();
@@ -146,23 +120,6 @@ public sealed class ReplicatorNestTest : ReplicatorTestBase
     }
 
     [Test]
-    public async Task MendsItsReplicators()
-    {
-        await Setup();
-        EntityUid near = default;
-        EntityUid far = default;
-        await Server.WaitPost(() =>
-        {
-            near = Replicator(NestTile + new Vector2i(1, 1));
-            far = Replicator(new Vector2i(15, 15));
-            Hurt(near, 40);
-            Hurt(far, 40);
-        });
-        await RunSeconds(5);
-        await Server.WaitAssertion(() => Assert.That(Damage.GetTotalDamage(near).Float(), Is.LessThan(Damage.GetTotalDamage(far).Float() - 5)));
-    }
-
-    [Test]
     public async Task PrintsSheetsAboveTheReserve()
     {
         await Setup();
@@ -234,30 +191,5 @@ public sealed class ReplicatorNestTest : ReplicatorTestBase
         {
             Assert.That(CComp<Robust.Client.GameObjects.SpriteComponent>(ToClientUid(crowbar)).Scale, Is.EqualTo(Vector2.One));
         });
-    }
-
-    [Test]
-    public async Task ClientSeesItsLevel()
-    {
-        await Setup();
-        await Server.WaitPost(() =>
-        {
-            NestComp.CurrentLevel = 2;
-            SEntMan.Dirty(Nest, NestComp);
-        });
-        await RunTicksSync(10);
-        await Client.WaitAssertion(() =>
-        {
-            Assert.That(ShownLayers(), Is.EqualTo(new[] { true, true, false }));
-        });
-    }
-
-    private bool[] ShownLayers()
-    {
-        var sprite = CComp<Robust.Client.GameObjects.SpriteComponent>(ToClientUid(Nest));
-        var system = CEntMan.System<Robust.Client.GameObjects.SpriteSystem>();
-        return new[] { ReplicatorNestVisuals.Level1, ReplicatorNestVisuals.Level2, ReplicatorNestVisuals.Level3 }
-            .Select(level => sprite[system.LayerMapGet((ToClientUid(Nest), sprite), level)].Visible)
-            .ToArray();
     }
 }

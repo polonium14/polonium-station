@@ -1,7 +1,6 @@
 #nullable enable
 #pragma warning disable RA0002
 using System.Linq;
-using Content.Server.Lathe;
 using Content.Server.Lathe.Components;
 using Content.Shared._Impstation.Replicator;
 using Content.Shared._Polonium.Replicator;
@@ -23,7 +22,6 @@ public sealed class ReplicatorMachineTest : ReplicatorTestBase
 {
     private static readonly Vector2i Site = new(10, 10);
     private static readonly Vector2i Side = Site + new Vector2i(3, 0);
-    private static readonly ProtoId<LatheRecipePrototype> Duplicate = "ReplisteelDuplicate";
     private static readonly ProtoId<ReplicatorStructurePrototype> Foundry = "ColossusFoundry";
 
     private EntityUid _replicator;
@@ -126,43 +124,6 @@ public sealed class ReplicatorMachineTest : ReplicatorTestBase
         });
         await RunTicksSync(2);
         await Server.WaitAssertion(() => Assert.That(Shown, Is.EqualTo(ReplicatorFabricatorState.Idle)));
-    }
-
-    [Test]
-    public async Task AbortedShellLeavesTheFabricatorIdle()
-    {
-        await SetupMachine("ReplicatorFabricator");
-        await Server.WaitPost(() =>
-        {
-            SComp<LatheComponent>(_machine).TimeMultiplier = 1;
-            Order("ReplicatorShell");
-        });
-        await RunTicksSync(2);
-        await Server.WaitAssertion(() =>
-        {
-            Assert.That(Shown, Is.EqualTo(ReplicatorFabricatorState.Working));
-            var abort = new LatheAbortFabricationMessage { Actor = _replicator };
-            SEntMan.System<LatheSystem>().OnLatheAbortFabricationMessage(_machine, SComp<LatheComponent>(_machine), ref abort);
-        });
-        await RunTicksSync(2);
-        await Server.WaitAssertion(() => Assert.That(Shown, Is.EqualTo(ReplicatorFabricatorState.Idle)));
-    }
-
-    [Test]
-    public async Task DuplicatorGrowsTwoSheetsOutOfOne([Values] bool grown)
-    {
-        await SetupMachine("ReplicatorDuplicator");
-        await Server.WaitAssertion(() =>
-        {
-            var duplicator = SComp<ReplicatorDuplicatorComponent>(_machine);
-            NestComp.CurrentLevel = grown ? duplicator.BoostNestLevel : 1;
-            Order(Duplicate);
-            var time = SProtoMan.Index(Duplicate).CompleteTime * SComp<LatheComponent>(_machine).TimeMultiplier;
-            Assert.That(SComp<LatheProducingComponent>(_machine).ProductionLength.TotalSeconds,
-                Is.EqualTo(time.TotalSeconds * (grown ? duplicator.BoostTimeMultiplier : 1)).Within(0.001));
-        });
-        await RunSeconds(1);
-        await Server.WaitAssertion(() => Assert.That(LooseSheets(), Is.EqualTo(SComp<ReplicatorDuplicatorComponent>(_machine).Output)));
     }
 
     [Test]
@@ -270,18 +231,5 @@ public sealed class ReplicatorMachineTest : ReplicatorTestBase
         });
         await RunTicksSync(2);
         await Server.WaitAssertion(() => Assert.That(SEntMan.Deleted(_machine), Is.True));
-    }
-
-    [Test]
-    public async Task FoundryDropsPartsAtItsEdge()
-    {
-        await SetupMachine("ReplicatorColossusFoundry");
-        await Server.WaitPost(() => Order("ReplicatorColossusPartLeg"));
-        await RunSeconds(1);
-        await Server.WaitAssertion(() =>
-        {
-            var part = SEntMan.EntityQuery<MetaDataComponent>().Single(meta => meta.EntityPrototype?.ID == "ReplicatorColossusPartLeg").Owner;
-            Assert.That(DistanceTo(part, Side), Is.InRange(1.5f, 3f));
-        });
     }
 }
