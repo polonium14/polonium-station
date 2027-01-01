@@ -53,11 +53,14 @@ reviews:
         Sprawdzaj zgodność z AGENTS.md w katalogu głównym: ECS (komponenty tylko z danymi, logika w systemach),
         predykcję i synchronizację stanu, brak zaufania do danych od klienta, czas przez IGameTiming,
         brak alokacji i LINQ na gorących ścieżkach, brak magicznych wartości, brak tekstów poza Loc.GetString.
-        Zmiany w plikach spoza `_Polonium` muszą mieć komentarz `Polonium`.
+        Zmiany w istniejących plikach spoza `_Polonium` muszą mieć komentarz `Polonium` z powodem.
+        Nie dotyczy to nowych plików przeniesionych z innego forka do jego folderu (np. `_Goobstation`).
     - path: "Resources/Prototypes/**/*.yml"
       instructions: |
         Sprawdzaj zgodność z Resources/Prototypes/AGENTS.md. Usunięcie lub zmiana ID prototypu encji
-        wymaga wpisu w Resources/migration.yml. Zmiany w plikach spoza `_Polonium` muszą mieć komentarz `# Polonium:`.
+        wymaga wpisu w Resources/migration.yml. Zmiany w istniejących plikach spoza `_Polonium` muszą mieć
+        komentarz `# Polonium:` z powodem. Nie dotyczy to nowych plików przeniesionych z innego forka
+        do jego folderu (np. `_Goobstation`).
     - path: "Content.Server.Database/**"
       instructions: |
         Sprawdzaj zgodność z Content.Server.Database/AGENTS.md. Migracje muszą być wygenerowane dla PostgreSQL i SQLite.
