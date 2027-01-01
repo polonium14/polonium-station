@@ -1,0 +1,110 @@
+- type: entity
+  parent: BaseMutation
+  id: MutationUnsightly
+  name: Extremely Unsightly
+  description: The holder is hard to look at.
+  components:
+  - type: Mutation
+    instability: -5
+    conflicts:
+    - MutationComely
+  - type: StatusEffectMutation
+    effects:
+    - StatusEffectMutationUnsightly
+
+- type: entity
+  parent: BaseMutation
+  id: MutationComely
+  name: Extremely Comely
+  description: The holder is a pleasure to look at.
+  components:
+  - type: Mutation
+    instability: 5
+    conflicts:
+    - MutationUnsightly
+  - type: StatusEffectMutation
+    effects:
+    - StatusEffectMutationComely
+
+- type: entity
+  parent: BaseMutation
+  id: MutationPseudonecrosis
+  name: Pseudonecrosis
+  description: The skin of the holder looks like it is rotting, but it's only for show.
+  components:
+  - type: Mutation
+    instability: -10
+  - type: StatusEffectMutation
+    effects:
+    - StatusEffectMutationPseudonecrosis
+
+- type: entity
+  parent: BaseMutation
+  id: MutationMimicry
+  name: Mimicry
+  description: The holder can take on the look and name of somebody else. The fingerprints and voice of the body stay the same.
+  components:
+  - type: Mutation
+    instability: 25
+    difficulty: 18
+    rarity: Rare
+    conflicts:
+    - MutationHulk
+    - MutationOrk
+  - type: ActionMutation
+    action: ActionMutationMimicry
+  - type: MimicryMutation
+
+- type: entity
+  parent: BaseMutationAction
+  id: ActionMutationMimicry
+  name: Copy Look
+  description: Copy the look and name of somebody next to you. Use it on yourself to go back to normal.
+  components:
+  - type: Action
+    useDelay: 60
+  - type: Sprite
+    sprite: Interface/Actions/changeling2.rsi
+    layers:
+    - state: mimicry
+  - type: TargetAction
+    range: 2
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - HumanoidProfile
+    event: !type:MutationEntityActionEvent
+
+- type: entity
+  parent: BaseMutation
+  id: MutationMidasTouch
+  name: Midas Touch
+  description: The holder can cover items with gold. It is thinner than a hair and has no value.
+  components:
+  - type: Mutation
+    instability: 20
+    difficulty: 16
+    rarity: Rare
+  - type: ActionMutation
+    action: ActionMutationMidasTouch
+  - type: GildItemMutation
+
+- type: entity
+  parent: BaseMutationAction
+  id: ActionMutationMidasTouch
+  name: Midas Touch
+  description: Cover an item with gold. Sometimes you miss.
+  components:
+  - type: Action
+    useDelay: 30
+  - type: Sprite
+    sprite: Objects/Materials/ore.rsi
+    layers:
+    - state: gold
+  - type: TargetAction
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - Item
+    canTargetSelf: false
+    event: !type:MutationEntityActionEvent

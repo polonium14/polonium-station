@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: latheRecipePack
+  id: Genetics
+  recipes:
+  - GeneticsDisk
+  - HandheldGeneticsScanner
+
+- type: latheRecipePack
+  id: GeneticsBoards
+  recipes:
+  - GeneticsConsoleCircuitboard
+  - MedicalScannerMachineCircuitboard
+  - SmartFridgeGeneticsCircuitboard
+  - DnaInfuserMachineCircuitboard
+
+- type: latheRecipe
+  id: GeneticsDisk
+  result: GeneticsDisk
+  completetime: 3
+  materials:
+    Plastic: 300
+    Glass: 200
+    Silver: 100
+
+- type: latheRecipe
+  id: HandheldGeneticsScanner
+  result: HandheldGeneticsScanner
+  completetime: 5
+  materials:
+    Steel: 500
+    Plastic: 300
+    Glass: 200
+    Plasma: 200
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseResearchComputerRecipeCategory ]
+  id: GeneticsConsoleCircuitboard
+  result: GeneticsConsoleCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
+  id: MedicalScannerMachineCircuitboard
+  result: MedicalScannerMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
+  id: SmartFridgeGeneticsCircuitboard
+  result: SmartFridgeGeneticsCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
+  id: DnaInfuserMachineCircuitboard
+  result: DnaInfuserMachineCircuitboard

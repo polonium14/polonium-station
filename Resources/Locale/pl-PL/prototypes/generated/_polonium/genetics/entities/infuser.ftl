@@ -1,0 +1,9 @@
+ent-DnaInfuser = infuzer DNA
+    .desc = Zastępuje organ osoby w środku organem z DNA martwego stworzenia. To boli.
+ent-DnaInfuserMachineCircuitboard = płytka infuzera DNA
+    .desc = Płytka drukowana maszyny: infuzer DNA.
+ent-SmartFridgeGenetics = lodówka genów
+    .desc = Chłodzony magazyn na mutatory, aktywatory i dyski genetyczne. Sortuje je według zapisanych genów.
+    .suffix = Genetics
+ent-SmartFridgeGeneticsCircuitboard = płytka lodówki genów
+    .desc = Płytka drukowana maszyny: lodówka genów.

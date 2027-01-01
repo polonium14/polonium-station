@@ -1,0 +1,9 @@
+ent-DnaInfuser = DNA infuser
+    .desc = Replaces an organ of the person inside with one made from the DNA of a dead creature. It hurts.
+ent-DnaInfuserMachineCircuitboard = DNA infuser machine board
+    .desc = A machine printed circuit board for a DNA infuser.
+ent-SmartFridgeGenetics = gene fridge
+    .desc = A refrigerated storage unit for mutators, activators and genetics disks. It sorts them by the genes inside.
+    .suffix = Genetics
+ent-SmartFridgeGeneticsCircuitboard = gene fridge machine board
+    .desc = A machine printed circuit board for a gene fridge.

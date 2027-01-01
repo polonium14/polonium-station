@@ -1,0 +1,44 @@
+- type: entity
+  parent: BaseMutation
+  id: MutationLisp
+  name: Lisp
+  description: The tongue of the holder gets in the way.
+  components:
+  - type: Mutation
+  - type: FrontalLisp
+
+- type: entity
+  parent: BaseMutation
+  id: MutationLoud
+  name: Loud
+  description: THE HOLDER CAN'T STOP SHOUTING.
+  components:
+  - type: Mutation
+  - type: AllCapsAccent
+
+- type: entity
+  parent: BaseMutation
+  id: MutationOwO
+  name: UwU Speak
+  description: A genetic disaster of the early 21st century.
+  components:
+  - type: Mutation
+  - type: OwOAccent
+
+- type: entity
+  parent: BaseMutation
+  id: MutationPolish
+  name: Polish
+  description: The holder uses one word as a comma.
+  components:
+  - type: Mutation
+  - type: KurwalskiAccent
+
+- type: entity
+  parent: BaseMutation
+  id: MutationRural
+  name: Rural Speech
+  description: The holder sounds like they came straight from the field.
+  components:
+  - type: Mutation
+  - type: WiejskiAccent

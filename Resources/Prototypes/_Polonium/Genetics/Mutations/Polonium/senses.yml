@@ -1,0 +1,56 @@
+- type: entity
+  parent: BaseMutation
+  id: MutationNightVision
+  name: Night Vision
+  description: The holder sees in the dark.
+  components:
+  - type: Mutation
+    instability: 35
+    difficulty: 16
+    rarity: Rare
+  - type: StatusEffectMutation
+    effects:
+    - StatusEffectMutationNightVision
+
+- type: entity
+  parent: BaseMutationLocked
+  id: MutationXRay
+  name: X-Ray Vision
+  description: The holder can see through walls for a while, which is bad for the eyes.
+  components:
+  - type: Mutation
+    instability: 45
+    difficulty: 24
+    rarity: Mythical
+  - type: ActionMutation
+    action: ActionMutationXRay
+  - type: XRayMutation
+
+- type: entity
+  parent: BaseMutationAction
+  id: ActionMutationXRay
+  name: X-Ray Vision
+  description: See through walls for a few seconds. It can hurt your eyes.
+  components:
+  - type: Action
+    useDelay: 40
+  - type: Sprite
+    layers:
+    - texture: Interface/Actions/eyeopen.png
+  - type: InstantAction
+    event: !type:MutationInstantActionEvent
+
+- type: entity
+  parent: BaseMutation
+  id: MutationEmpath
+  name: Empath
+  description: The holder feels how badly others are hurt.
+  components:
+  - type: Mutation
+    instability: 10
+    difficulty: 12
+  - type: ComponentMutation
+    added:
+    - type: ShowHealthBars
+      damageContainers:
+      - Biological

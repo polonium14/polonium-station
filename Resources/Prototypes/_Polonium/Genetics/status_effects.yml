@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  abstract: true
+  parent: MobStatusEffectBase
+  id: BaseMutationStatusEffect
+
+- type: entity
+  parent: BaseMutationStatusEffect
+  id: StatusEffectMutationPressureImmunity
+  name: pressure adaptation
+  components:
+  - type: PressureImmunityStatusEffect
+
+- type: entity
+  parent: BaseMutationStatusEffect
+  id: StatusEffectMutationAcromegaly
+  name: acromegaly
+  components:
+  - type: MovementModStatusEffect
+    walkSpeedModifier: 0.92
+    sprintSpeedModifier: 0.92
+
+- type: entity
+  parent: StatusEffectClumsyAll
+  id: StatusEffectMutationClumsy
+  name: clumsiness
+
+- type: entity
+  parent: BaseMutationStatusEffect
+  id: StatusEffectMutationDeafness
+  name: genetic deafness
+  components:
+  - type: DeafenedStatusEffect
+  - type: StatusEffectAlert
+    alert: DeafenedAlert
+
+- type: entity
+  parent: BaseMutationStatusEffect
+  id: StatusEffectMutationStimmed
+  name: rushed metabolism
+  components:
+  - type: RushedMetabolismStatusEffect
+    multiplier: 0.75
+
+- type: entity
+  parent: BaseMutationStatusEffect
+  id: StatusEffectMutationInexorable
+  name: inexorable
+  components:
+  - type: IgnoreSlowOnDamage
+
+- type: entity
+  parent: BaseMutationStatusEffect
+  id: StatusEffectMutationChameleon
+  name: chameleon skin
+  components:
+  - type: Stealth
+    innate: false
+    data:
+      minVisibility: -0.3
+      passiveVisibilityRate: -0.12
+      movementVisibilityRate: 0.25
+
+- type: entity
+  parent: BaseMutationStatusEffect
+  id: StatusEffectMutationHulk
+  name: hulk
+  components:
+  - type: IgnoreSlowOnDamage
+  - type: DamageModifierStatusEffect
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.85
+        Piercing: 0.85
+
+- type: entity
+  parent: MutedStatusEffectBase
+  id: StatusEffectMutationMuted
+  name: genetic muteness
+
+- type: entity
+  parent: BaseMutationStatusEffect
+  id: DnaMeltingStatusEffect
+  name: DNA melting
+  components:
+  - type: DnaMeltingStatusEffect
+    damage:
+      types:
+        Cellular: 40
+        Heat: 20
+    polymorphs:
+    - MutationMeltMonkey
+    - MutationMeltCorgi
+    - MutationMeltSnail
+    - MutationMeltCrab
+    - MutationMeltSlime

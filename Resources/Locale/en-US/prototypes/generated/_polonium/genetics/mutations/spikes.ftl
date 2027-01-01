@@ -1,0 +1,14 @@
+ent-MutationTongueSpike = Tongue Spike
+    .desc = Allows a creature to shoot a sharp piece of its tongue as a deadly weapon.
+ent-ActionMutationTongueSpike = Shoot Tongue Spike
+    .desc = Shoot a sharp piece of your tongue. It hurts and needs some time to grow back.
+ent-MutationChemSpike = Chem Spike
+    .desc = Allows a creature to shoot a piece of its tongue which can transfer chemicals from its blood to the target.
+ent-ActionMutationChemSpike = Shoot Chem Spike
+    .desc = Shoot a piece of your tongue that lets you transfer chemicals to whoever it sticks into.
+ent-ActionMutationChemSpikeSend = Transfer Chemicals
+    .desc = Send all chemicals from your blood through the spike.
+ent-ProjectileTongueSpike = tongue spike
+    .desc = A sharp piece of somebody's tongue. Gross.
+ent-ProjectileChemSpike = chem spike
+    .desc = A piece of somebody's tongue. It seems to be hollow inside.

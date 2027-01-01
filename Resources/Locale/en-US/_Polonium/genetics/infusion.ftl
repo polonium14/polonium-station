@@ -1,0 +1,29 @@
+infusion-carp = Carp
+infusion-rat = Rat
+infusion-roach = Cockroach
+infusion-sloth = Sloth
+infusion-fly = Fly
+infusion-cat = Cat
+infusion-dog = Dog
+infusion-lizard = Lizard
+infusion-moth = Moth
+infusion-carp-bonus = The carp inside you wakes up. You can swim through space!
+infusion-rat-bonus = The rat inside you wakes up. No table is in your way anymore!
+infusion-roach-bonus = The cockroach inside you wakes up. You will survive anything!
+infusion-sloth-bonus = The sloth inside you wakes up. You find inner peace and don't even need to breathe.
+infusion-fly-bonus = The fly inside you wakes up. Filth no longer scares you.
+infused-organ-examine = DNA: [color=lightgreen]{$name}[/color].
+infused-organ-examine-bonus = {$count} organs of this kind in one body give a bonus.
+dna-infuser-examine-tier = It understands DNA up to tier [color=yellow]{$tier}[/color] out of {$max}.
+dna-infuser-examine-source = There is something in the DNA tray: {$source}.
+dna-infuser-examine-no-source = The DNA tray is empty. A dead animal would fit there.
+dna-infuser-verb-enter = Enter the infuser
+dna-infuser-no-occupant = There is nobody inside!
+dna-infuser-no-source = There is no source of DNA!
+dna-infuser-started = The infuser starts to hum.
+dna-infuser-failed = The infuser beeps. There is nothing left to replace.
+dna-infuser-finished = Something inside you changes! You now have a new organ: {$organ}.
+dna-infuser-tier-up = The infuser learned something new and can use stranger DNA!
+guide-entry-genetics-infusion = Genetic Infusion
+smart-fridge-request-genetics = Please label your monkeys
+research-technology-genetics-infusion = Genetic Infusion

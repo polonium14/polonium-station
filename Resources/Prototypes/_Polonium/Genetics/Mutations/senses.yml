@@ -1,0 +1,115 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseMutation
+  id: MutationDogNose
+  name: Transcendent Olfaction
+  description: Your sense of smell is comparable to that of a canine. You can follow the scent of whoever touched an item.
+  components:
+  - type: Mutation
+    instability: 25
+    difficulty: 12
+    rarity: Rare
+  - type: ActionMutation
+    action: ActionMutationDogNose
+  - type: ScentMutation
+
+- type: entity
+  parent: BaseMutationAction
+  id: ActionMutationDogNose
+  name: Sniff
+  description: Smell an item to find out where the people who touched it are.
+  components:
+  - type: Action
+    useDelay: 10
+  - type: Sprite
+    sprite: Mobs/Species/Human/organs.rsi
+    layers:
+    - state: lung-l
+  - type: TargetAction
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - Item
+    canTargetSelf: false
+    event: !type:MutationEntityActionEvent
+
+- type: entity
+  parent: BaseMutation
+  id: MutationFarsight
+  name: Farsight
+  description: The subject's eyes are able to see further than normal.
+  components:
+  - type: Mutation
+    instability: 10
+    difficulty: 16
+    rarity: Rare
+  - type: MaxZoomMutation
+
+- type: entity
+  parent: BaseMutation
+  id: MutationNearSightedness
+  name: Near Sightedness
+  description: The holder of this mutation has poor eyesight.
+  components:
+  - type: Mutation
+    instability: -30
+    conflicts:
+    - MutationBlindness
+  - type: ComponentMutation
+    added:
+    - type: PermanentBlindness
+      blindness: 4
+
+- type: entity
+  parent: BaseMutation
+  id: MutationBlindness
+  name: Blindness
+  description: Renders the subject completely blind.
+  components:
+  - type: Mutation
+    instability: -40
+  - type: RemovesMutation
+    removes:
+    - MutationNearSightedness
+  - type: ComponentMutation
+    added:
+    - type: PermanentBlindness
+
+- type: entity
+  parent: BaseMutation
+  id: MutationThermalVision
+  name: Thermal Vision
+  description: The user of this genome can briefly see the heat of living creatures through walls.
+  components:
+  - type: Mutation
+    instability: 35
+    difficulty: 18
+    rarity: Mythical
+  - type: ComponentMutation
+    added:
+    - type: ThermalVision
+      toggleAction: ActionMutationThermalVision
+      pulseTime: 10
+      drawOverlay: true
+
+- type: entity
+  parent: ToggleThermalVision
+  id: ActionMutationThermalVision
+  name: Thermal Vision
+  description: See living creatures through walls for a while.
+  components:
+  - type: Action
+    useDelay: 25
+
+- type: entity
+  parent: BaseMutation
+  id: MutationIlliterate
+  name: Illiterate
+  description: Causes a severe case of agraphia that prevents writing.
+  components:
+  - type: Mutation
+    instability: -40
+  - type: ComponentMutation
+    added:
+    - type: BlockWriting

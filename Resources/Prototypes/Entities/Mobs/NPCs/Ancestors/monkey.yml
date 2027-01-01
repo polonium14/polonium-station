@@ -19,6 +19,9 @@
   parent: MobBaseMonkey
   id: MobMonkey
   components:
+  - type: Mutatable # Polonium: genetics
+    defaultMutations:
+      MutationMonkified: 1
   - type: PermanentStatusEffects
     statusEffects:
     - StatusEffectClumsyMonkey

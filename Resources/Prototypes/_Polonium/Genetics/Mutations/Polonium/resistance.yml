@@ -1,0 +1,161 @@
+- type: entity
+  parent: BaseMutationLocked
+  id: MutationFlashProtection
+  name: Flash Protection
+  description: A second eyelid closes on its own and protects the holder from bright flashes.
+  components:
+  - type: Mutation
+    instability: 30
+    difficulty: 16
+    rarity: Rare
+  - type: ComponentMutation
+    added:
+    - type: FlashImmunity
+
+- type: entity
+  parent: BaseMutation
+  id: MutationNoFingerprints
+  name: Adermatoglyphia
+  description: The holder has no fingerprints.
+  components:
+  - type: Mutation
+    instability: 10
+    difficulty: 12
+  - type: FingerprintsHiddenMutation
+
+- type: entity
+  parent: BaseMutation
+  id: MutationPsyResist
+  name: Psychic Resistance
+  description: The mind of the holder is closed to telepathy and mind readers.
+  components:
+  - type: Mutation
+    instability: 10
+    difficulty: 12
+  - type: PsyResistMutation
+
+- type: entity
+  parent: BaseMutation
+  id: MutationThickSkin
+  name: Thick Skin
+  description: The skin of the holder is hard to cut and pierce.
+  components:
+  - type: Mutation
+    instability: 30
+    difficulty: 16
+    rarity: Rare
+  - type: ArmorMutation
+    modifiers:
+      coefficients:
+        Slash: 0.85
+        Piercing: 0.85
+
+- type: entity
+  parent: BaseMutation
+  id: MutationDenseBones
+  name: Dense Bones
+  description: The bones of the holder are heavy and hard to break.
+  components:
+  - type: Mutation
+    instability: 25
+    difficulty: 16
+    rarity: Rare
+  - type: ArmorMutation
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+
+- type: entity
+  parent: BaseMutation
+  id: MutationRadproof
+  name: Radiation Resistance
+  description: The cells of the holder repair the damage done by radiation.
+  components:
+  - type: Mutation
+    instability: 35
+    difficulty: 16
+    rarity: Rare
+    conflicts:
+    - MutationRadioactivity
+  - type: ArmorMutation
+    modifiers:
+      coefficients:
+        Radiation: 0.2
+
+- type: entity
+  parent: BaseMutation
+  id: MutationSapBlood
+  name: Sap Blood
+  description: The blood of the holder is as thick as sap, so wounds close much faster.
+  components:
+  - type: Mutation
+    instability: 20
+    difficulty: 12
+    rarity: Rare
+    conflicts:
+    - MutationHypermetabolicBlood
+  - type: BloodMutation
+    clotting: 3
+
+- type: entity
+  parent: BaseMutation
+  id: MutationBreathless
+  name: Breathless
+  description: A conscious holder doesn't need to breathe.
+  components:
+  - type: Mutation
+    instability: 35
+    difficulty: 18
+    rarity: Mythical
+  - type: MutationSymptom
+    chance: 1
+  - type: EffectSymptom
+    effects:
+    - !type:Oxygenate
+      factor: 5
+
+- type: entity
+  parent: BaseMutation
+  id: MutationRegeneration
+  name: Regeneration
+  description: The wounds of the holder slowly heal on their own.
+  components:
+  - type: Mutation
+    instability: 20
+    difficulty: 18
+    rarity: Mythical
+  - type: MutationSymptom
+    chance: 1
+    interval: 4
+    requireAwake: false
+  - type: EffectSymptom
+    effects:
+    - !type:EvenHealthChange
+      damage:
+        Brute: -1
+        Burn: -1
+
+- type: entity
+  parent: BaseMutation
+  id: MutationLimbRegeneration
+  name: Limb Regeneration
+  description: Lost limbs of the holder grow back, one every minute.
+  components:
+  - type: Mutation
+    instability: 25
+    difficulty: 16
+    rarity: Rare
+  - type: MutationSymptom
+    chance: 1
+    interval: 60
+    requireAwake: false
+  - type: LimbRegrowthMutation
+    limbs:
+    - ArmLeft
+    - ArmRight
+    - LegLeft
+    - LegRight
+    - HandLeft
+    - HandRight
+    - FootLeft
+    - FootRight

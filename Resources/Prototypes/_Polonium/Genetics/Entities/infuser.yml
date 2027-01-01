@@ -1,0 +1,97 @@
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  id: DnaInfuser
+  name: DNA infuser
+  description: Replaces an organ of the person inside with one made from the DNA of a dead creature. It hurts.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Structures/Machines/dna_infuser.rsi
+    snapCardinals: true
+    layers:
+    - state: open
+      map: [ enum.DnaInfuserVisuals.State ]
+    - state: panel
+      map: [ enum.WiresVisualLayers.MaintenancePanel ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.DnaInfuserVisuals.State:
+        enum.DnaInfuserVisuals.State:
+          Open: { state: open }
+          Closed: { state: closed }
+          Running: { state: running }
+  - type: WiresPanel
+  - type: WiresVisuals
+  - type: DnaInfuser
+    damage:
+      types:
+        Cellular: 10
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      infuser_occupant: !type:ContainerSlot
+      infuser_source: !type:ContainerSlot
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - infuser_occupant
+    - infuser_source
+  - type: Machine
+    board: DnaInfuserMachineCircuitboard
+  - type: ApcPowerReceiver
+    powerLoad: 400
+  - type: Climbable
+  - type: GuideHelp
+    guides:
+    - GeneticsInfusion
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: DnaInfuserMachineCircuitboard
+  name: DNA infuser machine board
+  description: A machine printed circuit board for a DNA infuser.
+  components:
+  - type: Sprite
+    state: science
+  - type: MachineBoard
+    prototype: DnaInfuser
+    stackRequirements:
+      Capacitor: 2
+      MatterBin: 1
+      Glass: 2
+      Cable: 2
+
+- type: entity
+  parent: SmartFridge
+  id: SmartFridgeGenetics
+  name: gene fridge
+  suffix: Genetics
+  description: A refrigerated storage unit for mutators, activators and genetics disks. It sorts them by the genes inside.
+  components:
+  - type: Machine
+    board: SmartFridgeGeneticsCircuitboard
+  - type: SmartFridge
+    flavorText: smart-fridge-request-genetics
+    whitelist:
+      components:
+      - Mutator
+      - GeneticsDisk
+  - type: AccessReader
+    access: [["Research"], ["Medical"]]
+  - type: GuideHelp
+    guides:
+    - Genetics
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: SmartFridgeGeneticsCircuitboard
+  name: gene fridge machine board
+  description: A machine printed circuit board for a gene fridge.
+  components:
+  - type: Sprite
+    state: science
+  - type: MachineBoard
+    prototype: SmartFridgeGenetics
+    stackRequirements:
+      Glass: 5
+      Manipulator: 2

@@ -1,0 +1,69 @@
+- type: mutationRecipe
+  id: Megafart
+  result: MutationMegafart
+  required:
+  - MutationStrength
+  - MutationToxicFart
+
+- type: mutationRecipe
+  id: ArmBlade
+  result: MutationArmBlade
+  required:
+  - MutationStrength
+  - MutationCatClaws
+
+- type: mutationRecipe
+  id: LaserEyes
+  result: MutationLaserEyes
+  required:
+  - MutationThermalVision
+  - MutationGlowy
+
+- type: mutationRecipe
+  id: XRay
+  result: MutationXRay
+  required:
+  - MutationThermalVision
+  - MutationRadioactivity
+
+- type: mutationRecipe
+  id: FlashProtection
+  result: MutationFlashProtection
+  required:
+  - MutationThermalVision
+  - MutationVoidMagnet
+
+- type: mutationRecipe
+  id: Phasing
+  result: MutationPhasing
+  required:
+  - MutationDissolve
+  - MutationVoidMagnet
+
+- type: mutationRecipe
+  id: AcidHands
+  result: MutationAcidHands
+  required:
+  - MutationAcidicFlesh
+  - MutationRadioactivity
+
+- type: mutationRecipe
+  id: AcidSpit
+  result: MutationAcidSpit
+  required:
+  - MutationAcidicFlesh
+  - MutationMassEmesis
+
+- type: mutationRecipe
+  id: ShockFar
+  result: MutationShockFar
+  required:
+  - MutationShockTouch
+  - MutationTelekinesis
+
+- type: mutationRecipe
+  id: RadiantBurst
+  result: MutationRadiantBurst
+  required:
+  - MutationGlowy
+  - MutationEmpField

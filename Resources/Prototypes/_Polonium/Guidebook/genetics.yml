@@ -1,0 +1,11 @@
+- type: guideEntry
+  id: Genetics
+  name: guide-entry-genetics
+  text: "/ServerInfo/_Polonium/Guidebook/Science/Genetics.xml"
+  children:
+  - GeneticsInfusion
+
+- type: guideEntry
+  id: GeneticsInfusion
+  name: guide-entry-genetics-infusion
+  text: "/ServerInfo/_Polonium/Guidebook/Science/GeneticsInfusion.xml"

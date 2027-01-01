@@ -1,4 +1,35 @@
+# Tier 1
+- type: technology
+  id: Genetics
+  name: research-technology-genetics
+  icon:
+    sprite: Structures/Machines/computers.rsi
+    state: dna
+  discipline: CivilianServices
+  tier: 1
+  cost: 5000
+  recipeUnlocks:
+  - GeneticsConsoleCircuitboard
+  - MedicalScannerMachineCircuitboard
+  - GeneticsDisk
+  - HandheldGeneticsScanner
+  - SmartFridgeGeneticsCircuitboard
+
 # Tier 2
+- type: technology
+  id: GeneticsInfusion
+  name: research-technology-genetics-infusion
+  icon:
+    sprite: _Polonium/Structures/Machines/dna_infuser.rsi
+    state: running
+  discipline: CivilianServices
+  tier: 2
+  cost: 7500
+  recipeUnlocks:
+  - DnaInfuserMachineCircuitboard
+  technologyPrerequisites:
+  - Genetics
+
 - type: technology
   id: Autodoc
   name: research-technology-autodoc

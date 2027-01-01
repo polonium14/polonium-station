@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseMutation
+  id: MutationChameleon
+  name: Chameleon
+  description: A genome that causes the holder's skin to become transparent over time. Moving reveals them.
+  components:
+  - type: Mutation
+    instability: 35
+    difficulty: 16
+    rarity: Rare
+  - type: StatusEffectMutation
+    effects:
+    - StatusEffectMutationChameleon

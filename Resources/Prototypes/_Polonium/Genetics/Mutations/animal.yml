@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseMutationLocked
+  id: MutationMouse
+  name: Mouse
+  description: Piep!
+  components:
+  - type: Mutation
+    instability: -20
+    rarity: Mythical
+  - type: PolymorphMutation
+    default: MutationMouse

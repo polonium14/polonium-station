@@ -228,4 +228,5 @@
   id: BaseSpeciesMobOrganic
   save: false
   components:
+  - type: Mutatable # Polonium: genetics
   - type: Crawler

@@ -1,0 +1,92 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: mutationRecipe
+  id: ThermalAdaptation
+  result: MutationThermalAdaptation
+  required:
+  - MutationColdAdaptation
+  - MutationHeatAdaptation
+
+- type: mutationRecipe
+  id: ThermalWeakness
+  result: MutationThermalWeakness
+  required:
+  - MutationColdWeakness
+  - MutationHeatWeakness
+
+- type: mutationRecipe
+  id: MindReader
+  result: MutationMindReader
+  required:
+  - MutationAntenna
+  - MutationParanoia
+
+- type: mutationRecipe
+  id: AntiGlow
+  result: MutationAntiGlow
+  required:
+  - MutationGlowy
+  - MutationVoidMagnet
+
+- type: mutationRecipe
+  id: InternalMartyrdom
+  result: MutationInternalMartyrdom
+  required:
+  - MutationStrength
+  - MutationStimmed
+
+- type: mutationRecipe
+  id: RockAbsorber
+  result: MutationRockAbsorber
+  required:
+  - MutationRockEater
+  - MutationStoner
+
+- type: mutationRecipe
+  id: Cindikinesis
+  result: MutationCindikinesis
+  required:
+  - MutationGeladikinesis
+  - MutationFierySweat
+
+- type: mutationRecipe
+  id: Pyrokinesis
+  result: MutationPyrokinesis
+  required:
+  - MutationCryokinesis
+  - MutationFierySweat
+
+- type: mutationRecipe
+  id: Hulk
+  result: MutationHulk
+  required:
+  - MutationRadioactivity
+  - MutationStrength
+
+- type: mutationRecipe
+  id: Ork
+  result: MutationOrk
+  required:
+  - MutationHulk
+  - MutationClumsiness
+
+- type: mutationRecipe
+  id: HeckaciousLarincks
+  result: MutationHeckaciousLarincks
+  required:
+  - MutationWacky
+  - MutationStoner
+
+- type: mutationRecipe
+  id: ChemSpike
+  result: MutationChemSpike
+  required:
+  - MutationTongueSpike
+  - MutationStimmed
+
+- type: mutationRecipe
+  id: ShockTouch
+  result: MutationShockTouch
+  required:
+  - MutationInsulated
+  - MutationRadioactivity

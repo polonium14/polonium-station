@@ -1,0 +1,10 @@
+ent-MutationShockTouch = Shock Touch
+    .desc = The affected can channel excess electricity through their hands without shocking themselves, allowing them to shock others. Mostly harmless! Mostly...
+ent-ActionMutationShockTouch = Shock Touch
+    .desc = Electrocute somebody by touching them. Insulated gloves protect them.
+ent-MutationMendingTouch = Mending Touch
+    .desc = The affected can lay their hands on other people to transfer a small amount of their injuries to themselves.
+ent-ActionMutationMendingTouch = Mending Touch
+    .desc = Lay your hands on somebody to take a part of their injuries. You heal them more than you suffer.
+ent-MutationElasticArms = Elastic Arms
+    .desc = The subject's arms have become elastic, which lets them punch from much further away.

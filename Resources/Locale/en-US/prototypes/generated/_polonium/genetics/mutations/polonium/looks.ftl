@@ -1,0 +1,14 @@
+ent-MutationUnsightly = Extremely Unsightly
+    .desc = The holder is hard to look at.
+ent-MutationComely = Extremely Comely
+    .desc = The holder is a pleasure to look at.
+ent-MutationPseudonecrosis = Pseudonecrosis
+    .desc = The skin of the holder looks like it is rotting, but it's only for show.
+ent-MutationMimicry = Mimicry
+    .desc = The holder can take on the look and name of somebody else. The fingerprints and voice of the body stay the same.
+ent-ActionMutationMimicry = Copy Look
+    .desc = Copy the look and name of somebody next to you. Use it on yourself to go back to normal.
+ent-MutationMidasTouch = Midas Touch
+    .desc = The holder can cover items with gold. It is thinner than a hair and has no value.
+ent-ActionMutationMidasTouch = Midas Touch
+    .desc = Cover an item with gold. Sometimes you miss.

@@ -1,0 +1,29 @@
+infusion-carp = Karp
+infusion-rat = Szczur
+infusion-roach = Karaluch
+infusion-sloth = Leniwiec
+infusion-fly = Mucha
+infusion-cat = Kot
+infusion-dog = Pies
+infusion-lizard = Jaszczurka
+infusion-moth = Ćma
+infusion-carp-bonus = Budzi się w tobie karp. Możesz pływać w kosmosie!
+infusion-rat-bonus = Budzi się w tobie szczur. Żaden stół nie stanie ci już na drodze!
+infusion-roach-bonus = Budzi się w tobie karaluch. Przetrwasz wszystko!
+infusion-sloth-bonus = Budzi się w tobie leniwiec. Osiągasz spokój i nie musisz nawet oddychać.
+infusion-fly-bonus = Budzi się w tobie mucha. Żadne świństwo ci już niestraszne.
+infused-organ-examine = DNA: [color=lightgreen]{$name}[/color].
+infused-organ-examine-bonus = Tyle organów tego rodzaju w jednym ciele daje premię: {$count}.
+dna-infuser-examine-tier = Rozumie DNA do poziomu [color=yellow]{$tier}[/color] z {$max}.
+dna-infuser-examine-source = Na tacy z DNA leży: {$source}.
+dna-infuser-examine-no-source = Taca na DNA jest pusta. Zmieści się na niej martwe zwierzę.
+dna-infuser-verb-enter = Wejdź do infuzera
+dna-infuser-no-occupant = W środku nikogo nie ma!
+dna-infuser-no-source = Brakuje źródła DNA!
+dna-infuser-started = Infuzer zaczyna buczeć.
+dna-infuser-failed = Infuzer piszczy. Nie ma już czego zastąpić.
+dna-infuser-finished = Coś się w tobie zmienia! Masz teraz nowy organ: {$organ}.
+dna-infuser-tier-up = Infuzer nauczył się czegoś nowego i zrozumie dziwniejsze DNA!
+guide-entry-genetics-infusion = Infuzja genetyczna
+smart-fridge-request-genetics = Prosimy podpisywać małpy
+research-technology-genetics-infusion = Infuzja genetyczna
