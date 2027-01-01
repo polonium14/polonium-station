@@ -1,0 +1,434 @@
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: BaseSlimeExtract
+  description: Goo out of a slime. It reacts violently with certain reagents.
+  components:
+  - type: Item
+    size: Small
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+  - type: SolutionManager
+    solutions:
+    - SolutionSlimeExtract
+  - type: InjectableSolution
+    solution: extract
+  - type: DrawableSolution
+    solution: extract
+  - type: ExaminableSolution
+    solution: extract
+  - type: StatusEffects
+    allowed:
+    - Jitter
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: Solution
+  id: SolutionSlimeExtract
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: extract
+    solution:
+      maxVol: 50
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractGrey
+  name: grey slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#828282"
+  - type: SlimeExtract
+    reactions:
+    - GreyWater
+    - GreyPlasma
+    - GreyBlood
+  - type: StaticPrice
+    price: 25
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractOrange
+  name: orange slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#ff9f1a"
+  - type: SlimeExtract
+    reactions:
+    - OrangeWater
+    - OrangePlasma
+    - OrangeBlood
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractPurple
+  name: purple slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#bf77f6"
+  - type: SlimeExtract
+    reactions:
+    - PurpleWater
+    - PurplePlasma
+    - PurpleBlood
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractBlue
+  name: blue slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#79f6fc"
+  - type: SlimeExtract
+    reactions:
+    - BlueWater
+    - BluePlasma
+    - BlueBlood
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractMetal
+  name: metal slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#595959"
+      shader: XenoMetallic
+  - type: SlimeExtract
+    reactions:
+    - MetalWater
+    - MetalPlasma
+    - MetalBlood
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractYellow
+  name: yellow slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#ffff1a"
+  - type: SlimeExtract
+    reactions:
+    - YellowWater
+    - YellowPlasma
+    - YellowBlood
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractDarkPurple
+  name: dark purple slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#8e0ff0"
+  - type: SlimeExtract
+    reactions:
+    - DarkPurpleWater
+    - DarkPurplePlasma
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractDarkBlue
+  name: dark blue slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#1e8cfa"
+  - type: SlimeExtract
+    reactions:
+    - DarkBlueWater
+    - DarkBluePlasma
+    - DarkBlueBlood
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractSilver
+  name: silver slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#c4c4c4"
+      shader: XenoMetallic
+  - type: SlimeExtract
+    reactions:
+    - SilverWater
+    - SilverPlasma
+    - SilverBlood
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractRed
+  name: red slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#ff3333"
+  - type: SlimeExtract
+    reactions:
+    - RedWater
+    - RedPlasma
+    - RedBlood
+  - type: StaticPrice
+    price: 140
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractGreen
+  name: green slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#4dff4d"
+  - type: SlimeExtract
+    reactions:
+    - GreenPlasma
+    - GreenBlood
+    - GreenRadium
+  - type: StaticPrice
+    price: 140
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractPink
+  name: pink slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#ff33cc"
+  - type: SlimeExtract
+    reactions:
+    - PinkWater
+    - PinkPlasma
+    - PinkBlood
+    - PinkRadium
+  - type: StaticPrice
+    price: 140
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractGold
+  name: gold slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#e8b923"
+      shader: XenoMetallic
+  - type: SlimeExtract
+    reactions:
+    - GoldWater
+    - GoldBlood
+    - GoldPlasma
+  - type: StaticPrice
+    price: 140
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractBluespace
+  name: bluespace slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#f0f8ff"
+  - type: SlimeExtract
+    reactions:
+    - BluespaceWater
+    - BluespacePlasma
+    - BluespaceBlood
+  - type: StaticPrice
+    price: 220
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractSepia
+  name: sepia slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#704214"
+      shader: XenoSepia
+  - type: SlimeExtract
+    reactions:
+    - SepiaWater
+    - SepiaPlasma
+    - SepiaBlood
+  - type: StaticPrice
+    price: 220
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractCerulean
+  name: cerulean slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#2a52be"
+  - type: SlimeExtract
+    reactions:
+    - CeruleanPlasma
+    - CeruleanBlood
+  - type: StaticPrice
+    price: 220
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractPyrite
+  name: pyrite slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#dcaa4f"
+      shader: XenoMetallic
+  - type: SlimeExtract
+    reactions:
+    - PyriteWater
+    - PyritePlasma
+    - PyriteBlood
+  - type: StaticPrice
+    price: 220
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractOil
+  name: oil slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#383936"
+  - type: SlimeExtract
+    reactions:
+    - OilWater
+    - OilPlasma
+    - OilBlood
+  - type: StaticPrice
+    price: 220
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractLightPink
+  name: light pink slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#ffb3ec"
+  - type: SlimeExtract
+    reactions:
+    - LightPinkWater
+    - LightPinkPlasma
+  - type: StaticPrice
+    price: 220
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractBlack
+  name: black slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#1a1a1a"
+  - type: SlimeExtract
+    reactions:
+    - BlackWater
+    - BlackPlasma
+    - BlackBlood
+  - type: StaticPrice
+    price: 220
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractAdamantine
+  name: adamantine slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#005c33"
+      shader: XenoMetallic
+  - type: SlimeExtract
+    reactions:
+    - AdamantineWater
+    - AdamantinePlasma
+  - type: StaticPrice
+    price: 220
+
+- type: entity
+  parent: BaseSlimeExtract
+  id: SlimeExtractRainbow
+  name: rainbow slime extract
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/extract.rsi
+    layers:
+    - state: core
+      color: "#ffffff"
+      shader: XenoRainbow
+  - type: SlimeExtract
+    reactions:
+    - RainbowPlasma
+    - RainbowRadium
+    - RainbowBlood
+  - type: StaticPrice
+    price: 500

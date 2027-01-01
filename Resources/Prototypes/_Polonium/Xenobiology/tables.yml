@@ -1,0 +1,128 @@
+- type: entityTable
+  id: XenoSlimeRandomSlimes
+  table: !type:GroupSelector
+    children:
+    - id: MobXenoSlime
+    - id: MobXenoSlimeOrange
+    - id: MobXenoSlimePurple
+    - id: MobXenoSlimeBlue
+    - id: MobXenoSlimeMetal
+    - id: MobXenoSlimeYellow
+    - id: MobXenoSlimeDarkPurple
+    - id: MobXenoSlimeDarkBlue
+    - id: MobXenoSlimeSilver
+    - id: MobXenoSlimeRed
+    - id: MobXenoSlimeGreen
+    - id: MobXenoSlimePink
+    - id: MobXenoSlimeGold
+    - id: MobXenoSlimeBluespace
+    - id: MobXenoSlimeSepia
+    - id: MobXenoSlimeCerulean
+    - id: MobXenoSlimePyrite
+    - id: MobXenoSlimeOil
+    - id: MobXenoSlimeLightPink
+    - id: MobXenoSlimeBlack
+    - id: MobXenoSlimeAdamantine
+
+- type: entityTable
+  id: XenoSlimeExtracts
+  table: !type:GroupSelector
+    children:
+    - id: SlimeExtractGrey
+    - id: SlimeExtractOrange
+    - id: SlimeExtractPurple
+    - id: SlimeExtractBlue
+    - id: SlimeExtractMetal
+    - id: SlimeExtractYellow
+    - id: SlimeExtractDarkPurple
+    - id: SlimeExtractDarkBlue
+    - id: SlimeExtractSilver
+    - id: SlimeExtractRed
+    - id: SlimeExtractGreen
+    - id: SlimeExtractPink
+    - id: SlimeExtractGold
+    - id: SlimeExtractBluespace
+    - id: SlimeExtractSepia
+    - id: SlimeExtractCerulean
+    - id: SlimeExtractPyrite
+    - id: SlimeExtractOil
+    - id: SlimeExtractLightPink
+    - id: SlimeExtractBlack
+    - id: SlimeExtractAdamantine
+
+- type: entityTable
+  id: XenoSlimeDrinks
+  table: !type:GroupSelector
+    children:
+    - id: DrinkAleGlass
+    - id: DrinkBeerglass
+    - id: DrinkGrogGlass
+    - id: DrinkIcedCoffeeGlass
+    - id: DrinkIcedGreenTeaGlass
+    - id: DrinkLemonadeGlass
+    - id: DrinkMargaritaGlass
+    - id: DrinkMeadGlass
+    - id: DrinkRootBeerFloatGlass
+    - id: DrinkWineGlass
+    - id: XenoBasherGlass
+
+- type: entityTable
+  id: XenoSlimeMeals
+  table: !type:GroupSelector
+    children:
+    - id: FoodMealFries
+    - id: FoodMealNachos
+    - id: FoodMealOmelette
+    - id: FoodMealRibs
+    - id: FoodMealEnchiladas
+    - id: FoodNoodlesMeatball
+    - id: FoodNoodlesButter
+    - id: FoodSoupMeatball
+    - id: FoodSoupMiso
+    - id: FoodSoupMonkey
+    - id: FoodSoupStew
+
+- type: entityTable
+  id: XenoSlimeFriendlyMobs
+  table: !type:GroupSelector
+    children:
+    - id: MobChicken
+    - id: MobDuckMallard
+    - id: MobCow
+    - id: MobCrab
+    - id: MobGoat
+    - id: MobLizard
+    - id: MobParrot
+    - id: MobPenguin
+    - id: MobCorgi
+    - id: MobCat
+    - id: MobFerret
+    - id: MobHamster
+    - id: MobPig
+
+- type: entityTable
+  id: XenoSlimeNeutralMobs
+  table: !type:GroupSelector
+    children:
+    - id: MobBee
+    - id: MobGorilla
+    - id: MobKangaroo
+    - id: MobMonkey
+    - id: MobKobold
+    - id: MobMouse
+    - id: MobFox
+    - id: MobCockroach
+    - id: MobSnail
+    - id: MobGoose
+
+- type: entityTable
+  id: XenoSlimeHostileMobs
+  table: !type:GroupSelector
+    children:
+    - id: MobAngryBee
+    - id: MobCarp
+    - id: MobSpiderSpace
+    - id: MobCobraSpace
+    - id: MobTick
+    - id: MobPurpleSnake
+    - id: MobHivebot

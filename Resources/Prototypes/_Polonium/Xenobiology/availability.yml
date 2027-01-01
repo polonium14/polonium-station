@@ -1,0 +1,86 @@
+- type: technology
+  id: Xenobiology
+  name: research-technology-xenobiology
+  icon:
+    sprite: _Polonium/Xenobiology/Machines/slime_grinder.rsi
+    state: processor
+  discipline: Experimental
+  tier: 1
+  cost: 5000
+  recipeUnlocks:
+  - SlimeGrinderMachineCircuitboard
+  - MonkeyRecyclerMachineCircuitboard
+  - XenobiologyComputerCircuitboard
+  - SlimeScanner
+  - ClothingBackpackXenoVac
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: SlimeGrinderMachineCircuitboard
+  result: SlimeGrinderMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: MonkeyRecyclerMachineCircuitboard
+  result: MonkeyRecyclerMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: XenobiologyComputerCircuitboard
+  result: XenobiologyComputerCircuitboard
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: SlimeScanner
+  result: SlimeScanner
+  materials:
+    Plastic: 200
+    Glass: 150
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: ClothingBackpackXenoVac
+  result: ClothingBackpackXenoVac
+  completetime: 6
+  materials:
+    Steel: 1500
+    Plastic: 500
+    Glass: 500
+
+- type: latheRecipePack
+  id: XenobiologyBoards
+  recipes:
+  - SlimeGrinderMachineCircuitboard
+  - MonkeyRecyclerMachineCircuitboard
+  - XenobiologyComputerCircuitboard
+
+- type: latheRecipePack
+  id: XenobiologyEquipment
+  recipes:
+  - SlimeScanner
+  - ClothingBackpackXenoVac
+
+- type: cargoProduct
+  id: LivestockXenobiologyStarter
+  icon:
+    sprite: Objects/Misc/monkeycube.rsi
+    state: box_slime
+  product: XenobiologyStarterBox
+  container:
+    entity: WrappedParcel
+    containerId: contents
+  cost: 2000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: guideEntry
+  id: Xenobiology
+  name: guide-entry-xenobiology
+  text: "/ServerInfo/_Polonium/Guidebook/Science/Xenobiology.xml"
+  children:
+  - XenobiologyExtracts
+
+- type: guideEntry
+  id: XenobiologyExtracts
+  name: guide-entry-xenobiology-extracts
+  text: "/ServerInfo/_Polonium/Guidebook/Science/XenobiologyExtracts.xml"

@@ -1,0 +1,396 @@
+- type: entity
+  parent: BaseAction
+  id: ActionXenobiologyGrabSlime
+  name: Pick up a slime
+  description: Stores the slime under the camera in the console.
+  components:
+  - type: Action
+    useDelay: 0.5
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Actions/console.rsi
+    layers:
+    - state: grab_slime
+  - type: InstantAction
+    event: !type:XenobiologyGrabSlimeActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionXenobiologyReleaseSlime
+  name: Release a slime
+  description: Puts a stored slime down under the camera.
+  components:
+  - type: Action
+    useDelay: 0.5
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Actions/console.rsi
+    layers:
+    - state: release_slimes
+  - type: InstantAction
+    event: !type:XenobiologyReleaseSlimeActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionXenobiologyPlaceMonkey
+  name: Release a monkey
+  description: Turns a monkey cube into a monkey under the camera.
+  components:
+  - type: Action
+    useDelay: 0.5
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Actions/console.rsi
+    layers:
+    - state: place_monkey
+  - type: InstantAction
+    event: !type:XenobiologyPlaceMonkeyActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionXenobiologyRecycleMonkey
+  name: Recycle a monkey
+  description: Sends the dead monkey under the camera to a monkey recycler nearby.
+  components:
+  - type: Action
+    useDelay: 0.5
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Actions/console.rsi
+    layers:
+    - state: recycle_monkey
+  - type: InstantAction
+    event: !type:XenobiologyRecycleMonkeyActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionXenobiologyScanSlime
+  name: Scan a slime
+  description: Shows what the console knows about the slime under the camera.
+  components:
+  - type: Action
+    useDelay: 0.5
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Actions/console.rsi
+    layers:
+    - state: scan_slime
+  - type: InstantAction
+    event: !type:XenobiologyScanSlimeActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionXenobiologyApplyPotion
+  name: Use a potion
+  description: Pours the potion loaded last over the slime under the camera.
+  components:
+  - type: Action
+    useDelay: 0.5
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+  - type: InstantAction
+    event: !type:XenobiologyApplyPotionActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionXenobiologyExit
+  name: Leave the console
+  description: Stops using the console.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Actions/console.rsi
+    layers:
+    - state: disconnect
+  - type: InstantAction
+    event: !type:XenobiologyExitActionEvent
+
+- type: entity
+  parent: [ Incorporeal, BaseMob ]
+  id: XenobiologyConsoleEye
+  name: xenobiology camera
+  categories: [ HideSpawnMenu, DoNotMap ]
+  components:
+  - type: NoFTL
+  - type: XenobiologyEye
+  - type: Sprite
+    visible: false
+
+- type: entity
+  parent: BaseComputer
+  id: ComputerXenobiology
+  name: xenobiology console
+  description: Moves slimes, monkeys and potions around the pens without anyone having to go in. Works together with a monkey recycler nearby.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.ComputerVisualLayers.Frame" ]
+    - map: [ "enum.ComputerVisualLayers.Keyboard" ]
+    - map: [ "enum.ComputerVisualLayers.Screen" ]
+      sprite: _Polonium/Xenobiology/Machines/console.rsi
+    - map: [ "enum.ComputerVisualLayers.Keys" ]
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+  - type: ComputerVisuals
+    stateScreen: screen
+    stateKeys: rd_key
+  - type: XenobiologyConsole
+    actions:
+    - ActionXenobiologyGrabSlime
+    - ActionXenobiologyReleaseSlime
+    - ActionXenobiologyPlaceMonkey
+    - ActionXenobiologyRecycleMonkey
+    - ActionXenobiologyScanSlime
+    - ActionXenobiologyApplyPotion
+    - ActionXenobiologyExit
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+        ents: []
+      xenobiology_slimes: !type:Container
+        ents: []
+      xenobiology_cubes: !type:Container
+        ents: []
+      xenobiology_potions: !type:Container
+        ents: []
+  - type: Computer
+    board: XenobiologyComputerCircuitboard
+  - type: AccessReader
+    access: [ [ "Research" ] ]
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#b53ca1"
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: XenobiologyComputerCircuitboard
+  name: xenobiology console board
+  description: A computer printed circuit board for a xenobiology console.
+  components:
+  - type: Sprite
+    state: cpu_science
+  - type: ComputerBoard
+    prototype: ComputerXenobiology
+
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  id: SlimeGrinder
+  name: slime grinder
+  description: Turns dead slimes into extracts. Pulls in the ones lying next to it on its own.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Machines/slime_grinder.rsi
+    layers:
+    - state: processor
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+    - state: processor_open
+      map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { state: processor_on }
+          False: { state: processor }
+  - type: Rotatable
+  - type: SlimeGrinder
+  - type: Climbable
+    delay: 1
+  - type: AmbientSound
+    enabled: false
+    volume: -5
+    range: 5
+    sound:
+      path: /Audio/Ambience/Objects/reclaimer_ambience.ogg
+  - type: Machine
+    board: SlimeGrinderMachineCircuitboard
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  id: MonkeyRecycler
+  name: monkey recycler
+  description: Turns dead monkeys back into monkey cubes.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Machines/monkey_recycler.rsi
+    layers:
+    - state: grinder
+    - state: grinder_open
+      map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      visible: false
+  - type: MonkeyRecycler
+  - type: Climbable
+    delay: 1
+  - type: Machine
+    board: MonkeyRecyclerMachineCircuitboard
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: SlimeGrinderMachineCircuitboard
+  name: slime grinder machine board
+  description: A machine printed circuit board for a slime grinder.
+  components:
+  - type: Sprite
+    state: science
+  - type: MachineBoard
+    prototype: SlimeGrinder
+    stackRequirements:
+      Manipulator: 3
+      MatterBin: 2
+      Steel: 5
+    tagRequirements:
+      Knife:
+        amount: 2
+        defaultPrototype: KitchenKnife
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: MonkeyRecyclerMachineCircuitboard
+  name: monkey recycler machine board
+  description: A machine printed circuit board for a monkey recycler.
+  components:
+  - type: Sprite
+    state: science
+  - type: MachineBoard
+    prototype: MonkeyRecycler
+    stackRequirements:
+      Manipulator: 1
+      MatterBin: 2
+      Steel: 5
+    tagRequirements:
+      Knife:
+        amount: 1
+        defaultPrototype: KitchenKnife
+
+- type: entity
+  parent: BaseItem
+  id: SlimeScanner
+  name: slime scanner
+  description: Shows how hungry a slime is, what it can mutate into and what its extract reacts with.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_scanner.rsi
+    layers:
+    - state: icon
+    - state: analyzer
+      shader: unshaded
+  - type: Item
+    sprite: _Polonium/Xenobiology/Items/slime_scanner.rsi
+    heldPrefix: analyzer
+    storedRotation: -90
+  - type: SlimeScanner
+  - type: ActivatableUI
+    key: enum.SlimeScannerUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.SlimeScannerUiKey.Key:
+        type: SlimeScannerBoundUserInterface
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: [ Clothing, ClothingSlotBase ]
+  id: ClothingBackpackXenoVac
+  name: xenovac tank
+  description: Holds up to ten slimes. The nozzle hangs on its side.
+  components:
+  - type: XenoVacTank
+  - type: Appearance
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/vac_tank.rsi
+    layers:
+    - state: icon
+    - state: icon-filled
+      map: [ "icon-filled" ]
+      visible: false
+  - type: Item
+    size: Ginormous
+    sprite: _Polonium/Xenobiology/Items/vac_tank.rsi
+  - type: Clothing
+    sprite: _Polonium/Xenobiology/Items/vac_tank.rsi
+    slots:
+    - SUITSTORAGE
+    - Back
+  - type: ContainerContainer
+    containers:
+      xeno_vac_tank: !type:Container
+        ents: []
+      nozzle: !type:ContainerSlot
+  - type: ItemSlots
+    slots:
+      nozzle:
+        name: xeno-vac-slot-nozzle
+        priority: 2
+        startingItem: XenoVacNozzle
+        whitelist:
+          components:
+          - XenoVacNozzle
+  - type: ItemMapper
+    containerWhitelist: [ nozzle ]
+    mapLayers:
+      icon-filled:
+        whitelist:
+          components:
+          - XenoVacNozzle
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: BaseItem
+  id: XenoVacNozzle
+  name: xenovac nozzle
+  description: Sucks slimes into a xenovac tank worn on the back and spits them out again.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/vac_nozzle.rsi
+    state: icon
+  - type: Item
+    sprite: _Polonium/Xenobiology/Items/vac_nozzle.rsi
+    size: Normal
+  - type: XenoVacNozzle
+  - type: UseDelay
+    delay: 0.5
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: RehydratableAnimalCube
+  id: XenoSlimeCube
+  name: xenobiology slime cube
+  description: A grey slime for breeding. Just add a drop of water and step back.
+  components:
+  - type: Rehydratable
+    possibleSpawns:
+    - MobXenoSlime
+
+- type: entity
+  parent: BoxCardboard
+  id: XenobiologyStarterBox
+  name: xenobiology starter kit
+  description: Two grey slimes for breeding, a few monkeys to feed them and a scanner.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: XenoSlimeCube
+          amount: 2
+        - id: MonkeyCubeWrapped
+          amount: 4
+        - id: SlimeScanner
+  - type: Sprite
+    sprite: Objects/Misc/monkeycube.rsi
+    state: box_slime

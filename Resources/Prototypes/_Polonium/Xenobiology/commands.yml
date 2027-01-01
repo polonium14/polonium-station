@@ -1,0 +1,24 @@
+- type: slimeCommand
+  id: Address
+  command: Address
+  words: [ szlam, szlamie, szlamy, szlamku, szlamki, slime, slimes ]
+
+- type: slimeCommand
+  id: Greet
+  command: Greet
+  words: [ cześć, czesc, hej, hejka, witaj, witajcie, siema, hello, hi ]
+
+- type: slimeCommand
+  id: Follow
+  command: Follow
+  words: [ chodź, chodz, chodźcie, chodzcie, mną, mna, follow ]
+
+- type: slimeCommand
+  id: Stop
+  command: Stop
+  words: [ stój, stoj, stójcie, stojcie, stop, stać, stac, zostań, zostan, zostaw, zostawcie, puść, pusc, puśćcie, pusccie ]
+
+- type: slimeCommand
+  id: Attack
+  command: Attack
+  words: [ atak, atakuj, atakujcie, bierz, bierzcie, zabij, zabijcie, attack, kill ]

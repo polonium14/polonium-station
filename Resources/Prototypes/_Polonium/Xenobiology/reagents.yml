@@ -1,0 +1,194 @@
+- type: reagent
+  id: XenoSlimeToxin
+  name: reagent-name-xeno-slime-toxin
+  group: Biological
+  desc: reagent-desc-xeno-slime-toxin
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: horrible
+  color: "#3cb371"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.1
+      effects:
+      - !type:HealthChange
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Slime ]
+          inverted: true
+        damage:
+          types:
+            Bloodloss: -7
+      - !type:ModifyStatusEffect
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Slime ]
+          inverted: true
+        effectProto: StatusEffectSeeingRainbow
+        time: 5
+        type: Add
+      - !type:ModifyStatusEffect
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Slime ]
+          inverted: true
+        effectProto: StatusEffectDrowsiness
+        time: 2
+        type: Add
+      - !type:PopupMessage
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Slime ]
+          inverted: true
+        type: Local
+        messages: [ "xeno-slime-toxin-yawn" ]
+        probability: 0.1
+
+- type: reagent
+  id: XenoRegenerativeJelly
+  name: reagent-name-xeno-regenerative-jelly
+  group: Biological
+  desc: reagent-desc-xeno-regenerative-jelly
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: horrible
+  color: "#bf77f6"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      effects:
+      - !type:EvenHealthChange
+        damage:
+          Brute: -2
+          Burn: -2
+          Toxin: -2
+          Airloss: -2
+
+- type: reagent
+  id: XenoBlackJelly
+  name: reagent-name-xeno-black-jelly
+  group: Biological
+  desc: reagent-desc-xeno-black-jelly
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: horrible
+  color: "#2b2b33"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 1
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectPressureImmunity
+        time: 30
+        type: Add
+
+- type: reagent
+  id: XenoSlimeJelly
+  name: reagent-name-xeno-slime-jelly
+  group: Biological
+  desc: reagent-desc-xeno-slime-jelly
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: horrible
+  color: "#4dff4d"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 5
+      effects:
+      - !type:Polymorph
+        prototype: XenoSlimePerson
+        force: true
+        conditions:
+        - !type:ReagentCondition
+          reagent: XenoSlimeJelly
+          min: 10
+      - !type:AdjustReagent
+        reagent: XenoSlimeJelly
+        amount: -50
+        conditions:
+        - !type:ReagentCondition
+          reagent: XenoSlimeJelly
+          min: 10
+
+- type: reagent
+  id: XenoHumanToxin
+  name: reagent-name-xeno-human-toxin
+  group: Biological
+  desc: reagent-desc-xeno-human-toxin
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: horrible
+  color: "#e0ac69"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 5
+      effects:
+      - !type:Polymorph
+        prototype: XenoHuman
+        force: true
+        conditions:
+        - !type:ReagentCondition
+          reagent: XenoHumanToxin
+          min: 10
+      - !type:AdjustReagent
+        reagent: XenoHumanToxin
+        amount: -50
+        conditions:
+        - !type:ReagentCondition
+          reagent: XenoHumanToxin
+          min: 10
+
+- type: reagent
+  id: XenoUnstableToxin
+  name: reagent-name-xeno-unstable-toxin
+  group: Biological
+  desc: reagent-desc-xeno-unstable-toxin
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: horrible
+  color: "#a6ff4d"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 5
+      effects:
+      - !type:RandomPolymorph
+        prototypes:
+        - XenoSlimePerson
+        - XenoReptilian
+        - XenoMoth
+        - XenoDiona
+        - XenoVox
+        - XenoArachnid
+        - XenoFelinid
+        conditions:
+        - !type:ReagentCondition
+          reagent: XenoUnstableToxin
+          min: 10
+      - !type:AdjustReagent
+        reagent: XenoUnstableToxin
+        amount: -50
+        conditions:
+        - !type:ReagentCondition
+          reagent: XenoUnstableToxin
+          min: 10
+
+- type: reagent
+  id: XenoAdvancedToxin
+  name: reagent-name-xeno-advanced-toxin
+  group: Biological
+  desc: reagent-desc-xeno-advanced-toxin
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: horrible
+  color: "#13bc5e"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 5
+      effects:
+      - !type:Polymorph
+        prototype: XenoSlimeAnimal
+        force: true
+        conditions:
+        - !type:ReagentCondition
+          reagent: XenoAdvancedToxin
+          min: 10
+      - !type:AdjustReagent
+        reagent: XenoAdvancedToxin
+        amount: -50
+        conditions:
+        - !type:ReagentCondition
+          reagent: XenoAdvancedToxin
+          min: 10
