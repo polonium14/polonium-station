@@ -1,0 +1,295 @@
+- type: entity
+  abstract: true
+  parent: BaseSlimeCross
+  id: BaseSlimeCrossConsuming
+  components:
+  - type: SlimeCross
+    family: Consuming
+  - type: UseDelay
+    delay: 60
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingGrey
+  name: consuming grey extract
+  description: Makes cookies. Tastes of nothing and does nothing.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#828282"
+  - type: SlimeConsuming
+    cookie: SlimeCookieGrey
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingOrange
+  name: consuming orange extract
+  description: Makes cookies. Warms you up.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#ff9f1a"
+  - type: SlimeConsuming
+    cookie: SlimeCookieOrange
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingPurple
+  name: consuming purple extract
+  description: Makes cookies. Heals a little.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#bf77f6"
+  - type: SlimeConsuming
+    cookie: SlimeCookiePurple
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingBlue
+  name: consuming blue extract
+  description: Makes cookies. Keeps you from slipping for a minute.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#79f6fc"
+  - type: SlimeConsuming
+    cookie: SlimeCookieBlue
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingMetal
+  name: consuming metal extract
+  description: Makes cookies. Makes your skin harder for a minute.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#595959"
+  - type: SlimeConsuming
+    cookie: SlimeCookieMetal
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingYellow
+  name: consuming yellow extract
+  description: Makes cookies. Charges a battery that you carry by a quarter.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#ffff1a"
+  - type: SlimeConsuming
+    cookie: SlimeCookieYellow
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingDarkPurple
+  name: consuming dark purple extract
+  description: Makes cookies. Heals poisoning.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#8e0ff0"
+  - type: SlimeConsuming
+    cookie: SlimeCookieDarkPurple
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingDarkBlue
+  name: consuming dark blue extract
+  description: Makes cookies. Cools you down and puts you out.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#1e8cfa"
+  - type: SlimeConsuming
+    cookie: SlimeCookieDarkBlue
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingSilver
+  name: consuming silver extract
+  description: Makes cookies. Is as filling as a whole dinner.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#c4c4c4"
+  - type: SlimeConsuming
+    cookie: SlimeCookieSilver
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingBluespace
+  name: consuming bluespace extract
+  description: Makes cookies. Teleports you a few tiles away.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#f0f8ff"
+  - type: SlimeConsuming
+    cookie: SlimeCookieBluespace
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingSepia
+  name: consuming sepia extract
+  description: Makes cookies. Makes you faster for a minute.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#704214"
+  - type: SlimeConsuming
+    cookie: SlimeCookieSepia
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingCerulean
+  name: consuming cerulean extract
+  description: Makes cookies. There may be another one inside.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#2a52be"
+  - type: SlimeConsuming
+    cookie: SlimeCookieCerulean
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingPyrite
+  name: consuming pyrite extract
+  description: Makes cookies. Paints you a random colour for 5 minutes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#dcaa4f"
+  - type: SlimeConsuming
+    cookie: SlimeCookiePyrite
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingRed
+  name: consuming red extract
+  description: Makes cookies. Restores some blood.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#ff3333"
+  - type: SlimeConsuming
+    cookie: SlimeCookieRed
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingGreen
+  name: consuming green extract
+  description: Makes cookies. Makes you throw up and cleans your blood.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#4dff4d"
+  - type: SlimeConsuming
+    cookie: SlimeCookieGreen
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingPink
+  name: consuming pink extract
+  description: Makes cookies. Makes you happy.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#ff33cc"
+  - type: SlimeConsuming
+    cookie: SlimeCookiePink
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingGold
+  name: consuming gold extract
+  description: Makes cookies. There is a coin inside.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#e8b923"
+  - type: SlimeConsuming
+    cookie: SlimeCookieGold
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingOil
+  name: consuming oil extract
+  description: Makes cookies. Slows everyone around you for 10 seconds.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#383936"
+  - type: SlimeConsuming
+    cookie: SlimeCookieOil
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingBlack
+  name: consuming black extract
+  description: Makes cookies. Leaves only your bones for a minute.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#1a1a1a"
+  - type: SlimeConsuming
+    cookie: SlimeCookieBlack
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingLightPink
+  name: consuming light pink extract
+  description: Makes cookies. Pacifies everyone around you for 15 seconds.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#ffb3ec"
+  - type: SlimeConsuming
+    cookie: SlimeCookieLightPink
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingAdamantine
+  name: consuming adamantine extract
+  description: Makes cookies. Protects from burns for a minute.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#005c33"
+  - type: SlimeConsuming
+    cookie: SlimeCookieAdamantine
+
+- type: entity
+  parent: BaseSlimeCrossConsuming
+  id: SlimeCrossConsumingRainbow
+  name: consuming rainbow extract
+  description: Makes cookies. Turns into another cookie at the first bite.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: consuming
+    color: "#ffffff"
+  - type: SlimeConsuming
+    cookie: SlimeCookieRainbow

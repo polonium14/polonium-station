@@ -7,3 +7,10 @@
   license: "CC-BY-NC-SA-4.0"
   copyright: "Made for Polonium Station by nikitosych"
   source: "https://github.com/polonium14/polonium-station"
+
+- files:
+  - xeno_bluespace.png
+  - xeno_sepia.png
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation, icons/turf/floors.dmi, by way of AdventureTimeSS14/space_station_ADT. The bluespace floor is the first frame of an animation."
+  source: "https://github.com/tgstation/tgstation/blob/master/icons/turf/floors.dmi"

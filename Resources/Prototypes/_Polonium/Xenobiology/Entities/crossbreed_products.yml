@@ -1,0 +1,362 @@
+- type: entity
+  parent: [ BaseGinormousShield, BaseShieldDestructible ]
+  id: XenoAdamantineShield
+  name: adamantine shield
+  description: A slab of green metal that stops almost anything. It is as heavy as it looks.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/adamantine_shield.rsi
+    state: icon
+  - type: Blocking
+    passiveBlockModifier:
+      flatReductions:
+        Blunt: 10
+        Slash: 10
+        Piercing: 6
+        Heat: 6
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: BaseKnife
+  id: XenoRainbowKnife
+  name: rainbow knife
+  description: Its blade shimmers in every colour and hurts in every way.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/rainbow_knife.rsi
+    state: icon
+  - type: Item
+    sprite: Objects/Weapons/Melee/kitchen_knife.rsi
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 3
+        Heat: 3
+        Cold: 3
+        Shock: 3
+        Caustic: 3
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: BaseItem
+  id: XenoBarrierCube
+  name: slime barrier cube
+  description: Grows into a wall of slime once it is put on the floor.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/barrier_cube.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: SlimeDeployer
+    delay: 1
+    table: !type:EntSelector
+      id: XenoBarrierWall
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: ClothingMaskBreath
+  id: ClothingMaskXenoRebreather
+  name: slime rebreather
+  description: A lump of blue slime that breathes for its wearer. It needs no tank, but does nothing against low pressure.
+  components:
+  - type: Sprite
+    sprite: Clothing/Mask/breath.rsi
+    color: "#79f6fc"
+  - type: SlimeCharm
+    wornOnly: true
+    statusEffects:
+    - StatusEffectLiquidBreathing
+    effects:
+    - !type:Oxygenate
+      factor: 4
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: BaseItem
+  id: XenoPrismLens
+  name: prism lens
+  description: Sets up to five glowing crystals on the floor. Click on one to take it back.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/prism_lens.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: SlimeDeployer
+    delay: 1
+    singleUse: false
+    maxPlaced: 5
+    table: !type:EntSelector
+      id: XenoPrismLight
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: BaseItem
+  id: WeaponXenoBoneGun
+  name: bone gun
+  description: A living gun of bone and slime. It grows its own bullets, which exhaust more than they hurt.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/blood_gun.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: Gun
+    fireRate: 1.5
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Effects/Fluids/splat.ogg
+  - type: BasicEntityAmmoProvider
+    proto: BulletXenoBone
+    capacity: 6
+    count: 6
+  - type: RechargeBasicEntityAmmo
+    rechargeCooldown: 8
+    rechargeSound:
+      path: /Audio/Effects/Fluids/splat.ogg
+  - type: AmmoCounter
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: BaseBullet
+  id: BulletXenoBone
+  categories: [ HideSpawnMenu ]
+  name: bone bullet
+  description: A splinter of bone wrapped in slime.
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 3
+  - type: StaminaDamageOnCollide
+    damage: 25
+
+- type: entity
+  parent: BaseItem
+  id: XenoCaptureDevice
+  name: capture device
+  description: Holds one living creature without a mind. Use it in your hand to let the creature out.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/capture_device.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: SlimeCaptureDevice
+  - type: ContainerContainer
+    containers:
+      creature: !type:ContainerSlot
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: ClothingHeadHatFlowerWreath
+  id: ClothingHeadXenoPeaceFlower
+  name: flower of peace
+  description: Whoever wears it cannot raise a hand against anyone.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/peace_flower.rsi
+    state: icon
+  - type: SlimeCharm
+    wornOnly: true
+    effects:
+    - !type:GenericStatusEffect
+      key: Pacified
+      component: Pacified
+      time: 3
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: [ ClothingOuterBaseLarge, AllowSuitStorageClothing ]
+  id: ClothingOuterXenoCrystalArmor
+  name: crystal armour
+  description: Plates of adamantine crystal. They stop blows and sometimes turn a laser away, but running in them is out of the question.
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Armor/heavy.rsi
+    color: "#4fb58a"
+  - type: Clothing
+    sprite: Clothing/OuterClothing/Armor/heavy.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING
+        color: "#4fb58a"
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.6
+        Cold: 0.6
+  - type: ClothingSpeedModifier
+    walkModifier: 0.7
+    sprintModifier: 0.7
+  - type: HeldSpeedModifier
+  - type: Reflect
+    reflectProb: 0.3
+    reflects:
+    - Energy
+    reflectingInHands: false
+  - type: GroupExamine
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: BaseItem
+  id: XenoCeruleanCrystal
+  name: duplicating crystal
+  description: Melts into a stack of steel, glass, plastic or wood and adds up to 5 sheets.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/cerulean_crystal.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: SlimePotion
+    applied: slime-potion-stack-applied
+    whitelist:
+      components:
+      - Stack
+  - type: SlimeStackPotion
+    materials:
+    - Steel
+    - Glass
+    - Plastic
+    - WoodPlank
+    amount: 5
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: PowerCellXenoSlime
+  id: PowerCellXenoSlimeHyper
+  name: hypercharged slime core
+  description: Two cores fused into one. It holds twice as much and charges itself twice as fast.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/volatile_organ.rsi
+    layers:
+    - state: icon
+      color: "#ffff66"
+  - type: Battery
+    maxCharge: 3600
+    startingCharge: 3600
+  - type: BatterySelfRecharger
+    autoRechargeRate: 3.6
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: ChemicalMedipen
+  id: XenoPaxMedipen
+  name: pax medipen
+  description: A single dose of 10u of pax. It takes away the will to fight.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medipen.rsi
+    layers:
+    - state: firstaid
+      map: [ enum.SolutionContainerLayers.Fill ]
+      color: "#ff33cc"
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Pax
+        Quantity: 10
+  - type: StaticPrice
+    price: 30
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: ChemicalMedipen
+  id: XenoOmnizineMedipen
+  name: omnizine medipen
+  description: A single dose of 15u of omnizine.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medipen.rsi
+    layers:
+    - state: firstaid
+      map: [ enum.SolutionContainerLayers.Fill ]
+      color: "#ffff1a"
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 15
+  - type: StaticPrice
+    price: 30
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: ChemicalMedipen
+  id: XenoJellyMedipen
+  name: regenerative jelly medipen
+  description: A single dose of 10u of regenerative jelly.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medipen.rsi
+    layers:
+    - state: firstaid
+      map: [ enum.SolutionContainerLayers.Fill ]
+      color: "#bf77f6"
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: XenoRegenerativeJelly
+        Quantity: 10
+  - type: StaticPrice
+    price: 30
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle
+
+- type: entity
+  parent: ChemicalMedipen
+  id: XenoSlimeJellyMedipen
+  name: slime mutation medipen
+  description: A single dose that turns people into slime people.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medipen.rsi
+    layers:
+    - state: firstaid
+      map: [ enum.SolutionContainerLayers.Fill ]
+      color: "#4dff4d"
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: XenoSlimeToxin
+        Quantity: 10
+  - type: StaticPrice
+    price: 30
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreedsSingle

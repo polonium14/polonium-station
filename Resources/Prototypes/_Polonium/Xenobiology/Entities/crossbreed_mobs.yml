@@ -1,0 +1,28 @@
+- type: entity
+  parent: MobCorgiPuppy
+  id: MobXenoSlimeCorgi
+  name: slime corgi puppy
+  description: It is made of slime from nose to tail, and just as good a dog.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Mobs/Pets/corgi.rsi
+    layers:
+    - map: [ enum.DamageStateVisualLayers.Base ]
+      state: puppy
+      color: "#8fe39a"
+
+- type: entity
+  parent: MobSlimePerson
+  id: MobXenoSlimeNewborn
+  name: newborn slime person
+  description: It has only just grown out of a crystal and looks around in wonder.
+  components:
+  - type: RandomHumanoidAppearance
+  - type: GhostRole
+    name: ghost-role-information-xeno-slime-person-name
+    description: ghost-role-information-xeno-slime-person-description
+    rules: ghost-role-information-xeno-slime-person-rules
+    raffle:
+      settings: short
+  - type: GhostTakeoverAvailable

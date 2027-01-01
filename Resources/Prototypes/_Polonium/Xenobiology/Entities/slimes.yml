@@ -1,0 +1,519 @@
+- type: entity
+  parent: [ BaseMobSlimes, SimpleMobBase, MobCombat ]
+  id: MobXenoSlime
+  name: slime
+  description: It looks so much like jelly. It wraps itself around anything that breathes.
+  suffix: Xenobiology, Grey
+  components:
+  - type: XenoSlime
+    feedDamage:
+      types:
+        Caustic: 2.5
+    stageScale:
+      Old: 1.25
+      Elder: 1.75
+  - type: XenoSlimeAgeing
+    stages:
+      Old:
+        health: 150
+        extracts: 3
+        offspring: 2
+      Elder:
+        health: 200
+        extracts: 4
+        offspring: 2
+    personRole:
+    - type: GhostRole
+      name: ghost-role-information-xeno-slime-person-name
+      description: ghost-role-information-xeno-slime-person-description
+      rules: ghost-role-information-xeno-slime-person-rules
+      raffle:
+        settings: short
+    - type: GhostTakeoverAvailable
+  - type: Satiation
+    satiations:
+      Hunger:
+        prototype: XenoSlimeHunger
+  - type: SatiationDamage
+    satiations:
+      Hunger:
+        thresholds:
+          Starving:
+            types:
+              Poison: 3
+  - type: Sprite
+    noRot: true
+    drawdepth: OverMobs
+    sprite: _Polonium/Xenobiology/Mobs/slime_baby.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#828282"
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: base
+      Dead:
+        Base: dead
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.30
+        density: 80
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 4
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepSlime
+  - type: Tag
+    tags:
+    - FootstepSound
+    - DoorBumpOpener
+  - type: ActiveListener
+  - type: Respirator
+    damage:
+      types:
+        Asphyxiation: 0.2
+    damageRecovery:
+      types:
+        Asphyxiation: -1.0
+    maxSaturation: 15
+  - type: Damageable
+    damageModifierSet: Slime
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Slime
+        Quantity: 300
+    bloodlossDamage:
+      types:
+        Bloodloss: 0.5
+    bloodlossHealDamage:
+      types:
+        Bloodloss: -0.25
+  - type: Barotrauma
+    damage:
+      types:
+        Blunt: 0.45
+  - type: Reactive
+    groups:
+      Flammable: [ Touch ]
+      Extinguish: [ Touch ]
+    reactions:
+    - reagents: [ Water, Holywater ]
+      methods: [ Touch ]
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Caustic: 5
+      - !type:PopupMessage
+        type: Local
+        messages: [ "slime-hurt-by-water-popup" ]
+        probability: 0.25
+  - type: MeleeWeapon
+    altDisarm: false
+    soundHit:
+      path: /Audio/Weapons/punch3.ogg
+    angle: 0
+    animation: WeaponArcPunch
+    damage:
+      types:
+        Blunt: 5
+  - type: InteractionPopup
+    successChance: 0.5
+    interactSuccessString: petting-success-slimes
+    interactFailureString: petting-failure-generic
+  - type: Speech
+    speechVerb: Slime
+    speechSounds: Slime
+    allowedEmotes: [ Squish ]
+  - type: TypingIndicator
+    proto: slime
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: ActionGrant
+    actions:
+    - ActionXenoSlimeLatch
+  - type: HTN
+    rootTask:
+      task: XenoSlimeCompound
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeOrange
+  suffix: Xenobiology, Orange
+  components:
+  - type: XenoSlime
+    breed: Orange
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#ff9f1a"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimePurple
+  suffix: Xenobiology, Purple
+  components:
+  - type: XenoSlime
+    breed: Purple
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#bf77f6"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeBlue
+  suffix: Xenobiology, Blue
+  components:
+  - type: XenoSlime
+    breed: Blue
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#79f6fc"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeMetal
+  suffix: Xenobiology, Metal
+  components:
+  - type: XenoSlime
+    breed: Metal
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#595959"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeYellow
+  suffix: Xenobiology, Yellow
+  components:
+  - type: XenoSlime
+    breed: Yellow
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#ffff1a"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeDarkPurple
+  suffix: Xenobiology, Dark purple
+  components:
+  - type: XenoSlime
+    breed: DarkPurple
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#8e0ff0"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeDarkBlue
+  suffix: Xenobiology, Dark blue
+  components:
+  - type: XenoSlime
+    breed: DarkBlue
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#1e8cfa"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeSilver
+  suffix: Xenobiology, Silver
+  components:
+  - type: XenoSlime
+    breed: Silver
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#c4c4c4"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeRed
+  suffix: Xenobiology, Red
+  components:
+  - type: XenoSlime
+    breed: Red
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#ff3333"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeGreen
+  suffix: Xenobiology, Green
+  components:
+  - type: XenoSlime
+    breed: Green
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#4dff4d"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimePink
+  suffix: Xenobiology, Pink
+  components:
+  - type: XenoSlime
+    breed: Pink
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#ff33cc"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeGold
+  suffix: Xenobiology, Gold
+  components:
+  - type: XenoSlime
+    breed: Gold
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#e8b923"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeBluespace
+  suffix: Xenobiology, Bluespace
+  components:
+  - type: XenoSlime
+    breed: Bluespace
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#f0f8ff"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeSepia
+  suffix: Xenobiology, Sepia
+  components:
+  - type: XenoSlime
+    breed: Sepia
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#704214"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeCerulean
+  suffix: Xenobiology, Cerulean
+  components:
+  - type: XenoSlime
+    breed: Cerulean
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#2a52be"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimePyrite
+  suffix: Xenobiology, Pyrite
+  components:
+  - type: XenoSlime
+    breed: Pyrite
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#dcaa4f"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeOil
+  suffix: Xenobiology, Oil
+  components:
+  - type: XenoSlime
+    breed: Oil
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#383936"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeLightPink
+  suffix: Xenobiology, Light pink
+  components:
+  - type: XenoSlime
+    breed: LightPink
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#ffb3ec"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeBlack
+  suffix: Xenobiology, Black
+  components:
+  - type: XenoSlime
+    breed: Black
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#1a1a1a"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeAdamantine
+  suffix: Xenobiology, Adamantine
+  components:
+  - type: XenoSlime
+    breed: Adamantine
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#005c33"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeRainbow
+  suffix: Xenobiology, Rainbow
+  components:
+  - type: XenoSlime
+    breed: Rainbow
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#ffffff"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeDarkGreen
+  suffix: Xenobiology, Dark Green
+  components:
+  - type: XenoSlime
+    breed: DarkGreen
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#1f7a3a"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeCobalt
+  suffix: Xenobiology, Cobalt
+  components:
+  - type: XenoSlime
+    breed: Cobalt
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#5252c4"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeDarkGrey
+  suffix: Xenobiology, Dark Grey
+  components:
+  - type: XenoSlime
+    breed: DarkGrey
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#575757"
+
+- type: entity
+  parent: MobXenoSlime
+  id: MobXenoSlimeCrimson
+  suffix: Xenobiology, Crimson
+  components:
+  - type: XenoSlime
+    breed: Crimson
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: base
+      color: "#8c2a2a"
+
+- type: satiation
+  id: XenoSlimeHunger
+  parent: SimpleMobBaseHunger
+  baseChangeRate: -0.1
+  maximumValue: 150
+  thresholds:
+    Overfed: 150
+    Okay: 95
+    Peckish: 25
+    Starving: 10
+    Dead: 0
+  startingValueMinimum: 20
+  startingValueMaximum: 20
+  changeModifiers:
+    Okay: 1.5
+    Peckish: 0.4
+    Starving: 0.2
+    Dead: 0.1
+
+- type: entity
+  parent: BaseAction
+  id: ActionXenoSlimeLatch
+  name: Latch on
+  description: Wrap yourself around a creature and feed on it.
+  components:
+  - type: Action
+    useDelay: 3
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Actions/slime.rsi
+    layers:
+    - state: slimeeat
+  - type: TargetAction
+    range: 1.5
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - MobState
+    event: !type:XenoSlimeLatchActionEvent

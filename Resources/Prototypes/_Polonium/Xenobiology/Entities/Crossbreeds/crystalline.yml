@@ -1,0 +1,359 @@
+- type: entity
+  abstract: true
+  parent: BaseSlimeCross
+  id: BaseSlimeCrossCrystalline
+  components:
+  - type: SlimeCross
+    family: Crystalline
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineGrey
+  name: crystalline grey extract
+  description: Keeps the slimes nearby from starving.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#828282"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonGrey
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineOrange
+  name: crystalline orange extract
+  description: Warms the air and burns whoever stands next to it.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#ff9f1a"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonOrange
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallinePurple
+  name: crystalline purple extract
+  description: Slowly heals everyone nearby.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#bf77f6"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonPurple
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineBlue
+  name: crystalline blue extract
+  description: Keeps the air next to it breathable.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#79f6fc"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonBlue
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineMetal
+  name: crystalline metal extract
+  description: Repairs the cyborgs nearby.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#595959"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonMetal
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineYellow
+  name: crystalline yellow extract
+  description: Charges the power cells lying nearby.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#ffff1a"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonYellow
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineDarkPurple
+  name: crystalline dark purple extract
+  description: Turns plasma gas into sheets of plasma.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#8e0ff0"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonDarkPurple
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineDarkBlue
+  name: crystalline dark blue extract
+  description: Dries up the puddles nearby.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#1e8cfa"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonDarkBlue
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineSilver
+  name: crystalline silver extract
+  description: Kills the weeds and pests in the plants nearby.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#c4c4c4"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonSilver
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineBluespace
+  name: crystalline bluespace extract
+  description: Two of these are linked. Touching one takes you to the other.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#f0f8ff"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonBluespace
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineSepia
+  name: crystalline sepia extract
+  description: Those nearby need neither air nor a suit.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#704214"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonSepia
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineCerulean
+  name: crystalline cerulean extract
+  description: Every 3 minutes grows a crystal that adds 5 sheets to a stack of simple material.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#2a52be"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonCerulean
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallinePyrite
+  name: crystalline pyrite extract
+  description: Shines in every colour.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#dcaa4f"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonPyrite
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineRed
+  name: crystalline red extract
+  description: Restores blood and stops bleeding nearby.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#ff3333"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonRed
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineGreen
+  name: crystalline green extract
+  description: Cleans the blood of everyone nearby and heals radiation.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#4dff4d"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonGreen
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallinePink
+  name: crystalline pink extract
+  description: Nobody nearby can fight.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#ff33cc"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonPink
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineGold
+  name: crystalline gold extract
+  description: Hatches into a gentle animal after a minute.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#e8b923"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonGold
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineOil
+  name: crystalline oil extract
+  description: Spills slippery lube five times, every 20 seconds.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#383936"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonOil
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineBlack
+  name: crystalline black extract
+  description: Grows into a slime person after 2 minutes. A ghost can play them.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#1a1a1a"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonBlack
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineLightPink
+  name: crystalline light pink extract
+  description: Keeps the dying nearby alive.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#ffb3ec"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonLightPink
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineAdamantine
+  name: crystalline adamantine extract
+  description: Makes everyone nearby a bit tougher.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#005c33"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonAdamantine
+
+- type: entity
+  parent: BaseSlimeCrossCrystalline
+  id: SlimeCrossCrystallineRainbow
+  name: crystalline rainbow extract
+  description: Heals everyone nearby a little and keeps them from slipping.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: crystalline
+    color: "#ffffff"
+  - type: SlimeDeployer
+    pylonDistance: 6
+    delay: 5
+    table: !type:EntSelector
+      id: XenoPylonRainbow

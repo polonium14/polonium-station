@@ -1,0 +1,186 @@
+- type: slimeTrait
+  id: Grey
+  description: slime-trait-grey
+  extraOffspring: 1
+
+- type: slimeTrait
+  id: Orange
+  description: slime-trait-orange
+  attackEffects:
+  - !type:Flammable
+    multiplier: 1
+  - !type:Ignite
+
+- type: slimeTrait
+  id: Purple
+  description: slime-trait-purple
+  effects:
+  - !type:EvenHealthChange
+    damage:
+      Brute: -2
+      Burn: -2
+      Toxin: -2
+
+- type: slimeTrait
+  id: Blue
+  description: slime-trait-blue
+  faithfulOffspring: 1
+
+- type: slimeTrait
+  id: Metal
+  description: slime-trait-metal
+  armor:
+    coefficients:
+      Blunt: 0.8
+      Slash: 0.8
+      Piercing: 0.8
+      Heat: 0.8
+      Cold: 0.8
+      Shock: 0.8
+      Caustic: 0.8
+      Poison: 0.8
+
+- type: slimeTrait
+  id: Yellow
+  description: slime-trait-yellow
+  attackEffects:
+  - !type:Electrocute
+    electrocuteTime: 1
+    shockDamage: 5
+
+- type: slimeTrait
+  id: DarkPurple
+  description: slime-trait-dark-purple
+  effects:
+  - !type:AdjustAir
+    remove: Plasma
+
+- type: slimeTrait
+  id: DarkBlue
+  description: slime-trait-dark-blue
+  armor:
+    coefficients:
+      Caustic: 0.3
+      Cold: 0.3
+
+- type: slimeTrait
+  id: Silver
+  description: slime-trait-silver
+  effects:
+  - !type:Satiate
+    factor: 0.3
+    satiationType: Hunger
+
+- type: slimeTrait
+  id: Bluespace
+  description: slime-trait-bluespace
+  interval: 3
+  effects:
+  - !type:BlinkToEnemy
+
+- type: slimeTrait
+  id: Sepia
+  description: slime-trait-sepia
+  speedMultiplier: 1.3
+
+- type: slimeTrait
+  id: Cerulean
+  description: slime-trait-cerulean
+  adultOffspring: 2
+
+- type: slimeTrait
+  id: Pyrite
+  description: slime-trait-pyrite
+  offspringBreeds:
+  - Grey
+  - Orange
+  - Purple
+  - Blue
+  - Metal
+  - Yellow
+  - DarkPurple
+  - DarkBlue
+  - Silver
+  - Bluespace
+  - Sepia
+  - Cerulean
+  - Pyrite
+  - Red
+  - Green
+  - Pink
+  - Gold
+  - Oil
+  - Black
+  - LightPink
+  - Adamantine
+
+- type: slimeTrait
+  id: Red
+  description: slime-trait-red
+  damageMultiplier: 1.2
+
+- type: slimeTrait
+  id: Green
+  description: slime-trait-green
+  nutritionMultiplier: 1.5
+
+- type: slimeTrait
+  id: Pink
+  description: slime-trait-pink
+  sparesPeople: true
+
+- type: slimeTrait
+  id: Gold
+  description: slime-trait-gold
+  extraExtracts: 1
+
+- type: slimeTrait
+  id: Oil
+  description: slime-trait-oil
+  attackEffects:
+  - !type:Flammable
+    multiplier: 2
+
+- type: slimeTrait
+  id: Black
+  description: slime-trait-black
+  components:
+  - type: Stealth
+
+- type: slimeTrait
+  id: Adamantine
+  description: slime-trait-adamantine
+  armor:
+    coefficients:
+      Blunt: 0.6
+      Slash: 0.6
+      Piercing: 0.6
+
+- type: slimeTrait
+  id: Rainbow
+  description: slime-trait-rainbow
+  interval: 60
+  effects:
+  - !type:RandomBreed
+    breeds:
+    - Grey
+    - Orange
+    - Purple
+    - Blue
+    - Metal
+    - Yellow
+    - DarkPurple
+    - DarkBlue
+    - Silver
+    - Bluespace
+    - Sepia
+    - Cerulean
+    - Pyrite
+    - Red
+    - Green
+    - Pink
+    - Gold
+    - Oil
+    - Black
+    - LightPink
+    - Adamantine

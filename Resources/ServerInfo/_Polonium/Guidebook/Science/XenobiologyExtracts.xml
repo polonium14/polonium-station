@@ -1,0 +1,32 @@
+<Document>
+  # Ekstrakty Szlamów
+  Pod każdą rasą jest lista jej mutacji i reakcji ekstraktu. O hodowli przeczytasz na stronie [textlink="Ksenobiologia" link="Xenobiology"].
+
+  Większa porcja odczynnika niż podana wzmacnia tylko niektóre reakcje, głównie te, po których w ekstrakcie zostaje odczynnik.
+
+  ## Rasa podstawowa
+  <GuideSlimeBreedsEmbed Tier="0"/>
+
+  ## Poziom pierwszy
+  <GuideSlimeBreedsEmbed Tier="1"/>
+
+  ## Poziom drugi
+  <GuideSlimeBreedsEmbed Tier="2"/>
+
+  ## Poziom trzeci
+  <GuideSlimeBreedsEmbed Tier="3"/>
+
+  ## Poziom czwarty
+  <GuideSlimeBreedsEmbed Tier="4"/>
+
+  ## Tęczowy szlam
+  Pojawia się tylko przy podziale szlama, którego szansa na mutację wynosi 100%.
+  <GuideSlimeBreedsEmbed Tier="5"/>
+
+  ## Szlamy specjalne
+  Tych ras nie da się dostać zwykłą mutacją. Gdy spełnisz warunek opisany przy rasie, całe potomstwo z najbliższego podziału będzie specjalne. Skaner pokazuje, czy szlam jest już gotowy.
+  <GuideSlimeBreedsEmbed Tier="6"/>
+
+  ## Uważaj
+  [color=#ff6666]Złoty ekstrakt z plazmą[/color] przywołuje niebezpieczne stworzenia, [color=#ff6666]oleisty z plazmą[/color] wybucha, [color=#ff6666]ciemnoszary z krwią[/color] sprowadza pomiot hivelorda, a [color=#ff6666]sepiowy z wodą[/color] sprawia, że szlamy i zwierzęta w pobliżu rzucają się na wszystko.
+</Document>

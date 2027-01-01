@@ -1,0 +1,12 @@
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: BaseSlimeCross
+  components:
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 75
+  - type: GuideHelp
+    guides:
+    - XenobiologyCrossbreeds

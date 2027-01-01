@@ -1,0 +1,397 @@
+- type: entity
+  abstract: true
+  parent: BaseSlimeCross
+  id: BaseSlimeCrossRegenerative
+  components:
+  - type: SlimeCross
+    family: Regenerative
+  - type: SlimeAppliedCross
+    effects:
+    - !type:EvenHealthChange
+      damage:
+        Brute: -50
+        Burn: -50
+        Toxin: -50
+        Airloss: -50
+    - !type:ModifyBleed
+      amount: -10
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeGrey
+  name: regenerative grey extract
+  description: Has no side effects.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#828282"
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeOrange
+  name: regenerative orange extract
+  description: Also sets fire to those standing next to the patient.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#ff9f1a"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:NearbyEffects
+      radius: 2
+      whitelist:
+        components:
+        - MobState
+      sparesUser: true
+      effects:
+      - !type:Flammable
+        multiplier: 3
+      - !type:Ignite
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativePurple
+  name: regenerative purple extract
+  description: Also leaves 10u of regenerative jelly in the blood.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#bf77f6"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:AddReagentToBloodstream
+      reagent: XenoRegenerativeJelly
+      quantity: 10
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeBlue
+  name: regenerative blue extract
+  description: Also lets out slippery foam.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#79f6fc"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:ReagentCloud
+      entity: Foam
+      solution:
+        reagents:
+        - ReagentId: Water
+          Quantity: 20
+      spread: 15
+      duration: 10
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeMetal
+  name: regenerative metal extract
+  description: Also locks the patient in a closet for safety.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#595959"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:TrapInContainer
+      entity: ClosetSteelBase
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeYellow
+  name: regenerative yellow extract
+  description: Also fully charges a battery that the patient carries.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#ffff1a"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:ChargeBattery
+      fraction: 1
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeDarkPurple
+  name: regenerative dark purple extract
+  description: Also makes a purple jumpsuit.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#8e0ff0"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:SpawnEntity
+      entity: ClothingUniformJumpsuitColorPurple
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeDarkBlue
+  name: regenerative dark blue extract
+  description: Also puts out the patient and protects them from burns for 2 minutes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#1e8cfa"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:Extinguish
+      fireStacksAdjustment: -20
+    - !type:ModifyStatusEffect
+      effectProto: StatusEffectXenoBurnSkin
+      time: 120
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeSilver
+  name: regenerative silver extract
+  description: Also fills the patient's stomach.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#c4c4c4"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:Satiate
+      factor: 100
+      satiationType: Hunger
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeBluespace
+  name: regenerative bluespace extract
+  description: Also teleports the patient away.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#f0f8ff"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:RandomTeleport
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeSepia
+  name: regenerative sepia extract
+  description: Also stops time for everyone next to the patient but you for 4 seconds.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#704214"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:NearbyEffects
+      radius: 3
+      whitelist:
+        components:
+        - MobState
+      sparesUser: true
+      effects:
+      - !type:ModifyParalysis
+        time: 4
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeCerulean
+  name: regenerative cerulean extract
+  description: Also leaves behind a grey regenerative extract to use again.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#2a52be"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:SpawnEntity
+      entity: SlimeCrossRegenerativeGrey
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativePyrite
+  name: regenerative pyrite extract
+  description: Also paints the patient a random colour for 5 minutes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#dcaa4f"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:Tint
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeRed
+  name: regenerative red extract
+  description: Also gives the patient 10u of ephedrine.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#ff3333"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:AddReagentToBloodstream
+      reagent: Ephedrine
+      quantity: 10
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeGreen
+  name: regenerative green extract
+  description: Also turns the patient into a random species for 10 minutes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#4dff4d"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:RandomPolymorph
+      prototypes:
+      - XenoHuman
+      - XenoSlimePerson
+      - XenoReptilian
+      - XenoMoth
+      - XenoDiona
+      - XenoVox
+      - XenoArachnid
+      - XenoFelinid
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativePink
+  name: regenerative pink extract
+  description: Also gives the patient 10u of space drugs.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#ff33cc"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:SpawnEntity
+      entity: EffectHearts
+      predicted: false
+    - !type:AddReagentToBloodstream
+      reagent: SpaceDrugs
+      quantity: 10
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeGold
+  name: regenerative gold extract
+  description: Also drops a random coin.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#e8b923"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:SpawnEntityTable
+      predicted: false
+      table: !type:NestedSelector
+        tableId: XenoSlimeCoins
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeOil
+  name: regenerative oil extract
+  description: Also blinds everyone who sees it.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#383936"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:Flash
+      rangePerUnit: 5
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeBlack
+  name: regenerative black extract
+  description: Also makes a dead double of the patient for 5 minutes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#1a1a1a"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:SpawnDouble
+      lifetime: 300
+      effects:
+      - !type:LethalDamage
+        damageType: Asphyxiation
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeLightPink
+  name: regenerative light pink extract
+  description: Heals you as much as the patient.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#ffb3ec"
+  - type: SlimeAppliedCross
+    userEffects:
+    - !type:EvenHealthChange
+      damage:
+        Brute: -50
+        Burn: -50
+        Toxin: -50
+        Airloss: -50
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeAdamantine
+  name: regenerative adamantine extract
+  description: Also makes the patient tougher for 2 minutes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#005c33"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:ModifyStatusEffect
+      effectProto: StatusEffectXenoToughness
+      time: 120
+
+- type: entity
+  parent: BaseSlimeCrossRegenerative
+  id: SlimeCrossRegenerativeRainbow
+  name: regenerative rainbow extract
+  description: Also makes the patient almost invulnerable, but peaceful, for 10 seconds.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: regenerative
+    color: "#ffffff"
+  - type: SlimeAppliedCross
+    breedEffects:
+    - !type:ModifyStatusEffect
+      effectProto: StatusEffectXenoInvulnerable
+      time: 10
+    - !type:GenericStatusEffect
+      key: Pacified
+      component: Pacified
+      time: 10

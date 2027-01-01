@@ -1,0 +1,231 @@
+- type: entity
+  id: XenoBarrierWall
+  name: slime barrier
+  description: A springy wall of slime. It keeps people out until someone hacks through it.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: barrier
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+  - type: Damageable
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: InteractionOutline
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: desecration
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: Airtight
+
+- type: entity
+  id: XenoSlimeWall
+  name: crystal barrier
+  description: It is already starting to crack and will not last long.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: barrier_thick
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+  - type: Airtight
+  - type: TimedDespawn
+    lifetime: 30
+  - type: Damageable
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: InteractionOutline
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  id: XenoRainbowBarrier
+  name: rainbow barrier
+  description: A shimmering curtain that lets nobody through. It fades after a minute.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: rainbow_barrier
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+  - type: TimedDespawn
+    lifetime: 60
+  - type: Damageable
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: InteractionOutline
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  id: XenoSlimeIce
+  name: slime ice
+  description: Thin ice. It will melt within a minute.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: ice
+    drawdepth: FloorObjects
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        hard: false
+        mask:
+        - ItemMask
+        layer:
+        - SlipLayer
+  - type: StepTrigger
+    requiredTriggeredSpeed: 0
+    intersectRatio: 0.2
+  - type: Slippery
+  - type: TimedDespawn
+    lifetime: 60
+
+- type: entity
+  id: XenoSlimeFire
+  name: slime fire
+  description: Burning slime. Best walked around.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+  - type: Sprite
+    sprite: Effects/fire.rsi
+    layers:
+    - state: 1
+      shader: unshaded
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        hard: false
+        mask:
+        - ItemMask
+        layer:
+        - SlipLayer
+  - type: StepTrigger
+    requiredTriggeredSpeed: 0
+    intersectRatio: 0.2
+  - type: TileEntityEffect
+    effects:
+    - !type:Flammable
+      multiplier: 2
+      multiplierOnExisting: 0.75
+    - !type:Ignite
+  - type: PointLight
+    radius: 2
+    energy: 1.5
+    color: "#ff8c1a"
+  - type: TimedDespawn
+    lifetime: 20
+
+- type: entity
+  id: XenoPrismLight
+  name: prism light
+  description: A small crystal that keeps changing its colour.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Structures/slime_structures.rsi
+    state: light_prism
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+        layer:
+        - LowImpassable
+  - type: PointLight
+    radius: 4
+    energy: 2
+    color: "#ff0000"
+  - type: RgbLightController
+    cycleRate: 0.1
+    layers:
+    - 0

@@ -1,0 +1,296 @@
+- type: entity
+  abstract: true
+  parent: BaseSlimeCross
+  id: BaseSlimeCrossReproductive
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: SlimeCross
+    family: Reproductive
+  - type: UseDelay
+    delay: 30
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveGrey
+  name: reproductive grey extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#828282"
+  - type: SlimeReproductive
+    breed: Grey
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveOrange
+  name: reproductive orange extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#ff9f1a"
+  - type: SlimeReproductive
+    breed: Orange
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductivePurple
+  name: reproductive purple extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#bf77f6"
+  - type: SlimeReproductive
+    breed: Purple
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveBlue
+  name: reproductive blue extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#79f6fc"
+  - type: SlimeReproductive
+    breed: Blue
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveMetal
+  name: reproductive metal extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#595959"
+  - type: SlimeReproductive
+    breed: Metal
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveYellow
+  name: reproductive yellow extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#ffff1a"
+  - type: SlimeReproductive
+    breed: Yellow
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveDarkPurple
+  name: reproductive dark purple extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#8e0ff0"
+  - type: SlimeReproductive
+    breed: DarkPurple
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveDarkBlue
+  name: reproductive dark blue extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#1e8cfa"
+  - type: SlimeReproductive
+    breed: DarkBlue
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveSilver
+  name: reproductive silver extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#c4c4c4"
+  - type: SlimeReproductive
+    breed: Silver
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveBluespace
+  name: reproductive bluespace extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#f0f8ff"
+  - type: SlimeReproductive
+    breed: Bluespace
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveSepia
+  name: reproductive sepia extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#704214"
+  - type: SlimeReproductive
+    breed: Sepia
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveCerulean
+  name: reproductive cerulean extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#2a52be"
+  - type: SlimeReproductive
+    breed: Cerulean
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductivePyrite
+  name: reproductive pyrite extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#dcaa4f"
+  - type: SlimeReproductive
+    breed: Pyrite
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveRed
+  name: reproductive red extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#ff3333"
+  - type: SlimeReproductive
+    breed: Red
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveGreen
+  name: reproductive green extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#4dff4d"
+  - type: SlimeReproductive
+    breed: Green
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductivePink
+  name: reproductive pink extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#ff33cc"
+  - type: SlimeReproductive
+    breed: Pink
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveGold
+  name: reproductive gold extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#e8b923"
+  - type: SlimeReproductive
+    breed: Gold
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveOil
+  name: reproductive oil extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#383936"
+  - type: SlimeReproductive
+    breed: Oil
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveBlack
+  name: reproductive black extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#1a1a1a"
+  - type: SlimeReproductive
+    breed: Black
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveLightPink
+  name: reproductive light pink extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#ffb3ec"
+  - type: SlimeReproductive
+    breed: LightPink
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveAdamantine
+  name: reproductive adamantine extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#005c33"
+  - type: SlimeReproductive
+    breed: Adamantine
+
+- type: entity
+  parent: BaseSlimeCrossReproductive
+  id: SlimeCrossReproductiveRainbow
+  name: reproductive rainbow extract
+  description: Makes baby slimes of its own breed out of monkey cubes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: reproductive
+    color: "#ffffff"
+  - type: SlimeReproductive
+    breed: Rainbow

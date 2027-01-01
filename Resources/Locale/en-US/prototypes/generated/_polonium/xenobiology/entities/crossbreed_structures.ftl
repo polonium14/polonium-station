@@ -1,0 +1,12 @@
+ent-XenoBarrierWall = slime barrier
+    .desc = A springy wall of slime. It keeps people out until someone hacks through it.
+ent-XenoSlimeWall = crystal barrier
+    .desc = It is already starting to crack and will not last long.
+ent-XenoRainbowBarrier = rainbow barrier
+    .desc = A shimmering curtain that lets nobody through. It fades after a minute.
+ent-XenoSlimeIce = slime ice
+    .desc = Thin ice. It will melt within a minute.
+ent-XenoSlimeFire = slime fire
+    .desc = Burning slime. Best walked around.
+ent-XenoPrismLight = prism light
+    .desc = A small crystal that keeps changing its colour.

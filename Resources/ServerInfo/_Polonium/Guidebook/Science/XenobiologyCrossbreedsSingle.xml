@@ -1,0 +1,16 @@
+<Document>
+  # Krzyżówki Jednorazowe
+  Znikają po użyciu. Jak powstają, przeczytasz na stronie [textlink="Krzyżówki Szlamów" link="XenobiologyCrossbreeds"].
+
+  ## Płonące
+  <GuideSlimeCrossesEmbed Family="Burning"/>
+
+  ## Naładowane
+  <GuideSlimeCrossesEmbed Family="Charged"/>
+
+  ## Mrożące
+  <GuideSlimeCrossesEmbed Family="Chilling"/>
+
+  ## Regeneracyjne
+  <GuideSlimeCrossesEmbed Family="Regenerative"/>
+</Document>

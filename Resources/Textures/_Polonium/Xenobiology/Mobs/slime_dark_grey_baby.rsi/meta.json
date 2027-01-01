@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from BeeStation at https://github.com/BeeStation/BeeStation-Hornet/blob/0c2a634431054c3e4f4310c3351131668a934166/icons/mob/slimes.dmi (BeeStation/BeeStation-Hornet#12704 by RDS88-beeman)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "base",
+      "delays": [
+        [
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "dead"
+    }
+  ]
+}

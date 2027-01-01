@@ -1,0 +1,398 @@
+- type: entity
+  abstract: true
+  parent: [ BaseSlimeCross, BaseSlimeExtract ]
+  id: BaseSlimeCrossCharged
+  components:
+  - type: SlimeCross
+    family: Charged
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedGrey
+  name: charged grey extract
+  description: Makes a potion that brings a dead slime back to life.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#828282"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: SlimePotionRevival
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedOrange
+  name: charged orange extract
+  description: Sets fire to everyone nearby but you.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#ff9f1a"
+  - type: SlimeActivatedCross
+    delay: 1
+    effects:
+    - !type:NearbyEffects
+      radius: 5
+      whitelist:
+        components:
+        - MobState
+      sparesUser: true
+      effects:
+      - !type:Flammable
+        multiplier: 3
+      - !type:Ignite
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedPurple
+  name: charged purple extract
+  description: Makes a medipen with 15u of omnizine.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#bf77f6"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: XenoOmnizineMedipen
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedBlue
+  name: charged blue extract
+  description: Makes a potion that takes away a slime's whole mutation chance.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#79f6fc"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: SlimePotionOmnistabilizer
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedMetal
+  name: charged metal extract
+  description: Makes 20 sheets of steel and 10 of plasteel.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#595959"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: SheetSteel10
+      predicted: false
+      number: 2
+    - !type:SpawnEntity
+      entity: SheetPlasteel10
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedYellow
+  name: charged yellow extract
+  description: Makes a large power cell that charges itself.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#ffff1a"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: PowerCellXenoSlimeHyper
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedDarkPurple
+  name: charged dark purple extract
+  description: Makes 10 sheets of plasma.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#8e0ff0"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: SheetPlasma10
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedDarkBlue
+  name: charged dark blue extract
+  description: Makes a potion that lets two pieces of clothing protect from the vacuum.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#1e8cfa"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: SlimePotionPressure
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedSilver
+  name: charged silver extract
+  description: Makes a slime cake and five random drinks.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#c4c4c4"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: FoodCakeSlime
+      predicted: false
+    - !type:SpawnEntityTable
+      predicted: false
+      table: !type:NestedSelector
+        tableId: XenoSlimeDrinks
+        rolls: 5
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedBluespace
+  name: charged bluespace extract
+  description: Makes a bluespace beaker and a bluespace syringe.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#f0f8ff"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: BluespaceBeaker
+      predicted: false
+    - !type:SpawnEntity
+      entity: SyringeBluespace
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedSepia
+  name: charged sepia extract
+  description: Makes a camera.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#704214"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: PoloniumCamera
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedCerulean
+  name: charged cerulean extract
+  description: Makes an enhancer that lets an extract react five more times.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#2a52be"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: SlimePotionStrongEnhancer
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedPyrite
+  name: charged pyrite extract
+  description: Makes 10 bars of bananium.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#dcaa4f"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: MaterialBananium
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedRed
+  name: charged red extract
+  description: Makes a potion that lets two pieces of clothing protect from shards and mousetraps underfoot.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#ff3333"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: SlimePotionStepproof
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedGreen
+  name: charged green extract
+  description: Turns you into a slime person for 10 minutes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#4dff4d"
+  - type: SlimeActivatedCross
+    userEffects:
+    - !type:Polymorph
+      prototype: XenoSlimePerson
+      force: true
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedPink
+  name: charged pink extract
+  description: Makes a potion that wins over an animal or a slime.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#ff33cc"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: SlimePotionLove
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedGold
+  name: charged gold extract
+  description: Summons six dangerous creatures. They do not know you either.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#e8b923"
+  - type: SlimeActivatedCross
+    delay: 5
+    effects:
+    - !type:SpawnEntityTable
+      predicted: false
+      table: !type:NestedSelector
+        tableId: XenoSlimeHostileMobs
+        rolls: 6
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedOil
+  name: charged oil extract
+  description: Explodes violently after 5 seconds.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#383936"
+  - type: SlimeActivatedCross
+    delay: 5
+    effects:
+    - !type:Explosion
+      explosionType: FireBomb
+      maxIntensity: 10
+      intensitySlope: 4
+      maxTotalIntensity: 700
+      intensityPerUnit: 700
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedBlack
+  name: charged black extract
+  description: Turns you into a random species for 10 minutes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#1a1a1a"
+  - type: SlimeActivatedCross
+    userEffects:
+    - !type:RandomPolymorph
+      prototypes:
+      - XenoHuman
+      - XenoSlimePerson
+      - XenoReptilian
+      - XenoMoth
+      - XenoDiona
+      - XenoVox
+      - XenoArachnid
+      - XenoFelinid
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedLightPink
+  name: charged light pink extract
+  description: Makes a potion that takes away a creature's will to fight for good.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#ffb3ec"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: SlimePotionPeace
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedAdamantine
+  name: charged adamantine extract
+  description: Makes two valuable adamantine bars.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#005c33"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: XenoAdamantineBar
+      predicted: false
+      number: 2
+
+- type: entity
+  parent: BaseSlimeCrossCharged
+  id: SlimeCrossChargedRainbow
+  name: charged rainbow extract
+  description: Makes three random slimes.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: charged
+    color: "#ffffff"
+  - type: SlimeActivatedCross
+    slimes: 3
+    delay: 3
+    effects:
+    - !type:SpawnEntityTable
+      predicted: false
+      table: !type:NestedSelector
+        tableId: XenoSlimeRandomSlimes
+        rolls: 3

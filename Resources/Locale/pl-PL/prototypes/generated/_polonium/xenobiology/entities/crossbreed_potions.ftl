@@ -1,0 +1,16 @@
+ent-SlimePotionCloning = mikstura klonowania ekstraktu
+    .desc = Tworzy drugi zwykły ekstrakt tej samej rasy. Kopia może zareagować raz.
+ent-SlimePotionRevival = mikstura wskrzeszenia szlama
+    .desc = Przywraca martwego szlama do życia.
+ent-SlimePotionOmnistabilizer = omnistabilizator szlamów
+    .desc = Potomstwo szlama w ogóle nie będzie mutować.
+ent-SlimePotionPressure = mikstura ciśnieniowa
+    .desc = Na stałe uodparnia ubranie na ciśnienie. Głowę i tułów trzeba zabezpieczyć osobno.
+ent-SlimePotionStrongEnhancer = silny wzmacniacz ekstraktów
+    .desc = Pozwala zwykłemu ekstraktowi zareagować o pięć razy więcej.
+ent-SlimePotionStepproof = mikstura pewnego kroku
+    .desc = Sprawia, że ubranie chroni przed odłamkami i pułapkami na myszy pod stopami.
+ent-SlimePotionLove = mikstura przyjaźni
+    .desc = Na zawsze zaprzyjaźnia z tobą stworzenie, które nie ma własnego umysłu.
+ent-SlimePotionPeace = mikstura pokoju
+    .desc = Na zawsze odbiera chęć do walki stworzeniu, które nie ma własnego umysłu.

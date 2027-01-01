@@ -1,0 +1,107 @@
+- type: polymorph
+  id: XenoSlimePerson
+  configuration:
+    entity: MobSlimePerson
+    forced: true
+    duration: 600
+    transferName: true
+    transferDamage: true
+    inventory: Transfer
+    revertOnCrit: false
+    revertOnDeath: true
+
+- type: polymorph
+  id: XenoHuman
+  configuration:
+    entity: MobHuman
+    forced: true
+    duration: 600
+    transferName: true
+    transferDamage: true
+    inventory: Transfer
+    revertOnCrit: false
+    revertOnDeath: true
+
+- type: polymorph
+  id: XenoReptilian
+  configuration:
+    entity: MobReptilian
+    forced: true
+    duration: 600
+    transferName: true
+    transferDamage: true
+    inventory: Transfer
+    revertOnCrit: false
+    revertOnDeath: true
+
+- type: polymorph
+  id: XenoMoth
+  configuration:
+    entity: MobMoth
+    forced: true
+    duration: 600
+    transferName: true
+    transferDamage: true
+    inventory: Transfer
+    revertOnCrit: false
+    revertOnDeath: true
+
+- type: polymorph
+  id: XenoDiona
+  configuration:
+    entity: MobDiona
+    forced: true
+    duration: 600
+    transferName: true
+    transferDamage: true
+    inventory: Transfer
+    revertOnCrit: false
+    revertOnDeath: true
+
+- type: polymorph
+  id: XenoVox
+  configuration:
+    entity: MobVox
+    forced: true
+    duration: 600
+    transferName: true
+    transferDamage: true
+    inventory: Transfer
+    revertOnCrit: false
+    revertOnDeath: true
+
+- type: polymorph
+  id: XenoArachnid
+  configuration:
+    entity: MobArachnid
+    forced: true
+    duration: 600
+    transferName: true
+    transferDamage: true
+    inventory: Transfer
+    revertOnCrit: false
+    revertOnDeath: true
+
+- type: polymorph
+  id: XenoFelinid
+  configuration:
+    entity: MobFelinid
+    forced: true
+    duration: 600
+    transferName: true
+    transferDamage: true
+    inventory: Transfer
+    revertOnCrit: false
+    revertOnDeath: true
+
+- type: polymorph
+  id: XenoSlimeAnimal
+  configuration:
+    entity: MobAdultSlimesBlue
+    forced: true
+    duration: 180
+    transferName: true
+    transferDamage: true
+    inventory: Drop
+    revertOnCrit: true
+    revertOnDeath: true

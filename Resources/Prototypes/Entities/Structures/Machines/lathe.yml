@@ -368,6 +368,7 @@
     dynamicPacks:
     - AdvancedTools
     - ScienceEquipment
+    - XenobiologyEquipment # Polonium: xenobiology
     - ScienceExplosives
     - ScienceClothing
     - PowerCells
@@ -434,6 +435,7 @@
     - MedicalBoards
     - ServiceBoards
     - ScienceBoards
+    - XenobiologyBoards # Polonium: xenobiology
     - CameraBoards
     - MechBoards
     - ShuttleBoards

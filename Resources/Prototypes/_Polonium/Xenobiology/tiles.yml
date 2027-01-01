@@ -1,0 +1,75 @@
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemXenoBluespace
+  name: bluespace tile
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/floors.rsi
+    state: icon-bluespace
+  - type: FloorTile
+    outputs:
+    - Plating
+    - FloorXenoBluespace
+  - type: Stack
+    stackType: FloorTileXenoBluespace
+
+- type: entity
+  parent: FloorTileItemXenoBluespace
+  id: FloorTileItemXenoBluespace30
+  suffix: 30
+  components:
+  - type: Stack
+    count: 30
+
+- type: stack
+  parent: BaseTileStack
+  id: FloorTileXenoBluespace
+  name: stack-xeno-bluespace-tile
+  spawn: FloorTileItemXenoBluespace
+
+- type: tile
+  parent: BaseStationTile
+  id: FloorXenoBluespace
+  name: tiles-xeno-bluespace
+  sprite: /Textures/_Polonium/Tiles/xeno_bluespace.png
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: FloorTileItemXenoBluespace
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemXenoSepia
+  name: sepia tile
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/floors.rsi
+    state: icon-sepia
+  - type: FloorTile
+    outputs:
+    - Plating
+    - FloorXenoSepia
+  - type: Stack
+    stackType: FloorTileXenoSepia
+
+- type: entity
+  parent: FloorTileItemXenoSepia
+  id: FloorTileItemXenoSepia30
+  suffix: 30
+  components:
+  - type: Stack
+    count: 30
+
+- type: stack
+  parent: BaseTileStack
+  id: FloorTileXenoSepia
+  name: stack-xeno-sepia-tile
+  spawn: FloorTileItemXenoSepia
+
+- type: tile
+  parent: BaseStationTile
+  id: FloorXenoSepia
+  name: tiles-xeno-sepia
+  sprite: /Textures/_Polonium/Tiles/xeno_sepia.png
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: FloorTileItemXenoSepia

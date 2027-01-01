@@ -1,0 +1,396 @@
+- type: entity
+  abstract: true
+  parent: [ BaseSlimeCross, BaseSlimeExtract ]
+  id: BaseSlimeCrossChilling
+  components:
+  - type: SlimeCross
+    family: Chilling
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingGrey
+  name: chilling grey extract
+  description: Makes three cubes that grow into walls of slime.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#828282"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: XenoBarrierCube
+      predicted: false
+      number: 3
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingOrange
+  name: chilling orange extract
+  description: Surrounds itself with a ring of fire.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#ff9f1a"
+  - type: SlimeActivatedCross
+    delay: 1
+    effects:
+    - !type:SpawnAround
+      entity: XenoSlimeFire
+      minRadius: 3
+      maxRadius: 3
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingPurple
+  name: chilling purple extract
+  description: Gives 10u of regenerative jelly to everyone nearby.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#bf77f6"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:NearbyEffects
+      radius: 5
+      whitelist:
+        components:
+        - MobState
+      effects:
+      - !type:AddReagentToBloodstream
+        reagent: XenoRegenerativeJelly
+        quantity: 10
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingBlue
+  name: chilling blue extract
+  description: Makes a mask that breathes for you.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#79f6fc"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: ClothingMaskXenoRebreather
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingMetal
+  name: chilling metal extract
+  description: Surrounds itself with temporary walls.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#595959"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnAround
+      entity: XenoSlimeWall
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingYellow
+  name: chilling yellow extract
+  description: Charges the APCs in sight by half.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#ffff1a"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:NearbyEffects
+      radius: 10
+      whitelist:
+        components:
+        - Apc
+      effects:
+      - !type:ChargeBattery
+        fraction: 0.5
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingDarkPurple
+  name: chilling dark purple extract
+  description: Removes plasma from the air nearby.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#8e0ff0"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:AdjustAir
+      radius: 5
+      remove: Plasma
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingDarkBlue
+  name: chilling dark blue extract
+  description: Freezes you in protective ice for 10 seconds. You can do nothing, but hardly anything can hurt you.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#1e8cfa"
+  - type: SlimeActivatedCross
+    userEffects:
+    - !type:ModifyStatusEffect
+      effectProto: StatusEffectXenoInvulnerable
+      time: 10
+    - !type:ModifyParalysis
+      time: 10
+    - !type:Extinguish
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingSilver
+  name: chilling silver extract
+  description: Makes two boxes of rations.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#c4c4c4"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: BoxMRE
+      predicted: false
+      number: 2
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingBluespace
+  name: chilling bluespace extract
+  description: Teleports you somewhere up to 15 tiles away.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#f0f8ff"
+  - type: SlimeActivatedCross
+    userEffects:
+    - !type:RandomTeleport
+      minDistance: 8
+      maxDistance: 15
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingSepia
+  name: chilling sepia extract
+  description: Stops time for everyone nearby but you for 6 seconds.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#704214"
+  - type: SlimeActivatedCross
+    delay: 1
+    effects:
+    - !type:NearbyEffects
+      radius: 5
+      whitelist:
+        components:
+        - MobState
+      sparesUser: true
+      effects:
+      - !type:ModifyParalysis
+        time: 6
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingCerulean
+  name: chilling cerulean extract
+  description: Makes a lifeless double of you for a minute.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#2a52be"
+  - type: SlimeActivatedCross
+    userEffects:
+    - !type:SpawnDouble
+      lifetime: 60
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingPyrite
+  name: chilling pyrite extract
+  description: Makes a lens that sets up coloured lights.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#dcaa4f"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: XenoPrismLens
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingRed
+  name: chilling red extract
+  description: Calms and feeds the slimes nearby.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#ff3333"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:NearbyEffects
+      radius: 10
+      whitelist:
+        components:
+        - XenoSlime
+      effects:
+      - !type:CalmSlime
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingGreen
+  name: chilling green extract
+  description: Makes a gun of bone that grows its own exhausting bullets.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#4dff4d"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: WeaponXenoBoneGun
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingPink
+  name: chilling pink extract
+  description: Makes a slime corgi puppy.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#ff33cc"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: MobXenoSlimeCorgi
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingGold
+  name: chilling gold extract
+  description: Makes a device that holds one creature without a mind.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#e8b923"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: XenoCaptureDevice
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingOil
+  name: chilling oil extract
+  description: Blinds everyone who sees it, you included.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#383936"
+  - type: SlimeActivatedCross
+    delay: 2
+    effects:
+    - !type:Flash
+      rangePerUnit: 7
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingBlack
+  name: chilling black extract
+  description: Turns your skin to stone for 2 minutes. It is hard, but heavy.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#1a1a1a"
+  - type: SlimeActivatedCross
+    userEffects:
+    - !type:ModifyStatusEffect
+      effectProto: StatusEffectXenoStone
+      time: 120
+    - !type:MovementSpeedModifier
+      walkSpeedModifier: 0.7
+      sprintSpeedModifier: 0.7
+      time: 120
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingLightPink
+  name: chilling light pink extract
+  description: Makes a flower that pacifies whoever wears it.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#ffb3ec"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: ClothingHeadXenoPeaceFlower
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingAdamantine
+  name: chilling adamantine extract
+  description: Makes heavy crystal armour.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#005c33"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:SpawnEntity
+      entity: ClothingOuterXenoCrystalArmor
+      predicted: false
+
+- type: entity
+  parent: BaseSlimeCrossChilling
+  id: SlimeCrossChillingRainbow
+  name: chilling rainbow extract
+  description: Blocks the doors nearby with rainbow barriers for a minute.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/crossbreeds.rsi
+    state: chilling
+    color: "#ffffff"
+  - type: SlimeActivatedCross
+    effects:
+    - !type:NearbyEffects
+      radius: 10
+      whitelist:
+        components:
+        - Door
+      effects:
+      - !type:SpawnEntity
+        entity: XenoRainbowBarrier
+        predicted: false

@@ -1,0 +1,7 @@
+// Runs all hues across the sprite and slowly over time.
+void fragment() {
+    highp vec4 sprite = zTexture(UV);
+    highp float hue = fract(UV.x + UV.y + TIME * 0.1);
+    highp vec3 rainbow = clamp(abs(fract(vec3(hue) + vec3(0.0, 0.667, 0.333)) * 6.0 - 3.0) - 1.0, 0.0, 1.0);
+    COLOR = vec4(sprite.rgb * mix(vec3(1.0), rainbow, 0.7), sprite.a);
+}

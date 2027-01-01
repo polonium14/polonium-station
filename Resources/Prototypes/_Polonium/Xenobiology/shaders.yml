@@ -1,0 +1,14 @@
+- type: shader
+  id: XenoMetallic
+  kind: source
+  path: "/Textures/Shaders/_Polonium/xeno_metallic.swsl"
+
+- type: shader
+  id: XenoSepia
+  kind: source
+  path: "/Textures/Shaders/_Polonium/xeno_sepia.swsl"
+
+- type: shader
+  id: XenoRainbow
+  kind: source
+  path: "/Textures/Shaders/_Polonium/xeno_rainbow.swsl"
