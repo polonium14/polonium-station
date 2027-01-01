@@ -1,0 +1,129 @@
+- type: antag
+  id: Infiltrator
+  name: roles-antag-infiltrator-name
+  antagonist: true
+  setPreference: true
+  objective: roles-antag-infiltrator-objective
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 2.5h
+  guides: [ Infiltrators ]
+  tags:
+  - OffStation
+  - Roundstart
+
+- type: antagSpecifier
+  abstract: true
+  parent: RestrictedAntag
+  id: BaseInfiltrator
+  roleLoadout:
+  - RoleSurvivalSyndicate
+  startingGear: InfiltratorGear
+  components:
+  - type: Infiltrator
+  - type: NpcFactionMember
+    factions:
+    - Syndicate
+  - type: AutoImplant
+    implants:
+    - RadioImplant
+    - DeathAcidifierImplant
+  mindRoles:
+  - MindRoleInfiltrator
+  briefing:
+    text: infiltrator-greeting
+    color: Crimson
+    sound: /Audio/Ambience/Antag/traitor_start.ogg
+
+# Picked from the players who are ready at the start of the round.
+- type: antagSpecifier
+  parent: BaseInfiltrator
+  id: InfiltratorRoundstart
+  prefRoles:
+  - Infiltrator
+  - GenericTeamAntagonist # For antag ban purposes
+  spawnerPrototype: SpawnPointGhostInfiltrator
+
+# Picked from the ghosts in the middle of the round.
+- type: antagSpecifier
+  parent: BaseInfiltrator
+  id: InfiltratorMidround
+  prefRoles:
+  - Infiltrator
+  - GenericTeamAntagonist # For antag ban purposes
+  spawnerPrototype: SpawnPointGhostInfiltrator
+  pickPlayer: false
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleInfiltrator
+  name: Infiltrator Role
+  components:
+  - type: MindRole
+    antagPrototype: Infiltrator
+    roleType: TeamAntagonist
+    subtype: role-subtype-infiltrator
+    exclusiveAntag: true
+  - type: InfiltratorRole
+  - type: RoleBriefing
+    briefing: infiltrator-briefing
+
+- type: entity
+  categories: [ HideSpawnMenu, Spawner ]
+  parent: BaseAntagSpawner
+  id: SpawnPointGhostInfiltrator
+  suffix: Infiltrator
+  components:
+  - type: GhostRole
+    name: ghost-role-information-infiltrator-name
+    description: ghost-role-information-infiltrator-description
+    rules: ghost-role-information-infiltrator-rules
+    mindRoles:
+    - MindRoleInfiltrator
+    raffle:
+      settings: default
+  - type: Sprite
+    layers:
+    - sprite: Markers/jobs.rsi
+      state: green
+    - sprite: Objects/Fun/Balloons/syndicate.rsi
+      state: icon
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnPointInfiltrator
+  name: infiltrator
+  components:
+  - type: SpawnPoint
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: Objects/Fun/Balloons/syndicate.rsi
+      state: icon
+
+- type: entity
+  parent: MarkerBase
+  id: InfiltratorDeliveryPoint
+  name: infiltrator equipment delivery
+  components:
+  - type: InfiltratorDeliveryPoint
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: Objects/Storage/boxes.rsi
+      state: box_of_doom
+
+- type: startingGear
+  id: InfiltratorGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitChameleon
+    back: ClothingBackpackChameleon
+    mask: ClothingMaskGasChameleon
+    ears: ClothingHeadsetChameleon
+    gloves: ClothingHandsChameleon
+    shoes: ClothingShoesChameleonNoSlips
+    id: ChameleonAgentPDA
+  storage:
+    back:
+    - WeaponPistolViper
+    - SurvivalKnife
