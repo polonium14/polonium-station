@@ -1,0 +1,46 @@
+<Document>
+  # Szpiedzy
+
+  [color=#c9302c][italic]Ktoś zapłaci za ten faks więcej, niż zarobisz przez cały kontrakt.[/italic][/color]
+
+  Szpieg to członek załogi, który pracuje dla nieznanego zleceniodawcy. Nie dostaje [color=#ff8a8a]telekryształów[/color] i nie wybiera sprzętu ze sklepu. Zamiast tego wykonuje [bold]zlecenia[/bold], a każde z nich ma z góry określoną nagrodę.
+
+  <Box>
+    <GuideEntityEmbed Entity="PassengerPDA" Caption="Uplink szpiega"/>
+    <GuideEntityEmbed Entity="PoloniumCamera"/>
+  </Box>
+
+  ## Uplink
+  Uplink jest w twoim PDA. Otwórz zakładkę ustawień i wybierz [bold]Uplink szpiega[/bold]. Tego przycisku nie widzi nikt poza szpiegami, chyba że w PDA czeka nieodebrana nagroda.
+
+  Jeśli stracisz PDA, zdobądź dowolne inne, kliknij je prawym przyciskiem myszy i wybierz [bold]Przerób na uplink szpiega[/bold]. Trwa to 10 sekund. Stare PDA przestaje być twoim uplinkiem, ale zostają w nim nagrody, których nie odebrano.
+
+  ## Zlecenia
+  Wszyscy szpiedzy na stacji widzą tę samą listę ośmiu zleceń. Kto pierwszy wykona zlecenie, ten dostaje nagrodę. Lista zmienia się co [bold]12 minut[/bold]. Na pierwszej nie ma zleceń trudnych.
+
+  Żeby wykonać zlecenie, kliknij cel swoim PDA i poczekaj na koniec skanowania. Każdy, kto stoi w pobliżu, widzi wtedy [color=#ff8a8a]czerwoną wiązkę[/color]. Zeskanowany cel [bold]znika na zawsze[/bold]. To, co było w środku, zostaje na podłodze.
+
+  - [bold]Przedmiot.[/bold] Liczy się każdy taki przedmiot na stacji. Skanowanie trwa 2 sekundy.
+  - [bold]Urządzenie.[/bold] Musi pochodzić z podanego miejsca, ale możesz je najpierw przenieść. Skanowanie trwa 10 sekund.
+  - [bold]Karta ID albo PDA.[/bold] Zeskanuj tę rzecz albo jej właściciela.
+  - [bold]Kończyna albo organ.[/bold] Zeskanuj właściciela albo samą odciętą część. Mózgu ani serca nikt nie zleci.
+  - [bold]Zdjęcie.[/bold] Kliknij aparatem prosto w podaną osobę, a potem zeskanuj gotowe zdjęcie albo przyłóż je do PDA. Osoba na zdjęciu musi żyć. Czasem liczy się też miejsce. Kopia z faksu nie wystarczy. Aparaty znajdziesz w automacie z grami.
+
+  Człowieka zeskanujesz tylko wtedy, gdy jest [bold]bezbronny[/bold]: nieprzytomny, ogłuszony, uśpiony albo skuty. Trwa to 12 sekund. Ofiara czuje, co straciła, i przez kolejne 10 sekund nie może się ruszyć.
+
+  Części zleceń nie wykonasz ze względu na swój dział. Lekarz nie dostanie nagrody za robota medycznego, a inżynier za emiter.
+
+  ## Nagrody
+  Nagroda czeka w uplinku, w zakładce [bold]Nagrody[/bold]. Możesz ją odebrać, kiedy chcesz. Trafi prosto do twojej ręki. Każdy, kto zdobędzie twoje PDA, może ją zabrać.
+
+  Im trudniejsze zlecenie, tym droższy sprzęt. Większość nagród pochodzi z oferty [color=#ff8a8a]Syndykatu[/color], ale są też takie, których zdrajca nie kupi. Amunicja pojawia się wśród nagród dopiero wtedy, gdy ktoś dostał broń, do której pasuje.
+
+  ## Cele
+  Oprócz zleceń masz kilka celów fabularnych. Są zaliczane same, więc to od ciebie zależy, jak je odegrasz. Do tego dochodzi ucieczka, rzadziej chwalebna śmierć, a czasem ochrona wybranej osoby.
+
+  ## Jak go powstrzymać
+  - Szpieg musi podejść do celu i stać przy nim w miejscu. Ruch, obrażenia albo upuszczenie PDA przerywają skanowanie.
+  - Czerwoną wiązkę widać z daleka. Kto skanuje swoim PDA mikrofalówkę, nie robi tego z ciekawości.
+  - Po zniknięciu rzeczy zostaje jej zawartość, a po człowieku z uciętą ręką ranny świadek.
+  - PDA zabrane szpiegowi odbiera mu nagrody, których jeszcze nie odebrał.
+</Document>

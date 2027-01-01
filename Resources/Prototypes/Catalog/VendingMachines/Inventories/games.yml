@@ -19,6 +19,7 @@
     MysteryFigureBox: 2
     BooksBag: 3
     Magic9Ball: 2
+    PoloniumCamera: 3 # Polonium: spies have to take photographs, and a camera must not give them away
   contrabandInventory:
     LuxuryPen: 1
     Basketball: 1

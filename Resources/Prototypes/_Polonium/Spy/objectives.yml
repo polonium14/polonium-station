@@ -1,0 +1,175 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: weightedRandom
+  id: SpyObjectiveGroupsFlavor
+  weights:
+    SpyObjectiveGroupFlavor: 1
+
+- type: weightedRandom
+  id: SpyObjectiveGroupsProtect
+  weights:
+    SpyObjectiveGroupProtect: 1
+
+- type: weightedRandom
+  id: SpyObjectiveGroupsEnding
+  weights:
+    SpyObjectiveGroupEnding: 1
+
+- type: weightedRandom
+  id: SpyObjectiveGroupFlavor
+  weights:
+    SpyFlavorObjective: 1
+
+- type: weightedRandom
+  id: SpyObjectiveGroupProtect
+  weights:
+    SpyProtectObjective: 1
+
+- type: weightedRandom
+  id: SpyObjectiveGroupEnding
+  weights:
+    SpyEscapeObjective: 0.9
+    SpyDieObjective: 0.1
+
+- type: objectiveIssuer
+  id: Spy
+  name: objective-issuer-spy
+
+- type: entity
+  abstract: true
+  parent: BaseObjective
+  id: BaseSpyObjective
+  components:
+  - type: Objective
+    difficulty: 1
+    issuer: Spy
+  - type: RoleRequirement
+    roles:
+    - SpyRole
+
+- type: entity
+  parent: [ BaseSpyObjective, BaseFreeObjective ]
+  id: SpyFlavorObjective
+  name: Spy mission
+  description: Do it your own way. Bounties from your uplink are a good place to start.
+  components:
+  - type: Objective
+    unique: false
+    icon:
+      sprite: Objects/Devices/travel_camera.rsi
+      state: icon
+  - type: SpyFlavorObjective
+    titles: SpyObjectiveTitles
+    parts:
+      department: SpyObjectiveDepartments
+      location: SpyObjectiveLocations
+      happening: SpyObjectiveHappenings
+      state: SpyObjectiveStates
+      outcome: SpyObjectiveOutcomes
+      rivals: SpyObjectiveRivals
+      loot: SpyObjectiveLoot
+      escape: SpyObjectiveEscapes
+
+- type: entity
+  parent: [ BaseSpyObjective, BaseKeepAliveObjective ]
+  id: SpyProtectObjective
+  name: Protect
+  description: Someone still needs this person. Make sure they live to see the end of the shift.
+  components:
+  - type: Objective
+    icon:
+      sprite: Objects/Specific/Medical/medical.rsi
+      state: gauze
+  - type: TargetObjective
+    title: spy-objective-protect
+  - type: PickRandomPerson
+    conditions:
+    - !type:AntagonistTagCondition # Only roll on-station targets.
+      tags:
+      - OnStation
+    - !type:RoleCondition
+      whitelist:
+        components:
+        - JobRole
+
+- type: entity
+  parent: [ BaseSpyObjective, BaseLivingObjective ]
+  id: SpyEscapeObjective
+  name: Escape to CentComm alive and unrestrained.
+  description: Leave with everything you have learned. Don't show up in cuffs.
+  components:
+  - type: Objective
+    icon:
+      sprite: Structures/Furniture/chairs.rsi
+      state: shuttle
+  - type: EscapeShuttleCondition
+
+- type: entity
+  parent: BaseSpyObjective
+  id: SpyDieObjective
+  name: Die a glorious death
+  description: You know too much to come back.
+  components:
+  - type: Objective
+    icon:
+      sprite: Mobs/Ghosts/ghost_human.rsi
+      state: icon
+  - type: ObjectiveBlacklistRequirement
+    blacklist:
+      components:
+      - EscapeShuttleCondition
+  - type: DieCondition
+
+- type: localizedDataset
+  id: SpyObjectiveTitles
+  values:
+    prefix: spy-objective-title-
+    count: 31
+
+- type: localizedDataset
+  id: SpyObjectiveDepartments
+  values:
+    prefix: spy-objective-department-
+    count: 7
+
+- type: localizedDataset
+  id: SpyObjectiveLocations
+  values:
+    prefix: spy-objective-location-
+    count: 16
+
+- type: localizedDataset
+  id: SpyObjectiveHappenings
+  values:
+    prefix: spy-objective-happening-
+    count: 18
+
+- type: localizedDataset
+  id: SpyObjectiveStates
+  values:
+    prefix: spy-objective-state-
+    count: 26
+
+- type: localizedDataset
+  id: SpyObjectiveOutcomes
+  values:
+    prefix: spy-objective-outcome-
+    count: 13
+
+- type: localizedDataset
+  id: SpyObjectiveRivals
+  values:
+    prefix: spy-objective-rivals-
+    count: 18
+
+- type: localizedDataset
+  id: SpyObjectiveLoot
+  values:
+    prefix: spy-objective-loot-
+    count: 16
+
+- type: localizedDataset
+  id: SpyObjectiveEscapes
+  values:
+    prefix: spy-objective-escape-
+    count: 5

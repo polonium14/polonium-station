@@ -1,0 +1,11 @@
+ent-MindRoleSpy = rola szpiega
+ent-Spy = { ent-BaseGameRule }
+    .desc = { ent-BaseGameRule.desc }
+ent-SpyFlavorObjective = Misja szpiega
+    .desc = Wykonaj ją po swojemu. Zlecenia z uplinku to dobry początek.
+ent-SpyProtectObjective = Ochroń
+    .desc = Komuś zależy na tej osobie. Dopilnuj, żeby dożyła końca zmiany.
+ent-SpyEscapeObjective = Ucieknij do Centralnego Dowództwa żywy i na wolności.
+    .desc = Wywieź ze stacji wszystko, czego się dowiedziałeś. Nie pokazuj się w kajdankach.
+ent-SpyDieObjective = Zgiń chwalebną śmiercią
+    .desc = Wiesz za dużo, żeby wracać.

@@ -1,5 +1,6 @@
 using Content.Server.GameTicking;
 using Content.Server.Zombies;
+using Content.Server._Polonium.Spy; // Polonium: spy
 using Content.Shared.Administration;
 using Content.Server.Clothing.Systems;
 using Content.Shared.Antag;
@@ -44,6 +45,8 @@ public sealed partial class AdminVerbSystem
     private static readonly ProtoId<AntagSpecifierPrototype> WizardSpec = "Wizard";
     private static readonly EntProtoId LowpopWizardRule = "WizardLowpop"; // POLONIUM
     private static readonly ProtoId<AntagSpecifierPrototype> LowpopWizardSpec = "WizardLowpop"; // POLONIUM
+    private static readonly EntProtoId SpyRule = "Spy"; // Polonium: spy
+    private static readonly ProtoId<AntagSpecifierPrototype> SpySpec = "Spy"; // Polonium: spy
     private static readonly EntProtoId NinjaRule = "NinjaSpawn";
     private static readonly ProtoId<AntagSpecifierPrototype> NinjaSpec = "SpaceNinja";
     // private static readonly EntProtoId DefaultBloodCultRule = "BloodCult"; // funkystation - disabled
@@ -245,6 +248,23 @@ public sealed partial class AdminVerbSystem
             Message = string.Join(": ", lowpopWizardName, Loc.GetString("admin-verb-make-wizard-lowpop")),
         };
         args.Verbs.Add(lowpopWizard);
+
+        // Polonium: spy
+        var spyName = Loc.GetString("admin-verb-text-make-spy");
+        Verb spy = new()
+        {
+            Text = spyName,
+            Category = VerbCategory.Antag,
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/Objects/Devices/travel_camera.rsi"), "icon"),
+            Act = () =>
+            {
+                _antag.ForceMakeAntag<SpyRuleComponent>(targetPlayer, SpyRule, SpySpec);
+            },
+            Impact = LogImpact.High,
+            Message = string.Join(": ", spyName, Loc.GetString("admin-verb-make-spy")),
+        };
+        args.Verbs.Add(spy);
+        // Polonium end
 
         var ninjaName = Loc.GetString("admin-verb-text-make-space-ninja");
         Verb ninja = new()
