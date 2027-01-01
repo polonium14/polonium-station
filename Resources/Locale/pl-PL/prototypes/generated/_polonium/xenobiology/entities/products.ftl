@@ -1,0 +1,10 @@
+ent-XenoSlimeLight = świecący rdzeń szlama
+    .desc = Kawałek żółtego szlama, który sam świeci.
+ent-PowerCellXenoSlime = naładowany rdzeń szlama
+    .desc = Pulsująca maź, która sama się ładuje, powoli, ale bez końca.
+ent-XenoGooBall = kula mazi
+    .desc = Tam, gdzie spadnie, puchnie w szczelną ścianę mazi. Rzuć nią w dziurę w kadłubie.
+ent-XenoGooWall = ściana mazi
+    .desc = Trzęsąca się maź, która nie przepuszcza powietrza. Da się przez nią przebrnąć.
+ent-XenoAdamantineBar = sztabka adamantu
+    .desc = Nikt na stacji nie umie jej obrabiać, ale zaopatrzenie wie, za ile ją sprzedać.

@@ -1,0 +1,115 @@
+<Document>
+  # Ksenobiologia
+  Ksenobiolodzy hodują [color=#a3be8c]szlamy[/color], żeby zdobywać z nich [color=#a3be8c]ekstrakty[/color]. Ekstrakt po kontakcie z wodą, plazmą albo krwią gwałtownie reaguje i daje coś przydatnego, dziwnego albo niebezpiecznego. Każda rasa szlamów ma inny ekstrakt.
+
+  <Box>
+    <GuideEntityEmbed Entity="MobXenoSlime" Caption="szary szlam"/>
+    <GuideEntityEmbed Entity="SlimeExtractGrey"/>
+    <GuideEntityEmbed Entity="SlimeGrinder"/>
+  </Box>
+
+  ## Od czego zacząć
+  1. Zamów w dziale zaopatrzenia [color=#e8c878]zestaw startowy ksenobiologa[/color] z kategorii Inwentarz żywy. Są w nim dwie kostki ze szlamami, kostki z małpami i skaner.
+  2. Zbadaj technologię [color=#e8c878]Ksenobiologia[/color] i zbuduj młynek do szlamów. Płytki maszyn wydrukujesz w drukarce obwodów, a skaner i ksenoodkurzacz w protolacie.
+  3. Przygotuj szczelną zagrodę. Szlam zje każdego, do kogo dojdzie, więc szyba i śluza to minimum.
+  4. Wrzuć do zagrody kostkę ze szlamem i polej ją odrobiną wody. Potem tak samo zrób z małpą.
+
+  ## Karmienie i podział
+  Szlamy żywią się żywymi stworzeniami. Oblepiają ofiarę i powoli ją trawią, a im więcej zjedzą, tym szybciej rosną. Najedzony młody szlam dorasta, a najedzony dorosły zaczyna się trząść i dzieli się na kilka młodych, najwyżej na cztery.
+
+  Najpierw polują na zwierzęta. Za ludzi zabierają się dopiero, gdy zgłodnieją. Zagłodzony szlam przestaje się ruszać i umiera. Oblepioną osobę można uwolnić, odciągając od niej szlama albo go bijąc.
+
+  Na stacji może żyć naraz tylko ograniczona liczba szlamów. Gdy limit się wyczerpie, dorosłe przestają się dzielić, więc niepotrzebne sztuki lepiej przerobić na ekstrakty. Skaner pokazuje, ile miejsca zostało.
+
+  ## Rasy
+  Przy podziale każdy młody ma szansę urodzić się jako inna rasa, zwykle [color=#e8c878]45%[/color]. Możliwe mutacje pokazuje skaner i strona [textlink="Ekstrakty Szlamów" link="XenobiologyExtracts"]. Rasy z ostatniego poziomu już nie mutują.
+
+  [color=#ff94d1]Tęczowy szlam[/color] nie trafia się przypadkiem. Trzeba podnieść szansę na mutację do 100% mutatorem z czerwonego ekstraktu. Wtedy jeden z młodych na pewno będzie tęczowy.
+
+  Są też [color=#e8c878]szlamy specjalne[/color], które rodzą się dopiero po czymś niezwykłym, na przykład po porządnym przypaleniu czerwonego szlama. Warunki są na stronie z ekstraktami.
+
+  ## Starość
+  Co czwarty dorosły zamiast się podzielić zaczyna się starzeć. Najedz go znowu, a albo się podzieli, albo postarzeje jeszcze raz.
+  - [color=#a3be8c]Stary szlam[/color] jest większy i wytrzymalszy, daje 4 ekstrakty i więcej młodych.
+  - [color=#a3be8c]Prastary szlam[/color] daje 8 ekstraktów i najwięcej młodych, ale trudno go zabić.
+
+  Najedzony prastary szlam może stać się szlamoludem, jeśli zechce się w niego wcielić któryś z duchów. Gdy nikt się nie zgłosi, dzieli się jak każdy inny.
+
+  ## Oswajanie
+  Głaszcz szlama, aż ci zaufa. Oswojony szlam nie zje swojego opiekuna, a potomstwo pamięta każdego, kto stał obok przy podziale. Im więcej zje, tym chętniej słucha poleceń. Zwracaj się do niego na głos, zaczynając od słowa „szlam”:
+  - [color=#a3be8c]Szlam, chodź[/color]: idzie za tobą.
+  - [color=#a3be8c]Szlam, stój[/color]: zatrzymuje się i puszcza ofiarę.
+  - [color=#a3be8c]Szlam, atakuj[/color]: pyta kogo. Wskaż mu cel palcem w ciągu 10 sekund.
+
+  Jeśli uderzysz oswojonego szlama, przestanie ci ufać.
+
+  ## Uważaj na wodę
+  Woda parzy szlamy. Gaśnica albo wiadro wody to najszybszy sposób na szlama, który uciekł, ale rozlana w zagrodzie zabije też te, które chcesz zachować.
+
+  ## Od szlama do ekstraktu
+  <Box>
+    <GuideEntityEmbed Entity="SlimeGrinder"/>
+    <GuideEntityEmbed Entity="MonkeyRecycler"/>
+    <GuideEntityEmbed Entity="SlimeScanner"/>
+  </Box>
+  Martwego szlama przeciągnij na [color=#a3be8c]młynek do szlamów[/color] albo połóż tuż obok, a sam go wciągnie. Martwe małpy wrzucaj do [color=#a3be8c]przetwarzacza małp[/color], który zamieni je z powrotem w kostki.
+
+  Do ekstraktu wstrzyknij strzykawką odczynnik, zwykle 5 jednostek. Użyty ekstrakt znika. Jeśli wynikiem reakcji jest odczynnik, zostaje on w ekstrakcie i trzeba go wyciągnąć strzykawką.
+
+  Najczęściej potrzebna jest zwykła krew. Ma ją większość gatunków i małpy, ale nie szlamoludy ani inne gatunki o krwi innego rodzaju.
+
+  ## Karmnik
+  <Box>
+    <GuideEntityEmbed Entity="SlimeFeeder"/>
+  </Box>
+  Karmnik co 10 sekund karmi kostką z małpą najgłodniejszego szlama w odległości do 3 kratek, o ile nie dzieli ich ściana. Mieści 20 kostek, które można wsypać prosto z pudełka. Tryb zmienisz w menu pod prawym przyciskiem:
+  - [color=#a3be8c]Podtrzymywanie[/color]: szlamy nie głodują, ale też nie dorastają i się nie dzielą.
+  - [color=#a3be8c]Rozmnażanie[/color]: szlamy jedzą aż do podziału. Karmnik przestaje, gdy w pobliżu jest już 8 szlamów.
+
+  ## Automat z ekstraktami
+  <Box>
+    <GuideEntityEmbed Entity="SlimeExtractVendor"/>
+  </Box>
+  Włóż do automatu ekstrakty, a załoga kupi je sobie sama, płacąc kartą. Pieniądze trafiają na konto działu naukowego. Wkładać i wyjmować towar oraz zmieniać ceny może tylko ktoś z dostępem działu naukowego.
+
+  ## Ksenoodkurzacz
+  <Box>
+    <GuideEntityEmbed Entity="ClothingBackpackXenoVac"/>
+    <GuideEntityEmbed Entity="XenoVacNozzle"/>
+  </Box>
+  Załóż zbiornik na plecy albo w miejsce na skafander i weź dyszę do ręki. Kliknij nią szlama, żeby go wciągnąć, a pustą podłogę, żeby wypuścić ostatniego. Zbiornik mieści 10 szlamów. Wypuszczony szlam jest przez chwilę ogłuszony.
+
+  ## Konsola ksenobiologiczna
+  <Box>
+    <GuideEntityEmbed Entity="ComputerXenobiology"/>
+  </Box>
+  Konsola pozwala obsługiwać zagrody bez wchodzenia do środka. Steruje się kamerą, która sięga 12 kratek od konsoli. Można nią łapać i wypuszczać szlamy, wypuszczać małpy, przetwarzać martwe małpy, skanować szlamy i polewać je miksturami.
+
+  Kostki z małpami i mikstury dla szlamów włóż do konsoli ręcznie. Przetwarzanie małp działa, gdy w pobliżu stoi zasilany przetwarzacz.
+
+  ## Mikstury
+  <Box>
+    <GuideEntityEmbed Entity="SlimePotionSteroid"/>
+    <GuideEntityEmbed Entity="SlimePotionStabilizer"/>
+    <GuideEntityEmbed Entity="SlimePotionMutation"/>
+    <GuideEntityEmbed Entity="SlimePotionDocility"/>
+  </Box>
+  Te mikstury działają na szlamy. Steryd dodaje jeden ekstrakt, najwyżej do pięciu. Stabilizator zmniejsza szansę na mutację, a mutator ją zwiększa. Mikstura łagodności zmienia szlama w zwierzątko, które nie je, nie walczy i się nie dzieli.
+
+  <Box>
+    <GuideEntityEmbed Entity="SlimePotionEnhancer"/>
+    <GuideEntityEmbed Entity="SlimePotionFireproof"/>
+    <GuideEntityEmbed Entity="SlimePotionSpeed"/>
+    <GuideEntityEmbed Entity="SlimePotionMech"/>
+  </Box>
+  Wzmacniacz daje ekstraktowi jedną reakcję więcej, więc użyj go, zanim ekstrakt się zużyje. Mikstura ognioodporności wystarcza na trzy ubrania. Mikstura lekkości sprawia, że ubranie przestaje spowalniać, a olej do mechów na stałe przyspiesza mecha.
+
+  <Box>
+    <GuideEntityEmbed Entity="SlimePotionRadio"/>
+    <GuideEntityEmbed Entity="SlimePotionSentience"/>
+    <GuideEntityEmbed Entity="SlimePotionName"/>
+    <GuideEntityEmbed Entity="SlimePotionSex"/>
+    <GuideEntityEmbed Entity="SlimePotionMind"/>
+  </Box>
+  Mikstura radia bluespace daje dostęp do kanału ogólnego bez słuchawek. Mikstura rozumu budzi świadomość w zwierzęciu. Na zmianę imienia albo płci druga osoba musi się zgodzić. Mikstura przeniesienia umysłu przenosi cię do ciała zwierzęcia i nie ma od niej odwrotu.
+</Document>

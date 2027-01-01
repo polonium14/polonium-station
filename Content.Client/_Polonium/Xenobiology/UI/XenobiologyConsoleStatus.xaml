@@ -1,0 +1,10 @@
+<PanelContainer
+    xmlns="https://spacestation14.io"
+    StyleClasses="BackgroundPanel"
+    MouseFilter="Ignore">
+    <BoxContainer Orientation="Vertical" Margin="10 6" MouseFilter="Ignore">
+        <Label Name="Slimes" MouseFilter="Ignore" />
+        <Label Name="Cubes" MouseFilter="Ignore" />
+        <Label Name="Potions" MouseFilter="Ignore" />
+    </BoxContainer>
+</PanelContainer>

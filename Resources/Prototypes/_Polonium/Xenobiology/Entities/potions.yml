@@ -1,0 +1,304 @@
+- type: entity
+  parent: BaseItem
+  id: SlimePotionSteroid
+  name: slime steroid
+  description: Makes a slime leave one more extract behind.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#501466"
+  - type: SlimePotion
+    applied: slime-potion-steroid-applied
+    whitelist:
+      components:
+      - XenoSlime
+  - type: SlimeStatPotion
+    extracts: 1
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionStabilizer
+  name: slime stabilizer
+  description: Makes the offspring of a slime less likely to mutate.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#34cfeb"
+  - type: SlimePotion
+    applied: slime-potion-stabilizer-applied
+    whitelist:
+      components:
+      - XenoSlime
+  - type: SlimeStatPotion
+    mutationChance: -0.15
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionMutation
+  name: slime mutator
+  description: Makes the offspring of a slime more likely to mutate.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#fc4e4e"
+  - type: SlimePotion
+    applied: slime-potion-mutation-applied
+    whitelist:
+      components:
+      - XenoSlime
+  - type: SlimeStatPotion
+    mutationChance: 0.12
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionDocility
+  name: docility potion
+  description: Turns a slime into a gentle pet that never feeds or splits.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#fc86cf"
+  - type: SlimePotion
+    applied: slime-potion-docility-applied
+    whitelist:
+      components:
+      - XenoSlime
+  - type: SlimeStatPotion
+    docile: true
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionEnhancer
+  name: extract enhancer
+  description: Lets a slime extract react one more time.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#5998b3"
+  - type: SlimePotion
+    applied: slime-potion-enhancer-applied
+    whitelist:
+      components:
+      - SlimeExtract
+  - type: SlimeExtractPotion
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionFireproof
+  name: fireproofing potion
+  description: Makes clothing resist fire and heat for good.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#132b6e"
+  - type: SlimePotion
+    applied: slime-potion-fireproof-applied
+    uses: 3
+    whitelist:
+      components:
+      - Clothing
+    blacklist: # it would replace better protection with its own
+      components:
+      - FireProtection
+      - TemperatureProtection
+  - type: SlimeCoatingPotion
+    components:
+    - type: FireProtection
+      reduction: 0.7
+    - type: TemperatureProtection
+      coefficient: 0.1
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionSpeed
+  name: lightening potion
+  description: Makes clothing stop slowing its wearer down.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#fc4e4e"
+  - type: SlimePotion
+    applied: slime-potion-speed-applied
+    whitelist:
+      components:
+      - ClothingSpeedModifier
+  - type: SlimeCoatingPotion
+    components:
+    - type: ClothingSpeedModifier
+      walkModifier: 1
+      sprintModifier: 1
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionMech
+  name: mech oil
+  description: Makes an exosuit move faster for good.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#ff3333"
+  - type: SlimePotion
+    applied: slime-potion-mech-applied
+    whitelist:
+      components:
+      - Mech
+  - type: SlimeCoatingPotion
+    components:
+    - type: SlimeSpeedCoating
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionRadio
+  name: bluespace radio potion
+  description: Lets a creature hear and use the common radio channel without a headset.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#ffffff"
+  - type: SlimePotion
+    applied: slime-potion-radio-applied
+    whitelist:
+      components:
+      - MobState
+  - type: SlimeRadioPotion
+    channels:
+    - Common
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionSentience
+  name: sentience potion
+  description: Wakes up the mind of a creature.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#ff94d1"
+  - type: SlimePotion
+    applied: slime-potion-sentience-applied
+    whitelist:
+      components:
+      - MobState
+    blacklist:
+      components:
+      - HumanoidProfile
+      - BorgChassis
+  - type: SlimeEffectPotion
+    effects:
+    - !type:MakeSentient
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionName
+  name: renaming potion
+  description: Gives a creature a new name. Others have to agree to it.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#ff94d1"
+  - type: SlimePotion
+    applied: slime-potion-name-applied
+    whitelist:
+      components:
+      - MobState
+  - type: SlimeNamePotion
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionSex
+  name: gender change potion
+  description: Changes the sex of whoever it is poured over. Others have to agree to it.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#fc86cf"
+  - type: SlimePotion
+    applied: slime-potion-sex-applied
+    whitelist:
+      components:
+      - HumanoidProfile
+  - type: SlimeSexPotion
+  - type: GuideHelp
+    guides:
+    - Xenobiology
+
+- type: entity
+  parent: BaseItem
+  id: SlimePotionMind
+  name: mind transference potion
+  description: Moves your mind into a creature that has none. There is no way back.
+  components:
+  - type: Sprite
+    sprite: _Polonium/Xenobiology/Items/slime_potion.rsi
+    layers:
+    - state: slime_potion
+      color: "#300636"
+  - type: SlimePotion
+    applied: slime-potion-mind-applied
+    whitelist:
+      components:
+      - MobState
+    blacklist:
+      components:
+      - HumanoidProfile
+      - BorgChassis
+  - type: SlimeMindPotion
+  - type: GuideHelp
+    guides:
+    - Xenobiology

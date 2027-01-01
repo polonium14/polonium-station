@@ -1,0 +1,218 @@
+- type: entityTable
+  id: XenoSlimeRandomSlimes
+  table: !type:GroupSelector
+    children:
+    - id: MobXenoSlime
+    - id: MobXenoSlimeOrange
+    - id: MobXenoSlimePurple
+    - id: MobXenoSlimeBlue
+    - id: MobXenoSlimeMetal
+    - id: MobXenoSlimeYellow
+    - id: MobXenoSlimeDarkPurple
+    - id: MobXenoSlimeDarkBlue
+    - id: MobXenoSlimeSilver
+    - id: MobXenoSlimeRed
+    - id: MobXenoSlimeGreen
+    - id: MobXenoSlimePink
+    - id: MobXenoSlimeGold
+    - id: MobXenoSlimeBluespace
+    - id: MobXenoSlimeSepia
+    - id: MobXenoSlimeCerulean
+    - id: MobXenoSlimePyrite
+    - id: MobXenoSlimeOil
+    - id: MobXenoSlimeLightPink
+    - id: MobXenoSlimeBlack
+    - id: MobXenoSlimeAdamantine
+
+- type: entityTable
+  id: XenoSlimeExtracts
+  table: !type:GroupSelector
+    children:
+    - id: SlimeExtractGrey
+    - id: SlimeExtractOrange
+    - id: SlimeExtractPurple
+    - id: SlimeExtractBlue
+    - id: SlimeExtractMetal
+    - id: SlimeExtractYellow
+    - id: SlimeExtractDarkPurple
+    - id: SlimeExtractDarkBlue
+    - id: SlimeExtractSilver
+    - id: SlimeExtractRed
+    - id: SlimeExtractGreen
+    - id: SlimeExtractPink
+    - id: SlimeExtractGold
+    - id: SlimeExtractBluespace
+    - id: SlimeExtractSepia
+    - id: SlimeExtractCerulean
+    - id: SlimeExtractPyrite
+    - id: SlimeExtractOil
+    - id: SlimeExtractLightPink
+    - id: SlimeExtractBlack
+    - id: SlimeExtractAdamantine
+
+- type: entityTable
+  id: XenoSlimeDrinks
+  table: !type:GroupSelector
+    children:
+    - id: DrinkAleGlass
+    - id: DrinkBeerglass
+    - id: DrinkGrogGlass
+    - id: DrinkIcedCoffeeGlass
+    - id: DrinkIcedGreenTeaGlass
+    - id: DrinkLemonadeGlass
+    - id: DrinkMargaritaGlass
+    - id: DrinkMeadGlass
+    - id: DrinkRootBeerFloatGlass
+    - id: DrinkWineGlass
+    - id: XenoBasherGlass
+
+- type: entityTable
+  id: XenoSlimeMeals
+  table: !type:GroupSelector
+    children:
+    - id: FoodMealFries
+    - id: FoodMealNachos
+    - id: FoodMealOmelette
+    - id: FoodMealRibs
+    - id: FoodMealEnchiladas
+    - id: FoodNoodlesMeatball
+    - id: FoodNoodlesButter
+    - id: FoodSoupMeatball
+    - id: FoodSoupMiso
+    - id: FoodSoupMonkey
+    - id: FoodSoupStew
+
+- type: entityTable
+  id: XenoSlimeFriendlyMobs
+  table: !type:GroupSelector
+    children:
+    - id: MobChicken
+    - id: MobDuckMallard
+    - id: MobCow
+    - id: MobCrab
+    - id: MobGoat
+    - id: MobLizard
+    - id: MobParrot
+    - id: MobPenguin
+    - id: MobCorgi
+    - id: MobCat
+    - id: MobFerret
+    - id: MobHamster
+    - id: MobPig
+
+- type: entityTable
+  id: XenoSlimeNeutralMobs
+  table: !type:GroupSelector
+    children:
+    - id: MobBee
+    - id: MobGorilla
+    - id: MobKangaroo
+    - id: MobMonkey
+    - id: MobKobold
+    - id: MobMouse
+    - id: MobFox
+    - id: MobCockroach
+    - id: MobSnail
+    - id: MobGoose
+
+- type: entityTable
+  id: XenoSlimeHostileMobs
+  table: !type:GroupSelector
+    children:
+    - id: MobAngryBee
+    - id: MobCarp
+    - id: MobSpiderSpace
+    - id: MobCobraSpace
+    - id: MobTick
+    - id: MobPurpleSnake
+    - id: MobHivebot
+
+- type: entityTable
+  id: XenoSlimeSeeds
+  table: !type:GroupSelector
+    children:
+    - id: WheatSeeds
+    - id: MeatwheatSeeds
+    - id: OatSeeds
+    - id: BananaSeeds
+    - id: MimanaSeeds
+    - id: CarrotSeeds
+    - id: CabbageSeeds
+    - id: GarlicSeeds
+    - id: LaughinPeaSeeds
+    - id: LemonSeeds
+    - id: LemoonSeeds
+    - id: LimeSeeds
+    - id: OrangeSeeds
+    - id: ExtradimensionalOrangeSeeds
+    - id: PineappleSeeds
+    - id: PotatoSeeds
+    - id: SugarcaneSeeds
+    - id: TeaPlantSeeds
+    - id: PapercaneSeeds
+    - id: TowercapSeeds
+    - id: SteelcapSeeds
+    - id: TomatoSeeds
+    - id: BlueTomatoSeeds
+    - id: BloodTomatoSeeds
+    - id: EggplantSeeds
+    - id: AppleSeeds
+    - id: GoldenAppleSeeds
+    - id: CornSeeds
+    - id: ChanterelleSeeds
+    - id: EggySeeds
+    - id: TobaccoSeeds
+    - id: CannabisSeeds
+    - id: RainbowCannabisSeeds
+    - id: NettleSeeds
+    - id: ChiliSeeds
+    - id: ChillySeeds
+    - id: AloeSeeds
+    - id: PoppySeeds
+    - id: LilySeeds
+    - id: AloeIgnisSeeds
+    - id: DragonTailSeeds
+    - id: LingzhiSeeds
+    - id: AmbrosiaVulgarisSeeds
+    - id: AmbrosiaDeusSeeds
+    - id: GalaxythistleSeeds
+    - id: GlasstleSeeds
+    - id: FlyAmanitaSeeds
+    - id: OnionSeeds
+    - id: RiceSeeds
+    - id: SoybeanSeeds
+    - id: SpacemansTrumpetSeeds
+    - id: KoibeanSeeds
+    - id: OnionRedSeeds
+    - id: WatermelonSeeds
+    - id: HolymelonSeeds
+    - id: GrapeSeeds
+    - id: CocoaSeeds
+    - id: BerrySeeds
+    - id: PeaSeeds
+    - id: PumpkinSeeds
+    - id: BluePumpkinSeeds
+    - id: CottonSeeds
+    - id: CherrySeeds
+    - id: BloonionSeeds
+    - id: SunflowerSeeds
+    - id: SolarflowerSeeds
+    - id: ShadowflowerSeeds
+
+- type: entityTable
+  id: XenoSlimeOres
+  table: !type:GroupSelector
+    children:
+    - id: SteelOre1
+    - id: GoldOre1
+    - id: SilverOre1
+    - id: PlasmaOre1
+    - id: UraniumOre1
+
+- type: entityTable
+  id: XenoSlimeShells
+  table: !type:GroupSelector
+    children:
+    - id: ShellShotgunIncendiary
+    - id: ShellShotgunUranium
+    - id: ShellTranquilizer

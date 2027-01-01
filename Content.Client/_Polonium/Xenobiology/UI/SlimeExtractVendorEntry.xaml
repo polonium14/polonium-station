@@ -1,0 +1,19 @@
+<BoxContainer
+    xmlns="https://spacestation14.io"
+    Orientation="Horizontal"
+    HorizontalExpand="True"
+    SeparationOverride="8">
+    <EntityPrototypeView Name="Icon" Scale="2 2" MinSize="64 64" VerticalAlignment="Top" />
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+        <BoxContainer Orientation="Horizontal">
+            <Label Name="Header" StyleClasses="LabelHeading" HorizontalExpand="True" ClipText="True" />
+            <Button Name="BuyButton" MinWidth="110" />
+        </BoxContainer>
+        <BoxContainer Name="Reactions" Orientation="Vertical" />
+        <BoxContainer Name="Management" Orientation="Horizontal" SeparationOverride="4" Margin="0 4 0 0">
+            <LineEdit Name="PriceEdit" MinWidth="80" />
+            <Button Name="PriceButton" Text="{Loc 'slime-extract-vendor-set-price'}" />
+            <Button Name="TakeButton" Text="{Loc 'slime-extract-vendor-take'}" />
+        </BoxContainer>
+    </BoxContainer>
+</BoxContainer>
