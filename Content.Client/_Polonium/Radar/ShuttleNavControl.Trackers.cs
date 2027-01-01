@@ -39,7 +39,7 @@ public sealed partial class ShuttleNavControl
 
             var ringRadius = TrackerRingRadius * UIScale;
             var marker = ClampToView(Vector2.Transform(position.Position, worldToView));
-            handle.DrawCircle(marker, TrackerDotRadius * UIScale, Color.ToSrgb(TrackerColor));
+            handle.DrawCircle(marker, TrackerDotRadius * UIScale, TrackerColor);
             handle.DrawCircle(marker, ringRadius, Color.ToSrgb(TrackerColor), false);
 
             var distance = (position.Position - radar.Position).Length();

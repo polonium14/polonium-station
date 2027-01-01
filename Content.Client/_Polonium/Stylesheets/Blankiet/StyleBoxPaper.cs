@@ -50,7 +50,6 @@ public sealed class StyleBoxPaper : StyleBox
         var start = box.Center.X - (count - 1) * spacing / 2;
 
         var vertices = Vertices;
-        var holeColor = StyleBoxRounded.PrimitiveColor(HoleColor);
         for (var h = 0; h < count; h++)
         {
             var center = new Vector2(start + h * spacing, box.Top);
@@ -61,7 +60,7 @@ public sealed class StyleBoxPaper : StyleBox
                 vertices[s + 1] = center + new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * radius;
             }
 
-            handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, vertices, holeColor);
+            handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, vertices, HoleColor);
         }
     }
 }
