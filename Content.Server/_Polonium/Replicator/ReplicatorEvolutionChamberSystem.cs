@@ -46,7 +46,9 @@ public sealed partial class ReplicatorEvolutionChamberSystem : EntitySystem
 
     private void OnSpecializeMessage(Entity<ReplicatorEvolutionChamberComponent> ent, ref ReplicatorEvolutionSpecializeMessage args)
     {
-        if (!TryComp<ReplicatorModulesComponent>(args.Actor, out var modules) || !ProtoMan.TryIndex(args.Class, out var prototype))
+        if (string.IsNullOrEmpty(args.Class.Id)
+            || !TryComp<ReplicatorModulesComponent>(args.Actor, out var modules)
+            || !ProtoMan.TryIndex(args.Class, out var prototype))
             return;
 
         if (CanSpecialize((args.Actor, modules), prototype))
@@ -71,7 +73,9 @@ public sealed partial class ReplicatorEvolutionChamberSystem : EntitySystem
 
     private void OnGrowMessage(Entity<ReplicatorEvolutionChamberComponent> ent, ref ReplicatorEvolutionGrowMessage args)
     {
-        if (!TryComp<ReplicatorModulesComponent>(args.Actor, out var modules) || !ProtoMan.TryIndex(args.Module, out var module))
+        if (string.IsNullOrEmpty(args.Module.Id)
+            || !TryComp<ReplicatorModulesComponent>(args.Actor, out var modules)
+            || !ProtoMan.TryIndex(args.Module, out var module))
             return;
 
         if (CanGrow((args.Actor, modules), module))

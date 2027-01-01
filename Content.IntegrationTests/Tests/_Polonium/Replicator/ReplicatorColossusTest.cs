@@ -244,6 +244,27 @@ public sealed class ReplicatorColossusTest : ReplicatorTestBase
     }
 
     [Test]
+    public async Task BeaconFallsWithItsColossus([Values] bool killed)
+    {
+        await SetupBeacon();
+        await Charge();
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Beacon.ReleaseTime, Is.Not.Null);
+            if (killed)
+                MobStates.ChangeMobState(_colossus, MobState.Dead);
+            else
+                SDeleteNow(_colossus);
+        });
+        await RunTicksSync(5);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.Deleted(_colossus), Is.True);
+            Assert.That(SEntMan.Deleted(_beacon), Is.True);
+        });
+    }
+
+    [Test]
     public async Task WaveTakesTheWholeStation()
     {
         await StartRound();

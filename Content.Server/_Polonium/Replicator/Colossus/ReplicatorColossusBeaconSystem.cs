@@ -9,7 +9,6 @@ using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.GameTicking;
 using Content.Shared.Maps;
-using Content.Shared.Mobs;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Robust.Shared.Audio.Systems;
@@ -43,7 +42,7 @@ public sealed partial class ReplicatorColossusBeaconSystem : EntitySystem
 
         SubscribeLocalEvent<ReplicatorColossusAssimilationComponent, ReplicatorColossusBeaconActionEvent>(OnBeaconAction);
         SubscribeLocalEvent<ReplicatorColossusAssimilationComponent, ReplicatorColossusBeaconDoAfterEvent>(OnBeaconDoAfter);
-        SubscribeLocalEvent<ReplicatorColossusAssimilationComponent, MobStateChangedEvent>(OnMobStateChanged);
+        SubscribeLocalEvent<ReplicatorColossusAssimilationComponent, ComponentShutdown>(OnColossusShutdown);
 
         SubscribeLocalEvent<ReplicatorColossusBeaconComponent, DamageChangedEvent>(OnDamaged);
         SubscribeLocalEvent<ReplicatorColossusBeaconComponent, DestructionEventArgs>(OnDestruction);
@@ -157,9 +156,9 @@ public sealed partial class ReplicatorColossusBeaconSystem : EntitySystem
         return null;
     }
 
-    private void OnMobStateChanged(Entity<ReplicatorColossusAssimilationComponent> ent, ref MobStateChangedEvent args)
+    private void OnColossusShutdown(Entity<ReplicatorColossusAssimilationComponent> ent, ref ComponentShutdown args)
     {
-        if (args.NewMobState != MobState.Dead || ent.Comp.BeaconEntity is not { } beacon)
+        if (ent.Comp.BeaconEntity is not { } beacon)
             return;
 
         if (TryComp<ReplicatorColossusBeaconComponent>(beacon, out var comp))

@@ -128,7 +128,8 @@ public sealed partial class ReplicatorConstructionSystem : EntitySystem
 
     private void OnMenuSelect(Entity<ReplicatorBuildMenuComponent> ent, ref ReplicatorBuildSelectMessage args)
     {
-        if (!TryComp<ReplicatorBuilderComponent>(args.Actor, out var builder)
+        if (string.IsNullOrEmpty(args.Structure.Id)
+            || !TryComp<ReplicatorBuilderComponent>(args.Actor, out var builder)
             || !ProtoMan.TryIndex(args.Structure, out var structure))
             return;
 

@@ -1,10 +1,12 @@
 #nullable enable
 #pragma warning disable RA0002
 using System.Linq;
+using System.Numerics;
 using Content.Server.Destructible;
 using Content.Shared._Impstation.Replicator;
 using Content.Shared._Polonium.Replicator;
 using Content.Shared._Polonium.Replicator.Components;
+using Content.Shared.Chasm;
 using Content.Shared.Destructible.Thresholds.Triggers;
 using Content.Shared.FixedPoint;
 using Content.Shared.Lathe;
@@ -212,6 +214,25 @@ public sealed class ReplicatorNestTest : ReplicatorTestBase
         {
             Assert.That(SEntMan.Deleted(Nest), Is.True);
             Assert.That(LooseSheets(), Is.EqualTo(5));
+        });
+    }
+
+    [Test]
+    public async Task LostNestGivesBackTheSizeOfWhatWasFalling()
+    {
+        await Setup();
+        EntityUid crowbar = default;
+        await Server.WaitPost(() => crowbar = Spawn("Crowbar", NestTile));
+        await RunSeconds(0.6f);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.HasComponent<ChasmFallingComponent>(crowbar), Is.True);
+            SEntMan.System<DestructibleSystem>().DestroyEntity(Nest);
+        });
+        await RunTicksSync(10);
+        await Client.WaitAssertion(() =>
+        {
+            Assert.That(CComp<Robust.Client.GameObjects.SpriteComponent>(ToClientUid(crowbar)).Scale, Is.EqualTo(Vector2.One));
         });
     }
 
