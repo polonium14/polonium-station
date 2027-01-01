@@ -8,7 +8,9 @@ using Content.Server.GameTicking;
 using Content.Server.Maps;
 using Content.Server.Voting.Managers;
 using Content.Shared.NPC;
+using Content.Shared._Polonium.Aquarian;
 using Content.Shared._Polonium.GunDeathmatch;
+using Content.Shared.Body;
 using Content.Shared.CCVar;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
@@ -32,6 +34,15 @@ namespace Content.IntegrationTests.Tests._Polonium.GunDeathmatch;
 public sealed class GunDeathmatchTest : GameTest
 {
     private const int Players = 4;
+    private const string OnlyAquarians = "GunDeathmatchTestAquarians";
+
+    [TestPrototypes]
+    private const string Prototypes = $@"
+- type: weightedRandomSpecies
+  id: {OnlyAquarians}
+  weights:
+    Aquarian: 1
+";
 
     public override PoolSettings PoolSettings => new()
     {
@@ -378,6 +389,57 @@ public sealed class GunDeathmatchTest : GameTest
         {
             Assert.That(SEntMan.GetComponent<GunDeathmatchBodyComponent>(killer.Body!.Value).StepWeapon,
                 Is.EqualTo(killer.Side.Weapons[killer.Level - 1]), "The new weapon comes without a death");
+        });
+    }
+
+    /// <summary>
+    /// A species without blood, whose head is a glass dome that normally breaks long before the body dies.
+    /// </summary>
+    [Test]
+    public async Task AquariansFightOnEqualTerms()
+    {
+        await Server.WaitPost(() =>
+        {
+            Server.CfgMan.SetCVar(CCVars.GameMap, "Poligon");
+            Server.CfgMan.SetCVar(CCVars.ICRandomSpeciesWeights, OnlyAquarians);
+            Server.CfgMan.SetCVar(CCVars.ICRandomCharacters, true);
+        });
+        await StartMatch(preset: "GunDeathmatchTeams");
+        var victim = _contestants.First(contestant => contestant.Side.Team!.Gear != null);
+        var killer = _contestants.First(contestant => contestant.Side != victim.Side);
+        var body = victim.Body!.Value;
+        var aquarian = SEntMan.System<SharedAquarianSystem>();
+
+        await Server.WaitAssertion(() =>
+        {
+            foreach (var contestant in _contestants)
+                Assert.That(aquarian.GetDome(contestant.Body!.Value), Is.Not.Null, "Everyone is an aquarian");
+
+            Assert.That(SEntMan.System<InventorySystem>().TryGetSlotEntity(body, "head", out _), "The helmet of the team is on");
+
+            SEntMan.GetComponent<GunDeathmatchFighterComponent>(body).ProtectedUntil = TimeSpan.Zero;
+            var head = SEntMan.GetComponent<BodyComponent>(body).Organs!.ContainedEntities
+                .Single(organ => SEntMan.GetComponent<OrganComponent>(organ).Category == "Head");
+            Damage.TryChangeDamage(head, new DamageSpecifier { DamageDict = { ["Blunt"] = 90 } }, true);
+            Hurt(victim, killer, 90);
+        });
+
+        await Pair.RunSeconds(10);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(MobState.IsAlive(body), "The fish does not suffocate");
+            Assert.That(aquarian.GetDome(body)?.Comp.HasDome, Is.True, "The dome holds");
+            Hurt(victim, killer, 10);
+            Assert.That(MobState.IsDead(body));
+            Assert.That(killer.Kills, Is.EqualTo(1));
+        });
+
+        await Respawn();
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(aquarian.GetDome(body), Is.Not.Null, "The fish does not leave the wreck");
+            Assert.That(victim.Body, Is.Not.EqualTo(body));
+            Assert.That(MobState.IsAlive(victim.Body!.Value));
         });
     }
 

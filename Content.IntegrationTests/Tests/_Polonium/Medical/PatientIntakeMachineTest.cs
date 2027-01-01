@@ -176,6 +176,41 @@ public sealed class PatientIntakeMachineTest : GameTest
         }
     }
 
+    /// <summary>
+    /// The species is rolled, so a case that cannot hurt one of them would only fail now and then.
+    /// </summary>
+    [Test]
+    public async Task EverySpeciesCanGetEveryFixedCase()
+    {
+        var server = Pair.Server;
+        var entMan = server.EntMan;
+        var intake = entMan.System<PatientIntakeSystem>();
+        var map = await Pair.CreateTestMap();
+        var blacklist = server.ProtoMan.Index(PatientSettings).SpeciesBlacklist;
+        var cases = server.ProtoMan.EnumeratePrototypes<PatientIntakeCasePrototype>()
+            .Where(c => c.Weight > 0 && c.Issues is { Count: > 0 })
+            .ToList();
+
+        foreach (var species in server.ProtoMan.EnumeratePrototypes<Content.Shared.Humanoid.Prototypes.SpeciesPrototype>())
+        {
+            if (!species.RoundStart || blacklist.Contains(species.ID))
+                continue;
+
+            await server.WaitAssertion(() =>
+            {
+                foreach (var caseProto in cases)
+                {
+                    var patient = entMan.SpawnEntity(species.Prototype, map.GridCoords);
+                    var comp = entMan.AddComponent<PatientIntakePatientComponent>(patient);
+                    comp.ExpectedParts = PartCategories(entMan, patient);
+                    var applied = caseProto.Issues!.Count(id => intake.ApplyIssue(patient, comp, server.ProtoMan.Index(id)));
+                    Assert.That(applied, Is.GreaterThan(0), $"{caseProto.ID} has nothing to do to {species.ID}.");
+                    entMan.DeleteEntity(patient);
+                }
+            });
+        }
+    }
+
     [Test]
     public async Task HealthyReturnPaysAndFreesTheMachine()
     {

@@ -16,6 +16,7 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Fluids.Components;
 using Content.Shared.Gibbing;
 using Content.Shared.Interaction;
+using Content.Shared.Interaction.Events;
 using Content.Shared.Inventory;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Mind;
@@ -23,6 +24,7 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Components;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
+using Content.Shared.Nutrition.Prototypes;
 using Content.Shared.Rejuvenate;
 using Content.Shared.Roles;
 using Content.Shared.Station.Systems;
@@ -41,6 +43,9 @@ namespace Content.IntegrationTests.Tests._Polonium.Aquarian;
 public sealed class AquarianTest : GameTest
 {
     private const string DomeSolution = AquariumDomeSystem.DomeSolution;
+
+    private static readonly ProtoId<SatiationTypePrototype> Hunger = "Hunger";
+    private static readonly ProtoId<StartingGearPrototype> OfficerGear = "VisitorSecurityOfficer";
 
     private AquariumDomeSystem Domes => SEntMan.System<AquariumDomeSystem>();
     private DamageableSystem Damage => SEntMan.System<DamageableSystem>();
@@ -423,8 +428,8 @@ public sealed class AquarianTest : GameTest
             var dome = Dome(body);
             water = Domes.GetWater(dome);
             Entity<SatiationComponent> food = (body, SEntMan.GetComponent<SatiationComponent>(body));
-            satiation.SetValue(food, "Hunger", 50f);
-            hunger = satiation.GetValueOrNull((body, SEntMan.GetComponent<SatiationComponent>(body)), "Hunger") ?? 0f;
+            satiation.SetValue(food, Hunger, 50f);
+            hunger = satiation.GetValueOrNull((body, SEntMan.GetComponent<SatiationComponent>(body)), Hunger) ?? 0f;
             Assert.That(Solutions.TryGetSolution(dome.Owner, DomeSolution, out var solution, out _));
             Solutions.TryAddReagent(solution!.Value, "Dylovene", 10);
             Solutions.TryAddReagent(solution.Value, "Nutriment", 5);
@@ -438,9 +443,23 @@ public sealed class AquarianTest : GameTest
             {
                 Assert.That(Damage.GetAllDamage(body).DamageDict["Poison"], Is.LessThan(FixedPoint2.New(12)), "Medicine heals the fish.");
                 Assert.That(Damage.GetAllDamage(body).DamageDict["Blunt"], Is.EqualTo(FixedPoint2.New(15)), "But not the metal.");
-                Assert.That(satiation.GetValueOrNull((body, SEntMan.GetComponent<SatiationComponent>(body)), "Hunger"), Is.GreaterThan(hunger), "Food feeds the fish.");
+                Assert.That(satiation.GetValueOrNull((body, SEntMan.GetComponent<SatiationComponent>(body)), Hunger), Is.GreaterThan(hunger), "Food feeds the fish.");
                 Assert.That(Domes.GetWater(Dome(body)), Is.EqualTo(water).Within(0.1f), "And the water is not digested.");
             });
+        });
+    }
+
+    /// <summary>
+    /// The usual way is to bleed out, and there is no blood here.
+    /// </summary>
+    [Test]
+    public async Task SuicideKills()
+    {
+        var body = await SpawnAquarian();
+        await Server.WaitAssertion(() =>
+        {
+            SEntMan.EventBus.RaiseLocalEvent(body, new SuicideEvent(body));
+            Assert.That(MobState.IsDead(body));
         });
     }
 
@@ -496,7 +515,7 @@ public sealed class AquarianTest : GameTest
             });
 
             // Starting gear is forced on, so a helmet has to be moved out of the way.
-            SEntMan.System<StationSpawningSystem>().EquipStartingGear(body, SEntMan.EntitySysManager.DependencyCollection.Resolve<IPrototypeManager>().Index<StartingGearPrototype>("VisitorSecurityOfficer"));
+            SEntMan.System<StationSpawningSystem>().EquipStartingGear(body, SEntMan.EntitySysManager.DependencyCollection.Resolve<IPrototypeManager>().Index(OfficerGear));
             Assert.That(inventory.TryGetSlotEntity(body, "jumpsuit", out _) || inventory.TryGetSlotEntity(body, "shoes", out _), "The gear is on.");
             if (inventory.TryGetSlotEntity(body, "head", out var worn))
                 Assert.That(inventory.CanEquip(body, worn.Value, "head", out _, assumeEmpty: true), "No helmet is left on the dome.");

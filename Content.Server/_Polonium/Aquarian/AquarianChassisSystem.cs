@@ -1,6 +1,7 @@
 using Content.Server.Hands.Systems;
 using Content.Server.Popups;
 using Content.Server.Stack;
+using Content.Server.Suicide;
 using Content.Shared._Polonium.Aquarian;
 using Content.Shared._Shitmed.Body;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
@@ -69,6 +70,7 @@ public sealed partial class AquarianChassisSystem : EntitySystem
     private const string HeadSlot = "head";
     private const string BackSlot = "back";
 
+    private static readonly ProtoId<DamageTypePrototype> Asphyxiation = "Asphyxiation";
     private static readonly ProtoId<DamageGroupPrototype> Brute = "Brute";
     private static readonly ProtoId<DamageGroupPrototype> Burn = "Burn";
 
@@ -79,6 +81,7 @@ public sealed partial class AquarianChassisSystem : EntitySystem
         SubscribeLocalEvent<AquarianChassisComponent, MapInitEvent>(OnMapInit, after: [typeof(InitialBodySystem)]);
         SubscribeLocalEvent<AquarianChassisComponent, MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<AquarianChassisComponent, EmpPulseEvent>(OnEmpPulse);
+        SubscribeLocalEvent<AquarianChassisComponent, SuicideEvent>(OnSuicide, before: [typeof(SuicideSystem)]);
         SubscribeLocalEvent<AquarianChassisComponent, RejuvenateEvent>(OnRejuvenate, after: [typeof(BodyRejuvenateSystem)]);
         SubscribeLocalEvent<AquarianChassisComponent, StartingGearEquippedEvent>(OnStartingGear);
         SubscribeLocalEvent<AquarianChassisComponent, ExaminedEvent>(OnExamined);
@@ -142,6 +145,12 @@ public sealed partial class AquarianChassisSystem : EntitySystem
         args.Affected = true;
         _stun.TryUpdateParalyzeDuration(ent, ent.Comp.EmpParalyzeTime);
         _popup.PopupEntity(Loc.GetString("aquarian-emp"), ent, ent, PopupType.LargeCaution);
+    }
+
+    // Everyone else bleeds out by default, but there is no blood here.
+    private void OnSuicide(Entity<AquarianChassisComponent> ent, ref SuicideEvent args)
+    {
+        args.DamageType ??= Asphyxiation;
     }
 
     private void OnRejuvenate(Entity<AquarianChassisComponent> ent, ref RejuvenateEvent args)

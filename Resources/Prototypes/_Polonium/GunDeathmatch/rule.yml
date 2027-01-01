@@ -16,6 +16,7 @@
     - IgniteOnHeatDamage
     - JumpAbility
     - PassiveDamage
+    - AquarianChassis # The dome would shatter, leak and fall off long before the body dies
     bodyComponents:
     - type: MobThresholds
       thresholds:
