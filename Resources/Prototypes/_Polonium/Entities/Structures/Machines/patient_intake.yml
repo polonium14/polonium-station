@@ -70,6 +70,7 @@
 - type: randomHumanoidSettings
   id: PatientIntakePatient
   speciesBlacklist:
+  - Aquarian # A chassis without blood, bones and organs: it is welded, not treated
   - Diona
 
 # Clothing groups

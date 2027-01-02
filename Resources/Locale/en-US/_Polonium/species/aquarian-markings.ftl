@@ -1,0 +1,41 @@
+markings-organ-Brain = Dome
+markings-layer-HeadTop-Aquarian = Fish
+
+marking-aquarian-water = Water
+marking-aquarian-fish = Fish
+marking-aquarian-collar = Collar
+
+marking-AquarianFishGoldfish = Goldfish
+marking-AquarianFishClownfish = Clownfish
+marking-AquarianFishPufferfish = Pufferfish
+marking-AquarianFishAngelfish = Angelfish
+marking-AquarianFishGuppy = Guppy
+marking-AquarianFishFirefish = Firefish
+marking-AquarianFishCardinalfish = Cardinalfish
+marking-AquarianFishLanternfish = Lanternfish
+marking-AquarianFishDwarfMoonfish = Dwarf moonfish
+marking-AquarianFishGreenchromis = Green chromis
+marking-AquarianFishBleak = Bleak (any color)
+
+marking-AquarianPlatingChest = Painted plating
+marking-AquarianPlatingChest-torso_plating = Painted plating
+marking-AquarianPlatingLArm = Painted plating
+marking-AquarianPlatingLArm-l_arm_plating = Painted plating
+marking-AquarianPlatingRArm = Painted plating
+marking-AquarianPlatingRArm-r_arm_plating = Painted plating
+marking-AquarianPlatingLLeg = Painted plating
+marking-AquarianPlatingLLeg-l_leg_plating = Painted plating
+marking-AquarianPlatingRLeg = Painted plating
+marking-AquarianPlatingRLeg-r_leg_plating = Painted plating
+marking-AquarianGloveLHand = Rubber gloves
+marking-AquarianGloveLHand-l_hand_glove = Rubber gloves
+marking-AquarianGloveRHand = Rubber gloves
+marking-AquarianGloveRHand-r_hand_glove = Rubber gloves
+marking-AquarianSleevesLArm = Sleeves
+marking-AquarianSleevesLArm-l_arm_sleeves = Sleeves
+marking-AquarianSleevesRArm = Sleeves
+marking-AquarianSleevesRArm-r_arm_sleeves = Sleeves
+marking-AquarianStripesLArm = Stripes
+marking-AquarianStripesLArm-l_arm_stripes = Stripes
+marking-AquarianStripesRArm = Stripes
+marking-AquarianStripesRArm-r_arm_stripes = Stripes

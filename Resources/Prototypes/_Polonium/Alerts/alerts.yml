@@ -74,3 +74,24 @@
       state: station-lost
     - map: [ "enum.NavigationAlertLayers.Shuttle" ]
       state: shuttle-lost
+
+- type: alert
+  id: AquarianWater
+  category: Thirst
+  icons:
+  - sprite: /Textures/Interface/Alerts/thirst.rsi
+    state: thirsty
+  - sprite: /Textures/Interface/Alerts/thirst.rsi
+    state: parched
+  name: alerts-aquarian-water-name
+  description: alerts-aquarian-water-desc
+  minSeverity: 0
+  maxSeverity: 1
+
+- type: alert
+  id: AquarianLeak
+  icons:
+  - sprite: /Textures/Interface/Alerts/bleed.rsi
+    state: bleed5
+  name: alerts-aquarian-leak-name
+  description: alerts-aquarian-leak-desc

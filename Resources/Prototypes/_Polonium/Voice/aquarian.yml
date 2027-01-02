@@ -1,0 +1,7 @@
+- type: speechVerb
+  id: Aquarian
+  name: chat-speech-verb-name-aquarian
+  speechVerbStrings:
+  - chat-speech-verb-aquarian-1
+  - chat-speech-verb-aquarian-2
+  - chat-speech-verb-aquarian-3

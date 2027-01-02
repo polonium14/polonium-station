@@ -1,0 +1,17 @@
+- type: species
+  id: Aquarian
+  name: species-name-aquarian
+  roundStart: true
+  prototype: MobAquarian
+  defaultSkinTone: "#e6282d"
+  dollPrototype: AppearanceAquarian
+  skinColoration: Hues
+  maleFirstNames: NamesAquarianFirst
+  femaleFirstNames: NamesAquarianFirst
+  defaultSoundsBySex:
+  - MaleSlime
+  - FemaleSlime
+  - MaleSlime
+  voices:
+  - MaleSlime
+  - FemaleSlime

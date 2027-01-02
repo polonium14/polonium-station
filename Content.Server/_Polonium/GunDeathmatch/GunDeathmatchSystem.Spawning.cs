@@ -5,6 +5,7 @@ using Content.Server.Ghost;
 using Content.Shared._Polonium.GunDeathmatch;
 using Content.Shared._Shitmed.Body;
 using Content.Shared.Actions;
+using Content.Shared.Body.Components;
 using Content.Shared.Examine;
 using Content.Shared.GameTicking;
 using Content.Shared.Mobs;
@@ -117,8 +118,9 @@ public sealed partial class GunDeathmatchSystem
         EnsureComp<WholeBodyDamageComponent>(body).KeepLimbs = true;
         EnsureComp<SkipDamageBridgeComponent>(body);
 
-        // Blood is only for looks here.
-        _bloodstream.SetBloodLossThreshold(body, 0f);
+        // Blood is only for looks here, and some species have none.
+        if (HasComp<BloodstreamComponent>(body))
+            _bloodstream.SetBloodLossThreshold(body, 0f);
 
         _stationSpawning.EquipStartingGear(body, contestant.Side.Team?.Gear ?? match.Comp1.Gear);
 

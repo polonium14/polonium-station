@@ -1,0 +1,55 @@
+- type: entity
+  parent: [ SolutionNormal, Beaker ]
+  id: AquarianDomeEmpty
+  name: empty aquarian dome
+  description: A glass dome that fits on the collar of an aquarian chassis. Fill it with water before you let the fish in.
+  components:
+  - type: AquariumDomeShell
+  - type: Sprite
+    sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    layers:
+    - state: icon_water1
+      color: "#ffffff30"
+    - state: icon_water1
+      map: [ "enum.SolutionContainerLayers.Fill" ]
+      visible: false
+    - state: icon_glass
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    fillBaseName: icon_water
+    inHandsMaxFillLevels: 0
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 200
+  - type: StaticPrice
+    price: 30 # What the glass is worth
+  - type: GuideHelp
+    guides:
+    - Aquarian
+
+- type: entity
+  parent: BaseItem
+  id: AquarianChassisKit
+  name: folded aquarian chassis
+  description: A mechanical body for an aquarian, folded for transport. Unfold it in your hands. The dome and the fish are not included.
+  components:
+  - type: AquarianChassisKit
+    chassis: MobAquarianEmpty
+  - type: Sprite
+    sprite: _Polonium/Mobs/Species/Aquarian/parts.rsi
+    layers:
+    - state: torso
+    - state: head
+    - state: l_arm
+    - state: r_arm
+  - type: Item
+    size: Ginormous
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 1500
+      Glass: 250
+  - type: StaticPrice
+    price: 262.5 # What the materials are worth
+  - type: GuideHelp
+    guides:
+    - Aquarian

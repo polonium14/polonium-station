@@ -110,6 +110,10 @@ public abstract partial class AntagSelectionSystem
             }
         }
 
+        // Polonium: a species the blacklist rejects would lose the slot after spawning
+        if (player.AttachedEntity == null && !IsSpeciesValid(player, def))
+            return false;
+
         return player.AttachedEntity == null || HasComp<GhostComponent>(player.AttachedEntity) || IsEntityValid(player, def);
     }
 

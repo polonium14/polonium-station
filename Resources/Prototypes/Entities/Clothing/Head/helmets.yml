@@ -10,6 +10,7 @@
     layers:
       HeadTop : HEAD
       HeadSide : HEAD
+  - type: RigidHelmet # Polonium: does not fit over the dome of an aquarian
 
 - type: entity
   parent: ClothingHeadHelmetBase

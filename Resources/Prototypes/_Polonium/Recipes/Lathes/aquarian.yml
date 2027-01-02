@@ -1,0 +1,20 @@
+- type: latheRecipePack
+  id: AquarianStatic
+  recipes:
+  - AquarianChassisKit
+  - AquarianDomeEmpty
+
+- type: latheRecipe
+  id: AquarianChassisKit
+  result: AquarianChassisKit
+  completetime: 40
+  materials:
+    Steel: 1500
+    Glass: 250
+
+- type: latheRecipe
+  id: AquarianDomeEmpty
+  result: AquarianDomeEmpty
+  completetime: 10
+  materials:
+    Glass: 200

@@ -27,6 +27,7 @@
   effects:
   - !type:SpeciesLoadoutEffect
     species:
+    - Aquarian # Polonium: does not breathe, but gets the same survival box
     - Arachnid
     - Diona
     - Dwarf

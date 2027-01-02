@@ -43,6 +43,12 @@ public sealed partial class VisualOrganComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public ProtoId<DisplacementDataPrototype>? Displacement;
+
+    /// <summary>
+    /// Polonium: whether the sprite keeps its own colors instead of the skin color, e.g. the metal of an aquarian chassis.
+    /// </summary>
+    [DataField]
+    public bool IgnoreSkinColor;
 }
 
 /// <summary>

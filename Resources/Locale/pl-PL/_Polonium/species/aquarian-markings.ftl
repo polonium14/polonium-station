@@ -1,0 +1,41 @@
+markings-organ-Brain = Klosz
+markings-layer-HeadTop-Aquarian = Ryba
+
+marking-aquarian-water = Woda
+marking-aquarian-fish = Ryba
+marking-aquarian-collar = Kołnierz
+
+marking-AquarianFishGoldfish = Złota rybka
+marking-AquarianFishClownfish = Błazenek
+marking-AquarianFishPufferfish = Rozdymka
+marking-AquarianFishAngelfish = Skalar
+marking-AquarianFishGuppy = Gupik
+marking-AquarianFishFirefish = Skrzydlica
+marking-AquarianFishCardinalfish = Apogon
+marking-AquarianFishLanternfish = Świetlik morski
+marking-AquarianFishDwarfMoonfish = Księżycówka karłowata
+marking-AquarianFishGreenchromis = Zielony chromis
+marking-AquarianFishBleak = Ukleja (dowolny kolor)
+
+marking-AquarianPlatingChest = Malowany pancerz
+marking-AquarianPlatingChest-torso_plating = Malowany pancerz
+marking-AquarianPlatingLArm = Malowany pancerz
+marking-AquarianPlatingLArm-l_arm_plating = Malowany pancerz
+marking-AquarianPlatingRArm = Malowany pancerz
+marking-AquarianPlatingRArm-r_arm_plating = Malowany pancerz
+marking-AquarianPlatingLLeg = Malowany pancerz
+marking-AquarianPlatingLLeg-l_leg_plating = Malowany pancerz
+marking-AquarianPlatingRLeg = Malowany pancerz
+marking-AquarianPlatingRLeg-r_leg_plating = Malowany pancerz
+marking-AquarianGloveLHand = Gumowe rękawice
+marking-AquarianGloveLHand-l_hand_glove = Gumowe rękawice
+marking-AquarianGloveRHand = Gumowe rękawice
+marking-AquarianGloveRHand-r_hand_glove = Gumowe rękawice
+marking-AquarianSleevesLArm = Rękawy
+marking-AquarianSleevesLArm-l_arm_sleeves = Rękawy
+marking-AquarianSleevesRArm = Rękawy
+marking-AquarianSleevesRArm-r_arm_sleeves = Rękawy
+marking-AquarianStripesLArm = Paski
+marking-AquarianStripesLArm-l_arm_stripes = Paski
+marking-AquarianStripesRArm = Paski
+marking-AquarianStripesRArm-r_arm_stripes = Paski

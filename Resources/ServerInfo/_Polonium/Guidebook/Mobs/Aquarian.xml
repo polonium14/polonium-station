@@ -1,0 +1,86 @@
+<Document>
+  # Akwarianie
+
+  <Box>
+    <GuideEntityEmbed Entity="MobAquarian" Caption=""/>
+  </Box>
+
+  Akwarianie to małe, rozumne ryby. Po stacji chodzą w szklanym kloszu z wodą, osadzonym na mechanicznym pancerzu.
+  Pancerz da się naprawić spawarką, rybki już nie.
+
+  ## Mechaniczny pancerz
+
+  Pancerz nie krwawi, nie potrzebuje powietrza i znosi próżnię. Zwykłe leki, bandaże ani leki wlane do wody go nie naprawią.
+
+  <Box>
+    <GuideEntityEmbed Entity="Welder"/>
+    <GuideEntityEmbed Entity="CableApcStack" Caption="kable"/>
+  </Box>
+
+  - [color=#a4885c]Spawarka[/color] naprawia wgniecenia.
+  - [color=#a4885c]Kable[/color] naprawiają oparzenia i skutki porażenia prądem.
+  - Siebie naprawiasz dwa razy dłużej niż innych.
+
+  Woda przewodzi, więc prąd zadaje podwójne obrażenia, a impuls EMP na chwilę paraliżuje pancerz.
+  Na kloszu nie zmieści się twardy hełm, maska ani okulary. Miękkie czapki można nosić.
+
+  ## Woda
+
+  Rybka oddycha wodą z klosza. Gdy wody jest mało, zaczyna się dusić, a w pustym kloszu szybko umiera.
+
+  <Box>
+    <GuideEntityEmbed Entity="SinkWide" Caption="umywalka"/>
+    <GuideEntityEmbed Entity="Bucket" Caption="wiadro"/>
+  </Box>
+
+  - Przy umywalce albo zbiorniku z wodą kliknij [color=#a4885c]pustą ręką[/color], żeby dolać sobie wody.
+  - Innym dolejesz wodę, klikając na nich naczyniem poza trybem walki.
+  - Uderzenia w głowę sprawiają, że klosz pęka i woda wycieka. Zaspawaj głowę.
+  - Woda sączy się też przez mocno wgnieciony pancerz.
+  - Zimna woda spowalnia, zamarzająca dusi, a gorąca paruje.
+
+  ## Jedzenie i chemia
+
+  Akwarianie jedzą i piją tak jak inni, ale wszystko trafia do wody wokół rybki. Działa też to, co ktoś wleje do klosza:
+  leki leczą rybkę, a trucizny ją trują. Zatrutą wodę można wylać poleceniem „Opróżnij klosz” i nalać świeżej.
+  Akwarianie nie czują pragnienia.
+
+  ## Rozbity klosz
+
+  Mocno uderzany klosz się rozpryskuje, a rybka wypada na podłogę. Przeżyje około 50 sekund. Można ją uratować:
+
+  <Box>
+    <GuideEntityEmbed Entity="AquarianDomeEmpty"/>
+    <GuideEntityEmbed Entity="LargeBeaker"/>
+  </Box>
+
+  - Włóż rybkę do naczynia o pojemności co najmniej 50 j., w którym jest co najmniej 10 j. wody.
+  - Albo od razu do nowego klosza napełnionego wodą.
+
+  Leżącej rybki łatwo nie zauważyć. Nożem da się z niej zrobić sushi. Rybka tego nie przeżyje, ale szczątki warto zachować: da się ją jeszcze uratować.
+
+  ## Nowy pancerz
+
+  Gdy pancerz zostanie zniszczony, klosz z żywą rybką odpada po chwili sam. Robotyka robi w fabrykatorze egzoszkieletów
+  nowe klosze i złożone pancerze.
+
+  <Box>
+    <GuideEntityEmbed Entity="AquarianChassisKit"/>
+    <GuideEntityEmbed Entity="AquarianDomeEmpty"/>
+  </Box>
+
+  - Rozłóż pancerz w rękach albo napraw stary.
+  - Kliknij pancerz kloszem, żeby go osadzić. Pancerz wróci do życia, jeśli nie jest zbyt uszkodzony.
+  - Klosz pasuje też do interfejsu człowiek-maszyna, więc z rybki może zostać cyborg.
+
+  ## Imiona akwarian
+
+  Akwarianie noszą imiona związane z wodą.
+
+  [bullet] Bąbel Nowak
+
+  [bullet] Marina Kowalska
+
+  [bullet] Neptun Wiśniewski
+
+</Document>

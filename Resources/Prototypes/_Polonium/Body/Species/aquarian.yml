@@ -1,0 +1,390 @@
+- type: markingsGroup
+  id: Aquarian
+  onlyGroupWhitelisted: true
+  limits:
+    enum.HumanoidVisualLayers.HeadTop:
+      limit: 1
+      required: true
+      default: [ AquarianFishGoldfish ]
+    enum.HumanoidVisualLayers.Chest:
+      limit: 1
+      required: false
+      default: [ AquarianPlatingChest ]
+    enum.HumanoidVisualLayers.LArm:
+      limit: 2
+      required: false
+      default: [ AquarianPlatingLArm ]
+    enum.HumanoidVisualLayers.RArm:
+      limit: 2
+      required: false
+      default: [ AquarianPlatingRArm ]
+    enum.HumanoidVisualLayers.LHand:
+      limit: 1
+      required: false
+      default: [ AquarianGloveLHand ]
+    enum.HumanoidVisualLayers.RHand:
+      limit: 1
+      required: false
+      default: [ AquarianGloveRHand ]
+    enum.HumanoidVisualLayers.LLeg:
+      limit: 1
+      required: false
+      default: [ AquarianPlatingLLeg ]
+    enum.HumanoidVisualLayers.RLeg:
+      limit: 1
+      required: false
+      default: [ AquarianPlatingRLeg ]
+
+#region Mobs
+
+- type: entity
+  parent: BaseSpeciesAppearance
+  id: AppearanceAquarian
+  categories: [ HideSpawnMenu ]
+  name: aquarian appearance
+  components:
+  - type: Inventory
+    templateId: aquarian
+  - type: InitialBody
+    organs:
+      Torso: OrganAquarianTorso
+      Head: OrganAquarianHead
+      ArmLeft: OrganAquarianArmLeft
+      ArmRight: OrganAquarianArmRight
+      HandRight: OrganAquarianHandRight
+      HandLeft: OrganAquarianHandLeft
+      LegLeft: OrganAquarianLegLeft
+      LegRight: OrganAquarianLegRight
+      FootLeft: OrganAquarianFootLeft
+      FootRight: OrganAquarianFootRight
+      Brain: OrganAquarianDome
+  - type: HumanoidProfile
+    species: Aquarian
+  - type: WalkAnimation
+    legTop: 23
+
+- type: entity
+  parent:
+  - AppearanceAquarian
+  - BaseHungerThirstSlowdown
+  - BaseSpeciesMob
+  - MobFlammable
+  id: MobAquarian
+  name: Urist McBubbles
+  components:
+  - type: AquarianChassis
+  - type: Satiation
+    satiations:
+      Hunger:
+        prototype: NormalSatiationHunger
+  - type: ZombieImmune
+  - type: Temperature
+  - type: TemperatureDamage # The metal stands much more than the fish, the dome keeps track of the water
+    heatDamageThreshold: 400
+    coldDamageThreshold: 0
+    heatDamage:
+      types:
+        Heat: 1.5
+  - type: Damageable
+    damageModifierSet: Aquarian
+  - type: Injurable
+    damageContainer: Aquarian
+  - type: RangedDamageSound
+    soundGroups:
+      Brute:
+        collection: MetalBulletImpact
+    soundTypes:
+      Heat:
+        collection: MetalLaserImpact
+  - type: FireVisuals
+    alternateState: Standing
+  - type: StunVisuals
+  - type: DuoEmote
+  - type: Speech
+    speechVerb: Aquarian
+    speechSounds: Slime
+    allowedEmotes: [ Bubble, Slosh, Pop ]
+  - type: TypingIndicator
+    proto: slime
+  - type: Vocal
+    emoteSounds: MaleSlime
+  - type: GuideHelp
+    guides:
+    - Aquarian
+
+- type: entity
+  parent: MobAquarian
+  id: MobAquarianEmpty
+  name: empty aquarian chassis
+  suffix: Without a dome
+  description: The mechanical half of an aquarian, waiting for a glass dome with a fish inside.
+  components:
+  - type: AquarianChassis
+    unclaimed: true
+  - type: InitialBody
+    organs:
+      Torso: OrganAquarianTorso
+      Head: OrganAquarianHead
+      ArmLeft: OrganAquarianArmLeft
+      ArmRight: OrganAquarianArmRight
+      HandRight: OrganAquarianHandRight
+      HandLeft: OrganAquarianHandLeft
+      LegLeft: OrganAquarianLegLeft
+      LegRight: OrganAquarianLegRight
+      FootLeft: OrganAquarianFootLeft
+      FootRight: OrganAquarianFootRight
+  - type: MobPrice # It is made of a few sheets of steel
+    price: 0
+  - type: RandomPrice
+    maxRandomPrice: 0
+
+#endregion
+
+#region Chassis
+
+- type: entity
+  id: OrganAquarianExternal
+  abstract: true
+  suffix: Aquarian
+  components:
+  - type: Sprite
+    sprite: _Polonium/Mobs/Species/Aquarian/parts.rsi
+  - type: VisualOrgan
+    ignoreSkinColor: true
+    data:
+      sprite: _Polonium/Mobs/Species/Aquarian/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Aquarian
+  - type: Prosthetic
+  - type: GibbableOrgan
+
+- type: entity
+  id: OrganAquarianLimb
+  parent: OrganAquarianExternal
+  abstract: true
+  components:
+  - type: Damageable
+  - type: Injurable
+    damageContainer: AquarianLimb
+  - type: Boneless
+  - type: Woundable
+    damageThreshold: 1000 # Metal does not mend by itself
+    integrityCap: 80
+    thresholds:
+      Healthy: 80
+      Minor: 70
+      Moderate: 60
+      Severe: 40
+      Critical: 20
+      Mangled: 5
+      Severed: -10
+  - type: WoundableVisuals
+    damageOverlayGroups:
+      Brute:
+        sprite: _Shitmed/Mobs/Effects/brute_damage.rsi
+        color: "#231f34"
+      Burn:
+        sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
+    bleedingOverlay: null
+
+- type: entity
+  parent: [ OrganAquarianLimb, OrganBaseTorso ]
+  id: OrganAquarianTorso
+  components:
+  - type: Woundable
+    integrityCap: 200
+    thresholds:
+      Healthy: 200
+      Minor: 190
+      Moderate: 180
+      Severe: 160
+      Critical: 140
+      Mangled: 125
+      Severed: 110
+
+# Not based on OrganBaseHead: its marking layers include the one of the fish, and a layer may belong to one organ only.
+- type: entity
+  parent:
+  - OrganAquarianLimb
+  - OrganBase
+  - OrganBaseParent
+  - OrganBaseChildExternal
+  id: OrganAquarianHead
+  name: collar
+  components:
+  - type: Organ
+    category: Head
+  - type: Sprite
+    state: head
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      state: head
+  - type: VisualOrganMarkings
+    markingData:
+      layers:
+      - Head
+  - type: WoundableVisuals
+    thresholds: [ 10, 20, 30, 50, 70, 100 ]
+    occupiedLayer: Head
+  - type: Tag
+    tags:
+    - Head
+  - type: Woundable
+    integrityCap: 125
+    thresholds:
+      Healthy: 125
+      Minor: 115
+      Moderate: 105
+      Severe: 85
+      Critical: 65
+      Mangled: 50
+      Severed: 35
+
+- type: entity
+  parent: [ OrganAquarianLimb, OrganBaseArmLeft ]
+  id: OrganAquarianArmLeft
+
+- type: entity
+  parent: [ OrganAquarianLimb, OrganBaseArmRight ]
+  id: OrganAquarianArmRight
+
+- type: entity
+  parent: [ OrganAquarianExternal, OrganBaseHandLeft ]
+  id: OrganAquarianHandLeft
+
+- type: entity
+  parent: [ OrganAquarianExternal, OrganBaseHandRight ]
+  id: OrganAquarianHandRight
+
+- type: entity
+  parent: [ OrganAquarianLimb, OrganBaseLegLeft ]
+  id: OrganAquarianLegLeft
+
+- type: entity
+  parent: [ OrganAquarianLimb, OrganBaseLegRight ]
+  id: OrganAquarianLegRight
+
+- type: entity
+  parent: [ OrganAquarianExternal, OrganBaseFootLeft ]
+  id: OrganAquarianFootLeft
+
+- type: entity
+  parent: [ OrganAquarianExternal, OrganBaseFootRight ]
+  id: OrganAquarianFootRight
+
+#endregion
+
+#region Dome
+
+- type: entity
+  parent: Solution
+  id: SolutionAquarianDome
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: stomach # What an aquarian eats and drinks ends up in the water around the fish
+    solution:
+      maxVol: 120
+      reagents:
+      - ReagentId: Water
+        Quantity: 100
+
+- type: entity
+  parent:
+  - OrganBase
+  - OrganBaseChildInternal
+  id: OrganAquarianDome
+  name: aquarian dome
+  suffix: Aquarian
+  description: A glass dome full of water. The fish inside is somebody, so mind the step.
+  components:
+  - type: AquariumDome
+    landDamage:
+      types:
+        Blunt: 15
+  - type: Organ
+    category: Brain
+  - type: Sprite
+    sprite: _Polonium/Mobs/Species/Aquarian/fish.rsi
+    layers:
+    - state: icon_water1
+      color: "#88f2cb"
+      map: [ "enum.AquariumDomeLayers.Water" ]
+    - state: fish_goldfish
+      offset: 0, -0.4375
+      map: [ "enum.AquariumDomeLayers.Fish" ]
+    - state: icon_glass
+      map: [ "enum.AquariumDomeLayers.Glass" ]
+  - type: Item
+    size: Normal
+  - type: VisualOrgan # There is nothing to draw but the marking with the chosen fish
+    layer: enum.HumanoidVisualLayers.HeadTop
+    ignoreSkinColor: true
+    data: {}
+  - type: VisualOrganMarkings
+    markingData:
+      group: Aquarian
+      layers:
+      - HeadTop
+  - type: SolutionManager
+    solutions:
+    - SolutionAquarianDome
+  - type: Stomach
+  - type: Metabolizer
+    maxReagents: 3
+    metabolizerTypes: [ Animal ]
+    stages: [ Digestion, Bloodstream, Metabolites ]
+    solutions:
+      Digestion:
+        solutionName: stomach
+        solutionOnBody: false
+        transferSolutionName: stomach
+        transferSolutionOnBody: false
+      Bloodstream:
+        solutionName: stomach
+        solutionOnBody: false
+        transferSolutionName: stomach
+        transferSolutionOnBody: false
+      Metabolites:
+        solutionName: stomach
+        solutionOnBody: false
+  - type: RefillableSolution
+    solution: stomach
+  - type: DrainableSolution
+    solution: stomach
+  - type: InjectableSolution
+    solution: stomach
+  - type: DrawableSolution
+    solution: stomach
+  - type: ExaminableSolution
+    solution: stomach
+  - type: Damageable
+    damageModifierSet: Glass
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: GibbableOrgan
+  - type: OrganTraumaWeight
+    weight: 3
+  - type: OrganIntegrity
+    integrityCap: 30
+    integrityThresholds:
+      Normal: 10.5
+      Damaged: 0.01
+      Destroyed: 0
+    integrityFloor: 6
+  - type: Input
+    context: "ghost"
+  - type: Brain
+  - type: InputMover
+  - type: Examiner
+  - type: BlockMovement
+  - type: ConsciousnessRequired
+    identifier: aquarianDome
+    causesDeath: true
+  - type: GuideHelp
+    guides:
+    - Aquarian
+
+#endregion

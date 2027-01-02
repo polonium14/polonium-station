@@ -22,6 +22,7 @@
   # TEMP: entity embeds broken
   text: "/ServerInfo/_Polonium/Guidebook/_Stub.xml"
   children:
+    - Aquarian # Polonium
     - Arachnid
     - Diona
     - Dwarf
